@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\newcommand{\lcdm}{\ensuremath{\Lambda\mathrm{CDM}}}
+\newcommand{\rate}{\mathrm{km\,s^{-1}\,Mpc^{-1}}}
+\newcommand{\magunit}{\mathrm{mag}}
+\newcommand{\rec}[1]{\nolinkurl{#1}}
+\newcommand{\Hnum}{\mathcal H}
+\setlength{\emergencystretch}{1.2em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt}
+% Use plainnat's own short author label for the displayed reference byline.
+% The complete author list remains in the bibliography database and citation metadata.
+\makeatletter
+\newcommand{\shortbyline}[1]{\def\paper@name##1(##2\@nil{\def\paper@short{##1}}\paper@name#1\@nil}
+\long\def\paper@byline#1\newblock{\paper@short,\space\newblock}
+\newcommand{\compactbylines}{\let\paper@item\bibitem
+  \def\bibitem[##1]##2{\paper@item[##1]{##2}\shortbyline{##1}\paper@byline}}
+\makeatother
+\title{Where the Hubble calibrations disagree\\[3pt]\large A conditional verification of cosmological distance, clock and growth measurements}
+\author{}
+\date{Working Draft --- December 2026}
+\begin{document}
+\begin{center}
+{\LARGE Where the Hubble calibrations disagree\par}
+\vspace{0.45em}
+{\large A conditional verification of cosmological distance, clock and growth measurements\par}
+\vspace{0.55em}Working Draft --- December 2026
+\end{center}
+
+\begin{abstract}
+Which observations actually have to disagree if the local and early-Universe calibrations are assigned a common expansion history? We represent their reductions, covariance and physical assumptions as a graph in Plumb v3. A coupled inverse ladder excludes the specified flat-\lcdm{} parameter box at the declared acoustic and supernova budgets without using a published Planck $H_0$ or drag horizon. At $H_0=68.339\,\rate$ the early factors, DESI DR2 baryon acoustic oscillations and the local absolute magnitude admit a witness. Restoring the correlated supernova flow coordinate raises the lower bound on the joint $\chi^2$ to 270.58 there. In ten matched hosts the NGC~4258 geometric error cancels exactly between Cepheids and the red giant branch tip. With a screened anchor and a uniform stellar response, the allowed outer endpoint in $\Delta G/G$ rounds to 0.0384. Two disjoint H0 Distance Network paths agree. A separate audit of its rank-183 covariance identifies a discarded zero-variance contrast carrying 0.150 mag. At the local rate the Timescape tracker violates a conditional wall-age floor across the tested void fractions; we identify inconsistencies in printed tracker formulas. A sharp local-void step conflicts with the supernova split at $z=0.07$. Tests of globular-cluster ages, differential galaxy ages, Union3 shape, photon-loss opacity and DESI ShapeFit growth distinguish independent constraints from repeated calibrations. Full spectral likelihoods, native ladder reductions and several model-specific transfers remain outside this working verification.
+\end{abstract}
+
+\section{Introduction}
+The local distance ladder determines how bright a standardised Type Ia supernova is. A Hubble diagram transfers that calibration to the expanding Universe. An inverse ladder instead calibrates a distance against the sound horizon near baryon drag. Both procedures can report an expansion rate in the same units, even though changing the physics of stars, recombination or photon propagation changes the meaning of one of the inputs. A comparison of the final two rates alone cannot say which calibration a proposed change repairs \citep{Bernal2016,Knox2020,Schoneberg2022}.
+
+Recent reviews bring together changes to early and late physics, tests of the local calibrators and estimates built without the acoustic ruler \citep{DiValentino2025_CosmoVerse,Chen2026,Pantos2026}. A ruler-free result may still depend on the same supernovae, stellar clocks or local anchor as another determination. Conversely, a common anchor can \emph{improve} the precision of a difference when the two indicator reductions carry the same error with the same sign. These two observations motivate our treatment of shared information.
+
+Concordance statistics answer related questions. $Q_{\rm DMAP}$ measures the loss of fit on combining datasets relative to their separate maximum-posterior fits \citep{Raveri2019}. Suspiciousness adjusts an evidence ratio for prior-volume information \citep{Handley2019}. Both the posterior geometry and the statistic chosen matter to a reported significance \citep{Lemos2021}. Here the primitive question is feasibility: does one set of physical parameters and shared nuisance values predict each required observable within a stated residual budget? The output can name the incompatible factors, or identify a missing reduction that prevents the comparison in the first place. We assign no global tail probability to the number of conflicts.
+
+We analyse a fixed collection of 35 Plumb v3 receipts for 38 language modules and 23 pinned numerical artifacts. It contains 314 findings. Section~\ref{s:methods} defines what one finding means. We first locate an incompatibility of absolute scales, then restore the early-time physics that ties the angular and radial rulers together (Section~\ref{s:early}). Section~\ref{s:local} opens the stellar calibration and the local distance network. Sections~\ref{s:univ} and \ref{s:inhom} ask which clocks, distances and growth measurements a candidate can actually predict. Throughout, $\Hnum=H_0/(1\,\rate)$ denotes the numerical value of the rate, $H_{100}=100\,\rate$, and $h=H_0/H_{100}$.
+
+\section{Rules of evidence}\label{s:methods}
+Each observable has a physical role, units and, for vectors, an ordered list of coordinates shared by the data, predictions and covariance. A \texttt{measurement} can supply a measured quantity. An \texttt{inference} can encode the reduction of other inputs and specify what it is \texttt{conditioned on}. For example, the elongation of the acoustic feature fitted with a fiducial template constrains a distance ratio only where that template is applicable. A bridge supplies a physical map between roles and carries the assumptions needed for that particular prediction. A candidate may propose new physics. Declaring it in a candidate does not confer permission to use an otherwise incompatible data reduction in a different observable or block.
+
+For a Gaussian data block $i$, write $y_i$ for the released vector and $m_i(\theta)$ for its prediction. A convenient representation of the check for independent blocks after accounting for shared terms is
+\begin{equation}
+ r_i=y_i-m_i(\theta)-B_i u,\qquad
+ Q_i=r_i^\top C_i^{-1} r_i,\qquad Q_i\le T_i,\quad \sum_i Q_i\le T .
+ \label{eq:budget}
+\end{equation}
+Here $u$ represents bounded displacements, with a declared domain and no Gaussian penalty. Correlated Gaussian residuals belong in a joint covariance. A shared Gaussian calibration $g$ with two response vectors $a,b$ contributes $\sigma_g^2(a-b)(a-b)^\top$ to the covariance of their difference. Its contribution to their sum uses $a+b$. The same algebra applies to the responses of a shared bounded shift, whose amplitude stays in its stipulated interval. Numerical quadrature error is controlled by an enclosure of the prediction. Neither a systematic envelope nor a numerical enclosure supplies a variance estimate.
+
+For a feasibility check all blocks use the same $\theta$ and the same named nuisances. A witness proves existence. A lower bound exceeding budget throughout a box proves exclusion on that domain. An interval extending across the cut may leave the conclusion sensitive to the adopted systematic. A fixed-point failure only tests that point. Failure to make a prediction or establish data independence prevents evaluation. Table~\ref{tab:counts} includes intentional displaced controls, exact identities, refusals and open obligations; the counts do not count independent astronomical measurements.
+
+\begin{table}[htbp]\centering\small
+\caption{Disposition of every finding in the archived receipts. The snapshot also contains 247 inline expectations.}\label{tab:counts}
+\begin{tabular}{@{}lrL{0.56\linewidth}@{}}\toprule
+Receipt class & Count & Interpretation in this analysis\\\midrule
+Compared & 75 & A numerical comparison meets its specified criterion.\\
+Conflict & 44 & A tested claim fails, or a residual exceeds budget on the stated point or domain.\\
+SystematicsLimited & 1 & The permitted systematic spans both sides of the cut.\\
+ConditionalResult & 99 & An identity, inequality or enclosure holds given its premises.\\
+Blocked & 60 & Conditioning, dependence or a missing physical map prevents a score.\\
+Unassessed & 35 & A declared obligation lacks an applicable assessment.\\\midrule
+Total & 314 & 35 receipts.\\\bottomrule
+\end{tabular}
+\end{table}
+
+At the level of an entire scientific claim the intended judgements are stronger. A certified incompatible subset can establish \emph{Contradicted} on its premises. \emph{Uncovered} identifies a required observation without an admissible prediction. \emph{NotContradicted} at a fidelity tier requires complete coverage and one witness meeting every budget. An accommodation can fit data already used to choose its extra freedom. An explanation requires predictive surplus and a held-out check. Published scalar summaries (T0), correlated reductions (T1), native release-level fits (T2) and full external likelihoods (T3) address different questions. None of the isolated passes below establishes a predictive explanation.
+
+A lockfile identifies module and data bytes by SHA-256. A receipt identifies its inputs, prediction, assumptions and result, including the bounds used for a certified comparison. In the text a monospaced receipt name denotes the directory of that name under \texttt{receipts/}; \texttt{receipt.json} contains the full numerical record, and \texttt{report.md} its readable summary. Decimal approximations to an endpoint are distinguished from inequalities rounded outward.
+
+\section{From summary calibration to the coupled inverse ladder}\label{s:early}
+\subsection{The four-input experiment}
+We use the baseline SH0ES linear system of \citet{Riess2022}, Eq.~6, with its three geometric anchor routes and Pantheon+ supernova standardisation. Cholesky whitening of the covariance followed by a column-scaled QR fit to the $3492\times47$ design gives $\Hnum=73.04282$ and $\chi^2=3552.75933$ for 3445 degrees of freedom. An independent SVD checks the projected mean and covariance. This floating-point reconstruction is external to the receipts; their exact decimal inputs represent the rounded projection. In the order $(M_B,\,M_B-5\log_{10}\Hnum)$, with magnitudes understood in both coordinates, the pinned values are
+\begin{align}
+ \bar y_R&=(-19.2529171120,\,-28.5708047446)\,\magunit,\\
+ C_R&=\begin{pmatrix}0.00083513407479&0.00000844680182\\
+ 0.00000844680182&0.00007823836085\end{pmatrix}\magunit^2 .
+ \label{eq:r22}
+\end{align}
+The second coordinate carries the baseline kinematic flow reduction. Separate scalar marginals from this fit cannot be multiplied as independent determinations. The covariance matters even in the single rate direction: for $v=(1,-1)^\top$, the variance of $5\log_{10}\Hnum$ is $v^\top C_Rv$.
+
+At fixed dimensionless distance shape, $D_L\propto H_0^{-1}$. Consequently the predicted $m_B=M_B+5\log_{10}(D_L/10\,\mathrm{pc})$ in magnitudes obeys the exact invariance
+\begin{equation}
+ (M_B,H_0)\ \longmapsto\ (M_B+5\log_{10}s,\ sH_0),\qquad s>0.
+ \label{eq:scaling}
+\end{equation}
+The \rec{sne_ia} receipt proves this directly through the logarithm. BAO ratios at fixed shape similarly preserve $H_0r_d$. Absolute scales are supplied by the stellar and early-time calibrations \citep{Aylor2019}. At T0 we use the DESI DR2 flat-background summary $h r_d=101.54\pm0.73$ Mpc and the Planck base-\lcdm{} $r_d=147.09\pm0.26$ Mpc marginal \citep{DESI2025_DR2,Planck2020}.
+
+\begin{table}[htbp]\centering\small
+\caption{Explicit witnesses for the T0 calibration factors (\rec{f1_tension}). $r_d$ is in Mpc and $M_B$ in mag. Omitting one R22 coordinate uses the marginal on the retained axis.}\label{tab:t0}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Omitted coordinate & $\Hnum$ & $r_d$ & $M_B$ & $\chi^2$ (approx.) & Budget\\\midrule
+Absolute magnitude &69.03&147.09&$-19.375$&0.00487&9\\
+Flow magnitude &69.03&147.09&$-19.253$&0.000035&9\\
+BAO product &73.04&147.09&$-19.253$&0.0000083&9\\
+Early ruler &73.04&139&$-19.253$&0.00040&9\\
+None &69.9&146.98&$-19.341$&13.05057&25\\\bottomrule
+\end{tabular}
+\end{table}
+
+All four together conflict at budget 9 throughout $\Hnum\in[60,80]$, $r_d\in[130,155]$ Mpc and $M_B\in[-19.7,-19]$ mag. At budget 25 Table~\ref{tab:t0} supplies a witness. These two threshold tests do not locate the minimum at 13.05057 or identify a unique culprit. They establish that deleting \emph{any} one of the four scalar coordinates suffices for compatibility at the smaller budget.
+
+\subsection{A common ruler and acoustic angle}
+At T1 the ruler is no longer free. Let $b=\omega_b$, $m=\omega_{bc}=\omega_b+\omega_c$ (excluding massive neutrinos), $\omega_\gamma$ be the blackbody photon density at 2.7255 K, and $u_\nu=(7/8)(4/11)^{4/3}\omega_\gamma$. With $n=N_{\rm eff}$ and $\omega_r=\omega_\gamma+n u_\nu$, the sound horizon is
+\begin{equation}
+ r_s(z;b,m,n)=\frac{c}{H_{100}}\int_0^{1/(1+z)}
+ \frac{da}{\sqrt{3[1+3ba/(4\omega_\gamma)](\omega_r+ma)}} .
+ \label{eq:sound}
+\end{equation}
+This is the radiation-plus-matter approximation before drag. The background distance retains the transition of one massive species, approximated by a single momentum. With $k=\Omega_k h^2$, define
+\begin{align}
+ Q(a)&=(\omega_r-u_\nu)+\sqrt{u_\nu^2+(0.000644\,a)^2}
+       +ma+ka^2+\omega_\Lambda a^4,\qquad Q(1)=h^2,\\
+ y(z)&=\int_{1/(1+z)}^1\frac{da}{\sqrt{Q(a)}},\qquad
+ D_M(z)=\frac{c}{H_{100}}S_k[y(z)],\\
+ r_d&=r_s(z_d;b,m,n),\qquad
+ \theta_*=\frac{r_s(z_*;b,m,n)}{D_M(z_*)}.
+ \label{eq:angle}
+\end{align}
+$S_0(y)=y$; for positive $k$ use $\sinh(\sqrt{k}\,y)/\sqrt{k}$, and for negative $k$ use $\sin(\sqrt{-k}\,y)/\sqrt{-k}$. All distances in the ratio in Eq.~\eqref{eq:angle} are comoving. The DESI prediction uses $D_M/r_d$, $D_H/r_d$ and $D_V/r_d$ in release order, with $D_H=c/H(z)$ and $D_V^3=zD_M^2D_H$. Each ratio sees the same drag-epoch error.
+
+The drag and last-scattering redshifts start from the local fits in Eqs.~A2 and A4 of \citet{Aizpuru2021}. The module uses offsets $+0.10$ and $+1.14$ to match the CAMB epoch conventions. It then takes $|\delta z_d|\le0.03$ and $|\delta z_*|\le0.55$. The comparison with CAMB 1.6.5 used default RECFAST, $n=3.046$, one 0.06 eV state, $\Hnum=68$, and a uniform $9\times9$ grid in $(b,m)$. The sampled maximum residuals were 0.005641 and 0.481995, respectively, as recorded with the model. Coverage between samples is a modelling premise. Certified integration propagates these epoch assumptions; it cannot establish their empirical adequacy \citep{Lewis2000}.
+
+The standard box has $h\in[0.6,0.8]$, $b\in[0.0214,0.0234]$, $m\in[0.13,0.15]$, the T0 magnitude range and both epoch errors. The early-CMB factor is the DESI Appendix~A Planck-derived Gaussian, with covariance inflation disabled, in the order $(\theta_*,b,m)$. Its mean is $(0.01041027,0.02223208,0.14207901)$. We retain all three cross terms in scoring the witness \citep{Lemos2023,DESI2025_DR2}. The BAO factor consists of all 13 DESI DR2 Table~IV coordinates with their covariance. Separate Planck control checks of the drag epoch and ruler do not enter the joint score.
+
+The deuterium input is the standard-BBN baryon-density inversion of \citet{Cooke2018}. The parent reduction specifies $0.022005\pm0.00016$ for the midpoint and observational noise, a bounded rate-choice shift of 0.000345, and the consuming module declares an additional within-choice sensitivity of 0.00033. These are stipulated nuclear-rate sensitivities. The witness receipt explicitly lists the within-choice term as active and carries the parent rate premise in its ledger. Its reported upper contribution is 5.76; the receipt does not separately report a fitted shift for each nuclear term. The helium factor uses $Y_p=0.2453\pm0.0034$ from \citet{Aver2021} and the local response $Y_p=0.2471+0.0137\Delta N_{\rm eff}$. Neither abundance inversion is a release-level nuclear reaction network.
+
+\begin{table}[htbp]\centering\small
+\caption{One T1 assignment in \rec{early_inverse_t1}: $(h,b,m)=(0.68339,0.022389,0.13983)$, $M_B=-19.252917112$ mag, $\delta z_d=\delta z_*=0$, $n=3.046$, $\Omega_k=0$. Upper scores without flow are rounded upward. With flow, the last two entries in the third column are lower bounds.}\label{tab:t1}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Factor & Without flow & With flow & Budget\\\midrule
+Early CMB & $\le3.48136$ & same prediction &9\\
+Cooke D/H inversion & $\le5.76$ & same prediction &9\\
+Aver helium & $\le0.28028$ & same prediction &9\\
+DESI DR2 BAO & $\le11.52293$ & same prediction &25\\
+R22 ($M_B$ alone or joint) &0&$\ge267.3364$&9\\\midrule
+Joint & $\le21.04456$&$\ge270.5825$&25\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Excluding the standard box}
+Table~\ref{tab:t1} gives a witness without the flow magnitude and a failure at the same point with it. The exclusion of \emph{all} points is a separate argument. For any positive-definite Gaussian and any vector $v$, Cauchy--Schwarz implies
+\begin{equation}
+ Q\le9\quad\Longrightarrow\quad
+ |v^\top(y-m_{\rm pred})|\le 3\sqrt{v^\top C v}.
+ \label{eq:contrast}
+\end{equation}
+For the R22 pair, the absolute magnitude cancels from this contrast. Over $0.6\le h\le0.7008$, the rate contrast alone yields $Q\ge9.01872$. For $h>0.7008$, the three coordinate projections of the CMB ellipsoid require $0.0217937<b<0.0226704$, $0.1384189<m<0.1457391$ and $\theta_*<0.01041799$.
+
+For completeness, the high-rate certificate bounds a ratio of two distances, rather than evaluating representative grid points. Multiply both distances by $\sqrt m$. In a band $[m_l,m_h]$, an upper bound on $z_*$ follows by taking the adverse endpoints in each positive monomial of the recombination fit and adding the maximum epoch shift. At that redshift the smallest permissible scaled sound horizon is bounded from below using $b_{\max},m_l$. The scaled radial distance is bounded from above using $m_h,h=0.7008$: in the flat case $Q(a)/m=a-a^4+F(a)/m$ with $F(a)>0$ on $0<a\le1$. The high-redshift endpoint makes the numerator integration range shortest and the denominator range longest. The quotient of these bounds is a floor on $\theta_*$. Subdividing avoids the loss of precision from taking unrelated density extrema across the entire domain.
+
+\begin{table}[htbp]\centering\small
+\caption{Certified lower bounds on the acoustic angle for the high-rate branch. Endpoints are shared between adjacent bands. The strongest reported floors are rounded down here.}\label{tab:bands}
+\begin{tabular}{@{}rrr@{}}\toprule
+$m_l$ &$m_h$ & Lower bound on $\theta_*$\\\midrule
+0.1384189 &0.1389548&0.01041841\\
+0.1389548 &0.1401604&0.01041841\\
+0.1401604 &0.1428960&0.01041841\\
+0.1428960 &0.1457391&0.01044704\\\bottomrule
+\end{tabular}
+\end{table}
+
+Each floor in Table~\ref{tab:bands} exceeds the CMB ceiling. Thus no standard-box assignment satisfies both $Q_R\le9$ and $Q_{\rm CMB}\le9$. This proof already holds on that subset of the factors, independently of the BAO and deuterium scores. Its reach is conditional on the standard early-CMB compression, epoch enclosures, distance prescription and R22 reduction. Planck supplies early acoustic information even though its published $H_0$ and $r_d$ are absent.
+
+\subsection{Changes to the early physics}
+Extra radiation changes Eq.~\eqref{eq:sound} and the helium abundance together. The linear helium screen excludes $\Delta N_{\rm eff}\in[0.62,1]$ at budget 9 (lower endpoint of the score enclosure $\simeq9.16665$). A separate Gaussian from the Planck free-$N_{\rm eff}$ analysis, $N_{\rm eff}=2.99\pm0.17$, excludes $[0.46,1]$ at the same budget. At $(\Delta N_{\rm eff},\Hnum)=(0.454,72.5441)$ the fixed-epoch response preserves the reference angle to $10^{-8}$ but gives helium plus BAO $\chi^2\simeq54.73$ at budget 25. The standard epoch fit has no calibrated error for its response to extra radiation. Nor can the standard early-CMB or deuterium inversion be carried unchanged into this joint test.
+
+For varying electron mass write $\mu=m_e/m_{e,0}$. The similarity trajectory scales $b,m$ and $1+z_d,1+z_*$ by $\mu$. The nearly inverse scaling of $r_d$ at $\mu=1.03$ ties the ruler change to a change of the expansion history. For the same base densities $(0.02223208,0.14207901)$, the flat point $(\mu,\Hnum)=(1.03,73.8219)$ gives BAO $\chi^2=57.11$ (rounded); the curved point $(1.03,71.1122)$ at $\Omega_k=-0.005$ gives 14.64. Only the latter meets 25. These are two geometries, not a profile over curvature. The separate flat varying-mass posterior of \citet{Toda2026} already contains BAO and cannot be multiplied by the DR2 vector again.
+
+Changes to drag and last scattering can likewise preserve a geometric angle while changing diffusion damping and the visibility function. The ACT DR6 ModRec and three-zone clumping controls use separately conditioned P-ACT-LB rate summaries of $69.6\pm1.0$ and $69.1\pm0.5\,\rate$. At $\Hnum=73.04$ they give $\chi^2=11.8336$ and $62.0944$, respectively \citep{ACT2025_DR6}. A shift in the two epoch parameters supplies neither of those likelihoods. The \rec{cand_varying_me} and \rec{cand_modified_recomb} audits block reuse of the standard early-CMB reduction; a model-specific damping-tail check remains open. A freely shortened ruler can accommodate a geometry without explaining its origin.
+
+\section{The local distance ladder}\label{s:local}
+\subsection{Ten hosts with the same geometric anchor}
+We compare HST Cepheid moduli from Table~A1 of \citet{Riess2024_CCHP} with the F115W tip of the red giant branch (TRGB) in Table~2 of \citet{Freedman2025}, including the published erratum \citep{Freedman2025_Erratum}. Each side is calibrated exclusively to the NGC~4258 maser distance \citep{Reid2019}. The matched axis comprises M101 and NGC~1365, 2442, 3972, 4038, 4424, 4536, 4639, 5643 and 7250. A host with two supernovae still contributes only one stellar-distance contrast. The Cepheid central values are shifted by $-0.001$ mag to align the anchor conventions. Their host-only errors come from the H0DN HST/R22 decomposition.
+
+Let $g$ be the common modulus calibration and $p_C,p_T$ the method-specific anchor photometry. With local residuals $e_{C,h},e_{T,h}$ and a possible physical offset $\Delta_h$, the difference obeys
+\begin{align}
+ d_h &=\hat\mu_{C,h}-\hat\mu_{T,h}
+     =\Delta_h+(g-g)+(p_C-p_T)+e_{C,h}-e_{T,h},\\
+ C_d &=\operatorname{diag}(\sigma_{C,h}^2+\sigma_{T,h}^2)
+        +(\sigma_{p_C}^2+\sigma_{p_T}^2)\,\mathbf1\mathbf1^\top .
+ \label{eq:hosts}
+\end{align}
+The second line assumes independent host residuals in this reduction and independent photometric zero points with $\sigma_{p_C}=\sigma_{p_T}=0.025$ mag. Both anchor photometry terms correlate different hosts. A fuller cross-method covariance for shared exposures is still needed.
+
+The null prediction gives $\chi^2\simeq5.059710$ at the budget of 18. Replacing $\sigma_g=0.032$ by $0.320$ mag leaves the exact rational $\chi^2$ in \rec{same_host_differential} unchanged. A fitted constant offset, $\hat d=(\mathbf1^\top C_d^{-1}d)/(\mathbf1^\top C_d^{-1}\mathbf1)$, is $-0.031546$ mag. Selecting the seven hosts with converged J-region asymptotic giant branch (JAGB) determinations gives 4.252622 against zero for \emph{Cepheids minus TRGB}. The separate seven-host JAGB minus TRGB fit gives $+0.001686$ mag using the reported JAGB diagonal errors. Its zero-point decomposition is incomplete, and the two seven-host comparisons share TRGB measurements.
+
+Selection of the supernovae changes the inferred scale even at fixed stellar method. In Table~4 of \citet{Riess2024_CCHP}, the NGC~4258-only HST Cepheid calibration yields $\Hnum=72.54$ on the full sample, 71.2 on the eleven CCHP-selected supernovae and 70.3 on the eight selected for JAGB. The change to 71.2 is $-1.34$ in the same rate units. Comparing it with the four-anchor value of 73.17 also changes the anchor mixture. The ten-host test constrains a mean indicator difference on a particular sample; it cannot apportion the entire change between published $H_0$ fits or rule out host-dependent bias.
+
+\subsection{Disjoint network paths and a singular covariance}
+The local Hubble-constant Distance Network (H0DN) reports a baseline $\Hnum=73.499\pm0.809$. Table~4 of the journal version, \emph{A\&A} 708, A166, distinguishes deletions from independently constructed paths \citep{H0DN2026}. Dropping Cepheids also removes the Milky Way and LMC anchor routes (V08, $72.509\pm1.296$). Dropping NGC~4258 removes TRGB and surface brightness fluctuations (SBF; V12, $73.084\pm0.920$). V13 removes SNe Ia ($73.434\pm1.795$). Their errors cannot be combined as independent replications. The \rec{h0dn} receipt refuses the joint V00 and V12 summaries on shared observations.
+
+The designed O1 path runs from the Milky Way and Magellanic Clouds through Cepheids to SNe Ia and the fundamental plane. O2 uses NGC~4258, TRGB and SBF, with Hubble-flow masers. Under the published disjoint partition, $73.110\pm0.920$ and $73.434\pm1.795$ give an inverse-variance mean of 73.1774 with $\chi^2_{\min}\simeq0.02580$. For the two paths plus the Planck abstract rate the certified joint lower bound exceeds 36.29; O1 plus Planck alone supplies a conflicting subset with lower bound 29.7374 at budget 25. The marginal Planck rate here has a different role from the early acoustic Gaussian in Section~\ref{s:early}.
+
+Our audit of the released baseline covariance exposes a constraint on interpreting its pseudoinverse. The public numerical solver retains rank 183 in 255 equations, fits 64 parameters and reports 119 degrees of freedom. In the order N3147/N4258, N3147/LMC, M101/N4258, M101/LMC, let $v=(+1,-1,-1,+1)$ on these four HST rows and zero elsewhere. Each anchor and each host occurs twice with opposite signs. In the released Eq.~B.7 loading model both the covariance columns and the design $A$ therefore satisfy $Cv=0$ and $A^\top v=0$. Yet the printed data give
+\begin{equation}
+ v^\top Y=(33.173-32.997-29.188+29.162)\,\magunit=0.150\,\magunit .
+ \label{eq:h0dn}
+\end{equation}
+The four signed columns and the printed contrast have exact arithmetic checks in \rec{h0dn}. The full matrix rank comes from the released numerical reduction; the receipt checks the count of discarded modes from that rank. These are different levels of verification.
+
+For every parameter vector $\beta$, Eq.~\eqref{eq:h0dn} gives the same nonzero $v^\top(Y-A\beta)$. A degenerate Gaussian interpreted as enforcing zero error in that direction would have no admissible fit. The released quadratic $(Y-A\beta)^\top C^+(Y-A\beta)$ discards it. The retained-subspace fit is reproducible and the discarded residual alone implies no particular shift in $H_0$. A verified replay should expose a full basis $B$ of the covariance range and compare $(B^\top Y,B^\top A,B^\top C B)$, recording the discarded contrasts. Arbitrary deletion of original rows can change the objective when a datum lies outside that range.
+
+The independent Python replay of V00 gives $73.4988\pm0.8088$ and $\chi^2=117.5597$. Variant membership matters: Python V09B gives $73.7095\pm0.8280$ with 104 degrees of freedom, versus the journal $73.738\pm0.827$ with 106. The IDL selection follows the supernovae retained by V09. Python V17 gives $72.9490\pm0.8560$ with 71 degrees of freedom, versus the journal $73.002\pm0.856$ with 85. These observations come from the external release replay documented in research report 08. The cause of the V17 difference remains to be established.
+
+\subsection{A screened stellar force}
+A stellar response that changes Cepheid periods and giant-branch tip luminosities predicts a \emph{difference} in Eq.~\eqref{eq:hosts}. Let $x=\Delta G/G$. Corrected stellar response curves distinguish envelope pulsation $x_p$ from the luminosity response to structure $x_s$. In magnitudes the true-minus-GR Cepheid correction and the TRGB bracket are \citep{Desmond2019,Desmond2020_Erratum1,Desmond2020_Erratum2,Sakstein2019,Desmond2020_TRGB,Hogas2026}
+\begin{align}
+ C(x_p,x_s;B)&=2.5\left[\tfrac{A}{2}\log_{10}(1+x_p)+B\log_{10}(1+x_s)\right],\quad A=1.3,\\
+ F(x)&=1-0.04663(1+x)^{8.389},\\
+ d_{\rm pred}&=-(C_{\rm host}-C_{\rm anchor})+
+          2.5\log_{10}\!\left[F(x_{T,\rm host})/F(x_{T,\rm anchor})\right].
+ \label{eq:stars}
+\end{align}
+The sign follows from comparing reported GR-calibrated moduli. Identical responses in the host and anchor cancel. The tested cell fixes a screened anchor, equal enhancements in all three host components, $B=3.85$ at both ends and zero intrinsic offset. This $B$ represents a stellar-model grid cell rather than a measured average over the ten hosts.
+
+At $x=0.05$ Eq.~\eqref{eq:stars} yields $-0.265576<d_{\rm pred}<-0.265575$ mag. Throughout $x\in[0.04,0.20]$ the bound $\chi^2\ge18.50$ exceeds 18. The full search on $[0,0.35]$ reports an outer feasible bound
+\begin{equation}
+ x\le10073/262144\simeq0.03842545,\qquad x_{\rm witness}=0.021875 .
+\end{equation}
+The outer endpoint rounds to 0.0384; it is neither a fitted value nor a posterior quantile. The two relevant receipts are \rec{fifth_force_ladder} and \rec{cand_screened_fifth_force}. Solar-system Cassini data require an unscreened post-Newtonian bridge to Brans--Dicke gravity; the stellar screening cell supplies no such premise. Allowing host-dependent screening, a different structure response, or an independent common photometric shift changes the inference.
+
+\section{Universal observables beyond the absolute ladder}\label{s:univ}
+\subsection{Supernova shape and a survey-specific magnitude step}
+An uncalibrated supernova Hubble diagram measures the redshift dependence of $H_0D_L/c$. For a flat, matter plus CPL background, $w(a)=w_0+w_a(1-a)$ and
+\begin{align}
+ E^2(z)&=\Omega_m(1+z)^3+(1-\Omega_m)(1+z)^{3(1+w_0+w_a)}
+                   \exp[-3w_a z/(1+z)],\\
+ D_L(z)&=(1+z)\frac{c}{H_0}\int_0^z\frac{dz'}{E(z')}.
+\end{align}
+The 22-knot UNITY1.5 spline encodes a smooth standardised distance relation with a common magnitude offset \citep{Rubin2025}. The extractor inverts the symmetrised released precision and checks the matrix product exactly. With $\Hnum=69.03$, the flat-$\Lambda$ prediction at $\Omega_m=0.2975$ and offset $-0.109$ mag gives $\chi^2=29.11$; the Einstein--de Sitter point with offset $-0.00812$ gives 295.52. The budget is 35. These scores remain tied to the assumed supernova standardisation and selected offsets.
+
+A common CPL witness uses $(w_0,w_a)=(-0.875,-0.625)$, the same $\Hnum,\Omega_m$ and $-0.109$ mag intercept, $r_d=147.09$ Mpc and a 0.2 Gyr cluster formation delay. Its Union3 score is 27.15 (rounded upper endpoint). The joint upper bound for Union3, DR2 BAO, chronometers and cluster age is 56.709 at budget 94, with separate budgets of 35, 25, 25 and 9. This uses the ruler as a parameter and assumes the declared treatments of the two stellar clocks. The shared-witness result is in \rec{sn_shape_xcal} and \rec{cand_w0wa_xcal}.
+
+A relative magnitude step between DES and legacy supernovae addresses a different question. With $M_{\rm legacy}=M_{\rm DES}+\Delta M_{\rm legacy}$, \citet{Najera2026} (v2, Table~3) obtain $+0.038\pm0.013$ mag for flat \lcdm{} and $+0.065\pm0.039$ mag for their cosmographic fit, with their $147.05\pm0.30$ Mpc ruler calibration. These are alternative posteriors derived from the Dovekie release \citep{Popovic2026_Dovekie}. A common offset translates every Union3 knot; the DES-versus-legacy column simply does not exist on that axis. Giving a CPL model an extra step of $+0.038$ mag therefore leaves every covered score exactly unchanged in the matched witness comparison. Claim~4, whether this freedom changes the evidence for evolving dark energy in Dovekie, remains uncovered by these receipts.
+
+\subsection{Differential clocks and the absolute age}
+Cosmic chronometers estimate $H(z)=-(1+z)^{-1}dz/dt$ from relative ages of passively evolving galaxy populations \citep{Jimenez2002,Moresco2020}. The reduction requires comparable populations, a calibrated stellar population synthesis model and a proper-time interpretation. For the 15-row BC03 subset, define $D$ as the diagonal statistical covariance and $u,v$ as the tabulated initial mass function (IMF) and stellar population synthesis (SPS) responses interpolated on the release redshifts and converted to rate units. The correlated arm uses
+\begin{equation}
+ C_{\rm CC}=D+uu^\top+vv^\top .
+\end{equation}
+The pinned matrix preserves the rational arithmetic of this construction. At $(\Hnum,\Omega_m)=(67.4,0.315)$ it gives $\chi^2=6.19$; changing only $\Hnum$ to 95 gives 54.01 at budget 25. An alternative scenario retains $D$ and treats $u,v$ as two coherent bounded displacements, each with coefficient in $[-1,1]$. The reference score is enclosed in $[6.17190,11.32492]$. These are two error models for the same galaxy ages. The \rec{cosmic_chronometers} receipt blocks combining them, as well as applying the clock measurement without its stellar evolution and redshift premises.
+
+Absolute stellar ages test the integral of the expansion rate. For flat dust plus a cosmological constant, with radiation neglected, the substitution $a=x^2$ yields a regular integrand at the initial endpoint:
+\begin{equation}
+ t_0=\frac{1}{H_0}\int_0^1\frac{2x^2\,dx}{\sqrt{\Omega_m+(1-\Omega_m)x^6}},
+ \qquad t_{\rm GC}=t_0-\Delta t_f .
+\end{equation}
+The \rec{cosmic_age} quadrature gives $13.79<t_0/\mathrm{Gyr}<13.80$ at $(67.4,0.315)$ and $12.91<t_0/\mathrm{Gyr}<12.92$ at $(73.0,0.300)$. We test the age of the old cluster population, allowing formation after the initial epoch. The inputs are $13.32\pm0.10_{\rm stat}$ Gyr and $13.61\pm0.25_{\rm stat}$ Gyr, each with a shared $0.23$ Gyr stellar-scale sensitivity treated as bounded \citep{Valcin2021,Valcin2026}. They use overlapping cluster data and are evaluated separately. The often quoted 0.27 Gyr for the earlier inferred cosmic age already combines statistical and systematic errors. Using it as the statistical width and adding the stellar term again miscounts the uncertainty.
+
+For $\Hnum\in[72.5,74]$, $\Omega_m\in[0.29,0.33]$ and $\Delta t_f\in[0.2,0.4]$ Gyr the respective lower bounds are 1.07372 and 1.76661, above the stipulated one-statistical-sigma budget $Q\le1$. These are modest conditional conflicts. At the lower reference rate the 2021 check with delay 0.4 Gyr is systematics-limited across the stellar-scale envelope, although a choice inside it passes. For modified stellar physics a new clock calibration is required.
+
+\subsection{Distance duality and the sign of photon loss}
+With metric light propagation and conserved photons the luminosity and angular-diameter distances obey Etherington reciprocity. Parameterise the observational ratio and a flux attenuation $e^{-\tau}$ by
+\begin{equation}
+ \eta(z)=\frac{D_L}{(1+z)^2 D_A}=(1+z)^\epsilon,\qquad
+ \eta_{\rm loss}=e^{\tau/2},\qquad \Delta m=\frac{2.5}{\ln10}\,\tau .
+\end{equation}
+A transparent reference point at $\epsilon=0$, the flat Union3 witness and $r_d=147.09$ Mpc meets the separate Union3 and BAO budgets of 35 and 25; the joint upper bound is 39.38104 against 60 (\rec{distance_duality}). At every positive redshift, nonnegative optical depth requires $\eta\ge1$ and hence $\epsilon\ge0$ on the power-law trajectory. For the flat-\lcdm{} Dovekie marginal $\epsilon=-0.029\pm0.015$ of \citet{Artola2026}, minimisation on this half-line gives
+\begin{equation}
+ Q_{\rm loss}\ge (0.029/0.015)^2=841/225\simeq3.74 .
+\end{equation}
+This conflicts at budget 1. It is a sign test of attenuation under a particular background and inferred tilt, not a detection of photon production or a universal test of transparency. The receipt refuses the joint use of a derived Union3 tilt with its Union3 and BAO parents. Fixing a ruler or an SN calibration also changes the meaning of a duality test \citep{Etherington1933,Bassett2004,Tiwari2026}.
+
+\subsection{Growth, lensing and side probes}
+Peculiar velocities and lensing probe different combinations of perturbations. A simple benchmark on a flat matter-plus-$\Lambda$ background uses the Linder--Cahn growth index \citep{Linder2007},
+\begin{equation}
+ f(a)=\left[\frac{\Omega_m}{\Omega_m+(1-\Omega_m)a^3}\right]^\gamma,\qquad
+ D(a)=\exp\!\left[-\int_a^1 f(a')\,\frac{da'}{a'}\right],\qquad
+ S_8=\sigma_8\sqrt{\Omega_m/0.3}.
+\end{equation}
+DESI ShapeFit reports $f\sigma_{s8}$, with a rescaled smoothing scale and the cold-plus-baryon field. The benchmark compares $\sigma_8 fD$ assuming the fiducial sound-horizon rescaling, cold-plus-baryon normalisation and zero shape correction. The six DR1 full-shape one-dimensional marginals in Table~\ref{tab:growth} are tested separately at $(\Omega_m,\sigma_8)=(0.3,0.815)$; no independence across tracers or from BAO is presumed \citep{Brieden2021_ShapeFit,DESI2025_FullShape,DESI2026_FullShape_Erratum}.
+
+\begin{table}[htbp]\centering\small
+\caption{DESI DR1 ShapeFit inputs in \rec{growth_s8}. Each passes its own $Q\le9$ screen for $\gamma=6/11$. The DGP-index comparison at $\gamma=11/16$ uses LRG2 alone.}\label{tab:growth}
+\begin{tabular}{@{}lrrlrr@{}}\toprule
+Tracer &$z_{\rm eff}$ &$f\sigma_{s8}$ &Tracer &$z_{\rm eff}$ &$f\sigma_{s8}$\\\midrule
+BGS &0.295&$0.377174\pm0.0941$& LRG3 &0.919&$0.422164\pm0.0473$\\
+LRG1&0.510&$0.513635\pm0.0643$& ELG2 &1.317&$0.376715\pm0.0374$\\
+LRG2&0.706&$0.483623\pm0.0530$& QSO &1.491&$0.434858\pm0.0445$\\\bottomrule
+\end{tabular}
+\end{table}
+
+The constant DGP-index trajectory passes the LRG2 velocity screen at this normalisation; a low $\sigma_8=0.4$ control fails. This use of an index on a fixed background is not a complete braneworld cosmology. The associated shear test lacks a Weyl-potential response $\Sigma(k,a)$, a nonlinear power prediction and survey windows. A model with scale-dependent forces also cannot inherit the constant scalar-index reduction. At the reference point $S_8=0.815$ lies in the KiDS-Legacy interval $[0.794,0.831]$. The separate Planck primary, DES Y6 and joint CMB lensing plus DESI screens use $0.834\pm0.016$, $0.789\pm0.012$ and $0.828\pm0.012$ \citep{Wright2025,Planck2020,DES2026_Y6,Qu2026_Joint}. Combining overlapping Planck products, DES generations or DR1 growth and tagged DR2 geometry is refused without their dependence model.
+
+Other apparent absolute scales have comparable restrictions (\rec{independent_probes}). A strong-lens time delay carries a mass-sheet degeneracy; lens reductions conditioned on supernova shape cannot then be combined independently with the same shape catalogue \citep{Birrer2020,TDCOSMO2025,TDCOSMO2026}. The declared MCP maser and TRGB--SBF summaries share NGC~4258 \citep{Pesce2020}. The FRB dispersion-measure reduction carries a cosmological baryon prior, and its alternative prior choices trace to Planck or DESI--BBN inputs \citep{Xu2025}. Independence is a property of the inputs to a particular reduction, even when its signal arises in a different physical phenomenon.
+
+\section{Inhomogeneous cosmologies}\label{s:inhom}
+\subsection{The Timescape wall clock}
+In the late-time Timescape dust tracker the observer's proper time $\tau$ differs from the volume-average time $t$. Write $F=f_v(t_0)$, $x=(t/t_0)^{1/3}$ and $H_0$ for the present dressed expansion rate. The solution and its lapse can be expressed as \citep{Wiltshire2009,Heinesen2019}
+\begin{align}
+ S(x)&=1-F+Fx^3,\qquad f(x)=Fx^3/S(x),\qquad N(f)=4f^2+f+4,\\
+ \bar\gamma&=dt/d\tau=1+f/2,\qquad H(t)=N(f)/(6t),\\
+ t_0&=N(F)/(6H_0),\quad b=\frac{2(1-F)t_0}{3F},\quad
+ \tau_0=\frac{2t_0+b\ln(1+t_0/b)}{3},\\
+ 1+z(x)&=\frac{2(1-F)+3Fx^3}{(2+F)x^2 S(x)^{4/3}},\qquad
+ \frac{d_A(x)}{ct_0}=x^2\int_x^1\frac{6\,du}{2+f(u)} .
+ \label{eq:tracker}
+\end{align}
+Here $b$ is the tracker time constant, distinct from the baryon density in Section~\ref{s:early}. Two printed tracker discrepancies affect direct implementations. The prose following Eq.~B5 of \citet{Wiltshire2009} misses the factor of two in $b/t_0$; setting $f_v(t_0)=F$ in $f_v(t)=2t/(2t+3b)$ fixes it. The Fig.~1 footnote of \citet{Duley2013} (arXiv version) has $4F$ as the linear term in the dressed-rate numerator, where differentiating the tracker gives $F$. A related time-derivative discrepancy occurs in their Eq.~24: differentiating $a=\bar a/\bar\gamma$ with $d/d\tau=\bar\gamma\,d/dt$ yields $H=\bar\gamma\bar H-\dot{\bar\gamma}$, with no extra inverse lapse multiplying $\dot{\bar\gamma}$.
+
+The angular integral and the closed primitive in Wiltshire's Eq.~41 independently give $0.29302<d_A/(ct_0)<0.29303$ at $(x,F)=(0.8,0.695)$. At the Duley nominal point $(F,\Hnum)=(0.695,61.7)$ the volume age is between 17.50 and 17.51 Gyr, and wall proper time between 14.20 and 14.21 Gyr. Stellar clocks in walls must be compared with the latter. At $F=0.737$, raising $\Hnum$ to 73.04 gives $12.29<\tau_0/\mathrm{Gyr}<12.30$. The entire $F\in[0.65,0.80]$ box fails $\tau_0\ge13.3$ Gyr at that rate, certified on adjacent intervals cut at 0.70, 0.74 and 0.77 (\rec{timescape}). The floor comes from a stellar age selection \citep{Cimatti2023}; its use fixes the age scale and even allows zero formation delay. The synthetic Gaussian clock in the module tests the comparison procedure separately. The floor has no assigned Gaussian error.
+
+The tracker predicts at emission coordinate $x$. A general test on redshift-indexed rows requires a certified inversion of Eq.~\eqref{eq:tracker}; furthermore, the published FLRW BAO template needs a non-FLRW transfer. The direct DR2 comparison is \texttt{Blocked(IncompatibleConditioning)}. A radiation-era solution matched to the same late geometry is also needed to interpret last scattering and drag. Supernova selection and observer calibration matter in comparing the tracker with actual Hubble diagrams \citep{Lane2025,Camilleri2024_Timescape}. The wall-age result excludes a specific high-rate region under a stellar-age premise.
+
+\subsection{A sharp local void and the velocity field}
+The KBC observation concerns a local $K$-band luminosity-density deficit \citep{Keenan2013}. Translating it into an enclosed matter contrast $\bar\delta$ and an expansion perturbation requires a dynamical model. For a centred GR linear monopole with growth rate $f_g$,
+\begin{equation}
+ v_r=-H_{\rm bg}\,r f_g\bar\delta/3,\qquad
+ H_{\rm app}/H_{\rm bg}=1-f_g\bar\delta/3 .
+\end{equation}
+At $f_g=0.53$, raising $\Hnum$ from 67.4 to 73.04 requires $\bar\delta=-8460/17861\simeq-0.4737$. This extrapolates the linear response to a large contrast. In the limiting case of a sharp step at $z=0.07$ the predicted SN intercept change is $\log_{10}(73.04/67.4)\simeq0.03490$. The observed two-bin intercept difference is $0.0006\pm0.0036$ \citep[Table~1]{Kenworthy2019}. The zero-step score is exactly $1/36$; the tuned step gives $\chi^2\simeq90.78$ against a budget of 9 (\rec{local_void}). Neither the linear relation nor the top-hat split supplies the light cone of a smooth compensated $\Lambda$LTB solution.
+
+HBK20 is a different enhanced-gravity outflow hypothesis \citep{Haslbauer2020,Mazurenko2025}. A centred radial ray uses $1+z=a_{\rm emit}^{-1}[(1+\beta)/(1-\beta)]^{1/2}e^\phi$, where $\beta$ is the internal velocity divided by $c$ and $\phi$ the dimensionless potential integral. Its comoving limit is verified; a redshift formula alone supplies no catalogue-weighted step, clock history or early ruler. In the explicit five-obligation low-redshift audit, the HBK candidate leaves five uncovered (two blocked, three open). A radial monopole and a bulk-flow vector probe different angular projections, yielding \texttt{MissingBridge}. Cosmicflows-4 field and bulk reconstructions share the catalogue \citep{Stiskalek2025}; multiplying them as separate factors yields \texttt{UnknownDatasetDependence}. A comparison with galaxy distances and velocities requires the survey selection and observer location.
+
+\section{Open empirical work and reproducibility}\label{s:gaps}
+The archive fixes the inputs for the questions above. Several physically important questions still require new data reductions or new numerical capabilities.
+
+\begin{itemize}
+\item \emph{Survey transfer.} A CPL comparison for Claim~4 requires the 1,820-object DES-Dovekie vector, identifiers, DES/legacy membership, redshift and quality cuts, and precision on exactly the retained objects. For precision $P$ split into retained $r$ and dropped $d$, marginalisation gives $P_{rr}-P_{rd}P_{dd}^{-1}P_{dr}$. Taking $P_{rr}$ alone conditions on the dropped residuals. A survey-split projection must retain sensitivity to the legacy offset and quantify information lost relative to the object likelihood. A development extractor exists; these 35 receipts do not certify that experiment.
+\item \emph{Ladder covariance.} Native FITS ingestion and validated generalised least squares (GLS) would extend the R22 certificate back to the released design. H0DN needs a certified range projection of its $255\times255$ covariance, a stated treatment of the nonzero null contrasts and matched release replay across the V00--V99 variants. Current work on projected inputs is distinct from certification of the raw fit. Shared-exposure covariance, host-dependent stellar responses and an independent JWST holdout remain necessary for a predictive local-ladder test.
+\item \emph{Early and non-FLRW physics.} A versioned Boltzmann and recombination likelihood (the planned K5 backend) must score the damping tail for changing radiation or electron mass and for extended recombination histories. Timescape requires a certified bracketed root for $x(z)$, a survey-specific non-FLRW BAO map and radiation-era matching. A nonlinear $\Lambda$LTB ray and the HBK trajectory need separate implementations; neither can be tested against a CF4 field likelihood until its observational window is specified.
+\item \emph{Perturbations and clocks.} A velocity-growth index does not specify the Weyl potential. Scale-dependent response, nonlinear evolution and shear kernels are necessary for a modified-gravity lensing prediction. Stellar or galaxy clock ages must also be reevaluated if the candidate changes stellar evolution.
+\item \emph{Certification cost.} The recorded T1 coupled ladder and multi-observable CPL evaluations took roughly 181 and 250 s under load, respectively, against a roadmap T1 target of at most 10 s. Those are workload-specific timings. Repeated quadratures on the same boxes motivate caching and parallel evaluation. Accurate conditional results at a few points do not by themselves give an exhaustive profile or a validated optimum.
+\end{itemize}
+
+The reference executable is Plumb 0.0.0, Wave~1 revision \texttt{09abc8b}. Its SHA-256, split here at the line break, is
+\begin{center}\small\ttfamily
+b787322b6159eb8476e56fd9e2e0bf79\\[-1pt]
+b5ccd25761bcfdcf4fb02f6e57297ff7
+\end{center}
+Use the matching 38-module snapshot, its data and its \texttt{plumb.lock}. In a checkout containing only that snapshot, with the verified executable on the search path, run
+\begin{verbatim}
+sha256sum "$(command -v plumb)"
+plumb fmt --check ladder/*.plumb ladder/candidates/*.plumb
+plumb lock --check .
+TMPDIR=/tmp plumb validate .
+python scripts/verify_receipts.py --plumb "$(command -v plumb)"
+\end{verbatim}
+The replay compares the semantic hash, findings, coverage and expectations to the golden JSON. The optional HBK count is obtained with \texttt{plumb audit} on \path{ladder/candidates/cand_local_void.plumb} using \texttt{--theory cand\_hbk\_outflow --scope void.low\_z\_step}. Upstream releases may be fetched and reprojected into a separate output directory:
+\begin{verbatim}
+python scripts/fetch_upstream.py .cache/upstream
+python scripts/project_r22.py .cache/upstream .cache/reprojected
+python scripts/fetch_observables.py --cache .cache/observables \
+    --output .cache/reprojected_obs
+\end{verbatim}
+The R22 extractor checks FITS digests and the QR/SVD agreement before rounding the two-coordinate factor. The observables extractor constructs the Union3 and chronometer blocks. Comparing the emitted numerical artifacts with their pinned bytes tests this reduction step independently of the downstream likelihood check.
+
+\clearpage
+\section{Summary and outlook}
+The coupled result identifies the particular measurements that make the common-scale problem unavoidable in the standard box. The contrast of the R22 coordinates bounds the rate from below without reference to $M_B$. The early density and angle ellipsoid bounds it from above through two different integrals of the same expansion history. The candidate tests identify what a proposed escape then has to predict (Table~\ref{tab:summary}).
+
+\begin{table}[!ht]\centering\small
+\caption{Reach of the archived model tests. A surviving point is a feasible witness on the listed observations.}\label{tab:summary}
+\begin{tabular}{@{}L{.23\linewidth}L{.36\linewidth}L{.35\linewidth}@{}}\toprule
+Model or change & Tested result & Remaining condition or observation\\\midrule
+Flat \lcdm{} & T0 quartet fails at 9. T1 standard box fails R22 plus acoustic constraints. & Standard epoch bounds and two compressed likelihoods; early-only scale passes with $M_B$.\\
+Free ruler; extra radiation & Free scale admits geometric shifts. High excess fails helium or the separate free-$N_{\rm eff}$ screen. & Perturbed spectra, BBN and calibrated epoch response.\\
+Varying $m_e$; ModRec; clumping & A curved mass trajectory passes BAO at a point; a flat point fails. ACT marginal controls disfavor the specified local rate. & Model-specific early likelihood and damping tail.\\
+Flat CPL; survey offset & One witness fits shape, BAO and clocks; Union3 has no DES/legacy response. & Object-level survey calibration and its effect on CPL.\\
+Screened stellar force & Uniform host cell constrained to $x\lesssim0.0384$ with screened anchor. & Screening map, independent photometry and holdout.\\
+Photon loss & Negative Dovekie tilt conflicts with attenuation at $Q\le1$; transparent geometry passes Union3 plus BAO. & Expansion, standardisation and ruler calibration.\\
+Growth-index changes & Reference GR velocities pass; DGP-index LRG2 witness passes. & Scale-dependent velocities and Weyl/shear response.\\
+Timescape & High-rate tracker box falls below the stellar floor; nominal wall age is compatible with it. & Redshift inversion, radiation era and BAO transfer.\\
+GR void; HBK outflow & Tuned sharp GR step fails. HBK low-redshift audit remains uncovered. & Nonlinear rays, clock history and galaxy velocity likelihood.\\\bottomrule
+\end{tabular}
+\end{table}
+
+Two local results illustrate why recovering intermediate quantities matters. Increasing the geometric anchor error tenfold leaves a host difference exactly invariant. Conversely, a nonzero four-row contrast in the H0DN release has zero weight in its published fit. The first cancellation preserves information about relative stellar calibration. The second specifies information discarded by a reduction. Both can be checked before assigning physical significance to a change in $H_0$. The next empirical test is whether a proposed change predicts data withheld from the calibrations used to choose it.
+
+\clearpage
+\bibliographystyle{plainnat}
+\compactbylines
+\bibliography{references}
+\end{document}
