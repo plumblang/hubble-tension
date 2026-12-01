@@ -1,0 +1,169 @@
+-- Rubin et al., Eq. 22, UNITY1.5 smooth distance-modulus spline.
+import ladder.backgrounds
+import ladder.cosmic_age
+import ladder.cosmic_chronometers
+
+role sn.union3_modulus: mag
+
+role sn.des_legacy_step: mag
+
+role sn.legacy_absolute_magnitude: mag
+
+assumption calibration.unity15: CalibrationAndInstrument "Union3 UNITY1.5 selection and standardisation for smooth distance histories"
+
+assumption regime.najera_cosmography: RegimeApproximation "Najera v2 Table 3 cosmographic extrapolation with the adopted ruler prior"
+
+assumption calibration.najera_split: CalibrationAndInstrument "Najera v2 Eq. 19 DES versus legacy selection and sign convention"
+
+artifact union3_axes: Axes
+  from "data/union3_axes.json"
+  rows 22
+
+artifact union3_values: Table
+  from "data/union3_means.json"
+  axes union3_axes
+  rows 22
+
+artifact union3_cov: Matrix
+  from "data/union3_cov.json"
+  axes union3_axes
+
+inference union3_shape: Vector[union3_axes, mag] {
+  value union3_values["value"]
+  noise gaussian(cov = union3_cov) assuming stat.gaussian_compressed
+  conditioned on unity15_spline requires calibration.unity15
+}
+
+def obs_cpl_e(z, om, w, v) = sqrt(om * (1 + z)^3 + (1 - om) * (1 + z)^(3 * (1 + w + v)) * exp(-3 * v * z / (1 + z)))
+
+def obs_chi(z, om, w, v) = integral(u in range(0, z), 1 / obs_cpl_e(u, om, w, v))
+
+def obs_mu(distance: Mpc, intercept: mag): mag = intercept + 5 mag * log10(distance / 10 pc)
+
+theory union3_cpl extends late_w0wa_only {
+  delta_M_B: mag
+  def dl_shape(z): Mpc = c / H0 * (1 + z) * obs_chi(z, Omega_m, w0, wa)
+  predict sn.union3_modulus(z) = obs_mu(dl_shape(z), delta_M_B)
+    assuming calibration.unity15
+}
+
+-- For any fixed dimensionless shape L(z)=H0*DL/c, including flat CPL.
+theory shape_scale {
+  H0: km/s/Mpc
+  delta_M_B: mag
+  predict sn.union3_modulus(L) = obs_mu(c * L / H0, delta_M_B)
+}
+
+claim union3_scale_degeneracy: forall s in (0, inf), invariant shape_scale.sn.union3_modulus under (delta_M_B, H0) -> (delta_M_B + 5 mag * log10(s), s * H0)
+  expect conditional_result
+  by exact_scaling
+
+rule des_to_legacy: (sn.m_b_des_dovekie, sn.des_legacy_step) -> sn.legacy_absolute_magnitude
+  requires calibration.najera_split
+  = m_b_des_dovekie + des_legacy_step
+
+-- Alternative marginal posteriors, Najera et al. v2 Table 3, rd=147.05 +- 0.30 Mpc.
+inference legacy_step_flat: sn.des_legacy_step = 0.038 +- 0.013 mag {
+  assuming stat.gaussian_compressed
+  derived from dovekie_shape_sample, desi_dr2_bao, benchmark.dovekie_standard_ruler
+  conditioned on najera_flat_fit requires regime.flat_lcdm_background, calibration.najera_split
+}
+
+inference legacy_step_cosmographic: sn.des_legacy_step = 0.065 +- 0.039 mag {
+  assuming stat.gaussian_compressed
+  derived from dovekie_shape_sample, desi_dr2_bao, benchmark.dovekie_standard_ruler
+  conditioned on najera_kinematic_fit requires regime.najera_cosmography, calibration.najera_split
+}
+
+compare union3_smooth_reference: union3_shape ~ union3_cpl
+  at H0 = 69.03 km/s/Mpc, Omega_m = 0.2975, w0 = -1, wa = 0, delta_M_B = -0.109 mag
+  accept chi2 <= 35
+  expect compared
+  by gaussian_ldlt
+
+theory union3_eds extends union3_cpl {
+  Omega_m in [1, 1]
+}
+
+compare union3_wrong_shape: union3_shape ~ union3_eds
+  at H0 = 69.03 km/s/Mpc, Omega_m = 1, w0 = -1, wa = 0, delta_M_B = -0.00812 mag
+  accept chi2 <= 35
+  expect conflict declared_budget_exceeded
+  by gaussian_ldlt
+
+compare union3_requires_standardisation: union3_shape ~ shape_scale
+  accept chi2 <= 35
+  expect blocked incompatible_conditioning from calibration.unity15
+  by gaussian_ldlt
+
+-- Audited together at one point. The legacy transfer column is absent from
+-- the released UNITY compression. A Dovekie object-level refit is required.
+scope hubble.cpl_observables {
+  check union_shape: union3_shape accept chi2 <= 35
+  check bao: desi_dr2_bao accept chi2 <= 25
+  check clock_rates: cc15_correlated accept chi2 <= 25
+  check cluster_age: valcin26 accept chi2 <= 9
+  -- hubble.resolution_audit obligations, with their original budgets.
+  check sn_intercept: r22_intercept accept chi2 <= 9
+  check ruler: planck_2018_rd accept chi2 <= 9
+  check bao_product: desi_hrd accept chi2 <= 9
+  open cpl_damping_tail "CMB damping tail with a versioned Boltzmann backend"
+  open cpl_jwst_holdout "Independent JWST CCHP host holdout"
+  open legacy_response "Matched DES and legacy rows, survey transfer column, selection and covariance"
+}
+
+-- x=sqrt(a), valid for this dust+CPL high-redshift continuation with w0+wa<0.
+def cpl_age_kernel(x, om, w, v) = 2 * x^2 / sqrt(om + (1 - om) * x^(-6 * (w + v)) * exp(3 * v * (x^2 - 1)))
+
+def cpl_clock_age(h: km/s/Mpc, om, w, v): Gyr = integral(x in range(0, 1), cpl_age_kernel(x, om, w, v)) / h
+
+theory cpl_common_transfer extends union3_cpl {
+  w0 in [-1, -0.75]
+  wa in [-1, 0]
+  delay in [0.2, 0.4] Gyr
+  def legacy_step: mag = 0 mag
+  predict sn.des_legacy_step = legacy_step
+    assuming calibration.najera_split
+  predict cc.bc03_rate(z) = H0 * obs_cpl_e(z, Omega_m, w0, wa)
+    assuming calibration.cc_bc03, regime.stellar_clock
+  predict age.globular_cluster = cpl_clock_age(H0, Omega_m, w0, wa) - delay
+    assuming calibration.cluster_clock
+  predict cpl_ratios assuming ontology.cold_dark_matter, regime.template_near_fiducial {
+    bao.d_m_over_r_d(z) = c * obs_chi(z, Omega_m, w0, wa) / (H0 * r_d)
+    bao.d_h_over_r_d(z) = c / (H0 * obs_cpl_e(z, Omega_m, w0, wa) * r_d)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
+  }
+}
+
+theory cpl_free_transfer extends cpl_common_transfer {
+  delta_M_xcal in [-1, 1] mag
+  def legacy_step: mag = delta_M_xcal
+}
+
+-- Conditional joint test: CC galaxy ageing and cluster CMD systematics use
+-- separate release treatments; no cross-clock calibration covariance is supplied.
+compare cpl_common_geometry: union3_shape, desi_dr2_bao, cc15_correlated, valcin26 ~ cpl_common_transfer
+  at H0 = 69.03 km/s/Mpc, r_d = 147.09 Mpc, Omega_m = 0.2975, w0 = -0.875, wa = -0.625, delta_M_B = -0.109 mag, delay = 0.2 Gyr
+  accept union3_shape.chi2 <= 35
+  accept desi_dr2_bao.chi2 <= 25
+  accept cc15_correlated.chi2 <= 25
+  accept valcin26.chi2 <= 9
+  accept chi2 <= 94
+  expect compared
+  by consistency_graph
+
+compare cpl_xcal_geometry: union3_shape, desi_dr2_bao, cc15_correlated, valcin26 ~ cpl_free_transfer
+  at H0 = 69.03 km/s/Mpc, r_d = 147.09 Mpc, Omega_m = 0.2975, w0 = -0.875, wa = -0.625, delta_M_B = -0.109 mag, delay = 0.2 Gyr, delta_M_xcal = 0.038 mag
+  accept union3_shape.chi2 <= 35
+  accept desi_dr2_bao.chi2 <= 25
+  accept cc15_correlated.chi2 <= 25
+  accept valcin26.chi2 <= 9
+  accept chi2 <= 94
+  expect compared
+  by consistency_graph
+
+-- Table 3's flat-background marginal cannot calibrate a CPL Dovekie refit.
+compare cpl_legacy_summary_domain: legacy_step_flat ~ cpl_free_transfer
+  accept chi2 <= 9
+  expect blocked incompatible_conditioning
+  by gaussian_ldlt

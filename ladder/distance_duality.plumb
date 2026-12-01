@@ -1,0 +1,96 @@
+-- Etherington reciprocity with conserved photons, and an explicit power-law departure.
+import ladder.sn_shape_xcal
+
+role propagation.tilt
+
+def distance_eta(dl: Mpc, da: Mpc, z) = dl / ((1 + z)^2 * da)
+
+def tilt_eta(z, epsilon) = (1 + z)^epsilon
+
+def loss_eta(tau) = exp(tau / 2)
+
+def loss_magnitude(tau): mag = 2.5 mag * tau / ln(10)
+
+claim metric_transparent: forall z in [0, 3], tilt_eta(z, 0) == 1
+  expect conditional_result
+  by exact_symbolic
+
+-- Starting at eta(0)=1, the strictly positive derivative certifies strict dimming
+-- for every positive optical depth up to 2, including arbitrarily small depths.
+claim loss_at_zero: loss_eta(0) == 1
+  expect conditional_result
+  by interval_enclosure
+
+claim photon_loss_dims: forall tau in [0, 2], 0 < deriv(tau, loss_eta(tau))
+  expect conditional_result
+  by interval_enclosure
+
+-- s is the square root of the surviving flux fraction. This parameterisation
+-- covers all finite positive optical depths, s=exp(-tau/2).
+claim all_attenuation_increases_distance: forall s in (0, 1), 1 < 1 / s
+  expect conditional_result
+  by exact_symbolic
+
+-- epsilon = tau / (2 ln(1+z)); certify its positive coefficient across the knots.
+claim positive_tilt_response: forall z in [0.05, 2.27], 0 < 1 / (2 * ln(1 + z))
+  expect conditional_result
+  by interval_enclosure
+
+theory duality_background extends union3_cpl {
+  epsilon in [-0.2, 0.2]
+  def dm_dual(z): Mpc = c / H0 * obs_chi(z, Omega_m, w0, wa)
+  def da_dual(z): Mpc = dm_dual(z) / (1 + z)
+  def dl_dual(z): Mpc = (1 + z)^2 * da_dual(z) * tilt_eta(z, epsilon)
+  predict sn.union3_modulus(z) = obs_mu(dl_dual(z), delta_M_B)
+    assuming calibration.unity15
+  predict geometry_ratios assuming regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = dm_dual(z) / r_d
+    bao.d_h_over_r_d(z) = c / (H0 * obs_cpl_e(z, Omega_m, w0, wa) * r_d)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
+  }
+}
+
+theory duality_flat extends duality_background {
+  w0 in [-1, -1]
+  wa in [0, 0]
+  predict propagation.tilt = epsilon
+    assuming regime.flat_lcdm_background, calibration.unity15, ontology.cold_dark_matter, regime.template_near_fiducial
+}
+
+-- Artola v2 Sec III: the -0.029 +- 0.015 marginal uses Dovekie, not Union3.
+inference artola_dovekie_tilt: propagation.tilt = -0.029 +- 0.015 {
+  assuming stat.gaussian_compressed
+  derived from dovekie_shape_sample, desi_dr2_bao
+  conditioned on flat_duality_fit requires regime.flat_lcdm_background
+}
+
+inference artola_union3_tilt: propagation.tilt = -0.048 +- 0.023 {
+  assuming stat.gaussian_compressed
+  derived from union3_shape, desi_dr2_bao
+  conditioned on flat_duality_fit requires regime.flat_lcdm_background
+}
+
+compare transparent_union3_bao: union3_shape, desi_dr2_bao ~ duality_background
+  at H0 = 69.03 km/s/Mpc, Omega_m = 0.2975, w0 = -1, wa = 0, delta_M_B = -0.109 mag, r_d = 147.09 Mpc, epsilon = 0
+  accept union3_shape.chi2 <= 35
+  accept desi_dr2_bao.chi2 <= 25
+  accept chi2 <= 60
+  expect compared
+  by consistency_graph
+
+-- Along tau(z)=2*epsilon*ln(1+z), non-negative epsilon permits only attenuation.
+theory flat_attenuation {
+  epsilon in [0, 0.2]
+  predict propagation.tilt = epsilon
+    assuming regime.flat_lcdm_background, ontology.cold_dark_matter, regime.template_near_fiducial
+}
+
+compare attenuation_one_sigma: artola_dovekie_tilt ~ flat_attenuation
+  accept chi2 <= 1
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare tilt_reuses_data: artola_union3_tilt, union3_shape, desi_dr2_bao ~ duality_flat
+  accept chi2 <= 60
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
