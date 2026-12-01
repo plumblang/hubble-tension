@@ -1,0 +1,28 @@
+-- Canonical calibrations common to more than one rung.
+import std.astronomy.sne_ia
+import std.cosmology.cmb_bao
+
+roles hubble {
+  provenance "Shared observations in alternative published fits"
+}
+
+assumptions StatisticalModel {
+  stat.local_summary "Gaussian approximation to published ladder marginal"
+}
+
+-- arXiv:2112.04510 Table 7. The disk uncertainty already enters published H0 fits.
+nuisance mu_anchor_n4258: mag ~ gaussian(sigma = 0.032 mag) assuming calibration.ngc4258_maser_disk
+
+-- arXiv:1710.11129 Eqs. 13–14. Half-range about the midpoint, not about either fit.
+bounded bbn_nuclear_rates: abs(delta) <= 0.000345 assuming stat.box_bound_modeling
+
+-- arXiv:2001.09213 Table 2. Conservative symmetric hull about 73.9.
+bounded pv_flow_model_sys: abs(delta) <= 3 km/s/Mpc assuming stat.box_bound_modeling
+
+-- arXiv:2112.04510 §5.2 and arXiv:2506.03023. Shared low-z SN photometry.
+inference pantheon_shape_sample: hubble.provenance {
+}
+
+-- arXiv:2610.14881 and arXiv:2610.23657. DES-Dovekie shape sample.
+inference dovekie_shape_sample: hubble.provenance {
+}
