@@ -44,3 +44,23 @@ compare eh_epoch_in_camb_convention: planck_2018_rd ~ drag_epoch_check
   accept chi2 <= 25
   expect conflict declared_budget_exceeded
   by gaussian_ldlt
+
+claim supplied_camb_epoch_lower: 147.1 Mpc < fiducial_drag(1059.94)
+  assuming regime.radiation_matter_drag
+  expect conditional_result
+  by interval_enclosure
+
+claim supplied_camb_epoch_upper: fiducial_drag(1059.94) < 147.12 Mpc
+  assuming regime.radiation_matter_drag
+  expect conditional_result
+  by interval_enclosure
+
+claim supplied_eh_epoch_lower: 150.75 Mpc < fiducial_drag(1020.7)
+  assuming regime.radiation_matter_drag
+  expect conditional_result
+  by interval_enclosure
+
+claim supplied_eh_epoch_upper: fiducial_drag(1020.7) < 150.77 Mpc
+  assuming regime.radiation_matter_drag
+  expect conditional_result
+  by interval_enclosure

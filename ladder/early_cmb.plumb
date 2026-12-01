@@ -54,3 +54,13 @@ compare displaced_acoustic_angle: early_cmb_gaussian ~ early_cmb_coordinates
   accept chi2 <= 9
   expect conflict declared_budget_exceeded
   by gaussian_ldlt
+
+compare cmb_posterior_and_compression: early_cmb_gaussian, planck_2018_h0 ~ early_cmb_joint_guard
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
+
+theory early_cmb_joint_guard extends early_cmb_coordinates {
+  H0: km/s/Mpc
+  predict cosmo.hubble_constant = H0
+}
