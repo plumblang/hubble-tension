@@ -15,7 +15,11 @@ FITS = "_shoes_ceph_topantheonwt6.0_112221.fits"
 RAW = "https://raw.githubusercontent.com/"
 MEDIA = "https://media.githubusercontent.com/media/"
 
+DESI_ARCHIVE = "https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/"
+CMB_FIT = "cobaya/base/desi-bao-all_CMB-compressed-theta-ombh2-ombch2/chain.updated.yaml"
+
 FILES = [
+    (DESI_ARCHIVE, CMB_FIT, "352f7883858651d1cfa9841f95f253560e437849a25c7372da5fb2758b42a19a"),
     (RAW, BAO + "desi_gaussian_bao_ALL_GCcomb_mean.txt", "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"),
     (RAW, BAO + "desi_gaussian_bao_ALL_GCcomb_cov.txt", "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"),
     (RAW, SHOES + "SH0ES_Data/ally" + FITS, "10bb034ca3fff53f6625c9fe47ebd054b37ef45d1140af1c766831cfa6871433"),
