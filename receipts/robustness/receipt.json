@@ -1,0 +1,569 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-a96284096ffe",
+    "timestamp_utc": "unix:1796150990",
+    "plumb_version": "0.0.0",
+    "target": "ladder/robustness.plumb",
+    "std_lock_sha256": "55d3ee5f810cd3cf1b50c45aadaf0cf007b827be9974f170f2e5c3169996c1d2",
+    "inputs_sha256": "a5aaba911c38b05fa734a211c8eb5c21d009e134ecad40ad85128be398fa0a22",
+    "ir_sha256": "a96284096ffe6bf348569e2036608882e4e7a55b8cbde8b4cc3cc0e5d79ed3f2",
+    "body_sha256": "f832d60674d56665b076f90ef2381c818fcc70eb579353738f4ea552539c44da",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "a96284096ffe6bf348569e2036608882e4e7a55b8cbde8b4cc3cc0e5d79ed3f2",
+    "coverage": {
+      "total_obligations": 5,
+      "counts": {
+        "blocked": 1,
+        "compared": 1,
+        "conditional_result": 1,
+        "conflict": 2
+      },
+      "first_blocked": "shoes_cchp_overlap"
+    },
+    "findings": {
+      "cchp_at_central_rate": {
+        "obligation_id": "cchp_at_central_rate",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "cchp_trgb_model(calibration.cchp_trgb)",
+              "observation_sha256": "inline:cchp_trgb",
+              "prediction_sha256": "bridge:box_rate.cosmo.hubble_constant",
+              "axis_sha256": "",
+              "value": "[0, 41209/14884]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cchp_trgb": {
+              "id": "calibration.cchp_trgb",
+              "kind": "calibration_and_instrument",
+              "statement": "NGC 4258 tip calibration and CSP photometry",
+              "introduced_by": "cchp_trgb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "ontology.standard_radiation_content": {
+              "id": "ontology.standard_radiation_content",
+              "kind": "physical_ontology",
+              "statement": "Standard relic radiation in the release cosmology",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "regime.low_z_cosmography": {
+              "id": "regime.low_z_cosmography",
+              "kind": "regime_approximation",
+              "statement": "Low-redshift Hubble-flow expansion",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.local_summary": {
+              "id": "stat.local_summary",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to published ladder marginal",
+              "introduced_by": "cchp_trgb"
+            }
+          }
+        },
+        "active_biases": [
+          "cchp_trgb.noise",
+          "cchp_trgb.cchp_calibration",
+          "cchp_trgb.cchp_sn"
+        ],
+        "checker_id": "bounded_gaussian",
+        "bridge_id": "box_rate.cosmo.hubble_constant",
+        "measures": {
+          "chi2.hi": "41209/14884",
+          "chi2.lo": "0",
+          "predicted": "7039/100",
+          "residual": "0"
+        }
+      },
+      "cchp_far_corner_exceeds_naive_budget": {
+        "obligation_id": "cchp_far_corner_exceeds_naive_budget",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the exact rational comparisons hold on the declared inputs"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the exact rational comparisons hold on the declared inputs"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "exact_rational",
+        "measures": {
+          "value": "263169/10000"
+        }
+      },
+      "h0dn_cmb_through_covariance_box": {
+        "obligation_id": "h0dn_cmb_through_covariance_box",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [h0dn_covariance_sensitivity,cmb_spa_h0dn]; joint chi2 >= 380689/7786"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.supplied_ruler": {
+              "id": "calibration.supplied_ruler",
+              "kind": "calibration_and_instrument",
+              "statement": "r_d treated as a supplied comoving sound-horizon ruler.",
+              "introduced_by": "h0dn_reference"
+            },
+            "h0dn_cmb_through_covariance_box::box.H0": {
+              "id": "h0dn_cmb_through_covariance_box::box.H0",
+              "kind": "mathematical_premise",
+              "statement": "H0 in [60 km/s/Mpc, 80 km/s/Mpc]",
+              "introduced_by": "h0dn_cmb_through_covariance_box"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "cmb_spa"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "cmb_spa"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "summary_lcdm.cosmo.hubble_constant"
+            },
+            "ontology.standard_radiation_content": {
+              "id": "ontology.standard_radiation_content",
+              "kind": "physical_ontology",
+              "statement": "Standard relic radiation in the release cosmology",
+              "introduced_by": "cmb_spa"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "cmb_spa"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "h0dn_reference"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "lmc_deb"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "cmb_spa_h0dn"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "lmc_deb"
+            },
+            "stat.h0dn_gls": {
+              "id": "stat.h0dn_gls",
+              "kind": "statistical_model",
+              "statement": "Distance network covariance weighted magnitude fit",
+              "introduced_by": "h0dn_v00"
+            },
+            "stat.local_summary": {
+              "id": "stat.local_summary",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to published ladder marginal",
+              "introduced_by": "h0dn_v00"
+            }
+          }
+        },
+        "active_biases": [
+          "h0dn_covariance_sensitivity.flow_covariance_choice",
+          "cmb_spa_h0dn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "summary_lcdm.cosmo.hubble_constant",
+        "measures": {
+          "at.H0.hi": "18889465931478580854784/7285850193888550575023868015546834140625",
+          "at.H0.lo": "590295810358705651712/303577091412022940625994895095295390625",
+          "at.H0.unit": "SI",
+          "chi2_min.lo": "380689/7786",
+          "conflict_core": "h0dn_covariance_sensitivity,cmb_spa_h0dn",
+          "conflict_core.assumptions": "calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,calibration.supplied_ruler,h0dn_cmb_through_covariance_box::box.H0,ontology.cold_dark_matter,ontology.standard_bbn_recombination,ontology.standard_neutrinos_neff3046,ontology.standard_radiation_content,regime.flat_lcdm_background,regime.template_near_fiducial,stat.box_bound_modeling,stat.gaussian_compressed,stat.gaussian_geometric,stat.h0dn_gls,stat.local_summary",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "2",
+          "core.chi2_min.lo": "380689/7786"
+        }
+      },
+      "r22_cmb_through_reddening_box": {
+        "obligation_id": "r22_cmb_through_reddening_box",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [r22_reddening_box,cmb_spa]; joint chi2 >= 254016/11645"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cchp_trgb": {
+              "id": "calibration.cchp_trgb",
+              "kind": "calibration_and_instrument",
+              "statement": "NGC 4258 tip calibration and CSP photometry",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "shoes_2022_joint_fit"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "shoes_2022_mb0"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "cmb_spa"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "cmb_spa"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "ontology.standard_radiation_content": {
+              "id": "ontology.standard_radiation_content",
+              "kind": "physical_ontology",
+              "statement": "Standard relic radiation in the release cosmology",
+              "introduced_by": "cmb_spa"
+            },
+            "r22_cmb_through_reddening_box::box.H0": {
+              "id": "r22_cmb_through_reddening_box::box.H0",
+              "kind": "mathematical_premise",
+              "statement": "H0 in [60 km/s/Mpc, 80 km/s/Mpc]",
+              "introduced_by": "box_rate"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "cmb_spa"
+            },
+            "regime.low_z_cosmography": {
+              "id": "regime.low_z_cosmography",
+              "kind": "regime_approximation",
+              "statement": "Low-redshift Hubble-flow expansion",
+              "introduced_by": "shoes_hubble_flow_aB"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "cmb_spa"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_shoes": {
+              "id": "stat.gaussian_shoes",
+              "kind": "statistical_model",
+              "statement": "Marginalized Gaussian uncertainty from the SH0ES 2022 baseline fit.",
+              "introduced_by": "shoes_2022_h0"
+            }
+          }
+        },
+        "active_biases": [
+          "r22_reddening_box.reddening_choice",
+          "cmb_spa.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "box_rate.cosmo.hubble_constant",
+        "measures": {
+          "at.H0.hi": "18889465931478580854784/7285850193888550575023868015546834140625",
+          "at.H0.lo": "590295810358705651712/303577091412022940625994895095295390625",
+          "at.H0.unit": "SI",
+          "chi2_min.lo": "254016/11645",
+          "conflict_core": "r22_reddening_box,cmb_spa",
+          "conflict_core.assumptions": "calibration.cchp_trgb,calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,calibration.shoes_2022_baseline,calibration.sn_standardization,ontology.cold_dark_matter,ontology.standard_bbn_recombination,ontology.standard_neutrinos_neff3046,ontology.standard_radiation_content,r22_cmb_through_reddening_box::box.H0,regime.flat_lcdm_background,regime.low_z_cosmography,stat.box_bound_modeling,stat.gaussian_compressed,stat.gaussian_geometric,stat.gaussian_shoes",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "2",
+          "core.chi2_min.lo": "254016/11645"
+        }
+      },
+      "shoes_cchp_overlap": {
+        "obligation_id": "shoes_cchp_overlap",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`shoes_jwst` and `cchp_trgb` both read the literal value of `ngc4258_maser`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cchp_trgb": {
+              "id": "calibration.cchp_trgb",
+              "kind": "calibration_and_instrument",
+              "statement": "NGC 4258 tip calibration and CSP photometry",
+              "introduced_by": "cchp_trgb"
+            },
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "shoes_2022_joint_fit"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "ontology.standard_radiation_content": {
+              "id": "ontology.standard_radiation_content",
+              "kind": "physical_ontology",
+              "statement": "Standard relic radiation in the release cosmology",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "regime.low_z_cosmography": {
+              "id": "regime.low_z_cosmography",
+              "kind": "regime_approximation",
+              "statement": "Low-redshift Hubble-flow expansion",
+              "introduced_by": "box_rate.cosmo.hubble_constant"
+            },
+            "shoes_cchp_overlap::box.H0": {
+              "id": "shoes_cchp_overlap::box.H0",
+              "kind": "mathematical_premise",
+              "statement": "H0 in [60 km/s/Mpc, 80 km/s/Mpc]",
+              "introduced_by": "box_rate"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.local_summary": {
+              "id": "stat.local_summary",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to published ladder marginal",
+              "introduced_by": "shoes_jwst"
+            }
+          }
+        },
+        "active_biases": [
+          "shoes_jwst.noise",
+          "cchp_trgb.noise",
+          "cchp_trgb.cchp_calibration",
+          "cchp_trgb.cchp_sn"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.H0.hi": "18889465931478580854784/7285850193888550575023868015546834140625",
+          "at.H0.lo": "590295810358705651712/303577091412022940625994895095295390625",
+          "at.H0.unit": "SI"
+        }
+      }
+    },
+    "expectations": {
+      "cchp_at_central_rate": true,
+      "cchp_far_corner_exceeds_naive_budget": true,
+      "h0dn_cmb_through_covariance_box": true,
+      "r22_cmb_through_reddening_box": true,
+      "shoes_cchp_overlap": true
+    },
+    "emitted_artifacts": {}
+  }
+}

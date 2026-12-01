@@ -1,0 +1,677 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-b31e6e02fe96",
+    "timestamp_utc": "unix:1796150990",
+    "plumb_version": "0.0.0",
+    "target": "ladder/independent_probes.plumb",
+    "std_lock_sha256": "55d3ee5f810cd3cf1b50c45aadaf0cf007b827be9974f170f2e5c3169996c1d2",
+    "inputs_sha256": "900939136346e33d6c1696176c2e0a8158593d47ffc4bdd8413abdd8822bbf74",
+    "ir_sha256": "b31e6e02fe96e7fb2bae5476ff9565d1a3e933911b9a965ddfbcf474a0f1f197",
+    "body_sha256": "bd407e8f8a8db8a1d2d7aa58572399337f12e36637b1352b15ebc12c2814a60a",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "b31e6e02fe96e7fb2bae5476ff9565d1a3e933911b9a965ddfbcf474a0f1f197",
+    "coverage": {
+      "total_obligations": 12,
+      "counts": {
+        "blocked": 6,
+        "compared": 1,
+        "conditional_result": 4,
+        "conflict": 1
+      },
+      "first_blocked": "epm_total_error_unavailable"
+    },
+    "findings": {
+      "epm_total_error_unavailable": {
+        "obligation_id": "epm_total_error_unavailable",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "stat.epm_stat_only",
+          "detail": "`epm_statistical` is conditioned on `epm_statistical_model` requiring `stat.epm_stat_only`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.epm_transfer": {
+              "id": "regime.epm_transfer",
+              "kind": "regime_approximation",
+              "statement": "Adopted supernova atmosphere radiative transfer",
+              "introduced_by": "epm_statistical"
+            },
+            "regime.maser_flow": {
+              "id": "regime.maser_flow",
+              "kind": "regime_approximation",
+              "statement": "Maser velocities under a chosen flow model",
+              "introduced_by": "local_rate_probe.cosmo.hubble_constant"
+            },
+            "regime.sbf_tip": {
+              "id": "regime.sbf_tip",
+              "kind": "regime_approximation",
+              "statement": "JWST tip calibrated fluctuation magnitudes",
+              "introduced_by": "local_rate_probe.cosmo.hubble_constant"
+            },
+            "stat.epm_stat_only": {
+              "id": "stat.epm_stat_only",
+              "kind": "statistical_model",
+              "statement": "Conditional statistical errors with transfer model fixed",
+              "introduced_by": "epm_statistical"
+            },
+            "stat.local_summary": {
+              "id": "stat.local_summary",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to published ladder marginal",
+              "introduced_by": "epm_statistical"
+            }
+          }
+        },
+        "active_biases": [
+          "epm_statistical.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "local_rate_probe.cosmo.hubble_constant"
+      },
+      "epm_under_declared_sensitivity": {
+        "obligation_id": "epm_under_declared_sensitivity",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "epm_statistical_model(regime.epm_transfer,stat.epm_stat_only)",
+              "observation_sha256": "inline:epm_transfer_sensitivity",
+              "prediction_sha256": "bridge:local_rate_probe.cosmo.hubble_constant",
+              "covariance_sha256": "derived:epm_transfer_sensitivity",
+              "axis_sha256": "",
+              "value": "[0, 1]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.epm_transfer": {
+              "id": "regime.epm_transfer",
+              "kind": "regime_approximation",
+              "statement": "Adopted supernova atmosphere radiative transfer",
+              "introduced_by": "epm_statistical"
+            },
+            "regime.maser_flow": {
+              "id": "regime.maser_flow",
+              "kind": "regime_approximation",
+              "statement": "Maser velocities under a chosen flow model",
+              "introduced_by": "local_rate_probe.cosmo.hubble_constant"
+            },
+            "regime.sbf_tip": {
+              "id": "regime.sbf_tip",
+              "kind": "regime_approximation",
+              "statement": "JWST tip calibrated fluctuation magnitudes",
+              "introduced_by": "local_rate_probe.cosmo.hubble_constant"
+            },
+            "stat.epm_stat_only": {
+              "id": "stat.epm_stat_only",
+              "kind": "statistical_model",
+              "statement": "Conditional statistical errors with transfer model fixed",
+              "introduced_by": "epm_statistical"
+            },
+            "stat.local_summary": {
+              "id": "stat.local_summary",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to published ladder marginal",
+              "introduced_by": "epm_statistical"
+            }
+          }
+        },
+        "active_biases": [
+          "epm_transfer_sensitivity.epm_transfer_scenario"
+        ],
+        "checker_id": "bounded_gaussian",
+        "bridge_id": "local_rate_probe.cosmo.hubble_constant",
+        "measures": {
+          "chi2.hi": "1",
+          "chi2.lo": "0",
+          "predicted": "749/10",
+          "residual": "0"
+        }
+      },
+      "frb_bbn_refit_reuses_prior": {
+        "obligation_id": "frb_bbn_refit_reuses_prior",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`frb_with_desi_bbn_prior` and `desi_bbn_h0` both read the shared lineage origin `desi_bbn_prior`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.supplied_ruler": {
+              "id": "calibration.supplied_ruler",
+              "kind": "calibration_and_instrument",
+              "statement": "r_d treated as a supplied comoving sound-horizon ruler.",
+              "introduced_by": "summary_lcdm"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "desi_bbn_prior"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "summary_lcdm.cosmo.hubble_constant"
+            },
+            "ontology.standard_radiation_content": {
+              "id": "ontology.standard_radiation_content",
+              "kind": "physical_ontology",
+              "statement": "Standard relic radiation in the release cosmology",
+              "introduced_by": "desi_bbn_h0"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "desi_bbn_h0"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_bbn_h0"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_bbn_h0.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.H0.fixed": "[2066035336255469780992/910731274236068821877984685285886171875, 16528282690043758247936/7285850193888550575023868015546834140625]",
+          "at.H0.unit": "SI"
+        }
+      },
+      "frb_reuses_planck": {
+        "obligation_id": "frb_reuses_planck",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`xu_frb` and `planck_2018_h0` both read the shared lineage origin `planck_2018_cmb_likelihood`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.supplied_ruler": {
+              "id": "calibration.supplied_ruler",
+              "kind": "calibration_and_instrument",
+              "statement": "r_d treated as a supplied comoving sound-horizon ruler.",
+              "introduced_by": "summary_lcdm"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_radiation_content": {
+              "id": "ontology.standard_radiation_content",
+              "kind": "physical_ontology",
+              "statement": "Standard relic radiation in the release cosmology",
+              "introduced_by": "summary_lcdm.cosmo.hubble_constant"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "regime.frb_baryons": {
+              "id": "regime.frb_baryons",
+              "kind": "regime_approximation",
+              "statement": "Planck background and adopted intergalactic baryon fraction",
+              "introduced_by": "xu_frb"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "summary_lcdm"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "planck_2018_h0"
+            }
+          }
+        },
+        "active_biases": [
+          "planck_2018_h0.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.H0.fixed": "[2066035336255469780992/910731274236068821877984685285886171875, 16528282690043758247936/7285850193888550575023868015546834140625]",
+          "at.H0.unit": "SI"
+        }
+      },
+      "lens_des_shape_reused": {
+        "obligation_id": "lens_des_shape_reused",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`tdcosmo_2026` and `dovekie_inverse_mb` both read the shared lineage origin `dovekie_shape_sample`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "dovekie_inverse_mb"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "tdcosmo_2026"
+            },
+            "regime.lens_kinematics": {
+              "id": "regime.lens_kinematics",
+              "kind": "regime_approximation",
+              "statement": "Stellar kinematics constrain lens mass profiles",
+              "introduced_by": "tdcosmo_2026"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_inverse_mb"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_inverse_mb.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "lens_pantheon_shape_reused": {
+        "obligation_id": "lens_pantheon_shape_reused",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`tdcosmo_2025` and `r22_intercept` both read the shared lineage origin `pantheon_shape_sample`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "shoes_2022_joint_fit"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "shoes_hubble_flow_aB"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "tdcosmo_2025"
+            },
+            "regime.lens_kinematics": {
+              "id": "regime.lens_kinematics",
+              "kind": "regime_approximation",
+              "statement": "Stellar kinematics constrain lens mass profiles",
+              "introduced_by": "tdcosmo_2025"
+            },
+            "regime.low_z_cosmography": {
+              "id": "regime.low_z_cosmography",
+              "kind": "regime_approximation",
+              "statement": "Low-redshift Hubble-flow expansion",
+              "introduced_by": "shoes_hubble_flow_aB"
+            },
+            "regime.r22_kinematic_q0j0": {
+              "id": "regime.r22_kinematic_q0j0",
+              "kind": "regime_approximation",
+              "statement": "R22 fixed deceleration and jerk",
+              "introduced_by": "r22_intercept"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_shoes": {
+              "id": "stat.gaussian_shoes",
+              "kind": "statistical_model",
+              "statement": "Marginalized Gaussian uncertainty from the SH0ES 2022 baseline fit.",
+              "introduced_by": "shoes_hubble_flow_aB"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "consistency_graph"
+      },
+      "maser_sbf_share_anchor": {
+        "obligation_id": "maser_sbf_share_anchor",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`mcp_masers` and `trgb_sbf` both read the literal value of `ngc4258_maser`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "regime.epm_transfer": {
+              "id": "regime.epm_transfer",
+              "kind": "regime_approximation",
+              "statement": "Adopted supernova atmosphere radiative transfer",
+              "introduced_by": "local_rate_probe.cosmo.hubble_constant"
+            },
+            "regime.maser_flow": {
+              "id": "regime.maser_flow",
+              "kind": "regime_approximation",
+              "statement": "Maser velocities under a chosen flow model",
+              "introduced_by": "mcp_masers"
+            },
+            "regime.sbf_tip": {
+              "id": "regime.sbf_tip",
+              "kind": "regime_approximation",
+              "statement": "JWST tip calibrated fluctuation magnitudes",
+              "introduced_by": "trgb_sbf"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.local_summary": {
+              "id": "stat.local_summary",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to published ladder marginal",
+              "introduced_by": "mcp_masers"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp_masers.noise",
+          "mcp_masers.shared.pv_flow_model_sys",
+          "trgb_sbf.noise",
+          "trgb_sbf.sbf_zero_point"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.H0.fixed": "[6050532056176732930048/2529809095100191171883290792460794921875, 48404256449413863440384/20238472760801529375066300043185650390625]",
+          "at.H0.unit": "SI"
+        }
+      },
+      "mass_sheet_hubble_scaling": {
+        "obligation_id": "mass_sheet_hubble_scaling",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "every output is invariant under the declared scaling"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "every output is invariant under the declared scaling"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.mass_sheet": {
+              "id": "regime.mass_sheet",
+              "kind": "regime_approximation",
+              "statement": "Single source plane mass sheet transformation",
+              "introduced_by": "mass_sheet_hubble_scaling"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "exact_scaling"
+      },
+      "sheet_fermat_offset": {
+        "obligation_id": "sheet_fermat_offset",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the algebraic comparisons hold throughout the declared domains"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the algebraic comparisons hold throughout the declared domains"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.mass_sheet": {
+              "id": "regime.mass_sheet",
+              "kind": "regime_approximation",
+              "statement": "Single source plane mass sheet transformation",
+              "introduced_by": "sheet_fermat_offset"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "exact_symbolic"
+      },
+      "sheet_rescales_source": {
+        "obligation_id": "sheet_rescales_source",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the algebraic comparisons hold throughout the declared domains"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the algebraic comparisons hold throughout the declared domains"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.mass_sheet": {
+              "id": "regime.mass_sheet",
+              "kind": "regime_approximation",
+              "statement": "Single source plane mass sheet transformation",
+              "introduced_by": "sheet_rescales_source"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "exact_symbolic"
+      },
+      "td26_reference_membership": {
+        "obligation_id": "td26_reference_membership",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the algebraic comparisons hold throughout the declared domains"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the algebraic comparisons hold throughout the declared domains"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "exact_symbolic"
+      },
+      "td26_reference_outside": {
+        "obligation_id": "td26_reference_outside",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "19/250 <= 147/2000 (in pc^-1)"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "exact_witness",
+            "method": "reviewed_analytic",
+            "witness": "19/250 <= 147/2000 (in pc^-1)"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "exact_witness"
+      }
+    },
+    "expectations": {
+      "epm_total_error_unavailable": true,
+      "epm_under_declared_sensitivity": true,
+      "frb_bbn_refit_reuses_prior": true,
+      "frb_reuses_planck": true,
+      "lens_des_shape_reused": true,
+      "lens_pantheon_shape_reused": true,
+      "maser_sbf_share_anchor": true,
+      "mass_sheet_hubble_scaling": true,
+      "sheet_fermat_offset": true,
+      "sheet_rescales_source": true,
+      "td26_reference_membership": true,
+      "td26_reference_outside": true
+    },
+    "emitted_artifacts": {}
+  }
+}

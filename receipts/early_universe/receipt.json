@@ -1,0 +1,426 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-d55e3987c35c",
+    "timestamp_utc": "unix:1796150990",
+    "plumb_version": "0.0.0",
+    "target": "ladder/early_universe.plumb",
+    "std_lock_sha256": "55d3ee5f810cd3cf1b50c45aadaf0cf007b827be9974f170f2e5c3169996c1d2",
+    "inputs_sha256": "291311fa8ec7e36d6ce4f8e5db3435fbafbf2c1a59962c8af0a61420fd479abb",
+    "ir_sha256": "d55e3987c35c056fea967e8fabc2e729cd7135cb552586c2816b025c62a8761f",
+    "body_sha256": "27c395d6c2545de870a6e17b7ea2291589d476952487b8dbf3b2357edcba2722",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "d55e3987c35c056fea967e8fabc2e729cd7135cb552586c2816b025c62a8761f",
+    "coverage": {
+      "total_obligations": 6,
+      "counts": {
+        "blocked": 3,
+        "compared": 1,
+        "conditional_result": 1,
+        "conflict": 1
+      },
+      "first_blocked": "desi_dr1_in_act_overlaps_dr2"
+    },
+    "findings": {
+      "bao_only_product": {
+        "obligation_id": "bao_only_product",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "every output is invariant under the declared scaling"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "every output is invariant under the declared scaling"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.supplied_ruler": {
+              "id": "calibration.supplied_ruler",
+              "kind": "calibration_and_instrument",
+              "statement": "r_d treated as a supplied comoving sound-horizon ruler.",
+              "introduced_by": "flat_flrw_free_ruler_std"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "flat_flrw_free_ruler_std"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "exact_scaling"
+      },
+      "desi_dr1_in_act_overlaps_dr2": {
+        "obligation_id": "desi_dr1_in_act_overlaps_dr2",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`p_act_lb` and `desi_dr2_overlap_tagged` both read the shared lineage origin `desi_dr1_dr2_shared_tracers_sample`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.supplied_ruler": {
+              "id": "calibration.supplied_ruler",
+              "kind": "calibration_and_instrument",
+              "statement": "r_d treated as a supplied comoving sound-horizon ruler.",
+              "introduced_by": "summary_lcdm"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "p_act_lb"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "p_act_lb"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "summary_lcdm.cosmo.hubble_constant"
+            },
+            "ontology.standard_radiation_content": {
+              "id": "ontology.standard_radiation_content",
+              "kind": "physical_ontology",
+              "statement": "Standard relic radiation in the release cosmology",
+              "introduced_by": "p_act_lb"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "p_act_lb"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "p_act_lb"
+            }
+          }
+        },
+        "active_biases": [
+          "p_act_lb.noise",
+          "desi_dr2_overlap_tagged.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "desi_in_act_dr2": {
+        "obligation_id": "desi_in_act_dr2",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`p_act_lb2` and `desi_dr2_bao` both read `desi_dr2_values[\"value\"]`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.supplied_ruler": {
+              "id": "calibration.supplied_ruler",
+              "kind": "calibration_and_instrument",
+              "statement": "r_d treated as a supplied comoving sound-horizon ruler.",
+              "introduced_by": "summary_lcdm"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "p_act_lb2"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "summary_lcdm.cosmo.hubble_constant"
+            },
+            "ontology.standard_radiation_content": {
+              "id": "ontology.standard_radiation_content",
+              "kind": "physical_ontology",
+              "statement": "Standard relic radiation in the release cosmology",
+              "introduced_by": "p_act_lb2"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "p_act_lb2"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "p_act_lb2"
+            }
+          }
+        },
+        "active_biases": [
+          "p_act_lb2.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "inverse_ladder_at_eq19": {
+        "obligation_id": "inverse_ladder_at_eq19",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial)",
+              "observation_sha256": "inline:desi_hrd",
+              "prediction_sha256": "bridge:desi_bbn_point.early.hr_d",
+              "axis_sha256": "",
+              "value": "[834194953864237/4611686018427387904, 3336779815456949/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "desi_bbn_point.early.hr_d"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "desi_hrd"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_hrd"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_hrd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "desi_bbn_point.early.hr_d",
+        "measures": {
+          "chi2.hi": "3336779815456949/18446744073709551616",
+          "chi2.lo": "834194953864237/4611686018427387904",
+          "predicted.hi": "468225320387247314253/4611686018427387904",
+          "predicted.lo": "1872901281548989257011/18446744073709551616",
+          "residual.hi": "181111695478614077/18446744073709551616",
+          "residual.lo": "45277923869653519/4611686018427387904"
+        }
+      },
+      "inverse_ladder_at_local_rate": {
+        "obligation_id": "inverse_ladder_at_local_rate",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [460967541568852681233/18446744073709551616, 230483770784426340617/9223372036854775808] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "desi_bbn_point.early.hr_d"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "desi_hrd"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_hrd"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_hrd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "desi_bbn_point.early.hr_d",
+        "measures": {
+          "chi2.hi": "230483770784426340617/9223372036854775808",
+          "chi2.lo": "460967541568852681233/18446744073709551616",
+          "predicted.hi": "15159361954010954011/144115188075855872",
+          "predicted.lo": "1940398330113402113407/18446744073709551616",
+          "residual.hi": "-33657968434467121159/9223372036854775808",
+          "residual.lo": "-67315936868934242319/18446744073709551616"
+        }
+      },
+      "planck_joint_marginals": {
+        "obligation_id": "planck_joint_marginals",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`planck_2018_h0` and `planck_2018_rd` both read the shared lineage origin `planck_2018_base_lcdm_posterior`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.supplied_ruler": {
+              "id": "calibration.supplied_ruler",
+              "kind": "calibration_and_instrument",
+              "statement": "r_d treated as a supplied comoving sound-horizon ruler.",
+              "introduced_by": "summary_lcdm"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_radiation_content": {
+              "id": "ontology.standard_radiation_content",
+              "kind": "physical_ontology",
+              "statement": "Standard relic radiation in the release cosmology",
+              "introduced_by": "summary_lcdm.cosmo.hubble_constant"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "summary_lcdm"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "planck_2018_h0"
+            }
+          }
+        },
+        "active_biases": [
+          "planck_2018_h0.noise",
+          "planck_2018_rd.noise"
+        ],
+        "checker_id": "consistency_graph"
+      }
+    },
+    "expectations": {
+      "bao_only_product": true,
+      "desi_dr1_in_act_overlaps_dr2": true,
+      "desi_in_act_dr2": true,
+      "inverse_ladder_at_eq19": true,
+      "inverse_ladder_at_local_rate": true,
+      "planck_joint_marginals": true
+    },
+    "emitted_artifacts": {}
+  }
+}

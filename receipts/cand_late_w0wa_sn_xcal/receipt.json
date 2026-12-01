@@ -1,0 +1,308 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-8d8562543ae7",
+    "timestamp_utc": "unix:1796150987",
+    "plumb_version": "0.0.0",
+    "target": "ladder/candidates/cand_late_w0wa_sn_xcal.plumb",
+    "std_lock_sha256": "55d3ee5f810cd3cf1b50c45aadaf0cf007b827be9974f170f2e5c3169996c1d2",
+    "inputs_sha256": "cc69e176304e5df68a9cfbc074738aca88f3ed4dc0cd3d780c2a840c1e2416d4",
+    "ir_sha256": "8d8562543ae72495d8cadf1180001c7dd7ebd806396b517c58ea9e1f72a11220",
+    "body_sha256": "2c8f85aa0a2005c85fd356b221a116cb41d43c36f43903334ddb6bae4d53b1e3",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "8d8562543ae72495d8cadf1180001c7dd7ebd806396b517c58ea9e1f72a11220",
+    "scope_id": "hubble.resolution_audit",
+    "coverage": {
+      "total_obligations": 5,
+      "uncovered": 5,
+      "counts": {
+        "blocked": 3,
+        "unassessed": 2
+      },
+      "first_blocked": "hubble.resolution_audit::bao_product"
+    },
+    "findings": {
+      "damping_tail": {
+        "obligation_id": "damping_tail",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "unassessed",
+          "reason": "no_catalogue_entry"
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "measures": {
+          "phenomenon": "CMB damping tail with a versioned Boltzmann backend"
+        }
+      },
+      "hubble.resolution_audit::bao_product": {
+        "obligation_id": "hubble.resolution_audit::bao_product",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.flat_lcdm_background",
+          "detail": "`desi_hrd` is conditioned on `desi_hrd_model` requiring `regime.flat_lcdm_background`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "hubble.resolution_audit::bao_product::box.H0": {
+              "id": "hubble.resolution_audit::bao_product::box.H0",
+              "kind": "mathematical_premise",
+              "statement": "H0 in [60 km/s/Mpc, 80 km/s/Mpc]",
+              "introduced_by": "cand_late_w0wa_sn_xcal"
+            },
+            "hubble.resolution_audit::bao_product::box.r_d": {
+              "id": "hubble.resolution_audit::bao_product::box.r_d",
+              "kind": "mathematical_premise",
+              "statement": "r_d in [130 Mpc, 155 Mpc]",
+              "introduced_by": "cand_late_w0wa_sn_xcal"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa_only"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "desi_hrd"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_hrd"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_hrd.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa_only.early.hr_d",
+        "measures": {
+          "at.H0.hi": "18889465931478580854784/7285850193888550575023868015546834140625",
+          "at.H0.lo": "590295810358705651712/303577091412022940625994895095295390625",
+          "at.H0.unit": "SI",
+          "at.r_d.hi": "88227092191619167119429766387070222900390625/18446744073709551616",
+          "at.r_d.lo": "295987664126722367110344638131590136962890625/73786976294838206464",
+          "at.r_d.unit": "SI"
+        }
+      },
+      "hubble.resolution_audit::ruler": {
+        "obligation_id": "hubble.resolution_audit::ruler",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.flat_lcdm_background",
+          "detail": "`planck_2018_rd` is conditioned on `base_lcdm_recombination` requiring `regime.flat_lcdm_background`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "hubble.resolution_audit::ruler::box.r_d": {
+              "id": "hubble.resolution_audit::ruler::box.r_d",
+              "kind": "mathematical_premise",
+              "statement": "r_d in [130 Mpc, 155 Mpc]",
+              "introduced_by": "cand_late_w0wa_sn_xcal"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa_only"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "candidate late_w0wa_only.cosmo.drag_horizon"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "candidate late_w0wa_only.cosmo.drag_horizon"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "planck_2018_rd"
+            }
+          }
+        },
+        "active_biases": [
+          "planck_2018_rd.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa_only.cosmo.drag_horizon",
+        "measures": {
+          "at.r_d.hi": "88227092191619167119429766387070222900390625/18446744073709551616",
+          "at.r_d.lo": "295987664126722367110344638131590136962890625/73786976294838206464",
+          "at.r_d.unit": "SI"
+        }
+      },
+      "hubble.resolution_audit::sn_intercept": {
+        "obligation_id": "hubble.resolution_audit::sn_intercept",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.r22_kinematic_q0j0",
+          "detail": "`r22_intercept` is conditioned on `r22_hubble_flow` requiring `regime.r22_kinematic_q0j0`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "shoes_2022_joint_fit"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "candidate late_w0wa_only.astro.hubble_intercept"
+            },
+            "hubble.resolution_audit::sn_intercept::box.H0": {
+              "id": "hubble.resolution_audit::sn_intercept::box.H0",
+              "kind": "mathematical_premise",
+              "statement": "H0 in [60 km/s/Mpc, 80 km/s/Mpc]",
+              "introduced_by": "cand_late_w0wa_sn_xcal"
+            },
+            "hubble.resolution_audit::sn_intercept::box.M_B": {
+              "id": "hubble.resolution_audit::sn_intercept::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.7 mag, -19 mag]",
+              "introduced_by": "cand_late_w0wa_sn_xcal"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa_only"
+            },
+            "regime.low_z_cosmography": {
+              "id": "regime.low_z_cosmography",
+              "kind": "regime_approximation",
+              "statement": "Low-redshift Hubble-flow expansion",
+              "introduced_by": "candidate late_w0wa_only.astro.hubble_intercept"
+            },
+            "regime.r22_kinematic_q0j0": {
+              "id": "regime.r22_kinematic_q0j0",
+              "kind": "regime_approximation",
+              "statement": "R22 fixed deceleration and jerk",
+              "introduced_by": "r22_intercept"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_shoes": {
+              "id": "stat.gaussian_shoes",
+              "kind": "statistical_model",
+              "statement": "Marginalized Gaussian uncertainty from the SH0ES 2022 baseline fit.",
+              "introduced_by": "shoes_hubble_flow_aB"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa_only.astro.hubble_intercept",
+        "measures": {
+          "at.H0.hi": "18889465931478580854784/7285850193888550575023868015546834140625",
+          "at.H0.lo": "590295810358705651712/303577091412022940625994895095295390625",
+          "at.H0.unit": "SI",
+          "at.M_B.hi": "-19",
+          "at.M_B.lo": "-197/10",
+          "at.M_B.unit": "SI"
+        }
+      },
+      "jwst_holdout": {
+        "obligation_id": "jwst_holdout",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "unassessed",
+          "reason": "no_catalogue_entry"
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "measures": {
+          "phenomenon": "Independent JWST CCHP host holdout"
+        }
+      }
+    },
+    "emitted_artifacts": {}
+  }
+}

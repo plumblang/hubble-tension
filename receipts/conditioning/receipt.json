@@ -1,0 +1,393 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-d53daefc8e39",
+    "timestamp_utc": "unix:1796150990",
+    "plumb_version": "0.0.0",
+    "target": "ladder/conditioning.plumb",
+    "std_lock_sha256": "55d3ee5f810cd3cf1b50c45aadaf0cf007b827be9974f170f2e5c3169996c1d2",
+    "inputs_sha256": "131f1d5796790738319e14af49df24c7a48e7c72a48dc155b7e3a296b8a12cb0",
+    "ir_sha256": "d53daefc8e39b9a8bfb083a72d425133897d360d3722e6f3712a2b3a2398db83",
+    "body_sha256": "d81b3355ce3c7809416568f6504279408cbd305f512ef5ea1c82a7300428d204",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "d53daefc8e39b9a8bfb083a72d425133897d360d3722e6f3712a2b3a2398db83",
+    "coverage": {
+      "total_obligations": 5,
+      "counts": {
+        "blocked": 3,
+        "compared": 2
+      },
+      "first_blocked": "early_shift_requires_recombination"
+    },
+    "findings": {
+      "desi_dr2_at_fiducial": {
+        "obligation_id": "desi_dr2_at_fiducial",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05",
+              "prediction_sha256": "bridge:reference_background.background_bao",
+              "covariance_sha256": "9c96b525fcfae85ff10d99adfdf6a42b79025d0701d5eae34542bba9a081efdf",
+              "axis_sha256": "1ffde35b63c1677972c985041f72eee0e0df4bb179566f7fb78b1a696663d13d",
+              "value": "[189467693397873196719/18446744073709551616, 94733846701892986189/9223372036854775808]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "reference_background.background_bao",
+        "measures": {
+          "chi2.hi": "94733846701892986189/9223372036854775808",
+          "chi2.lo": "189467693397873196719/18446744073709551616"
+        }
+      },
+      "early_shift_local_and_bao": {
+        "obligation_id": "early_shift_local_and_bao",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial)",
+              "observation_sha256": "31566b7dd6c4aba333f1d2efd7d09ac953f4f15750e9fb158f1660d586e128f2;inline:desi_hrd",
+              "prediction_sha256": "bridge:flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.sn.flow_magnitude,early_rd_shift.early.hr_d",
+              "covariance_sha256": "95cf6d049ffa58e1bec8f5eb80a2078de8234bd37c4206c40200cba25c02eb14",
+              "axis_sha256": "0764e7dee2f4de4fec781099b1298ae1ab0bc35a324ec9f9ecd8fb6f9ded2012;",
+              "value": "[24322993977524316691/18446744073709551616, 6080748494381079173/4611686018427387904]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "shoes_2022_joint_fit"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "r22_projection"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "desi_hrd"
+            },
+            "regime.r22_kinematic_q0j0": {
+              "id": "regime.r22_kinematic_q0j0",
+              "kind": "regime_approximation",
+              "statement": "R22 fixed deceleration and jerk",
+              "introduced_by": "r22_projection"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_hrd"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.r22_gls_projection": {
+              "id": "stat.r22_gls_projection",
+              "kind": "statistical_model",
+              "statement": "Linear Gaussian projection of published R22 covariance",
+              "introduced_by": "r22_projection"
+            }
+          }
+        },
+        "active_biases": [
+          "r22_projection.noise",
+          "desi_hrd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.sn.flow_magnitude,early_rd_shift.early.hr_d",
+        "measures": {
+          "chi2.hi": "6080748494381079173/4611686018427387904",
+          "chi2.lo": "24322993977524316691/18446744073709551616"
+        }
+      },
+      "early_shift_requires_recombination": {
+        "obligation_id": "early_shift_requires_recombination",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "ontology.standard_bbn_recombination",
+          "detail": "`planck_2018_rd` is conditioned on `base_lcdm_recombination` requiring `ontology.standard_bbn_recombination`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "planck_2018_rd"
+            }
+          }
+        },
+        "active_biases": [
+          "planck_2018_rd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "early_rd_shift.cosmo.drag_horizon"
+      },
+      "r22_blocks_cpl": {
+        "obligation_id": "r22_blocks_cpl",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.r22_kinematic_q0j0",
+          "detail": "`r22_intercept` is conditioned on `r22_hubble_flow` requiring `regime.r22_kinematic_q0j0`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "shoes_2022_joint_fit"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "shoes_hubble_flow_aB"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "late_w0wa_only"
+            },
+            "regime.low_z_cosmography": {
+              "id": "regime.low_z_cosmography",
+              "kind": "regime_approximation",
+              "statement": "Low-redshift Hubble-flow expansion",
+              "introduced_by": "shoes_hubble_flow_aB"
+            },
+            "regime.r22_kinematic_q0j0": {
+              "id": "regime.r22_kinematic_q0j0",
+              "kind": "regime_approximation",
+              "statement": "R22 fixed deceleration and jerk",
+              "introduced_by": "r22_intercept"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_shoes": {
+              "id": "stat.gaussian_shoes",
+              "kind": "statistical_model",
+              "statement": "Marginalized Gaussian uncertainty from the SH0ES 2022 baseline fit.",
+              "introduced_by": "shoes_hubble_flow_aB"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "late_w0wa_only.astro.hubble_intercept"
+      },
+      "surveys_need_transfer": {
+        "obligation_id": "surveys_need_transfer",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "missing_bridge",
+          "detail": "no bridge maps theory `flat_lcdm_baseline` onto role `sn.m_b_des_dovekie`, and no chain of at most 6 reductions reaches it"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "dovekie_inverse_mb"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "dovekie_inverse_mb"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_inverse_mb"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_inverse_mb.noise"
+        ],
+        "checker_id": "gaussian_ldlt"
+      }
+    },
+    "expectations": {
+      "desi_dr2_at_fiducial": true,
+      "early_shift_local_and_bao": true,
+      "early_shift_requires_recombination": true,
+      "r22_blocks_cpl": true,
+      "surveys_need_transfer": true
+    },
+    "emitted_artifacts": {}
+  }
+}

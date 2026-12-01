@@ -1,0 +1,304 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-3d11fcbef5a3",
+    "timestamp_utc": "unix:1796150942",
+    "plumb_version": "0.0.0",
+    "target": "ladder/anchors.plumb",
+    "std_lock_sha256": "55d3ee5f810cd3cf1b50c45aadaf0cf007b827be9974f170f2e5c3169996c1d2",
+    "inputs_sha256": "685588332ff7632115d0f77b2bfe87501366eb223d4df8e0e8a1aff8a52f6be3",
+    "ir_sha256": "3d11fcbef5a3492ca486ab74ff0e059484619e5db0fc25365b31e0050ac670c2",
+    "body_sha256": "d6d1226b232cb4d5d3b85f7a1586642c8051416886a648108cf9790ecfdadcae",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "3d11fcbef5a3492ca486ab74ff0e059484619e5db0fc25365b31e0050ac670c2",
+    "coverage": {
+      "total_obligations": 7,
+      "counts": {
+        "blocked": 1,
+        "compared": 1,
+        "conditional_result": 4,
+        "conflict": 1
+      },
+      "first_blocked": "disk_distance_reused"
+    },
+    "findings": {
+      "differential_sbcr_cancels": {
+        "obligation_id": "differential_sbcr_cancels",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the algebraic comparisons hold throughout the declared domains"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the algebraic comparisons hold throughout the declared domains"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "exact_symbolic"
+      },
+      "disk_distance_reused": {
+        "obligation_id": "disk_distance_reused",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`ngc4258_maser` and `reid_modulus` both read the literal value of `ngc4258_maser`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            }
+          }
+        },
+        "active_biases": [
+          "ngc4258_maser.noise",
+          "ngc4258_maser.maser_disk_sys",
+          "reid_modulus.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.mu.fixed": "29397/1000",
+          "at.mu.unit": "SI"
+        }
+      },
+      "disk_modulus_distance_lower": {
+        "obligation_id": "disk_modulus_distance_lower",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "2006486682793777721705946625330881/8589934592",
+          "value.lo": "4012973365587555443411888036475977/17179869184"
+        }
+      },
+      "disk_modulus_distance_upper": {
+        "obligation_id": "disk_modulus_distance_upper",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "125493265244568717588923231353943/536870912",
+          "value.lo": "2007892243913099481422764049980587/8589934592"
+        }
+      },
+      "gaia_field_within_std_bound": {
+        "obligation_id": "gaia_field_within_std_bound",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "gaia_bright_residual_model(calibration.gaia_edr3_zp_model)",
+              "observation_sha256": "inline:gaia_bright_residual",
+              "prediction_sha256": "bridge:bright_gaia_calibration.anchor.gaia_residual",
+              "axis_sha256": "",
+              "value": "0",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.gaia_edr3_zp_model": {
+              "id": "calibration.gaia_edr3_zp_model",
+              "kind": "calibration_and_instrument",
+              "statement": "Gaia EDR3 parallax zero point",
+              "introduced_by": "gaia_bright_residual"
+            },
+            "gaia_field_within_std_bound::box.zp": {
+              "id": "gaia_field_within_std_bound::box.zp",
+              "kind": "mathematical_premise",
+              "statement": "zp in [-0.015 mas, 0.015 mas]",
+              "introduced_by": "bright_gaia_calibration"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "gaia_bright_residual"
+            }
+          }
+        },
+        "active_biases": [
+          "gaia_bright_residual.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "bright_gaia_calibration.anchor.gaia_residual",
+        "measures": {
+          "at.zp.hi": "3/200000",
+          "at.zp.lo": "-3/200000",
+          "at.zp.unit": "SI",
+          "chi2": "0",
+          "chi2_min.hi": "0",
+          "chi2_min.lo": "0",
+          "param.zp.hi": "-51/6400000",
+          "param.zp.lo": "-3/200000",
+          "param.zp.unit": "SI",
+          "witness.zp": "-7/500000"
+        }
+      },
+      "gaia_reference_parallax": {
+        "obligation_id": "gaia_reference_parallax",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the exact rational comparisons hold on the declared inputs"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the exact rational comparisons hold on the declared inputs"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "exact_rational",
+        "measures": {
+          "value": "1/1000"
+        }
+      },
+      "shifted_disk_modulus": {
+        "obligation_id": "shifted_disk_modulus",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 23409/1024 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "reid_modulus"
+            }
+          }
+        },
+        "active_biases": [
+          "reid_modulus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "geometric_anchor_points.anchor.modulus_n4258",
+        "measures": {
+          "chi2": "23409/1024",
+          "predicted": "591/20",
+          "residual": "-153/1000"
+        }
+      }
+    },
+    "expectations": {
+      "differential_sbcr_cancels": true,
+      "disk_distance_reused": true,
+      "disk_modulus_distance_lower": true,
+      "disk_modulus_distance_upper": true,
+      "gaia_field_within_std_bound": true,
+      "gaia_reference_parallax": true,
+      "shifted_disk_modulus": true
+    },
+    "emitted_artifacts": {}
+  }
+}

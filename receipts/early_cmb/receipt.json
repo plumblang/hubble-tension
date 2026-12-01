@@ -1,0 +1,199 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-d74508effbb2",
+    "timestamp_utc": "unix:1796150990",
+    "plumb_version": "0.0.0",
+    "target": "ladder/early_cmb.plumb",
+    "std_lock_sha256": "55d3ee5f810cd3cf1b50c45aadaf0cf007b827be9974f170f2e5c3169996c1d2",
+    "inputs_sha256": "c6c936567c7f421ac059fc1974a79386123e56be649cab4ebc707ae0fe4cc99a",
+    "ir_sha256": "d74508effbb20e27245118770aef27a3b5da31db35b181c313f2a36527a0774b",
+    "body_sha256": "bcb6fc937e66107e10441edcafcec1763ab187d2f71074a946fb295ecdf83dff",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "d74508effbb20e27245118770aef27a3b5da31db35b181c313f2a36527a0774b",
+    "coverage": {
+      "total_obligations": 3,
+      "counts": {
+        "blocked": 1,
+        "compared": 1,
+        "conflict": 1
+      },
+      "first_blocked": "cmb_posterior_and_compression"
+    },
+    "findings": {
+      "cmb_posterior_and_compression": {
+        "obligation_id": "cmb_posterior_and_compression",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`early_cmb_gaussian` and `planck_2018_h0` both read the shared lineage origin `planck_2018_cmb_likelihood`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "early_cmb_gaussian"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "regime.early_cmb_compression": {
+              "id": "regime.early_cmb_compression",
+              "kind": "regime_approximation",
+              "statement": "Standard early physics with late effects marginalized",
+              "introduced_by": "early_cmb_gaussian"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "early_cmb_gaussian"
+            }
+          }
+        },
+        "active_biases": [
+          "early_cmb_gaussian.noise",
+          "planck_2018_h0.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "displaced_acoustic_angle": {
+        "obligation_id": "displaced_acoustic_angle",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 4463571808232122092251879500/63162494321286556780818029 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "early_cmb_gaussian"
+            },
+            "regime.early_cmb_compression": {
+              "id": "regime.early_cmb_compression",
+              "kind": "regime_approximation",
+              "statement": "Standard early physics with late effects marginalized",
+              "introduced_by": "early_cmb_gaussian"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "early_cmb_gaussian"
+            }
+          }
+        },
+        "active_biases": [
+          "early_cmb_gaussian.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "early_cmb_coordinates.early_coordinates",
+        "measures": {
+          "chi2": "4463571808232122092251879500/63162494321286556780818029"
+        }
+      },
+      "released_cmb_mean": {
+        "obligation_id": "released_cmb_mean",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "early_lcdm(regime.early_cmb_compression,ontology.standard_bbn_recombination)",
+              "observation_sha256": "2679ebe6315b3a7fe8b36453e44ae58ba45bbb0df6c37856d87ce32a59b5e1a2",
+              "prediction_sha256": "bridge:early_cmb_coordinates.early_coordinates",
+              "covariance_sha256": "2797e4199b85d40e8ffdab1de102101a8b948c280c7e74aed5d9b7eadb0cf6a2",
+              "axis_sha256": "b16be4963d7adca1a1a955a69d16e94e7971b806a83ed9889d5765d32636f193",
+              "value": "0",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "early_cmb_gaussian"
+            },
+            "regime.early_cmb_compression": {
+              "id": "regime.early_cmb_compression",
+              "kind": "regime_approximation",
+              "statement": "Standard early physics with late effects marginalized",
+              "introduced_by": "early_cmb_gaussian"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "early_cmb_gaussian"
+            }
+          }
+        },
+        "active_biases": [
+          "early_cmb_gaussian.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "early_cmb_coordinates.early_coordinates",
+        "measures": {
+          "chi2": "0"
+        }
+      }
+    },
+    "expectations": {
+      "cmb_posterior_and_compression": true,
+      "displaced_acoustic_angle": true,
+      "released_cmb_mean": true
+    },
+    "emitted_artifacts": {}
+  }
+}
