@@ -246,3 +246,55 @@ scope geometry.tracker_clock {
   open stellar_population "Stellar ages, formation delays and stellar-model systematics"
   check dr2: desi_dr2_bao accept chi2 <= 25
 }
+
+-- Certified emission-coordinate root brackets at F = 0.737 for DESI DR2 redshifts
+-- (z = 0.510 LRG1 and z = 2.330 Ly-alpha) via opposite endpoint signs of P(x; F, z).
+claim root_bracket_z0510_lo: tracker_redshift_polynomial(0.844815, 0.737, 0.51) < 0
+  expect conditional_result
+  by interval_enclosure
+
+claim root_bracket_z0510_hi: 0 < tracker_redshift_polynomial(0.844816, 0.737, 0.51)
+  expect conditional_result
+  by interval_enclosure
+
+claim root_bracket_z2330_lo: tracker_redshift_polynomial(0.59, 0.737, 2.33) < 0
+  expect conditional_result
+  by interval_enclosure
+
+claim root_bracket_z2330_hi: 0 < tracker_redshift_polynomial(0.590001, 0.737, 2.33)
+  expect conditional_result
+  by interval_enclosure
+
+-- Exact Timescape tracker BAO ratios at F = 0.737, H0 = 61.7 km/s/Mpc, r_d = 147.09 Mpc
+-- matching research/06 section 2.2 (z = 0.510: DM/rd = 14.215, DH/rd = 22.173; z = 2.330: DM/rd = 42.234, DH/rd = 9.569).
+claim tracker_dm_rd_z0510_lo: 14.214 < (1 + 0.51) * c * tracker_t0(0.737, 61.7 km/s/Mpc) * tracker_da_closed(0.84481528, 0.737) / 147.09 Mpc
+  expect conditional_result
+  by interval_enclosure
+
+claim tracker_dm_rd_z0510_hi: (1 + 0.51) * c * tracker_t0(0.737, 61.7 km/s/Mpc) * tracker_da_closed(0.84481528, 0.737) / 147.09 Mpc < 14.216
+  expect conditional_result
+  by interval_enclosure
+
+claim tracker_dh_rd_z0510_lo: 22.172 < c / (tracker_h_of_x(0.84481528, 0.737, 61.7 km/s/Mpc) * 147.09 Mpc)
+  expect conditional_result
+  by interval_enclosure
+
+claim tracker_dh_rd_z0510_hi: c / (tracker_h_of_x(0.84481528, 0.737, 61.7 km/s/Mpc) * 147.09 Mpc) < 22.174
+  expect conditional_result
+  by interval_enclosure
+
+claim tracker_dm_rd_z2330_lo: 42.233 < (1 + 2.33) * c * tracker_t0(0.737, 61.7 km/s/Mpc) * tracker_da_closed(0.59000071, 0.737) / 147.09 Mpc
+  expect conditional_result
+  by interval_enclosure
+
+claim tracker_dm_rd_z2330_hi: (1 + 2.33) * c * tracker_t0(0.737, 61.7 km/s/Mpc) * tracker_da_closed(0.59000071, 0.737) / 147.09 Mpc < 42.235
+  expect conditional_result
+  by interval_enclosure
+
+claim tracker_dh_rd_z2330_lo: 9.568 < c / (tracker_h_of_x(0.59000071, 0.737, 61.7 km/s/Mpc) * 147.09 Mpc)
+  expect conditional_result
+  by interval_enclosure
+
+claim tracker_dh_rd_z2330_hi: c / (tracker_h_of_x(0.59000071, 0.737, 61.7 km/s/Mpc) * 147.09 Mpc) < 9.57
+  expect conditional_result
+  by interval_enclosure

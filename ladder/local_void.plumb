@@ -152,3 +152,66 @@ scope void.low_z_step {
   open clocks "Observer proper time and stellar formation history require a clock solution"
   open cmb "Matched early expansion, sound ruler and last-scattering ray"
 }
+
+-- Nonlinear GR Lambda-LTB central shell equations (Camarena et al. 2022 Eqs. 2-13; research/06 section 3.2).
+-- Singularity-free a = u^2 quadrature for dimensionless shell age T = H_bg * t at common bang time t_B = 0.
+def ltb_p3(x): Dimensionless = 1 - exp(-(1 - x)^3 / x)
+
+def ltb_shell_time(a, om, kv): Dimensionless = let s = sqrt(a) in 2 * s * integral(u in range(0, 1), (s * u)^2 / sqrt(om - kv * (s * u)^2 + (1 - om) * (s * u)^6))
+
+def ltb_shell_rate(a, om, kv, h_bg: km/s/Mpc): km/s/Mpc = h_bg * sqrt(om / a - kv + (1 - om) * a^2) / a
+
+-- Exterior flat LCDM dimensionless age T0 = H_bg * t0 at Om = 0.315, k = 0.
+claim ltb_exterior_t0_lo: 0.95098 < ltb_shell_time(1, 0.315, 0)
+  expect conditional_result
+  by certified_quadrature
+
+claim ltb_exterior_t0_hi: ltb_shell_time(1, 0.315, 0) < 0.95099
+  expect conditional_result
+  by certified_quadrature
+
+-- Camarena+22 P3 curvature transition profile is smooth and strictly between 0 and 1 at midpoint x = 0.5.
+claim ltb_p3_midpoint_lo: 0.221 < ltb_p3(0.5)
+  expect conditional_result
+  by interval_enclosure
+
+claim ltb_p3_midpoint_hi: ltb_p3(0.5) < 0.222
+  expect conditional_result
+  by interval_enclosure
+
+-- Nonlinear GR Lambda-LTB central shell matching SH0ES H_core = 73.04 km/s/Mpc in H_bg = 67.4, Om = 0.315:
+-- k_c = -0.453490, a_c(t0) = 1.208103 => delta_c = a_c^{-3} - 1 = -0.43286 (9.4% shallower than linear -0.4737).
+-- Full matched nonlinear ray (scripts/verify_inhomogeneous.py) has min(R') = 0.2985 > 0 (no shell crossing),
+-- giving Pantheon+20 dchi2 = +114.85 / Dovekie22 dchi2 = +52.50 at r_B = 300 Mpc (+147.36 / +149.89 at 450 Mpc).
+claim ltb_sh0es_equal_bang_time: abs(ltb_shell_time(1.20810318, 0.315, -0.45349) - ltb_shell_time(1, 0.315, 0)) < 0.0001
+  expect conditional_result
+  by certified_quadrature
+
+claim ltb_sh0es_core_rate_lo: 73.039 km/s/Mpc < ltb_shell_rate(1.20810318, 0.315, -0.45349, 67.4 km/s/Mpc)
+  expect conditional_result
+  by interval_enclosure
+
+claim ltb_sh0es_core_rate_hi: ltb_shell_rate(1.20810318, 0.315, -0.45349, 67.4 km/s/Mpc) < 73.041 km/s/Mpc
+  expect conditional_result
+  by interval_enclosure
+
+claim ltb_sh0es_nonlinear_contrast_lo: -0.433 < 1 / 1.20810318^3 - 1
+  expect conditional_result
+  by exact_rational
+
+claim ltb_sh0es_nonlinear_contrast_hi: 1 / 1.20810318^3 - 1 < -0.4328
+  expect conditional_result
+  by exact_rational
+
+-- Moderate KBC void (delta_c = -0.30, k_c = -0.266172, a_c = 1.126248): nonlinear H_core = 71.181 km/s/Mpc (+5.61% vs linear +5.30%).
+claim ltb_mod_equal_bang_time: abs(ltb_shell_time(1.12624767, 0.315, -0.266172) - ltb_shell_time(1, 0.315, 0)) < 0.0001
+  expect conditional_result
+  by certified_quadrature
+
+claim ltb_mod_core_rate_lo: 71.18 km/s/Mpc < ltb_shell_rate(1.12624767, 0.315, -0.266172, 67.4 km/s/Mpc)
+  expect conditional_result
+  by interval_enclosure
+
+claim ltb_mod_core_rate_hi: ltb_shell_rate(1.12624767, 0.315, -0.266172, 67.4 km/s/Mpc) < 71.182 km/s/Mpc
+  expect conditional_result
+  by interval_enclosure
