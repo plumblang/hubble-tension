@@ -129,3 +129,23 @@ compare maser_sbf_share_anchor: mcp_masers, trgb_sbf ~ local_rate_probe
   accept chi2 <= 9
   expect blocked unknown_dataset_dependence
   by consistency_graph
+
+-- Moresco et al. arXiv:2003.07362, SPS choice. Fractional sensitivity scenario
+-- only; redshift-dependent response and the chronometer data vector remain open.
+bounded cc_sps_choice: abs(delta) <= 0.045 assuming stat.box_bound_modeling
+
+theory rate_inside_envelopes {
+  def rate: km/s/Mpc = 71 km/s/Mpc
+}
+
+theory rate_above_lens_interval {
+  def rate: km/s/Mpc = 76 km/s/Mpc
+}
+
+claim td26_reference_membership: rate_inside_envelopes supports td26_credible
+  expect conditional_result
+  by exact_symbolic
+
+claim td26_reference_outside: rate_above_lens_interval conflicts td26_credible
+  expect conflict exact_witness
+  by exact_witness
