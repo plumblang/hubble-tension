@@ -1,0 +1,57 @@
+-- Riess et al., arXiv:2112.04510 Eqs. 4–5. Flat cosmography through cubic order.
+import ladder.cepheids_and_trgb
+
+roles sn {
+  m_b_pantheon_plus: mag "Absolute magnitude on the Pantheon+ system"
+  m_b_des_dovekie: mag "Absolute magnitude on the DES Dovekie system"
+  magnitude_argument "Dimensionless argument of the magnitude logarithm"
+  apparent_b: mag "Standardized rest frame apparent B magnitude"
+  xcal_offset: mag "DES minus Pantheon absolute magnitude offset"
+}
+
+assumptions RegimeApproximation {
+  regime.r22_kinematic_q0j0 "R22 fixed deceleration and jerk"
+}
+
+assumptions CalibrationAndInstrument {
+  calibration.dovekie_transfer "Measured DES to Pantheon photometric transfer"
+}
+
+def d_l_series(z, H0: km/s/Mpc, q0, j0): Mpc = c / H0 * z * (1 + (1 - q0) * z / 2 - (1 - q0 - 3 * q0^2 + j0) * z^2 / 6)
+
+def sn_magnitude(z, H0: km/s/Mpc, M_B: mag, q0, j0): mag = M_B + 5 mag * log10(d_l_series(z, H0, q0, j0) / 10 pc)
+
+-- Positive amplitude A = 10^(M_B / (5 mag)); the observable depends only on A / H0.
+theory uncalibrated_sn {
+  A
+  H0: km/s/Mpc
+  predict sn.magnitude_argument(z) = A * d_l_series(z, H0, -0.55, 1) / 10 pc
+}
+
+rule magnitude_from_argument: (sn.magnitude_argument) -> sn.apparent_b
+  = 5 mag * log10(magnitude_argument)
+
+claim sn_absolute_scale: forall s in (0, inf), invariant uncalibrated_sn.sn.magnitude_argument under (A, H0) -> (s * A, s * H0)
+  expect conditional_result
+  by exact_scaling
+
+inference r22_intercept: astro.hubble_intercept {
+  value shoes_hubble_flow_aB
+  derived from pantheon_shape_sample
+  conditioned on r22_hubble_flow requires regime.r22_kinematic_q0j0
+}
+
+inference pantheon_ladder_mb: sn.m_b_pantheon_plus {
+  value shoes_2022_mb0
+}
+
+-- arXiv:2610.23657 abstract. Inverse ladder assumes a standard ruler.
+inference dovekie_inverse_mb: sn.m_b_des_dovekie = -19.377 +- 0.012 mag {
+  assuming stat.gaussian_compressed
+  derived from dovekie_shape_sample, desi_dr2_bao
+  conditioned on dovekie_inverse_mb_model requires ontology.standard_bbn_recombination
+}
+
+rule transfer_to_dovekie: (sn.m_b_pantheon_plus, sn.xcal_offset) -> sn.m_b_des_dovekie
+  requires calibration.dovekie_transfer
+  = m_b_pantheon_plus + xcal_offset
