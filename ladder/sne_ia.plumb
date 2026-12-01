@@ -4,7 +4,6 @@ import ladder.cepheids_and_trgb
 roles sn {
   m_b_pantheon_plus: mag "Absolute magnitude on the Pantheon+ system"
   m_b_des_dovekie: mag "Absolute magnitude on the DES Dovekie system"
-  magnitude_argument "Dimensionless argument of the magnitude logarithm"
   apparent_b: mag "Standardized rest frame apparent B magnitude"
   xcal_offset: mag "DES minus Pantheon absolute magnitude offset"
 }
@@ -21,17 +20,13 @@ def d_l_series(z, H0: km/s/Mpc, q0, j0): Mpc = c / H0 * z * (1 + (1 - q0) * z / 
 
 def sn_magnitude(z, H0: km/s/Mpc, M_B: mag, q0, j0): mag = M_B + 5 mag * log10(d_l_series(z, H0, q0, j0) / 10 pc)
 
--- Positive amplitude A = 10^(M_B / (5 mag)); the observable depends only on A / H0.
 theory uncalibrated_sn {
-  A
+  M_B: mag
   H0: km/s/Mpc
-  predict sn.magnitude_argument(z) = A * d_l_series(z, H0, -0.55, 1) / 10 pc
+  predict sn.apparent_b(z) = sn_magnitude(z, H0, M_B, -0.55, 1)
 }
 
-rule magnitude_from_argument: (sn.magnitude_argument) -> sn.apparent_b
-  = 5 mag * log10(magnitude_argument)
-
-claim sn_absolute_scale: forall s in (0, inf), invariant uncalibrated_sn.sn.magnitude_argument under (A, H0) -> (s * A, s * H0)
+claim sn_absolute_scale: forall s in (0, inf), invariant uncalibrated_sn.sn.apparent_b under (M_B, H0) -> (M_B + 5 mag * log10(s), s * H0)
   expect conditional_result
   by exact_scaling
 
