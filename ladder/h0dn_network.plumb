@@ -1,0 +1,177 @@
+-- H0DN arXiv:2510.23823 Table 4, alternative fits to overlapping data.
+import ladder.early_universe
+
+assumptions StatisticalModel {
+  stat.h0dn_gls "Distance network covariance weighted magnitude fit"
+}
+
+-- Common observations retained even when NGC 4258, Cepheids or SNe Ia are removed.
+inference h0dn_shared_sample: hubble.provenance {
+  derived from lmc_deb
+}
+
+-- Table 4 V00. Baseline network.
+inference h0dn_v00: cosmo.hubble_constant = 73.5 +- 0.81 km/s/Mpc {
+  assuming stat.local_summary
+  derived from h0dn_shared_sample, ngc4258_maser
+  conditioned on h0dn_v00_model requires stat.h0dn_gls
+}
+
+-- Table 4 V08. Cepheids removed.
+inference h0dn_v08: cosmo.hubble_constant = 72.51 +- 1.3 km/s/Mpc {
+  assuming stat.local_summary
+  derived from h0dn_shared_sample, ngc4258_maser
+  conditioned on h0dn_v08_model requires stat.h0dn_gls
+}
+
+-- Table 4 V12. NGC 4258 removed.
+inference h0dn_v12: cosmo.hubble_constant = 73.08 +- 0.92 km/s/Mpc {
+  assuming stat.local_summary
+  derived from h0dn_shared_sample
+  conditioned on h0dn_v12_model requires stat.h0dn_gls
+}
+
+-- Table 4 V13. Type Ia supernovae removed.
+inference h0dn_v13: cosmo.hubble_constant = 73.43 +- 1.8 km/s/Mpc {
+  assuming stat.local_summary
+  derived from h0dn_shared_sample, ngc4258_maser
+  conditioned on h0dn_v13_model requires stat.h0dn_gls
+}
+
+-- Table 4 V99. All indicators; TF increases internal scatter.
+inference h0dn_v99: cosmo.hubble_constant = 73.99 +- 0.7 km/s/Mpc {
+  assuming stat.local_summary
+  derived from h0dn_shared_sample, ngc4258_maser
+  conditioned on h0dn_v99_model requires stat.h0dn_gls
+}
+
+theory h0dn_reference extends summary_lcdm {
+  assume stat.h0dn_gls
+}
+
+-- Profile one common H0. For two independent scalar Gaussians, min chi2 = pull^2.
+compare v00_cmb_spa_h0dn_3sigma: h0dn_v00, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v00_cmb_spa_h0dn_5sigma: h0dn_v00, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v00_desi_bbn_h0_3sigma: h0dn_v00, desi_bbn_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v00_desi_bbn_h0_5sigma: h0dn_v00, desi_bbn_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v08_cmb_spa_h0dn_3sigma: h0dn_v08, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v08_cmb_spa_h0dn_5sigma: h0dn_v08, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect compared
+  by consistency_graph
+
+compare v08_desi_bbn_h0_3sigma: h0dn_v08, desi_bbn_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare v08_desi_bbn_h0_5sigma: h0dn_v08, desi_bbn_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect compared
+  by consistency_graph
+
+compare v12_cmb_spa_h0dn_3sigma: h0dn_v12, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v12_cmb_spa_h0dn_5sigma: h0dn_v12, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v12_desi_bbn_h0_3sigma: h0dn_v12, desi_bbn_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v12_desi_bbn_h0_5sigma: h0dn_v12, desi_bbn_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect compared
+  by consistency_graph
+
+compare v13_cmb_spa_h0dn_3sigma: h0dn_v13, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v13_cmb_spa_h0dn_5sigma: h0dn_v13, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect compared
+  by consistency_graph
+
+compare v13_desi_bbn_h0_3sigma: h0dn_v13, desi_bbn_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare v13_desi_bbn_h0_5sigma: h0dn_v13, desi_bbn_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect compared
+  by consistency_graph
+
+compare v99_cmb_spa_h0dn_3sigma: h0dn_v99, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v99_cmb_spa_h0dn_5sigma: h0dn_v99, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v99_desi_bbn_h0_3sigma: h0dn_v99, desi_bbn_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v99_desi_bbn_h0_5sigma: h0dn_v99, desi_bbn_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare variants_share_observations: h0dn_v00, h0dn_v12 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
