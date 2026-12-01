@@ -1,146 +1,74 @@
-# plumb-hubble
+# The Hubble tension, one calibration at a time
 
-A machine-checked audit of the Hubble tension, built with [Plumb](../plumb) from public data releases: the local
-distance ladder from geometric anchors to SNe Ia, and the early-Universe chain from BBN and the CMB through BAO.
+An uncalibrated Type Ia supernova diagram measures a combination of absolute magnitude and expansion rate. Baryon acoustic oscillations (BAO) measure distances relative to a ruler. This repository asks whether the local magnitude calibration and the early sound horizon can satisfy both observations at one expansion rate.
 
-**Status: parked until Plumb is close to finished.** The survey, spec and capability plan are done (`research/01–05`,
-[ROADMAP.md](ROADMAP.md)). Until work resumes, ROADMAP.md is a requirements input that Plumb's design decisions are
-checked against. The T0 summary ladder already runs on today's Plumb.
+**The four-input summary test is live.** Any three of the R22 ladder magnitude, R22 Hubble-flow intercept, DESI DR2 BAO product and Planck 2018 drag horizon admit a common point with χ² ≤ 9. All four together exceed 9 throughout the declared parameter box. At the looser budget of 25, all four admit a point with χ² = 13.05057. These are absolute χ² budgets on the compression. A probability or discovery significance for the procedure requires separate calibration. [Four-input receipt](receipts/f1_tension/report.md)
 
-## The target result
+## What went into the four-input result
 
-> Re-derived from byte-pinned public releases, with no published H0 copied in, the local distance ladder (the
-> SH0ES R22 3492-row linear fit) and the early-Universe inverse ladder (BBN D/H + CMB θ* + DESI DR2 BAO, with the
-> sound horizon r_d computed by certified quadrature) are jointly inconsistent at a threshold frozen before
-> evaluation.
->
-> Neither SNe Ia nor BAO fix H0 on their own. SNe fix H0 only together with their absolute magnitude M_B, and BAO
-> fix only the product H0·r_d. So the conflict is between the calibration of M_B and the calibration of r_d.
->
-> Over the declared assumption graph, Plumb lists every minimal conflict core (smallest inconsistent subset of
-> inputs and assumptions) and every minimal hitting set (smallest set of assumptions whose removal restores
-> consistency). Two examples of the kind of statement it can then certify: late-time H(z) changes alone can't
-> dissolve the tension unless the SN survey cross-calibration is dropped too, and the conflict survives every corner
-> of the declared bounded-systematics box. Plumb can't say which assumption nature violates. It certifies what each
-> proposed fix has to give up.
+Riess et al. fit the magnitude and intercept jointly. The numerical reduction here reads their November 2021 release (3,492 rows, 47 parameters), whitens with the released covariance, and solves the scaled least-squares problem using QR. An independent SVD calculation checks the two exported coordinates and their complete covariance. The reconstructed expansion rate is 73.04282 km/s/Mpc and the fit gives χ² = 3552.75933 for 3445 degrees of freedom. This reduction executes in Python. Plumb verifies the downstream comparisons on the pinned numerical output. [R22 Eq. 6 and Table 5](https://arxiv.org/abs/2112.04510) · [Projection script](scripts/project_r22.py)
 
-Two numbers show the structure: DESI DR2 measures h·r_d = 101.54 ± 0.73 Mpc. Combined with the SH0ES H0 of
-73.17 ± 0.86, that gives r_d = 138.8 ± 1.9 Mpc, compared with 147.09 ± 0.26 Mpc from Planck under ΛCDM (≈4.3σ,
-computed naively from DESI 2503.14738 and SPT 2506.20707 §VI). The H0 tension and the r_d tension are the same
-contradiction.
+In axis order \(M_B, M_B - 5\log_{10}(H_0/[\mathrm{km\,s^{-1}\,Mpc^{-1}}])\), the means are −19.2529171120 and −28.5708047446 mag. The covariance off-diagonal is +0.00000844680182 mag². The diagonal elements are 0.00083513407479 and 0.00007823836085 mag². Each deletion of a supernova coordinate uses its one-coordinate marginal. Keeping both uses the full matrix. All comparisons inherit the R22 low-redshift cosmography, including fixed deceleration and jerk. [Covariance](data/r22.cov.json) · [Four-input module](ladder/tension_f1.plumb)
 
-### Why Plumb rather than a notebook
+The early inputs are the DESI DR2 flat-ΛCDM shape compression \(h r_d=101.54\pm0.73\) Mpc and the Planck base-ΛCDM ruler \(r_d=147.09\pm0.26\) Mpc. The common witness at budget 25 has \(H_0=69.9\) km/s/Mpc, \(r_d=146.98\) Mpc and \(M_B=-19.341\) mag. A separate check uses the complete released 13-row BAO vector and covariance. Its reference point paired with the R22 magnitude has χ² ≈ 10.27117. [DESI Eq. 17](https://arxiv.org/abs/2503.14738) · [Planck Table 2](https://arxiv.org/abs/1807.06209) · [13-row audit](receipts/cand_lcdm_bao_point/report.md)
 
-- **Inputs are pinned bytes.** Every input is a sha256-pinned upstream file. Each derived number carries its full
-  assumption ledger.
-- **Bounds stay out of the covariance.** Deterministic model choices (extinction law, TRGB edge detector, BBN
-  nuclear rates, recombination code) are `bounded` systematics, never variance added in quadrature. Results are
-  certified over the whole bounded box, not only at its centre.
-- **Shared nodes are caught mechanically.** If two "independent" probes share an input, Plumb flags it. Examples:
-  FRBs and BAO+BBN both use ω_b, TDCOSMO reuses the uncalibrated SN sample, and flow-corrected masers depend on
-  ladder distances.
+## Which indicator deletions matter?
 
-## Candidate headline claims (in build order)
+Each row compares a single published Hubble Constant Distance Network (H0DN) fit against an early determination. The entries are absolute differences divided by the combined Gaussian standard error, using the quoted two-decimal summaries. The variants share observations and are compared separately. [H0DN Table 4](https://arxiv.org/abs/2510.23823) · [All 20 threshold decisions](receipts/h0dn/report.md)
 
-1. **M_B vs r_d.** From the R22 matrices and the early-Universe chain: each triple of {ladder M_B, uncalibrated SN
-   shape, BAO, BBN + θ* r_d} is consistent; all four together are not.
-2. **Multi-indicator cores.** In the H0 Distance Network (H0DN, 2510.23823) compared with the combined SPT+Planck+ACT
-   CMB result (CMB-SPA), no single indicator appears in every conflict core. Dropping Cepheids, SNe Ia or NGC 4258
-   still leaves 2.6–5.9σ. A single fix inside the ladder has to hit something every path shares: the anchors
-   together, the Hubble-flow velocities, or the statistical model.
-3. **Bounded-box robustness.** SH0ES/H0DN vs CMB is in conflict at every vertex of the declared systematics box,
-   while SH0ES vs CCHP (Freedman's Chicago–Carnegie TRGB/JAGB programme) is consistent at every vertex. Every bound
-   width cites a published table.
-4. **Late-time fixes need two broken assumptions.** In a cosmographic H(z) family, BAO + uncalibrated SNe exclude
-   H0 ≥ 72 unless the SN survey cross-calibration is also given up.
+| H0DN fit | Local H₀ (km/s/Mpc) | CMB-SPA as quoted by H0DN, 67.24 ± 0.35 | DESI + BBN, 68.51 ± 0.58 |
+| --- | ---: | ---: | ---: |
+| V00 baseline | 73.50 ± 0.81 | 7.09σ | 5.01σ |
+| V08 remove Cepheids | 72.51 ± 1.30 | 3.91σ | 2.81σ |
+| V12 remove NGC 4258 | 73.08 ± 0.92 | 5.93σ | 4.20σ |
+| V13 remove SNe Ia | 73.43 ± 1.80 | 3.38σ | 2.60σ |
+| V99 all indicators | 73.99 ± 0.70 | 8.62σ | 6.03σ |
 
-## Ladder DAG
+Each named single deletion leaves a conflict with the combined SPT, Planck and ACT CMB estimate at the 3σ budget. Only V12 of those deletions still conflicts there at 5σ. Dropping Cepheids also removes the Milky Way and LMC anchors from V08. Dropping NGC 4258 removes its TRGB and surface-brightness-fluctuation paths from V12. V99 includes the internally discrepant Tully–Fisher indicator. Exact minimal assumption hitting sets require the network covariance and a declared set of allowed changes. [H0DN §V](https://arxiv.org/abs/2510.23823)
 
-```text
-LOCAL                                                        EARLY UNIVERSE
-Gaia/HST parallax ─┐                                         BBN D/H, nuclear rates ─► ω_b ─┐
-LMC/SMC DEBs ──────┼─► Cepheid PL (γ_Z, crowding) ─┐         CMB θ*, ω_c ───────────────────┼─► r_d (z_drag, quadrature)
-NGC 4258 maser ────┘   TRGB / JAGB / Miras ────────┼─► SN Ia calibrators ─► M_B            │        │
-                                                   │                        │               │        │
-                                                   │                        ▼               │        ▼
-                                                   │      uncalibrated Hubble-flow SN ◄──► DESI DR2 BAO (H0·r_d)
-                                                   │      shape E(z), peculiar-velocity              ▲
-                                                   │      corrected                                  │
-                                                   └──────────── H0 = f(M_B) ═══ conflict ═══ H0 = g(r_d)
-                                                                                                     │
-                                       late-time H(z) (ΛCDM, w0wa, cosmography) enters BAO and θ* ───┘
+## What else runs
+
+| Question | Finding |
+| --- | --- |
+| Are the anchors and SN calibration consistent with their units and conventions? | The common additive DEB zero point cancels from LMC minus SMC. The NGC 4258 distance reproduces the rounded modulus. The SN magnitude observable has an exact absolute-scale degeneracy. [Anchors](receipts/anchors/report.md) · [SNe Ia](receipts/sne_ia/report.md) |
+| Does the early-universe integral give the expected ruler? | At supplied drag redshift 1059.94, the radiation-plus-matter closed form and quadrature agree within 10⁻⁸ Mpc and give 147.10–147.12 Mpc at the research fiducial. Inserting 1020.7 gives 150.75–150.77 Mpc. Determining the drag redshift requires recombination physics. [Sound horizon](receipts/sound_horizon/report.md) |
+| Can the early summaries be pooled? | Plumb refuses joint Planck H₀ and ruler marginals, exact DR2 reuse in P-ACT-LB2, and DR1/DR2 tracer overlap in the tagged P-ACT-LB comparison. The full-precision DESI early-CMB Gaussian reproduces zero χ² at the archived mean, including θ★ = 0.01041027. [Early ladder](receipts/early_universe/report.md) · [Early CMB](receipts/early_cmb/report.md) · [DESI release](https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base/desi-bao-all_CMB-compressed-theta-ombh2-ombch2/chain.updated.yaml) |
+| Does the tension survive bounded changes? | R22 vs CMB-SPA exceeds χ² = 21.81 throughout a symmetric ±0.81 km/s/Mpc reddening sensitivity box. H0DN vs its SPA reference exceeds 48.89 throughout a ±0.09 covariance-choice box. Both hold statistical widths fixed. SH0ES and CCHP share NGC 4258. Their separate summaries cannot establish all-corner agreement. Even an independent-error calculation puts the far CCHP corner above the 3σ budget for SH0ES HST+JWST. [Bounds and refusals](receipts/robustness/report.md) |
+| Which side probes share observations? | TDCOSMO shares survey-specific SN shapes. MCP and TRGB–SBF share NGC 4258. Xu et al. fix the Planck18 background. A separate, unvalued FRB refit using the DESI BBN prior triggers a BBN-overlap refusal. The mass-sheet transformation preserves delays under a matching H₀ scaling. Lensing, GW and FRB credible intervals enter as interval-membership statements. [Side probes](receipts/independent_probes/report.md) · [Xu et al. §III](https://arxiv.org/html/2507.18946v1) |
+| Does changing the expansion history resolve the tension? | A fixed 4% shorter ruler fits the R22 block and compressed BAO at χ² ≈ 1.32, and fails the standard-recombination eligibility check. Both late-time CPL candidates are blocked on the R22 intercept and the flat-ΛCDM compressions. A free survey offset alone supplies no recalibrated shape likelihood. The size-two resolution remains open. [Conditioning checks](receipts/conditioning/report.md) · [Early-shift audit](receipts/cand_early_rd_shift/report.md) · [Late-time audit with offset](receipts/cand_late_w0wa_sn_xcal/report.md) |
+
+## Inventory
+
+The 18 golden receipts contain 114 findings across 21 modules. There are 31 numerical comparisons within budget, 23 conflicts, 25 refusals, 17 verified conditional claims and 18 explicitly unassessed entries. The count includes repeated obligations when multiple candidates face the same scope. All 79 inline expectations hold.
+
+| Modules | Obligations and receipts |
+| --- | --- |
+| [shared](ladder/shared.plumb), [anchors](ladder/anchors.plumb), [cepheids_and_trgb](ladder/cepheids_and_trgb.plumb) | Canonical shared sources, reference geometry and published primary-indicator variants. [7 anchor findings](receipts/anchors/report.md) |
+| [sne_ia](ladder/sne_ia.plumb), [independent_probes](ladder/independent_probes.plumb) | [SN scaling](receipts/sne_ia/report.md) and [12 side-probe findings](receipts/independent_probes/report.md) |
+| [early_universe](ladder/early_universe.plumb), [early_cmb](ladder/early_cmb.plumb), [sound_horizon](ladder/sound_horizon.plumb) | [6 early-ladder](receipts/early_universe/report.md), [3 early-CMB](receipts/early_cmb/report.md) and [8 ruler findings](receipts/sound_horizon/report.md) |
+| [h0dn_network](ladder/h0dn_network.plumb), [tension_f1](ladder/tension_f1.plumb), [robustness](ladder/robustness.plumb) | [21 network](receipts/h0dn/report.md), [11 four-input](receipts/f1_tension/report.md) and [5 bounded-systematic findings](receipts/robustness/report.md) |
+| [backgrounds](ladder/backgrounds.plumb), [conditioning](ladder/conditioning.plumb), [scopes](ladder/scopes.plumb) | Candidate predictions, [5 conditioning and BAO checks](receipts/conditioning/report.md), [6 open observations](receipts/scopes/report.md) |
+| [Seven candidate modules](ladder/candidates/) | [H0DN baseline](receipts/cand_lcdm_baseline/report.md), [T0 core](receipts/cand_lcdm_t0/report.md), [T1 BAO point](receipts/cand_lcdm_bao_point/report.md), [early ruler shift](receipts/cand_early_rd_shift/report.md), [extra radiation](receipts/cand_delta_neff/report.md), [late CPL](receipts/cand_late_w0wa/report.md), [late CPL with a survey offset](receipts/cand_late_w0wa_sn_xcal/report.md) |
+
+## Reproduce the checks
+
+Use the matching Plumb v3 snapshot, version 0.0.0, executable SHA-256 `8ffb2f43a869e71f8116e30b468eeb5210f4a102d20baf7367d79a4956698441`. On the development machine it is installed as `/tmp/plumb-hubble-cli`. From this repository, with that executable available as `plumb` on your PATH:
+
+```sh
+plumb fmt --check ladder/*.plumb ladder/candidates/*.plumb
+plumb lock --check .
+TMPDIR=/tmp plumb validate .
+python scripts/verify_receipts.py --plumb "$(command -v plumb)"
 ```
 
-M_B and r_d meet at the uncalibrated SN + BAO bridge. Independent probes (TDCOSMO lensing time delays, GW sirens,
-MCP megamasers, SBF, SN II, FRBs, cosmic chronometers) attach as side inferences, with their shared nodes declared.
+The lock covers 21 modules and 12 numeric artifacts. The seven candidate files each declare an audit of a frozen scope. The replay script checks every finding in the committed receipts, including uncovered phenomena and both CLI entry points for each candidate. The goldens use the explicit standard library to record its lock hash. [Frozen scopes](ladder/scopes.plumb) · [Receipts](receipts/)
 
-## Data traps already found
+To reproduce the upstream projection, run the following with NumPy, SciPy and Astropy installed. The fetcher itself uses only the Python standard library. It verifies release hashes, including the R22 covariance's Git LFS content, before analysis. It also fetches the separate Pantheon+ table and covariance releases for future row-level checks. The R22 projection uses only its three matching FITS files.
 
-Each one is pinned and declared, never silently fixed.
-
-- **q0 = −0.55 and j0 = 1 are baked into the SH0ES data vector y**, in the Hubble-flow rows 3215–3491. Testing a
-  non-ΛCDM H(z) means rebuilding those rows from m_B and z, or using the M_B form, so a w0wa bridge on R22 must come
-  out blocked.
-- **Two release files look like answers but aren't the paper's fit.**
-  - `lstsq_results.txt` gives H0 = 73.32, not the paper's 73.04. It's the prior centre, not the solution.
-  - The Nov-2021 y vector and the later `Pantheon+SH0ES.dat` are different versions: they differ by up to 0.055 mag
-    on calibrator rows.
-  - We pin one version.
-- **Some covariances fold model choices into Gaussian variance.** Pantheon+ STAT+SYS and DESI's BAO systematics
-  both do this. Each is declared as a statistical-model assumption and split by systematic group where the files
-  allow.
-- **The released DESI DR2 covariance doesn't match Table IV of the paper.** The LRG3+ELG1 D_M/r_d error is 6%
-  larger. We pin one and never mix them.
-- **"CMB" combinations can already contain BAO.** P-ACT-LB (Planck+ACT+lensing+DESI BAO) includes DESI, so adding
-  DESI again double-counts it.
-- **The BBN nuclear-rate choice moves ω_b by ~3σ** (Cooke+2018). It is a bounded model choice, not noise.
-- **Gaia data releases supersede anchors.** A new Gaia release (DR4 is the first) must supersede every Milky Way
-  parallax pin as a new revision, never as an edit in place.
-
-## What this cannot establish
-
-- **Which fix is true.** Ranking hitting sets by physical plausibility is a prior, not a theorem.
-- **Undeclared systematics.** Cores are minimal only relative to the declared assumptions. Analyst-choice spread is
-  real: the CosmoVerse TRGB challenge (2611.05468) found a spread 3.4× the quoted errors.
-- **Upstream pixels and simulations.** HST/JWST crowding photometry, BBC bias simulations, lens kinematics and GW
-  calibration are not re-derived. The released matrices and budgets enter as named upstream assumptions.
-- **Full CMB likelihoods.** Compressed (θ*, ω_b, ω_c) priors certify ΛCDM/r_d bookkeeping. Damping-tail, A_L and
-  extended-model (e.g. early dark energy) adjudication need Boltzmann codes behind a versioned backend. Where
-  profile and Bayesian summaries disagree, Plumb reports non-identifiable.
-- **Bayesian evidences.** From summaries, Plumb can give naive Nσ, Gaussian parameter differences and bounded worst
-  cases, but not evidences.
-- **The choice of threshold.** Thresholds and metrics are pre-registered in a frozen `scope`, and cores are
-  reported at both 3σ and 5σ.
-- **New physics from a theory swarm.** Automated candidate screening is expected to yield a certified catalogue of
-  known resolution classes plus coverage gaps, not new physics.
-
-## Milestones
-
-| | What gets certified | Plumb capabilities needed |
-| --- | --- | --- |
-| **K0** | Referee holes closed: enforced workspace locks, leak-free ledgers, non-diluted per-block checks, two-sided χ²_min enclosures, and observable-group all-cores. | workspace module-pin check; selective-import closure & namespacing; bridge-scoped grants; Planck (H0, r_d) covariance fix; per-block budgets & partition Δχ²; χ²_min enclosures; per-observable `Uncovered`; relative quadrature tolerance; all-cores enumeration |
-| **F1** | First publishable receipt: M_B vs r_d at T0, then T1 (BBN ω_b + CMB θ* + DESI DR2 with r_d by certified quadrature) — every triple consistent, all four inconsistent, with all minimal cores and hitting sets. | witness-first checking and memoised quadrature panels for T1 nonlinear checks |
-| **K1** | Scope as referee: candidates can swap, free, and relax, never alter data, obligations, or budgets; swarm becomes safe to run. | parameterised `scope ... for T`; `plumb audit`; candidate whitelist and assumption quarantine; complexity ledger with literal counting; witness artifact import; `audit_body/v2` with `next_action` and attempt chains |
-| **S0** | Mock-universe calibration (null ΛCDM, +0.15 mag anchor offset, −4% r_d shrink) measuring false-discovery rate and power before touching real claims. | external orchestrator MVP and canary suite (runs against K1) |
-| **K2** | Variants, relaxations, and counter-constraint coverage: exhaustive hitting sets over declared relaxations, minimal systematic stretch factors, and H0DN / bounded-box / late-time claims. | `variant ... swap/free/relax`; consequence closure; declared `relaxable` knobs and minimal-scale solver; relaxation hitting sets; predictive-surplus (`Accommodation`) and counter-constraint coverage gates |
-| **S1** | One-knob census at T1: certified catalogue across Contradicted, Uncovered, NotContradicted, Accommodation, and Explains, plus explicit coverage gaps; swarm becomes useful here. | frozen T1 scope and blind holdout (runs against K2) |
-| **M1 / T2** *(parallel track)* | SH0ES R22 (3492 rows, 47 parameters, 3492² covariance) re-derived from raw FITS bytes, emitting `h0_ladder` / `mb_ladder` factors (cross-checked by factorised M1b), plus Pantheon+ and H0DN T2 ingestion. | FITS/CSV readers; per-row eval budget; validated floating-point LDLᵀ; scope-pack cache and f64 screener; GLS fit certificate; emitted factors; row-ID data-leaf overlap gate |
-| **K4** | Claim-grade scoring: licensed `Explains@T` verdicts, size-2 census (S2), and sealed predictions for future releases (Gaia DR4, DESI DR3, JWST). | fit-optimality certificates and confidence-box enclosures; prequential log-score obligation; emitted sealed predictions |
-| **K5** | External T3 backend protocol (Boltzmann / full CMB likelihoods) for at most ~10 finalists, recorded strictly as backend-evaluated, never kernel-certified. | versioned backend manifest and discrepancy-bound ledger; profile-vs-Bayesian `NonIdentifiable` gate |
-
-Full definitions, anti-gaming rules, latency targets, and commit-by-commit details are in [ROADMAP.md](ROADMAP.md).
-
-## Layout and relationship to Plumb
-
-```text
-research/   survey notes: anchors, SNe Ia, early Universe, independent probes, Plumb gap analysis
-notes/      working notes (neon-style-advice.md: framing and .plumb style conventions)
-ladder/     .plumb modules, one rung or dataset per file (anchors/, cepheids/, trgb/, sn/, early/), plus
-            shared.plumb (cross-rung nuisances only) and tension.plumb / scopes/ (audits)
-data/       raw/<source>/<upstream filename>: byte-identical, sha256-pinned in plumb.lock, fetched by scripts/fetch.py
-receipts/   golden receipts per milestone, never overwritten
+```sh
+python scripts/fetch_upstream.py .cache/upstream
+python scripts/project_r22.py .cache/upstream .cache/reprojected
+for file in .cache/reprojected/*.json; do cmp "$file" "data/${file##*/}"; done
 ```
 
-This repo uses Plumb the way a scientist would and is not part of it. A module moves into `plumb/std` only after its
-receipt is golden and it has been reviewed, and then as a new locked revision. Large upstream files (the 48.8 MB
-SH0ES covariance, the Pantheon+ covariances) are pinned and fetched, never committed.
+Native GLS certification (M1), a calibration-disjoint shape likelihood, a joint BBN + early-CMB + BAO inverse fit, exhaustive relaxation and holdout scoring (K1/K2), and a versioned CMB backend (K5) remain open. The active data-to-verdict chain and its limitations are recorded separately from the longer-term requirements. [Compiler and data gaps](GAPS_FOR_PLUMB.md) · [Roadmap](ROADMAP.md) · [Source surveys](research/)
