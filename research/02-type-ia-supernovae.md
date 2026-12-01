@@ -290,129 +290,139 @@ systematics explicit. Syntax beyond the current examples is flagged `-- GAP`.
 -- SH0ES R22 distance ladder, y = L q (arXiv:2112.04510 §2.1, Eq. 6); DataRelease c447f0fe.
 import std.statistics
 
-assumption cosmography.r22_kinematic : RegimeApproximation "HF rows use D_L = cz[1 + (1-q0)z/2 - (1-q0-3q0^2+j0)z^2/6]/H0 with q0 = -0.55, j0 = 1, 0.0233 < z < 0.15."
-assumption flow.carrick15_2mpp        : PhysicalOntology "zHD uses 2M++ linear-theory flows (beta = 0.431, V_ext) and group redshifts."
-assumption sn.pplus_standardization   : CalibrationAndInstrument "Calibrator and HF m_B^0 share one SALT2-B22 + BS21 + BBC chain and Fragilistic zero points."
-assumption sn.luminosity_universality : RegimeApproximation "Standardized M_B^0 is the same for SNe in Cepheid hosts and in Sa-Sd HF hosts."
-assumption bbc.fiducial_lcdm_sims     : RegimeApproximation "Bias corrections simulated in flat LCDM, Omega_m = 0.3."
-assumption stat.gaussian_ladder       : StatisticalModel "y is Gaussian with covariance C including Cepheid background and SN systematics."
+assumptions RegimeApproximation {
+  -- HF rows use D_L = cz[1 + (1-q0)z/2 - (1-q0-3q0^2+j0)z^2/6]/H0 with q0 = -0.55, j0 = 1.
+  regime.r22_kinematic_q0j0 "SH0ES HF cosmography (q0 = -0.55, j0 = 1, 0.0233 < z < 0.15)"
+  regime.sn_luminosity_universality "Same standardized M_B^0 in Cepheid and Sa-Sd HF hosts"
+  regime.bbc_fiducial_lcdm_sims "Bias corrections simulated in flat LCDM (Omega_m = 0.3)"
+}
 
-artifact shoes_rows : Axes                -- 3492-row manifest: block, role, host, survey, CID (derived from L sparsity)
-  sha256 "<manifest sha256>"
-  rows   3492
+assumption ontology.carrick15_2mpp: PhysicalOntology "2M++ linear-theory peculiar-velocity flows (beta = 0.431)"
+assumption calibration.pplus_standardization: CalibrationAndInstrument "Shared SALT2-B22 + BS21 + BBC + Fragilistic chain"
+assumption stat.gaussian_ladder: StatisticalModel "Gaussian covariance C including Cepheid background and SN sys"
 
-artifact shoes_params : Axes              -- 47 entries; index 44 is the undocumented dummy X
-  sha256 "<manifest sha256>"
-  rows   47
+artifact shoes_rows: Axes                -- 3492-row manifest: block, role, host, survey, CID
+  from "data/shoes_r22.axes.json"
+  rows 3492
 
-artifact shoes_y : Table
-  sha256 "10bb034ca3fff53f6625c9fe47ebd054b37ef45d1140af1c766831cfa6871433"
-  axes   shoes_rows
-  rows   3492
+artifact shoes_params: Axes              -- 47 entries; index 44 is the undocumented dummy X
+  from "data/shoes_r22_params.axes.json"
+  rows 47
 
-artifact shoes_L : Matrix                 -- GAP: rectangular Matrix[shoes_params, shoes_rows]; FITS float32 BE reader
-  sha256 "9a2ce872dd20ed4fdf5005ce62a805d3eefbbb0b20b0c614013e7c0094009db8"
-  axes   shoes_params, shoes_rows
+artifact shoes_y: Table
+  from "data/ally_shoes_ceph_topantheonwt6.fits"
+  axes shoes_rows
+  rows 3492
 
-artifact shoes_C : Matrix
-  sha256 "a42778672d25df7a559bd2949b1e412b99b2e35dd9a36895f6b38828be019172"
-  axes   shoes_rows
+artifact shoes_L: Matrix                 -- GAP: rectangular Matrix[shoes_params, shoes_rows]; FITS float32 BE reader
+  from "data/alll_shoes_ceph_topantheonwt6.fits"
+  axes shoes_params, shoes_rows
+
+artifact shoes_C: Matrix
+  from "data/allc_shoes_ceph_topantheonwt6.fits"
+  axes shoes_rows
 
 -- The record itself is conditioned: HF rows carry the cosmography and flow model inside y.
-inference shoes_ladder : Vector[shoes_rows, mag]
+inference shoes_ladder: Vector[shoes_rows, mag] {
   value shoes_y["y"]
-  noise gaussian(cov := shoes_C) assuming stat.gaussian_ladder
-  conditioned on r22_cosmography requires cosmography.r22_kinematic
-    valid when rows(shoes_rows["block"] == "hf") and z <= 0.15                    -- GAP: row-scoped validity
-  conditioned on carrick15_flows requires flow.carrick15_2mpp
-  conditioned on pplus_bbc requires sn.pplus_standardization, bbc.fiducial_lcdm_sims
-  assuming sn.luminosity_universality
+  noise gaussian(cov = shoes_C) assuming stat.gaussian_ladder
+  conditioned on r22_cosmography requires regime.r22_kinematic_q0j0
+    valid when rows(shoes_rows["block"] == "hf") and z <= 0.15        -- GAP: row-scoped validity
+  conditioned on carrick15_flows requires ontology.carrick15_2mpp
+  conditioned on pplus_bbc requires calibration.pplus_standardization, regime.bbc_fiducial_lcdm_sims
+  assuming regime.sn_luminosity_universality
+}
 
-theory r22_linear_ladder
-  param q : Vector[shoes_params, mag]                                               -- GAP: vector-valued params
-  grants cosmography.r22_kinematic, flow.carrick15_2mpp, sn.pplus_standardization,
-         sn.luminosity_universality, bbc.fiducial_lcdm_sims
-
-bridge r22_design : r22_linear_ladder -> shoes_ladder
-  | row => linear(shoes_L, q)[row]                                                  -- GAP: linear bridge from a matrix artifact
+theory r22_linear_ladder {
+  q: Vector[shoes_params, mag]                                         -- GAP: vector-valued params
+  assume regime.r22_kinematic_q0j0, ontology.carrick15_2mpp, calibration.pplus_standardization,
+         regime.sn_luminosity_universality, regime.bbc_fiducial_lcdm_sims
+  predict r22_design {
+    shoes.row(row) = linear(shoes_L, q)[row]                           -- GAP: linear prediction from a matrix artifact
+  }
+}
 
 -- Certify rather than search: the GLS optimum is unique (L full column rank, C SPD), so stationarity
 -- L C^-1 (y - L^T q_hat) = 0 is a sufficient optimality certificate checkable by LDLT.
-claim r22_gls_optimum : r22_design attains min chi2 at q := r22_qhat               -- GAP: gls_ldlt kernel + certificate
-  := by gls_ldlt
+claim r22_gls_optimum: r22_linear_ladder.r22_design attains min chi2 at q = r22_qhat   -- GAP: gls_ldlt kernel + certificate
+  by gls_ldlt
 
-def h0_r22 := 10 ^ (r22_qhat[46] / 5) km/s/Mpc                                      -- derived, interval-propagated
+def h0_r22 = 10^(r22_qhat[46] / 5) km/s/Mpc                            -- derived, interval-propagated
 
 -- Fixed-point compare is expressible with today's kernel once q is a vector param:
-compare r22_baseline : shoes_ladder ~ r22_design
-  at     q := r22_qhat                                                              -- 47 published/re-solved values
-  accept chi2 <= 3638.0                                                             -- ~chi2_3445 99th pct; R22 chi2 = 1.03 x 3445
+compare r22_baseline: shoes_ladder ~ r22_linear_ladder.r22_design
+  at q = r22_qhat                                                      -- 47 published/re-solved values
+  accept chi2 <= 3638.0                                                -- ~chi2_3445 99th pct; R22 chi2 = 1.03 x 3445
   expect compared
-  := by gaussian_ldlt
+  by gaussian_ldlt
 ```
 
 Intended triad (rule 4): **pass** — re-solved q̂ reproduces 5 log H0 = 9.318 ± 0.031 and χ²/dof ≈ 1.03;
 **conflict** — append the inverse-ladder row M_B = −19.401 ± 0.027 (P&S 2022) and evaluate at the SH0ES q̂
-(χ² jump ≈ ((−19.253 + 19.401)/√(0.027² + 0.027²))² ≈ 15 for one extra dof) → `expect conflict`; **refusal** — a bridge whose
-theory is w0waCDM consuming `shoes_ladder` must be `blocked incompatible_conditioning by cosmography.r22_kinematic`.
+(χ² jump ≈ ((−19.253 + 19.401)/√(0.027² + 0.027²))² ≈ 15 for one extra dof) → `expect conflict`; **refusal** — a theory
+with w0waCDM consuming `shoes_ladder` must be `blocked incompatible_conditioning from regime.r22_kinematic_q0j0`.
 
 ### 6B. Factorised rung-2 → rung-3 with explicit kinematics
 
 ```plumb
-import ladder.cepheid_hosts      -- exports inference mu_host : Vector[sn_hosts, mag] with its 37x37 cov
-import std.photometry.fragilistic -- nuisance zp[survey, filter] pooled by symbol
+import ladder.cepheid_hosts          -- exports inference mu_host : Vector[sn_hosts, mag] with its 37x37 cov
+import std.photometry.fragilistic    -- nuisance zp[survey, filter] pooled by symbol
 
-assumption regime.cosmography_low_z : RegimeApproximation "Third-order kinematic expansion of D_L valid for z <= 0.15."
-assumption math.snap_bound          : MathematicalPremise "|s0| <= 2, so the O(z^3) remainder is <= 2e-4 mag for z <= 0.15."
+assumption regime.cosmography_low_z: RegimeApproximation "Third-order kinematic D_L expansion for z <= 0.15"
+assumption math.snap_bound: MathematicalPremise "|s0| <= 2 gives O(z^3) remainder <= 2e-4 mag for z <= 0.15"
 
-artifact pplus_dat : Table           sha256 "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8"  rows 1701
-artifact pplus_cov_stat : Matrix     sha256 "<STATONLY.cov sha256>"   axes pplus_axes
+artifact pplus_dat: Table
+  from "data/Pantheon+SH0ES.dat"
+  rows 1701
+artifact pplus_cov_stat: Matrix
+  from "data/Pantheon+SH0ES_STATONLY.cov"
+  axes pplus_axes
 
-nuisance zp_found_g : mag ~ gaussian(sigma := 0.007 mag)           -- one per (survey, filter); Fragilistic cov in reality
+nuisance zp_found_g: mag ~ gaussian(sigma = 0.007 mag)                 -- one per (survey, filter); Fragilistic cov in reality
   assuming calibration.fragilistic_crosscal
-nuisance gamma_mass : mag ~ gaussian(sigma := 0.007 mag)           -- P+ gamma = -0.003(7)
+nuisance gamma_mass: mag ~ gaussian(sigma = 0.007 mag)                 -- P+ gamma = -0.003(7)
 
-measurement sn_calib_mb : Vector[sn_calib_lcs, mag]                -- 77 LC rows, 42 SNe
-  value     pplus_dat["m_b_corr"] where IS_CALIBRATOR == 1          -- GAP: row filters on artifacts
-  shared    zp_found_g along pplus_dat["dmb_dzp_found_g"]            -- response vectors from retraining
-  shared    gamma_mass along pplus_dat["mass_step_response"]
-  bounded   scatter_model : abs(delta) <= 1 along pplus_dat["d_scattermod"]   -- BS21 vs G10/C11 envelope, not variance
-  noise     gaussian(cov := pplus_cov_stat[calib])
-  select    by_distance z_hel <= 0.011                               -- volume-limited; no flux-limited bias stage
-  conditioned on pplus_bbc requires bbc.fiducial_lcdm_sims
+inference sn_calib_mb: Vector[sn_calib_lcs, mag] {                     -- 77 LC rows, 42 SNe
+  value pplus_dat["m_b_corr"] where IS_CALIBRATOR == 1                 -- GAP: row filters on artifacts
+  shared zp_found_g along pplus_dat["dmb_dzp_found_g"]                 -- response vectors from retraining
+  shared gamma_mass along pplus_dat["mass_step_response"]
+  bounded scatter_model: abs(delta) <= 1 along pplus_dat["d_scattermod"]   -- BS21 vs G10/C11 envelope, not variance
+  noise gaussian(cov = pplus_cov_stat[calib])
+  select by_distance z_hel <= 0.011                                    -- volume-limited; no flux-limited bias stage
+  conditioned on pplus_bbc requires regime.bbc_fiducial_lcdm_sims
+}
 
-measurement sn_hf_mb : Vector[sn_hf_lcs, mag]                      -- 277 LC rows, 238 SNe
-  value     pplus_dat["m_b_corr"] where USED_IN_SH0ES_HF == 1
-  shared    zp_found_g along pplus_dat["dmb_dzp_found_g"]            -- same symbol: cancels in M_B - a_B
-  shared    gamma_mass along pplus_dat["mass_step_response"]
-  bounded   scatter_model : abs(delta) <= 1 along pplus_dat["d_scattermod"]
-  noise     gaussian(cov := pplus_cov_stat[hf] + pv_cov(sigma_v := 250 km/s)) -- GAP: PV covariance constructor
-  select    truncate observed abs(c) <= 0.15, abs(x1) < 2, host_type in Sa..Sd
-  conditioned on carrick15_flows requires flow.carrick15_2mpp
-  conditioned on pplus_bbc requires bbc.fiducial_lcdm_sims
+inference sn_hf_mb: Vector[sn_hf_lcs, mag] {                           -- 277 LC rows, 238 SNe
+  value pplus_dat["m_b_corr"] where USED_IN_SH0ES_HF == 1
+  shared zp_found_g along pplus_dat["dmb_dzp_found_g"]                 -- same symbol: cancels in M_B - a_B
+  shared gamma_mass along pplus_dat["mass_step_response"]
+  bounded scatter_model: abs(delta) <= 1 along pplus_dat["d_scattermod"]
+  noise gaussian(cov = pplus_cov_stat[hf] + pv_cov(sigma_v = 250 km/s)) -- GAP: PV covariance constructor
+  select truncate observed abs(c) <= 0.15, abs(x1) < 2, host_type in Sa..Sd
+  conditioned on carrick15_flows requires ontology.carrick15_2mpp
+  conditioned on pplus_bbc requires regime.bbc_fiducial_lcdm_sims
+}
 
-theory sn_ladder_kinematic
-  param M_B : mag
-  param H0  : km/s/Mpc
-  param q0  : Dimensionless
-  param j0  : Dimensionless
-  param mu  : Vector[sn_hosts, mag]          -- tied to ladder.cepheid_hosts.mu_host by a shared-parameter edge
-
-bridge sn_calib_bridge : sn_ladder_kinematic -> sn_calib_mb
-  | m_b_corr, host => mu[host] + M_B
-
-bridge sn_hf_bridge : sn_ladder_kinematic -> sn_hf_mb
-  | m_b_corr, z => M_B + 5 * log10(c * z * (1 + (1 - q0) * z / 2 - (1 - q0 - 3 * q0^2 + j0) * z^2 / 6) / (H0 * 10 pc))
-  bounded truncation : abs(delta) <= 2e-4 mag assuming math.snap_bound, regime.cosmography_low_z
+theory sn_ladder_kinematic {
+  M_B: mag
+  H0: km/s/Mpc
+  q0
+  j0
+  mu: Vector[sn_hosts, mag]          -- tied to ladder.cepheid_hosts.mu_host by a shared-parameter edge
+  predict sn.calib_m_b(host) = mu[host] + M_B
+  predict sn_hf {
+    sn.hf_m_b(z) = M_B + 5 * log10(c * z * (1 + (1 - q0) * z / 2 - (1 - q0 - 3 * q0^2 + j0) * z^2 / 6) / (H0 * 10 pc))
+  }
+}
 
 -- Structural claim: SN data alone constrain only M_B - 5 log10 H0 (cf. free_ruler_scaling in desi_bao.plumb).
-claim sn_hf_degeneracy : forall s in (0, inf), invariant sn_hf_bridge under (H0, M_B) -> (s * H0, M_B + 5 * log10(s))
-  := by exact_scaling
+claim sn_hf_degeneracy: forall s in (0, inf), invariant sn_ladder_kinematic.sn_hf under (H0, M_B) -> (s * H0, M_B + 5 * log10(s) * 1 mag)
+  by exact_scaling
 
-compare ladder_joint : ladder.cepheid_hosts.mu_host, sn_calib_mb, sn_hf_mb ~ sn_ladder_kinematic
-  at     M_B := -19.253 mag, H0 := 73.04 km/s/Mpc, q0 := -0.55, j0 := 1, mu := ladder.cepheid_hosts.mu_hat
+compare ladder_joint: ladder.cepheid_hosts.mu_host, sn_calib_mb, sn_hf_mb ~ sn_ladder_kinematic
+  at M_B = -19.253 mag, H0 = 73.04 km/s/Mpc, q0 = -0.55, j0 = 1, mu = ladder.cepheid_hosts.mu_hat
   accept chi2 <= <chi2 quantile>
-  := by gaussian_ldlt
+  by gaussian_ldlt
 ```
 
 Inverse-ladder hook: a `prediction mb_inverse` derived from `bao ∘ sn_shape` (same SN axes, same nuisance symbols,

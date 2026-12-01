@@ -111,7 +111,7 @@ Base conventions on `examples/cosmology/*.plumb` and fix the naming drift alread
 
 5. **Readability for a cosmologist who has never seen Plumb:**
    - **Top 2-line header:** paper + arXiv ID + table/equation + upstream release tag/commit.
-   - **Fixed top-to-bottom section rhythm:** `import` → `assumption` → `artifact` → `nuisance` → `measurement`/`inference` → `theory` + `bridge` → `claim` + `compare`.
+   - **Fixed top-to-bottom section rhythm:** `import` → `audit` (in candidates) → `roles` / `assumptions` → `artifact` → `nuisance` → `measurement`/`inference` → `theory { ... predict ... }` → `rule` → `claim` + `compare` → `scope`.
    - **Use standard physics symbols:** `H0`, `M_B`, `r_d`, `Omega_m`, `omega_b`, `theta_star`, `q0`, `j0`, `gamma_Z` (never `hubble_param` or `obs_1`).
    - **Comment the physics traps, not the syntax:** e.g. `-- cancels between N4258 and SN hosts` or `-- q0=-0.55 baked into R22 y; blocks w0waCDM`.
    - **Showcase `measurement` vs `inference` visibly:** every compressed BAO/CMB/anchor input should clearly be `inference ... conditioned on`, while raw photometry/parallaxes/D/H are `measurement`. That single visual cue teaches Plumb's core idea in 5 seconds.

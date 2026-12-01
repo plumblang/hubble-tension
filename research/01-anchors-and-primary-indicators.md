@@ -237,68 +237,83 @@ The modules are `std.ladder.anchors`, `std.ladder.cepheid` and `std.ladder.trgb`
 import std.core
 import std.photometry
 
-assumption regime.keplerian_maser_disk  : RegimeApproximation "NGC 4258 masers trace a warped, thin Keplerian disk (Reid+19 model)."
-assumption calibration.sbcr_late_giants : CalibrationAndInstrument "Late-type giant surface-brightness-colour relation (Pietrzynski+19)."
-assumption regime.lmc_planar            : RegimeApproximation "LMC Cepheids and DEBs placed on one plane (R19 geometry)."
-assumption regime.smc_core_depth        : RegimeApproximation "Cepheids within 0.6 deg of SMC centre sit 2 mmag from the DEB mean."
-assumption stat.gaussian_anchor         : StatisticalModel
+roles anchor {
+  distance_modulus: mag "Anchor distance modulus"
+  distance_modulus_difference: mag "Differential anchor distance modulus"
+}
 
--- Anchor errors stay as named nuisances so that every rung citing an anchor pools the same symbol.
-nuisance n4258_geom : mag ~ gaussian(sigma := 0.032 mag) assuming regime.keplerian_maser_disk
-nuisance deb_abs    : mag ~ gaussian(sigma := 0.026 mag) assuming calibration.sbcr_late_giants
+assumptions RegimeApproximation {
+  -- Reid+19 warped, thin Keplerian disk model.
+  regime.keplerian_maser_disk "NGC 4258 masers trace a warped Keplerian disk"
+  -- R19 geometry.
+  regime.lmc_planar "LMC Cepheids and DEBs lie on one plane"
+  regime.smc_core_depth "SMC core Cepheids sit 2 mmag from DEB mean"
+}
 
-inference mu_n4258 : Scalar[anchor.distance_modulus, mag]
-  value  29.397 mag
+assumption calibration.sbcr_late_giants: CalibrationAndInstrument "Late-type giant SBCR (Pietrzynski+19)"
+assumption stat.gaussian_anchor: StatisticalModel
+
+-- Anchor errors stay as named nuisances so every rung citing an anchor pools the same symbol.
+nuisance n4258_geom: mag ~ gaussian(sigma = 0.032 mag) assuming regime.keplerian_maser_disk
+nuisance deb_abs: mag ~ gaussian(sigma = 0.026 mag) assuming calibration.sbcr_late_giants
+
+inference mu_n4258: anchor.distance_modulus {
+  value 29.397 mag
   shared n4258_geom along ones
   conditioned on maser_disk_model requires regime.keplerian_maser_disk
+}
 
-inference mu_lmc : Scalar[anchor.distance_modulus, mag]
-  value  18.477 mag
+inference mu_lmc: anchor.distance_modulus = 18.477 +- 0.004 mag {
+  assuming stat.gaussian_anchor
   shared deb_abs along ones
-  noise  gaussian(sigma := 0.004 mag) assuming stat.gaussian_anchor
   conditioned on deb_sbcr requires calibration.sbcr_late_giants, regime.lmc_planar
+}
 
 -- The LMC-SMC difference cancels the SBCR zero point: never derive the SMC from two absolute values.
-inference dmu_lmc_smc : Scalar[anchor.distance_modulus_difference, mag]
-  value -0.500 mag
-  noise gaussian(sigma := 0.017 mag) assuming stat.gaussian_anchor
+inference dmu_lmc_smc: anchor.distance_modulus_difference = -0.500 +- 0.017 mag {
+  assuming stat.gaussian_anchor
   conditioned on deb_sbcr requires calibration.sbcr_late_giants, regime.smc_core_depth
+}
 ```
 
 ```plumb
 -- std/ladder/gaia_mw_cepheids.plumb : compare in parallax space; the residual offset is a fitted nuisance.
 import std.ladder.anchors
 
-assumption calibration.gaia_l21_zp      : CalibrationAndInstrument "Lindegren+21 zero point, 5p/6p, f(G, nu_eff, beta)."
-assumption calibration.gaia_bright_zp   : CalibrationAndInstrument "Residual offset common to G in [6, 11.2]."
-assumption stat.gaia_sigma_inflation    : StatisticalModel "EDR3 sigma_parallax x 1.22 for G < 13 (Zinn 21)."
+assumptions CalibrationAndInstrument {
+  calibration.gaia_l21_zp "Lindegren+21 5p/6p parallax zero point"
+  calibration.gaia_bright_zp "Common residual offset for G in [6, 11.2]"
+}
 
-artifact r21_axes : Axes
-  sha256 "<pin R21 Table 1 axis manifest>"
-  rows   75
-artifact r21_mw : Table   -- parallax_edr3, l21_zp, sigma_plx, logP, mHW, sigma_mHW, feh, G
-  sha256 "<pin>"
-  axes   r21_axes
-  rows   75
-artifact gaia_angcov_r21 : Matrix  -- (*new*) kernel-derived; needs `derived from` lineage to Maiz Apellaniz+21
-  sha256 "<pin>"
-  axes   r21_axes
+assumption stat.gaia_sigma_inflation: StatisticalModel "EDR3 sigma_parallax x 1.22 for G < 13 (Zinn 21)"
 
-nuisance gaia_zp_bright : uas ~ gaussian(sigma := 6 uas)  assuming calibration.gaia_bright_zp   -- (*new unit uas*)
+artifact r21_axes: Axes
+  from "data/r21_mw.axes.json"
+  rows 75
+artifact r21_mw: Table   -- parallax_edr3, l21_zp, sigma_plx, logP, mHW, sigma_mHW, feh, G
+  from "data/r21_mw.table.json"
+  axes r21_axes
+  rows 75
+artifact gaia_angcov_r21: Matrix  -- (*new*) kernel-derived; needs `derived from` lineage to Maiz Apellaniz+21
+  from "data/gaia_angcov_r21.cov.json"
+  axes r21_axes
 
-measurement mw_ceph_plx : Vector[r21_axes, uas]
-  value     r21_mw["parallax_edr3"]
+nuisance gaia_zp_bright: uas ~ gaussian(sigma = 6 uas) assuming calibration.gaia_bright_zp
+
+measurement mw_ceph_plx: Vector[r21_axes, uas] {
+  value r21_mw["parallax_edr3"]
   transform x => x - r21_mw["l21_zp"]
   transform x => x + 14 uas            -- central residual; (*new*) better as a prior mean on the nuisance
-  shared    gaia_zp_bright along ones
-  noise     gaussian(sigma := 1.22 * r21_mw["sigma_plx"]) assuming stat.gaia_sigma_inflation
-  noise     gaussian(cov := gaia_angcov_r21) assuming stat.gaia_sigma_inflation
-  select    mask covariate r21_mw["G"] < 11.2 mag
-  assuming  calibration.gaia_l21_zp
+  shared gaia_zp_bright along ones
+  noise gaussian(sigma = 1.22 * r21_mw["sigma_plx"]) assuming stat.gaia_sigma_inflation
+  noise gaussian(cov = gaia_angcov_r21) assuming stat.gaia_sigma_inflation
+  select mask covariate r21_mw["G"] < 11.2 mag
+  assuming calibration.gaia_l21_zp
+}
 
 -- Additive zp vs multiplicative M are separable only through the parallax lever arm.
-claim mw_zp_identifiable : identifiable mw_plz_bridge in (M_H1W, gaia_zp_bright) when spread(r21_mw["parallax_edr3"]) > 0   -- (*new goal form*)
-  := by exact_linear_rank
+claim mw_zp_identifiable: identifiable mw_plz_model in (M_H1W, gaia_zp_bright) when spread(r21_mw["parallax_edr3"]) > 0   -- (*new goal form*)
+  by exact_linear_rank
 ```
 
 ```plumb
@@ -306,46 +321,63 @@ claim mw_zp_identifiable : identifiable mw_plz_bridge in (M_H1W, gaia_zp_bright)
 import std.ladder.anchors
 import std.ladder.gaia_mw_cepheids
 
-assumption regime.plz_universal       : RegimeApproximation "One PLZ (slope, gamma) holds in MW, LMC, SMC, N4258 and SN hosts, 5 < P < 120 d."
-assumption regime.plz_linear_logp     : RegimeApproximation "No break at P = 10 d."
-assumption calibration.hst_same_system : CalibrationAndInstrument "Anchors and hosts on WFC3 F555W/F814W/F160W."
-assumption calibration.oh_pp04_scale  : CalibrationAndInstrument "Host [O/H] on PP04 O3N2; MW/LMC/SMC on stellar spectroscopy."
+assumptions RegimeApproximation {
+  regime.plz_universal "One PLZ (slope, gamma) across anchors and SN hosts"
+  regime.plz_linear_logp "No PL break at P = 10 d"
+}
 
-artifact r22_axes : Axes   sha256 "<pin manifest: 3492 rows, ordered as ally>"  rows 3492
-artifact r22_y    : Table  sha256 "<sha of ally FITS bytes>"  axes r22_axes rows 3492
-artifact r22_L    : Matrix sha256 "<sha of alll>"              axes r22_axes   -- 3492 x 47, (*new*) rectangular design matrix
-artifact r22_C    : Matrix sha256 "a42778672d25df7a559bd2949b1e412b99b2e35dd9a36895f6b38828be019172" axes r22_axes  -- LFS oid; float32
+assumptions CalibrationAndInstrument {
+  calibration.hst_same_system "Anchors and hosts on WFC3 F555W/F814W/F160W"
+  calibration.oh_pp04_scale "Host [O/H] on PP04 O3N2; anchors on spectroscopy"
+}
 
-nuisance hst_zp_f160w : mag ~ gaussian(sigma := 0.01 mag) assuming calibration.hst_same_system   -- size UNVERIFIED
-nuisance oh_scale     : dex ~ gaussian(sigma := 0.05 dex) assuming calibration.oh_pp04_scale
+artifact r22_axes: Axes
+  from "data/shoes_r22.axes.json"
+  rows 3492
+artifact r22_y: Table
+  from "data/ally_shoes_ceph_topantheonwt6.fits"
+  axes r22_axes
+  rows 3492
+artifact r22_L: Matrix   -- 3492 x 47, (*new*) rectangular design matrix
+  from "data/alll_shoes_ceph_topantheonwt6.fits"
+  axes r22_axes
+artifact r22_C: Matrix   -- LFS oid; float32
+  from "data/allc_shoes_ceph_topantheonwt6.fits"
+  axes r22_axes
 
-measurement cepheid_ladder : Vector[r22_axes, mag]
-  value   r22_y["y"]
-  shared  hst_zp_f160w along r22_y["is_anchor_mw_or_lmc"] - r22_y["is_host"]   -- (*new*) signed loadings; must not double-count what is already in C (P0315)
-  bounded crnl : abs(delta) <= 0.008 mag along r22_y["log10_flux_ratio"]       -- coefficient UNVERIFIED
-  bounded background_residual : abs(delta) <= 0.03 mag along r22_y["is_host"]
-  noise   gaussian(cov := r22_C) assuming stat.gaussian_anchor
+nuisance hst_zp_f160w: mag ~ gaussian(sigma = 0.01 mag) assuming calibration.hst_same_system   -- size UNVERIFIED
+nuisance oh_scale: dex ~ gaussian(sigma = 0.05 dex) assuming calibration.oh_pp04_scale
 
-theory plz_ladder
-  param M_H1W : mag
-  param b_W   : mag/dex
-  param gamma : mag/dex
-  param mu    : Vector[hosts, mag]     -- (*new*) vector-valued parameter
-  param M_B0  : mag
-  grants regime.plz_universal, regime.plz_linear_logp
+measurement cepheid_ladder: Vector[r22_axes, mag] {
+  value r22_y["y"]
+  shared hst_zp_f160w along r22_y["is_anchor_mw_or_lmc"] - r22_y["is_host"]   -- (*new*) signed loadings; must not double-count C (P0315)
+  bounded crnl: abs(delta) <= 0.008 mag along r22_y["log10_flux_ratio"]       -- coefficient UNVERIFIED
+  bounded background_residual: abs(delta) <= 0.03 mag along r22_y["is_host"]
+  noise gaussian(cov = r22_C) assuming stat.gaussian_anchor
+}
 
-bridge r22_linear : plz_ladder -> cepheid_ladder
-  | y => r22_L * q                      -- (*new*) matrix bridge; q = (mu, M_H1W, b_W - (-3.285), gamma, M_B0, 5 a_B, ...)
+theory plz_ladder {
+  M_H1W: mag
+  b_W: mag/dex
+  gamma: mag/dex
+  mu: Vector[hosts, mag]               -- (*new*) vector-valued parameter
+  M_B0: mag
+  assume regime.plz_universal, regime.plz_linear_logp
+  predict r22_linear {
+    r22.y = r22_L * q                  -- (*new*) matrix prediction; q = (mu, M_H1W, b_W - (-3.285), gamma, M_B0, 5 a_B, ...)
+  }
+}
 
 -- (*new*) fit/profile: produce a stacked inference with named nuisances left unmarginalised.
-inference mu_host_ceph : Vector[hosts, mag]
-  derived from fit cepheid_ladder ~ r22_linear by gls_ldlt keep n4258_geom, deb_abs, gaia_zp_bright, oh_scale
+inference mu_host_ceph: Vector[hosts, mag] {
+  derived from fit cepheid_ladder ~ plz_ladder.r22_linear by gls_ldlt keep n4258_geom, deb_abs, gaia_zp_bright, oh_scale
+}
 
-compare r22_baseline_repro : cepheid_ladder ~ r22_linear
-  at     M_H1W := -5.894 mag, b_W := -3.299 mag/dex, gamma := -0.217 mag/dex, M_B0 := -19.253 mag
-  accept chi2 <= 3600                   -- chi2/dof = 1.03 on N = 3445 is the pass fixture
+compare r22_baseline_repro: cepheid_ladder ~ plz_ladder.r22_linear
+  at M_H1W = -5.894 mag, b_W = -3.299 mag/dex, gamma = -0.217 mag/dex, M_B0 = -19.253 mag
+  accept chi2 <= 3600                  -- chi2/dof = 1.03 on N = 3445 is the pass fixture
   expect compared
-  := by gaussian_ldlt
+  by gaussian_ldlt
 ```
 
 ```plumb
@@ -353,26 +385,27 @@ compare r22_baseline_repro : cepheid_ladder ~ r22_linear
 import std.ladder.anchors
 import std.ladder.cepheid
 
-assumption regime.trgb_old_blue_rgb   : RegimeApproximation "Tip of old, metal-poor RGB; colour slope beta_band fixed per band."
-assumption stat.edge_detector_cchp    : StatisticalModel "GLOESS-smoothed LF, Sobel edge, blinded."
-assumption calibration.nircam_vega_sirius : CalibrationAndInstrument
+assumption regime.trgb_old_blue_rgb: RegimeApproximation "Old metal-poor RGB tip; fixed colour slope per band"
+assumption stat.edge_detector_cchp: StatisticalModel "GLOESS-smoothed LF, Sobel edge, blinded"
+assumption calibration.nircam_vega_sirius: CalibrationAndInstrument
 
-nuisance nircam_zp_f090w : mag ~ gaussian(sigma := 0.02 mag) assuming calibration.nircam_vega_sirius   -- size UNVERIFIED
+nuisance nircam_zp_f090w: mag ~ gaussian(sigma = 0.02 mag) assuming calibration.nircam_vega_sirius   -- size UNVERIFIED
 
-measurement trgb_f090w_cchp : Vector[cchp_hosts, mag]     -- Freedman+25 Table 2 apparent tips
-  value     cchp_tab["m_trgb_f090w"]
-  shared    nircam_zp_f090w along ones                     -- anchor N4258 shares it: cancels in mu
-  bounded   edge_algorithm : abs(delta) <= 0.04 mag along ones   -- coherent algorithm choice
-  bounded   field_choice   : abs(delta) <= 0.05 mag per axis      -- (*new*) independent box per host
-  noise     gaussian(sigma := cchp_tab["sigma_stat"])
-  select    mask covariate cchp_tab["in_cchp_24"] == 1     -- the sample choice is an explicit stage
-  assuming  regime.trgb_old_blue_rgb, stat.edge_detector_cchp
+measurement trgb_f090w_cchp: Vector[cchp_hosts, mag] {   -- Freedman+25 Table 2 apparent tips
+  value cchp_tab["m_trgb_f090w"]
+  shared nircam_zp_f090w along ones                      -- anchor N4258 shares it: cancels in mu
+  bounded edge_algorithm: abs(delta) <= 0.04 mag along ones   -- coherent algorithm choice
+  bounded field_choice: abs(delta) <= 0.05 mag per axis       -- (*new*) independent box per host
+  noise gaussian(sigma = cchp_tab["sigma_stat"])
+  select mask covariate cchp_tab["in_cchp_24"] == 1      -- the sample choice is an explicit stage
+  assuming regime.trgb_old_blue_rgb, stat.edge_detector_cchp
+}
 
 -- Same host and same anchor: SN m_B, n4258_geom and nircam_zp cancel; only method-specific terms remain.
-compare ceph_minus_trgb_same_hosts : mu_host_ceph[common], mu_host_trgb_cchp[common] ~ equal_distance
-  accept chi2 <= 26.296                 -- 17 galaxies, 95 % (dof 16)
+compare ceph_minus_trgb_same_hosts: mu_host_ceph[common], mu_host_trgb_cchp[common] ~ equal_distance
+  accept chi2 <= 26.296                -- 17 galaxies, 95 % (dof 16)
   expect compared
-  := by bounded_gaussian
+  by bounded_gaussian
 
 -- The 11 hosts outside CCHP's 24 (Li+26) as an intended selection-conflict fixture at the H0 level (rung 2).
 ```

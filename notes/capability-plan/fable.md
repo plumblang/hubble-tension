@@ -118,21 +118,22 @@ Four kinds:
 -- cand_rd_rescale.plumb                      (variant; 1 free parameter, 1 dropped assumption, price 2)
 import std.cosmology.scopes.hubble_t1
 
-assumption ontology.cand.early_energy_injection : PhysicalOntology
-  "Extra pre-recombination energy density shortens the sound horizon by a factor (1 - eps)."
+assumption ontology.cand.early_energy_injection: PhysicalOntology "Pre-recombination energy shortens r_d by (1 - eps)"
 
-variant rd_rescaled of flat_lcdm_hubble_network
-  swap   SoundHorizon.c_s_integrand(a) := (1 - eps) * standard.c_s_integrand(a)
-  free   eps in [0, 0.1]
-  grants ontology.cand.early_energy_injection
+theory rd_rescaled extends flat_lcdm_hubble_network {
+  eps in [0, 0.1]
+  assume ontology.cand.early_energy_injection
+  def c_s_integrand(a) = (1 - eps) * standard.c_s_integrand(a)
+}
 ```
 
 ```plumb
 -- cand_metallicity.plumb                     (relaxation; price 1)
 import std.cosmology.scopes.hubble_t1
 
-variant metallicity_stretch of flat_lcdm_hubble_network
+variant metallicity_stretch of flat_lcdm_hubble_network {
   relax ceph_metal_sys to 3x
+}
 ```
 
 Two rules make the diff honest:
@@ -150,21 +151,22 @@ The scope is the referee, written once by humans, lock-pinned, parametric in the
 
 ```plumb
 -- std/cosmology/scopes/hubble_t1.plumb       (illustrative syntax; frozen and lock-pinned)
-scope hubble.t1 for T realizes BackgroundExpansion, SoundHorizon, SnAbsoluteMagnitude
+scope hubble.t1 {
   baseline  flat_lcdm_hubble_network
   -- budgets: the p = 0.0027 (3 sigma) quantile of chi2 with the block's row count
-  block bbn       : bbn_dh_omega_b                      accept chi2 <= 9        -- 1 row
-  block cmb       : planck_theta_star, planck_omega_m   accept chi2 <= 14.16    -- 3 rows
-  block sn_shape  : pantheon_plus_binned                accept chi2 <= 69.38    -- 40 rows
-  block ladder    : shoes_m_b                           accept chi2 <= 9        -- 1 row
-  block bao       : desi_dr2_bao                        accept chi2 <= 31.66    -- 13 rows
-  order     bbn, cmb, sn_shape, ladder, bao             -- prequential order = public release date
+  check bbn:      bbn_dh_omega_b                  accept chi2 <= 9        -- 1 row
+  check cmb:      planck_theta_star, planck_omega_m accept chi2 <= 14.16  -- 3 rows
+  check sn_shape: pantheon_plus_binned            accept chi2 <= 69.38    -- 40 rows
+  check ladder:   shoes_m_b                       accept chi2 <= 9        -- 1 row
+  check bao:      desi_dr2_bao                    accept chi2 <= 31.66    -- 13 rows
+  order     bbn, cmb, sn_shape, ladder, bao       -- prequential order = public release date
   burn_in   bbn, cmb
   relaxable ceph_metal_sys up to 4x, gaia_zp_bright up to 3x, sn_survey_xcal up to 3x
-  price     parameter := 1, literal := 1, dropped_assumption := 1, relaxed_knob := 1
+  price     parameter = 1, literal = 1, dropped_assumption = 1, relaxed_knob = 1
   limit     price <= 3, free_parameters <= 3
   alpha     0.05
   open      cmb_damping_tail "Full TT/TE/EE likelihood; needs a T3 backend"
+}
 ```
 
 Submission: `plumb audit cand.plumb --scope std.cosmology.scopes.hubble_t1 [--witness w.json] [--parent attempt-…]

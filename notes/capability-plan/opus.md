@@ -151,18 +151,19 @@ D3', and `interface`/`reduction` (pillar 1) can wait until after the swarm opens
 
 ```plumb
 -- T0: early r_d as a ΛCDM-conditioned summary.
-inference rd_planck : Scalar[cmb.r_d, Mpc]
-  value 147.09 Mpc
-  noise gaussian(sigma := 0.26 Mpc) assuming stat.gaussian_summaries
+inference rd_planck: cmb.r_d = 147.09 +- 0.26 Mpc {
+  assuming stat.gaussian_summaries
   conditioned on planck_lcdm requires ontology.lcdm_early
+}
 
 -- T1: the less-conditioned inputs that r_d was computed from. A candidate that drops ontology.lcdm_early
--- faces these instead, through its own bridge (T1.5 backend when it needs r_s(z*)).
-inference cmb_early : Vector[lemos_lewis_axes, Dimensionless]   -- (100 theta_star, omega_b, omega_c)
+-- faces these instead, through its own prediction (T1.5 backend when it needs r_s(z*)).
+inference cmb_early: Vector[lemos_lewis_axes, Dimensionless] {   -- (100 theta_star, omega_b, omega_c)
   value ll23["value"]
-  noise gaussian(cov := ll23_cov) assuming stat.gaussian_compression
+  noise gaussian(cov = ll23_cov) assuming stat.gaussian_compression
   conditioned on early_lcdm_marg requires regime.lensing_isw_marginalised
-  supersedes_for rd_planck when not ontology.lcdm_early       -- proposed: declares the tier-down route
+  supersedes_for rd_planck when not ontology.lcdm_early          -- proposed: declares the tier-down route
+}
 ```
 
 **Promotion rule.** Candidate C moves from tier T to T+1 (deeper data) iff:

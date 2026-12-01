@@ -138,26 +138,35 @@ Below is how the modules read end to end: shared pooling symbols → factorised 
 -- 1. ladder/shared.plumb (cross-rung pooling symbols & canonical interfaces ONLY)
 import std.core
 
-assumption calibration.n4258_maser     : CalibrationAndInstrument "Reid+19 warped Keplerian disk, Eq. 2"
-assumption calibration.gaia_edr3_zp    : CalibrationAndInstrument "Lindegren+21 EDR3 zero-point model"
-assumption calibration.hst_wfc3_zp     : CalibrationAndInstrument "HST WFC3 NIR Wesenheit zero-point tie"
-assumption calibration.bbn_rates       : CalibrationAndInstrument "Cooke+18 / PRyMordial d(p,g)3He rate spread"
-assumption regime.leavitt_universal    : RegimeApproximation      "Universal NIR Cepheid PLZ slope & metallicity"
-assumption regime.r22_kinematic_q0j0   : RegimeApproximation      "q0 = -0.55, j0 = 1 baked into R22 HF rows"
-assumption calibration.sn_xcal_legacy  : CalibrationAndInstrument "Low-z legacy vs DES/Pantheon+ SN zero-point tie"
-assumption ontology.lcdm_early         : PhysicalOntology         "Flat LCDM + N_eff=3.044 + standard recombination"
+assumptions CalibrationAndInstrument {
+  calibration.n4258_maser "Reid+19 warped Keplerian disk, Eq. 2"
+  calibration.gaia_edr3_zp "Lindegren+21 EDR3 zero-point model"
+  calibration.hst_wfc3_zp "HST WFC3 NIR Wesenheit zero-point tie"
+  calibration.bbn_rates "Cooke+18 / PRyMordial d(p,g)3He rate spread"
+  calibration.sn_xcal_legacy "Low-z legacy vs DES/Pantheon+ SN zero-point tie"
+}
 
-nuisance mu_anchor_n4258   : mag ~ gaussian(sigma := 0.032 mag) assuming calibration.n4258_maser
-nuisance hst_zp_f160w      : mag ~ gaussian(sigma := 0.015 mag) assuming calibration.hst_wfc3_zp
-bounded  gaia_edr3_zp      : abs(delta) <= 0.015 mas            assuming calibration.gaia_edr3_zp
-bounded  ceph_metal_sys    : abs(delta) <= 0.020 mag            assuming regime.leavitt_universal
-bounded  bbn_nuclear_rates : abs(delta) <= 0.00035              assuming calibration.bbn_rates
+assumptions RegimeApproximation {
+  regime.leavitt_universal "Universal NIR Cepheid PLZ slope & metallicity"
+  regime.r22_kinematic_q0j0 "q0 = -0.55, j0 = 1 baked into R22 HF rows"
+}
 
-interface BackgroundExpansion
-  def E (z : Dimensionless) : Dimensionless
-  def D_M (z : Dimensionless) : Mpc
-interface SoundHorizon
-  def r_d : Mpc
+assumption ontology.lcdm_early: PhysicalOntology "Flat LCDM + N_eff=3.044 + standard recombination"
+
+nuisance mu_anchor_n4258: mag ~ gaussian(sigma = 0.032 mag) assuming calibration.n4258_maser
+nuisance hst_zp_f160w: mag ~ gaussian(sigma = 0.015 mag) assuming calibration.hst_wfc3_zp
+bounded gaia_edr3_zp: abs(delta) <= 0.015 mas assuming calibration.gaia_edr3_zp
+bounded ceph_metal_sys: abs(delta) <= 0.020 mag assuming regime.leavitt_universal
+bounded bbn_nuclear_rates: abs(delta) <= 0.00035 assuming calibration.bbn_rates
+
+interface BackgroundExpansion {
+  def E(z): Dimensionless
+  def D_M(z): Mpc
+}
+
+interface SoundHorizon {
+  def r_d: Mpc
+}
 ```
 
 ```plumb
@@ -167,54 +176,55 @@ import std.astronomy.parallax (ngc4258_maser, lmc_deb, mw_ceph_gaia)
 import std.astronomy.cepheids (wesenheit_plz)
 
 -- Rungs 0->1 (anchors + Cepheids -> host distance moduli mu_hosts with retained anchor/ZP/metallicity Jacobians)
-fit cepheid_hosts_fit : ngc4258_maser, lmc_deb, mw_ceph_gaia, anchor_cepheids, sn_host_cepheids ~ cepheid_plz_model
-  free    mu_hosts in [27 mag, 34 mag], M_H_W in [-7 mag, -5 mag], b_W in [-4 mag, -2 mag], Z_W in [-0.6 mag, 0.2 mag]
+fit cepheid_hosts_fit: ngc4258_maser, lmc_deb, mw_ceph_gaia, anchor_cepheids, sn_host_cepheids ~ cepheid_plz_model
+  free mu_hosts in [27, 34] mag, M_H_W in [-7, -5] mag, b_W in [-4, -2] mag, Z_W in [-0.6, 0.2] mag
   profile M_H_W, b_W, Z_W
-  emit    (mu_hosts)               -- emits 37-host Vector + Sigma_stat + J(mu_anchor_n4258, hst_zp_f160w, ceph_metal_sys)
-  accept  chi2 <= 3200
-  := by validated_gls with cepheid_prop
+  emit (mu_hosts)                  -- emits 37-host Vector + Sigma_stat + J(mu_anchor_n4258, hst_zp_f160w, ceph_metal_sys)
+  accept chi2 <= 3200
+  by validated_gls with cepheid_prop
 
 -- Rung 2 only (SN calibrators -> calibrator-only M_B, zero HF rows: safe to pin onto external Hubble diagrams!)
-fit sn_cal_mb_fit : sn_calibrators_mB ~ sn_cal_model
-  pin     mu_hosts from cepheid_hosts_fit.mu_hosts
-  free    M_B in [-20 mag, -18 mag]
-  emit    (M_B)
-  accept  chi2 <= 75
-  := by validated_gls with sn_cal_prop
+fit sn_cal_mb_fit: sn_calibrators_mB ~ sn_cal_model
+  pin mu_hosts from cepheid_hosts_fit.mu_hosts
+  free M_B in [-20, -18] mag
+  emit (M_B)
+  accept chi2 <= 75
+  by validated_gls with sn_cal_prop
 
 -- Rungs 2->3 (joint SN calibrators + Hubble flow -> H0 so shared cal/HF SN cov is never dropped)
-fit sn_ladder_fit : sn_calibrators_mB, sn_hubble_flow_mB ~ sn_cosmography_model
-  pin     mu_hosts from cepheid_hosts_fit.mu_hosts
-  fix     q0 := -0.55 because regime.r22_kinematic_q0j0
-  fix     j0 := 1     because regime.r22_kinematic_q0j0
-  free    M_B in [-20 mag, -18 mag], H0 in [55 km/s/Mpc, 85 km/s/Mpc]
-  emit    (M_B, H0)
-  accept  chi2 <= 380
-  := by validated_gls with sn_ladder_prop
+fit sn_ladder_fit: sn_calibrators_mB, sn_hubble_flow_mB ~ sn_cosmography_model
+  pin mu_hosts from cepheid_hosts_fit.mu_hosts
+  fix q0 = -0.55 because regime.r22_kinematic_q0j0
+  fix j0 = 1 because regime.r22_kinematic_q0j0
+  free M_B in [-20, -18] mag, H0 in [55, 85] km/s/Mpc
+  emit (M_B, H0)
+  accept chi2 <= 380
+  by validated_gls with sn_ladder_prop
 
 -- Monolithic T2 reference (SH0ES R22 3492x47 FITS y=Lq); `includes` prevents P0315 anchor double-counting
-artifact r22_axes : Axes     from "data/raw/shoes_r22.axes.json"                rows 3492
-artifact r22_y    : Table    from "data/raw/ally_shoes_ceph_topantheonwt6.fits" format fits axes r22_axes rows 3492
-artifact r22_L    : Matrix   from "data/raw/alll_shoes_ceph_topantheonwt6.fits" format fits axes r22_axes
-artifact r22_C    : Matrix   from "data/raw/allc_shoes_ceph_topantheonwt6.fits" format fits axes r22_axes includes mu_anchor_n4258
-artifact r22_prop : Proposal from "proposals/shoes_r22_gls.v1.json"
+artifact r22_axes: Axes     from "data/raw/shoes_r22.axes.json"                rows 3492
+artifact r22_y:    Table    from "data/raw/ally_shoes_ceph_topantheonwt6.fits" format fits axes r22_axes rows 3492
+artifact r22_L:    Matrix   from "data/raw/alll_shoes_ceph_topantheonwt6.fits" format fits axes r22_axes
+artifact r22_C:    Matrix   from "data/raw/allc_shoes_ceph_topantheonwt6.fits" format fits axes r22_axes includes mu_anchor_n4258
+artifact r22_prop: Proposal from "proposals/shoes_r22_gls.v1.json"
 
-inference shoes_y : Vector[r22_axes, mag]
-  tier           T2
-  value          r22_y["y"]
-  noise          gaussian(cov := r22_C) assuming stat.r22_sys_folded_in_cov
+inference shoes_y: Vector[r22_axes, mag] {
+  tier T2
+  value r22_y["y"]
+  noise gaussian(cov = r22_C) assuming stat.r22_sys_folded_in_cov
   conditioned on r22_kinematic requires regime.r22_kinematic_q0j0, regime.leavitt_universal
+}
 
-fit shoes_r22_gls : shoes_y ~ shoes_design
-  free    M_B in [-20 mag, -18 mag], five_log_H0 in [8 mag, 10 mag], q_aux in [-50 mag, 50 mag]
+fit shoes_r22_gls: shoes_y ~ shoes_design
+  free M_B in [-20, -18] mag, five_log_H0 in [8, 10] mag, q_aux in [-50, 50] mag
   profile q_aux
-  emit    (M_B, five_log_H0)       -- pure kernel checks Rump Cholesky, LᵀC⁻¹(y-Lq̂)≈0, Σ̂(LᵀC⁻¹L)≈I
-  accept  chi2 <= 3800
-  := by validated_gls with r22_prop
+  emit (M_B, five_log_H0)          -- pure kernel checks Rump Cholesky, LᵀC⁻¹(y-Lq̂)≈0, Σ̂(LᵀC⁻¹L)≈I
+  accept chi2 <= 3800
+  by validated_gls with r22_prop
 
-claim sn_mb_h0_degeneracy :        -- structural theorem: uncalibrated SNe alone never fix H0
-  forall s in (0, inf), invariant sn_hubble_bridge under (H0, M_B) -> (s * H0, M_B + 5 * log10(s) * 1 mag)
-  := by exact_scaling
+claim sn_mb_h0_degeneracy:         -- structural theorem: uncalibrated SNe alone never fix H0
+  forall s in (0, inf), invariant sn_cosmography_model.sn_hubble under (H0, M_B) -> (s * H0, M_B + 5 * log10(s) * 1 mag)
+  by exact_scaling
 ```
 
 ```plumb
@@ -223,45 +233,46 @@ import ladder.shared
 import std.cosmology.recombination
 import std.cosmology.cmb_bao (desi_dr2_bao)
 
-inference bbn_omega_b : Scalar[cosmo.omega_b, Dimensionless]
-  tier    T1
-  value   0.02218
-  shared  bbn_nuclear_rates along 1
-  noise   gaussian(sigma := 0.00019) assuming stat.gaussian_compressed
+inference bbn_omega_b: cosmo.omega_b = 0.02218 +- 0.00019 {
+  tier T1
+  shared bbn_nuclear_rates along 1
+  assuming stat.gaussian_compressed
+}
 
-inference cmb_early_theta : Vector[early_cmb_axes, Dimensionless]   -- Lemos & Lewis (theta*, omega_b, omega_c)
-  tier           T1
-  value          early_cmb_vals["value"]
-  noise          gaussian(cov := early_cmb_cov) assuming stat.gaussian_compressed
+inference cmb_early_theta: Vector[early_cmb_axes, Dimensionless] {   -- Lemos & Lewis (theta*, omega_b, omega_c)
+  tier T1
+  value early_cmb_vals["value"]
+  noise gaussian(cov = early_cmb_cov) assuming stat.gaussian_compressed
   conditioned on early_lcdm requires ontology.lcdm_early
+}
 
-theory flat_lcdm realizes BackgroundExpansion, SoundHorizon
-  param H0      : km/s/Mpc
-  param omega_b : Dimensionless
-  param omega_c : Dimensionless
-  grants ontology.lcdm_early, regime.flat_lcdm_background
-  def Omega_m := (omega_b + omega_c) / (H0 / H100)^2
-  def E (z : Dimensionless) : Dimensionless := E_flat(z, Omega_m)
-  def D_M (z : Dimensionless) : Mpc := c * I_flat(z, Omega_m) / H0
-  def r_d : Mpc := r_d_comoving(a_d_hyrec(omega_b, omega_c), omega_b, omega_b + omega_c, omega_r_std, omega_gamma_std, H0 / H100)
+theory flat_lcdm {
+  H0: km/s/Mpc
+  omega_b
+  omega_c
+  assume ontology.lcdm_early, regime.flat_lcdm_background
+  def Omega_m = (omega_b + omega_c) / (H0 / H100)^2
+  def E(z): Dimensionless = E_flat(z, Omega_m)
+  def D_M(z): Mpc = c * I_flat(z, Omega_m) / H0
+  def r_d: Mpc = r_d_comoving(a_d_hyrec(omega_b, omega_c), omega_b, omega_b + omega_c, omega_r_std, omega_gamma_std, H0 / H100)
+  -- Prediction-scoped assuming: BAO template premise never leaks to non-BAO checks!
+  predict bg_to_desi assuming regime.template_near_fiducial {
+    bao.d_m_over_r_d(z) = D_M(z) / r_d
+    bao.d_h_over_r_d(z) = c / (H0 * E(z) * r_d)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
 
--- Bridge-scoped grant: BAO template premise never leaks to non-BAO obligations!
-bridge bg_to_desi : BackgroundExpansion & SoundHorizon -> desi_dr2_bao
-  grants regime.template_near_fiducial
-  | DM_over_rd, z => D_M(z) / r_d
-  | DH_over_rd, z => c / (H0 * E(z) * r_d)
-  | DV_over_rd, z => (z * DM_over_rd(z)^2 * DH_over_rd(z))^(1/3)
+claim bao_hrd_degeneracy:
+  forall s in (0, inf), invariant flat_lcdm.bg_to_desi under (H0, r_d) -> (s * H0, r_d / s)
+  by exact_scaling
 
-claim bao_hrd_degeneracy :
-  forall s in (0, inf), invariant bg_to_desi under (H0, r_d) -> (s * H0, r_d / s)
-  := by exact_scaling
-
-fit early_lcdm_fit : bbn_omega_b, cmb_early_theta, desi_dr2_bao ~ flat_lcdm
-  free    H0 in [55 km/s/Mpc, 85 km/s/Mpc], omega_b in [0.018, 0.026], omega_c in [0.09, 0.15]
+fit early_lcdm_fit: bbn_omega_b, cmb_early_theta, desi_dr2_bao ~ flat_lcdm
+  free H0 in [55, 85] km/s/Mpc, omega_b in [0.018, 0.026], omega_c in [0.09, 0.15]
   profile omega_b, omega_c
-  emit    (r_d, H0)                -- emits r_d_early + H0_early with retained bbn_nuclear_rates Jacobian
-  accept  chi2 <= 25
-  := by consistency_graph
+  emit (r_d, H0)                   -- emits r_d_early + H0_early with retained bbn_nuclear_rates Jacobian
+  accept chi2 <= 25
+  by consistency_graph
 ```
 
 ```plumb
@@ -271,38 +282,42 @@ import ladder.early_inverse (flat_lcdm, early_lcdm_fit, desi_dr2_bao, bao_hrd_de
 import ladder.sn_pantheon_uncal (pantheon_uncal_hf)
 
 -- M_B and r_d meet at uncalibrated HF SNe + BAO; pinning shoes_r22_gls.M_B here would Block on HF row overlap!
-compare mb_vs_rd_baseline : pantheon_uncal_hf, desi_dr2_bao ~ flat_lcdm
-  pin    M_B from sn_cal_mb_fit.M_B              -- calibrator-only M_B: row-ID disjoint from pantheon_uncal_hf
-  pin    r_d from early_lcdm_fit.r_d             -- carries bbn_nuclear_rates bounded box & ontology.lcdm_early
-  free   H0 in [55 km/s/Mpc, 85 km/s/Mpc], Omega_m in [0.20, 0.40]
+compare mb_vs_rd_baseline: pantheon_uncal_hf, desi_dr2_bao ~ flat_lcdm
+  pin M_B from sn_cal_mb_fit.M_B                 -- calibrator-only M_B: row-ID disjoint from pantheon_uncal_hf
+  pin r_d from early_lcdm_fit.r_d                -- carries bbn_nuclear_rates bounded box & ontology.lcdm_early
+  free H0 in [55, 85] km/s/Mpc, Omega_m in [0.20, 0.40]
   accept chi2 <= 45 and q_dmap <= 16             -- 4σ frozen pre-registered tension threshold
   expect conflict certified_enclosure
-  := by consistency_graph
+  by consistency_graph
 
 -- Declared relaxation basis for minimal hitting-set enumeration
-variant relax_ede_rd of mb_vs_rd_baseline
+variant relax_ede_rd of mb_vs_rd_baseline {
   relax ontology.lcdm_early
-  free  r_d in [130 Mpc, 155 Mpc]                -- decouples r_d from standard recombination
+  free r_d in [130, 155] Mpc                     -- decouples r_d from standard recombination
+}
 
-variant relax_w0wa_only of mb_vs_rd_baseline
+variant relax_w0wa_only of mb_vs_rd_baseline {
   relax regime.flat_lcdm_background
-  swap  flat_lcdm := flat_w0wa_cdm               -- still CONFLICTS: inverse ladder pins H0 unless SN x-cal drops!
+  swap flat_lcdm = flat_w0wa_cdm                 -- still CONFLICTS: inverse ladder pins H0 unless SN x-cal drops!
+}
 
-variant relax_w0wa_plus_sn_xcal of relax_w0wa_only
+variant relax_w0wa_plus_sn_xcal of relax_w0wa_only {
   relax calibration.sn_xcal_legacy
-  free  delta_M_legacy in [-0.2 mag, 0.2 mag]    -- size-2 hitting set dissolves conflict
+  free delta_M_legacy in [-0.2, 0.2] mag         -- size-2 hitting set dissolves conflict
+}
 
-audit_cores hubble_hitting_sets : mb_vs_rd_baseline
+audit_cores hubble_hitting_sets: mb_vs_rd_baseline
   over [relax_ede_rd, relax_w0wa_only, relax_w0wa_plus_sn_xcal, relax_leavitt_hosts, relax_n4258_anchor]
-  := by hitting_sets
+  by hitting_sets
 
 -- Frozen swarm scope (T1 calibration vs sealed validation)
-scope hubble_swarm_t1_cal
-  tier       T1
-  obligation sn_mb_h0_degeneracy
-  obligation bao_hrd_degeneracy
-  obligation mb_vs_rd_baseline
-  open       early_dark_energy_damping_tail "Full Planck+ACT TT/TE/EE damping-tail check requires T2 Boltzmann backend."
+scope hubble_swarm_t1_cal {
+  tier T1
+  check sn_mb_h0_degeneracy
+  check bao_hrd_degeneracy
+  check mb_vs_rd_baseline
+  open early_dark_energy_damping_tail "Full Planck+ACT TT/TE/EE damping-tail check requires T2 Boltzmann backend."
+}
 ```
 
 ### 3.4 Essential vs Nice-to-Have Language & System Features

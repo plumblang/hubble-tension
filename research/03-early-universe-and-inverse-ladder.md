@@ -410,143 +410,159 @@ in `src/evaluate/claims.rs`. Lines marked `-- GAP:` need new language or kernel 
 import std.cosmology
 import std.atomic
 
-assumption ontology.sm_radiation          : PhysicalOntology "Photons at T0 plus N_eff = 3.044 free-streaming SM neutrinos; no dark radiation."
-assumption ontology.standard_recombination: PhysicalOntology "alpha, m_e constant; no energy injection; no baryon clumping (PMF)."
-assumption ontology.sm_bbn                : PhysicalOntology "SM BBN, eta constant after BBN, no extra radiation."
-assumption ontology.cold_dark_matter      : PhysicalOntology
-assumption ontology.cosmological_constant : PhysicalOntology
-assumption ontology.cpl_dark_energy       : PhysicalOntology "w(a) = w0 + wa (1 - a); phantom crossing allowed."
-assumption ontology.early_dark_energy     : PhysicalOntology
-assumption regime.flrw_gr                 : RegimeApproximation
-assumption regime.de_negligible_pre_drag  : RegimeApproximation "rho_DE/rho_m < 1e-6 for z > z_d."
-assumption regime.nu_relativistic_pre_drag: RegimeApproximation "sum m_nu <= 0.1 eV."
-assumption regime.primordial_deuterium    : RegimeApproximation "Metal-poor absorbers: negligible astration."
-assumption calibration.firas_t0           : CalibrationAndInstrument
-assumption calibration.bbn_rate_set       : CalibrationAndInstrument "PRyMordial marginalisation over d(p,g), d(d,n), d(d,p)."
-assumption stat.gaussian_bbn_posterior    : StatisticalModel
-assumption stat.gaussian_early_cmb        : StatisticalModel "Lemos-Lewis/DESI App. A compression; lensing, ISW, foregrounds marginalised."
-assumption stat.bao_systematics_folded    : StatisticalModel "DESI systematics added in quadrature to statistical covariance."
+assumptions PhysicalOntology {
+  ontology.sm_radiation "Photons at T0 plus N_eff = 3.044 SM neutrinos"
+  ontology.standard_recombination "Constant alpha, m_e; no energy injection or PMF"
+  ontology.sm_bbn "SM BBN with constant eta and no extra radiation"
+  ontology.cold_dark_matter
+  ontology.cosmological_constant
+  ontology.cpl_dark_energy "w(a) = w0 + wa * (1 - a)"
+  ontology.early_dark_energy
+}
 
-measurement t0_firas : Scalar[cmb.temperature_today, K]
-  value 2.72548 K
-  noise gaussian(sigma := 0.00057 K) assuming calibration.firas_t0          -- UNVERIFIED value
+assumptions RegimeApproximation {
+  regime.flrw_gr
+  regime.de_negligible_pre_drag "rho_DE / rho_m < 1e-6 for z > z_d"
+  regime.nu_relativistic_pre_drag "sum m_nu <= 0.1 eV"
+  regime.primordial_deuterium "Metal-poor absorbers with negligible astration"
+}
 
-measurement dh_primordial : Scalar[bbn.deuterium_to_hydrogen, Dimensionless]
-  value 2.527e-5
-  noise gaussian(sigma := 0.030e-5)
+assumptions CalibrationAndInstrument {
+  calibration.firas_t0
+  calibration.bbn_rate_set "PRyMordial nuclear rate marginalisation"
+}
+
+assumptions StatisticalModel {
+  stat.gaussian_bbn_posterior
+  stat.gaussian_early_cmb "Lemos-Lewis / DESI App. A early-CMB compression"
+  stat.bao_systematics_folded "DESI systematics folded into statistical covariance"
+}
+
+measurement t0_firas: cosmo.cmb_temperature = 2.72548 +- 0.00057 K
+  assuming calibration.firas_t0
+
+measurement dh_primordial: bbn.deuterium_ratio = 2.527e-5 +- 3e-7
   assuming regime.primordial_deuterium
 
 -- BBN omega_b is an inference: D/H plus a nuclear network conditioned on SM BBN.
-inference omega_b_bbn : Scalar[cosmo.omega_b, Dimensionless]
-  value 0.02218
-  noise gaussian(sigma := 0.00055) assuming stat.gaussian_bbn_posterior
+inference omega_b_bbn: cosmo.omega_b = 0.02218 +- 0.00055 {
+  assuming stat.gaussian_bbn_posterior
   conditioned on bbn_network requires ontology.sm_bbn, calibration.bbn_rate_set
-  derived from dh_primordial                                                -- GAP: inference 'derived from' a measurement via an external backend
+  derived from dh_primordial                         -- GAP: inference derived via external BBN backend
+}
 
-artifact early_cmb_mean : Table  sha256 "<pin>"  axes early_cmb_axes  rows 3   -- (theta*, omega_b, omega_bc)
-artifact early_cmb_cov  : Matrix sha256 "<pin>"  axes early_cmb_axes
+artifact early_cmb_mean: Table
+  from "data/early_cmb.table.json"
+  axes early_cmb_axes
+  rows 3                                             -- (theta*, omega_b, omega_bc)
+artifact early_cmb_cov: Matrix
+  from "data/early_cmb.cov.json"
+  axes early_cmb_axes
 
-inference early_cmb : Vector[early_cmb_axes, Dimensionless]
+inference early_cmb: Vector[early_cmb_axes, Dimensionless] {
   value early_cmb_mean["value"]
-  noise gaussian(cov := early_cmb_cov) assuming stat.gaussian_early_cmb
+  noise gaussian(cov = early_cmb_cov) assuming stat.gaussian_early_cmb
   conditioned on early_lcdm requires ontology.sm_radiation, ontology.standard_recombination, ontology.cold_dark_matter
+}
 
 -- z_d is an inference from a recombination backend, with a bounded code error.
-inference z_drag : Scalar[cosmo.z_drag.camb, Dimensionless]
+inference z_drag: cosmo.z_drag_camb {
   value 1059.94
-  bounded recombination_code : abs(delta) <= 0.1                            -- UNVERIFIED size (HyRec-2 vs CosmoRec)
-  conditioned on hyrec2_v2_0 requires ontology.standard_recombination      -- GAP: versioned external backend producing z_d(omega_b, omega_m)
+  bounded recombination_code: abs(delta) <= 0.1      -- UNVERIFIED size (HyRec-2 vs CosmoRec)
+  conditioned on hyrec2_v2_0 requires ontology.standard_recombination   -- GAP: versioned external backend for z_d(omega_b, omega_m)
+}
 
-theory early_lcdm
-  param omega_b  : Dimensionless
-  param omega_cb : Dimensionless
-  param N_eff    : Dimensionless
-  param T0       : K
-  param z_d      : Dimensionless
-  grants ontology.sm_radiation, ontology.standard_recombination, ontology.cold_dark_matter,
+theory early_lcdm {
+  omega_b
+  omega_cb
+  N_eff
+  T0: K
+  z_d
+  assume ontology.sm_radiation, ontology.standard_recombination, ontology.cold_dark_matter,
          regime.de_negligible_pre_drag, regime.nu_relativistic_pre_drag, regime.flrw_gr
-  def omega_g := 2.47298e-5 * (T0 / 2.7255 K)^4                             -- derive from std.core CODATA (k_B, hbar, c, G)
-  def omega_r := omega_g * (1 + 0.2271073 * N_eff)
-  def kappa   := 3 * omega_b / (4 * omega_g)
-  def a_d     := 1 / (1 + z_d)
-  def r_d     := (c / (100 km/s/Mpc)) * 2 / sqrt(3 * kappa * omega_cb)
-                 * ln((sqrt(omega_cb * (1 + kappa * a_d)) + sqrt(kappa * (omega_r + omega_cb * a_d)))
-                      / (sqrt(omega_cb) + sqrt(kappa * omega_r)))
-  def r_d_quad := (c / (100 km/s/Mpc)) * integral(a in range(0, a_d), 1 / sqrt(3 * (1 + kappa * a) * (omega_r + omega_cb * a)))
+  def omega_g = 2.47298e-5 * (T0 / 2.7255 K)^4       -- derive from std.core CODATA (k_B, hbar, c, G)
+  def omega_r = omega_g * (1 + 0.2271073 * N_eff)
+  def kappa = 3 * omega_b / (4 * omega_g)
+  def a_d = 1 / (1 + z_d)
+  def r_d = (c / (100 km/s/Mpc)) * 2 / sqrt(3 * kappa * omega_cb) * ln((sqrt(omega_cb * (1 + kappa * a_d)) + sqrt(kappa * (omega_r + omega_cb * a_d))) / (sqrt(omega_cb) + sqrt(kappa * omega_r)))
+  def r_d_quad = (c / (100 km/s/Mpc)) * integral(a in range(0, a_d), 1 / sqrt(3 * (1 + kappa * a) * (omega_r + omega_cb * a)))
+}
 
 -- Pass fixture: closed form equals the integral (certified).
-claim rd_closed_form : abs(early_lcdm.r_d - early_lcdm.r_d_quad) <= 1e-9 Mpc
-  at omega_b := 0.02237, omega_cb := 0.12237, N_eff := 3.044, T0 := 2.7255 K, z_d := 1059.94
-  := by certified_quadrature
+claim rd_closed_form: abs(early_lcdm.r_d - early_lcdm.r_d_quad) <= 1e-9 Mpc
+  at omega_b = 0.02237, omega_cb = 0.12237, N_eff = 3.044, T0 = 2.7255 K, z_d = 1059.94
+  by certified_quadrature
 
 -- Pass fixture: reproduces CAMB to 0.03% (147.11 vs 147.09 Mpc).
-claim rd_matches_camb : abs(early_lcdm.r_d / 147.09 Mpc - 1) <= 3e-4
-  at omega_b := 0.02237, omega_cb := 0.12237, N_eff := 3.044, T0 := 2.7255 K, z_d := 1059.94
-  := by interval_enclosure
+claim rd_matches_camb: abs(early_lcdm.r_d / 147.09 Mpc - 1) <= 3e-4
+  at omega_b = 0.02237, omega_cb = 0.12237, N_eff = 3.044, T0 = 2.7255 K, z_d = 1059.94
+  by interval_enclosure
 
 -- Conflict fixture: EH98 z_d convention gives 150.76 Mpc, which must fail against the CAMB-convention value.
-claim rd_eh98_convention_trap : abs(early_lcdm.r_d / 147.09 Mpc - 1) <= 3e-4
-  at omega_b := 0.02237, omega_cb := 0.12237, N_eff := 3.044, T0 := 2.7255 K, z_d := 1020.7
-  := by interval_enclosure                                                  -- expected: conflict
+claim rd_eh98_convention_trap: abs(early_lcdm.r_d / 147.09 Mpc - 1) <= 3e-4
+  at omega_b = 0.02237, omega_cb = 0.12237, N_eff = 3.044, T0 = 2.7255 K, z_d = 1020.7
+  expect conflict
+  by interval_enclosure
 
 -- Structural: r_d depends on (omega_b, omega_cb, N_eff, T0, z_d) only, so it is h-free. This is what breaks the
--- (H0, r_d) -> (s H0, r_d / s) degeneracy of desi_bao.plumb once omega_b is pinned by BBN. omega_cb = Omega_m h^2
--- reintroduces h, so h r_d is not invariant in flat_lcdm_calibrated:
-claim bao_bbn_breaks_scaling : not (forall s in (0, inf), invariant bao_bbn under H0 -> s * H0)
-  := by exact_scaling                                                       -- GAP: negated invariance / identifiability goal shape
+-- (H0, r_d) -> (s H0, r_d / s) degeneracy of desi_bao.plumb once omega_b is pinned by BBN.
+claim bao_bbn_breaks_scaling: not (forall s in (0, inf), invariant flat_lcdm_calibrated.bao_bbn under H0 -> s * H0)
+  by exact_scaling                                   -- GAP: negated invariance / identifiability goal shape
 
-theory flat_lcdm_calibrated                                                 -- GAP: theory composition (early_lcdm x late model); flatten for now
-  param H0      : km/s/Mpc
-  param Omega_m : Dimensionless
-  param omega_b : Dimensionless
-  param N_eff   : Dimensionless
-  param z_d     : Dimensionless
-  grants ontology.cosmological_constant, ontology.cold_dark_matter, ontology.sm_radiation,
-         ontology.standard_recombination, regime.flrw_gr, regime.template_near_fiducial
-  def h        := H0 / (100 km/s/Mpc)
-  def omega_cb := Omega_m * h^2 - 0.000644                                  -- one 0.06 eV eigenstate: omega_nu = sum m_nu / 93.14 eV
-  def r_d      := early_lcdm.r_d(omega_b, omega_cb, N_eff, 2.7255 K, z_d)  -- GAP: calling another theory's def with arguments
-
-bridge bao_bbn : flat_lcdm_calibrated -> desi_bao, omega_b_bbn             -- GAP: multi-target bridge
-  | DM_over_rd, z => c * I_flat(z, Omega_m) / (H0 * r_d)
-  | DH_over_rd, z => c / (H0 * E_flat(z, Omega_m) * r_d)
-  | DV_over_rd, z => (z * DM_over_rd(z)^2 * DH_over_rd(z))^(1/3)
-  | omega_b       => omega_b
+theory flat_lcdm_calibrated {
+  H0: km/s/Mpc
+  Omega_m
+  omega_b
+  N_eff
+  z_d
+  assume ontology.cosmological_constant, ontology.cold_dark_matter, ontology.sm_radiation,
+         ontology.standard_recombination, regime.flrw_gr
+  def h = H0 / (100 km/s/Mpc)
+  def omega_cb = Omega_m * h^2 - 0.000644            -- one 0.06 eV eigenstate: omega_nu = sum m_nu / 93.14 eV
+  def r_d = early_lcdm.r_d(omega_b, omega_cb, N_eff, 2.7255 K, z_d)  -- GAP: calling another theory's def with arguments
+  predict cosmo.omega_b = omega_b
+  predict bao_bbn assuming regime.template_near_fiducial {
+    bao.d_m_over_r_d(z) = c * I_flat(z, Omega_m) / (H0 * r_d)
+    bao.d_h_over_r_d(z) = c / (H0 * E_flat(z, Omega_m) * r_d)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
 
 -- w0wa late model: E(z) is elementary, so I(z) is certifiable on finite z ranges.
-theory flat_w0wa_free_ruler
-  param H0 : km/s/Mpc
-  param Omega_m : Dimensionless
-  param w0 : Dimensionless
-  param wa : Dimensionless
-  param r_d : Mpc
-  grants ontology.cpl_dark_energy, regime.flrw_gr, calibration.supplied_ruler
-  def E (z : Dimensionless) := sqrt(Omega_m * (1 + z)^3
-       + (1 - Omega_m) * (1 + z)^(3 * (1 + w0 + wa)) * exp(-3 * wa * z / (1 + z)))
-  def I (z_s : Dimensionless) := integral(z in range(0, z_s), 1 / E(z))
+theory flat_w0wa_free_ruler {
+  H0: km/s/Mpc
+  Omega_m
+  w0
+  wa
+  r_d: Mpc
+  assume ontology.cpl_dark_energy, regime.flrw_gr, calibration.supplied_ruler
+  def E(z) = sqrt(Omega_m * (1 + z)^3 + (1 - Omega_m) * (1 + z)^(3 * (1 + w0 + wa)) * exp(-3 * wa * z / (1 + z)))
+  def I(z_s) = integral(z in range(0, z_s), 1 / E(z))
+}
 
 -- EDE (and other pre-recombination fixes) as a parametrised ruler shift; its correspondence limit is LCDM.
-theory lcdm_rd_shift
-  param H0 : km/s/Mpc
-  param Omega_m : Dimensionless
-  param delta_rd : Dimensionless                                            -- r_d = (1 + delta_rd) * r_d_std(omega_b, omega_cb, N_eff)
-  grants ontology.early_dark_energy, ontology.cosmological_constant
+theory lcdm_rd_shift {
+  H0: km/s/Mpc
+  Omega_m
+  delta_rd                                           -- r_d = (1 + delta_rd) * r_d_std(omega_b, omega_cb, N_eff)
+  assume ontology.early_dark_energy, ontology.cosmological_constant
   -- condition: delta_rd -> 0 recovers flat_lcdm_calibrated exactly (CorrespondenceCondition)
+}
 
 -- Fixtures for the tension itself
-compare desi_bbn_vs_shoes : desi_bao, omega_b_bbn, shoes_h0 ~ flat_lcdm_calibrated
-  at H0 := 70.5 km/s/Mpc, Omega_m := 0.2975, omega_b := 0.02218, N_eff := 3.044, z_d := 1059.94
-  accept chi2 <= 25.0                                                       -- placeholder: fix from dof (13 BAO + omega_b + H0) before locking
-  expect conflict declared_budget_exceeded                                  -- the CMB-free 4.5 sigma core
-  := by gaussian_ldlt
+compare desi_bbn_vs_shoes: desi_bao, omega_b_bbn, shoes_h0 ~ flat_lcdm_calibrated
+  at H0 = 70.5 km/s/Mpc, Omega_m = 0.2975, omega_b = 0.02218, N_eff = 3.044, z_d = 1059.94
+  accept chi2 <= 25.0                                -- placeholder: fix from dof (13 BAO + omega_b + H0) before locking
+  expect conflict declared_budget_exceeded           -- the CMB-free 4.5 sigma core
+  by gaussian_ldlt
 
-compare desi_bbn_without_lambda : desi_bao, omega_b_bbn ~ bao_bbn_free_ruler_cpl
-  expect blocked incompatible_conditioning by ontology.cold_dark_matter    -- template conditioning, as in desi_bao.plumb
-  := by gaussian_ldlt
+compare desi_bbn_without_lambda: desi_bao, omega_b_bbn ~ flat_w0wa_free_ruler
+  expect blocked incompatible_conditioning from ontology.cold_dark_matter
+  by gaussian_ldlt
 
 -- NonIdentifiable fixture: CMB theta* alone cannot fix H0 under CPL.
-claim cmb_h0_cpl_nonidentifiable : forall s in (...), invariant theta_star_bridge under (H0, w0, wa) -> (...)
-  := by lean                                                                -- GAP: numerical non-identifiability (degenerate direction) is not an exact scaling
+claim cmb_h0_cpl_nonidentifiable: forall s in (...), invariant theta_star_pred under (H0, w0, wa) -> (...)
+  by lean "proofs/cmb_h0_cpl.lean"                   -- GAP: numerical non-identifiability (degenerate direction)
 ```
 
 **Measurement vs inference assignments.**

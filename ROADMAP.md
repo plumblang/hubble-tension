@@ -68,11 +68,12 @@ observation's `conditioned on ... requires` clause is never excused; it must fac
 (`supersedes_for`):
 
 ```plumb
-inference cmb_early : Vector[lemos_lewis_axes, Dimensionless]   -- (100*theta_star, omega_b, omega_c) (Opus)
+inference cmb_early: Vector[lemos_lewis_axes, Dimensionless] {  -- (100*theta_star, omega_b, omega_c) (Opus)
   value          ll23["value"]
-  noise          gaussian(cov := ll23_cov) assuming stat.gaussian_compression
+  noise          gaussian(cov = ll23_cov) assuming stat.gaussian_compression
   conditioned on early_lcdm_marg requires regime.lensing_isw_marginalised
   supersedes_for rd_planck when not ontology.lcdm_early
+}
 ```
 
 Moving from tier $T$ to $T+1$ also requires `NotContradicted@T` (zero certified conflicts on applicable blocks),
@@ -96,10 +97,10 @@ non-Gaussian side probes (Time-Delay COSMOgraphy [TDCOSMO] lensing, gravitationa
 v2** (Neon); until then they enter as published bounded envelopes or are refused.
 
 **`fix` / `free` / `pin` / `profile` / `marginalise` semantics (Neon, Sol, Opus, Fable):**
-- `fix p := v because <premise>`: witness in `Compared` ($\exists$), load-bearing ledger premise in `Conflict`
+- `fix p = v because <premise>`: witness in `Compared` ($\exists$), load-bearing ledger premise in `Conflict`
   ($\forall$) and emitted fits (**verdict polarity**).
 - `free p in [a, b]`: domain box profiled by minimisation/B&B; finite endpoints enter the ledger on `Conflict`.
-- `pin p from upstream.p`: desugars to adding the emitted factor into the joint likelihood via an identity bridge,
+- `pin p from upstream.p`: desugars to adding the emitted factor into the joint likelihood via an identity prediction,
   retaining covariance, shared loadings, bounded responses, data leaves, conditioning, and ledger.
 - `profile`: eliminates private parameters via certified Schur complement (affine) or profile box ($\le 4$ nonlinear).
 - `marginalise`: analytic Gaussian marginalisation ($V = C + A S A^\top$) applies **only** to declared Gaussian
@@ -107,12 +108,12 @@ v2** (Neon); until then they enter as published bounded envelopes or are refused
   summaries diverge (early dark energy, EDE, under ACT DR6 + DESI DR2), the verdict is `NonIdentifiable`.
 
 ```plumb
-fit sn_cal_mb_fit : sn_calibrators_mB ~ sn_cal_model            -- cross-module fit emission & pinning (Neon)
-  pin     mu_hosts from cepheid_hosts_fit.mu_hosts              -- carries anchor/ZP/metallicity Jacobians & ledger
-  free    M_B in [-20 mag, -18 mag]
-  emit    (M_B)                                                 -- calibrator-only: row-ID disjoint from HF SNe
-  accept  chi2 <= 75
-  := by validated_gls with sn_cal_prop
+fit sn_cal_mb_fit: sn_calibrators_mB ~ sn_cal_model             -- cross-module fit emission & pinning (Neon)
+  pin    mu_hosts from cepheid_hosts_fit.mu_hosts               -- carries anchor/ZP/metallicity Jacobians & ledger
+  free   M_B in [-20, -18] mag
+  emit   (M_B)                                                  -- calibrator-only: row-ID disjoint from HF SNe
+  accept chi2 <= 75
+  by validated_gls with sn_cal_prop
 ```
 
 ## 5. Joint vs sequential fitting
@@ -184,21 +185,24 @@ attempt-…] --json`, emitting `audit_body/v2` with a closed-enum `next_action` 
 | `not_contradicted` | `NotContradicted@T` (one witness, all block budgets met) | `hold_for_promotion`, `tighten_or_justify` (if on box edge) |
 
 ```plumb
-scope hubble.t1 for T realizes BackgroundExpansion, SoundHorizon, SnAbsoluteMagnitude   -- locked referee (Fable)
+scope hubble.t1 {                                               -- locked referee (Fable; proposed K1/K2 extensions)
   baseline  flat_lcdm_hubble_network
-  block bbn      : bbn_dh_omega_b                    accept chi2 <= 9      -- 1 row (3 sigma quantile)
-  block cmb      : planck_theta_star, planck_omega_m accept chi2 <= 14.16  -- 3 rows
-  block sn_shape : pantheon_plus_binned              accept chi2 <= 69.38  -- 40 rows
-  block ladder   : shoes_m_b                         accept chi2 <= 9      -- 1 row
-  block bao      : desi_dr2_bao                      accept chi2 <= 31.66  -- 13 rows
-  order     bbn, cmb, sn_shape, ladder, bao          -- prequential release-date order; burn_in bbn, cmb
+  check bbn:      bbn_dh_omega_b                  accept chi2 <= 9      -- 1 row (3 sigma quantile)
+  check cmb:      planck_theta_star, planck_omega_m accept chi2 <= 14.16  -- 3 rows
+  check sn_shape: pantheon_plus_binned            accept chi2 <= 69.38  -- 40 rows
+  check ladder:   shoes_m_b                       accept chi2 <= 9      -- 1 row
+  check bao:      desi_dr2_bao                    accept chi2 <= 31.66  -- 13 rows
+  order     bbn, cmb, sn_shape, ladder, bao       -- prequential release-date order; burn_in bbn, cmb
   relaxable ceph_metal_sys up to 4x, gaia_zp_bright up to 3x, sn_survey_xcal up to 3x
-  price     parameter := 1, literal := 1, dropped_assumption := 1, relaxed_knob := 1
+  price     parameter = 1, literal = 1, dropped_assumption = 1, relaxed_knob = 1
   limit     price <= 3, free_parameters <= 3 ; alpha 0.05
+}
 
-variant rd_rescaled of flat_lcdm_hubble_network      -- candidate diff sub-language
-  swap   SoundHorizon.c_s_integrand(a) := (1 - eps) * standard.c_s_integrand(a)
-  free   eps in [0, 0.1] ; grants ontology.cand.early_energy_injection
+theory rd_rescaled extends flat_lcdm_hubble_network {           -- candidate variant (v3 `extends` + proposed K2)
+  eps in [0, 0.1]
+  assume ontology.cand.early_energy_injection
+  def c_s_integrand(a) = (1 - eps) * standard.c_s_integrand(a)
+}
 ```
 
 **Anti-gaming contract (kernel-enforced unless marked orchestrator) (Fable, Opus, Neon):**
@@ -297,7 +301,7 @@ refusal** triad fixtures. Order follows `JUDGMENT.md`:
 - **K2 — Variants, relaxations, and counter-constraint coverage.**
   - *Certifies:* Assumption hitting sets over declared relaxations, minimal stretch $\lambda$, and README Claims 2–4.
   - *Commits:* (1) `variant ... swap/free/relax`, consequence closure, scope `relaxable` knobs with ceilings. (2) Minimal
-    stretch $\lambda$ solver + relaxation-basis MARCO hitting sets (`audit_cores ... := by hitting_sets`). (3) Predictive
+    stretch $\lambda$ solver + relaxation-basis MARCO hitting sets (`audit_cores ... by hitting_sets`). (3) Predictive
     surplus (`Accommodation` classifier) + Opus's counter-constraint coverage gate.
   - *Triad:* Pass: `{late H(z), SN x-cal}` dissolves conflict; SH0ES vs CCHP passes across bounded box. Conflict:
     late $H(z)$ alone fails; H0DN all-cores proves no single indicator hits every core. Refusal: undeclared knob /
@@ -316,7 +320,7 @@ refusal** triad fixtures. Order follows `JUDGMENT.md`:
   - *Commits:* (1) Pure FITS image header data unit (HDU, `BITPIX -32/-64` big-endian) and comma-separated values (CSV)
     readers (reject Git Large File Storage [LFS] pointers, NaN/Inf, asymmetric $C$); per-row `MAX_EVAL_STEPS` +
     transcendental cache. (2) `validated_ldlt` (shifted-factor SPD + directed-rounding dot products), affine dual
-    certificate, scope-pack cache, untrusted `f64` screener. (3) `fit ... := by validated_gls` + emitted v1 factor
+    certificate, scope-pack cache, untrusted `f64` screener. (3) `fit ... by validated_gls` + emitted v1 factor
     (`AuditBody.emitted_artifacts`, `src/check.rs:94`, `pin`) + row-ID `DataLeaf` overlap gate. (4) `plumb-hubble` M1,
     M1b, Pantheon+/H0DN T2 modules.
   - *Triad:* Pass: R22 FITS certified within $0.001\text{ km/s/Mpc}$; M1b matches M1. Conflict: `lstsq_results.txt`
