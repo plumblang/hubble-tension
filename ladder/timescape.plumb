@@ -1,0 +1,248 @@
+-- Wiltshire (2009), arXiv:0909.0749, Eqs. 35–45 and Appendix B.
+import ladder.scopes
+
+assumptions PhysicalOntology {
+  ontology.timescape "Two-scale Buchert dust tracker with wall dressing and zero Lambda"
+}
+
+assumptions RegimeApproximation {
+  regime.tracker_lightcone "Late-time averaged wall light cone, 0 < x <= 1"
+}
+
+def tracker_s(x, F): Dimensionless = 1 - F + F * x^3
+
+def tracker_f(x, F): Dimensionless = F * x^3 / tracker_s(x, F)
+
+def tracker_n(f): Dimensionless = 4 * f^2 + f + 4
+
+def tracker_redshift_polynomial(x, F, z): Dimensionless = (1 + z)^3 * (2 + F)^3 * x^6 * tracker_s(x, F)^4 - (2 * (1 - F) + 3 * F * x^3)^3
+
+def tracker_z_of_x(x, F): Dimensionless = (2 * (1 - F) + 3 * F * x^3) / ((2 + F) * x^2 * tracker_s(x, F)^(4 / 3)) - 1
+
+def tracker_lapse(f): Dimensionless = 1 + f / 2
+
+def tracker_t0(F, h: km/s/Mpc): Gyr = tracker_n(F) / (6 * h)
+
+-- Eq. 39 fixes b/t0. The prose following B5 omits the factor two.
+def tracker_b_ratio(F): Dimensionless = 2 * (1 - F) / (3 * F)
+
+def tracker_b(F, h: km/s/Mpc): Gyr = tracker_b_ratio(F) * tracker_t0(F, h)
+
+def tracker_wall_age(F, h: km/s/Mpc): Gyr = tracker_t0(F, h) * (2 + tracker_b_ratio(F) * ln(1 + 1 / tracker_b_ratio(F))) / 3
+
+def tracker_da_shape(x, F): Dimensionless = x^2 * integral(u in range(x, 1), 6 / (2 + tracker_f(u, F)))
+
+def tracker_h_of_x(x, F, h: km/s/Mpc): km/s/Mpc = h * tracker_n(tracker_f(x, F)) / (x^3 * tracker_n(F))
+
+def tracker_deceleration(f): Dimensionless = -(1 - f) * (8 * f^3 + 39 * f^2 - 12 * f - 8) / tracker_n(f)^2
+
+-- Eq. 41 divided by t0^(1/3), with k = (b/t0)^(1/3).
+def tracker_primitive(u, k): Dimensionless = 2 * u + k / 6 * ln((u + k)^2 / (u^2 - k * u + k^2)) + k / sqrt(3) * (atan((2 * u - k) / (sqrt(3) * k)) / 1 rad)
+
+def tracker_da_closed(x, F): Dimensionless = let k = tracker_b_ratio(F)^(1 / 3) in x^2 * (tracker_primitive(1, k) - tracker_primitive(x, k))
+
+def tracker_da(x, F, h: km/s/Mpc): Mpc = c * tracker_t0(F, h) * tracker_da_shape(x, F)
+
+def tracker_dl(x, F, h: km/s/Mpc): Mpc = ((2 + tracker_f(x, F)) / ((2 + F) * x^2 * tracker_s(x, F)^(1 / 3)))^2 * c * tracker_t0(F, h) * tracker_da_closed(x, F)
+
+roles geometry {
+  observer_age: Gyr "Proper time since the origin on the observer worldline"
+  rate_at_x: km/s/Mpc "Dressed expansion at cube-root emission time fraction"
+  da_at_x: Mpc "Angular diameter distance at cube-root emission time fraction"
+  dl_at_x: Mpc "Luminosity distance at cube-root emission time fraction"
+  lapse_at_x "Volume-time derivative with respect to wall time"
+  q_at_x "Dressed deceleration at cube-root emission time fraction"
+}
+
+assumptions RegimeApproximation {
+  regime.stellar_wall_clock "Stellar proper age and formation delay accumulate in wall time"
+  regime.metric_transparency "Metric null propagation and photon number conservation"
+}
+
+theory timescape {
+  F in [0.65, 0.8]
+  H0 in [50, 80] km/s/Mpc
+  assume ontology.timescape, regime.tracker_lightcone
+  predict cosmo.hubble_constant = H0
+  predict geometry.observer_age = tracker_wall_age(F, H0)
+    assuming regime.stellar_wall_clock
+  predict geometry.rate_at_x(x) = tracker_h_of_x(x, F, H0)
+  predict geometry.da_at_x(x) = tracker_da(x, F, H0)
+  predict geometry.dl_at_x(x) = tracker_dl(x, F, H0)
+    assuming regime.metric_transparency
+  predict geometry.lapse_at_x(x) = tracker_lapse(tracker_f(x, F))
+  predict geometry.q_at_x(x) = tracker_deceleration(tracker_f(x, F))
+}
+
+claim today_root: tracker_redshift_polynomial(1, 0.695, 0) == 0
+  expect conditional_result
+  by exact_rational
+
+claim forward_redshift_satisfies_polynomial: abs(tracker_redshift_polynomial(0.8, 0.695, tracker_z_of_x(0.8, 0.695))) < 1e-8
+  expect conditional_result
+  by interval_enclosure
+
+claim dressed_rate_today: tracker_h_of_x(1, 0.695, 61.7 km/s/Mpc) == 61.7 km/s/Mpc
+  expect conditional_result
+  by exact_rational
+
+claim lapse_today: tracker_lapse(0.695) == 1.3475
+  expect conditional_result
+  by exact_rational
+
+claim dust_n: tracker_n(0) == 4
+  expect conditional_result
+  by exact_rational
+
+claim dust_time: tracker_t0(0, 61.7 km/s/Mpc) * 61.7 km/s/Mpc == 2 / 3
+  expect conditional_result
+  by exact_rational
+
+claim b_recovers_today_fraction: 2 / (2 + 3 * tracker_b_ratio(0.695)) == 0.695
+  expect conditional_result
+  by exact_rational
+
+claim today_fraction: tracker_f(1, 0.695) == 0.695
+  expect conditional_result
+  by exact_rational
+
+claim today_fraction_identity: forall f in (0, 1), tracker_f(1, f) == f
+  expect conditional_result
+  by exact_symbolic
+
+claim angular_shape_lower: 0.29302 < tracker_da_shape(0.8, 0.695)
+  expect conditional_result
+  by certified_quadrature
+
+claim angular_shape_upper: tracker_da_shape(0.8, 0.695) < 0.29303
+  expect conditional_result
+  by certified_quadrature
+
+claim eq41_angular_shape_lower: 0.29302 < tracker_da_closed(0.8, 0.695)
+  expect conditional_result
+  by interval_enclosure
+
+claim eq41_angular_shape_upper: tracker_da_closed(0.8, 0.695) < 0.29303
+  expect conditional_result
+  by interval_enclosure
+
+claim duley_volume_lower: 17.5 Gyr < tracker_t0(0.695, 61.7 km/s/Mpc)
+  expect conditional_result
+  by interval_enclosure
+
+claim duley_volume_upper: tracker_t0(0.695, 61.7 km/s/Mpc) < 17.51 Gyr
+  expect conditional_result
+  by interval_enclosure
+
+claim duley_wall_lower: 14.2 Gyr < tracker_wall_age(0.695, 61.7 km/s/Mpc)
+  expect conditional_result
+  by interval_enclosure
+
+claim duley_wall_upper: tracker_wall_age(0.695, 61.7 km/s/Mpc) < 14.21 Gyr
+  expect conditional_result
+  by interval_enclosure
+
+claim sn_shape_volume_lower: 18.24 Gyr < tracker_t0(0.737, 61.7 km/s/Mpc)
+  expect conditional_result
+  by interval_enclosure
+
+claim sn_shape_volume_upper: tracker_t0(0.737, 61.7 km/s/Mpc) < 18.26 Gyr
+  expect conditional_result
+  by interval_enclosure
+
+claim sn_shape_wall_lower: 14.55 Gyr < tracker_wall_age(0.737, 61.7 km/s/Mpc)
+  expect conditional_result
+  by interval_enclosure
+
+claim sn_shape_wall_upper: tracker_wall_age(0.737, 61.7 km/s/Mpc) < 14.56 Gyr
+  expect conditional_result
+  by interval_enclosure
+
+claim high_rate_wall_lower: 12.29 Gyr < tracker_wall_age(0.737, 73.04 km/s/Mpc)
+  expect conditional_result
+  by interval_enclosure
+
+claim high_rate_wall_upper: tracker_wall_age(0.737, 73.04 km/s/Mpc) < 12.3 Gyr
+  expect conditional_result
+  by interval_enclosure
+
+claim q_before_transition: 0 < tracker_deceleration(0.5866)
+  expect conditional_result
+  by interval_enclosure
+
+claim q_after_transition: tracker_deceleration(0.5868) < 0
+  expect conditional_result
+  by interval_enclosure
+
+claim reciprocity_at_emission: abs(tracker_dl(0.8, 0.695, 61.7 km/s/Mpc) / ((1 + tracker_z_of_x(0.8, 0.695))^2 * tracker_da(0.8, 0.695, 61.7 km/s/Mpc)) - 1) < 0.00001
+  expect conditional_result
+  by certified_quadrature
+
+-- Cimatti & Moresco (arXiv:2302.07899) select objects older than 13.3 Gyr.
+-- This conditional floor takes zero formation delay and fixes stellar ages.
+-- The selection cut has no published Gaussian measurement error.
+claim low_rate_exceeds_selection_floor: 13.3 Gyr < tracker_wall_age(0.737, 61.7 km/s/Mpc)
+  assuming regime.stellar_wall_clock
+  expect conditional_result
+  by interval_enclosure
+
+claim high_rate_stellar_floor_conflict: 13.3 Gyr < tracker_wall_age(0.737, 73.04 km/s/Mpc)
+  assuming regime.stellar_wall_clock
+  expect conflict certified_enclosure
+  by interval_enclosure
+
+-- Four closed subintervals cover the full fraction box and tighten the logarithm enclosure.
+claim high_rate_floor_part_1: forall f in [0.65, 0.7], tracker_wall_age(f, 73.04 km/s/Mpc) < 13.3 Gyr
+  assuming regime.stellar_wall_clock
+  expect conditional_result
+  by interval_enclosure
+
+claim high_rate_floor_part_2: forall f in [0.7, 0.74], tracker_wall_age(f, 73.04 km/s/Mpc) < 13.3 Gyr
+  assuming regime.stellar_wall_clock
+  expect conditional_result
+  by interval_enclosure
+
+claim high_rate_floor_part_3: forall f in [0.74, 0.77], tracker_wall_age(f, 73.04 km/s/Mpc) < 13.3 Gyr
+  assuming regime.stellar_wall_clock
+  expect conditional_result
+  by interval_enclosure
+
+claim high_rate_floor_part_4: forall f in [0.77, 0.8], tracker_wall_age(f, 73.04 km/s/Mpc) < 13.3 Gyr
+  assuming regime.stellar_wall_clock
+  expect conditional_result
+  by interval_enclosure
+
+-- Synthetic clock from research/06 §4.1 for likelihood and box regression.
+measurement fixture_wall_age: geometry.observer_age = 14.55 +- 0.1 Gyr
+
+compare tracker_age_pass: fixture_wall_age ~ timescape
+  at F = 0.737, H0 = 61.7 km/s/Mpc
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+compare tracker_high_rate_age_conflict: fixture_wall_age ~ timescape
+  at F = 0.737, H0 = 73.04 km/s/Mpc
+  accept chi2 <= 25
+  expect conflict declared_budget_exceeded
+  by gaussian_ldlt
+
+compare tracker_high_rate_age_box: fixture_wall_age ~ timescape
+  at H0 = 73.04 km/s/Mpc
+  accept chi2 <= 25
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare dr2_without_transfer: desi_dr2_bao ~ timescape
+  at F = 0.737, H0 = 61.7 km/s/Mpc
+  accept chi2 <= 25
+  expect blocked incompatible_conditioning
+  by gaussian_ldlt
+
+scope geometry.tracker_clock {
+  -- Same observations and per-block cuts as hubble.t0_core_audit.
+  check core: shoes_2022_h0, planck_2018_h0 accept shoes_2022_h0.chi2 <= 9, planck_2018_h0.chi2 <= 9, chi2 <= 9
+  check clock_fixture: fixture_wall_age accept chi2 <= 9
+  open stellar_population "Stellar ages, formation delays and stellar-model systematics"
+  check dr2: desi_dr2_bao accept chi2 <= 25
+}

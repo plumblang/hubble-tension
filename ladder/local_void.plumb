@@ -1,0 +1,154 @@
+-- Low-z screening operators only. KBC (arXiv:1304.2884) measured K-band
+-- luminosity density. The signed enclosed matter contrast is a model input.
+import ladder.scopes
+
+assumptions PhysicalOntology {
+  ontology.lambda_ltb "GR spherical dust plus Lambda, common bang time and matched exterior"
+  ontology.hbk_outflow "HBK20 enhanced-gravity outflow embedded in its specified exterior"
+}
+
+assumptions RegimeApproximation {
+  regime.linear_void_monopole "Linear growing-mode continuity equation at small redshift inside the uniform core"
+  regime.central_ltb_ray "Regular central observer and expanding branch without shell crossings"
+  regime.hbk_centred_ray "Centred HBK redshift mapping with supplied emission scale, radial speed and potential integral"
+}
+
+def void_rate_ratio(growth, delta_bar): Dimensionless = 1 - growth * delta_bar / 3
+
+-- Mazurenko et al., arXiv:2412.12245, Eq. 6. Here beta = v_int/c,
+-- phi = integral(g_void dr)/c^2, with outward acceleration positive.
+def hbk_redshift(a_emit, beta, phi): Dimensionless = sqrt((1 + beta) / (1 - beta)) * exp(phi) / a_emit - 1
+
+roles void {
+  core_rate: km/s/Mpc "Apparent Hubble rate inside a centred uniform core at low redshift"
+  intercept_step "Inside minus outside SN intercept at fixed absolute magnitude"
+  radial_speed: km/s "Spherical shell mean radial peculiar velocity"
+  field_distance: Mpc "Galaxy line-of-sight distance used in the Tully-Fisher field likelihood"
+  bulk_amplitude: km/s "Amplitude of a survey-weighted vector bulk-flow estimate"
+  ray_redshift "Redshift of an emitter on a centred outflow trajectory"
+}
+
+assumptions RegimeApproximation {
+  regime.peculiar_velocity_monopole "Spherical radial average at fixed physical radius"
+  regime.sharp_sn_step "Inside and outside SN bins sample a constant core rate and the unperturbed exterior"
+}
+
+def void_growth(omega_m): Dimensionless = omega_m^0.55
+
+def void_required_contrast(h_app: km/s/Mpc, h_bg: km/s/Mpc, growth): Dimensionless = 3 * (1 - h_app / h_bg) / growth
+
+def void_radial_speed(r: Mpc, h_bg: km/s/Mpc, growth, delta_bar): km/s = -h_bg * r * growth * delta_bar / 3
+
+-- Kenworthy et al. (2019), arXiv:1901.08681, Table 1, 1054 SNe in
+-- 0.01 < z < 0.50, split at 0.07. Original Pantheon, Foundation and CSP.
+inference kenworthy_007: void.intercept_step = 0.0006 +- 0.0036 {
+  assuming stat.local_summary
+  conditioned on kenworthy_bin_projection requires regime.sharp_sn_step
+}
+
+theory kbc_ltb {
+  delta_bar in [-0.5, 0]
+  growth in [0.53, 0.53]
+  H_bg in [67.4, 67.4] km/s/Mpc
+  assume ontology.lambda_ltb, regime.central_ltb_ray
+  def h_core: km/s/Mpc = H_bg * void_rate_ratio(growth, delta_bar)
+  predict void.core_rate = h_core
+    assuming regime.linear_void_monopole
+  predict void.radial_speed(r) = void_radial_speed(r, H_bg, growth, delta_bar)
+    assuming regime.linear_void_monopole, regime.peculiar_velocity_monopole
+  predict void.intercept_step = log10(void_rate_ratio(growth, delta_bar))
+    assuming regime.linear_void_monopole, regime.sharp_sn_step
+}
+
+theory kbc_hbk {
+  assume ontology.hbk_outflow, regime.hbk_centred_ray
+  predict void.ray_redshift(a_emit, beta, phi) = hbk_redshift(a_emit, beta, phi)
+}
+
+claim hbk_comoving_limit: hbk_redshift(0.8, 0, 0) == 0.25
+  expect conditional_result
+  by exact_symbolic
+
+claim illustrative_core_shift: void_rate_ratio(0.53, -0.3) == 1.053
+  expect conditional_result
+  by exact_rational
+
+claim tuned_contrast_reaches_target: 67.4 km/s/Mpc * void_rate_ratio(0.53, -8460 / 17861) == 73.04 km/s/Mpc
+  expect conditional_result
+  by exact_rational
+
+claim tuned_delta_lower: -0.474 < void_required_contrast(73.04 km/s/Mpc, 67.4 km/s/Mpc, 0.53)
+  expect conditional_result
+  by exact_rational
+
+claim tuned_delta_upper: void_required_contrast(73.04 km/s/Mpc, 67.4 km/s/Mpc, 0.53) < -0.473
+  expect conditional_result
+  by exact_rational
+
+-- Synthetic planted uniform core (aperture wholly inside the core).
+measurement planted_core_rate: void.core_rate = 70.9722 +- 0.1 km/s/Mpc
+
+compare planted_linear_core: planted_core_rate ~ kbc_ltb
+  at H_bg = 67.4 km/s/Mpc, growth = 0.53, delta_bar = -0.3
+  accept chi2 <= 0
+  expect compared
+  by gaussian_ldlt
+
+-- Sharp two-bin limiting case. Smooth compensated profiles require the
+-- survey window and ray calculation. Camarena et al. (arXiv:2205.05422)
+-- find a shallow full-Pantheon region delta_L ~ -0.04 at r_L^out ~ 300 Mpc.
+compare kenworthy_no_step: kenworthy_007 ~ kbc_ltb
+  at H_bg = 67.4 km/s/Mpc, growth = 0.53, delta_bar = 0
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+compare kenworthy_tuned_step: kenworthy_007 ~ kbc_ltb
+  at H_bg = 67.4 km/s/Mpc, growth = 0.53, delta_bar = -8460 / 17861
+  accept chi2 <= 9
+  expect conflict declared_budget_exceeded
+  by gaussian_ldlt
+
+-- Stiskalek et al. (arXiv:2506.10518) fit CF4 Tully-Fisher distances.
+-- Their exponential, Gaussian and Maxwell-Boltzmann HBK families yield
+-- 72.1 (+0.9/-0.8), 70.4 (+0.4/-0.4), 70.2 (+0.5/-0.4) km/s/Mpc.
+-- Their fitted initial radii are about 69, 61 and 34 comoving Mpc.
+-- A bulk vector and a radial outflow are distinct projections. CF4 enters
+-- both reductions; no independent Gaussian or GR density bound follows.
+inference cf4_catalogue: hubble.provenance {
+}
+
+inference cf4_field_reduction: void.field_distance {
+  derived from cf4_catalogue
+}
+
+inference cf4_bulk_reduction: void.bulk_amplitude {
+  derived from cf4_catalogue
+}
+
+compare radial_outflow_is_not_vector_bulk: cf4_bulk_reduction ~ kbc_ltb
+  accept chi2 <= 9
+  expect blocked missing_bridge
+  by gaussian_ldlt
+
+-- Independent coordinates expose the shared data leaf before any numerical fit.
+theory cf4_projection_coordinates {
+  d: Mpc
+  bulk: km/s
+  predict void.field_distance = d
+  predict void.bulk_amplitude = bulk
+}
+
+compare cf4_joint_needs_dependence: cf4_field_reduction, cf4_bulk_reduction ~ cf4_projection_coordinates
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
+
+scope void.low_z_step {
+  -- Same observations and per-block cuts as hubble.t0_core_audit.
+  check core: shoes_2022_h0, planck_2018_h0 accept shoes_2022_h0.chi2 <= 9, planck_2018_h0.chi2 <= 9, chi2 <= 9
+  check sn_step: kenworthy_007 accept chi2 <= 9
+  open velocity_field "CF4 galaxy distance and velocity likelihood, with selection and observer offset"
+  open clocks "Observer proper time and stellar formation history require a clock solution"
+  open cmb "Matched early expansion, sound ruler and last-scattering ray"
+}
