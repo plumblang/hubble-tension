@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/scopes.plumb`
 
-- Attempt: `attempt-6169b6db93db`
+- Attempt: `attempt-eb465bdea9cc`
 - Target: `ladder/scopes.plumb`
-- IR SHA-256: `6169b6db93db3229ba35bb4e7b9a0518d321ce5983e0d528cdff7498a0c678f5`
-- Inputs SHA-256: `aa026c1c018832b82f0476e4d7f63ea0a39948936226ff3a36ab2b36e5a08701`
-- Body SHA-256: `6397966a386c384e6050c07c98510e210cee27e67313a623a8a194e7cb85a943`
+- IR SHA-256: `eb465bdea9cc489b384b67ed2ba4464f4f626782fece1b88d4cc1a15d277b6b9`
+- Inputs SHA-256: `217f9a431b9ab47264d7d4a737f3bf8d5bfef384a5542aa6f11fa828ac7e8eb9`
+- Body SHA-256: `ae0d89de458ed7925870c7178598389112b81e21ec0708614b580f0de0ef9eae`
 
 ## Coverage
 

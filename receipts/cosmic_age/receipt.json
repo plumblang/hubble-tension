@@ -1,0 +1,540 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-0aa5316ac8d8",
+    "timestamp_utc": "unix:1796160499",
+    "plumb_version": "0.0.0",
+    "target": "ladder/cosmic_age.plumb",
+    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
+    "inputs_sha256": "8b4c2bd4503037d90f80a7269444541bd708304d418beb98b073f1900fe02c5d",
+    "ir_sha256": "0aa5316ac8d893ae13717eab7f70f55478d6c77d2db94608358ccc546a18bf6b",
+    "body_sha256": "d86ee130ab2204506fbb6cff4a96762de7f9df14cfdd49ec0a3f81b57360ca83",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "0aa5316ac8d893ae13717eab7f70f55478d6c77d2db94608358ccc546a18bf6b",
+    "coverage": {
+      "total_obligations": 10,
+      "counts": {
+        "blocked": 1,
+        "compared": 2,
+        "conditional_result": 4,
+        "conflict": 2,
+        "systematics_limited": 1
+      },
+      "first_blocked": "age_clock_required"
+    },
+    "findings": {
+      "age_clock_required": {
+        "obligation_id": "age_clock_required",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.cluster_clock",
+          "detail": "`valcin26` is conditioned on `stellar_age` requiring `calibration.cluster_clock`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "valcin26"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "valcin26"
+            }
+          }
+        },
+        "active_biases": [
+          "valcin26.noise",
+          "valcin26.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "bounded_gaussian",
+        "bridge_id": "varying_g_clock.age.globular_cluster"
+      },
+      "age_fast_21": {
+        "obligation_id": "age_fast_21",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [valcin21]; joint chi2 >= 2922951084431476761427094064876347886825/2722258935367507707706996859454145691648"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "age_fast_21::box.H0": {
+              "id": "age_fast_21::box.H0",
+              "kind": "mathematical_premise",
+              "statement": "H0 in [72.5 km/s/Mpc, 74 km/s/Mpc]",
+              "introduced_by": "fast_cluster_age"
+            },
+            "age_fast_21::box.Omega_m": {
+              "id": "age_fast_21::box.Omega_m",
+              "kind": "mathematical_premise",
+              "statement": "Omega_m in [0.29, 0.33]",
+              "introduced_by": "fast_cluster_age"
+            },
+            "age_fast_21::box.delay": {
+              "id": "age_fast_21::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "fast_cluster_age"
+            },
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "valcin21"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "valcin21"
+            }
+          }
+        },
+        "active_biases": [
+          "valcin21.noise",
+          "valcin21.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_cluster_age.age.globular_cluster",
+        "measures": {
+          "at.H0.hi": "87363779933088436453376/36429250969442752875119340077734170703125",
+          "at.H0.lo": "2139822312550307987456/910731274236068821877984685285886171875",
+          "at.H0.unit": "SI",
+          "at.Omega_m.hi": "33/100",
+          "at.Omega_m.lo": "29/100",
+          "at.Omega_m.unit": "SI",
+          "at.delay.hi": "12623040000000000",
+          "at.delay.lo": "6311520000000000",
+          "at.delay.unit": "SI",
+          "chi2_min.lo": "2922951084431476761427094064876347886825/2722258935367507707706996859454145691648",
+          "conflict_core": "valcin21",
+          "conflict_core.assumptions": "age_fast_21::box.H0,age_fast_21::box.Omega_m,age_fast_21::box.delay,calibration.cluster_clock,stat.box_bound_modeling,stat.gaussian_compressed",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "core.chi2_min.lo": "2922951084431476761427094064876347886825/2722258935367507707706996859454145691648"
+        }
+      },
+      "age_fast_26": {
+        "obligation_id": "age_fast_26",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [valcin26]; joint chi2 >= 150287320554620618198684839375603270063/85070591730234615865843651857942052864"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "age_fast_26::box.H0": {
+              "id": "age_fast_26::box.H0",
+              "kind": "mathematical_premise",
+              "statement": "H0 in [72.5 km/s/Mpc, 74 km/s/Mpc]",
+              "introduced_by": "fast_cluster_age"
+            },
+            "age_fast_26::box.Omega_m": {
+              "id": "age_fast_26::box.Omega_m",
+              "kind": "mathematical_premise",
+              "statement": "Omega_m in [0.29, 0.33]",
+              "introduced_by": "fast_cluster_age"
+            },
+            "age_fast_26::box.delay": {
+              "id": "age_fast_26::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "fast_cluster_age"
+            },
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "valcin26"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "valcin26"
+            }
+          }
+        },
+        "active_biases": [
+          "valcin26.noise",
+          "valcin26.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_cluster_age.age.globular_cluster",
+        "measures": {
+          "at.H0.hi": "87363779933088436453376/36429250969442752875119340077734170703125",
+          "at.H0.lo": "2139822312550307987456/910731274236068821877984685285886171875",
+          "at.H0.unit": "SI",
+          "at.Omega_m.hi": "33/100",
+          "at.Omega_m.lo": "29/100",
+          "at.Omega_m.unit": "SI",
+          "at.delay.hi": "12623040000000000",
+          "at.delay.lo": "6311520000000000",
+          "at.delay.unit": "SI",
+          "chi2_min.lo": "150287320554620618198684839375603270063/85070591730234615865843651857942052864",
+          "conflict_core": "valcin26",
+          "conflict_core.assumptions": "age_fast_26::box.H0,age_fast_26::box.Omega_m,age_fast_26::box.delay,calibration.cluster_clock,stat.box_bound_modeling,stat.gaussian_compressed",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "core.chi2_min.lo": "150287320554620618198684839375603270063/85070591730234615865843651857942052864"
+        }
+      },
+      "age_local_lower": {
+        "obligation_id": "age_local_lower",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "certified_quadrature",
+        "measures": {
+          "value.hi": "407408616000000000",
+          "value.lo": "407408616000000000"
+        }
+      },
+      "age_local_upper": {
+        "obligation_id": "age_local_upper",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "certified_quadrature",
+        "measures": {
+          "value.hi": "3500574673186341264868649879/8589934592",
+          "value.lo": "3500574673185630655842954523/8589934592"
+        }
+      },
+      "age_reference_21": {
+        "obligation_id": "age_reference_21",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "systematics_limited",
+            "limited_by": [
+              "valcin_stellar_scale"
+            ],
+            "enclosure": "[0, 172992933552418245753/18446744073709551616]"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "valcin21"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "valcin21"
+            }
+          }
+        },
+        "active_biases": [
+          "valcin21.noise",
+          "valcin21.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "bounded_gaussian",
+        "bridge_id": "flat_cluster_age.age.globular_cluster",
+        "measures": {
+          "chi2.hi": "172992933552418245753/18446744073709551616",
+          "chi2.lo": "0",
+          "predicted.hi": "247116912029388594857/18446744073709551616",
+          "predicted.lo": "247116912029334823057/18446744073709551616",
+          "residual.hi": "-351570241880898883/4611686018427387904",
+          "residual.lo": "-351570241894341833/4611686018427387904"
+        }
+      },
+      "age_reference_21_witness": {
+        "obligation_id": "age_reference_21_witness",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "stellar_age(calibration.cluster_clock)",
+              "observation_sha256": "inline:valcin21",
+              "prediction_sha256": "bridge:flat_cluster_age.age.globular_cluster",
+              "axis_sha256": "",
+              "value": "3164201855604547149768759647241316135425/5444517870735015415413993718908291383296",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "valcin21"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "valcin21"
+            }
+          }
+        },
+        "active_biases": [
+          "valcin21.noise",
+          "valcin21.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_cluster_age.age.globular_cluster",
+        "measures": {
+          "at.H0.fixed": "[49732422022720951156736/22768281855901720546949617132147154296875, 397859376181767609253888/182146254847213764375596700388670853515625]",
+          "at.H0.unit": "SI",
+          "at.Omega_m.fixed": "63/200",
+          "at.Omega_m.unit": "SI",
+          "at.delay.fixed": "12623040000000000",
+          "at.delay.unit": "SI",
+          "chi2.hi": "3164201855604547149768759647241316135425/5444517870735015415413993718908291383296",
+          "chi2_min.hi": "3164201855604547149768759647241316135425/5444517870735015415413993718908291383296",
+          "chi2_min.lo": "0",
+          "witness.H0": "[49732422022720951156736/22768281855901720546949617132147154296875, 397859376181767609253888/182146254847213764375596700388670853515625]",
+          "witness.Omega_m": "63/200",
+          "witness.delay": "12623040000000000"
+        }
+      },
+      "age_reference_26": {
+        "obligation_id": "age_reference_26",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "stellar_age(calibration.cluster_clock)",
+              "observation_sha256": "inline:valcin26",
+              "prediction_sha256": "bridge:flat_cluster_age.age.globular_cluster",
+              "axis_sha256": "",
+              "value": "[0, 17538145645822665621/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "valcin26"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "valcin26"
+            }
+          }
+        },
+        "active_biases": [
+          "valcin26.noise",
+          "valcin26.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "bounded_gaussian",
+        "bridge_id": "flat_cluster_age.age.globular_cluster",
+        "measures": {
+          "chi2.hi": "17538145645822665621/18446744073709551616",
+          "chi2.lo": "0",
+          "predicted.hi": "62701565211032626295/4611686018427387904",
+          "predicted.lo": "62701565211019183345/4611686018427387904",
+          "residual.hi": "126962999555132057/9223372036854775808",
+          "residual.lo": "253925999056492313/18446744073709551616"
+        }
+      },
+      "age_reference_lower": {
+        "obligation_id": "age_reference_lower",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "certified_quadrature",
+        "measures": {
+          "value.hi": "435179304000000000",
+          "value.lo": "435179304000000000"
+        }
+      },
+      "age_reference_upper": {
+        "obligation_id": "age_reference_upper",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "certified_quadrature",
+        "measures": {
+          "value.hi": "7479703660468414555753666173/17179869184",
+          "value.lo": "1869925915116708546539407997/4294967296"
+        }
+      }
+    },
+    "expectations": {
+      "age_clock_required": true,
+      "age_fast_21": true,
+      "age_fast_26": true,
+      "age_local_lower": true,
+      "age_local_upper": true,
+      "age_reference_21": true,
+      "age_reference_21_witness": true,
+      "age_reference_26": true,
+      "age_reference_lower": true,
+      "age_reference_upper": true
+    },
+    "emitted_artifacts": {}
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-283036198eb7",
+    "timestamp_utc": "unix:1796160523",
+    "plumb_version": "0.0.0",
+    "target": "ladder/candidates/cand_modified_gravity_growth.plumb",
+    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
+    "inputs_sha256": "9c5c38e2064b4dcfda2c732d7e1f6e6240a8723b3e8da2902bde3a52a1b5882a",
+    "ir_sha256": "283036198eb754c8261f92ce7ea71e5e816e813354f2ce0c301ea4dce40f7486",
+    "body_sha256": "b01e65939463455a8c78a0d6105c0104f3fa9ce25df04ceffeda850e84c18f51",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "283036198eb754c8261f92ce7ea71e5e816e813354f2ce0c301ea4dce40f7486",
+    "scope_id": "hubble.modified_growth_audit",
+    "coverage": {
+      "total_obligations": 3,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 1,
+        "compared": 1,
+        "unassessed": 1
+      },
+      "first_blocked": "hubble.modified_growth_audit::shear"
+    },
+    "findings": {
+      "hubble.modified_growth_audit::shear": {
+        "obligation_id": "hubble.modified_growth_audit::shear",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.s8_reduction",
+          "detail": "`des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y6_s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_y6_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "hubble.modified_growth_audit::velocities": {
+        "obligation_id": "hubble.modified_growth_audit::velocities",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "desi_lrg2_shape_reduction(regime.velocity_index,regime.shapefit_response)",
+              "observation_sha256": "inline:desi_lrg2_shape",
+              "prediction_sha256": "bridge:growth_index.growth.desi_lrg2",
+              "axis_sha256": "",
+              "value": "5085390396921523815598387759678096074859375/955853168680916143868619272275836905979904",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "hubble.modified_growth_audit::velocities::box.gamma": {
+              "id": "hubble.modified_growth_audit::velocities::box.gamma",
+              "kind": "mathematical_premise",
+              "statement": "gamma in [11 / 16, 11 / 16]",
+              "introduced_by": "cand_modified_gravity_growth"
+            },
+            "hubble.modified_growth_audit::velocities::box.om": {
+              "id": "hubble.modified_growth_audit::velocities::box.om",
+              "kind": "mathematical_premise",
+              "statement": "om in [0.29, 0.32]",
+              "introduced_by": "cand_modified_gravity_growth"
+            },
+            "hubble.modified_growth_audit::velocities::box.sigma8": {
+              "id": "hubble.modified_growth_audit::velocities::box.sigma8",
+              "kind": "mathematical_premise",
+              "statement": "sigma8 in [0.4, 0.9]",
+              "introduced_by": "cand_modified_gravity_growth"
+            },
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg2_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg2_shape.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "growth_index.growth.desi_lrg2",
+        "measures": {
+          "at.gamma.fixed": "11/16",
+          "at.gamma.unit": "SI",
+          "at.om.hi": "8/25",
+          "at.om.lo": "29/100",
+          "at.om.unit": "SI",
+          "at.sigma8.hi": "9/10",
+          "at.sigma8.lo": "2/5",
+          "at.sigma8.unit": "SI",
+          "chi2.hi": "5085390396921523815598387759678096074859375/955853168680916143868619272275836905979904",
+          "chi2_min.hi": "891075760612387965804912990301251843265625/955853168680916143868619272275836905979904",
+          "chi2_min.lo": "0",
+          "param.om.hi": "8/25",
+          "param.om.lo": "29/100",
+          "param.om.unit": "SI",
+          "param.sigma8.hi": "9/10",
+          "param.sigma8.lo": "11037/20480",
+          "param.sigma8.unit": "SI",
+          "witness.gamma": "11/16",
+          "witness.om": "61/200",
+          "witness.sigma8": "13/20"
+        }
+      },
+      "weyl": {
+        "obligation_id": "weyl",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "unassessed",
+          "reason": "no_catalogue_entry"
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "measures": {
+          "phenomenon": "Weyl-potential response Sigma(k,a), nonlinear power and survey windows"
+        }
+      }
+    },
+    "emitted_artifacts": {}
+  }
+}

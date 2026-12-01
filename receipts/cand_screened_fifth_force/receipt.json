@@ -1,0 +1,118 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-1b9f9197272a",
+    "timestamp_utc": "unix:1796160505",
+    "plumb_version": "0.0.0",
+    "target": "ladder/candidates/cand_screened_fifth_force.plumb",
+    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
+    "inputs_sha256": "f2661a1d43db829d4d5cbe15625c444cad93e19604cc5055f0d54d17fa6ed7d3",
+    "ir_sha256": "1b9f9197272a911fcea2c1efabff7e14934ddde4be18aebf5c851002fae91225",
+    "body_sha256": "74c54e8627ebba750f9c1db8bf1ed8e23a1fc139fb83f3d12d00bffc5ce76a56",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "1b9f9197272a911fcea2c1efabff7e14934ddde4be18aebf5c851002fae91225",
+    "scope_id": "local_ladder.same_host_audit",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "local_ladder.same_host_audit::paired_hosts": {
+        "obligation_id": "local_ladder.same_host_audit::paired_hosts",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "r24_hst_pl_fit(calibration.n4258_only);f25_jwst_tip_fit(calibration.n4258_only);matched_host_reduction(calibration.n4258_only,regime.paired_stellar_reduction)",
+              "observation_sha256": "inline:matched_delta",
+              "prediction_sha256": "bridge:n4258_stellar_contrast(screened_fifth_force.local_ladder.ceph_host_true_minus_gr,screened_fifth_force.local_ladder.ceph_n4258_true_minus_gr,screened_fifth_force.local_ladder.trgb_host_minus_n4258_correction)",
+              "covariance_sha256": "derived:matched_delta",
+              "axis_sha256": "254854c3121a7413669699bfe8192cd717167728838b9e184c03be204a99a261",
+              "value": "231539787415767045798150818429585438013073930952168153345/29489131494388404973037067218102458250732969024624263168",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.n4258_only": {
+              "id": "calibration.n4258_only",
+              "kind": "calibration_and_instrument",
+              "statement": "",
+              "introduced_by": "ngc4258_geom"
+            },
+            "local_ladder.same_host_audit::paired_hosts::box.x": {
+              "id": "local_ladder.same_host_audit::paired_hosts::box.x",
+              "kind": "mathematical_premise",
+              "statement": "x in [0, 0.35]",
+              "introduced_by": "cand_screened_fifth_force"
+            },
+            "ontology.cand.screened_fifth_force": {
+              "id": "ontology.cand.screened_fifth_force",
+              "kind": "physical_ontology",
+              "statement": "",
+              "introduced_by": "candidate screened_fifth_force"
+            },
+            "regime.cand.calibrated_stellar_response": {
+              "id": "regime.cand.calibrated_stellar_response",
+              "kind": "regime_approximation",
+              "statement": "Constant enhancement in the modeled stellar components, common band response",
+              "introduced_by": "candidate screened_fifth_force"
+            },
+            "regime.cand.uniform_host_screen_cell": {
+              "id": "regime.cand.uniform_host_screen_cell",
+              "kind": "regime_approximation",
+              "statement": "Uniform host enhancement, screened N4258 anchor, fixed effective B and zero intrinsic offset",
+              "introduced_by": "candidate screened_fifth_force"
+            },
+            "regime.paired_stellar_reduction": {
+              "id": "regime.paired_stellar_reduction",
+              "kind": "regime_approximation",
+              "statement": "",
+              "introduced_by": "matched_delta"
+            },
+            "stat.host_moduli_gaussian": {
+              "id": "stat.host_moduli_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
+              "introduced_by": "ceph_4258"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "consistency_graph",
+        "bridge_id": "n4258_stellar_contrast(screened_fifth_force.local_ladder.ceph_host_true_minus_gr,screened_fifth_force.local_ladder.ceph_n4258_true_minus_gr,screened_fifth_force.local_ladder.trgb_host_minus_n4258_correction)",
+        "measures": {
+          "at.x.hi": "7/20",
+          "at.x.lo": "0",
+          "at.x.unit": "SI",
+          "chi2.hi": "231539787415767045798150818429585438013073930952168153345/29489131494388404973037067218102458250732969024624263168",
+          "chi2_min.hi": "231539787415767045798150818429585438013073930952168153345/29489131494388404973037067218102458250732969024624263168",
+          "chi2_min.lo": "0",
+          "param.x.hi": "10073/262144",
+          "param.x.lo": "0",
+          "param.x.unit": "SI",
+          "witness.x": "7/320"
+        }
+      }
+    },
+    "emitted_artifacts": {}
+  }
+}

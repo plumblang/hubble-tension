@@ -1,0 +1,161 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-b7f6011fd813",
+    "timestamp_utc": "unix:1796160499",
+    "plumb_version": "0.0.0",
+    "target": "ladder/candidates/cand_local_void.plumb",
+    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
+    "inputs_sha256": "f33de4da22941ee5f8c584e7f5ffb82eedebff6e3dee72e29a3d9a1827995d7a",
+    "ir_sha256": "b7f6011fd81339c098d37786ea7ae7a3663597c3e3cfbbe1999395bc0feb7ad7",
+    "body_sha256": "20fd5e128a1d38822cf61513ce2c86b2273a5a96966d32089ee7582e089d9196",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "b7f6011fd81339c098d37786ea7ae7a3663597c3e3cfbbe1999395bc0feb7ad7",
+    "scope_id": "hubble.t0_core_audit",
+    "coverage": {
+      "total_obligations": 2,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 1,
+        "unassessed": 1
+      },
+      "first_blocked": "hubble.t0_core_audit::core"
+    },
+    "findings": {
+      "hubble.t0_core_audit::core": {
+        "obligation_id": "hubble.t0_core_audit::core",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.shoes_2022_baseline",
+          "detail": "`shoes_2022_h0` is conditioned on `shoes_cepheid_sn_ladder` requiring `calibration.shoes_2022_baseline`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "shoes_2022_joint_fit"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "shoes_2022_mb0"
+            },
+            "ontology.cand.lambda_ltb": {
+              "id": "ontology.cand.lambda_ltb",
+              "kind": "physical_ontology",
+              "statement": "Central spherical GR dust patch with Lambda",
+              "introduced_by": "candidate cand_local_void"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.standard_neutrinos_neff3046": {
+              "id": "ontology.standard_neutrinos_neff3046",
+              "kind": "physical_ontology",
+              "statement": "Planck baseline three-species neutrino background",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "regime.low_z_cosmography": {
+              "id": "regime.low_z_cosmography",
+              "kind": "regime_approximation",
+              "statement": "Low-redshift Hubble-flow expansion",
+              "introduced_by": "shoes_hubble_flow_aB"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "planck_2018_h0"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.gaussian_shoes": {
+              "id": "stat.gaussian_shoes",
+              "kind": "statistical_model",
+              "statement": "Marginalized Gaussian uncertainty from the SH0ES 2022 baseline fit.",
+              "introduced_by": "shoes_2022_h0"
+            }
+          }
+        },
+        "active_biases": [
+          "shoes_2022_h0.noise",
+          "planck_2018_h0.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "native_r22": {
+        "obligation_id": "native_r22",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "unassessed",
+          "reason": "no_catalogue_entry"
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "measures": {
+          "phenomenon": "Native 3492 by 47 GLS fit and projection certificate"
+        }
+      }
+    },
+    "emitted_artifacts": {}
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-3d896ca3985f",
+    "timestamp_utc": "unix:1796160502",
+    "plumb_version": "0.0.0",
+    "target": "ladder/distance_duality.plumb",
+    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
+    "inputs_sha256": "620f1a4c23960974d5c65159edd770c0fa58684e1e516e2c02a20cfa9ded9775",
+    "ir_sha256": "3d896ca3985f899d1d037f03ae281d055123f41bf100efc8f38e0849c94e03b7",
+    "body_sha256": "26058b04bf04387d1e4f607e66d83479b506497f9959bfa68a280ec6f653f940",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "3d896ca3985f899d1d037f03ae281d055123f41bf100efc8f38e0849c94e03b7",
+    "coverage": {
+      "total_obligations": 8,
+      "counts": {
+        "blocked": 1,
+        "compared": 1,
+        "conditional_result": 5,
+        "conflict": 1
+      },
+      "first_blocked": "tilt_reuses_data"
+    },
+    "findings": {
+      "all_attenuation_increases_distance": {
+        "obligation_id": "all_attenuation_increases_distance",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the algebraic comparisons hold throughout the declared domains"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the algebraic comparisons hold throughout the declared domains"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "exact_symbolic"
+      },
+      "attenuation_one_sigma": {
+        "obligation_id": "attenuation_one_sigma",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [artola_dovekie_tilt]; joint chi2 >= 841/225"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "attenuation_one_sigma::box.epsilon": {
+              "id": "attenuation_one_sigma::box.epsilon",
+              "kind": "mathematical_premise",
+              "statement": "epsilon in [0, 0.2]",
+              "introduced_by": "flat_attenuation"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_dovekie_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_dovekie_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_dovekie_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_attenuation.propagation.tilt",
+        "measures": {
+          "at.epsilon.hi": "1/5",
+          "at.epsilon.lo": "0",
+          "at.epsilon.unit": "SI",
+          "chi2_min.lo": "841/225",
+          "conflict_core": "artola_dovekie_tilt",
+          "conflict_core.assumptions": "attenuation_one_sigma::box.epsilon,ontology.cold_dark_matter,regime.flat_lcdm_background,regime.template_near_fiducial,stat.gaussian_compressed",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "core.chi2_min.lo": "841/225"
+        }
+      },
+      "loss_at_zero": {
+        "obligation_id": "loss_at_zero",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "1",
+          "value.lo": "1"
+        }
+      },
+      "metric_transparent": {
+        "obligation_id": "metric_transparent",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the algebraic comparisons hold throughout the declared domains"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the algebraic comparisons hold throughout the declared domains"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "exact_symbolic"
+      },
+      "photon_loss_dims": {
+        "obligation_id": "photon_loss_dims",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "0",
+          "value.lo": "0"
+        }
+      },
+      "positive_tilt_response": {
+        "obligation_id": "positive_tilt_response",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "0",
+          "value.lo": "0"
+        }
+      },
+      "tilt_reuses_data": {
+        "obligation_id": "tilt_reuses_data",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`artola_union3_tilt` and `union3_shape` both read `union3_values[\"value\"]`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.unity15": {
+              "id": "calibration.unity15",
+              "kind": "calibration_and_instrument",
+              "statement": "Union3 UNITY1.5 selection and standardisation for smooth distance histories",
+              "introduced_by": "union3_shape"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_union3_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_union3_tilt"
+            },
+            "tilt_reuses_data::box.H0": {
+              "id": "tilt_reuses_data::box.H0",
+              "kind": "mathematical_premise",
+              "statement": "H0 in [60 km/s/Mpc, 80 km/s/Mpc]",
+              "introduced_by": "duality_flat"
+            },
+            "tilt_reuses_data::box.Omega_m": {
+              "id": "tilt_reuses_data::box.Omega_m",
+              "kind": "mathematical_premise",
+              "statement": "Omega_m in [0.25, 0.35]",
+              "introduced_by": "duality_flat"
+            },
+            "tilt_reuses_data::box.epsilon": {
+              "id": "tilt_reuses_data::box.epsilon",
+              "kind": "mathematical_premise",
+              "statement": "epsilon in [-0.2, 0.2]",
+              "introduced_by": "duality_flat"
+            },
+            "tilt_reuses_data::box.r_d": {
+              "id": "tilt_reuses_data::box.r_d",
+              "kind": "mathematical_premise",
+              "statement": "r_d in [130 Mpc, 155 Mpc]",
+              "introduced_by": "duality_flat"
+            },
+            "tilt_reuses_data::box.w0": {
+              "id": "tilt_reuses_data::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1, -1]",
+              "introduced_by": "duality_flat"
+            },
+            "tilt_reuses_data::box.wa": {
+              "id": "tilt_reuses_data::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [0, 0]",
+              "introduced_by": "duality_flat"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_union3_tilt.noise",
+          "union3_shape.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.H0.hi": "18889465931478580854784/7285850193888550575023868015546834140625",
+          "at.H0.lo": "590295810358705651712/303577091412022940625994895095295390625",
+          "at.H0.unit": "SI",
+          "at.Omega_m.hi": "7/20",
+          "at.Omega_m.lo": "1/4",
+          "at.Omega_m.unit": "SI",
+          "at.epsilon.hi": "1/5",
+          "at.epsilon.lo": "-1/5",
+          "at.epsilon.unit": "SI",
+          "at.r_d.hi": "88227092191619167119429766387070222900390625/18446744073709551616",
+          "at.r_d.lo": "295987664126722367110344638131590136962890625/73786976294838206464",
+          "at.r_d.unit": "SI",
+          "at.w0.fixed": "-1",
+          "at.w0.unit": "SI",
+          "at.wa.fixed": "0",
+          "at.wa.unit": "SI"
+        }
+      },
+      "transparent_union3_bao": {
+        "obligation_id": "transparent_union3_bao",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "unity15_spline(calibration.unity15);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "1f4282ec012c0f2db7e6ada03d8beddbf33d9867390bac4cfdfb3f6ae15ddea6;dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05",
+              "prediction_sha256": "bridge:duality_background.sn.union3_modulus,duality_background.geometry_ratios",
+              "covariance_sha256": "4186233f42b18bb7aa21ebcb5b6c4e46f8a9d6eb57c0c85efd0647599848abac;9c96b525fcfae85ff10d99adfdf6a42b79025d0701d5eae34542bba9a081efdf",
+              "axis_sha256": "bb4b01a5b3ee779059544e43802745b731bca85c05efe2405a1a9b6e5e047941;1ffde35b63c1677972c985041f72eee0e0df4bb179566f7fb78b1a696663d13d",
+              "value": "209385505028357786010245526124471662589/5316911983139663491615228241121378304",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.unity15": {
+              "id": "calibration.unity15",
+              "kind": "calibration_and_instrument",
+              "statement": "Union3 UNITY1.5 selection and standardisation for smooth distance histories",
+              "introduced_by": "union3_shape"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "union3_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "union3_shape.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "duality_background.sn.union3_modulus,duality_background.geometry_ratios",
+        "measures": {
+          "at.H0.fixed": "[28297305409070452178944/12649045475500955859416453962303974609375, 226378443272563617431552/101192363804007646875331500215928251953125]",
+          "at.H0.unit": "SI",
+          "at.Omega_m.fixed": "119/400",
+          "at.Omega_m.unit": "SI",
+          "at.delta_M_B.fixed": "-109/1000",
+          "at.delta_M_B.unit": "SI",
+          "at.epsilon.fixed": "0",
+          "at.epsilon.unit": "SI",
+          "at.r_d.fixed": "[2679189262547667260200651866016959584361328125/590295810358705651712, 334898657818458407525081918396752492552734375/73786976294838206464]",
+          "at.r_d.unit": "SI",
+          "at.w0.fixed": "-1",
+          "at.w0.unit": "SI",
+          "at.wa.fixed": "0",
+          "at.wa.unit": "SI",
+          "chi2.hi": "209385505028357786010245526124471662589/5316911983139663491615228241121378304",
+          "chi2_min.hi": "209385505028357786010245526124471662589/5316911983139663491615228241121378304",
+          "chi2_min.lo": "418768947374816950260986834628582641263/10633823966279326983230456482242756608",
+          "desi_dr2_bao.chi2.hi": "25686846415334725034338581508144078654374539216768192183/2500870692165064698769109100343066556197647353204703232",
+          "union3_shape.chi2.hi": "44610753894014296060765098333608728895915233532563497209/1532495540865888858358347027150309183618739122183602176",
+          "witness.H0": "[28297305409070452178944/12649045475500955859416453962303974609375, 226378443272563617431552/101192363804007646875331500215928251953125]",
+          "witness.Omega_m": "119/400",
+          "witness.delta_M_B": "-109/1000",
+          "witness.epsilon": "0",
+          "witness.r_d": "[2679189262547667260200651866016959584361328125/590295810358705651712, 334898657818458407525081918396752492552734375/73786976294838206464]",
+          "witness.w0": "-1",
+          "witness.wa": "0"
+        }
+      }
+    },
+    "expectations": {
+      "all_attenuation_increases_distance": true,
+      "attenuation_one_sigma": true,
+      "loss_at_zero": true,
+      "metric_transparent": true,
+      "photon_loss_dims": true,
+      "positive_tilt_response": true,
+      "tilt_reuses_data": true,
+      "transparent_union3_bao": true
+    },
+    "emitted_artifacts": {}
+  }
+}

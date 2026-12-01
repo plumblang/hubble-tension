@@ -1,0 +1,1134 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-ddccab1979d8",
+    "timestamp_utc": "unix:1796160494",
+    "plumb_version": "0.0.0",
+    "target": "ladder/growth_s8.plumb",
+    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
+    "inputs_sha256": "9d6f91cddc4c008247d3b943a9308b8469a99b9789e15645de8619f96594743f",
+    "ir_sha256": "ddccab1979d80d1d52510b0a65e7ff9b7d1a6359d4b5671e8b6ab147510817a2",
+    "body_sha256": "3ec9624269fa3221c8c1da19b8e418cb82b610d03754351e8b499c2f09cb9332",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "ddccab1979d80d1d52510b0a65e7ff9b7d1a6359d4b5671e8b6ab147510817a2",
+    "coverage": {
+      "total_obligations": 20,
+      "counts": {
+        "blocked": 5,
+        "compared": 10,
+        "conditional_result": 2,
+        "conflict": 2,
+        "unassessed": 1
+      },
+      "first_blocked": "growth_dr1_overlaps_dr2"
+    },
+    "findings": {
+      "growth_dr1_overlaps_dr2": {
+        "obligation_id": "growth_dr1_overlaps_dr2",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`desi_lrg2_shape` and `desi_dr2_overlap_tagged` both read the shared lineage origin `desi_dr1_dr2_shared_tracers_sample`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "growth_dr1_overlaps_dr2::box.gamma": {
+              "id": "growth_dr1_overlaps_dr2::box.gamma",
+              "kind": "mathematical_premise",
+              "statement": "gamma in [6 / 11, 6 / 11]",
+              "introduced_by": "growth_geometry"
+            },
+            "growth_dr1_overlaps_dr2::box.om": {
+              "id": "growth_dr1_overlaps_dr2::box.om",
+              "kind": "mathematical_premise",
+              "statement": "om in [0.3, 0.3]",
+              "introduced_by": "growth_geometry"
+            },
+            "growth_dr1_overlaps_dr2::box.sigma8": {
+              "id": "growth_dr1_overlaps_dr2::box.sigma8",
+              "kind": "mathematical_premise",
+              "statement": "sigma8 in [0.815, 0.815]",
+              "introduced_by": "growth_geometry"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg2_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg2_shape.noise",
+          "desi_dr2_overlap_tagged.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.gamma.fixed": "6/11",
+          "at.gamma.unit": "SI",
+          "at.om.fixed": "3/10",
+          "at.om.unit": "SI",
+          "at.sigma8.fixed": "163/200",
+          "at.sigma8.unit": "SI"
+        }
+      },
+      "growth_index_domain": {
+        "obligation_id": "growth_index_domain",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.velocity_index",
+          "detail": "`desi_lrg2_shape` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg2_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg2_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "scale_dependent_velocity.growth.desi_lrg2"
+      },
+      "growth_low_amplitude": {
+        "obligation_id": "growth_low_amplitude",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [217302075939158412915/9223372036854775808, 434604151878410561805/18446744073709551616] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg2_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg2_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_index.growth.desi_lrg2",
+        "measures": {
+          "chi2.hi": "434604151878410561805/18446744073709551616",
+          "chi2.lo": "217302075939158412915/9223372036854775808",
+          "predicted.hi": "4175762185125331867/18446744073709551616",
+          "predicted.lo": "4175762185124820107/18446744073709551616",
+          "residual.hi": "2372753762017407187/9223372036854775808",
+          "residual.lo": "2372753762017151307/9223372036854775808"
+        }
+      },
+      "growth_reference_bgs": {
+        "obligation_id": "growth_reference_bgs",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "desi_bgs_shape_reduction(regime.velocity_index,regime.shapefit_response)",
+              "observation_sha256": "inline:desi_bgs_shape",
+              "prediction_sha256": "bridge:growth_index.growth.desi_bgs",
+              "axis_sha256": "",
+              "value": "[17674352123081538699/18446744073709551616, 552323503846956077/576460752303423488]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_bgs_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_bgs_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_bgs_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_bgs_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_index.growth.desi_bgs",
+        "measures": {
+          "chi2.hi": "552323503846956077/576460752303423488",
+          "chi2.lo": "17674352123081538699/18446744073709551616",
+          "predicted.hi": "8656741233328926927/18446744073709551616",
+          "predicted.lo": "8656741233327914837/18446744073709551616",
+          "residual.hi": "-829643058628217/9007199254740992",
+          "residual.lo": "-849554492035800253/9223372036854775808"
+        }
+      },
+      "growth_reference_elg2": {
+        "obligation_id": "growth_reference_elg2",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "desi_elg2_shape_reduction(regime.velocity_index,regime.shapefit_response)",
+              "observation_sha256": "inline:desi_elg2_shape",
+              "prediction_sha256": "bridge:growth_index.growth.desi_elg2",
+              "axis_sha256": "",
+              "value": "[1431801142000202723/4611686018427387904, 5727204568003554659/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_elg2_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_elg2_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_elg2_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_elg2_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_index.growth.desi_elg2",
+        "measures": {
+          "chi2.hi": "5727204568003554659/18446744073709551616",
+          "chi2.lo": "1431801142000202723/4611686018427387904",
+          "predicted.hi": "916697799244228431/2305843009213693952",
+          "predicted.lo": "1833395598488433841/4611686018427387904",
+          "residual.hi": "-384417200226241627/18446744073709551616",
+          "residual.lo": "-384417200226333711/18446744073709551616"
+        }
+      },
+      "growth_reference_lrg1": {
+        "obligation_id": "growth_reference_lrg1",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "desi_lrg1_shape_reduction(regime.velocity_index,regime.shapefit_response)",
+              "observation_sha256": "inline:desi_lrg1_shape",
+              "prediction_sha256": "bridge:growth_index.growth.desi_lrg1",
+              "axis_sha256": "",
+              "value": "[7671507316715040693/18446744073709551616, 7671507316718978845/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg1_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg1_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg1_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg1_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_index.growth.desi_lrg1",
+        "measures": {
+          "chi2.hi": "7671507316718978845/18446744073709551616",
+          "chi2.lo": "7671507316715040693/18446744073709551616",
+          "predicted.hi": "2177495474999980771/4611686018427387904",
+          "predicted.lo": "8709981899999726751/18446744073709551616",
+          "residual.hi": "382455746150039397/9223372036854775808",
+          "residual.lo": "191227873074970615/4611686018427387904"
+        }
+      },
+      "growth_reference_lrg2": {
+        "obligation_id": "growth_reference_lrg2",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "desi_lrg2_shape_reduction(regime.velocity_index,regime.shapefit_response)",
+              "observation_sha256": "inline:desi_lrg2_shape",
+              "prediction_sha256": "bridge:growth_index.growth.desi_lrg2",
+              "axis_sha256": "",
+              "value": "[1647111526677610507/9223372036854775808, 3294223053371848765/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg2_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg2_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_index.growth.desi_lrg2",
+        "measures": {
+          "chi2.hi": "3294223053371848765/18446744073709551616",
+          "chi2.lo": "1647111526677610507/9223372036854775808",
+          "predicted.hi": "8508115452192863679/18446744073709551616",
+          "predicted.lo": "4254057726095910485/9223372036854775808",
+          "residual.hi": "51644282120976689/2305843009213693952",
+          "residual.lo": "413154256966770803/18446744073709551616"
+        }
+      },
+      "growth_reference_lrg3": {
+        "obligation_id": "growth_reference_lrg3",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "desi_lrg3_shape_reduction(regime.velocity_index,regime.shapefit_response)",
+              "observation_sha256": "inline:desi_lrg3_shape",
+              "prediction_sha256": "bridge:growth_index.growth.desi_lrg3",
+              "axis_sha256": "",
+              "value": "[1547603655385021317/9223372036854775808, 1547603655414189147/9223372036854775808]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg3_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg3_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg3_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg3_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_index.growth.desi_lrg3",
+        "measures": {
+          "chi2.hi": "1547603655414189147/9223372036854775808",
+          "chi2.lo": "1547603655385021317/9223372036854775808",
+          "predicted.hi": "8144960585153247173/18446744073709551616",
+          "predicted.lo": "8144960585149879109/18446744073709551616",
+          "residual.hi": "-44676165002044995/2305843009213693952",
+          "residual.lo": "-357409320019728025/18446744073709551616"
+        }
+      },
+      "growth_reference_qso": {
+        "obligation_id": "growth_reference_qso",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "desi_qso_shape_reduction(regime.velocity_index,regime.shapefit_response)",
+              "observation_sha256": "inline:desi_qso_shape",
+              "prediction_sha256": "bridge:growth_index.growth.desi_qso",
+              "axis_sha256": "",
+              "value": "[7427762145550369831/4611686018427387904, 3713881072776163015/2305843009213693952]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_qso_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_qso_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_qso_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_qso_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_index.growth.desi_qso",
+        "measures": {
+          "chi2.hi": "3713881072776163015/2305843009213693952",
+          "chi2.lo": "7427762145550369831/4611686018427387904",
+          "predicted.hi": "3489963703308006075/9223372036854775808",
+          "predicted.lo": "6979927406615874965/18446744073709551616",
+          "residual.hi": "65111676736832077/1152921504606846976",
+          "residual.lo": "1041786827789176047/18446744073709551616"
+        }
+      },
+      "index_low_normalisation": {
+        "obligation_id": "index_low_normalisation",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [450123801185998677385/18446744073709551616, 14066368787066079063/576460752303423488] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg2_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg2_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_index.growth.desi_lrg2",
+        "measures": {
+          "chi2.hi": "14066368787066079063/576460752303423488",
+          "chi2.lo": "450123801185998677385/18446744073709551616",
+          "predicted.hi": "4091774721010739419/18446744073709551616",
+          "predicted.lo": "511471840126264739/2305843009213693952",
+          "residual.hi": "4829494988149516569/18446744073709551616",
+          "residual.lo": "2414747494074447531/9223372036854775808"
+        }
+      },
+      "index_missing_weyl": {
+        "obligation_id": "index_missing_weyl",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.s8_reduction",
+          "detail": "`des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y6_s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_y6_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "gaussian_ldlt"
+      },
+      "index_velocity_witness": {
+        "obligation_id": "index_velocity_witness",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "desi_lrg2_shape_reduction(regime.velocity_index,regime.shapefit_response)",
+              "observation_sha256": "inline:desi_lrg2_shape",
+              "prediction_sha256": "bridge:growth_index.growth.desi_lrg2",
+              "axis_sha256": "",
+              "value": "[6588228741730395211/18446744073709551616, 3294114370879476411/9223372036854775808]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg2_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg2_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_index.growth.desi_lrg2",
+        "measures": {
+          "chi2.hi": "3294114370879476411/9223372036854775808",
+          "chi2.lo": "6588228741730395211/18446744073709551616",
+          "predicted.hi": "4168495497029690783/9223372036854775808",
+          "predicted.lo": "4168495497029057623/9223372036854775808",
+          "residual.hi": "584278715101519235/18446744073709551616",
+          "residual.lo": "584278715100252915/18446744073709551616"
+        }
+      },
+      "kids_reference_lower": {
+        "obligation_id": "kids_reference_lower",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "kids_reference_lower"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "397/500",
+          "value.lo": "397/500"
+        }
+      },
+      "kids_reference_upper": {
+        "obligation_id": "kids_reference_upper",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "kids_reference_upper"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "163/200",
+          "value.lo": "163/200"
+        }
+      },
+      "overlapping_des": {
+        "obligation_id": "overlapping_des",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`des_y3_s8` and `des_y6_s8` both read the shared lineage origin `des_shear_catalogue`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "growth_reference.growth.s8"
+            },
+            "overlapping_des::box.om": {
+              "id": "overlapping_des::box.om",
+              "kind": "mathematical_premise",
+              "statement": "om in [0.3, 0.3]",
+              "introduced_by": "growth_reference"
+            },
+            "overlapping_des::box.sigma8": {
+              "id": "overlapping_des::box.sigma8",
+              "kind": "mathematical_premise",
+              "statement": "sigma8 in [0.815, 0.815]",
+              "introduced_by": "growth_reference"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y3_s8"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "growth_reference.growth.s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_y3_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "des_y3_s8.noise",
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.om.fixed": "3/10",
+          "at.om.unit": "SI",
+          "at.sigma8.fixed": "163/200",
+          "at.sigma8.unit": "SI"
+        }
+      },
+      "overlapping_planck": {
+        "obligation_id": "overlapping_planck",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`planck_primary_s8` and `planck_with_lensing_s8` both read the shared lineage origin `planck_2018_cmb_likelihood`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "growth_reference.growth.s8"
+            },
+            "overlapping_planck::box.om": {
+              "id": "overlapping_planck::box.om",
+              "kind": "mathematical_premise",
+              "statement": "om in [0.3, 0.3]",
+              "introduced_by": "growth_reference"
+            },
+            "overlapping_planck::box.sigma8": {
+              "id": "overlapping_planck::box.sigma8",
+              "kind": "mathematical_premise",
+              "statement": "sigma8 in [0.815, 0.815]",
+              "introduced_by": "growth_reference"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "planck_primary_s8"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "growth_reference.growth.s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "planck_primary_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "planck_primary_s8.noise",
+          "planck_with_lensing_s8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.om.fixed": "3/10",
+          "at.om.unit": "SI",
+          "at.sigma8.fixed": "163/200",
+          "at.sigma8.unit": "SI"
+        }
+      },
+      "screen_des_y6": {
+        "obligation_id": "screen_des_y6",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "des_y6_s8_reduction(regime.s8_reduction)",
+              "observation_sha256": "inline:des_y6_s8",
+              "prediction_sha256": "bridge:growth_reference.growth.s8",
+              "axis_sha256": "",
+              "value": "169/36",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "growth_reference.growth.s8"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y6_s8"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "growth_reference.growth.s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_y6_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_reference.growth.s8",
+        "measures": {
+          "chi2": "169/36",
+          "predicted": "163/200",
+          "residual": "-13/500"
+        }
+      },
+      "screen_joint_cmb_lensing": {
+        "obligation_id": "screen_joint_cmb_lensing",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "joint_cmb_lensing_s8_reduction(regime.s8_reduction)",
+              "observation_sha256": "inline:joint_cmb_lensing_s8",
+              "prediction_sha256": "bridge:growth_reference.growth.s8",
+              "axis_sha256": "",
+              "value": "169/144",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "joint_cmb_lensing_s8"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "joint_cmb_lensing_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "joint_cmb_lensing_s8.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_reference.growth.s8",
+        "measures": {
+          "chi2": "169/144",
+          "predicted": "163/200",
+          "residual": "13/1000"
+        }
+      },
+      "screen_planck_primary": {
+        "obligation_id": "screen_planck_primary",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "planck_primary_s8_reduction(regime.s8_reduction)",
+              "observation_sha256": "inline:planck_primary_s8",
+              "prediction_sha256": "bridge:growth_reference.growth.s8",
+              "axis_sha256": "",
+              "value": "361/256",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "growth_reference.growth.s8"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "planck_primary_s8"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "growth_reference.growth.s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "planck_primary_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "planck_primary_s8.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "growth_reference.growth.s8",
+        "measures": {
+          "chi2": "361/256",
+          "predicted": "163/200",
+          "residual": "19/1000"
+        }
+      },
+      "weyl": {
+        "obligation_id": "weyl",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "unassessed",
+          "reason": "no_catalogue_entry"
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "measures": {
+          "phenomenon": "Weyl-potential response Sigma(k,a), nonlinear power and survey windows"
+        }
+      }
+    },
+    "expectations": {
+      "growth_dr1_overlaps_dr2": true,
+      "growth_index_domain": true,
+      "growth_low_amplitude": true,
+      "growth_reference_bgs": true,
+      "growth_reference_elg2": true,
+      "growth_reference_lrg1": true,
+      "growth_reference_lrg2": true,
+      "growth_reference_lrg3": true,
+      "growth_reference_qso": true,
+      "index_low_normalisation": true,
+      "index_missing_weyl": true,
+      "index_velocity_witness": true,
+      "kids_reference_lower": true,
+      "kids_reference_upper": true,
+      "overlapping_des": true,
+      "overlapping_planck": true,
+      "screen_des_y6": true,
+      "screen_joint_cmb_lensing": true,
+      "screen_planck_primary": true
+    },
+    "emitted_artifacts": {}
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-101fd90f8edf",
+    "timestamp_utc": "unix:1796160585",
+    "plumb_version": "0.0.0",
+    "target": "ladder/sn_shape_xcal.plumb",
+    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
+    "inputs_sha256": "a320a334901ae197e9eaf07e24b78724676608f5439019b0d133e16e1c2a7216",
+    "ir_sha256": "101fd90f8edfd90c17264b98e2a1d94885d7c47d8c283e5aa987bf014109657c",
+    "body_sha256": "31d1941a4030e161713f01ca593c46e53a62b71a579b23ab3a49b099819b811c",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "101fd90f8edfd90c17264b98e2a1d94885d7c47d8c283e5aa987bf014109657c",
+    "coverage": {
+      "total_obligations": 10,
+      "counts": {
+        "blocked": 2,
+        "compared": 3,
+        "conditional_result": 1,
+        "conflict": 1,
+        "unassessed": 3
+      },
+      "first_blocked": "cpl_legacy_summary_domain"
+    },
+    "findings": {
+      "cpl_common_geometry": {
+        "obligation_id": "cpl_common_geometry",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "unity15_spline(calibration.unity15);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial);differential_clock(calibration.cc_bc03,regime.stellar_clock);stellar_age(calibration.cluster_clock)",
+              "observation_sha256": "1f4282ec012c0f2db7e6ada03d8beddbf33d9867390bac4cfdfb3f6ae15ddea6;dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05;f17bfb0f741a68ec79d203c9b70ec7e921879193564b9e221bf2529f20f6aeda;inline:valcin26",
+              "prediction_sha256": "bridge:union3_cpl.sn.union3_modulus,cpl_common_transfer.cpl_ratios,cpl_common_transfer.cc.bc03_rate,cpl_common_transfer.age.globular_cluster",
+              "covariance_sha256": "4186233f42b18bb7aa21ebcb5b6c4e46f8a9d6eb57c0c85efd0647599848abac;9c96b525fcfae85ff10d99adfdf6a42b79025d0701d5eae34542bba9a081efdf;d0bcd4bb0195fd81c1306eea70986b8cd7672c489f92787e87689145c80e059e",
+              "axis_sha256": "bb4b01a5b3ee779059544e43802745b731bca85c05efe2405a1a9b6e5e047941;1ffde35b63c1677972c985041f72eee0e0df4bb179566f7fb78b1a696663d13d;ec7bf1d529589b01342860b18193b14e4917a02338e66cf1b5fb6eeeccc8b396;",
+              "value": "4939989517643454173327847099673150211277291/87112285931760246646623899502532662132736",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "cc15_correlated"
+            },
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "valcin26"
+            },
+            "calibration.unity15": {
+              "id": "calibration.unity15",
+              "kind": "calibration_and_instrument",
+              "statement": "Union3 UNITY1.5 selection and standardisation for smooth distance histories",
+              "introduced_by": "union3_shape"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "cc15_correlated"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "union3_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "union3_shape.noise",
+          "desi_dr2_bao.noise",
+          "cc15_correlated.noise",
+          "valcin26.noise",
+          "valcin26.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "union3_cpl.sn.union3_modulus,cpl_common_transfer.cpl_ratios,cpl_common_transfer.cc.bc03_rate,cpl_common_transfer.age.globular_cluster",
+        "measures": {
+          "at.H0.fixed": "[28297305409070452178944/12649045475500955859416453962303974609375, 226378443272563617431552/101192363804007646875331500215928251953125]",
+          "at.H0.unit": "SI",
+          "at.Omega_m.fixed": "119/400",
+          "at.Omega_m.unit": "SI",
+          "at.delay.fixed": "6311520000000000",
+          "at.delay.unit": "SI",
+          "at.delta_M_B.fixed": "-109/1000",
+          "at.delta_M_B.unit": "SI",
+          "at.r_d.fixed": "[2679189262547667260200651866016959584361328125/590295810358705651712, 334898657818458407525081918396752492552734375/73786976294838206464]",
+          "at.r_d.unit": "SI",
+          "at.w0.fixed": "-7/8",
+          "at.w0.unit": "SI",
+          "at.wa.fixed": "-5/8",
+          "at.wa.unit": "SI",
+          "cc15_correlated.chi2.hi": "588500310768816874960608307756497576484267/87112285931760246646623899502532662132736",
+          "chi2.hi": "4939989517643454173327847099673150211277291/87112285931760246646623899502532662132736",
+          "chi2_min.hi": "4939989517643454173327847099673150211277291/87112285931760246646623899502532662132736",
+          "chi2_min.lo": "12513233168223332513735995631384815854700809/348449143727040986586495598010130648530944",
+          "desi_dr2_bao.chi2.hi": "19570386629641959299293134507653265588617079715221904347/1250435346082532349384554550171533278098823676602351616",
+          "union3_shape.chi2.hi": "1300133817208740280306278532365690321135177750697989267/47890485652059026823698344598447161988085597568237568",
+          "valcin26.chi2.hi": "152142947243552051559000997088442124469/21267647932558653966460912964485513216",
+          "witness.H0": "[28297305409070452178944/12649045475500955859416453962303974609375, 226378443272563617431552/101192363804007646875331500215928251953125]",
+          "witness.Omega_m": "119/400",
+          "witness.delay": "6311520000000000",
+          "witness.delta_M_B": "-109/1000",
+          "witness.r_d": "[2679189262547667260200651866016959584361328125/590295810358705651712, 334898657818458407525081918396752492552734375/73786976294838206464]",
+          "witness.w0": "-7/8",
+          "witness.wa": "-5/8"
+        }
+      },
+      "cpl_damping_tail": {
+        "obligation_id": "cpl_damping_tail",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "unassessed",
+          "reason": "no_catalogue_entry"
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "measures": {
+          "phenomenon": "CMB damping tail with a versioned Boltzmann backend"
+        }
+      },
+      "cpl_jwst_holdout": {
+        "obligation_id": "cpl_jwst_holdout",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "unassessed",
+          "reason": "no_catalogue_entry"
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "measures": {
+          "phenomenon": "Independent JWST CCHP host holdout"
+        }
+      },
+      "cpl_legacy_summary_domain": {
+        "obligation_id": "cpl_legacy_summary_domain",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.flat_lcdm_background",
+          "detail": "`legacy_step_flat` is conditioned on `najera_flat_fit` requiring `regime.flat_lcdm_background`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.najera_split": {
+              "id": "calibration.najera_split",
+              "kind": "calibration_and_instrument",
+              "statement": "Najera v2 Eq. 19 DES versus legacy selection and sign convention",
+              "introduced_by": "legacy_step_flat"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "legacy_step_flat"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "legacy_step_flat"
+            }
+          }
+        },
+        "active_biases": [
+          "legacy_step_flat.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "cpl_common_transfer.sn.des_legacy_step"
+      },
+      "cpl_xcal_geometry": {
+        "obligation_id": "cpl_xcal_geometry",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "unity15_spline(calibration.unity15);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial);differential_clock(calibration.cc_bc03,regime.stellar_clock);stellar_age(calibration.cluster_clock)",
+              "observation_sha256": "1f4282ec012c0f2db7e6ada03d8beddbf33d9867390bac4cfdfb3f6ae15ddea6;dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05;f17bfb0f741a68ec79d203c9b70ec7e921879193564b9e221bf2529f20f6aeda;inline:valcin26",
+              "prediction_sha256": "bridge:union3_cpl.sn.union3_modulus,cpl_common_transfer.cpl_ratios,cpl_common_transfer.cc.bc03_rate,cpl_common_transfer.age.globular_cluster",
+              "covariance_sha256": "4186233f42b18bb7aa21ebcb5b6c4e46f8a9d6eb57c0c85efd0647599848abac;9c96b525fcfae85ff10d99adfdf6a42b79025d0701d5eae34542bba9a081efdf;d0bcd4bb0195fd81c1306eea70986b8cd7672c489f92787e87689145c80e059e",
+              "axis_sha256": "bb4b01a5b3ee779059544e43802745b731bca85c05efe2405a1a9b6e5e047941;1ffde35b63c1677972c985041f72eee0e0df4bb179566f7fb78b1a696663d13d;ec7bf1d529589b01342860b18193b14e4917a02338e66cf1b5fb6eeeccc8b396;",
+              "value": "4939989517643454173327847099673150211277291/87112285931760246646623899502532662132736",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "cc15_correlated"
+            },
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "valcin26"
+            },
+            "calibration.unity15": {
+              "id": "calibration.unity15",
+              "kind": "calibration_and_instrument",
+              "statement": "Union3 UNITY1.5 selection and standardisation for smooth distance histories",
+              "introduced_by": "union3_shape"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "cc15_correlated"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Published systematics treated as hard bounds",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "union3_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "union3_shape.noise",
+          "desi_dr2_bao.noise",
+          "cc15_correlated.noise",
+          "valcin26.noise",
+          "valcin26.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "union3_cpl.sn.union3_modulus,cpl_common_transfer.cpl_ratios,cpl_common_transfer.cc.bc03_rate,cpl_common_transfer.age.globular_cluster",
+        "measures": {
+          "at.H0.fixed": "[28297305409070452178944/12649045475500955859416453962303974609375, 226378443272563617431552/101192363804007646875331500215928251953125]",
+          "at.H0.unit": "SI",
+          "at.Omega_m.fixed": "119/400",
+          "at.Omega_m.unit": "SI",
+          "at.delay.fixed": "6311520000000000",
+          "at.delay.unit": "SI",
+          "at.delta_M_B.fixed": "-109/1000",
+          "at.delta_M_B.unit": "SI",
+          "at.delta_M_xcal.fixed": "19/500",
+          "at.delta_M_xcal.unit": "SI",
+          "at.r_d.fixed": "[2679189262547667260200651866016959584361328125/590295810358705651712, 334898657818458407525081918396752492552734375/73786976294838206464]",
+          "at.r_d.unit": "SI",
+          "at.w0.fixed": "-7/8",
+          "at.w0.unit": "SI",
+          "at.wa.fixed": "-5/8",
+          "at.wa.unit": "SI",
+          "cc15_correlated.chi2.hi": "588500310768816874960608307756497576484267/87112285931760246646623899502532662132736",
+          "chi2.hi": "4939989517643454173327847099673150211277291/87112285931760246646623899502532662132736",
+          "chi2_min.hi": "4939989517643454173327847099673150211277291/87112285931760246646623899502532662132736",
+          "chi2_min.lo": "12513233168223332513735995631384815854700809/348449143727040986586495598010130648530944",
+          "desi_dr2_bao.chi2.hi": "19570386629641959299293134507653265588617079715221904347/1250435346082532349384554550171533278098823676602351616",
+          "union3_shape.chi2.hi": "1300133817208740280306278532365690321135177750697989267/47890485652059026823698344598447161988085597568237568",
+          "valcin26.chi2.hi": "152142947243552051559000997088442124469/21267647932558653966460912964485513216",
+          "witness.H0": "[28297305409070452178944/12649045475500955859416453962303974609375, 226378443272563617431552/101192363804007646875331500215928251953125]",
+          "witness.Omega_m": "119/400",
+          "witness.delay": "6311520000000000",
+          "witness.delta_M_B": "-109/1000",
+          "witness.delta_M_xcal": "19/500",
+          "witness.r_d": "[2679189262547667260200651866016959584361328125/590295810358705651712, 334898657818458407525081918396752492552734375/73786976294838206464]",
+          "witness.w0": "-7/8",
+          "witness.wa": "-5/8"
+        }
+      },
+      "legacy_response": {
+        "obligation_id": "legacy_response",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "unassessed",
+          "reason": "no_catalogue_entry"
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "measures": {
+          "phenomenon": "Matched DES and legacy rows, survey transfer column, selection and covariance"
+        }
+      },
+      "union3_requires_standardisation": {
+        "obligation_id": "union3_requires_standardisation",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.unity15",
+          "detail": "`union3_shape` is conditioned on `unity15_spline` requiring `calibration.unity15`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.unity15": {
+              "id": "calibration.unity15",
+              "kind": "calibration_and_instrument",
+              "statement": "Union3 UNITY1.5 selection and standardisation for smooth distance histories",
+              "introduced_by": "union3_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "union3_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "union3_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "shape_scale.sn.union3_modulus"
+      },
+      "union3_scale_degeneracy": {
+        "obligation_id": "union3_scale_degeneracy",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "every output is invariant under the declared scaling"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "every output is invariant under the declared scaling"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "exact_scaling"
+      },
+      "union3_smooth_reference": {
+        "obligation_id": "union3_smooth_reference",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "unity15_spline(calibration.unity15)",
+              "observation_sha256": "1f4282ec012c0f2db7e6ada03d8beddbf33d9867390bac4cfdfb3f6ae15ddea6",
+              "prediction_sha256": "bridge:union3_cpl.sn.union3_modulus",
+              "covariance_sha256": "4186233f42b18bb7aa21ebcb5b6c4e46f8a9d6eb57c0c85efd0647599848abac",
+              "axis_sha256": "bb4b01a5b3ee779059544e43802745b731bca85c05efe2405a1a9b6e5e047941",
+              "value": "[536982417251589712063/18446744073709551616, 536982417251613648327/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.unity15": {
+              "id": "calibration.unity15",
+              "kind": "calibration_and_instrument",
+              "statement": "Union3 UNITY1.5 selection and standardisation for smooth distance histories",
+              "introduced_by": "union3_shape"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "union3_cpl"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "union3_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "union3_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "union3_cpl.sn.union3_modulus",
+        "measures": {
+          "chi2.hi": "536982417251613648327/18446744073709551616",
+          "chi2.lo": "536982417251589712063/18446744073709551616"
+        }
+      },
+      "union3_wrong_shape": {
+        "obligation_id": "union3_wrong_shape",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [5451416476873621656441/18446744073709551616, 2725708238437158161275/9223372036854775808] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.unity15": {
+              "id": "calibration.unity15",
+              "kind": "calibration_and_instrument",
+              "statement": "Union3 UNITY1.5 selection and standardisation for smooth distance histories",
+              "introduced_by": "union3_shape"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "union3_eds"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "union3_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "union3_shape.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "union3_cpl.sn.union3_modulus",
+        "measures": {
+          "chi2.hi": "2725708238437158161275/9223372036854775808",
+          "chi2.lo": "5451416476873621656441/18446744073709551616"
+        }
+      }
+    },
+    "expectations": {
+      "cpl_common_geometry": true,
+      "cpl_legacy_summary_domain": true,
+      "cpl_xcal_geometry": true,
+      "union3_requires_standardisation": true,
+      "union3_scale_degeneracy": true,
+      "union3_smooth_reference": true,
+      "union3_wrong_shape": true
+    },
+    "emitted_artifacts": {}
+  }
+}

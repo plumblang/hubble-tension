@@ -1,0 +1,287 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-d655a923ae6f",
+    "timestamp_utc": "unix:1796160485",
+    "plumb_version": "0.0.0",
+    "target": "ladder/cosmic_chronometers.plumb",
+    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
+    "inputs_sha256": "91f5302ec6a2472bb8c19e217371e36d718ce1b3bcb24b1ac3a96d9b6a56a629",
+    "ir_sha256": "d655a923ae6f058e986278864d5e000ff7d449b7e4db20499810e63e7fd88609",
+    "body_sha256": "515650c66744c027f8003bf07839589a1ad15cec1df8b432c9221f07a42727a7",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "d655a923ae6f058e986278864d5e000ff7d449b7e4db20499810e63e7fd88609",
+    "coverage": {
+      "total_obligations": 5,
+      "counts": {
+        "blocked": 2,
+        "compared": 2,
+        "conflict": 1
+      },
+      "first_blocked": "cc15_alternative_covariances"
+    },
+    "findings": {
+      "cc15_alternative_covariances": {
+        "obligation_id": "cc15_alternative_covariances",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`cc15_correlated` and `cc15_bounded` both read `cc15_values[\"value\"]`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "cc15_correlated"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "cc15_correlated"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "cc15_correlated"
+            }
+          }
+        },
+        "active_biases": [
+          "cc15_correlated.noise",
+          "cc15_bounded.cc_imf_response",
+          "cc15_bounded.cc_sps_response",
+          "cc15_bounded.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "cc15_box_reference": {
+        "obligation_id": "cc15_box_reference",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
+              "observation_sha256": "f17bfb0f741a68ec79d203c9b70ec7e921879193564b9e221bf2529f20f6aeda",
+              "prediction_sha256": "bridge:cc_flat.cc.bc03_rate",
+              "covariance_sha256": "8354063681477b7b3827156db2c636f664a80b5f618ed5d4ce7d5e1eed029d11",
+              "axis_sha256": "ec7bf1d529589b01342860b18193b14e4917a02338e66cf1b5fb6eeeccc8b396",
+              "value": "[56925767949069781919/9223372036854775808, 208907811973669172423/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "cc15_bounded"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "cc15_bounded"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "cc15_bounded"
+            }
+          }
+        },
+        "active_biases": [
+          "cc15_bounded.cc_imf_response",
+          "cc15_bounded.cc_sps_response",
+          "cc15_bounded.noise"
+        ],
+        "checker_id": "bounded_gaussian",
+        "bridge_id": "cc_flat.cc.bc03_rate",
+        "measures": {
+          "chi2.hi": "208907811973669172423/18446744073709551616",
+          "chi2.lo": "56925767949069781919/9223372036854775808"
+        }
+      },
+      "cc15_clock_required": {
+        "obligation_id": "cc15_clock_required",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.cc_bc03",
+          "detail": "`cc15_correlated` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "cc15_correlated"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "cc15_correlated"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "cc15_correlated"
+            }
+          }
+        },
+        "active_biases": [
+          "cc15_correlated.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "cc_no_clock.cc.bc03_rate"
+      },
+      "cc15_high_rate": {
+        "obligation_id": "cc15_high_rate",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [62271944176735560869/1152921504606846976, 996351106827768973905/18446744073709551616] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "cc15_correlated"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "cc15_correlated"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "cc15_correlated"
+            }
+          }
+        },
+        "active_biases": [
+          "cc15_correlated.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "cc_flat.cc.bc03_rate",
+        "measures": {
+          "chi2.hi": "996351106827768973905/18446744073709551616",
+          "chi2.lo": "62271944176735560869/1152921504606846976"
+        }
+      },
+      "cc15_reference": {
+        "obligation_id": "cc15_reference",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
+              "observation_sha256": "f17bfb0f741a68ec79d203c9b70ec7e921879193564b9e221bf2529f20f6aeda",
+              "prediction_sha256": "bridge:cc_flat.cc.bc03_rate",
+              "covariance_sha256": "d0bcd4bb0195fd81c1306eea70986b8cd7672c489f92787e87689145c80e059e",
+              "axis_sha256": "ec7bf1d529589b01342860b18193b14e4917a02338e66cf1b5fb6eeeccc8b396",
+              "value": "[14276259606357448935/2305843009213693952, 114210076850859591481/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "cc15_correlated"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "cc15_correlated"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "cc15_correlated"
+            }
+          }
+        },
+        "active_biases": [
+          "cc15_correlated.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "cc_flat.cc.bc03_rate",
+        "measures": {
+          "chi2.hi": "114210076850859591481/18446744073709551616",
+          "chi2.lo": "14276259606357448935/2305843009213693952"
+        }
+      }
+    },
+    "expectations": {
+      "cc15_alternative_covariances": true,
+      "cc15_box_reference": true,
+      "cc15_clock_required": true,
+      "cc15_high_rate": true,
+      "cc15_reference": true
+    },
+    "emitted_artifacts": {}
+  }
+}

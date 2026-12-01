@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/tension_f1.plumb`
 
-- Attempt: `attempt-75d2482acf2f`
+- Attempt: `attempt-968e871e10b0`
 - Target: `ladder/tension_f1.plumb`
-- IR SHA-256: `75d2482acf2fbfd65f1c8cc1ac7f4ab83233c111e55c3992d07b95e91a0dc62d`
-- Inputs SHA-256: `a591b5d53f386b4f26824ccdc1ffe28c751313633bcf357db4e5084bf1245521`
-- Body SHA-256: `063b70a2e8b20846136ebd741d1607e1ba99c34c354fc60612fb56096232e39a`
+- IR SHA-256: `968e871e10b0c0379d97f7c98650718e1bb63f1f9f31c3ec58b6689b8c8100d1`
+- Inputs SHA-256: `d15657c260ac00eb625a0ce3a05e5cee0afc68d5e7f0d9c7cf34242c4138b05f`
+- Body SHA-256: `c1b373b8367775eedf6542f13e71dfae45c29f8d78372d713ca9a755bdfa7cf9`
 
 ## Coverage
 

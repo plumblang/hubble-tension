@@ -1,66 +1,54 @@
 # Plumb gaps exposed by the Hubble ladder
 
-These reproductions use Plumb 0.0.0, executable SHA-256 `8ffb2f43a869e71f8116e30b468eeb5210f4a102d20baf7367d79a4956698441`. For standalone snippets, put the text in `case.plumb` in a fresh directory, run `plumb lock .`, then `TMPDIR=/tmp plumb check case.plumb`. All committed workspace expectations pass. Several of the most important missing capabilities are visible only on a deliberately ineligible model.
+Updated on **Plumb 0.0.0 Wave 1 (`09abc8b`)**, executable SHA-256 `b787322b6159eb8476e56fd9e2e0bf79b5ccd25761bcfdcf4fb02f6e57297ff7`, embedded standard library `std_lock_sha256 = e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e`. All **38** modules, **23** numeric artifacts, **35** golden receipts, **314** findings, and **247** inline expectations pass cleanly.
 
-## Compiler and kernel work, in priority order
+## Resolved in Wave 1 (`09abc8b`)
 
-1. **Keep conditioning grants local to their observation in a joint block.** In the minimal example below, `alone` is `Blocked(IncompatibleConditioning)`, while `together` gives `Compared(chi2=0)`. A prediction for a different observed role can authorize a compression. This surfaced when the R22 + BAO + Planck quadruple ran but dropping Planck lost the cold-dark-matter premise of the DESI template. Every active F1 prediction now grants its own required premises. Acceptance test for the compiler is the same conditioning refusal in both cases unless a theory-wide premise is explicitly granted.
+- **Local conditioning grants in joint blocks + candidate grant quarantine** (formerly Gap #1 and K0 #3): candidates can no longer forge referee grants across roles or scopes. Replaying Phase 1 candidates on `09abc8b` cleanly blocked loose grants in `cand_early_rd_shift`, `cand_delta_neff`, `cand_lcdm_bao_point`, and the baseline cores.
+- **Canonical embedded `std_lock_sha256`** (formerly Gap #4): embedded receipts now record the exact `std/lock.json` digest (`e399041c...`) without requiring `--std`.
+- **Validated scalar noise `sigma = sqrt(...)`** (formerly Gap #8 scalar part): reproduced the 1×1 R22 covariance result (`χ² = 0.34943498443`) directly as a scalar inference in `ladder/early_inverse_t1.plumb`.
+- **Logarithmic scaling normalization** (formerly Gap #9): `exact_scaling` now proves absolute-scale invariance directly on `M_B + 5 * log10(D_L / 10 pc)` in `ladder/sne_ia.plumb`.
+- **Adaptive consistency-graph quadrature** (K0 #10): unlocked the coupled T1 early-universe inverse ladder (`early_inverse_t1.plumb`) and 22-knot Union3 + DESI DR2 + CC + Age CPL audits (`cand_w0wa_xcal.plumb`).
 
-   ```plumb
-   role test.a: Dimensionless
-   role test.b: Dimensionless
-   assumption regime.a_only: RegimeApproximation
-   inference input_a: test.a = 1 +- 1 {
-     conditioned on compression requires regime.a_only
-   }
-   measurement input_b: test.b = 1 +- 1
-   theory model {
-     predict test.a = 1
-     predict test.b = 1
-       assuming regime.a_only
-   }
-   compare alone: input_a ~ model
-     accept chi2 <= 9
-     by gaussian_ldlt
-   compare together: input_a, input_b ~ model
-     accept chi2 <= 9
-     by gaussian_ldlt
-   ```
+## Open compiler and kernel work, in priority order
 
-2. **Make shared upstream identities enforceable across releases and projections.** In the snippet below, the shared `benchmark.common` label yields `Compared(chi2=0)`. Declaring `inference common_sample: test.rate {}` and using `derived from common_sample` twice yields `Blocked(UnknownDatasetDependence)`. This workspace uses explicit observed nodes for shared ACT, SPT, DESI tracer and SN samples. A manifest of stable release, row, object and survey IDs would let a calibrated subset, a projected likelihood and a newer overlapping release carry machine-checkable intersections. It would also distinguish exact duplicate inputs from partially overlapping samples for which a cross-block covariance is available. Today the DR1/DR2 partial-overlap refusal uses an explicitly tagged DR2 view. [Working example](ladder/early_universe.plumb)
+1. **Native GLS certification & PSD / rank-deficient covariance projection (M1 / Wave 2).**
+   - `artifact r22: FITS` and `fit r22: data ~ linear by validated_gls` are still required to verify raw SH0ES (3,492 × 47) and H0DN reductions inside Plumb rather than consuming externally projected JSON factors.
+   - **New Phase 2 discovery (H0DN null-mode residual):** Replaying H0DN (*A&A* **708**, A166, 2026) revealed that its released `255 × 255` covariance has **rank 183** (72 null directions), and the vector `v = (+1, -1, -1, +1)` across `(N3147/N4258, N3147/LMC, M101/N4258, M101/LMC)` satisfies `C v = 0` and `Aᵀ v = 0` while carrying an **exact nonzero data contrast `vᵀ Y = 0.150 mag`** (`ladder/h0dn_network.plumb`). `validated_gls` must never silently apply a Moore–Penrose pseudoinverse over nonzero null-space contrasts: it should refuse unprojected singular covariances with a diagnostic reporting null-space residuals, or accept a verified explicit range-basis projection `(Bᵀ Y, Bᵀ A, Bᵀ C B)`.
 
-   ```plumb
-   role test.rate: Dimensionless
-   inference left: test.rate = 0 +- 1 { derived from benchmark.common }
-   inference right: test.rate = 0 +- 1 { derived from benchmark.common }
-   theory fixed { predict test.rate = 0 }
-   compare pair: left, right ~ fixed
-     accept chi2 <= 9
-     by consistency_graph
-   ```
+2. **Certified bracketed root-finding (`certified_root`) for non-FLRW geometry.**
+   - Wiltshire's **Timescape** tracker (`ladder/timescape.plumb`) has a unique monotone root $x(z) \in (0, 1]$ of the rational polynomial $P(x; F, z) = (1+z)^3(2+F)^3 x^6 S(x)^4 - [2(1-F)+3Fx^3]^3 = 0$. Without a bracketed interval root primitive (checking opposite endpoint signs and monotone derivative enclosure), Timescape can only predict at emission coordinate $x$ rather than observed redshift $z$.
 
-3. **Verify a raw GLS reduction and export correlated factors.** `artifact r22: FITS` with `from "r22.fits"` fails during lock with `unknown declared artifact kind 'FITS'`. The roadmap form `fit r22: data ~ linear` fails parsing with `P0101: expected a declaration, found 'fit'`. The 3492 × 47 y/design system and 3492² covariance are available and hash-verified. The external QR and SVD reductions agree, but Plumb consumes their pinned 2-vector and covariance without proving the mapping. A useful first certificate would verify the whitening/normal-equation residual, conditioning bounds, and the covariance of q[42], q[42]−q[46]. Carry forward the exact input hashes, conditioning, signed nuisance/box responses and row identities. Support axis selection and covariance submatrices so the same certified factor supplies each leave-one-out marginal. Current one-axis projections are separately pinned JSON files. [Projection](scripts/project_r22.py) · [F1 results](receipts/f1_tension/report.md)
+3. **Parameter-dependent integration limits and non-integer power endpoints.**
+   - Passing a parameter-derived bound such as `z_star` into `integral(...)` fails with `integration limits must be exact`, forcing manual change-of-variables onto `[0, 1]` in `early_inverse_t1.plumb`, `timescape.plumb`, and `cosmic_age.plumb`.
+   - In `cosmic_age.plumb`, a CPL age integrand containing `x^8.7` failed interval certification at the `x = 0` endpoint while `x^9` certified cleanly. Interval `pow` for non-integer positive exponents on intervals containing zero needs clean outward enclosure.
 
-4. **Record the embedded standard library in receipt provenance.** Generate a receipt for `ladder/anchors.plumb` with `plumb check ... --out a`, then with `--std ../plumb/std --out b`. The scientific bodies and IR hashes match. The embedded receipt records `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` (SHA-256 of zero bytes) for `std_lock_sha256`. The explicit receipt records `55d3ee5f810cd3cf1b50c45aadaf0cf007b827be9974f170f2e5c3169996c1d2`. All 24 module sources matched byte-for-byte and the binary contains all four standard artifact payloads. Committed goldens use the explicit library. A packaged binary should identify its complete embedded library canonically.
+4. **Quadrature memoization and parallel module validation (roadmap T1 latency target).**
+   - `early_inverse_t1.plumb` (40 findings) took ~181 s and `cand_w0wa_xcal.plumb` (22-knot Union3 + 13-row DESI DR2 + 15-row CC + Age) took ~250 s under load; sequential `plumb validate` across all 38 modules took ~9.5 minutes, far above the roadmap's T1 ≤ 10 s target. Caching interval/quadrature evaluations across repeated boxes/findings and parallelizing `plumb validate` across modules will cut wall-clock latency by an order of magnitude.
 
-5. **Route uncovered obligations to a valid replacement likelihood.** The early-shift audit blocks on `ontology.standard_bbn_recombination`; the CPL audits block on `regime.r22_kinematic_q0j0` and `regime.flat_lcdm_background`. The available-block `global_joint` can pass while another required block stays uncovered. A `supersedes_for` clause inside an inference produces `P0104: unclosed delimiter ... found 'supersedes_for'`. Needed for K1/K5 are frozen promotion edges, coverage inheritance and a versioned external backend that binds inputs, regimes, outputs and discrepancy estimates. A top-level `backend recombination: HyRec` gives `P0101: expected a declaration, found 'backend'`. Backend tasks include changing the drag redshift with recombination, rebuilding the SN Hubble-flow vector for a CPL cosmology and checking the CMB damping tail. [Candidate receipt](receipts/cand_early_rd_shift/report.md)
+5. **Enforceable row/object provenance across releases and projections (Wave 2A).**
+   - Shared upstream dataset lineage is currently wired through explicit observed nodes (`derived from`). Machine-checkable row/object manifests are needed so overlapping SN catalogues (Pantheon+, Union3, DES-Dovekie, SH0ES), DESI DR1/DR2 tracers, and CF4 velocity reconstructions detect exact vs partial overlaps automatically.
 
-6. **Enumerate and verify relaxation sets against counterconstraints.** `variant allow_transfer extends baseline {}` gives `P0101: expected a declaration, found 'variant'`. Inheritance can define a CPL family and a free photometric offset. It supplies neither an exhaustive search over a frozen relaxation basis nor a certificate that the smallest working set has size two. H0DN Table 4 gives alternative fit outputs, with removals that sometimes remove other paths too. It cannot by itself enumerate indicator-level minimal cores and hitting sets. A candidate ranking additionally needs predictive-surplus and holdout scoring. [CPL audit with an offset](receipts/cand_late_w0wa_sn_xcal/report.md)
+6. **Tier promotion (`supersedes_for`), versioned external backends (K5), and exhaustive relaxation / holdout scoring (K1/K2 / Wave 3).**
+   - `supersedes_for`, `backend`, `variant` / `relaxable` minimal-hitting-set enumeration (`Accommodation` vs `Explains@T`), and `noise tabulated(...)` for asymmetric posterior grids (TDCOSMO, GW, FRB, KiDS-Legacy) remain open for Wave 3.
 
-7. **Evaluate asymmetric posterior grids and identify interval coverage.** In a scalar inference with `value 71 km/s/Mpc`, `noise tabulated(grid = 1)` gives `P0120: could not resolve 'tabulated' as a callable name`. The TDCOSMO, GW and FRB intervals are represented as bounds on reference-rate membership. Their medians carry lineage, and their interval endpoints do not determine a likelihood shape or give hard physical support. A normalized grid with explicit support, level, interpolation and shared priors would permit a joint check. [Side probes](ladder/independent_probes.plumb)
+7. **Nonlinear bounded scalar comparisons.**
+   - Scalar `ngc4258_maser ~ geometric_anchor_points` at `mu = 29.397 mag` still yields `Unassessed(NoApplicableChecker)` with `bounded_gaussian` and `Unresolved(OptimizerInconclusive)` with `consistency_graph` even though interval claims certify the exact same distance function.
 
-8. **Handle validated scalar noise and nonlinear bounded comparisons consistently.** Replacing either single-axis vector in `tension_f1.plumb` with a scalar of the same role and `noise gaussian(sigma = sqrt(0.00083513407479) * 1 mag)` for the magnitude axis yielded `Unassessed(NoApplicableChecker)` under the fixed-point Gaussian comparison. Keeping the published covariance entry in a 1 × 1 matrix gives `Compared`. Separately, `ngc4258_maser ~ geometric_anchor_points` at `mu = 29.397 mag` and χ² ≤ 1 yielded `Unassessed(NoApplicableChecker)` with `bounded_gaussian` and `Unresolved(OptimizerInconclusive)` with `consistency_graph`. Interval claims on the very same distance function certify 7.57–7.58 Mpc. A checker should propagate an interval-valued predicted scalar through the bounded residual or identify the unsupported stage.
+## Curated `std/` promotion candidates (selective)
 
-9. **Normalize logarithmic scaling goals or explain unsuccessful proofs.** Applying `exact_scaling` directly to the SN apparent-magnitude prediction with an outer log returned `Unresolved(OptimizerInconclusive)`. The delivered proof verifies the invariance of the positive argument of that same logarithm and then applies a magnitude rule. A positivity-aware rewrite through log10 would allow the physical magnitude expression to serve as the proof target. [SN scaling proof](ladder/sne_ia.plumb)
+Only foundational, survey-independent definitions belong in `plumb/std/`:
+- Relativistic radiation-density factor and curvature-dependent transverse distance mapping $D_M(z; \Omega_k)$.
+- Singularity-free $a = x^2$ cosmic-age quadrature helper and Etherington distance-duality role/identity $\eta(z) = D_L / ((1+z)^2 D_A)$.
 
-## Scientific inputs and limits on the claims
+All survey-specific reductions, calibration networks, and alternative cosmological models (SH0ES R22, H0DN, Union3, Moresco CC, DES-Dovekie, Timescape, KBC local void, screened fifth-force stellar calibrations) stay in `plumb-hubble`.
 
-| Outstanding input or target | What the current data establish |
+## Scientific inputs and open empirical obligations
+
+| Outstanding input or target | What the current verified data establish |
 | --- | --- |
-| SH0ES versus CCHP | Their NGC 4258 data overlap, and the SN host/photometry cross-covariance and signed per-rung responses are missing. The HST+JWST SH0ES value 73.49 ± 0.93 paired with the CCHP far corner 70.39 − 1.33 − 0.70 already exceeds the naive three-sigma threshold under independence. The full-box acceptance requested for these summaries is unsupported. [Fixture](receipts/robustness/report.md) |
-| Joint local systematic box | The R22 reddening and H0DN V27 sensitivities are explicit one-dimensional fixed-noise scenarios. The papers do not supply one common loading matrix giving their joint response to extinction, crowding, metallicity, edge detection and selection. The std Cepheid and Gaia terms already exist as `zp_phot`, `ceph_metal_sys` and `gaia_edr3_zp`. Loading them again into already marginalized R22 output would count them twice. The LMC ±0.026 mag term covers more than a shared SBCR zero point. An identical additive component cancels algebraically from LMC–SMC without assigning the entire published error to it. |
-| BBN and recombination | The Cooke envelope covers the two centres in arXiv:1710.11129 Eqs. 13–14, with their D/H component conservatively bounded in width by the larger statistical error. It excludes the within-choice reaction-rate uncertainty. DESI Eq. 19 used a broader rate-marginalized PRyMordial prior. Its quoted H₀ width is retained as a published summary. There is no decomposition into a statistical width plus a signed BBN loading for that posterior. The code-to-code bound in research/03 is unverified. A drag-redshift posterior uncertainty cannot stand in for a recombination-code discrepancy. |
-| Early-CMB precision | The 3 × 3 covariance and precise mean have been recovered. The rounded paper mean 0.01041 differs from the archived 0.01041027 by about 0.105 marginal σ. The often-quoted ~0.4σ compares two printed angular values from different compressions. The archived likelihood supplies its own axis order and `inflate_cov=false`. A native joint θ★ + BBN + 13-row BAO analysis still needs specified early and late prediction errors, drag and last-scattering prescriptions, and a coupled fit. [Archived configuration](https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/cobaya/base/desi-bao-all_CMB-compressed-theta-ombh2-ombch2/chain.updated.yaml) |
-| Late-time H(z) and survey transfer | The DES −19.377 ± 0.012 mag value is a **flat-ΛCDM inverse-ladder summary** using a standard ruler. Testing the free CPL or offset candidate requires the uncalibrated redshift/photometry vector, row overlap, the cross-survey calibration likelihood and covariance, and one common fit to BAO. A free offset box is a parameter domain, not a measured transfer. DES-only and DES-plus-legacy analyses in Table 2 give markedly different constraints. [DES-Dovekie analysis](https://arxiv.org/html/2610.23657v2) |
-| Side probes | Xu et al. §III fixed the other cosmological parameters to Planck18. A DESI BBN prior for the published FRB result would be false provenance. The separately declared BBN-refit contract gives a mechanical refusal without assigning a new central value. Vogl et al. give a qualitative systematic assessment, so ±1.9 is explicitly a sensitivity scenario. The chronometer SPS scenario has no fitted H₀ or per-redshift loadings. For SBF and CCHP, calibrated zero-point and SN systematics remain deterministic. [Xu et al.](https://arxiv.org/html/2507.18946v1) · [Vogl et al.](https://arxiv.org/abs/2411.04968) |
-| Scope and interpretation | The R22 and DESI compressions retain upstream statistical choices. F1 certifies the four-coordinate contradiction at χ² ≤ 9 and admits a witness at 25. The solver reports three observable groups because the two R22 axes share a covariance. Explicit marginal projections supply the four coordinate deletions. Neither budget calibrates the null distribution of a candidate search. |
+| Claim 4 (DES-Dovekie legacy transfer $\Delta M_{\text{legacy}}$ under CPL) | Union3 carries one common intercept and no DES-versus-legacy column, so freeing $\Delta M_{\text{legacy}}$ leaves all four covered blocks in `cand_w0wa_xcal.plumb` invariant. Measuring its true CPL impact requires the matched 1,820-row Dovekie vector, selection mask, and Schur-complement precision submatrix. |
+| Timescape radiation era & non-FLRW BAO transfer | `timescape.plumb` proves wall-age collapse below 13.3 Gyr across $F \in [0.65, 0.80]$ at $H_0 = 73.04$ and refuses FLRW-conditioned DESI DR2 (`Blocked(IncompatibleConditioning)`). Full T1/T3 evaluation requires a non-FLRW BAO transfer and matched radiation-era Buchert backend. |
+| Nonlinear $\Lambda$LTB ray & HBK20 trajectory | `local_void.plumb` excludes a sharp linear-GR $z = 0.07$ step against Kenworthy+19 ($\chi^2 = 90.78$ vs $1/36$) and leaves HBK20 clocks/CMB uncovered (`5/5` uncovered). Full-void tests require a matched nonlinear LTB ray solver and galaxy-level CF4 likelihood. |
+| Full early-CMB damping tail for varying-$m_e$ / modified recombination | `early_inverse_t1.plumb` shows flat varying $m_e$ at $1.03$ ($H_0 = 73.82$) explodes DESI DR2 BAO to $\chi^2 = 57.11$, while curved $\Omega_k = -0.005$ ($H_0 = 71.11$) reduces BAO to $14.64$. Both candidates refuse the standard early-CMB compression and leave full damping-tail spectra open for a K5 Boltzmann backend. |
+| Full cross-method covariance on matched Cepheid/TRGB/JAGB hosts | Across 10 NGC 4258-only hosts (`same_host_differential.plumb`), geometric anchor uncertainty cancels algebraically ($\chi^2 = 5.059710$ rational-identical at $0.032$ and $0.320$ mag) and unscreened fifth forces $x \in [0.04, 0.20]$ are excluded ($\chi^2 \ge 18.50$), leaving $x \le 0.0384$ at $B = 3.85$. Full shared-exposure cross-method photometry covariance remains unverified upstream. |

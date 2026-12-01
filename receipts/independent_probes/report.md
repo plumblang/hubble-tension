@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/independent_probes.plumb`
 
-- Attempt: `attempt-b31e6e02fe96`
+- Attempt: `attempt-9896f3eaaa9b`
 - Target: `ladder/independent_probes.plumb`
-- IR SHA-256: `b31e6e02fe96e7fb2bae5476ff9565d1a3e933911b9a965ddfbcf474a0f1f197`
-- Inputs SHA-256: `900939136346e33d6c1696176c2e0a8158593d47ffc4bdd8413abdd8822bbf74`
-- Body SHA-256: `bd407e8f8a8db8a1d2d7aa58572399337f12e36637b1352b15ebc12c2814a60a`
+- IR SHA-256: `9896f3eaaa9b6b64e5d4778fb002c9b2cb25188286771b9ea562ae3616fb7f01`
+- Inputs SHA-256: `cea060225cb747ddc1394b4212481ac5449da38b73735206e7aef010c1e36b32`
+- Body SHA-256: `be39dbd08e5b749f82f241dd2f9ab2555043e2240b739d87db1e5e5a593b422e`
 
 ## Coverage
 

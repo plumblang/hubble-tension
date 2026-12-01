@@ -3,7 +3,7 @@
 - Attempt: `attempt-d74508effbb2`
 - Target: `ladder/early_cmb.plumb`
 - IR SHA-256: `d74508effbb20e27245118770aef27a3b5da31db35b181c313f2a36527a0774b`
-- Inputs SHA-256: `c6c936567c7f421ac059fc1974a79386123e56be649cab4ebc707ae0fe4cc99a`
+- Inputs SHA-256: `b365fab066bae8afe9ffb2a52682a61cc3fefb47f1845ed32cfa2bee82e33d96`
 - Body SHA-256: `bcb6fc937e66107e10441edcafcec1763ab187d2f71074a946fb295ecdf83dff`
 
 ## Coverage

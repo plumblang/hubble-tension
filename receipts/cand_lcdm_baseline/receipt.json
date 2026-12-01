@@ -1,30 +1,30 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-524b50affa67",
-    "timestamp_utc": "unix:1796150988",
+    "attempt_id": "attempt-0c905183b8d9",
+    "timestamp_utc": "unix:1796160485",
     "plumb_version": "0.0.0",
     "target": "ladder/candidates/cand_lcdm_baseline.plumb",
-    "std_lock_sha256": "55d3ee5f810cd3cf1b50c45aadaf0cf007b827be9974f170f2e5c3169996c1d2",
-    "inputs_sha256": "05863006dea8dfa05ae7966a4e458f0a34439ea7d18e8e1ea2f14ec10a10ec2b",
-    "ir_sha256": "524b50affa67bfa0aecf37a960c80569e12f7515ba20a733ca0f8bb0344e7cd9",
-    "body_sha256": "abba4e078d5d4ce40b9b611e5444b3d1ba2673d2fe302c4f739289880ba53283",
+    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
+    "inputs_sha256": "f91428986a3d3979dcb29c759f28589dbd1898e6e32a911ebb4805b760bab8f4",
+    "ir_sha256": "0c905183b8d95bac5d3fd3058fcd77d666321af14f72baf435b5dbfdf743305f",
+    "body_sha256": "772a0e4181825f9092a6a7b62cc147a4fb813d22579b46bbf3e37d4abed9fef5",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "524b50affa67bfa0aecf37a960c80569e12f7515ba20a733ca0f8bb0344e7cd9",
+    "ir_sha256": "0c905183b8d95bac5d3fd3058fcd77d666321af14f72baf435b5dbfdf743305f",
     "scope_id": "hubble.h0dn_audit",
     "coverage": {
       "total_obligations": 2,
-      "uncovered": 1,
+      "uncovered": 2,
       "counts": {
-        "conflict": 1,
+        "blocked": 1,
         "unassessed": 1
       },
-      "first_blocked": null
+      "first_blocked": "hubble.h0dn_audit::core"
     },
     "findings": {
       "dr4": {
@@ -50,19 +50,16 @@
       "hubble.h0dn_audit::core": {
         "obligation_id": "hubble.h0dn_audit::core",
         "execution": {
-          "state": "completed"
+          "state": "not_run"
         },
         "premise_admissibility": {
           "status": "unchecked"
         },
         "disposition": {
-          "disposition": "evaluated",
-          "outcome": {
-            "outcome": "conflict",
-            "kind": "certified_enclosure",
-            "method": "statistical_comparison",
-            "witness": "no shared assignment satisfies the declared budgets for core [h0dn_v00,cmb_spa_h0dn]; joint chi2 >= 195938/3893"
-          }
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "stat.h0dn_gls",
+          "detail": "`h0dn_v00` is conditioned on `h0dn_v00_model` requiring `stat.h0dn_gls`, which the model does not grant; candidate `early_rd_shift.cosmo.hubble_constant` asserts it, but candidate grants carry no authority under audit"
         },
         "assumptions": {
           "assumptions": {
@@ -173,13 +170,7 @@
         "measures": {
           "at.H0.hi": "18889465931478580854784/7285850193888550575023868015546834140625",
           "at.H0.lo": "590295810358705651712/303577091412022940625994895095295390625",
-          "at.H0.unit": "SI",
-          "chi2_min.lo": "195938/3893",
-          "conflict_core": "h0dn_v00,cmb_spa_h0dn",
-          "conflict_core.assumptions": "calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,calibration.shoes_2022_baseline,calibration.sn_standardization,hubble.h0dn_audit::core::box.H0,ontology.cold_dark_matter,ontology.standard_bbn_recombination,ontology.standard_neutrinos_neff3046,ontology.standard_radiation_content,regime.flat_lcdm_background,regime.low_z_cosmography,stat.box_bound_modeling,stat.gaussian_compressed,stat.gaussian_geometric,stat.h0dn_gls,stat.local_summary",
-          "conflict_core.minimal": "proved",
-          "conflict_core.size": "2",
-          "core.chi2_min.lo": "195938/3893"
+          "at.H0.unit": "SI"
         }
       }
     },
