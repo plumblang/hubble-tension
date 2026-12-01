@@ -1,0 +1,108 @@
+-- Early likelihoods and their shared data. Each marginal is used in its fit regime.
+import ladder.shared
+import std.cosmology.bbn
+import std.thermo
+
+roles early {
+  omega_b "Baryon density from primordial deuterium"
+  hr_d: Mpc "Reduced Hubble parameter times drag horizon"
+}
+
+assumptions RegimeApproximation {
+  regime.radiation_matter_drag "Relativistic neutrinos and negligible early dark energy"
+}
+
+-- arXiv:1710.11129 Eqs. 13–14. Midpoint sensitivity envelope of rate choices.
+-- The larger D/H-only sigma is conservative; conditional rate uncertainties are separate.
+inference cooke_rate_envelope: early.omega_b = 0.022005 +- 0.00016 {
+  assuming stat.abundance_marginal
+  derived from cooke_2018_dh
+  conditioned on cooke_rate_envelope_model requires ontology.standard_bbn_recombination
+  shared bbn_nuclear_rates along 1
+}
+
+-- DESI arXiv:2503.14738 Eq. 14 uses Schöneberg's broader PRyMordial prior.
+-- Its rate-marginalised posterior is not the Cooke two-choice envelope.
+inference desi_bbn_prior: hubble.provenance {
+  derived from benchmark.desi_bbn_abundances
+  conditioned on desi_bbn_prior_model requires ontology.standard_bbn_recombination
+}
+
+-- ACT arXiv:2503.14452 Eqs. 40–41. Both releases use overlapping DESI tracers.
+inference desi_dr1_bao_origin: hubble.provenance {
+  derived from benchmark.desi_dr1_catalog
+}
+
+-- DESI arXiv:2503.14738 Eq. 17; Omega_m marginalised.
+inference desi_hrd: early.hr_d = 101.54 +- 0.73 Mpc {
+  assuming stat.gaussian_compressed
+  derived from desi_dr2_bao
+  conditioned on desi_hrd_model requires regime.flat_lcdm_background, regime.template_near_fiducial
+}
+
+-- DESI arXiv:2503.14738 Eq. 19.
+inference desi_bbn_h0: cosmo.hubble_constant = 68.51 +- 0.58 km/s/Mpc {
+  assuming stat.gaussian_compressed
+  derived from desi_dr2_bao, desi_bbn_prior
+  conditioned on desi_bbn_h0_model requires regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter
+}
+
+-- DESI arXiv:2503.14738 Eqs. 16, 20.
+inference desi_bbn_theta_h0: cosmo.hubble_constant = 68.45 +- 0.47 km/s/Mpc {
+  assuming stat.gaussian_compressed
+  derived from desi_dr2_bao, desi_bbn_prior, planck_2018_cmb_likelihood
+  conditioned on desi_bbn_theta_h0_model requires regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter
+}
+
+-- SPT arXiv:2506.20707 Eq. 52.
+inference spt_d1: cosmo.hubble_constant = 66.66 +- 0.6 km/s/Mpc {
+  assuming stat.gaussian_compressed
+  derived from benchmark.spt_3g_d1
+  conditioned on spt_d1_model requires regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter
+}
+
+-- SPT arXiv:2506.20707 Eq. 54, paper version in research/03.
+inference cmb_spa: cosmo.hubble_constant = 67.19 +- 0.38 km/s/Mpc {
+  assuming stat.gaussian_compressed
+  derived from benchmark.spt_3g_d1, planck_2018_cmb_likelihood, benchmark.act_dr6
+  conditioned on cmb_spa_model requires regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter
+}
+
+-- H0DN arXiv:2510.23823 abstract and §IV. Adopted SPA summary.
+inference cmb_spa_h0dn: cosmo.hubble_constant = 67.24 +- 0.35 km/s/Mpc {
+  assuming stat.gaussian_compressed
+  derived from cmb_spa
+  conditioned on cmb_spa_h0dn_model requires regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter
+}
+
+-- ACT arXiv:2503.14452 Eq. 40 uses DR1.
+inference p_act_lb: cosmo.hubble_constant = 68.22 +- 0.36 km/s/Mpc {
+  assuming stat.gaussian_compressed
+  derived from desi_dr1_bao_origin, planck_2018_cmb_likelihood, benchmark.act_dr6
+  conditioned on p_act_lb_model requires regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter
+}
+
+-- ACT arXiv:2503.14452 Eq. 41 uses DR2.
+inference p_act_lb2: cosmo.hubble_constant = 68.43 +- 0.27 km/s/Mpc {
+  assuming stat.gaussian_compressed
+  derived from desi_dr2_bao, planck_2018_cmb_likelihood, benchmark.act_dr6
+  conditioned on p_act_lb2_model requires regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter
+}
+
+theory summary_lcdm extends flat_flrw_free_ruler_std {
+  predict cosmo.drag_horizon = r_d
+    assuming ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter
+  assume regime.template_near_fiducial, ontology.cold_dark_matter
+  predict cosmo.hubble_constant = H0
+    assuming regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter, calibration.shoes_2022_baseline
+}
+
+compare desi_in_act_dr2: p_act_lb2, desi_dr2_bao ~ summary_lcdm
+  accept chi2 <= 25
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
+
+compare planck_joint_marginals: planck_2018_h0, planck_2018_rd ~ summary_lcdm
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by consistency_graph

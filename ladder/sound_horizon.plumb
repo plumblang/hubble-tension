@@ -1,0 +1,46 @@
+-- Planck arXiv:1807.06209 Table 2 and Eisenstein–Hu astro-ph/9709112 Eq. 4.
+import ladder.early_universe
+
+def radiation_density(g, n): Dimensionless = g * (1 + 7 / 8 * (4 / 11)^(4 / 3) * n)
+
+def drag_analytic(a, k, m, r): Mpc = c / H100 * 2 / sqrt(3 * k * m) * ln((sqrt(m * (1 + k * a)) + sqrt(k * (r + m * a))) / (sqrt(m) + sqrt(k * r)))
+
+def drag_integral(a, k, m, r): Mpc = c / H100 * integral(x in range(0, a), 1 / sqrt(3 * (1 + k * x) * (r + m * x)))
+
+def rd_at_drag(z, b, m, n, T: K): Mpc = drag_analytic(1 / (1 + z), 3 * b / (4 * omega_gamma_of(T)), m, radiation_density(omega_gamma_of(T), n))
+
+def rd_integrated(z, b, m, n, T: K): Mpc = drag_integral(1 / (1 + z), 3 * b / (4 * omega_gamma_of(T)), m, radiation_density(omega_gamma_of(T), n))
+
+-- Same photon temperature, massless-neutrino convention and supplied z_d in both forms.
+def fiducial_drag(z): Mpc = rd_at_drag(z, 0.02237, 0.14237, 3.044, 2.7255 K)
+
+def drag_difference: Mpc = rd_integrated(1059.94, 0.02237, 0.14237, 3.044, 2.7255 K) - fiducial_drag(1059.94)
+
+claim closed_form_matches_integral_lower: -1e-8 Mpc < drag_difference
+  assuming regime.radiation_matter_drag
+  expect conditional_result
+  by certified_quadrature
+
+claim closed_form_matches_integral_upper: drag_difference < 1e-8 Mpc
+  assuming regime.radiation_matter_drag
+  expect conditional_result
+  by certified_quadrature
+
+theory drag_epoch_check {
+  z_d
+  predict cosmo.drag_horizon = fiducial_drag(z_d)
+    assuming regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter, regime.radiation_matter_drag
+}
+
+-- Consistency with the published CAMB ruler at fixed posterior input densities.
+compare camb_drag_epoch: planck_2018_rd ~ drag_epoch_check
+  at z_d = 1059.94
+  accept chi2 <= 1
+  expect compared
+  by gaussian_ldlt
+
+compare eh_epoch_in_camb_convention: planck_2018_rd ~ drag_epoch_check
+  at z_d = 1020.7
+  accept chi2 <= 25
+  expect conflict declared_budget_exceeded
+  by gaussian_ldlt
