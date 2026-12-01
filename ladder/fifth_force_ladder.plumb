@@ -1,0 +1,67 @@
+import std.gravity
+import ladder.same_host_differential
+import ladder.candidates.cand_screened_fifth_force
+
+claim trgb_bracket_positive: forall x in [0, 0.35], trgb_tip_bracket(x) > 0
+  expect conditional_result
+  by interval_enclosure
+
+claim equally_screened: uniform_host_contrast(0) == 0 mag
+  expect conditional_result
+  by interval_enclosure
+
+claim equal_enhancement: fifth_force_differential(0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 3.85, 3.85) == 0 mag
+  expect conditional_result
+  by exact_symbolic
+
+claim cepheid_sign: cepheid_mu_shift(0.05, 0.05, 3.85) > 0 mag
+  expect conditional_result
+  by interval_enclosure
+
+claim envelope_only: cepheid_mu_shift(0.05, 0, 0) > 0 mag
+  expect conditional_result
+  by interval_enclosure
+
+claim trgb_sign: trgb_mu_contrast(0.05, 0) < 0 mag
+  expect conditional_result
+  by interval_enclosure
+
+claim five_percent_lower: uniform_host_contrast(0.05) > -0.265576 mag
+  expect conditional_result
+  by interval_enclosure
+
+claim five_percent_upper: uniform_host_contrast(0.05) < -0.265575 mag
+  expect conditional_result
+  by interval_enclosure
+
+compare screened_local_hosts: matched_delta ~ screened_fifth_force
+  at x = 0
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+compare enhanced_local_hosts: matched_delta ~ screened_fifth_force
+  at x in [0.04, 0.2]
+  accept chi2 <= 18
+  expect conflict certified_enclosure
+  by consistency_graph
+
+-- The screened stellar model supplies no unscreened solar-system premise.
+theory screened_omega_test extends screened_fifth_force {
+  omega_BD
+  predict gravity.scalar_tensor_omega = omega_BD
+}
+
+compare weak_field_requires_bridge: cassini_gamma ~ screened_omega_test
+  at omega_BD = 40000
+  accept chi2 <= 4
+  expect blocked incompatible_conditioning
+  by gaussian_ldlt
+
+claim equal_screening_throughout: forall x in [0, 0.35], fifth_force_differential(x, x, x, x, x, x, 3.85, 3.85) == 0 mag
+  expect conditional_result
+  by exact_symbolic
+
+claim unsupported_tip_response: calibrated_tip_factor(0.36) == 0
+  expect conditional_result
+  by interval_enclosure

@@ -1,47 +1,62 @@
--- H0DN arXiv:2510.23823 Table 4, alternative fits to overlapping data.
+-- H0DN, A&A 708, A166 (2026), Table 4, alternative fits to overlapping data.
 import ladder.early_universe
+import ladder.same_host_differential
 
 assumptions StatisticalModel {
   stat.h0dn_gls "Distance network covariance weighted magnitude fit"
 }
 
--- Common observations retained even when NGC 4258, Cepheids or SNe Ia are removed.
+-- Shared flow masers for the variants retaining that sample.
 inference h0dn_shared_sample: hubble.provenance {
   derived from benchmark.h0dn_hubble_flow_masers
 }
 
--- Table 4 V00. Baseline network.
-inference h0dn_v00: cosmo.hubble_constant = 73.5 +- 0.81 km/s/Mpc {
+-- Table 4 V00. Baseline network: 183 retained covariance modes of 255; 64 parameters, 119 dof.
+def h0dn_v00_rank = 183
+
+def h0dn_v00_rows = 255
+
+def h0dn_v00_parameters = 64
+
+claim baseline_dof: h0dn_v00_rank - h0dn_v00_parameters == 119
+  expect conditional_result
+  by exact_rational
+
+claim discarded_modes: h0dn_v00_rows - h0dn_v00_rank == 72
+  expect conditional_result
+  by exact_rational
+
+inference h0dn_v00: cosmo.hubble_constant = 73.499 +- 0.809 km/s/Mpc {
   assuming stat.local_summary
-  derived from h0dn_shared_sample, lmc_deb, ngc4258_maser
+  derived from r22_ceph_host_overlap, f25_trgb_overlap, h0dn_shared_sample, lmc_deb, ngc4258_maser
   conditioned on h0dn_v00_model requires stat.h0dn_gls
 }
 
 -- Table 4 V08. Removing Cepheids also removes the LMC and MW anchors.
-inference h0dn_v08: cosmo.hubble_constant = 72.51 +- 1.3 km/s/Mpc {
+inference h0dn_v08: cosmo.hubble_constant = 72.509 +- 1.296 km/s/Mpc {
   assuming stat.local_summary
-  derived from h0dn_shared_sample, ngc4258_maser
+  derived from f25_trgb_overlap, h0dn_shared_sample, ngc4258_maser
   conditioned on h0dn_v08_model requires stat.h0dn_gls
 }
 
 -- Table 4 V12. Removing NGC 4258 also removes the TRGB and SBF paths.
-inference h0dn_v12: cosmo.hubble_constant = 73.08 +- 0.92 km/s/Mpc {
+inference h0dn_v12: cosmo.hubble_constant = 73.084 +- 0.92 km/s/Mpc {
   assuming stat.local_summary
-  derived from h0dn_shared_sample, lmc_deb
+  derived from r22_ceph_host_overlap, h0dn_shared_sample, lmc_deb
   conditioned on h0dn_v12_model requires stat.h0dn_gls
 }
 
 -- Table 4 V13. Type Ia supernovae removed.
-inference h0dn_v13: cosmo.hubble_constant = 73.43 +- 1.8 km/s/Mpc {
+inference h0dn_v13: cosmo.hubble_constant = 73.434 +- 1.795 km/s/Mpc {
   assuming stat.local_summary
-  derived from h0dn_shared_sample, lmc_deb, ngc4258_maser
+  derived from f25_trgb_overlap, h0dn_shared_sample, ngc4258_maser
   conditioned on h0dn_v13_model requires stat.h0dn_gls
 }
 
 -- Table 4 V99. All indicators; TF increases internal scatter.
-inference h0dn_v99: cosmo.hubble_constant = 73.99 +- 0.7 km/s/Mpc {
+inference h0dn_v99: cosmo.hubble_constant = 73.994 +- 0.697 km/s/Mpc {
   assuming stat.local_summary
-  derived from h0dn_shared_sample, lmc_deb, ngc4258_maser
+  derived from r22_ceph_host_overlap, f25_trgb_overlap, h0dn_shared_sample, lmc_deb, ngc4258_maser
   conditioned on h0dn_v99_model requires stat.h0dn_gls
 }
 
@@ -171,6 +186,94 @@ compare v99_desi_bbn_h0_5sigma: h0dn_v99, desi_bbn_h0 ~ h0dn_reference
   by consistency_graph
 
 compare variants_share_observations: h0dn_v00, h0dn_v12 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
+
+-- Baseline plus TF, PTE 0.000021.
+def h0dn_v06_pte = 0.000021
+
+inference h0dn_v06: cosmo.hubble_constant = 73.957 +- 0.787 km/s/Mpc {
+  assuming stat.local_summary
+  derived from r22_ceph_host_overlap, f25_trgb_overlap, h0dn_shared_sample, lmc_deb, ngc4258_maser
+  conditioned on h0dn_v06_model requires stat.h0dn_gls
+}
+
+-- All except TF, PTE 0.837.
+def h0dn_v99a_pte = 0.837
+
+inference h0dn_v99a: cosmo.hubble_constant = 73.656 +- 0.713 km/s/Mpc {
+  assuming stat.local_summary
+  derived from r22_ceph_host_overlap, f25_trgb_overlap, h0dn_shared_sample, lmc_deb, ngc4258_maser
+  conditioned on h0dn_v99a_model requires stat.h0dn_gls
+}
+
+-- MW/LMC/SMC to Cepheids to SNe Ia and FP.
+inference h0dn_o1: cosmo.hubble_constant = 73.11 +- 0.92 km/s/Mpc {
+  assuming stat.local_summary
+  derived from r22_ceph_host_overlap, lmc_deb
+  conditioned on h0dn_o1_model requires stat.h0dn_gls
+}
+
+-- NGC 4258 to TRGB to SBF, plus flow masers. Disjoint from O1.
+inference h0dn_o2: cosmo.hubble_constant = 73.434 +- 1.795 km/s/Mpc {
+  assuming stat.local_summary
+  derived from f25_trgb_overlap, h0dn_shared_sample, ngc4258_maser
+  conditioned on h0dn_o2_model requires stat.h0dn_gls
+}
+
+-- Eq. B.7 contrasts HST/R22 host_data.dat rows at release cc0a4b9f36e65470d514f254a3c5cffa463fbd94.
+-- Equation indices 17,54,6,43: N3147/N4258, N3147/LMC, M101/N4258, M101/LMC.
+-- Each geometry/MAS column depends only on the anchor, each HMS/design column only on the host.
+def h0dn_rectangle(a, b, c, d) = a - b - c + d
+
+claim null_mode_printed: h0dn_rectangle(33.173, 32.997, 29.188, 29.162) * 1 mag == 0.15 mag
+  expect conditional_result
+  by exact_rational
+
+claim null_n4258_column: h0dn_rectangle(1, 0, 1, 0) == 0
+  expect conditional_result
+  by exact_rational
+
+claim null_lmc_column: h0dn_rectangle(0, 1, 0, 1) == 0
+  expect conditional_result
+  by exact_rational
+
+claim null_n3147_column: h0dn_rectangle(1, 1, 0, 0) == 0
+  expect conditional_result
+  by exact_rational
+
+claim null_m101_column: h0dn_rectangle(0, 0, 1, 1) == 0
+  expect conditional_result
+  by exact_rational
+
+-- Planck 2018 VI abstract, rounded flat base-LCDM summary of the same posterior as std.
+inference planck_abstract_h0: cosmo.hubble_constant = 67.4 +- 0.5 km/s/Mpc {
+  assuming stat.gaussian_compressed
+  derived from planck_2018_base_lcdm_posterior
+  conditioned on base_lcdm_recombination requires regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter
+}
+
+compare orthogonal_paths: h0dn_o1, h0dn_o2 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 4
+  expect compared
+  by consistency_graph
+
+compare orthogonal_witness: h0dn_o1, h0dn_o2 ~ h0dn_reference
+  at H0 = 73.18 km/s/Mpc
+  accept chi2 <= 4
+  expect compared
+  by consistency_graph
+
+compare orthogonal_paths_vs_planck: h0dn_o1, h0dn_o2, planck_abstract_h0 ~ h0dn_reference
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare v00_v08_overlap: h0dn_v00, h0dn_v08 ~ h0dn_reference
   at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
   accept chi2 <= 25
   expect blocked unknown_dataset_dependence
