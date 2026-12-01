@@ -59,3 +59,19 @@ compare disk_distance_reused: ngc4258_maser, reid_modulus ~ geometric_anchor_poi
   accept chi2 <= 9
   expect blocked unknown_dataset_dependence
   by consistency_graph
+
+-- The field estimate alone tests the range of the std Gaia residual bound.
+theory bright_gaia_calibration {
+  zp in [-0.015, 0.015] mas
+  predict anchor.gaia_residual = zp
+    assuming calibration.gaia_edr3_zp_model
+}
+
+compare gaia_field_within_std_bound: gaia_bright_residual ~ bright_gaia_calibration
+  accept chi2 <= 1
+  expect compared
+  by consistency_graph
+
+claim gaia_reference_parallax: parallax_from_mu(10 mag) == 1 mas
+  expect conditional_result
+  by exact_rational
