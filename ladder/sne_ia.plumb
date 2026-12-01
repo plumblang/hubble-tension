@@ -45,11 +45,11 @@ inference pantheon_ladder_mb: sn.m_b_pantheon_plus {
   value shoes_2022_mb0
 }
 
--- arXiv:2610.23657 abstract. Inverse ladder assumes a standard ruler.
+-- arXiv:2610.23657v2 Table 2(A), DES-only flat LCDM, ruler 147.05 +- 0.30 Mpc.
 inference dovekie_inverse_mb: sn.m_b_des_dovekie = -19.377 +- 0.012 mag {
   assuming stat.gaussian_compressed
-  derived from dovekie_shape_sample, desi_dr2_bao
-  conditioned on dovekie_inverse_mb_model requires ontology.standard_bbn_recombination
+  derived from dovekie_shape_sample, desi_dr2_bao, benchmark.dovekie_standard_ruler
+  conditioned on dovekie_inverse_mb_model requires ontology.standard_bbn_recombination, regime.flat_lcdm_background
 }
 
 rule transfer_to_dovekie: (sn.m_b_pantheon_plus, sn.xcal_offset) -> sn.m_b_des_dovekie
