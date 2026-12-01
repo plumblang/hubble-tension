@@ -1,0 +1,39 @@
+-- R22 arXiv:2112.04510 Table 5 Fit 1 and reddening Fits 16–22.
+import ladder.cepheids_and_trgb
+import ladder.h0dn_network
+
+-- Sensitivity experiment: keep Fit 1 noise fixed; reflect the largest published
+-- upward shift (73.85 - 73.04) symmetrically. This is one model-choice box.
+inference r22_reddening_box: cosmo.hubble_constant {
+  value shoes_2022_h0
+  bounded reddening_choice: abs(delta) <= 0.81 km/s/Mpc along 1
+}
+
+theory box_rate {
+  H0 in [60, 80] km/s/Mpc
+  predict cosmo.hubble_constant = H0
+    assuming regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter, calibration.shoes_2022_baseline, calibration.sn_standardization, regime.low_z_cosmography, calibration.cchp_trgb
+}
+
+compare r22_cmb_through_reddening_box: r22_reddening_box, cmb_spa ~ box_rate
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare shoes_cchp_overlap: shoes_jwst, cchp_trgb ~ box_rate
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
+
+-- Same local point under every assignment of both CCHP systematic coordinates.
+compare cchp_at_central_rate: cchp_trgb ~ box_rate
+  at H0 = 70.39 km/s/Mpc
+  accept chi2 <= 9
+  expect compared
+  by bounded_gaussian
+
+-- Even the hypothetical independent-summary calculation does not give the proposed
+-- universal three-sigma acceptance. Put CCHP at the far vertex of its two bounds.
+claim cchp_far_corner_exceeds_naive_budget: (73.49 - (70.39 - 1.33 - 0.7))^2 > 9 * (0.93^2 + 1.22^2)
+  expect conditional_result
+  by exact_rational
