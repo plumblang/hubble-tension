@@ -1,10 +1,16 @@
 # Plumb Receipt: `ladder/candidates/cand_timescape.plumb`
 
-- Attempt: `attempt-2dc19f92975c`
+- Attempt: `attempt-80c025bbec54bb105023178a86b3ed7e16817631d4d9b66ef4fdf034e76419d2`
 - Target: `ladder/candidates/cand_timescape.plumb`
-- IR SHA-256: `2dc19f92975cefd5d4243c3e8d0184bc5404fdd1b917f49f6477f79c9560195c`
-- Inputs SHA-256: `dd39a17d89d52658fc73fa706ba4c88ecbf93b56874c9ee5da5937c4a8b6f9cf`
-- Body SHA-256: `e9cdba677f3f2aceeaa5db21853ca2a0c95d75b0d628fe4c4c43e19dfca8f5d8`
+- IR SHA-256: `f53a8ec5da217bd31ba6bb5ee5e837d72a0421c7c75986fc5ef5f88950cbb280`
+- Inputs SHA-256: `a5f019280f37b08e39c4042ae32bd249ebc94e08ae8b6d0ecd4e4c72c677bace`
+- Body SHA-256: `81be06a40be1bf40193af1e978b589ba3865a1e7049ee99d6502be7042ec226f`
+
+## Audit Summary
+
+- Status: `uncovered`
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=1, numeric_literals=0, dropped_assumptions=0, candidate_assumptions=1, price=1
 
 ## Coverage
 

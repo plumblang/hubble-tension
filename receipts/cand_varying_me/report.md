@@ -1,10 +1,16 @@
 # Plumb Receipt: `ladder/candidates/cand_varying_me.plumb`
 
-- Attempt: `attempt-1b2098c2e5d4`
+- Attempt: `attempt-9f1b69974ed73d6b21e13a03641066e525919e8e7fa6a1463fdf90e4bbfd6852`
 - Target: `ladder/candidates/cand_varying_me.plumb`
 - IR SHA-256: `1b2098c2e5d4f4b9dcb5c33de197f06fcdcd5749cc9d77fdb8f2552051dcd716`
-- Inputs SHA-256: `212d072b12e07c9c6790a7ca334a774632f02f8161e97e555a8fa343c311f091`
-- Body SHA-256: `0ac8e09d1a65c9f547e866ca95ea1e2fe3656e90105d6fc0078a8222f8e0c6c2`
+- Inputs SHA-256: `9dc35a0e5236d8dc3eaf005ae26d975a7403e7fcbd8806dcd901e6984aea9440`
+- Body SHA-256: `2370f535531f9276ab300c892691892657c1bd0174b96b452402d347ad139c99`
+
+## Audit Summary
+
+- Status: `uncovered`
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=0, numeric_literals=5, dropped_assumptions=0, candidate_assumptions=0, price=5
 
 ## Coverage
 
@@ -19,4 +25,4 @@
 
   - high_ell                         UNASSESSED(NoCatalogueEntry): Model-specific temperature and polarization damping-tail likelihood  [assumptions=0, ontology=0]
   - hubble.early_response::full_early BLOCKED(IncompatibleConditioning): `early_cmb_gaussian` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=31, ontology=2]
-  - hubble.early_response::geometry  COMPARED(chi2.hi=484148723287818081402626148098304588000955191290497769101/40013931074641035180305745605489064899162357651275251712 dimensionless (~12.099504))  [assumptions=22, ontology=1]
+  - hubble.early_response::geometry  COMPARED(chi2.hi=121036404607872652989380529825856170201291847247711149021/10003482768660258795076436401372266224790589412818812928 dimensionless (~12.099427))  [assumptions=22, ontology=1]

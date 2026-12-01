@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/anchors.plumb`
 
-- Attempt: `attempt-3d11fcbef5a3`
+- Attempt: `attempt-52821a10819c66cb3fc97553233a810b0d81dd87a966fbebc8859d63975749d2`
 - Target: `ladder/anchors.plumb`
 - IR SHA-256: `3d11fcbef5a3492ca486ab74ff0e059484619e5db0fc25365b31e0050ac670c2`
-- Inputs SHA-256: `7c29645a04c1d5b3913ee56a24581403d9b1cc45ae2d18bb7b168e07de8b6940`
-- Body SHA-256: `d6d1226b232cb4d5d3b85f7a1586642c8051416886a648108cf9790ecfdadcae`
+- Inputs SHA-256: `17ad10973c4b84a74e25d2de15a632fb84757b6ae86707cab4db54c3427775cd`
+- Body SHA-256: `2a4a7cdef8eb8c59ce85ecb55e6bbf60dc4b4f588ec257eab46b8ed43db5bd9b`
 
 ## Coverage
 
@@ -24,4 +24,4 @@
   - disk_modulus_distance_upper      CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
   - gaia_field_within_std_bound      COMPARED(chi2=0 dimensionless)  [assumptions=3, ontology=0]
   - gaia_reference_parallax          CONDITIONAL(ReviewedAnalytic): the exact rational comparisons hold on the declared inputs  [assumptions=0, ontology=0]
-  - shifted_disk_modulus             CONFLICT(DeclaredBudgetExceeded): chi2 = 23409/1024 lies outside the declared acceptance budget  [assumptions=3, ontology=0]
+  - shifted_disk_modulus             CONFLICT(DeclaredBudgetExceeded): chi2 = 23409/1024 lies outside the declared acceptance budget  [assumptions=4, ontology=0]

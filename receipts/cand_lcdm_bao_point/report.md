@@ -1,10 +1,16 @@
 # Plumb Receipt: `ladder/candidates/cand_lcdm_bao_point.plumb`
 
-- Attempt: `attempt-d376202f3c24`
+- Attempt: `attempt-41703b0843a969ec9bcff8dad05801c272c67f121368b6d3445db8e1cd8f887f`
 - Target: `ladder/candidates/cand_lcdm_bao_point.plumb`
-- IR SHA-256: `d376202f3c245631419eb1e208ffaf6eac700eb50c87813383e1d2aad9e6628a`
-- Inputs SHA-256: `1bd79b8425ef6b47f4253dbeff3e0d929ed7ffe93228525be1c39a9f312ddb57`
-- Body SHA-256: `84994b362ec0da0f738af3a4e706c3a2e6b2231a8653c47bfb318263c73d142b`
+- IR SHA-256: `3c3c77894e29df33e652adb784716d54f0e802e8952dfc6227eca5f5cf77d4b6`
+- Inputs SHA-256: `24acc812ee9275bb8aa5b63a1dfeddc0c3e19da8a025252da0933d7f8a6bbced`
+- Body SHA-256: `fb838b33def65fb8253e7262f0dbd44dda534eea0a93c0ca491de1c28ad38f93`
+
+## Audit Summary
+
+- Status: `uncovered`
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=0, numeric_literals=5, dropped_assumptions=0, candidate_assumptions=2, price=5
 
 ## Coverage
 

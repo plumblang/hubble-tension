@@ -1,10 +1,16 @@
 # Plumb Receipt: `ladder/candidates/cand_screened_fifth_force.plumb`
 
-- Attempt: `attempt-1b9f9197272a`
+- Attempt: `attempt-a8b000aab0f9346e56c8170950ccc4a341dfe7e388fc5c6943b3e19f42120823`
 - Target: `ladder/candidates/cand_screened_fifth_force.plumb`
 - IR SHA-256: `1b9f9197272a911fcea2c1efabff7e14934ddde4be18aebf5c851002fae91225`
-- Inputs SHA-256: `f2661a1d43db829d4d5cbe15625c444cad93e19604cc5055f0d54d17fa6ed7d3`
-- Body SHA-256: `74c54e8627ebba750f9c1db8bf1ed8e23a1fc139fb83f3d12d00bffc5ce76a56`
+- Inputs SHA-256: `ffa0506cffd1795761efe4ab6a6d8d8da6d88bd25d8cc36c57ca51428d62b5e0`
+- Body SHA-256: `7e9a92730bb108270adc57cb42b207a36e20d41205bf85bc31eb573a1aa2937d`
+
+## Audit Summary
+
+- Status: `not_contradicted`
+- Next Action: `hold_for_promotion`
+- Complexity: free_parameters=1, numeric_literals=8, dropped_assumptions=0, candidate_assumptions=3, price=9
 
 ## Coverage
 

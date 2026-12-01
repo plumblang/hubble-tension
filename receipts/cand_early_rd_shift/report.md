@@ -1,10 +1,17 @@
 # Plumb Receipt: `ladder/candidates/cand_early_rd_shift.plumb`
 
-- Attempt: `attempt-eabe88d321a8`
+- Attempt: `attempt-7b7960ade7971236c72a5b64630d9fa058621bd51cc1fc17bb1df01dbd854e9f`
 - Target: `ladder/candidates/cand_early_rd_shift.plumb`
-- IR SHA-256: `eabe88d321a879e8884fdd6ce8aaff76684d53270a99a506cc74d2697e45ce6b`
-- Inputs SHA-256: `3f351300aaa9992f1e8c63f6068381b2fff17aad40479468baba0729c5f6e6e5`
-- Body SHA-256: `5d0b94fef489dfbafdf74e280488658caf4bc72b9c78edf60e0c1802ffe4b44e`
+- IR SHA-256: `3fec19a3aba7aae3081babebdba0a25c415a573c1e91d5038c1297124c23208c`
+- Inputs SHA-256: `98593afc1b72c48d680831776ff1d64489c46190fa6d7cf4502c0ca5ddd1562a`
+- Body SHA-256: `04772b7b322a46703aae9b1bdb100a0d77133e14c39cf5dd8a0d9e9a9d2b5d5b`
+
+## Audit Summary
+
+- Status: `uncovered`
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=4, numeric_literals=5, dropped_assumptions=0, candidate_assumptions=4, price=9
+- Unused Parameters: Omega_m, r_d
 
 ## Coverage
 

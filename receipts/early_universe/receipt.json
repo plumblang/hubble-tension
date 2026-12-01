@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-d55e3987c35c",
-    "timestamp_utc": "unix:1796160485",
+    "attempt_id": "attempt-e80b53c324272159610cea8c060ca277fbda6d0c30af36e94f0e976b1bedf04b",
+    "timestamp_utc": "unix:1796163762",
     "plumb_version": "0.0.0",
     "target": "ladder/early_universe.plumb",
-    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
-    "inputs_sha256": "64fd3a8bc544a1b584eee0c351930614a0eee04fbe23b27c65dd11c4d3f40dbf",
+    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
+    "inputs_sha256": "7d90faa653939ab9ca651955111098c3d993051d6acb9b1e0dee814e91331689",
     "ir_sha256": "d55e3987c35c056fea967e8fabc2e729cd7135cb552586c2816b025c62a8761f",
-    "body_sha256": "27c395d6c2545de870a6e17b7ea2291589d476952487b8dbf3b2357edcba2722",
+    "body_sha256": "ce9ca4fb8be4225ae49ce81e75829655ec314f9a243ee782626620c93e1ba526",
     "execution": {
       "state": "completed"
     }
@@ -132,7 +132,12 @@
           "p_act_lb.noise",
           "desi_dr2_overlap_tagged.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "overlap.class": "SharedLineage",
+          "overlap.count": "1",
+          "overlap.first": "desi_dr1_dr2_shared_tracers_sample"
+        }
       },
       "desi_in_act_dr2": {
         "obligation_id": "desi_in_act_dr2",
@@ -203,7 +208,12 @@
           "p_act_lb2.noise",
           "desi_dr2_bao.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "overlap.class": "Duplicate",
+          "overlap.count": "1",
+          "overlap.first": "dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05#value"
+        }
       },
       "inverse_ladder_at_eq19": {
         "obligation_id": "inverse_ladder_at_eq19",
@@ -295,6 +305,12 @@
         },
         "assumptions": {
           "assumptions": {
+            "inverse_ladder_at_local_rate::fixed.h_reduced": {
+              "id": "inverse_ladder_at_local_rate::fixed.h_reduced",
+              "kind": "mathematical_premise",
+              "statement": "h_reduced = 0.7317",
+              "introduced_by": "inverse_ladder_at_local_rate"
+            },
             "ontology.cold_dark_matter": {
               "id": "ontology.cold_dark_matter",
               "kind": "physical_ontology",
@@ -352,7 +368,7 @@
         "disposition": {
           "disposition": "blocked",
           "reason": "unknown_dataset_dependence",
-          "detail": "`planck_2018_h0` and `planck_2018_rd` both read the shared lineage origin `planck_2018_base_lcdm_posterior`, so the joint comparison would count it twice"
+          "detail": "`planck_2018_h0` and `planck_2018_rd` both read the shared lineage origin `planck_2018_base_lcdm_posterior`, the shared lineage origin `planck_2018_cmb_likelihood`, so the joint comparison would count it twice"
         },
         "assumptions": {
           "assumptions": {
@@ -410,7 +426,12 @@
           "planck_2018_h0.noise",
           "planck_2018_rd.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "overlap.class": "SharedLineage",
+          "overlap.count": "2",
+          "overlap.first": "std.cosmology.cmb_bao.planck_2018_base_lcdm_posterior, std.cosmology.cmb_bao.planck_2018_cmb_likelihood"
+        }
       }
     },
     "expectations": {

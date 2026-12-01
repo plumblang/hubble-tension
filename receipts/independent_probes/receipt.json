@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-9896f3eaaa9b",
-    "timestamp_utc": "unix:1796160485",
+    "attempt_id": "attempt-db3b61026e1fd892281511100de1d77debc951bc935b94c0d17269ff3292bb41",
+    "timestamp_utc": "unix:1796163774",
     "plumb_version": "0.0.0",
     "target": "ladder/independent_probes.plumb",
-    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
-    "inputs_sha256": "cea060225cb747ddc1394b4212481ac5449da38b73735206e7aef010c1e36b32",
+    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
+    "inputs_sha256": "26cbc60f3c2343f417b85e1bfb0fab5164ef28e3e3aae6b105463a91d56892e5",
     "ir_sha256": "9896f3eaaa9b6b64e5d4778fb002c9b2cb25188286771b9ea562ae3616fb7f01",
-    "body_sha256": "be39dbd08e5b749f82f241dd2f9ab2555043e2240b739d87db1e5e5a593b422e",
+    "body_sha256": "30a1c4e8e5029ebb204d413e5c6917081b6bb57d460dccca3f21eee8fbc8cbe9",
     "execution": {
       "state": "completed"
     }
@@ -162,7 +162,7 @@
         "disposition": {
           "disposition": "blocked",
           "reason": "unknown_dataset_dependence",
-          "detail": "`frb_with_desi_bbn_prior` and `desi_bbn_h0` both read the shared lineage origin `desi_bbn_prior`, so the joint comparison would count it twice"
+          "detail": "`frb_with_desi_bbn_prior` and `desi_bbn_h0` both read the opaque lineage tag `benchmark.desi_bbn_abundances`, the shared lineage origin `desi_bbn_prior`, so the joint comparison would count it twice"
         },
         "assumptions": {
           "assumptions": {
@@ -221,8 +221,11 @@
         ],
         "checker_id": "consistency_graph",
         "measures": {
-          "at.H0.fixed": "[2066035336255469780992/910731274236068821877984685285886171875, 16528282690043758247936/7285850193888550575023868015546834140625]",
-          "at.H0.unit": "SI"
+          "at.H0.fixed": "70",
+          "at.H0.unit": "km/s/Mpc",
+          "overlap.class": "SharedLineage",
+          "overlap.count": "2",
+          "overlap.first": "benchmark.desi_bbn_abundances, ladder.early_universe.desi_bbn_prior"
         }
       },
       "frb_reuses_planck": {
@@ -301,8 +304,11 @@
         ],
         "checker_id": "consistency_graph",
         "measures": {
-          "at.H0.fixed": "[2066035336255469780992/910731274236068821877984685285886171875, 16528282690043758247936/7285850193888550575023868015546834140625]",
-          "at.H0.unit": "SI"
+          "at.H0.fixed": "70",
+          "at.H0.unit": "km/s/Mpc",
+          "overlap.class": "SharedLineage",
+          "overlap.count": "1",
+          "overlap.first": "std.cosmology.cmb_bao.planck_2018_cmb_likelihood"
         }
       },
       "lens_des_shape_reused": {
@@ -361,7 +367,12 @@
         "active_biases": [
           "dovekie_inverse_mb.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "overlap.class": "SharedLineage",
+          "overlap.count": "1",
+          "overlap.first": "ladder.shared.dovekie_shape_sample"
+        }
       },
       "lens_pantheon_shape_reused": {
         "obligation_id": "lens_pantheon_shape_reused",
@@ -447,7 +458,12 @@
           }
         },
         "active_biases": [],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "overlap.class": "SharedLineage",
+          "overlap.count": "1",
+          "overlap.first": "ladder.shared.pantheon_shape_sample"
+        }
       },
       "maser_sbf_share_anchor": {
         "obligation_id": "maser_sbf_share_anchor",
@@ -516,8 +532,11 @@
         ],
         "checker_id": "consistency_graph",
         "measures": {
-          "at.H0.fixed": "[6050532056176732930048/2529809095100191171883290792460794921875, 48404256449413863440384/20238472760801529375066300043185650390625]",
-          "at.H0.unit": "SI"
+          "at.H0.fixed": "369/5",
+          "at.H0.unit": "km/s/Mpc",
+          "overlap.class": "Duplicate",
+          "overlap.count": "1",
+          "overlap.first": "std.astronomy.parallax.ngc4258_maser"
         }
       },
       "mass_sheet_hubble_scaling": {

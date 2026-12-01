@@ -1,0 +1,718 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-f20fd8942e8cf5a5f11bef47ca9419fc72c1af9313e43b66a7c506eeecc6ecbc",
+    "timestamp_utc": "unix:1796163709",
+    "plumb_version": "0.0.0",
+    "target": "ladder/dovekie_claim4.plumb",
+    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
+    "inputs_sha256": "6fc76d1102d79b1b10d883e3f06a60ef4b9eaf0e2040b13c01d5f611d5c8c580",
+    "ir_sha256": "05b478cbd5ff5429264e6c7f231b57974748205b9db2f948018254fe624761fe",
+    "body_sha256": "dceaa399c557eb0b3410aad7329184bdea5f79aa8467c593c3c52fe93e82c617",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "05b478cbd5ff5429264e6c7f231b57974748205b9db2f948018254fe624761fe",
+    "coverage": {
+      "total_obligations": 9,
+      "counts": {
+        "blocked": 2,
+        "compared": 5,
+        "conflict": 1,
+        "unassessed": 1
+      },
+      "first_blocked": "dovekie_requires_calibration"
+    },
+    "findings": {
+      "cpl_cmb_damping": {
+        "obligation_id": "cpl_cmb_damping",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "unassessed",
+          "reason": "no_catalogue_entry"
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "measures": {
+          "phenomenon": "Full CMB damping tail with a versioned Boltzmann backend"
+        }
+      },
+      "dovekie_cpl_common_pass": {
+        "obligation_id": "dovekie_cpl_common_pass",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "aa782e7fc543ced5b0691bed639660d2e8bd5cbfa41cf3db468e3c3b25742269;dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05",
+              "prediction_sha256": "bridge:dovekie_lcdm_common.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b;9c96b525fcfae85ff10d99adfdf6a42b79025d0701d5eae34542bba9a081efdf",
+              "axis_sha256": "6a7177f839f61e424010fb397c85ded6000e6e87b11e4c881a3318c753953349;1ffde35b63c1677972c985041f72eee0e0df4bb179566f7fb78b1a696663d13d",
+              "value": "[273047541574922773517/9223372036854775808, 546095083150080855101/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "dovekie_split_sn"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_split_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_split_sn.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "dovekie_lcdm_common.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+        "measures": {
+          "at.H0.fixed": "675813/10000",
+          "at.H0.unit": "km/s/Mpc",
+          "at.M_des.fixed": "-653/12500",
+          "at.M_des.unit": "mag",
+          "at.Omega_m.fixed": "31487/100000",
+          "at.Omega_m.unit": "Dimensionless",
+          "at.r_d.fixed": "14709/100",
+          "at.r_d.unit": "Mpc",
+          "at.w0.fixed": "-8383/10000",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.fixed": "-5669/10000",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "546095083150080855101/18446744073709551616",
+          "chi2.lo": "273047541574922773517/9223372036854775808",
+          "witness.H0": "675813/10000",
+          "witness.H0.unit": "km/s/Mpc",
+          "witness.M_des": "-653/12500",
+          "witness.M_des.unit": "mag",
+          "witness.Omega_m": "31487/100000",
+          "witness.Omega_m.unit": "Dimensionless",
+          "witness.r_d": "14709/100",
+          "witness.r_d.unit": "Mpc",
+          "witness.w0": "-8383/10000",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "-5669/10000",
+          "witness.wa.unit": "Dimensionless"
+        }
+      },
+      "dovekie_cpl_free_legacy_pass": {
+        "obligation_id": "dovekie_cpl_free_legacy_pass",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "aa782e7fc543ced5b0691bed639660d2e8bd5cbfa41cf3db468e3c3b25742269;dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05",
+              "prediction_sha256": "bridge:dovekie_cpl_free_legacy.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b;9c96b525fcfae85ff10d99adfdf6a42b79025d0701d5eae34542bba9a081efdf",
+              "axis_sha256": "6a7177f839f61e424010fb397c85ded6000e6e87b11e4c881a3318c753953349;1ffde35b63c1677972c985041f72eee0e0df4bb179566f7fb78b1a696663d13d",
+              "value": "[129846149235852211699/4611686018427387904, 129846149235892287193/4611686018427387904]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "dovekie_split_sn"
+            },
+            "calibration.najera_split": {
+              "id": "calibration.najera_split",
+              "kind": "calibration_and_instrument",
+              "statement": "Najera v2 Eq. 19 DES versus legacy selection and sign convention",
+              "introduced_by": "dovekie_cpl_free_legacy.dovekie_sn"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_split_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_split_sn.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "dovekie_cpl_free_legacy.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+        "measures": {
+          "at.H0.fixed": "137393/2000",
+          "at.H0.unit": "km/s/Mpc",
+          "at.M_des.fixed": "-5167/100000",
+          "at.M_des.unit": "mag",
+          "at.Omega_m.fixed": "1841/6250",
+          "at.Omega_m.unit": "Dimensionless",
+          "at.delta_M_legacy.fixed": "3149/100000",
+          "at.delta_M_legacy.unit": "mag",
+          "at.r_d.fixed": "14709/100",
+          "at.r_d.unit": "Mpc",
+          "at.w0.fixed": "-9761/10000",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.fixed": "293/5000",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "129846149235892287193/4611686018427387904",
+          "chi2.lo": "129846149235852211699/4611686018427387904",
+          "witness.H0": "137393/2000",
+          "witness.H0.unit": "km/s/Mpc",
+          "witness.M_des": "-5167/100000",
+          "witness.M_des.unit": "mag",
+          "witness.Omega_m": "1841/6250",
+          "witness.Omega_m.unit": "Dimensionless",
+          "witness.delta_M_legacy": "3149/100000",
+          "witness.delta_M_legacy.unit": "mag",
+          "witness.r_d": "14709/100",
+          "witness.r_d.unit": "Mpc",
+          "witness.w0": "-9761/10000",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "293/5000",
+          "witness.wa.unit": "Dimensionless"
+        }
+      },
+      "dovekie_des_only_schur_pass": {
+        "obligation_id": "dovekie_des_only_schur_pass",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "aa782e7fc543ced5b0691bed639660d2e8bd5cbfa41cf3db468e3c3b25742269;dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05",
+              "prediction_sha256": "bridge:dovekie_lcdm_common.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b;9c96b525fcfae85ff10d99adfdf6a42b79025d0701d5eae34542bba9a081efdf",
+              "axis_sha256": "6a7177f839f61e424010fb397c85ded6000e6e87b11e4c881a3318c753953349;1ffde35b63c1677972c985041f72eee0e0df4bb179566f7fb78b1a696663d13d",
+              "value": "[457209910021642275099/18446744073709551616, 457209910021795762619/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "dovekie_des_only"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_des_only"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_des_only.noise",
+          "dovekie_des_only.select",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "dovekie_lcdm_common.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+        "measures": {
+          "at.H0.fixed": "6901/100",
+          "at.H0.unit": "km/s/Mpc",
+          "at.M_des.fixed": "-99/2000",
+          "at.M_des.unit": "mag",
+          "at.Omega_m.fixed": "29783/100000",
+          "at.Omega_m.unit": "Dimensionless",
+          "at.r_d.fixed": "14709/100",
+          "at.r_d.unit": "Mpc",
+          "at.w0.fixed": "-1",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.fixed": "0",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "457209910021795762619/18446744073709551616",
+          "chi2.lo": "457209910021642275099/18446744073709551616",
+          "dovekie_des_only.n_selected": "16",
+          "witness.H0": "6901/100",
+          "witness.H0.unit": "km/s/Mpc",
+          "witness.M_des": "-99/2000",
+          "witness.M_des.unit": "mag",
+          "witness.Omega_m": "29783/100000",
+          "witness.Omega_m.unit": "Dimensionless",
+          "witness.r_d": "14709/100",
+          "witness.r_d.unit": "Mpc",
+          "witness.w0": "-1",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "0",
+          "witness.wa.unit": "Dimensionless"
+        }
+      },
+      "dovekie_lcdm_common_point": {
+        "obligation_id": "dovekie_lcdm_common_point",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "aa782e7fc543ced5b0691bed639660d2e8bd5cbfa41cf3db468e3c3b25742269;dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05",
+              "prediction_sha256": "bridge:dovekie_lcdm_common.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b;9c96b525fcfae85ff10d99adfdf6a42b79025d0701d5eae34542bba9a081efdf",
+              "axis_sha256": "6a7177f839f61e424010fb397c85ded6000e6e87b11e4c881a3318c753953349;1ffde35b63c1677972c985041f72eee0e0df4bb179566f7fb78b1a696663d13d",
+              "value": "[683535435712496584191/18446744073709551616, 21360482366024934837/576460752303423488]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "dovekie_split_sn"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_split_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_split_sn.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "dovekie_lcdm_common.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+        "measures": {
+          "at.H0.fixed": "42861/625",
+          "at.H0.unit": "km/s/Mpc",
+          "at.M_des.fixed": "-2611/50000",
+          "at.M_des.unit": "mag",
+          "at.Omega_m.fixed": "15303/50000",
+          "at.Omega_m.unit": "Dimensionless",
+          "at.r_d.fixed": "14709/100",
+          "at.r_d.unit": "Mpc",
+          "at.w0.fixed": "-1",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.fixed": "0",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "21360482366024934837/576460752303423488",
+          "chi2.lo": "683535435712496584191/18446744073709551616",
+          "witness.H0": "42861/625",
+          "witness.H0.unit": "km/s/Mpc",
+          "witness.M_des": "-2611/50000",
+          "witness.M_des.unit": "mag",
+          "witness.Omega_m": "15303/50000",
+          "witness.Omega_m.unit": "Dimensionless",
+          "witness.r_d": "14709/100",
+          "witness.r_d.unit": "Mpc",
+          "witness.w0": "-1",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "0",
+          "witness.wa.unit": "Dimensionless"
+        }
+      },
+      "dovekie_lcdm_common_tight_conflict": {
+        "obligation_id": "dovekie_lcdm_common_tight_conflict",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "a certified block lower bound exceeds its budget throughout the parameter domain"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "dovekie_split_sn"
+            },
+            "dovekie_lcdm_common_tight_conflict::fixed.H0": {
+              "id": "dovekie_lcdm_common_tight_conflict::fixed.H0",
+              "kind": "mathematical_premise",
+              "statement": "H0 = 68.5776 km/s/Mpc",
+              "introduced_by": "dovekie_lcdm_common_tight_conflict"
+            },
+            "dovekie_lcdm_common_tight_conflict::fixed.M_des": {
+              "id": "dovekie_lcdm_common_tight_conflict::fixed.M_des",
+              "kind": "mathematical_premise",
+              "statement": "M_des = -0.05222 mag",
+              "introduced_by": "dovekie_lcdm_common_tight_conflict"
+            },
+            "dovekie_lcdm_common_tight_conflict::fixed.Omega_m": {
+              "id": "dovekie_lcdm_common_tight_conflict::fixed.Omega_m",
+              "kind": "mathematical_premise",
+              "statement": "Omega_m = 0.30606",
+              "introduced_by": "dovekie_lcdm_common_tight_conflict"
+            },
+            "dovekie_lcdm_common_tight_conflict::fixed.r_d": {
+              "id": "dovekie_lcdm_common_tight_conflict::fixed.r_d",
+              "kind": "mathematical_premise",
+              "statement": "r_d = 147.09 Mpc",
+              "introduced_by": "dovekie_lcdm_common_tight_conflict"
+            },
+            "dovekie_lcdm_common_tight_conflict::fixed.w0": {
+              "id": "dovekie_lcdm_common_tight_conflict::fixed.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 = -1",
+              "introduced_by": "dovekie_lcdm_common_tight_conflict"
+            },
+            "dovekie_lcdm_common_tight_conflict::fixed.wa": {
+              "id": "dovekie_lcdm_common_tight_conflict::fixed.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa = 0",
+              "introduced_by": "dovekie_lcdm_common_tight_conflict"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_split_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_split_sn.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "dovekie_lcdm_common.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+        "measures": {
+          "at.H0.fixed": "42861/625",
+          "at.H0.unit": "km/s/Mpc",
+          "at.M_des.fixed": "-2611/50000",
+          "at.M_des.unit": "mag",
+          "at.Omega_m.fixed": "15303/50000",
+          "at.Omega_m.unit": "Dimensionless",
+          "at.r_d.fixed": "14709/100",
+          "at.r_d.unit": "Mpc",
+          "at.w0.fixed": "-1",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.fixed": "0",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "21360482366024934837/576460752303423488",
+          "chi2.lo": "683535435712496584191/18446744073709551616"
+        }
+      },
+      "dovekie_lcdm_free_legacy_pass": {
+        "obligation_id": "dovekie_lcdm_free_legacy_pass",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "aa782e7fc543ced5b0691bed639660d2e8bd5cbfa41cf3db468e3c3b25742269;dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05",
+              "prediction_sha256": "bridge:dovekie_lcdm_free_legacy.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b;9c96b525fcfae85ff10d99adfdf6a42b79025d0701d5eae34542bba9a081efdf",
+              "axis_sha256": "6a7177f839f61e424010fb397c85ded6000e6e87b11e4c881a3318c753953349;1ffde35b63c1677972c985041f72eee0e0df4bb179566f7fb78b1a696663d13d",
+              "value": "[526920944744735869833/18446744073709551616, 65865118093116292467/2305843009213693952]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "dovekie_split_sn"
+            },
+            "calibration.najera_split": {
+              "id": "calibration.najera_split",
+              "kind": "calibration_and_instrument",
+              "statement": "Najera v2 Eq. 19 DES versus legacy selection and sign convention",
+              "introduced_by": "dovekie_lcdm_free_legacy.dovekie_sn"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_split_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_split_sn.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "dovekie_lcdm_free_legacy.dovekie_sn,dovekie_lcdm_common.dovekie_bao",
+        "measures": {
+          "at.H0.fixed": "27603/400",
+          "at.H0.unit": "km/s/Mpc",
+          "at.M_des.fixed": "-99/2000",
+          "at.M_des.unit": "mag",
+          "at.Omega_m.fixed": "29793/100000",
+          "at.Omega_m.unit": "Dimensionless",
+          "at.delta_M_legacy.fixed": "3743/100000",
+          "at.delta_M_legacy.unit": "mag",
+          "at.r_d.fixed": "14709/100",
+          "at.r_d.unit": "Mpc",
+          "at.w0.fixed": "-1",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.fixed": "0",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "65865118093116292467/2305843009213693952",
+          "chi2.lo": "526920944744735869833/18446744073709551616",
+          "witness.H0": "27603/400",
+          "witness.H0.unit": "km/s/Mpc",
+          "witness.M_des": "-99/2000",
+          "witness.M_des.unit": "mag",
+          "witness.Omega_m": "29793/100000",
+          "witness.Omega_m.unit": "Dimensionless",
+          "witness.delta_M_legacy": "3743/100000",
+          "witness.delta_M_legacy.unit": "mag",
+          "witness.r_d": "14709/100",
+          "witness.r_d.unit": "Mpc",
+          "witness.w0": "-1",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "0",
+          "witness.wa.unit": "Dimensionless"
+        }
+      },
+      "dovekie_requires_calibration": {
+        "obligation_id": "dovekie_requires_calibration",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.dovekie_split",
+          "detail": "`dovekie_split_sn` is conditioned on `dovekie_22bin_compression` requiring `calibration.dovekie_split`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "dovekie_split_sn"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_split_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_split_sn.noise"
+        ],
+        "checker_id": "gaussian_ldlt"
+      },
+      "dovekie_split_des_overlap": {
+        "obligation_id": "dovekie_split_des_overlap",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`dovekie_split_sn` and `dovekie_des_only` both read `dovekie_split_values[\"value\"]`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "dovekie_split_sn"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dovekie_lcdm_common"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_split_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_split_sn.noise",
+          "dovekie_des_only.noise",
+          "dovekie_des_only.select"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.H0.fixed": "6901/100",
+          "at.H0.unit": "km/s/Mpc",
+          "at.M_des.fixed": "-99/2000",
+          "at.M_des.unit": "mag",
+          "at.Omega_m.fixed": "29783/100000",
+          "at.Omega_m.unit": "Dimensionless",
+          "at.r_d.fixed": "14709/100",
+          "at.r_d.unit": "Mpc",
+          "at.w0.fixed": "-1",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.fixed": "0",
+          "at.wa.unit": "Dimensionless",
+          "overlap.class": "Duplicate",
+          "overlap.count": "1",
+          "overlap.first": "aa782e7fc543ced5b0691bed639660d2e8bd5cbfa41cf3db468e3c3b25742269#value"
+        }
+      }
+    },
+    "expectations": {
+      "dovekie_cpl_common_pass": true,
+      "dovekie_cpl_free_legacy_pass": true,
+      "dovekie_des_only_schur_pass": true,
+      "dovekie_lcdm_common_point": true,
+      "dovekie_lcdm_common_tight_conflict": true,
+      "dovekie_lcdm_free_legacy_pass": true,
+      "dovekie_requires_calibration": true,
+      "dovekie_split_des_overlap": true
+    },
+    "emitted_artifacts": {}
+  }
+}

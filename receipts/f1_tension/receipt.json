@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-968e871e10b0",
-    "timestamp_utc": "unix:1796160487",
+    "attempt_id": "attempt-48084dc6062d18e68fb229f5605d98a626b951fdecd3f8ed069ecba1cef88a43",
+    "timestamp_utc": "unix:1796163766",
     "plumb_version": "0.0.0",
     "target": "ladder/tension_f1.plumb",
-    "std_lock_sha256": "e399041ca872c922a617222136fe81fd29c2924df6802e4ec1ed6461c70d8c7e",
-    "inputs_sha256": "d15657c260ac00eb625a0ce3a05e5cee0afc68d5e7f0d9c7cf34242c4138b05f",
+    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
+    "inputs_sha256": "5621d2f841ad744bc1d0c165d440617593e1ce7235c655ee0f0fa780c1a6594d",
     "ir_sha256": "968e871e10b0c0379d97f7c98650718e1bb63f1f9f31c3ec58b6689b8c8100d1",
-    "body_sha256": "c1b373b8367775eedf6542f13e71dfae45c29f8d78372d713ca9a755bdfa7cf9",
+    "body_sha256": "8e363177fb4305c538fb4aba424152250950f08ca13320e7bfd53b4db3de20b7",
     "execution": {
       "state": "completed"
     }
@@ -164,7 +164,7 @@
             "outcome": "conflict",
             "kind": "certified_enclosure",
             "method": "statistical_comparison",
-            "witness": "no shared assignment satisfies the declared budgets for core [r22_projection,desi_hrd,planck_2018_rd]; joint chi2 >= 191812198157057020887812675096388821611/21267647932558653966460912964485513216"
+            "witness": "no shared assignment satisfies the declared budgets for core [desi_hrd,planck_2018_rd,r22_projection]; joint chi2 >= 191812198157057020887812675096388821611/21267647932558653966460912964485513216"
           }
         },
         "assumptions": {
@@ -281,21 +281,26 @@
         "checker_id": "consistency_graph",
         "bridge_id": "flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.sn.flow_magnitude,flat_lcdm_baseline.early.hr_d,flat_lcdm_baseline.cosmo.drag_horizon",
         "measures": {
-          "at.H0.hi": "18889465931478580854784/7285850193888550575023868015546834140625",
-          "at.H0.lo": "590295810358705651712/303577091412022940625994895095295390625",
-          "at.H0.unit": "SI",
+          "at.H0.hi": "80",
+          "at.H0.lo": "60",
+          "at.H0.unit": "km/s/Mpc",
           "at.M_B.hi": "-19",
           "at.M_B.lo": "-197/10",
-          "at.M_B.unit": "SI",
-          "at.r_d.hi": "88227092191619167119429766387070222900390625/18446744073709551616",
-          "at.r_d.lo": "295987664126722367110344638131590136962890625/73786976294838206464",
-          "at.r_d.unit": "SI",
+          "at.M_B.unit": "mag",
+          "at.r_d.hi": "155",
+          "at.r_d.lo": "130",
+          "at.r_d.unit": "Mpc",
+          "chi2_min.hi": "6835805815383232938427591648257613137/20769187434139310514121985316880384",
           "chi2_min.lo": "191812198157057020887812675096388821611/21267647932558653966460912964485513216",
-          "conflict_core": "r22_projection,desi_hrd,planck_2018_rd",
+          "conflict_core": "desi_hrd,planck_2018_rd,r22_projection",
           "conflict_core.assumptions": "calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,calibration.shoes_2022_baseline,calibration.sn_standardization,four_inputs_9::box.H0,four_inputs_9::box.M_B,four_inputs_9::box.r_d,ontology.cold_dark_matter,ontology.standard_bbn_recombination,ontology.standard_neutrinos_neff3046,regime.flat_lcdm_background,regime.r22_kinematic_q0j0,regime.template_near_fiducial,stat.box_bound_modeling,stat.gaussian_compressed,stat.gaussian_geometric,stat.r22_gls_projection",
           "conflict_core.minimal": "proved",
           "conflict_core.size": "3",
-          "core.chi2_min.lo": "191812198157057020887812675096388821611/21267647932558653966460912964485513216"
+          "conflict_cores": "desi_hrd,planck_2018_rd,r22_projection",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "191812198157057020887812675096388821611/21267647932558653966460912964485513216",
+          "q_dmap.hi": "99474066743033951765793487/302231454903657293676544",
+          "q_dmap.lo": "-5110629698339704449881985/604462909807314587353088"
         }
       },
       "omit_bao_25": {
@@ -1247,7 +1252,7 @@
         "disposition": {
           "disposition": "blocked",
           "reason": "unknown_dataset_dependence",
-          "detail": "`mb_projection` and `flow_projection` both read the literal value of `lmc_deb`, so the joint comparison would count it twice"
+          "detail": "`mb_projection` and `flow_projection` both read the literal value of `lmc_deb`, the literal value of `ngc4258_maser`, so the joint comparison would count it twice"
         },
         "assumptions": {
           "assumptions": {
@@ -1319,12 +1324,15 @@
         ],
         "checker_id": "consistency_graph",
         "measures": {
-          "at.H0.hi": "18889465931478580854784/7285850193888550575023868015546834140625",
-          "at.H0.lo": "590295810358705651712/303577091412022940625994895095295390625",
-          "at.H0.unit": "SI",
+          "at.H0.hi": "80",
+          "at.H0.lo": "60",
+          "at.H0.unit": "km/s/Mpc",
           "at.M_B.hi": "-19",
           "at.M_B.lo": "-197/10",
-          "at.M_B.unit": "SI"
+          "at.M_B.unit": "mag",
+          "overlap.class": "Duplicate",
+          "overlap.count": "2",
+          "overlap.first": "std.astronomy.parallax.lmc_deb, std.astronomy.parallax.ngc4258_maser"
         }
       }
     },

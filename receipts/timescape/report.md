@@ -1,19 +1,19 @@
 # Plumb Receipt: `ladder/timescape.plumb`
 
-- Attempt: `attempt-9bee2b2f1b23`
+- Attempt: `attempt-a02bf873ceb719a57233b1a3622595b1deb5111801ca0092d0cbde31e05cb2ee`
 - Target: `ladder/timescape.plumb`
-- IR SHA-256: `9bee2b2f1b23199d7626386f80de84602c9f9d1c2ae88a0d9a3df3115befdab1`
-- Inputs SHA-256: `e231be337eeaa3646002e71449956b5bb5447de34956fe123f20dd6c961c8c34`
-- Body SHA-256: `2325345daf4da1e9448704df04116f94f27437be72ebf1918cd1e1286f0fcd7a`
+- IR SHA-256: `92ab7c08d87878678bde4729d5a00ffeadfd811690171293593d30ec56d23df1`
+- Inputs SHA-256: `7be653ddec8332bcf569096f7da138b942039b053795a9931c700a0298ee0f27`
+- Body SHA-256: `b4f92a2631450d1ec4bb919e61361aa1dd94536880864ce8db79b5df4a8938ce`
 
 ## Coverage
 
 | Class | Count |
 | --- | ---: |
-| total_obligations | 37 |
+| total_obligations | 49 |
 | `blocked` | 1 |
 | `compared` | 1 |
-| `conditional_result` | 31 |
+| `conditional_result` | 43 |
 | `conflict` | 3 |
 | `unassessed` | 1 |
 
@@ -45,6 +45,10 @@
   - q_after_transition               CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
   - q_before_transition              CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
   - reciprocity_at_emission          CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - root_bracket_z0510_hi            CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - root_bracket_z0510_lo            CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - root_bracket_z2330_hi            CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - root_bracket_z2330_lo            CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
   - sn_shape_volume_lower            CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
   - sn_shape_volume_upper            CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
   - sn_shape_wall_lower              CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
@@ -54,5 +58,13 @@
   - today_fraction_identity          CONDITIONAL(ReviewedAnalytic): the algebraic comparisons hold throughout the declared domains  [assumptions=0, ontology=0]
   - today_root                       CONDITIONAL(ReviewedAnalytic): the exact rational comparisons hold on the declared inputs  [assumptions=0, ontology=0]
   - tracker_age_pass                 COMPARED(chi2=[26352308906284067/18446744073709551616, 6588077226571017/4611686018427387904] (~[0.001429, 0.001429]))  [assumptions=3, ontology=1]
-  - tracker_high_rate_age_box        CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [fixture_wall_age]; joint chi2 >= 3513392122224015884211854448963151709125/42535295865117307932921825928971026432  [assumptions=4, ontology=1]
-  - tracker_high_rate_age_conflict   CONFLICT(DeclaredBudgetExceeded): chi2 = [2346722753478685417917/4611686018427387904, 9386891013914741671669/18446744073709551616] lies outside the declared acceptance budget  [assumptions=3, ontology=1]
+  - tracker_dh_rd_z0510_hi           CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - tracker_dh_rd_z0510_lo           CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - tracker_dh_rd_z2330_hi           CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - tracker_dh_rd_z2330_lo           CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - tracker_dm_rd_z0510_hi           CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - tracker_dm_rd_z0510_lo           CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - tracker_dm_rd_z2330_hi           CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - tracker_dm_rd_z2330_lo           CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
+  - tracker_high_rate_age_box        CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [fixture_wall_age]; joint chi2 >= 3513392122224015884211854448963151709125/42535295865117307932921825928971026432  [assumptions=5, ontology=1]
+  - tracker_high_rate_age_conflict   CONFLICT(DeclaredBudgetExceeded): chi2 = [2346722753478685417917/4611686018427387904, 9386891013914741671669/18446744073709551616] lies outside the declared acceptance budget  [assumptions=5, ontology=1]

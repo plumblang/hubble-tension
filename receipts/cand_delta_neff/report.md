@@ -1,10 +1,17 @@
 # Plumb Receipt: `ladder/candidates/cand_delta_neff.plumb`
 
-- Attempt: `attempt-d933d396e5fe`
+- Attempt: `attempt-f37490bdbf191e486de9fb3994de0998f246ed305b0955cc6af51678885d9231`
 - Target: `ladder/candidates/cand_delta_neff.plumb`
-- IR SHA-256: `d933d396e5fe2d622d6da7d5c74f0fa8929676ba9ffbf6a0ac2ffd662acc5370`
-- Inputs SHA-256: `e7350ef8f9d2ab05af718460f7f084a1a001145170ff6368c5f45d1582eb2fcb`
-- Body SHA-256: `fa43d5e3ccc1dc502991870f95d92ced417e657f515f41f925ee1882655b6b11`
+- IR SHA-256: `33ca5818c0cf2c2fee8525e8ca0b07c84227408dabedd878968614922a5af30b`
+- Inputs SHA-256: `e90ab432b2fba8e3e8c97725d4f60163d1a7a406a007b5cf8225a9ff73f5edbe`
+- Body SHA-256: `62916bc92b050dfb4d66d7634b1d13c144aec55a15f625835586b15f69e21754`
+
+## Audit Summary
+
+- Status: `uncovered`
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=5, numeric_literals=8, dropped_assumptions=0, candidate_assumptions=3, price=13
+- Unused Parameters: Omega_m, r_d
 
 ## Coverage
 
