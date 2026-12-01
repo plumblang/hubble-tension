@@ -1,0 +1,131 @@
+-- Published side probes. Credible interval endpoints have no Gaussian likelihood.
+import ladder.sne_ia
+import ladder.early_universe
+
+roles lens {
+  delay_ratio "Time delay in fiducial distance units"
+}
+
+assumptions RegimeApproximation {
+  regime.mass_sheet "Single source plane mass sheet transformation"
+  regime.maser_flow "Maser velocities under a chosen flow model"
+  regime.epm_transfer "Adopted supernova atmosphere radiative transfer"
+  regime.sbf_tip "JWST tip calibrated fluctuation magnitudes"
+  regime.frb_baryons "Planck background and adopted intergalactic baryon fraction"
+  regime.lens_kinematics "Stellar kinematics constrain lens mass profiles"
+}
+
+assumptions StatisticalModel {
+  stat.epm_stat_only "Conditional statistical errors with transfer model fixed"
+}
+
+-- At fixed image angle and convergence map, beta' = theta - alpha'.
+def transformed_deflection(theta, alpha, lambda): Dimensionless = lambda * alpha + (1 - lambda) * theta
+
+claim sheet_rescales_source: forall s in (0, inf), forall x in (-inf, inf), forall a in (-inf, inf), x - transformed_deflection(x, a, s) == s * (x - a)
+  assuming regime.mass_sheet
+  expect conditional_result
+  by exact_symbolic
+
+-- Fermat-potential differences scale by lambda for the two images of one source.
+def fermat(theta, beta, psi): Dimensionless = (theta - beta)^2 / 2 - psi
+
+def sheet_fermat(theta, beta, psi, s): Dimensionless = fermat(theta, s * beta, s * psi + (1 - s) * theta^2 / 2)
+
+claim sheet_fermat_offset: forall x in (-inf, inf), forall b in (-inf, inf), forall p in (-inf, inf), forall s in (0, inf), sheet_fermat(x, b, p, s) - s * fermat(x, b, p) == (s^2 - s) * b^2 / 2
+  assuming regime.mass_sheet
+  expect conditional_result
+  by exact_symbolic
+
+theory lens_time_delay {
+  lambda
+  h_reduced
+  predict lens.delay_ratio = lambda / h_reduced
+}
+
+claim mass_sheet_hubble_scaling: forall s in (0, inf), invariant lens_time_delay.lens.delay_ratio under (lambda, h_reduced) -> (s * lambda, s * h_reduced)
+  assuming regime.mass_sheet
+  expect conditional_result
+  by exact_scaling
+
+-- arXiv:2506.03023v4, arXiv:2610.14881 abstracts. Release-specific SN shape.
+inference tdcosmo_2025: cosmo.hubble_constant {
+  derived from pantheon_shape_sample, benchmark.tdcosmo_lenses
+  conditioned on tdcosmo_2025_model requires regime.flat_lcdm_background, regime.lens_kinematics
+  value 71.6 km/s/Mpc
+}
+
+inference tdcosmo_2026: cosmo.hubble_constant {
+  derived from dovekie_shape_sample, benchmark.tdcosmo_lenses
+  conditioned on tdcosmo_2026_model requires regime.flat_lcdm_background, regime.lens_kinematics
+  value 71.1 km/s/Mpc
+}
+
+-- LVK arXiv:2605.27227 abstract. 236 sirens, median and 68% posterior interval.
+inference gwtc_five: cosmo.hubble_constant {
+  derived from benchmark.gwtc_five_events
+  value 71 km/s/Mpc
+}
+
+-- Xu et al., arXiv:2507.18946 §III: the Planck18 background is fixed.
+-- No DESI BBN input is identified in this fit.
+inference xu_frb: cosmo.hubble_constant {
+  derived from planck_2018_cmb_likelihood
+  conditioned on xu_frb_model requires regime.frb_baryons
+  value 71.28 km/s/Mpc
+}
+
+-- Published credible intervals. Membership is descriptive at the quoted probability.
+condition td25_credible(T: Theory) = 68.3 km/s/Mpc <= T.rate <= 75.5 km/s/Mpc
+
+condition td26_credible(T: Theory) = 68.8 km/s/Mpc <= T.rate <= 73.5 km/s/Mpc
+
+condition gw5_credible(T: Theory) = 63.9 km/s/Mpc <= T.rate <= 80 km/s/Mpc
+
+condition xu25_credible(T: Theory) = 69.2 km/s/Mpc <= T.rate <= 73.18 km/s/Mpc
+
+-- Pesce et al., arXiv:2001.09213 Tables 1–2. NGC 4258 is in the six-disk sample.
+inference mcp_masers: cosmo.hubble_constant = 73.9 +- 3 km/s/Mpc {
+  assuming stat.local_summary
+  derived from ngc4258_maser
+  conditioned on mcp_masers_model requires regime.maser_flow
+  shared pv_flow_model_sys along 1
+}
+
+-- Jensen et al., arXiv:2502.15935 abstract. TRGB anchor; no Type Ia SNe.
+inference trgb_sbf: cosmo.hubble_constant = 73.8 +- 0.7 km/s/Mpc {
+  assuming stat.local_summary
+  derived from ngc4258_maser
+  conditioned on trgb_sbf_model requires regime.sbf_tip
+  bounded sbf_zero_point: abs(delta) <= 2.3 km/s/Mpc along 1
+}
+
+-- Vogl et al., arXiv:2411.04968 abstract. No total atmosphere error is supplied.
+inference epm_statistical: cosmo.hubble_constant = 74.9 +- 1.9 km/s/Mpc {
+  assuming stat.local_summary
+  conditioned on epm_statistical_model requires regime.epm_transfer, stat.epm_stat_only
+}
+
+theory local_rate_probe {
+  H0: km/s/Mpc
+  predict cosmo.hubble_constant = H0
+    assuming regime.epm_transfer, regime.maser_flow, regime.sbf_tip
+}
+
+compare epm_total_error_unavailable: epm_statistical ~ local_rate_probe
+  at H0 = 74.9 km/s/Mpc
+  accept chi2 <= 9
+  expect blocked incompatible_conditioning from stat.epm_stat_only
+  by gaussian_ldlt
+
+compare frb_reuses_planck: xu_frb, planck_2018_h0 ~ summary_lcdm
+  at H0 = 70 km/s/Mpc
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
+
+compare maser_sbf_share_anchor: mcp_masers, trgb_sbf ~ local_rate_probe
+  at H0 = 73.8 km/s/Mpc
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
