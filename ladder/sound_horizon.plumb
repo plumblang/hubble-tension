@@ -28,7 +28,8 @@ claim closed_form_matches_integral_upper: drag_difference < 1e-8 Mpc
 
 theory drag_epoch_check {
   z_d
-  predict cosmo.drag_horizon = fiducial_drag(z_d)
+  -- Match the Planck VI N_eff convention in the numerical CAMB comparison.
+  predict cosmo.drag_horizon = rd_at_drag(z_d, 0.02237, 0.14237, 3.046, 2.7255 K)
     assuming regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter, regime.radiation_matter_drag
 }
 
