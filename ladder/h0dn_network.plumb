@@ -1,6 +1,7 @@
 -- H0DN, A&A 708, A166 (2026), Table 4, alternative fits to overlapping data.
 import ladder.early_universe
 import ladder.same_host_differential
+import ladder.sne_ia
 
 assumptions StatisticalModel {
   stat.h0dn_gls "Distance network covariance weighted magnitude fit"
@@ -275,6 +276,145 @@ compare orthogonal_paths_vs_planck: h0dn_o1, h0dn_o2, planck_abstract_h0 ~ h0dn_
 
 compare v00_v08_overlap: h0dn_v00, h0dn_v08 ~ h0dn_reference
   at H0 in [55 km/s/Mpc, 85 km/s/Mpc]
+  accept chi2 <= 25
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
+
+-- Exact combinatorial null-space dimension: 37 R22 HST hosts x 3 anchors (N4258, LMC, MW) = 111 rows,
+-- additive anchor+host subspace has dimension 37 + 3 - 1 = 39, leaving 111 - 39 = 72 exact zero-variance
+-- rectangle vectors (65 of 72 carry nonzero data contrasts v^T Y != 0).
+claim null_space_combinatorial_dim: 37 * 3 - (37 + 3 - 1) == 72
+  expect conditional_result
+  by exact_rational
+
+-- Additional top nonzero null-space rectangle contrasts from host_data.dat (cc0a4b9f36e65470d514f254a3c5cffa463fbd94):
+-- N3147/N4258 (33.173) - N3147/MW (32.999) - M101/N4258 (29.188) + M101/MW (29.165) = +0.151 mag.
+claim null_mode_n3147_mw: h0dn_rectangle(33.173, 32.999, 29.188, 29.165) * 1 mag == 0.151 mag
+  expect conditional_result
+  by exact_rational
+
+-- M1337/N4258 (32.893) - M1337/MW (32.742) - M101/N4258 (29.188) + M101/MW (29.165) = +0.128 mag.
+claim null_mode_m1337_mw: h0dn_rectangle(32.893, 32.742, 29.188, 29.165) * 1 mag == 0.128 mag
+  expect conditional_result
+  by exact_rational
+
+-- N1015/N4258 (32.683) - N1015/MW (32.543) - M101/N4258 (29.188) + M101/MW (29.165) = +0.117 mag.
+claim null_mode_n1015_mw: h0dn_rectangle(32.683, 32.543, 29.188, 29.165) * 1 mag == 0.117 mag
+  expect conditional_result
+  by exact_rational
+
+-- N1365/N4258 (31.378) - N1365/LMC (31.403) - M101/N4258 (29.188) + M101/LMC (29.162) = -0.051 mag.
+claim null_mode_n1365_lmc: h0dn_rectangle(31.378, 31.403, 29.188, 29.162) * 1 mag == -0.051 mag
+  expect conditional_result
+  by exact_rational
+
+-- Explicit {0, 1} integer range-basis projection B (255 x 183) of H0DN V00:
+-- C_* = B^T C B is 183 x 183 strictly SPD (min eig 3.582e-6), verified directly via validated_ldlt.
+roles h0dn {
+  projected_residual "Range-projected H0DN V00 GLS residual r_* = B^T (Y - A X_hat) on the 183-dim support of C"
+  five_log10_h0: mag "5 log10(H0 / (km/s/Mpc)) coordinate from the range-projected H0DN V00 GLS solution"
+}
+
+assumptions StatisticalModel {
+  stat.h0dn_range_projection "Explicit {0,1} integer range-basis projection B (255x183) discarding the 72 zero-variance host-anchor rectangles"
+}
+
+artifact h0dn_v00_proj_axes: Axes
+  from "data/h0dn_v00_proj_axes.json"
+  rows 183
+
+artifact h0dn_v00_proj_means: Table
+  from "data/h0dn_v00_proj_means.json"
+  axes h0dn_v00_proj_axes
+  rows 183
+
+artifact h0dn_v00_proj_cov: CSV
+  from "data/h0dn_v00_proj_cov.csv"
+  axes h0dn_v00_proj_axes
+  layout matrix
+
+inference h0dn_v00_projected_residual: Vector[h0dn_v00_proj_axes, Dimensionless] {
+  value h0dn_v00_proj_means["value"]
+  noise gaussian(cov = h0dn_v00_proj_cov) assuming stat.h0dn_gls
+  derived from r22_ceph_host_overlap, f25_trgb_overlap, h0dn_shared_sample, lmc_deb, ngc4258_maser
+  conditioned on h0dn_v00_range_proj requires stat.h0dn_gls, stat.h0dn_range_projection
+}
+
+theory h0dn_projected_optimum {
+  assume stat.h0dn_gls, stat.h0dn_range_projection
+  predict h0dn.projected_residual = 0
+}
+
+theory h0dn_unprojected_model {
+  assume stat.h0dn_gls
+  predict h0dn.projected_residual = 0
+}
+
+-- Certifies chi2 <= 118 on the full 183 x 183 SPD range-projected covariance (exact value 117.5597).
+compare h0dn_v00_proj_183_upper: h0dn_v00_projected_residual ~ h0dn_projected_optimum
+  accept chi2 <= 118
+  expect compared
+  by gaussian_ldlt
+
+-- Certifies chi2 > 117 on the full 183 x 183 SPD range-projected covariance (lower bracket of 117.5597).
+compare h0dn_v00_proj_183_lower: h0dn_v00_projected_residual ~ h0dn_projected_optimum
+  accept chi2 <= 117
+  expect conflict certified_enclosure
+  by gaussian_ldlt
+
+-- Refusal: evaluating the projected residual without declaring stat.h0dn_range_projection blocks.
+compare h0dn_v00_proj_requires_disclosure: h0dn_v00_projected_residual ~ h0dn_unprojected_model
+  accept chi2 <= 125
+  expect blocked incompatible_conditioning from stat.h0dn_range_projection
+  by gaussian_ldlt
+
+-- Exact 2 x 2 projected GLS factor (5*log10(H0), M_B) from (A_*^T C_*^{-1} A_*)^{-1}.
+artifact h0dn_v00_h0_mb_axes: Axes
+  from "data/h0dn_v00_h0_mb_axes.json"
+  rows 2
+
+artifact h0dn_v00_h0_mb_means: Table
+  from "data/h0dn_v00_h0_mb_means.json"
+  axes h0dn_v00_h0_mb_axes
+  rows 2
+
+artifact h0dn_v00_h0_mb_cov: Matrix
+  from "data/h0dn_v00_h0_mb_cov.json"
+  axes h0dn_v00_h0_mb_axes
+
+inference h0dn_v00_h0_mb: Vector[h0dn_v00_h0_mb_axes, mag] {
+  value h0dn_v00_h0_mb_means["value"]
+  noise gaussian(cov = h0dn_v00_h0_mb_cov) assuming stat.h0dn_gls
+  derived from r22_ceph_host_overlap, f25_trgb_overlap, h0dn_shared_sample, lmc_deb, ngc4258_maser
+  conditioned on h0dn_v00_h0_mb_proj requires stat.h0dn_gls, stat.h0dn_range_projection
+}
+
+theory h0dn_projected_ladder extends h0dn_reference {
+  M_B in [-20, -18.5] mag
+  assume stat.h0dn_range_projection
+  predict h0dn_h0_mb_pair assuming stat.h0dn_gls, stat.h0dn_range_projection {
+    h0dn.five_log10_h0 = 5 mag * log10(H0 / 1 km/s/Mpc)
+    sn.m_b_pantheon_plus = M_B
+  }
+}
+
+-- Projected 2 x 2 (H0, M_B) factor matches H0DN V00 baseline (73.4988 km/s/Mpc, -19.2518 mag).
+compare h0dn_v00_h0_mb_pass: h0dn_v00_h0_mb ~ h0dn_projected_ladder
+  at H0 = 73.4988 km/s/Mpc, M_B = -19.2518 mag
+  accept chi2 <= 1
+  expect compared
+  by gaussian_ldlt
+
+-- Joint 2 x 2 projected (H0, M_B) factor conflicts with Planck H0 across the entire M_B box at 5 sigma.
+compare h0dn_v00_h0_mb_vs_planck_5sigma: h0dn_v00_h0_mb, planck_abstract_h0 ~ h0dn_projected_ladder
+  at H0 in [55 km/s/Mpc, 85 km/s/Mpc], M_B in [-20 mag, -18.5 mag]
+  accept chi2 <= 25
+  expect conflict certified_enclosure
+  by consistency_graph
+
+-- Refusal: combining the 2 x 2 projected factor with the scalar V00 summary blocks on shared lineage.
+compare h0dn_v00_proj_scalar_overlap: h0dn_v00_h0_mb, h0dn_v00 ~ h0dn_projected_ladder
+  at H0 = 73.4988 km/s/Mpc, M_B = -19.2518 mag
   accept chi2 <= 25
   expect blocked unknown_dataset_dependence
   by consistency_graph
