@@ -37,3 +37,16 @@ compare cchp_at_central_rate: cchp_trgb ~ box_rate
 claim cchp_far_corner_exceeds_naive_budget: (73.49 - (70.39 - 1.33 - 0.7))^2 > 9 * (0.93^2 + 1.22^2)
   expect conditional_result
   by exact_rational
+
+-- H0DN arXiv:2510.23823 Table 4 V27 vs V00. Sensitivity to the change in
+-- central value only; retain the full-covariance V00 statistical error.
+inference h0dn_covariance_sensitivity: cosmo.hubble_constant {
+  value h0dn_v00
+  bounded flow_covariance_choice: abs(delta) <= 0.09 km/s/Mpc along 1
+}
+
+compare h0dn_cmb_through_covariance_box: h0dn_covariance_sensitivity, cmb_spa_h0dn ~ h0dn_reference
+  at H0 in [60 km/s/Mpc, 80 km/s/Mpc]
+  accept chi2 <= 25
+  expect conflict certified_enclosure
+  by consistency_graph

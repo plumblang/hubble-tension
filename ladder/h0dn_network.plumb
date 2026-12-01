@@ -7,41 +7,41 @@ assumptions StatisticalModel {
 
 -- Common observations retained even when NGC 4258, Cepheids or SNe Ia are removed.
 inference h0dn_shared_sample: hubble.provenance {
-  derived from lmc_deb
+  derived from benchmark.h0dn_hubble_flow_masers
 }
 
 -- Table 4 V00. Baseline network.
 inference h0dn_v00: cosmo.hubble_constant = 73.5 +- 0.81 km/s/Mpc {
   assuming stat.local_summary
-  derived from h0dn_shared_sample, ngc4258_maser
+  derived from h0dn_shared_sample, lmc_deb, ngc4258_maser
   conditioned on h0dn_v00_model requires stat.h0dn_gls
 }
 
--- Table 4 V08. Cepheids removed.
+-- Table 4 V08. Removing Cepheids also removes the LMC and MW anchors.
 inference h0dn_v08: cosmo.hubble_constant = 72.51 +- 1.3 km/s/Mpc {
   assuming stat.local_summary
   derived from h0dn_shared_sample, ngc4258_maser
   conditioned on h0dn_v08_model requires stat.h0dn_gls
 }
 
--- Table 4 V12. NGC 4258 removed.
+-- Table 4 V12. Removing NGC 4258 also removes the TRGB and SBF paths.
 inference h0dn_v12: cosmo.hubble_constant = 73.08 +- 0.92 km/s/Mpc {
   assuming stat.local_summary
-  derived from h0dn_shared_sample
+  derived from h0dn_shared_sample, lmc_deb
   conditioned on h0dn_v12_model requires stat.h0dn_gls
 }
 
 -- Table 4 V13. Type Ia supernovae removed.
 inference h0dn_v13: cosmo.hubble_constant = 73.43 +- 1.8 km/s/Mpc {
   assuming stat.local_summary
-  derived from h0dn_shared_sample, ngc4258_maser
+  derived from h0dn_shared_sample, lmc_deb, ngc4258_maser
   conditioned on h0dn_v13_model requires stat.h0dn_gls
 }
 
 -- Table 4 V99. All indicators; TF increases internal scatter.
 inference h0dn_v99: cosmo.hubble_constant = 73.99 +- 0.7 km/s/Mpc {
   assuming stat.local_summary
-  derived from h0dn_shared_sample, ngc4258_maser
+  derived from h0dn_shared_sample, lmc_deb, ngc4258_maser
   conditioned on h0dn_v99_model requires stat.h0dn_gls
 }
 
