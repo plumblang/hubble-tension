@@ -65,8 +65,24 @@ A coarser bound covers the inherited flat rules throughout those wider boxes. Fo
 
 The early CMB, Pantheon+ Cepheid calibration and retained SN distances cannot satisfy their three marginal budgets at one flat-baseline cosmology, even allowing the full angle and distance errors above. The retained SN χ² is greater than **48.0485** against 40. This bound uses the two marginals of the same 21-coordinate Gaussian. Its calibrated magnitude and shape coordinates have nonzero cross-covariance. [Covariance projection](../scripts/r22_dependence.py) · [Executable bound](../scripts/certify_local_conflict.py)
 
-Write the affine acoustic angle as $s h$ plus the terms in baryon and total physical density, with $s=0.00299418$. In the CMB ellipsoid of radius 3, the largest increase in the inferred $h$ is $3\\sqrt{u^TCu}$, with $u=(1,0.03771543,-0.01060092)/s$. The reference angle may differ from the linear response by another 0.0000215 radians anywhere in the baseline box. These bounds together give $h<0.697417$. The same ellipsoid bounds the physical matter density by its marginal upper endpoint. Raising either $h$ or physical matter density lowers the flat luminosity distance at fixed redshift.
+Write the affine acoustic angle as $s h$ plus the terms in baryon and total physical density, with $s=0.00299418$. In the CMB ellipsoid of radius 3, the largest increase in the inferred $h$ is $3\sqrt{u^TCu}$, with $u=(1,0.03771543,-0.01060092)/s$. The reference angle may differ from the linear response by another 0.0000215 radians anywhere in the baseline box. These bounds together give $h<0.697417$. The same ellipsoid bounds the physical matter density by its marginal upper endpoint. Raising either $h$ or physical matter density lowers the flat luminosity distance at fixed redshift.
 
-Take the smallest magnitude allowed by the calibrator budget and these upper bounds on the expansion rate. At every SN redshift the script bounds the distance below by a right-endpoint sum and also deducts the flat GL8 error. For the 20-bin shape covariance $S$, the vector $w=S^{-1}\\mathbf1$ has positive components, so the resulting model-minus-data residual bounds $w^Tr$ below. Cauchy–Schwarz gives $\\chi^2_{\\rm SN}\\ge(w^Tr)^2/(w^TSw)$. The script verifies positive definiteness of the joint calibration and SN covariance with its released cross terms. This calculation concerns the compressed early CMB and flat T1 expansion history. It supplies neither a spectra-likelihood test nor a joint tail probability.
+Take the smallest magnitude allowed by the calibrator budget and these upper bounds on the expansion rate. At every SN redshift the script bounds the distance below by a right-endpoint sum and also deducts the flat GL8 error. For the 20-bin shape covariance $S$, the vector $w=S^{-1}\mathbf1$ has positive components, so the resulting model-minus-data residual bounds $w^Tr$ below. Cauchy–Schwarz gives $\chi^2_{\rm SN}\ge(w^Tr)^2/(w^TSw)$. The script verifies positive definiteness of the joint calibration and SN covariance with its released cross terms. This calculation concerns the compressed early CMB and flat T1 expansion history.
 
 Run `uv run scripts/certify_local_conflict.py /path/to/plumb/std/data` using the data for the joint Pantheon+ calibration.
+
+## Calibrator and shape budgets at the reported cosmologies
+
+The ACT radiation and electron-mass points exceed the retained SN budget at every magnitude allowed by the Pantheon+ Cepheid calibration. Both CPL points have the same local-scale conflict. The two EDE points and the screened-gravity control admit a common magnitude. These conclusions concern the two marginal budgets within the source-matched 21-coordinate factor. [Point calculation](../scripts/certify_local_conflict.py)
+
+| Fixed cosmology | Minimum retained SN χ² within the calibrator cut | Shape budget |
+|---|---:|---:|
+| Jhaveri EDE | 32.698 | 40 |
+| Poulin EDE with SH0ES | 33.443 | 40 |
+| ACT signed radiation | 805.774 | 40 |
+| ACT post-BBN electron mass | 116.569 | 40 |
+| DESI CPL | 360.585 | 40 |
+| Popovic CPL | 358.285 | 40 |
+| Screened-gravity control | 32.532 | 40 |
+
+At each cosmology, the observed bin magnitudes minus the predicted distance moduli give 20 estimates of one absolute magnitude. The program minimizes the shape quadratic exactly in that magnitude, restricting it to the intersection of the study range and the calibrator’s three-standard-deviation interval. For screened gravity the Cepheid shift enters the calibrator relation. The distance enclosure includes both the encoded eight-node rule and a separately validated continuous integral. The table rounds to three decimals. [Distance rules and uniform bounds](../scripts/certify_gl8.py)

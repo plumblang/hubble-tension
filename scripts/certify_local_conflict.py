@@ -9,8 +9,9 @@ import hashlib
 import json
 from pathlib import Path
 
-from flint import arb, arb_mat, ctx
+from flint import acb, arb, arb_mat, ctx
 
+from certify_gl8 import HUBBLE_MPC, RULE
 from certify_theta import MASS_TODAY
 
 
@@ -33,6 +34,63 @@ def positive_definite(rows):
         raise ValueError("asymmetric covariance")
     for n in range(1, len(rows) + 1):
         require(matrix([row[:n] for row in rows[:n]]).det() > 0, "unproved positive covariance")
+
+
+def point_distances(z, parameters):
+    h = parameters["little_h"]
+    bc = parameters["bc"] if "bc" in parameters else parameters["b"] + parameters["cdm"]
+    om = (bc + MASS_TODAY) / h**2
+    w0, wa = parameters.get("w0", arb(-1)), parameters.get("wa", arb(0))
+
+    def inverse_e(x, analytic=False):
+        y = 1 + x
+        if w0 == -1 and wa == 0:
+            dark = 1
+        else:
+            dark = (3 * (1 + w0 + wa) * y.log(analytic=analytic) - 3 * wa * x / y).exp()
+        return 1 / (om * y**3 + (1 - om) * dark).sqrt(analytic=analytic)
+
+    gl8 = z * sum(weight * inverse_e(acb(z * node)).real for node, weight in RULE)
+    integral = acb.integral(inverse_e, 0, z, rel_tol=arb("1e-19"), abs_tol=arb("1e-19"))
+    require(integral.imag.contains(0) and integral.is_finite(), "uncertified point distance")
+    distance = HUBBLE_MPC / h * (1 + z) * gl8.union(integral.real)
+    return 25 + 5 * distance.log() / arb(10).log()
+
+
+def point_profiles(axes, magnitudes, covariance, calibrator, cal_var):
+    study = Path(__file__).resolve().parents[1] / "analyses"
+    files = [
+        ("Jhaveri EDE", "early_dark_energy/witness.json", True),
+        ("ACT radiation", "extra_radiation/witness.json", False),
+        ("ACT electron mass", "varying_electron_mass/witness.json", False),
+        ("DESI CPL", "late_w0wa/witness.json", False),
+        ("Popovic CPL", "late_w0wa/dovekie_witness.json", False),
+        ("Screened control", "screened_fifth_force/witness.json", True),
+    ]
+    points = [(label, {k: arb(v.split()[0]) for k, v in json.loads((study / file).read_text()).items()}, passes)
+              for label, file, passes in files]
+    # Poulin et al., Table I, P-ACT-LBS + SH0ES. The local distance needs only h and omega_bc.
+    points.append(("Poulin EDE", {"little_h": arb(".7249"), "bc": arb(".15505")}, True))
+    ones = column([1] * len(axes))
+    weights = covariance.solve(ones)
+    precision = (ones.transpose() * weights)[0, 0]
+    redshifts = [arb(axis["coordinate"][2:]) for axis in axes]
+    for label, p, passes in points:
+        # d - mu is a GLS observation of one common magnitude.
+        d = arb_mat([[y - point_distances(z, p)] for z, y in zip(redshifts, magnitudes, strict=True)])
+        optimum = (weights.transpose() * d)[0, 0] / precision
+        residual = d - ones * optimum
+        minimum = (residual.transpose() * covariance.solve(residual))[0, 0]
+        shift = arb("11.25") * (1 + p.get("x", arb(0))).log() / arb(10).log()
+        centre = calibrator - shift
+        radius = 3 * cal_var.sqrt()
+        lo, hi = (centre - radius).max(arb("-19.6")), (centre + radius).min(arb("-19.1"))
+        require(lo < hi, "empty calibration and magnitude domain")
+        mb = optimum.max(lo).min(hi)
+        offset = mb - optimum
+        score = minimum + precision * offset * offset
+        require(score < 40 if passes else score > 40, f"{label}: ambiguous shape comparison {score}")
+        print(label, "minimum shape chi² within calibration cut", score)
 
 
 def certify(data):
@@ -98,6 +156,8 @@ def certify(data):
     if not floor > 40:
         raise ArithmeticError(f"SN budget exclusion unproved: {floor}")
     print("upper h bound", h_max, "lower SN chi² bound", floor, "budget 40")
+    point_profiles(axes, means("pantheon_disjoint_means.json"), covariance,
+                   means("pantheon_calibrator_mean.json")[0], arb(cal_var))
 
 
 if __name__ == "__main__":
