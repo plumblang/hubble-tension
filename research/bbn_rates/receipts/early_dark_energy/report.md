@@ -1,10 +1,10 @@
 # Plumb Receipt: `research/bbn_rates/early_dark_energy.plumb`
 
-- Attempt: `attempt-ebea3e0e168dc5c35ff25c2f7f4e1318ebe3d4701422ad9db69014e6c46a52e3`
+- Attempt: `attempt-d43bfa2b8878da20a2013cf0eda15e12df1bf642a2fa618692178779f574547c`
 - Target: `research/bbn_rates/early_dark_energy.plumb`
-- IR SHA-256: `26558c1f37fbd59a4a61748b54b96bebf1b3ae7866d2b08677aff307b5d65e14`
-- Inputs SHA-256: `25f68b1347802e51c4a55059180a84daa937973d7599f98a2db51da774872657`
-- Body SHA-256: `870ea46afbd72e19b7aee24178acb77ccaa7976fb6f9521df6054d925ba5b118`
+- IR SHA-256: `00701dd43167d95f6f637e32c231989f377df144e0571319c8bd4bbb484d6148`
+- Inputs SHA-256: `a8cac34c3d9d00a593302fb296cfa4cfdfd5a9d35ff906157c95c78a54510da9`
+- Body SHA-256: `a826a8cde351aaff118ac2634c5456efc0429123de2c5e70a2b5882089759bd6`
 
 ## Coverage
 

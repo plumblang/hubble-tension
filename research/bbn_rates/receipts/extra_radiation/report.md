@@ -1,10 +1,10 @@
 # Plumb Receipt: `research/bbn_rates/extra_radiation.plumb`
 
-- Attempt: `attempt-ff08814068fb39874bff12612e014fcce82bcd40ca68cd541aa886dc31e40a7c`
+- Attempt: `attempt-f00d6ff56add6012443a7d9461369edbc91fc48d600db33bdaf845916af3d9f8`
 - Target: `research/bbn_rates/extra_radiation.plumb`
-- IR SHA-256: `05616b3e81fd5cc081f5440aee664d6e7e5de204380be44daf0bfe3e409de0dc`
-- Inputs SHA-256: `5b31e862f54b5186c066294b9656d9d27eb85fb0008a60357266085116ed23cb`
-- Body SHA-256: `ae0ad6d74673cd3bc2699f2eb405c9896a83b0c5f969d712190e14f433cd9ca2`
+- IR SHA-256: `0f8a287d3dc76af6ffa3a00bae895a102d45ad08da8f03b635a7cf0096ba0dd3`
+- Inputs SHA-256: `ca7656a41e255e62ee2a8ba9a3733d7451b0dde2440edc0452cc628bb6312155`
+- Body SHA-256: `3e99a8360ea14e93daf5c6d030400fa06e7aa908d7bdae4a29ee2bac9f3a10af`
 
 ## Coverage
 
