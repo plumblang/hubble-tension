@@ -1,0 +1,169 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-82bf603b05d322873844a62d45a768e729b6de87752696e14552d275a8845aaf",
+    "timestamp_utc": "unix:1796244431",
+    "plumb_version": "0.0.1",
+    "target": "analyses/varying_electron_mass/drag_point.plumb",
+    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
+    "inputs_sha256": "6950721679897f5d2fdf51cde7d983845eab8362cee6482eaccd828fd60a3bbe",
+    "ir_sha256": "b3d21e0b91daf5ebb4cc11a91262ec02d4a7b83c16022d15950337a8a19303fa",
+    "body_sha256": "59f3bca048eb950226dd7ef4645a2378cedaf483a43d6808775762bea6b12eaf",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "backend_point": {
+      "backend": "class",
+      "adapter_source_revision": "3ad9caf3f9425cc7d6e17298e82c5b7b61f7bee3",
+      "version": "v3.4.4",
+      "tier": "T3",
+      "trust": "backend_evaluated",
+      "theory": "act_mass_ruler",
+      "executable_sha256": "fe22ca26aa9e295d5ec33bc3f8b4ffdc3d14c059f6cf288d05aa09f0df19731f",
+      "data_sha256": {
+        "external/HyRec2020/Alpha_inf.dat": "357101049c9382e90e5e1e896961407d3b465b61b78de9750b852c05ea4d1023",
+        "external/HyRec2020/R_inf.dat": "ce914f4b552ba55ba00f7916f36b0986f19adfdb638e5aefae91f7b2d05a8112",
+        "external/HyRec2020/fit_swift.dat": "46a644d7d2633b8f13080f9062df9b72a2e5adfa956d70d32ad1d7f4ec0a4641",
+        "external/HyRec2020/two_photon_tables.dat": "93d23871e21c40f5b72a6ef9acf3eb7be054735c8aee9401e455736c1d9d8cf9",
+        "external/HyRec2020/two_photon_tables_hires.dat": "db201c729a38c7919172cf080c8ba44cdf8e6b131a6eaa8adcbc9e58fd4d0c93",
+        "external/bbn/sBBN_2025.dat": "321b3adc1ffd711d67be1f5a56948191a1121bf1e4864aa0212c4aa556ee670e",
+        "external/heating/Galli_et_al_2013.dat": "8bc1a12eb0d81df187839a14d5b1e92d32c3175e3066e47683cd3ce1fe218577"
+      },
+      "request_sha256": "1cf911d967e7829a6f22f0c30929e53b9d5d27d407061d2cf9020ede9a4bee97",
+      "configuration": "h = 6949951035e-10\nomega_b = 2269756303e-11\nomega_cdm = 1199036898e-10\nN_ncdm = 1\nm_ncdm = 0.06\nT_cmb = 2.7255\nYHe = BBN\nrecombination = HyRec\nbackground_verbose = 1\nthermodynamics_verbose = 1\nwrite_warnings = yes\nroot = point_\nbase_path = .\nN_ur = 20308e-4\nvarying_fundamental_constants = instantaneous\nvarying_transition_redshift = 50\nvarying_me = 1007901667e-9\n",
+      "quantities": {
+        "ruler": {
+          "quantity": "class.drag_horizon",
+          "unit": "Mpc",
+          "value": "73030883/500000",
+          "declared_error": "1/500",
+          "print_error": "1/2000000"
+        }
+      }
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "b3d21e0b91daf5ebb4cc11a91262ec02d4a7b83c16022d15950337a8a19303fa",
+    "scope_id": "baseline.conditional_desi",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "baseline.conditional_desi::bao_desi_dr2": {
+        "obligation_id": "baseline.conditional_desi::bao_desi_dr2",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
+              "prediction_sha256": "bridge:act_mass_ruler.bao_ratios",
+              "covariance_sha256": "13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685",
+              "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
+              "value": "[95756290386638126795/9223372036854775808, 192362003266608008149/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "baseline.conditional_desi::bao_desi_dr2::box.h": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.h",
+              "kind": "mathematical_premise",
+              "statement": "h in [0.6949951035, 0.6949951035]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.ruler": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.ruler",
+              "kind": "mathematical_premise",
+              "statement": "ruler in [292119531 Mpc / 2000000, 292127533 Mpc / 2000000]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.wb": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.wb",
+              "kind": "mathematical_premise",
+              "statement": "wb in [0.02269756303, 0.02269756303]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.wc": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.wc",
+              "kind": "mathematical_premise",
+              "statement": "wc in [0.1199036898, 0.1199036898]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate act_mass_ruler.bao_ratios"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate act_mass_ruler.bao_ratios"
+            },
+            "regime.low_redshift_flat_matter_lambda": {
+              "id": "regime.low_redshift_flat_matter_lambda",
+              "kind": "regime_approximation",
+              "statement": "Use flat matter-plus-Lambda distances through z = 2.33, with the massive neutrino in the matter density. Neglect late radiation and the residual scalar density.",
+              "introduced_by": "candidate act_mass_ruler.bao_ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate act_mass_ruler.bao_ratios"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "bounded_gaussian",
+        "bridge_id": "act_mass_ruler.bao_ratios",
+        "measures": {
+          "backend.bindings": "ruler",
+          "chi2.hi": "192362003266608008149/18446744073709551616",
+          "chi2.lo": "95756290386638126795/9223372036854775808",
+          "tier": "T3",
+          "trust": "backend_evaluated"
+        }
+      }
+    }
+  }
+}
