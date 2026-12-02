@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.12,<3.14"
+# dependencies = ["camb==1.6.5", "cobaya==3.6.2", "sacc==2.4", "PyYAML==6.0.4", "numpy==2.5.5", "scipy==1.18.1", "astropy==8.0.3"]
+# ///
+"""Evaluate released CMB likelihoods at a published flagship point. See research/09-spectral-points.md."""
+
+import argparse
+import hashlib
+import importlib.util
+import os
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+from decimal import Decimal
+from pathlib import Path
+from zipfile import ZipFile
+
+import camb
+import numpy as np
+import yaml
+from cobaya.likelihoods.planck_2018_highl_plik.TTTEEE_lite_native import TTTEEE_lite_native
+from cobaya.likelihoods.planck_2018_lowl.EE import EE
+from cobaya.likelihoods.planck_2018_lowl.TT import TT
+from fetch_upstream import BAO, FILES, RAW, fetch
+from triage import read_json
+
+ROOT = Path(__file__).resolve().parents[1]
+ACT = "https://lambda.gsfc.nasa.gov/data/act/"
+ACT_CODE = "ACTCollaboration/DR6-ACT-lite/880eacb40d66722eb1c32d7b5621e91662b4d808/act_dr6_cmbonly/"
+PLANCK = "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/"
+PLANCK_DATA = [
+    (
+        "plik_lite_2018_AL.zip",
+        "06304103221bc692e280fb4ac92b9834fd3f6e2e27a7926fed71aadfabc08fe7",
+        "planck_2018_pliklite_native",
+    ),
+    (
+        "planck_2018_lowT.zip",
+        "ca6310b737c314131e45144be85cfa0e526401e6f49592c79fcc799a43659e6d",
+        "planck_2018_lowT_native",
+    ),
+    (
+        "planck_2018_lowE.zip",
+        "7537a97805952b862198b4319bf2dbc286200b945631f96583f254fd42a4183c",
+        "planck_2018_lowE_native",
+    ),
+]
+CHAINS = {
+    "extra_radiation": (
+        "neff/p-actlite-l-b_neff_camb",
+        "a09b74445f90693d1313893dad40b7ea6be9c7b7a11dc778115e542483921c49",
+    ),
+    "varying_electron_mass": (
+        "melec/p-actbase-l-b_melec_class",
+        "b7fc7ecbf10172cfb6fcae699fa1e93f1c17cf0b8de8be5c39430411919eaca8",
+    ),
+}
+CLASS_SOURCES = {
+    "early_dark_energy": (
+        "mwt5345/class_ede",
+        "5a131c91d657dd9a7c6364cc45b038710f8d0d97",
+        "c2944b5c4f3a880073c36e86566be6270b11ee742b36d611e3c606d2025196c3",
+    ),
+    "varying_electron_mass": (
+        "lesgourg/class_public",
+        "3ad9caf3f9425cc7d6e17298e82c5b7b61f7bee3",
+        "479be8294ec55618084b6aaa1a1c483ec2feef6d3e0b5cc249562787ab6e39f3",
+    ),
+}
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def release(cache, host, path, sha):
+    fetch(cache, host, path, sha)
+    return cache / Path(path).name
+
+
+def model_inputs(cache, name):
+    witness = read_json(ROOT / "analyses" / name / "witness.json")
+    if name == "early_dark_energy":
+        # Jhaveri Tables II–III. H0 is printed; the sampled angle is rounded.
+        point = {
+            "h": ".7087",
+            "omega_b": ".022606",
+            "omega_cdm": ".12736",
+            "fEDE": ".09",
+            "log10z_c": "3.54",
+            "thetai_scf": "2.76",
+            "n_s": ".98393",
+            "tau_reio": ".0611",
+            "ln_A_s_1e10": "3.0716",
+            "N_ur": "2.0328",
+            "Omega_Lambda": 0,
+            "Omega_fld": 0,
+            "Omega_scf": -1,
+            "attractor_ic_scf": "no",
+            "scf_parameters": "1, 1, 1, 1, 1, 0",
+            "scf_tuning_index": 3,
+            "n_scf": 3,
+            "CC_scf": 1,
+            "non_linear": "hmcode",
+            "l_linstep": 20,
+            "l_max_ur": 35,
+            "transfer_neglect_delta_k_S_t0": 0.17,
+            "transfer_neglect_delta_k_S_e": 0.17,
+        }
+        coords = {
+            "little_h": point["h"],
+            "b": point["omega_b"],
+            "bc": Decimal(point["omega_b"]) + Decimal(point["omega_cdm"]),
+            "f_c": point["fEDE"],
+            "log_zc": point["log10z_c"],
+            "theta_i": point["thetai_scf"],
+        }
+        a_cal, p_cal = 1.0, 1.0
+    else:
+        chain, sha = CHAINS[name]
+        archive = release(cache, ACT, f"chains/{chain}.tar.gz", sha)
+        prefix = Path(chain).name
+        with tarfile.open(archive) as tar:
+            body = tar.extractfile(f"{prefix}/{prefix}.minimum").read().decode()
+            config = yaml.safe_load(tar.extractfile(f"{prefix}/{prefix}.input.yaml"))
+        best = {key: value for value, key in re.findall(r"^\s*\d+\s+(\S+)\s+(\S+)", body, re.MULTILINE)}
+        coords = {"little_h": Decimal(best["H0"]) / 100}
+        a_cal = float(best["A_planck"])
+        if name == "varying_electron_mass":
+            point = dict(config["theory"]["classy"]["extra_args"])
+            point.update(
+                {k: best[k] for k in ("omega_b", "omega_cdm", "n_s", "tau_reio", "varying_me", "YHe")}
+            )
+            point.update(h=coords["little_h"], A_s=best["As"])
+            coords.update(b=best["omega_b"], cdm=best["omega_cdm"], mass_ratio=best["varying_me"])
+            p_cal = 1.0  # The multifrequency fit has no single ACT-lite P_act.
+        else:
+            point = best
+            coords.update(b=best["ombh2"], cdm=best["omch2"], neff=best["nnu"])
+            p_cal = float(best["P_act"])
+    if any(Decimal(witness[key]) != Decimal(value) for key, value in coords.items()):
+        raise ValueError(f"{name}: the flagship witness differs from the published cosmology")
+    return point, a_cal, p_cal
+
+
+def class_spectra(cache, work, name, point, z):
+    repo, commit, sha = CLASS_SOURCES[name]
+    archive = release(cache, "https://codeload.github.com/", f"{repo}/tar.gz/{commit}", sha)
+    with tarfile.open(archive) as tar:
+        tar.extractall(work, filter="data")
+    src = work / f"{Path(repo).name}-{commit}"
+    binary = src / "class"
+    subprocess.run(
+        ["make", "-j2", "CC=gcc -std=gnu17", "class"],
+        cwd=src,
+        check=True,
+        stdout=sys.stderr,
+        env={**os.environ, "TMPDIR": str(work)},
+    )
+    print("solver", repo, commit, "binary_sha256", digest(binary))
+    settings = {
+        "N_ncdm": 1,
+        "m_ncdm": 0.06,
+        "T_cmb": 2.7255,
+        "YHe": "BBN",
+        "recombination": "HyRec",
+        "output": "tCl,pCl,lCl",
+        "lensing": "yes",
+        "l_max_scalars": 9000,
+        **point,
+        "format": "camb",
+        "root": "sky-",
+        "write background": "yes",
+        "thermodynamics_verbose": 1,
+        "write warnings": "yes",
+    }
+    ini = work / "point.ini"
+    ini.write_text("".join(f"{k} = {v}\n" for k, v in settings.items()))
+    log = subprocess.check_output([binary, ini], cwd=work, text=True)
+    if "not used" in log or "WARNING: input line" in log:
+        raise ValueError(log)
+    rd = float(re.search(r"comoving sound horizon rs = ([\d.]+)", log)[1])
+    (table,) = work.glob("sky-*background.dat")
+    with table.open() as stream:
+        header = next(line for line in stream if re.match(r"^#\s+1:z\s", line))
+    cols = {k.strip(): int(i) - 1 for i, k in re.findall(r"(\d+):(.+?)(?=\s+\d+:|$)", header)}
+    data = np.loadtxt(table)
+    data = data[np.argsort(data[:, cols["z"]])]
+    dm = np.interp(z, data[:, cols["z"]], data[:, cols["comov. dist."]])
+    dh = 1 / np.interp(z, data[:, cols["z"]], data[:, cols["H [1/Mpc]"]])
+    (lensed,) = work.glob("sky-*cl_lensed.dat")
+    with lensed.open() as stream:
+        cols = next(line.split() for line in stream if line.startswith("# 1:l"))
+    if cols[1:6] != ["1:l", "2:TT", "3:EE", "4:BB", "5:TE"]:
+        raise ValueError(f"unexpected CAMB-format columns {cols}")
+    ell, tt, ee, te = np.loadtxt(lensed, usecols=(0, 1, 2, 4), unpack=True)
+    if not np.array_equal(ell, np.arange(2, len(ell) + 2)):
+        raise ValueError("non-contiguous lensed spectrum")
+    return {k: np.pad(v, (2, 0)) for k, v in zip(("tt", "te", "ee"), (tt, te, ee))}, rd, dm, dh
+
+
+def camb_spectra(point, z):
+    params = camb.CAMBparams()
+    params.set_cosmology(
+        **{k: float(point[k]) for k in ("H0", "ombh2", "omch2", "nnu", "tau", "YHe")}, mnu=0.06
+    )
+    params.InitPower.set_params(As=float(point["As"]), ns=float(point["ns"]))
+    params.set_for_lmax(9000, lens_potential_accuracy=8, lens_margin=2050)
+    params.Accuracy.lAccuracyBoost = 1.2
+    params.min_l_logl_sampling = 6000
+    params.DoLateRadTruncation = False
+    results = camb.get_results(params)
+    tt, ee, _, te = results.get_lensed_scalar_cls(lmax=9000, CMB_unit="muK").T
+    print("solver CAMB", camb.__version__, "binary_sha256", digest(Path(camb.baseconfig.camblib._name)))
+    return (
+        {"tt": tt, "te": te, "ee": ee},
+        results.get_derived_params()["rdrag"],
+        results.comoving_radial_distance(z),
+        299792.458 / results.hubble_parameter(z),
+    )
+
+
+def cmb_scores(cache, work, cl, a_cal, p_cal):
+    # Only the release's single likelihood source module is needed. It reads the
+    # production FITS separately; the test SACC file in the Git repository differs.
+    code = release(
+        cache,
+        RAW,
+        ACT_CODE + "act_dr6_cmbonly.py",
+        "6b4c88f9a53ab84715372b968d26a20f75fbd29c15849d34e87eefb0f0bdacfa",
+    )
+    spec = importlib.util.spec_from_file_location("act_dr6_cmbonly_release", code)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    act_file = release(
+        cache,
+        ACT,
+        "pspipe/sacc_files/dr6_data_cmbonly.tar.gz",
+        "3f057c2569211ada03759530b74848b322edc3d68d66b6b8c2db0679547dbbd8",
+    )
+    with tarfile.open(act_file) as tar:
+        tar.extractall(work / "data/ACTDR6CMBonly", filter="data")
+    for archive, sha, dataset in PLANCK_DATA:
+        with ZipFile(release(cache, PLANCK, archive, sha)) as bundle:
+            folder = work / "data" / dataset
+            bundle.extractall(folder)
+            (folder / "version.dat").write_text("v1\n")
+    kw = {"packages_path": str(work)}
+    act = module.ACTDR6CMBonly({}, **kw)
+    plik = TTTEEE_lite_native({}, **kw)
+    return {
+        "ACT DR6 CMB-only TT TE EE": act.chi_square(cl, a_cal, p_cal),
+        "Planck Plik-lite TT TE EE": plik.get_chi_squared(0, cl["tt"], cl["te"], cl["ee"], a_cal),
+        "Planck Commander TT": -2 * TT({}, **kw).log_likelihood(cl["tt"], a_cal),
+        "Planck SimAll EE": -2 * EE({}, **kw).log_likelihood(cl["ee"], a_cal),
+    }
+
+
+def run(cache, name):
+    cache.mkdir(parents=True, exist_ok=True)
+    for host, path, pin in FILES:
+        if path.startswith(BAO):
+            fetch(cache, host, path, pin)
+    z, obs, role = np.loadtxt(cache / "desi_gaussian_bao_ALL_GCcomb_mean.txt", dtype=str, unpack=True)
+    z, obs = z.astype(float), obs.astype(float)
+    cov = np.loadtxt(cache / "desi_gaussian_bao_ALL_GCcomb_cov.txt")
+    point, a_cal, p_cal = model_inputs(cache, name)
+    with tempfile.TemporaryDirectory(dir=cache) as directory:
+        work = Path(directory).resolve()
+        if name == "extra_radiation":
+            cl, rd, dm, dh = camb_spectra(point, z)
+        else:
+            cl, rd, dm, dh = class_spectra(cache, work, name, point, z)
+        scores = cmb_scores(cache, work, cl, a_cal, p_cal)
+    distances = {"DM_over_rs": dm, "DH_over_rs": dh, "DV_over_rs": np.cbrt(z * dm**2 * dh)}
+    distance = np.array([distances[r][i] for i, r in enumerate(role)])
+
+    def bao_chi2(ruler):
+        residual = distance / ruler - obs
+        return residual @ np.linalg.solve(cov, residual)
+
+    scores["DESI DR2 conditional on BAO template"] = bao_chi2(rd)
+    if name == "early_dark_energy":
+        # Hold every distance and the DR2 reduction fixed; change only the ruler.
+        scores["DESI DR2 with 140.7353 Mpc fluid ruler"] = bao_chi2(140.73532346)
+    print(name, "backend-evaluated point; r_drag [Mpc]", rd, "A_cal", a_cal, "P_act", p_cal)
+    for survey, score in scores.items():
+        if not np.isfinite(score):
+            raise ValueError(f"non-finite score for {survey}")
+        print(f"{survey:40} {score:.7f}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("analysis", choices=("early_dark_energy", *CHAINS))
+    parser.add_argument("download_cache", type=Path)
+    args = parser.parse_args()
+    run(args.download_cache.resolve(), args.analysis)

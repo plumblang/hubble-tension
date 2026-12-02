@@ -12,6 +12,8 @@ A larger electron mass raises the hydrogen binding energy and changes the Thomso
 
 Seto & Toda's Table I is a separate BBN-active history. Its H₀ = 71.2286, Yp = 0.248037 and 10⁵ D/H = 2.4326 come from a fit that includes the abundances and a local H₀ prior. The entries agree with the published table. Integrating the vacuum phase space in their Eq. (3) gives Γ/Γ₀ = 0.9541 at q = 1.03, reproducing their 4.6% reduction, and 0.9739 at q = 1.01705. Reproducing the yields requires its modified PArthENoPE weak rates and electron thermodynamics. The post-BBN ACT run cannot validate them. [Seto & Toda, arXiv:2206.13209v3, Eqs. 1–5 and Table I](https://arxiv.org/abs/2206.13209v3) · [DOI](https://doi.org/10.1103/PhysRevD.107.083512)
 
+The [spectral point comparison](../../research/09-spectral-points.md) evaluates the lensed TT, TE and EE predictions against the ACT and Planck releases at this cosmology.
+
 ## Frozen-scope results
 
 The cosmology stays fixed in the at-claim column. The unreported absolute magnitude and formation delay can vary within the backbone ranges. The witness starts at the Pantheon+ GLS magnitude for that cosmology and the 0.3 Gyr midpoint of the allowed [0.2, 0.4] Gyr. The allowed M_B range is [−19.6, −19.1] mag. Dovekie profiles its own [−1, 1] mag offset. These are study nuisances. The distance and magnitude conventions follow the [shared backbone definitions](../../README.md#shared-conventions). The box and each companion may select different shared points. [Receipt index](../../triage_report.md)
