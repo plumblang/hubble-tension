@@ -33,3 +33,5 @@ for point in early_dark_energy extra_radiation varying_electron_mass; do
   OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 uv run --python 3.12 scripts/spectral_point.py "$point" .cache/spectra
 done
 ```
+
+The two native point receipts can be regenerated with `python scripts/triage.py --backend-only --plumb /path/to/plumb --class /path/to/CLASS/class --class-ede /path/to/CLASS_EDE/class`. Add `--check` to compare the complete receipts and Markdown reports. This replay uses the recorded executable hashes and the input tables beside each solver. A separately built executable can be evaluated using `plumb audit` with its reviewed SHA-256, which identifies that build in the resulting receipt.

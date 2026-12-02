@@ -44,6 +44,48 @@ def stable(receipt):
     return {**receipt, "envelope": envelope}
 
 
+def record_receipt(out, stored, receipt, check):
+    if check:
+        if stable(receipt) != stable(read_json(stored / "receipt.json")):
+            raise ValueError(f"receipt mismatch: {stored}")
+        if (stored / "report.md").read_bytes() != (out / "report.md").read_bytes():
+            raise ValueError(f"report mismatch: {stored}")
+    else:
+        stored.mkdir(parents=True, exist_ok=True)
+        for filename in ("receipt.json", "report.md"):
+            shutil.copyfile(out / filename, stored / filename)
+
+
+def boltzmann_points(binary, class_exe, ede_exe, tmp, check):
+    scope = "baseline.conditional_desi"
+    cases = [
+        ("early_dark_energy/scalar_point.plumb", "jhaveri_scalar", "class_ede", ede_exe,
+         "df5a90e2e057ecbddb582f2840dd3cf00c4c6c568eb6cfb3c6a9658ee3b684f6"),
+        ("varying_electron_mass/drag_point.plumb", "act_mass_ruler", "class", class_exe,
+         "fe22ca26aa9e295d5ec33bc3f8b4ffdc3d14c059f6cf288d05aa09f0df19731f"),
+    ]
+    for entry, theory, solver, executable, pin in cases:
+        target = Path("analyses") / entry
+        out = tmp / "boltzmann" / theory
+        cmd = [binary, "audit", str(target), "--scope", scope, "--theory", theory,
+               "--class", str(executable.resolve()), "--class-sha256", pin, "--out", str(out)]
+        subprocess.run(cmd, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        receipt = read_json(out / "receipt.json")
+        body = receipt["body"]
+        point = body["backend_point"]
+        finding = body["findings"][f"{scope}::bao_desi_dr2"]
+        measures = finding["measures"]
+        if (receipt["envelope"]["execution"]["state"] != "completed"
+                or body["scope_id"] != scope or "audit_summary" in body
+                or point["backend"] != solver or point["executable_sha256"] != pin
+                or measures.get("trust") != "backend_evaluated" or measures.get("tier") != "T3"
+                or finding["disposition"].get("outcome", {}).get("outcome") != "compared"):
+            raise ValueError(f"{theory}: conditional backend comparison did not reproduce")
+        stored = ROOT / "research" / "boltzmann_points" / "receipts" / theory
+        record_receipt(out, stored, receipt, check)
+        print(f"{theory} conditional DESI χ² {chi2(finding)}", flush=True)
+
+
 def endpoint(value, round_integer):
     thousandths = round_integer(1000 * Fraction(value))
     return f"{Decimal(thousandths).scaleb(-3):.3f}"
@@ -163,15 +205,7 @@ def audit(binary, folder, temporary, check, reference_cores):
         if receipt["envelope"]["execution"]["state"] != "completed" or body["scope_id"] != scope:
             raise ValueError(f"incomplete or mismatched audit: {target} {name}")
         stored = folder / "receipts" / name
-        if check:
-            if stable(receipt) != stable(read_json(stored / "receipt.json")):
-                raise ValueError(f"receipt mismatch: {stored}")
-            if (stored / "report.md").read_bytes() != (out / "report.md").read_bytes():
-                raise ValueError(f"report mismatch: {stored}")
-        else:
-            stored.mkdir(parents=True, exist_ok=True)
-            for filename in ("receipt.json", "report.md"):
-                shutil.copyfile(out / filename, stored / filename)
+        record_receipt(out, stored, receipt, check)
         row = summarize(receipt, stored, name, scope, model)
         if control and name == "primary_box" and row["status"] == "contradicted":
             reference_cores.extend(conflict_sets(body["findings"]).values())
@@ -188,7 +222,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plumb", default="plumb")
     parser.add_argument("--check", action="store_true", help="replay every receipt and compare the generated index")
+    parser.add_argument("--class", dest="class_exe", type=Path, help="include the pinned CLASS point replay")
+    parser.add_argument("--class-ede", type=Path, help="include the pinned CLASS_EDE point replay")
+    parser.add_argument("--backend-only", action="store_true", help="run just the two external point comparisons")
     args = parser.parse_args()
+    if bool(args.class_exe) != bool(args.class_ede) or (args.backend_only and not args.class_exe):
+        parser.error("the external point replay needs both --class and --class-ede")
     command = shutil.which(args.plumb)
     if command is None:
         parser.error(f"Plumb executable not found: {args.plumb}")
@@ -196,6 +235,10 @@ def main():
     analyses = sorted(p for p in (ROOT / "analyses").glob("*") if p.is_dir())
     with tempfile.TemporaryDirectory() as workspace:
         tmp = Path(workspace)
+        if args.class_exe:
+            boltzmann_points(binary, args.class_exe, args.class_ede, tmp, args.check)
+        if args.backend_only:
+            return
         reference_cores = []
         report = {"baseline": audit(binary, ROOT / "baseline", tmp, args.check, reference_cores),
                   "analyses": {p.name: audit(binary, p, tmp, args.check, reference_cores) for p in analyses}}
