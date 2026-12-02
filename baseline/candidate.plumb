@@ -1,8 +1,12 @@
+import std.astronomy.same_host_indicators (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
 import std.cosmology.hubble_backbone
 import std.cosmology.hubble_companions (backbone_lcdm_growth)
 import std.cosmology.distance_duality (propagation.tilt)
 
 theory baseline_lcdm extends backbone_lcdm_baseline {
+  predict local_ladder.ceph_host_true_minus_gr = 0 mag
+  predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
+  predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
   predict propagation.tilt = 0
     assuming regime.flat_lcdm_background, ontology.cold_dark_matter, regime.template_near_fiducial
 }
