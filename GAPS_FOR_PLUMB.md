@@ -38,3 +38,4 @@ The native CPL comoving-distance integral provides a pointwise reference. Substi
 ## Ranked proposal checks
 
 - **Cold NEDE.** Matching the background drag ruler leaves a perturbation check open. Trigger matching can change the total-matter fluctuation amplitude at fixed ruler. Transfer of the early CMB and DESI BAO compressions needs a model-specific response. At the calibrated optimizer the two central D/H rate prescriptions fall on opposite sides of the same budget. [Cold NEDE inputs and reproduction](analyses/cold_nede/README.md)
+- **Sign-switching vacuum.** A sharp transition inside a tracer's redshift window requires its selection and reconstruction response. Evaluating at the effective redshift can conceal the jump. Chronometer bins that span the transition need a finite-window response as well. [Sign-switching vacuum analysis](analyses/sign_switching_vacuum/README.md)

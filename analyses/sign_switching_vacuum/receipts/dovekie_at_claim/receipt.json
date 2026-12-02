@@ -1,0 +1,442 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "certificate_memo_hits": [
+      "8b5aa853c315fce25e06d1ef693d44ad79180d1b03a733d0fb97303bca655e70"
+    ],
+    "attempt_id": "attempt-42b612fa251f108ae6a6924d5bf88189826d7a1f4098b7cc58feeaa04e66b3a9",
+    "timestamp_utc": "unix:1796244719",
+    "plumb_version": "0.0.1",
+    "target": "analyses/sign_switching_vacuum/candidate.plumb",
+    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
+    "inputs_sha256": "c59dcecb98182a484372bb863e241f2f40c9b494c181910245e1e0957ce2ed65",
+    "ir_sha256": "bce497213058d4883d15ca6b25d3765c2ff2f0461c84cba267d11a68c87d4dad",
+    "body_sha256": "eada6871225062dd0d5fc42f6e0bd900c17780e16e14b7fe0c823b44f0a9c7c0",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 3,
+        "numeric_literals": 99,
+        "candidate_assumptions": 8,
+        "dropped_assumptions": 7,
+        "price": 109
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unused_parameters": [
+        "delay"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.template_near_fiducial"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "bce497213058d4883d15ca6b25d3765c2ff2f0461c84cba267d11a68c87d4dad",
+    "scope_id": "std.cosmology.expansion.dovekie",
+    "coverage": {
+      "total_obligations": 3,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 1,
+        "compared": 1,
+        "unassessed": 1
+      },
+      "first_blocked": "std.cosmology.expansion.dovekie::bao_desi_dr2"
+    },
+    "findings": {
+      "std.cosmology.expansion.dovekie::bao_desi_dr2": {
+        "obligation_id": "std.cosmology.expansion.dovekie::bao_desi_dr2",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.template_near_fiducial",
+          "detail": "`desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.mirror_vacuum": {
+              "id": "ontology.cand.mirror_vacuum",
+              "kind": "physical_ontology",
+              "statement": "Spatially flat FLRW cosmology with equal and opposite vacuum densities on the two sides of the transition. The positive branch applies after the transition.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "regime.cand.thermal_neutrinos": {
+              "id": "regime.cand.thermal_neutrinos",
+              "kind": "regime_approximation",
+              "statement": "Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02238001, 0.02238001]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.cdm": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1190285, 0.1190285]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6882524, 0.6882524]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.mass_coordinate": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.mass_coordinate",
+              "kind": "mathematical_premise",
+              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.zt": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.zt",
+              "kind": "mathematical_premise",
+              "statement": "zt in [3.447022, 3.447022]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "sign_switching_vacuum.bao_ratios",
+        "measures": {
+          "at.b.fixed": "2238001/100000000",
+          "at.b.unit": "Dimensionless",
+          "at.cdm.fixed": "238057/2000000",
+          "at.cdm.unit": "Dimensionless",
+          "at.little_h.fixed": "1720631/2500000",
+          "at.little_h.unit": "Dimensionless",
+          "at.mass_coordinate.fixed": "1571717/500000000",
+          "at.mass_coordinate.unit": "eV",
+          "at.zt.fixed": "1723511/500000",
+          "at.zt.unit": "Dimensionless",
+          "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
+        }
+      },
+      "std.cosmology.expansion.dovekie::dovekie_sn": {
+        "obligation_id": "std.cosmology.expansion.dovekie::dovekie_sn",
+        "observed": [
+          {
+            "name": "des_dovekie_split_sn",
+            "symbol": "std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "failed",
+          "error": "prediction `sign_switching_vacuum_at_claim_dovekie.split`: evaluation step budget exhausted"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "unassessed",
+          "reason": "no_applicable_checker"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "candidate sign_switching_vacuum_at_claim_dovekie.split"
+            },
+            "ontology.cand.mirror_vacuum": {
+              "id": "ontology.cand.mirror_vacuum",
+              "kind": "physical_ontology",
+              "statement": "Spatially flat FLRW cosmology with equal and opposite vacuum densities on the two sides of the transition. The positive branch applies after the transition.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "regime.cand.thermal_neutrinos": {
+              "id": "regime.cand.thermal_neutrinos",
+              "kind": "regime_approximation",
+              "statement": "Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate sign_switching_vacuum_at_claim_dovekie.split"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_dovekie_split_sn"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.b": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02238001, 0.02238001]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.cdm": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1190285, 0.1190285]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
+              "kind": "mathematical_premise",
+              "statement": "des_offset in [-1 mag, 1 mag]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6882524, 0.6882524]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.mass_coordinate": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.mass_coordinate",
+              "kind": "mathematical_premise",
+              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.zt": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.zt",
+              "kind": "mathematical_premise",
+              "statement": "zt in [3.447022, 3.447022]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "des_dovekie_split_sn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "sign_switching_vacuum_at_claim_dovekie.split",
+        "measures": {
+          "at.b.fixed": "2238001/100000000",
+          "at.b.unit": "Dimensionless",
+          "at.cdm.fixed": "238057/2000000",
+          "at.cdm.unit": "Dimensionless",
+          "at.des_offset.hi": "1",
+          "at.des_offset.lo": "-1",
+          "at.des_offset.unit": "mag",
+          "at.little_h.fixed": "1720631/2500000",
+          "at.little_h.unit": "Dimensionless",
+          "at.mass_coordinate.fixed": "1571717/500000000",
+          "at.mass_coordinate.unit": "eV",
+          "at.zt.fixed": "1723511/500000",
+          "at.zt.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.expansion.dovekie::shoes_mb": {
+        "obligation_id": "std.cosmology.expansion.dovekie::shoes_mb",
+        "observed": [
+          {
+            "name": "shoes_2022_mb_marginal",
+            "symbol": "std.astronomy.supernovae.shoes_2022.shoes_2022_mb_marginal",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
+                "std.astronomy.ladder.parallax.lmc_deb",
+                "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.supernovae.shoes_2022.r22_anand_common_events",
+                "std.astronomy.supernovae.shoes_2022.riess18_mw_spatial_scan_inputs",
+                "std.astronomy.supernovae.shoes_2022.shoes_2022_joint_fit",
+                "std.astronomy.supernovae.shoes_2022.sn2013aa_event",
+                "std.astronomy.supernovae.shoes_2022.sn2017cbv_event"
+              ],
+              "tags": [
+                "benchmark.sn1981b_event",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2001el_event",
+                "benchmark.sn2007sr_event",
+                "benchmark.sn2011fe_event",
+                "benchmark.sn2012cg_event",
+                "benchmark.sn2012fr_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
+              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
+              "prediction_sha256": "bridge:sign_switching_vacuum.sn.m_b_pantheon_plus",
+              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
+              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
+              "value": "0",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_cepheid_distances": {
+              "id": "calibration.pantheon_cepheid_distances",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ standardized calibrator magnitudes and released Cepheid host moduli, including host covariance",
+              "introduced_by": "candidate sign_switching_vacuum.sn.m_b_pantheon_plus"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "candidate sign_switching_vacuum.sn.m_b_pantheon_plus"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "candidate sign_switching_vacuum.sn.m_b_pantheon_plus"
+            },
+            "ontology.cand.mirror_vacuum": {
+              "id": "ontology.cand.mirror_vacuum",
+              "kind": "physical_ontology",
+              "statement": "Spatially flat FLRW cosmology with equal and opposite vacuum densities on the two sides of the transition. The positive branch applies after the transition.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "regime.cand.thermal_neutrinos": {
+              "id": "regime.cand.thermal_neutrinos",
+              "kind": "regime_approximation",
+              "statement": "Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.r22_gls_projection": {
+              "id": "stat.r22_gls_projection",
+              "kind": "statistical_model",
+              "statement": "Linear Gaussian projection of published R22 covariance",
+              "introduced_by": "shoes_2022_mb_marginal"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.M_B": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "sign_switching_vacuum_at_claim_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "shoes_2022_mb_marginal.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "sign_switching_vacuum.sn.m_b_pantheon_plus",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "chi2": "0",
+          "chi2_min.hi": "0",
+          "chi2_min.lo": "0",
+          "param.M_B.hi": "-1533/80",
+          "param.M_B.lo": "-12379/640",
+          "param.M_B.unit": "mag",
+          "witness.M_B": "-2406614639/125000000",
+          "witness.M_B.unit": "mag"
+        }
+      }
+    }
+  }
+}
