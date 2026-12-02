@@ -1,0 +1,113 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-7274c3c91a1a9380cd78c8fe852dffde9ca24b4c7cb1f8ee3e156cacc16237f1",
+    "timestamp_utc": "unix:1796226550",
+    "plumb_version": "0.0.1",
+    "target": "analyses/early_dark_energy/candidate.plumb",
+    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
+    "inputs_sha256": "a7968192b1b5df74f835bba78869d086c21f1d7db527f212e044bf3e4c823541",
+    "ir_sha256": "9eb5ba489450718e68f6258e5dab60951ccd36c6f8cd55361ab750a69c89231c",
+    "body_sha256": "438166a8e5d94b9c78ba4474265124925f979c9d3fc709e17779d3ac7f2bff88",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "vacuous",
+      "next_action": "reduce_freedom",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 14,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 14
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "9eb5ba489450718e68f6258e5dab60951ccd36c6f8cd55361ab750a69c89231c",
+    "scope_id": "std.cosmology.hubble_companion_same_host",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_same_host::paired_hosts": {
+        "obligation_id": "std.cosmology.hubble_companion_same_host::paired_hosts",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "r24_hst_pl_fit(calibration.n4258_only);f25_jwst_tip_fit(calibration.n4258_only);matched_host_reduction(calibration.n4258_only,regime.paired_stellar_reduction)",
+              "observation_sha256": "inline:matched_delta",
+              "prediction_sha256": "bridge:n4258_stellar_contrast(early_dark_energy.local_ladder.ceph_host_true_minus_gr,early_dark_energy.local_ladder.ceph_n4258_true_minus_gr,early_dark_energy.local_ladder.trgb_host_minus_n4258_correction)",
+              "covariance_sha256": "derived:matched_delta",
+              "axis_sha256": "98f5d098a8d1df1e5eced1dcc2e3e9bca3c9a17f984aceb037194cc012ca4d8e",
+              "value": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.n4258_only": {
+              "id": "calibration.n4258_only",
+              "kind": "calibration_and_instrument",
+              "statement": "",
+              "introduced_by": "ngc4258_geom"
+            },
+            "ontology.cand.axion_fluid": {
+              "id": "ontology.cand.axion_fluid",
+              "kind": "physical_ontology",
+              "statement": "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics.",
+              "introduced_by": "candidate early_dark_energy"
+            },
+            "regime.paired_stellar_reduction": {
+              "id": "regime.paired_stellar_reduction",
+              "kind": "regime_approximation",
+              "statement": "",
+              "introduced_by": "matched_delta"
+            },
+            "stat.host_moduli_gaussian": {
+              "id": "stat.host_moduli_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
+              "introduced_by": "ceph_4258"
+            }
+          }
+        },
+        "active_biases": [
+          "ceph_4258.shared.ngc4258_geom",
+          "ceph_4258.shared.n4258_ceph_intercept",
+          "ceph_4258.noise",
+          "trgb_4258.shared.ngc4258_geom",
+          "trgb_4258.shared.n4258_trgb_tip",
+          "trgb_4258.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "n4258_stellar_contrast(early_dark_energy.local_ladder.ceph_host_true_minus_gr,early_dark_energy.local_ladder.ceph_n4258_true_minus_gr,early_dark_energy.local_ladder.trgb_host_minus_n4258_correction)",
+        "measures": {
+          "chi2": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+          "chi2_min.hi": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+          "chi2_min.lo": "2565570031457820002108634191372193866/507058725992252991607672324038102065"
+        }
+      }
+    }
+  }
+}

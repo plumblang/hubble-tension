@@ -1,0 +1,102 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-9f4800345ae1f8d3f985c623617ad7a59da9a5fff70872c2a53ff25ef4cda1ac",
+    "timestamp_utc": "unix:1796226550",
+    "plumb_version": "0.0.1",
+    "target": "analyses/early_dark_energy/candidate.plumb",
+    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
+    "inputs_sha256": "00cdff56ce18c9994436e0416470d31554192e31850ff9a60984e41a5fcba04e",
+    "ir_sha256": "fb1e8488827cf751499bfa041cc39adff825c5f42247c0cdfa76baa7418e57b1",
+    "body_sha256": "80a4b510376a92d2db6efe0c03717e766b9f69f52cb213ea403397031b96ba83",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 3,
+        "numeric_literals": 8,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 11
+      },
+      "unused_parameters": [
+        "theta_i"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.flat_lcdm_background"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "fb1e8488827cf751499bfa041cc39adff825c5f42247c0cdfa76baa7418e57b1",
+    "scope_id": "std.cosmology.hubble_companion_duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.hubble_companion_duality::duality_tilt"
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_duality::duality_tilt": {
+        "obligation_id": "std.cosmology.hubble_companion_duality::duality_tilt",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.flat_lcdm_background",
+          "detail": "`artola_dovekie_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.axion_fluid": {
+              "id": "ontology.cand.axion_fluid",
+              "kind": "physical_ontology",
+              "statement": "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics.",
+              "introduced_by": "candidate early_dark_energy"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_dovekie_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_dovekie_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_dovekie_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "early_dark_energy.propagation.tilt"
+      }
+    }
+  }
+}
