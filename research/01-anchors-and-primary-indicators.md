@@ -235,7 +235,7 @@ The modules are `std.ladder.anchors`, `std.ladder.cepheid` and `std.ladder.trgb`
 ```plumb
 -- std/ladder/anchors.plumb : geometric anchors as model-conditioned scalar inferences.
 import std.core
-import std.photometry
+import std.astronomy.photometry
 
 roles anchor {
   distance_modulus: mag "Anchor distance modulus"

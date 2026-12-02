@@ -1,24 +1,24 @@
 -- Removing each member of the certified three-observation baseline core leaves
 -- a shared point inside the original box. Compare with the primary box receipt.
-import std.cosmology.hubble_backbone
+import std.cosmology.expansion
 
-compare early_and_ladder: early_cmb_gaussian, mb_projection ~ backbone_lcdm_baseline
+compare early_and_ladder: planck_pr4_camspec_compressed, shoes_2022_mb_marginal ~ flat_lcdm_background
   at little_h = 0.6724786, b = 0.02223208, bc = 0.14207901, M_B = -19.252917112 mag
-  accept early_cmb_gaussian.chi2 <= 9
-  accept mb_projection.chi2 <= 9
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  accept shoes_2022_mb_marginal.chi2 <= 9
   expect compared
   by consistency_graph
 
-compare early_and_shape: early_cmb_gaussian, pantheon_disjoint_sn ~ backbone_lcdm_baseline
+compare early_and_shape: planck_pr4_camspec_compressed, pantheon_plus_disjoint_sn ~ flat_lcdm_background
   at little_h = 0.6724786, b = 0.02223208, bc = 0.14207901, M_B = -19.44253 mag
-  accept early_cmb_gaussian.chi2 <= 9
-  accept pantheon_disjoint_sn.chi2 <= 40
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect compared
   by consistency_graph
 
-compare ladder_and_shape: mb_projection, pantheon_disjoint_sn ~ backbone_lcdm_baseline
+compare ladder_and_shape: shoes_2022_mb_marginal, pantheon_plus_disjoint_sn ~ flat_lcdm_background
   at little_h = 0.72, bc = 0.149, M_B = -19.30421 mag
-  accept mb_projection.chi2 <= 9
-  accept pantheon_disjoint_sn.chi2 <= 40
+  accept shoes_2022_mb_marginal.chi2 <= 9
+  accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect compared
   by consistency_graph

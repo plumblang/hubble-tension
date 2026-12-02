@@ -67,7 +67,7 @@ Units (`domain/units.rs`, `num.rs:131`): `1 m km um AU pc kpc Mpc l_Pl s Hz MHz 
 are **no angle units** (`mas`, `arcsec`, `rad`), no `K`, `yr`, `Gyr`, or `Msun`. `pc` is the hard-coded integer
 30 856 775 814 913 673 m, a Rust constant rather than a `.plumb` convention.
 
-In flight (worktree, uncommitted): selective/aliased imports `import std.photometry (M_H_W, zp as ceph_zp)`, a
+In flight (worktree, uncommitted): selective/aliased imports `import std.astronomy.photometry (M_H_W, zp as ceph_zp)`, a
 `convention c_si : m/s := … "authority"` item, module-level `bounded gaia_zp : abs(delta) <= … assuming …` systematics
 that pool across observables by symbol, and interval bindings `at H0 in [60 km/s/Mpc, 80 km/s/Mpc]`. The import gate
 is still `STANDARD_MODULES` there too.

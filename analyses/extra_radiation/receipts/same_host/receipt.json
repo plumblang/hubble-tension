@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-a326a60b96480444e784f5595a2a9815643f8a8b3f7a8d2bacfc20074aca129a",
-    "timestamp_utc": "unix:1796228863",
+    "attempt_id": "attempt-83dd9ce5dcf5a5de4eb4d181fc80f4bb71e4ec309a55d04a659c4e5f85aa2cd7",
+    "timestamp_utc": "unix:1796242365",
     "plumb_version": "0.0.1",
     "target": "analyses/extra_radiation/candidate.plumb",
-    "std_lock_sha256": "d930191ed80b55050f2a208ca835075c153e82049e5e1f1e857ead57c6fea18b",
-    "inputs_sha256": "2582466bc7f1c2b6e0e5386cc1c59c3207c438da89891099ba9cc7399555affb",
-    "ir_sha256": "bcee921f4efbe912d8ca2560a02c57a50dc278092bcd6e56dca4d773e4fc21c3",
-    "body_sha256": "b1284505e1300f7211342fbc75b540bf7916f552d102fee660aa2db92b45c61b",
+    "std_lock_sha256": "ca00390c0ad79f2d948bb972bfb5f790db27f4790127b898a4988136609724e5",
+    "inputs_sha256": "48dd6bfd0bbcde8a6dec2074e961ec1f3fd847cf78a414fb421697414dc3ab6a",
+    "ir_sha256": "fd4d720a8339befd5f86b596a6d880fdccce7c2154d21c7795161184adf9fe41",
+    "body_sha256": "9f217917e6d912f4608cfd334f52a9d5d3f94f9d9e86fd63fde44c8e2cbce607",
     "execution": {
       "state": "completed"
     }
@@ -26,8 +26,8 @@
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "bcee921f4efbe912d8ca2560a02c57a50dc278092bcd6e56dca4d773e4fc21c3",
-    "scope_id": "std.cosmology.hubble_companion_same_host",
+    "ir_sha256": "fd4d720a8339befd5f86b596a6d880fdccce7c2154d21c7795161184adf9fe41",
+    "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
       "uncovered": 0,
@@ -37,8 +37,8 @@
       "first_blocked": null
     },
     "findings": {
-      "std.cosmology.hubble_companion_same_host::paired_hosts": {
-        "obligation_id": "std.cosmology.hubble_companion_same_host::paired_hosts",
+      "std.cosmology.same_host::paired_hosts": {
+        "obligation_id": "std.cosmology.same_host::paired_hosts",
         "execution": {
           "state": "completed"
         },
@@ -52,9 +52,9 @@
             "record": {
               "metric": "chi2",
               "conditioning": "r24_hst_pl_fit(calibration.n4258_only);f25_jwst_tip_fit(calibration.n4258_only);matched_host_reduction(calibration.n4258_only,regime.paired_stellar_reduction)",
-              "observation_sha256": "inline:matched_delta",
+              "observation_sha256": "inline:cchp_r24_ceph_minus_trgb",
               "prediction_sha256": "bridge:n4258_stellar_contrast(extra_radiation.local_ladder.ceph_host_true_minus_gr,extra_radiation.local_ladder.ceph_n4258_true_minus_gr,extra_radiation.local_ladder.trgb_host_minus_n4258_correction)",
-              "covariance_sha256": "derived:matched_delta",
+              "covariance_sha256": "derived:cchp_r24_ceph_minus_trgb",
               "axis_sha256": "98f5d098a8d1df1e5eced1dcc2e3e9bca3c9a17f984aceb037194cc012ca4d8e",
               "value": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
               "unit": "dimensionless"
@@ -79,23 +79,23 @@
               "id": "regime.paired_stellar_reduction",
               "kind": "regime_approximation",
               "statement": "",
-              "introduced_by": "matched_delta"
+              "introduced_by": "cchp_r24_ceph_minus_trgb"
             },
             "stat.host_moduli_gaussian": {
               "id": "stat.host_moduli_gaussian",
               "kind": "statistical_model",
               "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
-              "introduced_by": "ceph_4258"
+              "introduced_by": "r24_ceph_4258"
             }
           }
         },
         "active_biases": [
-          "ceph_4258.shared.ngc4258_geom",
-          "ceph_4258.shared.n4258_ceph_intercept",
-          "ceph_4258.noise",
-          "trgb_4258.shared.ngc4258_geom",
-          "trgb_4258.shared.n4258_trgb_tip",
-          "trgb_4258.noise"
+          "r24_ceph_4258.shared.ngc4258_geom",
+          "r24_ceph_4258.shared.n4258_ceph_intercept",
+          "r24_ceph_4258.noise",
+          "f25_trgb_4258.shared.ngc4258_geom",
+          "f25_trgb_4258.shared.n4258_trgb_tip",
+          "f25_trgb_4258.noise"
         ],
         "checker_id": "consistency_graph",
         "bridge_id": "n4258_stellar_contrast(extra_radiation.local_ladder.ceph_host_true_minus_gr,extra_radiation.local_ladder.ceph_n4258_true_minus_gr,extra_radiation.local_ladder.trgb_host_minus_n4258_correction)",

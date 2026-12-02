@@ -1,8 +1,8 @@
-import std.cosmology.distance_duality (propagation.tilt)
-import std.astronomy.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
-import std.astronomy.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
-import std.astronomy.same_host_indicators (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
-import std.cosmology.hubble_backbone
+import std.cosmology.propagation (propagation.tilt)
+import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.ladder.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
+import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.cosmology.expansion
 import std.cosmology.cpl
 
 assumption regime.cand.endpoint_proxy: RegimeApproximation "Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template."
@@ -20,10 +20,10 @@ theory late_w0wa {
   def H0: km/s/Mpc = little_h * H100
   def baryons = b
   def matter_bc = bc
-  def omega_m_total = (matter_bc + t1_massive(1)) / little_h^2
-  def vacuum = t1_vacuum(little_h, matter_bc, light, 0)
-  def zd = t1_drag(baryons, matter_bc)
-  def zs = t1_star(baryons, matter_bc)
+  def omega_m_total = (matter_bc + flrw_massive_nu(1)) / little_h^2
+  def vacuum = flrw_vacuum(little_h, matter_bc, light, 0)
+  def zd = camb_drag(baryons, matter_bc)
+  def zs = camb_star(baryons, matter_bc)
   def ruler: Mpc = rs(zd)
   predict sn.m_b_pantheon_plus = M_B
     assuming calibration.shoes_2022_baseline, calibration.sn_standardization
@@ -36,16 +36,16 @@ theory late_w0wa {
   w0 in [-1.5, -0.5]
   wa in [-2, 1]
   assume ontology.cand.cpl_dark_energy, ontology.cold_dark_matter, calibration.primordial_deuterium_fit, calibration.primordial_helium_fit
-  def light = t1_light(3.044)
+  def light = flrw_light(3.044)
   def rs(z): Mpc = rd_at_drag(z, baryons, matter_bc, 3.044, 2.7255 K)
   def dm_late(z): Mpc = c / H0 * gl8_cpl_chi_late(z, omega_m_total, w0, wa)
   def H_late(z): km/s/Mpc = H0 * obs_cpl_e(z, omega_m_total, w0, wa)
   def dl_late(z): Mpc = (1 + z) * dm_late(z)
-  def theta = rs(zs) / backbone_cpl_dm_early(zs, matter_bc, light, vacuum, w0, wa)
+  def theta = rs(zs) / cpl_dm_early(zs, matter_bc, light, vacuum, w0, wa)
   def cosmic_age_gyr: Gyr = gl8_cpl_age(H0, omega_m_total, w0, wa)
   predict acoustic assuming regime.cand.endpoint_proxy {
     early.theta_star = theta
-    early.omega_b = baryons
+    cosmo.omega_b = baryons
     early.omega_bc = matter_bc
   }
   predict bao_ratios assuming regime.cand.endpoint_proxy, ontology.cold_dark_matter {
@@ -71,12 +71,12 @@ theory late_w0wa_at_claim extends late_w0wa {
   bc in [0.14127932985, 0.14127932985]
   w0 in [-0.841069645, -0.841069645]
   wa in [-0.6038280614, -0.6038280614]
-  predict acoustic assuming regime.gl8_quadrature, regime.early_cmb_compression, ontology.standard_bbn_recombination, regime.t1_geometry, regime.t1_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
+  predict acoustic assuming regime.gl8_quadrature, regime.early_cmb_compression, ontology.standard_bbn_recombination, regime.single_momentum_neutrino, regime.hyrec_camb_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
     early.theta_star = theta
-    early.omega_b = baryons
+    cosmo.omega_b = baryons
     early.omega_bc = matter_bc
   }
-  predict bao_ratios assuming regime.gl8_quadrature, regime.template_near_fiducial, ontology.cold_dark_matter, regime.t1_geometry, regime.t1_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
+  predict bao_ratios assuming regime.gl8_quadrature, regime.template_near_fiducial, ontology.cold_dark_matter, regime.single_momentum_neutrino, regime.hyrec_camb_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
     bao.d_m_over_r_d(z) = dm_late(z) / ruler
     bao.d_h_over_r_d(z) = c / (H_late(z) * ruler)
     bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
@@ -114,9 +114,9 @@ theory late_w0wa_prior extends late_w0wa {
 }
 
 theory late_w0wa_dovekie_at_claim extends late_w0wa_dovekie {
-  def light = t1_light(3.046)
+  def light = flrw_light(3.046)
   def rs(z): Mpc = rd_at_drag(z, baryons, matter_bc, 3.046, 2.7255 K)
-  predict bao_ratios assuming regime.gl8_quadrature, regime.template_near_fiducial, ontology.cold_dark_matter, regime.t1_geometry, regime.t1_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
+  predict bao_ratios assuming regime.gl8_quadrature, regime.template_near_fiducial, ontology.cold_dark_matter, regime.single_momentum_neutrino, regime.hyrec_camb_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
     bao.d_m_over_r_d(z) = dm_late(z) / ruler
     bao.d_h_over_r_d(z) = c / (H_late(z) * ruler)
     bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)

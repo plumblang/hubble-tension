@@ -1,23 +1,23 @@
-import std.cosmology.deuterium_abundance (pisanti_2021_standard_dh, regime.pisanti_2021_standard_fit)
-import std.cosmology.distance_duality (propagation.tilt)
-import std.astronomy.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
-import std.astronomy.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
-import std.astronomy.same_host_indicators (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
-import std.cosmology.hubble_backbone
+import std.cosmology.bbn.deuterium (pisanti_2021_standard_dh, regime.pisanti_2021_standard_fit)
+import std.cosmology.propagation (propagation.tilt)
+import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.ladder.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
+import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.cosmology.expansion
 
 assumption regime.cand.endpoint_proxy: RegimeApproximation "Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template."
 
 assumption ontology.cand.axion_fluid: PhysicalOntology "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics."
 
-theory early_dark_energy extends backbone_lcdm_baseline {
+theory early_dark_energy extends flat_lcdm_background {
   f_c in [0, 0.3]
   log_zc in [3, 4.3]
   theta_i in [0.1, 3.1]
   assume ontology.cand.axion_fluid
   def ac = 1 / (1 + 10^log_zc)
   def shape(a) = 2 / (1 + (a / ac)^(9 / 2))
-  def amplitude = f_c * t1_q(ac, matter_bc, light, 0, vacuum) / (ac^4 * (1 - f_c * (1 - shape(1))))
-  def q(a) = t1_q(a, matter_bc, light, 0, vacuum) + amplitude * a^4 * (shape(a) - shape(1))
+  def amplitude = f_c * flrw_q(ac, matter_bc, light, 0, vacuum) / (ac^4 * (1 - f_c * (1 - shape(1))))
+  def q(a) = flrw_q(a, matter_bc, light, 0, vacuum) + amplitude * a^4 * (shape(a) - shape(1))
   def rs(z): Mpc = c / H100 * integral(a in range(0, 1 / (1 + z)), sound_speed_over_c(a, baryons, omega_gamma_of(2.7255 K)) / sqrt(q(a)))
   def dm_early(z): Mpc = c / H100 * integral(x in range(1 / sqrt(1 + z), 1), 2 * x / sqrt(q(x^2)))
   def theta = rs(zs) / dm_early(zs)
@@ -25,7 +25,7 @@ theory early_dark_energy extends backbone_lcdm_baseline {
     assuming regime.fields_central_rates, calibration.primordial_deuterium_fit
   predict acoustic assuming regime.cand.endpoint_proxy {
     early.theta_star = theta
-    early.omega_b = baryons
+    cosmo.omega_b = baryons
     early.omega_bc = matter_bc
   }
   predict bao_ratios assuming regime.cand.endpoint_proxy, ontology.cold_dark_matter {

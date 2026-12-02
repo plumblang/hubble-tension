@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-22ee7f44d950f997e9fbc7921ba39c4b2cac76f76c6ec223ddaf948272b1f1ec`
+- Attempt: `attempt-899262df90fcd45eeb2ca15b9eb2a514c9690168a2dfb5a91820bdccb930bfde`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `d08c958d673507944d38ab47fb78ed079494c1d8a0b56526561d8fe9e5c07beb`
-- Inputs SHA-256: `2ef3249e13d3a1c637c3ff557843911c3379cc053096045b711919e304f3fcaf`
-- Body SHA-256: `caba3bcda590f5ce5a33773cd59175d878024dce0f8d8ece7c0bcd7ccc591f47`
+- IR SHA-256: `111f3978d23988187181274420e0433c25f69a1c73a4a43f042f0f245342601f`
+- Inputs SHA-256: `f3a3d61a06a3876a42323920fd3d7b52c21cd9bae659f0a1f29f9a0d0990c642`
+- Body SHA-256: `4e491ae06b9aec14fe732c9e86d349ea4827a94b68978c23f2ba5526be8f7703`
 
 ## Audit Summary
 
@@ -21,4 +21,4 @@
 
 ## Findings
 
-  - std.cosmology.hubble_companion_same_host::paired_hosts COMPARED(chi2=2565570031457820002108634191372193866/507058725992252991607672324038102065 dimensionless (~5.05971))  [assumptions=4, ontology=1]
+  - std.cosmology.same_host::paired_hosts COMPARED(chi2=2565570031457820002108634191372193866/507058725992252991607672324038102065 dimensionless (~5.05971))  [assumptions=4, ontology=1]

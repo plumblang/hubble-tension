@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-345c8c0d7707c64a433219908c93e932d37d9c261b03f692e1d4d11a15bb375a`
+- Attempt: `attempt-e45f603acffbc5dc2cf60e3045f891a2c15082abd0f495f472f125b6bc9f7450`
 - Target: `analyses/early_dark_energy/candidate.plumb`
-- IR SHA-256: `3f5fc82306650731885b557340ecaa8caf6ab8ad8582cf517bf18ddac52cb3d9`
-- Inputs SHA-256: `7954b7baaa7f0053d439eda17afb61df4591d9ecc6629fceed69614dd2fe09f1`
-- Body SHA-256: `40d0b375864aa92ff033b5d6c2b940698d3e5b8441c4542b941255f33297d99c`
+- IR SHA-256: `7df365a62618b42371a3043812c04c9075e7502c8782c6af949abc84fafce832`
+- Inputs SHA-256: `f211b1f35df95f5737c5625f25846a44999f29fb357498d03f3fe542ca92b244`
+- Body SHA-256: `58dc33624e10d2fe8f121fb1b93b72a5fee686b376722dff448e69492f00e3e3`
 
 ## Audit Summary
 
@@ -23,4 +23,4 @@
 
 ## Findings
 
-  - std.cosmology.hubble_companion_duality::duality_tilt BLOCKED(IncompatibleConditioning): `artola_dovekie_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant  [assumptions=5, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `artola_2026_duality_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant  [assumptions=5, ontology=2]

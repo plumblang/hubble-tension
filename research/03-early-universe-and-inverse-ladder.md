@@ -407,7 +407,7 @@ in `src/evaluate/claims.rs`. Lines marked `-- GAP:` need new language or kernel 
 
 ```plumb
 -- std.cosmology.early  (proposed)
-import std.cosmology
+import std.cosmology.flrw
 import std.atomic
 
 assumptions PhysicalOntology {

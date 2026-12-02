@@ -1,11 +1,11 @@
-import std.astronomy.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
-import std.astronomy.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection, regime.h0dn_flow_cosmography)
-import std.astronomy.same_host_indicators (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
-import std.cosmology.hubble_backbone
-import std.cosmology.hubble_companions (backbone_lcdm_growth)
-import std.cosmology.distance_duality (propagation.tilt)
+import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.ladder.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection, regime.h0dn_flow_cosmography)
+import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.cosmology.expansion
+import std.cosmology.lcdm (flat_lcdm_growth)
+import std.cosmology.propagation (propagation.tilt)
 
-theory baseline_lcdm extends backbone_lcdm_baseline {
+theory baseline_lcdm extends flat_lcdm_background {
   predict h0dn.five_log10_h0 = 5 mag * log10(H0 / 1 km/s/Mpc)
     assuming stat.h0dn_gls, stat.h0dn_range_projection, regime.h0dn_flow_cosmography
   predict local_ladder.ceph_host_true_minus_gr = 0 mag
@@ -15,7 +15,7 @@ theory baseline_lcdm extends backbone_lcdm_baseline {
     assuming regime.flat_lcdm_background, ontology.cold_dark_matter, regime.template_near_fiducial
 }
 
-theory baseline_growth extends backbone_lcdm_growth {
+theory baseline_growth extends flat_lcdm_growth {
 }
 
 -- The DES release subtracts a common nominal M0. Profile its additive

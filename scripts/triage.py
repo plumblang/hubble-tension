@@ -13,8 +13,14 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIMARY = "std.cosmology.hubble_backbone"
-COMPANIONS = ("growth", "dovekie", "h0dn", "same_host", "duality")
+PRIMARY = "std.cosmology.expansion"
+COMPANIONS = {
+    "growth": "std.cosmology.growth",
+    "dovekie": "std.cosmology.expansion.dovekie",
+    "h0dn": "std.cosmology.expansion.h0dn",
+    "same_host": "std.cosmology.same_host",
+    "duality": "std.cosmology.duality",
+}
 
 
 def read_json(path):
@@ -120,13 +126,12 @@ def audit(binary, folder, temporary, check):
         cases.extend([
             ("historical_box", PRIMARY, theory),
             ("primary_dovekie_witness", PRIMARY, "late_w0wa_dovekie_at_claim"),
-            ("dovekie_witness", "std.cosmology.hubble_companion_dovekie", "late_w0wa_dovekie_at_claim"),
+            ("dovekie_witness", "std.cosmology.expansion.dovekie", "late_w0wa_dovekie_at_claim"),
         ])
-    for name in COMPANIONS:
+    for name, scope in COMPANIONS.items():
         model = "baseline_growth" if control and name == "growth" else box
         if name == "dovekie":
             model = f"{box}_dovekie"
-        scope = f"std.cosmology.hubble_companion_{name}"
         cases.append((name, scope, model))
         if paper_point:
             pinned = f"{theory}_at_claim"

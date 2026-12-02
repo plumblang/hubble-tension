@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-ca76e10f7c17e075eac22f1aecec348ef2fc17a762a5ccf3ef1f6305f025f37d`
+- Attempt: `attempt-84910446102c13ea4e54b56cd01860770987450077c0e6c356a254d49796ce58`
 - Target: `analyses/early_dark_energy/candidate.plumb`
-- IR SHA-256: `18df4bddb58b36f8f5af909b248b443ea9a01e33b72525ff8a2d1b56a03c63cd`
-- Inputs SHA-256: `7a5bb932d2dd4c00c2241042dd879202918aea5938f918e4984714a51e4a9290`
-- Body SHA-256: `a91e275f21cae562e07cf73cc69c94cdcb7233f083fcab9c16ef4b51d7046561`
+- IR SHA-256: `8725cbe6bcafd0d823c6b8c7583220c44e38664bba02f614e5596c9131f8908a`
+- Inputs SHA-256: `1a3090277b1eeebecc762ddb759662846902421b1981b126a193d12d5876c8d4`
+- Body SHA-256: `5ef35640ed5e94e288e17f83b24eed44de9f42fbcbe5c30f49adbf7e23f056f3`
 
 ## Audit Summary
 
@@ -19,13 +19,13 @@
 | Class | Count |
 | --- | ---: |
 | total_obligations | 4 |
-| `blocked` | 1 |
+| `blocked` | 2 |
 | `compared` | 1 |
-| `unresolved` | 2 |
+| `unresolved` | 1 |
 
 ## Findings
 
-  - std.cosmology.hubble_companion_dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.hubble_companion_dovekie::dovekie_sn UNRESOLVED(BoundTooLoose): validated enclosures straddle a block budget after 67 boxes (search limit 64)  [assumptions=7, ontology=1]
-  - std.cosmology.hubble_companion_dovekie::global_joint UNRESOLVED(BoundTooLoose): validated enclosures straddle a block budget after 64 boxes (search limit 64)  [assumptions=19, ontology=1]
-  - std.cosmology.hubble_companion_dovekie::shoes_mb COMPARED(chi2=0 dimensionless)  [assumptions=9, ontology=1]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=10, ontology=2]
+  - std.cosmology.expansion.dovekie::dovekie_sn UNRESOLVED(BoundTooLoose): validated enclosures straddle a block budget after 67 boxes (search limit 64)  [assumptions=7, ontology=1]
+  - std.cosmology.expansion.dovekie::global_joint BLOCKED(UnknownDatasetDependence): `des_dovekie_split_sn` and `shoes_2022_mb_marginal` both read the opaque lineage tag `benchmark.sn2001ah_event`, so the joint comparison would count it twice  [assumptions=19, ontology=1]
+  - std.cosmology.expansion.dovekie::shoes_mb COMPARED(chi2=0 dimensionless)  [assumptions=9, ontology=1]

@@ -257,7 +257,7 @@ Using the parsec definition and Julian years gives **12.91355 Gyr** at $(H_0,\Om
 
 ## Executable reductions
 
-Use `plumb doc std.cosmology.hubble_backbone` and `plumb doc std.cosmology.hubble_companions` for the exact reductions and current scope membership. The study records each proposal and its dependence on these inputs separately.
+Use `plumb doc std.cosmology.expansion` and `plumb doc std.cosmology.growth` for the exact reductions and current scope membership. The study records each proposal and its dependence on these inputs separately.
 
 
 | Possible future standard-library definition or factor | Flagship-only design and validation |

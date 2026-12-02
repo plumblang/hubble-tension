@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-88186282f137b425521d811fa453c705ee9010fae74b159c40cffeb2415f278a`
+- Attempt: `attempt-cd042d58ef0a63b20f923ec3a0fb8b3493ae4c084654b8e0d1846f374422e351`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
-- IR SHA-256: `3e3398dd1ace8f3c61a5ea76949a69e1fbe73d615b1d18d9ff1220212cba41b7`
-- Inputs SHA-256: `f5f4f039109b14c3ad7a2b2cdfc8550901f7858429953ffc25d86172453e2368`
-- Body SHA-256: `cfebe7a886b6ae690876ae3fbbfe011cb13103b81c51ec4ffcdec45e3eb5c951`
+- IR SHA-256: `26c3964a71002ed3286d090cb19deba9d6be6b790b169431f363eb4f0d2a7991`
+- Inputs SHA-256: `ca5d9e7d1ee4d98c0aa99c09625d3af5b1bf7bac93a34d78679d9692a994d9f8`
+- Body SHA-256: `cbbf1c0ccc572d9258effd6cfd7b54a3a8a3a91c0f561fb858f2750165ac82c9`
 
 ## Audit Summary
 
@@ -22,5 +22,5 @@
 
 ## Findings
 
-  - std.cosmology.hubble_companion_growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_lrg2_shape` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  [assumptions=4, ontology=1]
-  - std.cosmology.hubble_companion_growth::shear_s8 BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  [assumptions=3, ontology=1]
+  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  [assumptions=4, ontology=1]
+  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  [assumptions=3, ontology=1]

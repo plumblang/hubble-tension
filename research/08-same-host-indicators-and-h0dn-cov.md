@@ -316,7 +316,7 @@ nuisance n4258_trgb_tip: mag ~ gaussian(sigma = 0.025 mag)
 artifact paired_axes: Axes from "data/cchp_r24_paired.axes.json" rows 10
 artifact paired: Table from "data/cchp_r24_paired.table.json" axes paired_axes rows 10
 
-inference ceph_4258: Vector[paired_axes, mag] {
+inference r24_ceph_4258: Vector[paired_axes, mag] {
   value paired["mu_ceph_r24_printed"] - 0.001 mag
   shared ngc4258_geom along ones
   shared n4258_ceph_intercept along ones
@@ -324,7 +324,7 @@ inference ceph_4258: Vector[paired_axes, mag] {
   conditioned on r24_hst_pl_fit requires calibration.n4258_only
 }
 
-inference trgb_4258: Vector[paired_axes, mag] {
+inference f25_trgb_4258: Vector[paired_axes, mag] {
   value paired["mu_trgb_f115w"]
   shared ngc4258_geom along ones
   shared n4258_trgb_tip along ones
@@ -332,13 +332,13 @@ inference trgb_4258: Vector[paired_axes, mag] {
   conditioned on f25_jwst_tip_fit requires calibration.n4258_only
 }
 
-inference matched_delta: Vector[paired_axes, mag] {
-  value ceph_4258 - trgb_4258
+inference cchp_r24_ceph_minus_trgb: Vector[paired_axes, mag] {
+  value r24_ceph_4258 - f25_trgb_4258
   assuming regime.paired_stellar_reduction
 }
 ```
 
-Bind the anchor-photometry variables to the **negative** source intercept/tip if describing them as additive errors on the apparent measurements themselves. The sketch uses positive response along each modulus for the equivalent zero-point correction coordinate. With cross-photometry terms, use the original column sign convention consistently. The exact algebraic cancellation at this point is the shared `ngc4258_geom` response. The two photometric nuisance identities survive. A scratch test of the paired sketch under the declared diagonal residual model obtained $\chi^2\simeq5.05971$ against a fixed zero offset. Increasing the $0.032$ mag common geometry sigma to $0.320$ mag gave the same exact rational statistic. This is a check of propagation under that input model. Verify the JSON axes use the role `local_ladder.ceph_minus_trgb` for `matched_delta`. If the implementation requires separately typed input axes, project the input vectors to that common host axis by a checked row map before subtraction. [Plumb bias algebra](/home/szymon/Projects/plumb/guide/04-biases-and-errors.md:32) · [Plumb factor composition](/home/szymon/Projects/plumb/guide/05-composition-and-ladders.md:1)
+Bind the anchor-photometry variables to the **negative** source intercept/tip if describing them as additive errors on the apparent measurements themselves. The sketch uses positive response along each modulus for the equivalent zero-point correction coordinate. With cross-photometry terms, use the original column sign convention consistently. The exact algebraic cancellation at this point is the shared `ngc4258_geom` response. The two photometric nuisance identities survive. A scratch test of the paired sketch under the declared diagonal residual model obtained $\chi^2\simeq5.05971$ against a fixed zero offset. Increasing the $0.032$ mag common geometry sigma to $0.320$ mag gave the same exact rational statistic. This is a check of propagation under that input model. Verify the JSON axes use the role `local_ladder.ceph_minus_trgb` for `cchp_r24_ceph_minus_trgb`. If the implementation requires separately typed input axes, project the input vectors to that common host axis by a checked row map before subtraction. [Plumb bias algebra](/home/szymon/Projects/plumb/guide/04-biases-and-errors.md:32) · [Plumb factor composition](/home/szymon/Projects/plumb/guide/05-composition-and-ladders.md:1)
 
 For the selection experiment, use the same R24 A1 N4258-only HST **SN-event** factor, $m_B^0-\mu_{C,h}$, under each fixed membership mask and hold everything downstream fixed. In the released summaries those event moduli inherit a host-scoped error and an anchor tie. Construct $C_{M_B}$ from both branches, using both off-diagonal host replication and SN photometry dependence. Use repeated rows only on this axis. The mask is a fixed membership covariate for the conditional reproduction. A population claim about selection on magnitude or radial-tip detectability requires an explicit selection model.
 
@@ -392,7 +392,7 @@ Generate a `predict` arm for `local_ladder.ceph_minus_trgb(h)` using the locked 
 
 ## Executable reductions
 
-The paired-host factors and compact H0DN projection are available through `plumb doc std.astronomy.same_host_indicators` and `plumb doc std.astronomy.h0dn`. The source comparisons above document the host selection, covariance limitations and stellar-response interpretation.
+The paired-host factors and compact H0DN projection are available through `plumb doc std.astronomy.ladder.same_host` and `plumb doc std.astronomy.ladder.h0dn`. The source comparisons above document the host selection, covariance limitations and stellar-response interpretation.
 
 ### 4.2 Acceptance cases and evidence tiers
 

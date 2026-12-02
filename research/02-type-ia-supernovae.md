@@ -384,7 +384,7 @@ with w0waCDM consuming `shoes_ladder` must be `blocked incompatible_conditioning
 
 ```plumb
 import ladder.cepheid_hosts          -- exports inference mu_host : Vector[sn_hosts, mag] with its 37x37 cov
-import std.photometry.fragilistic    -- nuisance zp[survey, filter] pooled by symbol
+import std.astronomy.photometry.fragilistic    -- nuisance zp[survey, filter] pooled by symbol
 
 assumption regime.cosmography_low_z: RegimeApproximation "Third-order kinematic D_L expansion for z <= 0.15"
 assumption math.snap_bound: MathematicalPremise "|s0| <= 2 gives O(z^3) remainder <= 2e-4 mag for z <= 0.15"

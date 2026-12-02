@@ -1,32 +1,32 @@
-import std.cosmology.deuterium_abundance (pisanti_2021_standard_dh, regime.pisanti_2021_standard_fit)
-import std.cosmology.distance_duality (propagation.tilt)
-import std.astronomy.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
-import std.astronomy.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
-import std.astronomy.same_host_indicators (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
-import std.cosmology.hubble_backbone
+import std.cosmology.bbn.deuterium (pisanti_2021_standard_dh, regime.pisanti_2021_standard_fit)
+import std.cosmology.propagation (propagation.tilt)
+import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.ladder.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
+import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.cosmology.expansion
 
 assumption regime.cand.endpoint_proxy: RegimeApproximation "Leading mass-scaled epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template."
 
 assumption ontology.cand.recombination_mass: PhysicalOntology "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density."
 
-theory varying_electron_mass extends backbone_lcdm_baseline {
+theory varying_electron_mass extends flat_lcdm_background {
   mass_ratio in [0.4, 1.6]
   b in [0.01, 0.034]
   cdm in [0.04, 0.2]
   def bc = b + cdm
   assume ontology.cand.recombination_mass
-  def light = t1_light(3.044)
+  def light = flrw_light(3.044)
   def rs(z): Mpc = rd_at_drag(z, baryons, matter_bc, 3.044, 2.7255 K)
-  def zd = mass_ratio * (1 + t1_drag(b, bc)) - 1
-  def zs = mass_ratio * (1 + t1_star(b, bc)) - 1
-  def theta = rs(zs) / t1_dm(zs, bc, light, 0, vacuum)
+  def zd = mass_ratio * (1 + camb_drag(b, bc)) - 1
+  def zs = mass_ratio * (1 + camb_star(b, bc)) - 1
+  def theta = rs(zs) / flrw_dm(zs, bc, light, 0, vacuum)
   predict bbn.deuterium_ratio = fields_deuterium(fields_eta10(baryons, 3), 3)
     assuming regime.fields_central_rates, calibration.primordial_deuterium_fit
   predict bbn.helium_mass_fraction = fields_helium(fields_eta10(baryons, 3), 3)
     assuming regime.fields_central_rates, calibration.primordial_helium_fit
   predict acoustic assuming regime.cand.endpoint_proxy {
     early.theta_star = theta
-    early.omega_b = baryons
+    cosmo.omega_b = baryons
     early.omega_bc = matter_bc
   }
   predict bao_ratios assuming regime.cand.endpoint_proxy, ontology.cold_dark_matter {

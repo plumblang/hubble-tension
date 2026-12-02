@@ -281,7 +281,8 @@ The checked-out Plumb reference for this sketch is `09abc8b`. Current grammar in
 ### 4.1 Dust-tracker computation and fixed-coordinate fixtures
 
 ~~~plumb
-import std.cosmology.cmb_bao
+import std.cosmology.cmb.planck_2018
+import std.cosmology.lss.desi_dr2_bao
 
 roles geometry {
   sn_magnitude: mag "Predicted SN peak magnitude after the declared calibration"

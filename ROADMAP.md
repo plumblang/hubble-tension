@@ -33,7 +33,7 @@ Audits against a frozen, lockfile-pinned scope return a deterministic receipt (`
 | Tier | Hubble-flagship inputs | Role |
 | --- | --- | --- |
 | **T0** | Published scalars with explicit conditioning: $H_0$, $M_B$, $a_B$, BAO $h\cdot r_d$, Planck $r_d$, BBN $\omega_b$, H0DN Table 4. | Sanity checks, structural scaling kills, quick routing. |
-| **T1** | Correlated compressed likelihoods: DESI DR2 13-row BAO + covariance, early-$\Lambda$CDM $(\theta_*, \omega_b, \omega_{bc})$ 3×3 block, Cooke D/H and Aver helium with explicit central-rate BBN responses, SH0ES-excised Pantheon+ magnitudes, the R22 full-fit magnitude marginal and analytic drag ruler, correlated chronometers, globular-cluster age. | **Primary triage backbone** (`std.cosmology.hubble_backbone`). |
+| **T1** | Correlated compressed likelihoods: DESI DR2 13-row BAO + covariance, early-$\Lambda$CDM $(\theta_*, \omega_b, \omega_{bc})$ 3×3 block, Cooke D/H and Aver helium with explicit central-rate BBN responses, SH0ES-excised Pantheon+ magnitudes, the R22 full-fit magnitude marginal and analytic drag ruler, correlated chronometers, globular-cluster age. | **Primary triage backbone** (`std.cosmology.expansion`). |
 | **T2** | Byte-pinned primary data vectors: SH0ES R22 FITS $y, L, C$ ($3492\times 47$), Pantheon+ (1701 SNe), DES-Dovekie, H0DN covariances. | Native re-derivation (`M1`), baseline tier coherence, finalist deep-checks. |
 | **T3** | Optional versioned external backends (CLASS/CAMB Boltzmann codes; full Planck, ACT, SPT TT/TE/EE likelihoods) behind versioned pins and code-discrepancy bounds. | Optional depth for finalists only. Always tagged **backend-evaluated**, never kernel-certified. |
 
@@ -60,7 +60,7 @@ Cross-module fit outputs (`fit ... emit` → `body.emitted`, consumed via `pin`)
 
 ## 5. Frozen study scopes
 
-The primary scope is `std.cosmology.hubble_backbone`. Each listed budget is an executable χ² cut. An empty overlap exclusion list describes the registered data leaves. Cross-calibration covariance remains a separate empirical question.
+The primary scope is `std.cosmology.expansion`. Each listed budget is an executable χ² cut. An empty overlap exclusion list describes the registered data leaves. Cross-calibration covariance remains a separate empirical question.
 
 | Block | Observations and budgets |
 |---|---|
@@ -71,9 +71,9 @@ The primary scope is `std.cosmology.hubble_backbone`. Each listed budget is an e
 | clocks | Correlated 15-row Moresco BC03 chronometers, 25. |
 | age | Valcin cluster age with shared stellar-scale bound, 9. |
 
-The companion suffixes under `std.cosmology.hubble_companion_` are `growth` (DESI DR1 LRG2 and DES Y6, 9 each), `dovekie` (Dovekie 22-bin magnitude, 27; DR2 BAO, 25; R22 magnitude marginal, 9), `h0dn` (V00 joint magnitude/Hubble factor, 9; early CMB, 9; DR2 BAO, 25), `same_host` (10 paired moduli, 18) and `duality` (Artola flat-background tilt, 9). The growth reference alone carries the free fluctuation amplitude. The DESI tracer overlap excludes an independent DR1-growth plus DR2-BAO likelihood.
+The study companions under `std.cosmology` are `growth` (DESI DR1 LRG2 and DES Y6, 9 each), `expansion.dovekie` (Dovekie 22-bin magnitude, 27; DR2 BAO, 25; R22 magnitude marginal, 9), `expansion.h0dn` (V00 joint magnitude/Hubble factor, 9; early CMB, 9; DR2 BAO, 25), `same_host` (10 paired moduli, 18) and `duality` (Artola flat-background tilt, 9). The growth reference alone carries the free fluctuation amplitude. The DESI tracer overlap excludes an independent DR1-growth plus DR2-BAO likelihood.
 
-Dovekie uses one additive magnitude offset for the released DES and legacy moduli. Its common range is [−1, 1] mag. At the lowest bin, $z=0.02757962$, the study boxes give $0.79<E(z')<1.25$ for $0\le z'\le z$. The modulus lies between 34.64 and 36.27 mag before the offset. The observed 35.41521 mag and the marginal bound $|r_1|\le\sqrt{27 C_{11}}<0.115$ mag already restrict a feasible offset to the declared range. The R22 marginal constrains its own magnitude coordinate. [DES release definition of MU](https://github.com/des-science/DES-SN5YR/blob/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/README.md)
+Dovekie uses one additive magnitude offset for the released DES and legacy moduli. Its common range is [−1, 1] mag. At the lowest bin, $z=0.02757962$, the study boxes give $0.79<E(z')<1.25$ for $0\le z'\le z$. The modulus lies between 34.64 and 36.27 mag before the offset. The observed 35.41521 mag and the marginal bound $|r_1|\le\sqrt{27 C_{11}}<0.115$ mag already restrict a feasible offset to the declared range. The R22 marginal constrains its own magnitude coordinate individually. SN 2001ah also enters Dovekie, so the joint witness covers Dovekie and BAO and excludes R22. [DES release definition of MU](https://github.com/des-science/DES-SN5YR/blob/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/README.md)
 
 As a numerical cross-check, adaptive integration of the late-time distances at the three stored joint witnesses gives Dovekie supernova χ² of 25.38600 (ΛCDM), 23.17564 (CPL) and 25.15458 (screened gravity), each below 27. The common offsets are −0.00860, +0.02259 and −0.01202 mag respectively. Each χ² agrees with the compressed GL8 evaluation within $2\times 10^{-9}$ at that point.
 
