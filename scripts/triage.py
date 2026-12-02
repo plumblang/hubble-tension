@@ -109,6 +109,11 @@ def audit(binary, folder, temporary, check):
         cases.append(("primary_witness", PRIMARY, f"{theory}_at_claim" if paper_point else theory))
     if theory in {"early_dark_energy", "varying_electron_mass"}:
         cases.append(("parthenope_at_claim", PRIMARY, f"{theory}_parthenope"))
+    if theory == "early_dark_energy":
+        cases.extend([
+            ("shoes_at_claim", PRIMARY, "early_dark_energy_shoes"),
+            ("shoes_parthenope_at_claim", PRIMARY, "early_dark_energy_shoes_parthenope"),
+        ])
     if theory == "extra_radiation":
         cases.append(("positive_box", PRIMARY, "additional_radiation"))
     if theory == "late_w0wa":

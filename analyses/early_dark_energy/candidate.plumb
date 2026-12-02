@@ -79,3 +79,19 @@ theory early_dark_energy_parthenope extends early_dark_energy_at_claim {
   predict bbn.deuterium_ratio = pisanti_2021_standard_dh(baryons)
     assuming regime.pisanti_2021_standard_fit, calibration.primordial_deuterium_fit
 }
+
+-- Poulin et al., arXiv:2505.08051v2, Table I, P-ACT-LBS plus SH0ES.
+-- The printed joint best fit has omega_bc above the backbone search window.
+theory early_dark_energy_shoes extends early_dark_energy {
+  little_h in [0.7249, 0.7249]
+  b in [0.02285, 0.02285]
+  bc in [0.15505, 0.15505]
+  f_c in [0.133, 0.133]
+  log_zc in [3.563, 3.563]
+  theta_i in [2.716, 2.716]
+}
+
+theory early_dark_energy_shoes_parthenope extends early_dark_energy_shoes {
+  predict bbn.deuterium_ratio = pisanti_2021_standard_dh(baryons)
+    assuming regime.pisanti_2021_standard_fit, calibration.primordial_deuterium_fit
+}
