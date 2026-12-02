@@ -1,0 +1,1871 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "certificate_memo_hits": [
+      "193c11dc1e849d1c818f41ac7c170c8f52b09712ae8e4ea6cb30f80f8c3d87b2",
+      "9b8087b8c3642b9656de459e42256ea48136894c4351e5c71a5d03960ded6511"
+    ],
+    "attempt_id": "attempt-f00a51194c01c412ed2aee7394df59198439dbd44b9918f0c252b53aebc83cef",
+    "timestamp_utc": "unix:1796244811",
+    "plumb_version": "0.0.1",
+    "target": "analyses/cold_nede/candidate.plumb",
+    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
+    "inputs_sha256": "b96e7d5e348c1e1065fc650d80fa898d41034a205664537e4caee126423a1e4e",
+    "ir_sha256": "7ad9f82f3496625947529d69fd00198e7202d6fa93074cce499bc4e601c967ca",
+    "body_sha256": "759b2b42ca47b6b3d37814370411623b1b98869c1928a43f5e08c5b57a2335f2",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "contradicted",
+      "next_action": "retire",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 18,
+        "candidate_assumptions": 11,
+        "dropped_assumptions": 9,
+        "price": 27
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.early_cmb_compression",
+        "regime.template_near_fiducial"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "7ad9f82f3496625947529d69fd00198e7202d6fa93074cce499bc4e601c967ca",
+    "scope_id": "std.cosmology.expansion",
+    "coverage": {
+      "total_obligations": 9,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 2,
+        "compared": 5,
+        "conflict": 2
+      },
+      "first_blocked": "std.cosmology.expansion::bao"
+    },
+    "findings": {
+      "std.cosmology.expansion::age": {
+        "obligation_id": "std.cosmology.expansion::age",
+        "observed": [
+          {
+            "name": "valcin_2026_gc_age",
+            "symbol": "std.cosmology.age.valcin_2026_gc_age",
+            "lineage": {
+              "origins": [
+                "std.cosmology.age.valcin_clusters"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "stellar_age(calibration.cluster_clock)",
+              "observation_sha256": "inline:valcin_2026_gc_age",
+              "prediction_sha256": "bridge:cold_nede.age.globular_cluster",
+              "axis_sha256": "",
+              "value": "280321986187829635327584317025213038899/42535295865117307932921825928971026432",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "candidate cold_nede.age.globular_cluster"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "regime.cand.nede_late": {
+              "id": "regime.cand.nede_late",
+              "kind": "regime_approximation",
+              "statement": "Matter-plus-Lambda late distances, stellar age and local expansion omit the residual decayed fluid and radiation; comparison to TriggerCLASS is available at the source point.",
+              "introduced_by": "candidate cold_nede.age.globular_cluster"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate cold_nede.age.globular_cluster"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Assumed hard envelope for sensitivity studies",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "valcin_2026_gc_age"
+            },
+            "std.cosmology.expansion::age::box.M_B": {
+              "id": "std.cosmology.expansion::age::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.b": {
+              "id": "std.cosmology.expansion::age::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.bc": {
+              "id": "std.cosmology.expansion::age::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.delay": {
+              "id": "std.cosmology.expansion::age::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.f_nede": {
+              "id": "std.cosmology.expansion::age::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.little_h": {
+              "id": "std.cosmology.expansion::age::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.log_mass": {
+              "id": "std.cosmology.expansion::age::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::age"
+            }
+          }
+        },
+        "active_biases": [
+          "valcin_2026_gc_age.noise",
+          "valcin_2026_gc_age.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cold_nede.age.globular_cluster",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
+          "chi2.hi": "280321986187829635327584317025213038899/42535295865117307932921825928971026432",
+          "chi2_min.hi": "280321986187829635327584317025213038899/42535295865117307932921825928971026432",
+          "chi2_min.lo": "230809605672764822360207118528116852983/85070591730234615865843651857942052864",
+          "param.M_B.hi": "-191/10",
+          "param.M_B.lo": "-98/5",
+          "param.M_B.unit": "mag",
+          "param.delay.hi": "2/5",
+          "param.delay.lo": "1/5",
+          "param.delay.unit": "Gyr",
+          "witness.M_B": "-30180651/1562500",
+          "witness.M_B.unit": "mag",
+          "witness.b": "459327/20000000",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "3070691/20000000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.delay": "1/5",
+          "witness.delay.unit": "Gyr",
+          "witness.f_nede": "51849/400000",
+          "witness.f_nede.unit": "Dimensionless",
+          "witness.little_h": "7146053/10000000",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.log_mass": "2574423/1000000",
+          "witness.log_mass.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.expansion::bao": {
+        "obligation_id": "std.cosmology.expansion::bao",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.template_near_fiducial",
+          "detail": "`desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate cold_nede.bao_ratios"
+            },
+            "regime.cand.nede_acoustics": {
+              "id": "regime.cand.nede_acoustics",
+              "kind": "regime_approximation",
+              "statement": "Geometrical diagnostics use standard drag and last-scattering epoch fits. Matching the trigger perturbations, computing recombination and transferring the CMB and BAO likelihoods require separate checks.",
+              "introduced_by": "candidate cold_nede.bao_ratios"
+            },
+            "regime.cand.nede_late": {
+              "id": "regime.cand.nede_late",
+              "kind": "regime_approximation",
+              "statement": "Matter-plus-Lambda late distances, stellar age and local expansion omit the residual decayed fluid and radiation; comparison to TriggerCLASS is available at the source point.",
+              "introduced_by": "candidate cold_nede.bao_ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "std.cosmology.expansion::bao::box.M_B": {
+              "id": "std.cosmology.expansion::bao::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::bao"
+            },
+            "std.cosmology.expansion::bao::box.b": {
+              "id": "std.cosmology.expansion::bao::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::bao"
+            },
+            "std.cosmology.expansion::bao::box.bc": {
+              "id": "std.cosmology.expansion::bao::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::bao"
+            },
+            "std.cosmology.expansion::bao::box.delay": {
+              "id": "std.cosmology.expansion::bao::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::bao"
+            },
+            "std.cosmology.expansion::bao::box.f_nede": {
+              "id": "std.cosmology.expansion::bao::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::bao"
+            },
+            "std.cosmology.expansion::bao::box.little_h": {
+              "id": "std.cosmology.expansion::bao::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::bao"
+            },
+            "std.cosmology.expansion::bao::box.log_mass": {
+              "id": "std.cosmology.expansion::bao::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::bao"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cold_nede.bao_ratios",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
+          "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
+        }
+      },
+      "std.cosmology.expansion::clocks": {
+        "obligation_id": "std.cosmology.expansion::clocks",
+        "observed": [
+          {
+            "name": "moresco_2020_cc15",
+            "symbol": "std.cosmology.chronometers.moresco_2020_cc15",
+            "lineage": {
+              "origins": [
+                "std.cosmology.chronometers.cc15_sample"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
+              "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
+              "prediction_sha256": "bridge:cold_nede.cc.bc03_rate",
+              "covariance_sha256": "1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
+              "value": "297263741528691906100386041290445693165683/43556142965880123323311949751266331066368",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate cold_nede.cc.bc03_rate"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "regime.cand.nede_late": {
+              "id": "regime.cand.nede_late",
+              "kind": "regime_approximation",
+              "statement": "Matter-plus-Lambda late distances, stellar age and local expansion omit the residual decayed fluid and radiation; comparison to TriggerCLASS is available at the source point.",
+              "introduced_by": "candidate cold_nede.cc.bc03_rate"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate cold_nede.cc.bc03_rate"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "moresco_2020_cc15"
+            },
+            "std.cosmology.expansion::clocks::box.M_B": {
+              "id": "std.cosmology.expansion::clocks::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.b": {
+              "id": "std.cosmology.expansion::clocks::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.bc": {
+              "id": "std.cosmology.expansion::clocks::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.delay": {
+              "id": "std.cosmology.expansion::clocks::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.f_nede": {
+              "id": "std.cosmology.expansion::clocks::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.little_h": {
+              "id": "std.cosmology.expansion::clocks::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.log_mass": {
+              "id": "std.cosmology.expansion::clocks::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            }
+          }
+        },
+        "active_biases": [
+          "moresco_2020_cc15.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cold_nede.cc.bc03_rate",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
+          "chi2.hi": "297263741528691906100386041290445693165683/43556142965880123323311949751266331066368",
+          "chi2_min.hi": "297263741528691906100386041290445693165683/43556142965880123323311949751266331066368",
+          "chi2_min.lo": "1189054966114767624401357815683713767815969/174224571863520493293247799005065324265472",
+          "param.M_B.hi": "-191/10",
+          "param.M_B.lo": "-98/5",
+          "param.M_B.unit": "mag",
+          "param.delay.hi": "2/5",
+          "param.delay.lo": "1/5",
+          "param.delay.unit": "Gyr",
+          "witness.M_B": "-30180651/1562500",
+          "witness.M_B.unit": "mag",
+          "witness.b": "459327/20000000",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "3070691/20000000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.delay": "1/5",
+          "witness.delay.unit": "Gyr",
+          "witness.f_nede": "51849/400000",
+          "witness.f_nede.unit": "Dimensionless",
+          "witness.little_h": "7146053/10000000",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.log_mass": "2574423/1000000",
+          "witness.log_mass.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.expansion::deuterium": {
+        "obligation_id": "std.cosmology.expansion::deuterium",
+        "observed": [
+          {
+            "name": "cooke_2018_dh",
+            "symbol": "std.cosmology.bbn.primordial.cooke_2018_dh",
+            "lineage": {
+              "origins": [],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [cooke_2018_dh]; joint chi2 >= 21196374177448321931439794153872627898751627892730719184393477933052332192085921546836401/1474560000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate cold_nede_parthenope.bbn.deuterium_ratio"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "candidate cold_nede_parthenope.bbn.deuterium_ratio"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "std.cosmology.expansion::deuterium::box.M_B": {
+              "id": "std.cosmology.expansion::deuterium::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.b": {
+              "id": "std.cosmology.expansion::deuterium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.bc": {
+              "id": "std.cosmology.expansion::deuterium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.delay": {
+              "id": "std.cosmology.expansion::deuterium::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.f_nede": {
+              "id": "std.cosmology.expansion::deuterium::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.little_h": {
+              "id": "std.cosmology.expansion::deuterium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.log_mass": {
+              "id": "std.cosmology.expansion::deuterium::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cold_nede_parthenope.bbn.deuterium_ratio",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
+          "chi2_min.hi": "21196374177448321931439794153872627898751627892730719184393477933052332192085921546836401/1474560000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "chi2_min.lo": "21196374177448321931439794153872627898751627892730719184393477933052332192085921546836401/1474560000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "conflict_core": "cooke_2018_dh",
+          "conflict_core.assumptions": "calibration.primordial_deuterium_fit,ontology.cand.cold_nede,regime.pisanti_2021_standard_fit,stat.abundance_marginal,std.cosmology.expansion::deuterium::box.M_B,std.cosmology.expansion::deuterium::box.b,std.cosmology.expansion::deuterium::box.bc,std.cosmology.expansion::deuterium::box.delay,std.cosmology.expansion::deuterium::box.f_nede,std.cosmology.expansion::deuterium::box.little_h,std.cosmology.expansion::deuterium::box.log_mass",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "cooke_2018_dh",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "21196374177448321931439794153872627898751627892730719184393477933052332192085921546836401/1474560000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "std.cosmology.expansion::early": {
+        "obligation_id": "std.cosmology.expansion::early",
+        "observed": [
+          {
+            "name": "planck_pr4_camspec_compressed",
+            "symbol": "std.cosmology.cmb.early_lcdm.planck_pr4_camspec_compressed",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.planck_pr3_simall_ee_low_ell",
+                "benchmark.planck_pr4_camspec_ttteee",
+                "benchmark.planck_pr4_lensing"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.early_cmb_compression",
+          "detail": "`planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "planck_pr4_camspec_compressed"
+            },
+            "regime.cand.nede_acoustics": {
+              "id": "regime.cand.nede_acoustics",
+              "kind": "regime_approximation",
+              "statement": "Geometrical diagnostics use standard drag and last-scattering epoch fits. Matching the trigger perturbations, computing recombination and transferring the CMB and BAO likelihoods require separate checks.",
+              "introduced_by": "candidate cold_nede.acoustic"
+            },
+            "regime.early_cmb_compression": {
+              "id": "regime.early_cmb_compression",
+              "kind": "regime_approximation",
+              "statement": "Standard early physics with late effects marginalized",
+              "introduced_by": "planck_pr4_camspec_compressed"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "planck_pr4_camspec_compressed"
+            },
+            "std.cosmology.expansion::early::box.M_B": {
+              "id": "std.cosmology.expansion::early::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::early"
+            },
+            "std.cosmology.expansion::early::box.b": {
+              "id": "std.cosmology.expansion::early::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::early"
+            },
+            "std.cosmology.expansion::early::box.bc": {
+              "id": "std.cosmology.expansion::early::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::early"
+            },
+            "std.cosmology.expansion::early::box.delay": {
+              "id": "std.cosmology.expansion::early::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::early"
+            },
+            "std.cosmology.expansion::early::box.f_nede": {
+              "id": "std.cosmology.expansion::early::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::early"
+            },
+            "std.cosmology.expansion::early::box.little_h": {
+              "id": "std.cosmology.expansion::early::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::early"
+            },
+            "std.cosmology.expansion::early::box.log_mass": {
+              "id": "std.cosmology.expansion::early::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::early"
+            }
+          }
+        },
+        "active_biases": [
+          "planck_pr4_camspec_compressed.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cold_nede.acoustic",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
+          "conditioning.missing.planck_pr4_camspec_compressed": "ontology.standard_bbn_recombination,regime.early_cmb_compression"
+        }
+      },
+      "std.cosmology.expansion::global_joint": {
+        "obligation_id": "std.cosmology.expansion::global_joint",
+        "observed": [
+          {
+            "name": "pantheon_plus_calibrator_mb",
+            "symbol": "std.astronomy.supernovae.pantheon_plus.pantheon_plus_calibrator_mb",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
+                "std.astronomy.ladder.parallax.lmc_deb",
+                "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.supernovae.shoes_2022.r22_anand_common_events",
+                "std.astronomy.supernovae.shoes_2022.sn2013aa_event",
+                "std.astronomy.supernovae.shoes_2022.sn2017cbv_event"
+              ],
+              "tags": [
+                "benchmark.sn1981b_event",
+                "benchmark.sn2001el_event",
+                "benchmark.sn2007sr_event",
+                "benchmark.sn2011fe_event",
+                "benchmark.sn2012cg_event",
+                "benchmark.sn2012fr_event"
+              ],
+              "releases": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_calibrators_77": null
+              },
+              "objects": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_plus_sn": null
+              }
+            }
+          },
+          {
+            "name": "pantheon_plus_disjoint_sn",
+            "symbol": "std.astronomy.supernovae.pantheon_plus.pantheon_plus_disjoint_sn",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.des_cid1248677"
+              ],
+              "releases": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_disjoint_1298": null
+              },
+              "objects": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_plus_sn": null
+              }
+            }
+          },
+          {
+            "name": "cooke_2018_dh",
+            "symbol": "std.cosmology.bbn.primordial.cooke_2018_dh",
+            "lineage": {
+              "origins": [],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "aver_2021_yp",
+            "symbol": "std.cosmology.bbn.primordial.aver_2021_yp",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.hebcd_sbs0940_544_2"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "moresco_2020_cc15",
+            "symbol": "std.cosmology.chronometers.moresco_2020_cc15",
+            "lineage": {
+              "origins": [
+                "std.cosmology.chronometers.cc15_sample"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "valcin_2026_gc_age",
+            "symbol": "std.cosmology.age.valcin_2026_gc_age",
+            "lineage": {
+              "origins": [
+                "std.cosmology.age.valcin_clusters"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "a certified block lower bound exceeds its budget throughout the parameter domain"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate cold_nede.cc.bc03_rate"
+            },
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "candidate cold_nede.age.globular_cluster"
+            },
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_cepheid_distances": {
+              "id": "calibration.pantheon_cepheid_distances",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ standardized calibrator magnitudes and released Cepheid host moduli, including host covariance",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "calibration.pantheon_disjoint": {
+              "id": "calibration.pantheon_disjoint",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ STAT+SYS 20-bin GLS compression over 1,298 SH0ES-disjoint rows (zHD > 0.01)",
+              "introduced_by": "candidate cold_nede.sn.pantheon_disjoint_mb"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate cold_nede_parthenope.bbn.deuterium_ratio"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "aver_2021_yp"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "flat_lcdm_background.sn.m_b_pantheon_plus"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "regime.bbn_equivalent_radiation": {
+              "id": "regime.bbn_equivalent_radiation",
+              "kind": "regime_approximation",
+              "statement": "Constant equivalent radiation at weak freezeout",
+              "introduced_by": "flat_lcdm_background.bbn.helium_mass_fraction"
+            },
+            "regime.cand.nede_late": {
+              "id": "regime.cand.nede_late",
+              "kind": "regime_approximation",
+              "statement": "Matter-plus-Lambda late distances, stellar age and local expansion omit the residual decayed fluid and radiation; comparison to TriggerCLASS is available at the source point.",
+              "introduced_by": "candidate cold_nede.age.globular_cluster, candidate cold_nede.cc.bc03_rate, candidate cold_nede.sn.pantheon_disjoint_mb"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "flat_lcdm_background.bbn.helium_mass_fraction"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate cold_nede.age.globular_cluster, candidate cold_nede.sn.pantheon_disjoint_mb"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "candidate cold_nede_parthenope.bbn.deuterium_ratio"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate cold_nede.cc.bc03_rate"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Assumed hard envelope for sensitivity studies",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.pantheon_calibrator_shape": {
+              "id": "stat.pantheon_calibrator_shape",
+              "kind": "statistical_model",
+              "statement": "Joint Gaussian projection of the nominal Pantheon+ STAT+SYS covariance onto the calibrator magnitude and retained redshift bins",
+              "introduced_by": "pantheon_calibrator_shape_covariance"
+            },
+            "std.cosmology.expansion::age::box.M_B": {
+              "id": "std.cosmology.expansion::age::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.b": {
+              "id": "std.cosmology.expansion::age::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.bc": {
+              "id": "std.cosmology.expansion::age::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.delay": {
+              "id": "std.cosmology.expansion::age::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.f_nede": {
+              "id": "std.cosmology.expansion::age::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.little_h": {
+              "id": "std.cosmology.expansion::age::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::age::box.log_mass": {
+              "id": "std.cosmology.expansion::age::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::age"
+            },
+            "std.cosmology.expansion::clocks::box.M_B": {
+              "id": "std.cosmology.expansion::clocks::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.b": {
+              "id": "std.cosmology.expansion::clocks::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.bc": {
+              "id": "std.cosmology.expansion::clocks::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.delay": {
+              "id": "std.cosmology.expansion::clocks::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.f_nede": {
+              "id": "std.cosmology.expansion::clocks::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.little_h": {
+              "id": "std.cosmology.expansion::clocks::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::clocks::box.log_mass": {
+              "id": "std.cosmology.expansion::clocks::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::clocks"
+            },
+            "std.cosmology.expansion::deuterium::box.M_B": {
+              "id": "std.cosmology.expansion::deuterium::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.b": {
+              "id": "std.cosmology.expansion::deuterium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.bc": {
+              "id": "std.cosmology.expansion::deuterium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.delay": {
+              "id": "std.cosmology.expansion::deuterium::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.f_nede": {
+              "id": "std.cosmology.expansion::deuterium::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.little_h": {
+              "id": "std.cosmology.expansion::deuterium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::deuterium::box.log_mass": {
+              "id": "std.cosmology.expansion::deuterium::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::deuterium"
+            },
+            "std.cosmology.expansion::global_joint::box.M_B": {
+              "id": "std.cosmology.expansion::global_joint::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::global_joint"
+            },
+            "std.cosmology.expansion::global_joint::box.b": {
+              "id": "std.cosmology.expansion::global_joint::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::global_joint"
+            },
+            "std.cosmology.expansion::global_joint::box.bc": {
+              "id": "std.cosmology.expansion::global_joint::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::global_joint"
+            },
+            "std.cosmology.expansion::global_joint::box.delay": {
+              "id": "std.cosmology.expansion::global_joint::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::global_joint"
+            },
+            "std.cosmology.expansion::global_joint::box.f_nede": {
+              "id": "std.cosmology.expansion::global_joint::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::global_joint"
+            },
+            "std.cosmology.expansion::global_joint::box.little_h": {
+              "id": "std.cosmology.expansion::global_joint::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::global_joint"
+            },
+            "std.cosmology.expansion::global_joint::box.log_mass": {
+              "id": "std.cosmology.expansion::global_joint::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::global_joint"
+            },
+            "std.cosmology.expansion::helium::box.M_B": {
+              "id": "std.cosmology.expansion::helium::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.b": {
+              "id": "std.cosmology.expansion::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.bc": {
+              "id": "std.cosmology.expansion::helium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.delay": {
+              "id": "std.cosmology.expansion::helium::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.f_nede": {
+              "id": "std.cosmology.expansion::helium::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.little_h": {
+              "id": "std.cosmology.expansion::helium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.log_mass": {
+              "id": "std.cosmology.expansion::helium::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::ladder::box.M_B": {
+              "id": "std.cosmology.expansion::ladder::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.b": {
+              "id": "std.cosmology.expansion::ladder::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.bc": {
+              "id": "std.cosmology.expansion::ladder::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.delay": {
+              "id": "std.cosmology.expansion::ladder::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.f_nede": {
+              "id": "std.cosmology.expansion::ladder::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.little_h": {
+              "id": "std.cosmology.expansion::ladder::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.log_mass": {
+              "id": "std.cosmology.expansion::ladder::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::sn_shape::box.M_B": {
+              "id": "std.cosmology.expansion::sn_shape::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.b": {
+              "id": "std.cosmology.expansion::sn_shape::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.bc": {
+              "id": "std.cosmology.expansion::sn_shape::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.delay": {
+              "id": "std.cosmology.expansion::sn_shape::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.f_nede": {
+              "id": "std.cosmology.expansion::sn_shape::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.little_h": {
+              "id": "std.cosmology.expansion::sn_shape::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.log_mass": {
+              "id": "std.cosmology.expansion::sn_shape::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "pantheon_plus_calibrator_mb.noise",
+          "pantheon_plus_disjoint_sn.noise",
+          "cooke_2018_dh.noise",
+          "aver_2021_yp.noise",
+          "moresco_2020_cc15.noise",
+          "valcin_2026_gc_age.noise",
+          "valcin_2026_gc_age.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_lcdm_background.sn.m_b_pantheon_plus,cold_nede.sn.pantheon_disjoint_mb,cold_nede_parthenope.bbn.deuterium_ratio,flat_lcdm_background.bbn.helium_mass_fraction,cold_nede.cc.bc03_rate,cold_nede.age.globular_cluster",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
+          "chi2.hi": "49450482841997820895305/4611686018427387904",
+          "chi2.lo": "0",
+          "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::deuterium,std.cosmology.expansion::helium,std.cosmology.expansion::clocks,std.cosmology.expansion::age"
+        }
+      },
+      "std.cosmology.expansion::helium": {
+        "obligation_id": "std.cosmology.expansion::helium",
+        "observed": [
+          {
+            "name": "aver_2021_yp",
+            "symbol": "std.cosmology.bbn.primordial.aver_2021_yp",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.hebcd_sbs0940_544_2"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "nebular_helium_fit(calibration.primordial_helium_fit)",
+              "observation_sha256": "inline:aver_2021_yp",
+              "prediction_sha256": "bridge:flat_lcdm_background.bbn.helium_mass_fraction",
+              "axis_sha256": "",
+              "value": "33170363326843916749394410486697633430933416433289/105593493297157735840216229163751448170141126230016",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "aver_2021_yp"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "regime.bbn_equivalent_radiation": {
+              "id": "regime.bbn_equivalent_radiation",
+              "kind": "regime_approximation",
+              "statement": "Constant equivalent radiation at weak freezeout",
+              "introduced_by": "flat_lcdm_background.bbn.helium_mass_fraction"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "flat_lcdm_background.bbn.helium_mass_fraction"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "aver_2021_yp"
+            },
+            "std.cosmology.expansion::helium::box.M_B": {
+              "id": "std.cosmology.expansion::helium::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.b": {
+              "id": "std.cosmology.expansion::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.bc": {
+              "id": "std.cosmology.expansion::helium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.delay": {
+              "id": "std.cosmology.expansion::helium::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.f_nede": {
+              "id": "std.cosmology.expansion::helium::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.little_h": {
+              "id": "std.cosmology.expansion::helium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            },
+            "std.cosmology.expansion::helium::box.log_mass": {
+              "id": "std.cosmology.expansion::helium::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::helium"
+            }
+          }
+        },
+        "active_biases": [
+          "aver_2021_yp.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_lcdm_background.bbn.helium_mass_fraction",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
+          "chi2.hi": "33170363326843916749394410486697633430933416433289/105593493297157735840216229163751448170141126230016",
+          "chi2_min.hi": "33170363326843916749394410486697633430933416433289/105593493297157735840216229163751448170141126230016",
+          "chi2_min.lo": "202455830852318827816084587490361570410377074329/644491536237535008790382258079537647522834022400",
+          "param.M_B.hi": "-191/10",
+          "param.M_B.lo": "-98/5",
+          "param.M_B.unit": "mag",
+          "param.delay.hi": "2/5",
+          "param.delay.lo": "1/5",
+          "param.delay.unit": "Gyr",
+          "witness.M_B": "-30180651/1562500",
+          "witness.M_B.unit": "mag",
+          "witness.b": "459327/20000000",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "3070691/20000000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.delay": "1/5",
+          "witness.delay.unit": "Gyr",
+          "witness.f_nede": "51849/400000",
+          "witness.f_nede.unit": "Dimensionless",
+          "witness.little_h": "7146053/10000000",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.log_mass": "2574423/1000000",
+          "witness.log_mass.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.expansion::ladder": {
+        "obligation_id": "std.cosmology.expansion::ladder",
+        "observed": [
+          {
+            "name": "pantheon_plus_calibrator_mb",
+            "symbol": "std.astronomy.supernovae.pantheon_plus.pantheon_plus_calibrator_mb",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
+                "std.astronomy.ladder.parallax.lmc_deb",
+                "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.supernovae.shoes_2022.r22_anand_common_events",
+                "std.astronomy.supernovae.shoes_2022.sn2013aa_event",
+                "std.astronomy.supernovae.shoes_2022.sn2017cbv_event"
+              ],
+              "tags": [
+                "benchmark.sn1981b_event",
+                "benchmark.sn2001el_event",
+                "benchmark.sn2007sr_event",
+                "benchmark.sn2011fe_event",
+                "benchmark.sn2012cg_event",
+                "benchmark.sn2012fr_event"
+              ],
+              "releases": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_calibrators_77": null
+              },
+              "objects": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_plus_sn": null
+              }
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "pantheon_cepheid_calibration(calibration.pantheon_cepheid_distances,calibration.sn_standardization)",
+              "observation_sha256": "4080c9fbcdd2ec927fc3d936ff706f72a40ae5a2ba74bd86716eaa30a20093be",
+              "prediction_sha256": "bridge:flat_lcdm_background.sn.m_b_pantheon_plus",
+              "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974",
+              "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df",
+              "value": "[1382968076660467/281474976710656, 2765936153321195/562949953421312]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_cepheid_distances": {
+              "id": "calibration.pantheon_cepheid_distances",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ standardized calibrator magnitudes and released Cepheid host moduli, including host covariance",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "flat_lcdm_background.sn.m_b_pantheon_plus"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "std.cosmology.expansion::ladder::box.M_B": {
+              "id": "std.cosmology.expansion::ladder::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.b": {
+              "id": "std.cosmology.expansion::ladder::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.bc": {
+              "id": "std.cosmology.expansion::ladder::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.delay": {
+              "id": "std.cosmology.expansion::ladder::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.f_nede": {
+              "id": "std.cosmology.expansion::ladder::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.little_h": {
+              "id": "std.cosmology.expansion::ladder::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            },
+            "std.cosmology.expansion::ladder::box.log_mass": {
+              "id": "std.cosmology.expansion::ladder::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::ladder"
+            }
+          }
+        },
+        "active_biases": [
+          "pantheon_plus_calibrator_mb.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_lcdm_background.sn.m_b_pantheon_plus",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
+          "chi2.hi": "2765936153321195/562949953421312",
+          "chi2.lo": "1382968076660467/281474976710656",
+          "witness.M_B": "-30180651/1562500",
+          "witness.M_B.unit": "mag",
+          "witness.b": "459327/20000000",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "3070691/20000000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.delay": "1/5",
+          "witness.delay.unit": "Gyr",
+          "witness.f_nede": "51849/400000",
+          "witness.f_nede.unit": "Dimensionless",
+          "witness.little_h": "7146053/10000000",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.log_mass": "2574423/1000000",
+          "witness.log_mass.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.expansion::sn_shape": {
+        "obligation_id": "std.cosmology.expansion::sn_shape",
+        "observed": [
+          {
+            "name": "pantheon_plus_disjoint_sn",
+            "symbol": "std.astronomy.supernovae.pantheon_plus.pantheon_plus_disjoint_sn",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.des_cid1248677"
+              ],
+              "releases": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_disjoint_1298": null
+              },
+              "objects": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_plus_sn": null
+              }
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "pp_disjoint_20bin(calibration.pantheon_disjoint)",
+              "observation_sha256": "15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e",
+              "prediction_sha256": "bridge:cold_nede.sn.pantheon_disjoint_mb",
+              "covariance_sha256": "bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27",
+              "axis_sha256": "a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704",
+              "value": "[4546304426139753/140737488355328, 2273152213070331/70368744177664]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.pantheon_disjoint": {
+              "id": "calibration.pantheon_disjoint",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ STAT+SYS 20-bin GLS compression over 1,298 SH0ES-disjoint rows (zHD > 0.01)",
+              "introduced_by": "candidate cold_nede.sn.pantheon_disjoint_mb"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "regime.cand.nede_late": {
+              "id": "regime.cand.nede_late",
+              "kind": "regime_approximation",
+              "statement": "Matter-plus-Lambda late distances, stellar age and local expansion omit the residual decayed fluid and radiation; comparison to TriggerCLASS is available at the source point.",
+              "introduced_by": "candidate cold_nede.sn.pantheon_disjoint_mb"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate cold_nede.sn.pantheon_disjoint_mb"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "pantheon_plus_disjoint_sn"
+            },
+            "std.cosmology.expansion::sn_shape::box.M_B": {
+              "id": "std.cosmology.expansion::sn_shape::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.b": {
+              "id": "std.cosmology.expansion::sn_shape::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.bc": {
+              "id": "std.cosmology.expansion::sn_shape::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.delay": {
+              "id": "std.cosmology.expansion::sn_shape::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.f_nede": {
+              "id": "std.cosmology.expansion::sn_shape::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.little_h": {
+              "id": "std.cosmology.expansion::sn_shape::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            },
+            "std.cosmology.expansion::sn_shape::box.log_mass": {
+              "id": "std.cosmology.expansion::sn_shape::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion::sn_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "pantheon_plus_disjoint_sn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cold_nede.sn.pantheon_disjoint_mb",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
+          "chi2.hi": "2273152213070331/70368744177664",
+          "chi2.lo": "4546304426139753/140737488355328",
+          "witness.M_B": "-30180651/1562500",
+          "witness.M_B.unit": "mag",
+          "witness.b": "459327/20000000",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "3070691/20000000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.delay": "1/5",
+          "witness.delay.unit": "Gyr",
+          "witness.f_nede": "51849/400000",
+          "witness.f_nede.unit": "Dimensionless",
+          "witness.little_h": "7146053/10000000",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.log_mass": "2574423/1000000",
+          "witness.log_mass.unit": "Dimensionless"
+        }
+      }
+    }
+  }
+}

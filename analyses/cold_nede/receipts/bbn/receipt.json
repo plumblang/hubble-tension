@@ -1,0 +1,359 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-4d0c6874c44846266911c8b52d2c62f6ae5fc23b8d729c882ede67bec52bb605",
+    "timestamp_utc": "unix:1796244817",
+    "plumb_version": "0.0.1",
+    "target": "analyses/cold_nede/candidate.plumb",
+    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
+    "inputs_sha256": "4445d39300553c1ee9b80b97f9923ca72ab54df989cb0fdd37f80a2f116a7bee",
+    "ir_sha256": "085137d86c9ffe643609e68726a47f997574105275ab63ca844fa88a0c7e77d2",
+    "body_sha256": "9f9d267292f253025164a3071960d04fd970aa37ae5725df40bc5464c66cad39",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "vacuous",
+      "next_action": "reduce_freedom",
+      "complexity": {
+        "free_parameters": 2,
+        "numeric_literals": 15,
+        "candidate_assumptions": 3,
+        "dropped_assumptions": 1,
+        "price": 18
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "085137d86c9ffe643609e68726a47f997574105275ab63ca844fa88a0c7e77d2",
+    "scope_id": "std.cosmology.bbn",
+    "coverage": {
+      "total_obligations": 3,
+      "uncovered": 0,
+      "counts": {
+        "compared": 3
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.bbn::deuterium": {
+        "obligation_id": "std.cosmology.bbn::deuterium",
+        "observed": [
+          {
+            "name": "cooke_2018_dh",
+            "symbol": "std.cosmology.bbn.primordial.cooke_2018_dh",
+            "lineage": {
+              "origins": [],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "absorber_deuterium_fit(calibration.primordial_deuterium_fit)",
+              "observation_sha256": "inline:cooke_2018_dh",
+              "prediction_sha256": "bridge:cold_nede.bbn.deuterium_ratio",
+              "axis_sha256": "",
+              "value": "326840836101631903285989896379625656910705059779281/329382357030488398802011053890592230356333908456900",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate cold_nede.bbn.deuterium_ratio"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "candidate cold_nede.bbn.deuterium_ratio"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "std.cosmology.bbn::deuterium::box.b": {
+              "id": "std.cosmology.bbn::deuterium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "cold_nede"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cold_nede.bbn.deuterium_ratio",
+        "measures": {
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "chi2.hi": "326840836101631903285989896379625656910705059779281/329382357030488398802011053890592230356333908456900",
+          "chi2_min.hi": "9530743296507889275151364203166288340091178134081/37918797973569309159045828195800715832862120602500",
+          "chi2_min.lo": "0",
+          "param.b.hi": "236381/10240000",
+          "param.b.lo": "226061/10240000",
+          "param.b.unit": "Dimensionless",
+          "witness.b": "14/625",
+          "witness.b.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.bbn::global_joint": {
+        "obligation_id": "std.cosmology.bbn::global_joint",
+        "observed": [
+          {
+            "name": "cooke_2018_dh",
+            "symbol": "std.cosmology.bbn.primordial.cooke_2018_dh",
+            "lineage": {
+              "origins": [],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "aver_2021_yp",
+            "symbol": "std.cosmology.bbn.primordial.aver_2021_yp",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.hebcd_sbs0940_544_2"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "absorber_deuterium_fit(calibration.primordial_deuterium_fit);nebular_helium_fit(calibration.primordial_helium_fit)",
+              "observation_sha256": "inline:cooke_2018_dh;inline:aver_2021_yp",
+              "prediction_sha256": "bridge:cold_nede.bbn.deuterium_ratio,flat_lcdm_background.bbn.helium_mass_fraction",
+              "axis_sha256": ";",
+              "value": "26203712602143458430427213679067690287/21267647932558653966460912964485513216",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate cold_nede.bbn.deuterium_ratio"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "aver_2021_yp"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "regime.bbn_equivalent_radiation": {
+              "id": "regime.bbn_equivalent_radiation",
+              "kind": "regime_approximation",
+              "statement": "Constant equivalent radiation at weak freezeout",
+              "introduced_by": "flat_lcdm_background.bbn.helium_mass_fraction"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "candidate cold_nede.bbn.deuterium_ratio"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "std.cosmology.bbn::deuterium::box.b": {
+              "id": "std.cosmology.bbn::deuterium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "cold_nede"
+            },
+            "std.cosmology.bbn::global_joint::box.b": {
+              "id": "std.cosmology.bbn::global_joint::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "cold_nede"
+            },
+            "std.cosmology.bbn::helium::box.b": {
+              "id": "std.cosmology.bbn::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "cold_nede"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise",
+          "aver_2021_yp.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cold_nede.bbn.deuterium_ratio,flat_lcdm_background.bbn.helium_mass_fraction",
+        "measures": {
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "aver_2021_yp.chi2.hi": "633055868094488899750261273472032780665605137588441/2639837332428943396005405729093786204253528155750400",
+          "chi2.hi": "26203712602143458430427213679067690287/21267647932558653966460912964485513216",
+          "chi2_min.hi": "177949471116600457171775318361214382669/340282366920938463463374607431768211456",
+          "chi2_min.lo": "0",
+          "cooke_2018_dh.chi2.hi": "326840836101631903285989896379625656910705059779281/329382357030488398802011053890592230356333908456900",
+          "joint.blocks": "std.cosmology.bbn::deuterium,std.cosmology.bbn::helium",
+          "param.b.hi": "236381/10240000",
+          "param.b.lo": "226061/10240000",
+          "param.b.unit": "Dimensionless",
+          "q_dmap.hi": "950298706995062738746855/2417851639229258349412352",
+          "q_dmap.lo": "-245424263619573416038987/604462909807314587353088",
+          "witness.b": "14/625",
+          "witness.b.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.bbn::helium": {
+        "obligation_id": "std.cosmology.bbn::helium",
+        "observed": [
+          {
+            "name": "aver_2021_yp",
+            "symbol": "std.cosmology.bbn.primordial.aver_2021_yp",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.hebcd_sbs0940_544_2"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "nebular_helium_fit(calibration.primordial_helium_fit)",
+              "observation_sha256": "inline:aver_2021_yp",
+              "prediction_sha256": "bridge:flat_lcdm_background.bbn.helium_mass_fraction",
+              "axis_sha256": "",
+              "value": "633055868094488899750261273472032780665605137588441/2639837332428943396005405729093786204253528155750400",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "aver_2021_yp"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "regime.bbn_equivalent_radiation": {
+              "id": "regime.bbn_equivalent_radiation",
+              "kind": "regime_approximation",
+              "statement": "Constant equivalent radiation at weak freezeout",
+              "introduced_by": "flat_lcdm_background.bbn.helium_mass_fraction"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "flat_lcdm_background.bbn.helium_mass_fraction"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "aver_2021_yp"
+            },
+            "std.cosmology.bbn::helium::box.b": {
+              "id": "std.cosmology.bbn::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "cold_nede"
+            }
+          }
+        },
+        "active_biases": [
+          "aver_2021_yp.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_lcdm_background.bbn.helium_mass_fraction",
+        "measures": {
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "chi2.hi": "633055868094488899750261273472032780665605137588441/2639837332428943396005405729093786204253528155750400",
+          "chi2_min.hi": "727794589645243419632901251190095834939300138003641/4705337736420725298796672936645954111091864044500100",
+          "chi2_min.lo": "28094448940928575298046725268283894680543428461249/216257266087640617797213546018499967547591419822500",
+          "param.b.hi": "117/5000",
+          "param.b.lo": "107/5000",
+          "param.b.unit": "Dimensionless",
+          "witness.b": "14/625",
+          "witness.b.unit": "Dimensionless"
+        }
+      }
+    }
+  }
+}
