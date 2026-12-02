@@ -14,6 +14,18 @@ An initially frozen scalar briefly raises the expansion rate near matter–radia
 
 The [spectral point comparison](../../research/09-spectral-points.md) evaluates the lensed TT, TE and EE predictions against the ACT and Planck releases at this cosmology.
 
+### Reproduce the scalar ruler in Plumb
+
+The [fixed-point theory](scalar_point.plumb) shoots the scalar with CLASS_EDE to compute the drag radius and uses it in the 13 DESI DR2 distance ratios. The [referee scope](../../baseline/conditional_desi.plumb) explicitly grants the literature analysis its fiducial-template transfer and uses the study's χ² budget of 25. The late distances use its flat matter-plus-Λ quadrature. The spectral calculation above instead takes all distances directly from CLASS.
+
+For this thermodynamics-only calculation the default, doubled and quadrupled background and thermal sampling give 142.498755, 142.498681 and 142.498666 Mpc. The latter runs also tighten the background, thermal and massive-neutrino integration tolerances by the same factors. The reported paper value is 142.51 Mpc to two decimals. A pointwise discrepancy allowance of 0.02 Mpc covers these differences including paper rounding. Its justification ends at this cosmology. The separate prior-box audit still requires a qualified transfer calculation.
+
+```sh
+plumb audit analyses/early_dark_energy/scalar_point.plumb \
+  --theory jhaveri_scalar --scope baseline.conditional_desi \
+  --class "$CLASS_EDE" --class-sha256 "$CLASS_EDE_SHA256"
+```
+
 ## Frozen-scope results
 
 The cosmology stays fixed in the at-claim column. The unreported absolute magnitude and formation delay can vary within the backbone ranges. The witness starts at the Pantheon+ GLS magnitude for that cosmology and the 0.3 Gyr midpoint of the allowed [0.2, 0.4] Gyr. The allowed M_B range is [−19.6, −19.1] mag. Dovekie profiles its own [−1, 1] mag offset. These are study nuisances. The distance and magnitude conventions follow the [shared backbone definitions](../../README.md#shared-conventions). The box and each companion may select different shared points. [Receipt index](../../triage_report.md)

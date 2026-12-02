@@ -1,0 +1,21 @@
+-- Jhaveri Tables II–III: fixed CMB+BAO cosmology. Reuse the study's
+-- late flat matter-plus-Lambda geometry; shoot the n=3 scalar for the ruler.
+import baseline.conditional_desi (regime.low_redshift_flat_matter_lambda)
+import std.cosmology.hubble_backbone
+
+theory jhaveri_scalar {
+  h in [0.7087, 0.7087]
+  wb in [0.022606, 0.022606]
+  wc in [0.12736, 0.12736]
+  peak_fraction in [0.09, 0.09]
+  log_zc in [3.54, 3.54]
+  initial_angle in [2.76, 2.76]
+  ruler : Mpc from class_ede.drag_horizon(h, wb, wc, peak_fraction, log_zc, initial_angle, 0.02 Mpc)
+  def matter_fraction = (wb + wc + t1_massive(1)) / h^2
+  def H0: km/s/Mpc = h * H100
+  predict bao_ratios assuming regime.low_redshift_flat_matter_lambda, regime.gl8_quadrature, regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = c / (H0 * ruler) * gl8_flat_chi(z, matter_fraction)
+    bao.d_h_over_r_d(z) = c / (H0 * ruler * E_flat(z, matter_fraction))
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
+  }
+}
