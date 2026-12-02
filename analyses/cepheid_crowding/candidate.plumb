@@ -1,0 +1,57 @@
+import std.cosmology.expansion
+import std.cosmology.growth
+import std.cosmology.propagation (propagation.tilt)
+import std.astronomy.supernovae.pantheon_plus
+import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+
+assumption regime.cand.fixed_pantheon_crowding_template: RegimeApproximation "Use the 77 published CEPH_DIST values and the 29.397 mag NGC 4258 pivot as fixed host covariates. Keep the nominal Pantheon+ STAT+SYS variances and cross-covariance with the 20 retained bins."
+
+assumption regime.cand.fixed_r22_crowding_template: RegimeApproximation "Hold the host and anchor distances fixed at the November R22 full-fit solution when projecting a residual HST Cepheid brightening through that GLS design."
+
+-- Riess et al. 2024, arXiv:2401.04773v1, Section 3.2 and Figure 8.
+-- beta * (mu_host - mu_4258) is positive for underestimated HST distances.
+def crowding_benchmark = 5 * log10(73 / 67.5) / (31.7 - 29.397)
+
+-- R22 Eq. 6 and 2021-11-22 FITS. reference.py projects a unit ramp added
+-- to the host Cepheids. Correcting the photometry decreases fitted M_B.
+def r22_crowding_mb_response: mag = 2.5717935748 mag
+
+-- Brout et al., Pantheon+ DataRelease c447f0f. reference.py weights the
+-- positive CEPH_DIST-minus-anchor differences with the 77-row marginal GLS.
+def pantheon_crowding_mb_response: mag = 2.651018395 mag
+
+theory cepheid_crowding extends flat_lcdm_growth {
+  fraction in [0, 1]
+  def beta = fraction * crowding_benchmark
+  -- A latent-distance ramp has no qualified nominal-covariance transfer.
+  -- The conditional prediction acquires that grant in the sensitivity below.
+  predict sn.m_b_pantheon_plus = M_B + beta * pantheon_crowding_mb_response
+    assuming regime.cand.fixed_pantheon_crowding_template, calibration.sn_standardization
+  predict propagation.tilt = 0
+    assuming regime.flat_lcdm_background, ontology.cold_dark_matter, regime.template_near_fiducial
+}
+
+-- The benchmark fixes the crowding amplitude. Riess et al. did not supply
+-- a joint best fit to this study's expansion data or nuisance parameters.
+theory cepheid_crowding_at_claim extends cepheid_crowding {
+  fraction in [1, 1]
+}
+
+theory cepheid_crowding_at_claim_fixed_pantheon_template extends cepheid_crowding_at_claim {
+  predict sn.m_b_pantheon_plus = M_B + beta * pantheon_crowding_mb_response
+    assuming regime.cand.fixed_pantheon_crowding_template, calibration.pantheon_cepheid_distances, calibration.sn_standardization
+}
+
+theory cepheid_crowding_dovekie extends cepheid_crowding {
+  des_offset in [-1, 1] mag
+  predict sn.m_b_pantheon_plus = M_B + beta * r22_crowding_mb_response
+    assuming regime.cand.fixed_r22_crowding_template, calibration.shoes_2022_baseline, calibration.sn_standardization
+  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+    sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+}
+
+theory cepheid_crowding_at_claim_dovekie extends cepheid_crowding_dovekie {
+  fraction in [1, 1]
+}

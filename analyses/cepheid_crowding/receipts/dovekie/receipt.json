@@ -1,0 +1,656 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "certificate_memo_hits": [
+      "8b5aa853c315fce25e06d1ef693d44ad79180d1b03a733d0fb97303bca655e70"
+    ],
+    "attempt_id": "attempt-30db293743c9b6784c42c512962694b5719a773af8a810960083697d5cb8fa01",
+    "timestamp_utc": "unix:1796244858",
+    "plumb_version": "0.0.1",
+    "target": "analyses/cepheid_crowding/candidate.plumb",
+    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
+    "inputs_sha256": "bee936ea55599d5d20ace6be39d9b20a61713b1eb00b52c7aaf61af8efe83774",
+    "ir_sha256": "e5e4b7b8aefaa826c2d1ec58d73a918a13acbac3b12a913f9b96f657031d5f4c",
+    "body_sha256": "b2850538561b019185b6a8408b683a4751071e15a607333a9758a764d0ebd694",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 3,
+        "numeric_literals": 3,
+        "candidate_assumptions": 5,
+        "dropped_assumptions": 1,
+        "price": 7
+      }
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "e5e4b7b8aefaa826c2d1ec58d73a918a13acbac3b12a913f9b96f657031d5f4c",
+    "scope_id": "std.cosmology.expansion.dovekie",
+    "coverage": {
+      "total_obligations": 4,
+      "uncovered": 0,
+      "counts": {
+        "compared": 4
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.expansion.dovekie::bao_desi_dr2": {
+        "obligation_id": "std.cosmology.expansion.dovekie::bao_desi_dr2",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
+              "prediction_sha256": "bridge:flat_lcdm_background.bao_ratios",
+              "covariance_sha256": "13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685",
+              "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
+              "value": "32346764336771207539406928108090300069/1329227995784915872903807060280344576",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.codata_2022": {
+              "id": "calibration.codata_2022",
+              "kind": "calibration_and_instrument",
+              "statement": "CODATA 2022 recommended adjustment of fundamental physical constants.",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.blackbody_photon_gas": {
+              "id": "regime.blackbody_photon_gas",
+              "kind": "regime_approximation",
+              "statement": "The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4.",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "regime.hyrec_camb_epochs": {
+              "id": "regime.hyrec_camb_epochs",
+              "kind": "regime_approximation",
+              "statement": "Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "regime.radiation_matter_drag": {
+              "id": "regime.radiation_matter_drag",
+              "kind": "regime_approximation",
+              "statement": "Relativistic neutrinos and negligible early dark energy",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "regime.single_momentum_neutrino": {
+              "id": "regime.single_momentum_neutrino",
+              "kind": "regime_approximation",
+              "statement": "Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_lcdm_background.bao_ratios",
+        "measures": {
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "chi2.hi": "32346764336771207539406928108090300069/1329227995784915872903807060280344576",
+          "chi2_min.hi": "32346764336771207539406928108090300069/1329227995784915872903807060280344576",
+          "chi2_min.lo": "0",
+          "param.b.hi": "117/5000",
+          "param.b.lo": "107/5000",
+          "param.b.unit": "Dimensionless",
+          "param.bc.hi": "3/20",
+          "param.bc.lo": "13/100",
+          "param.bc.unit": "Dimensionless",
+          "param.little_h.hi": "4/5",
+          "param.little_h.lo": "3/5",
+          "param.little_h.unit": "Dimensionless",
+          "witness.b": "14/625",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "7/50",
+          "witness.bc.unit": "Dimensionless",
+          "witness.little_h": "7/10",
+          "witness.little_h.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.expansion.dovekie::dovekie_sn": {
+        "obligation_id": "std.cosmology.expansion.dovekie::dovekie_sn",
+        "observed": [
+          {
+            "name": "des_dovekie_split_sn",
+            "symbol": "std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split)",
+              "observation_sha256": "ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7",
+              "prediction_sha256": "bridge:cepheid_crowding_dovekie.split",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b",
+              "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
+              "value": "[455014443281793/17592186044416, 7280231092510561/281474976710656]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "candidate cepheid_crowding_dovekie.split"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate cepheid_crowding_dovekie.split"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_dovekie_split_sn"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.bc": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
+              "kind": "mathematical_premise",
+              "statement": "des_offset in [-1 mag, 1 mag]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "des_dovekie_split_sn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cepheid_crowding_dovekie.split",
+        "measures": {
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.des_offset.hi": "1",
+          "at.des_offset.lo": "-1",
+          "at.des_offset.unit": "mag",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "chi2.hi": "7280231092510561/281474976710656",
+          "chi2.lo": "455014443281793/17592186044416",
+          "witness.bc": "33776696236060873/225179981368524800",
+          "witness.bc.unit": "Dimensionless",
+          "witness.des_offset": "-17665490618197/9007199254740992",
+          "witness.des_offset.unit": "mag",
+          "witness.little_h": "7901449434629539/11258999068426240",
+          "witness.little_h.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.expansion.dovekie::global_joint": {
+        "obligation_id": "std.cosmology.expansion.dovekie::global_joint",
+        "observed": [
+          {
+            "name": "des_dovekie_split_sn",
+            "symbol": "std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7;fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
+              "prediction_sha256": "bridge:cepheid_crowding_dovekie.split,flat_lcdm_background.bao_ratios",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b;13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685",
+              "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106;8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
+              "value": "[346038557579289067899/9223372036854775808, 86509639394837454943/2305843009213693952]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.codata_2022": {
+              "id": "calibration.codata_2022",
+              "kind": "calibration_and_instrument",
+              "statement": "CODATA 2022 recommended adjustment of fundamental physical constants.",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "candidate cepheid_crowding_dovekie.split"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.blackbody_photon_gas": {
+              "id": "regime.blackbody_photon_gas",
+              "kind": "regime_approximation",
+              "statement": "The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4.",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate cepheid_crowding_dovekie.split"
+            },
+            "regime.hyrec_camb_epochs": {
+              "id": "regime.hyrec_camb_epochs",
+              "kind": "regime_approximation",
+              "statement": "Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "regime.radiation_matter_drag": {
+              "id": "regime.radiation_matter_drag",
+              "kind": "regime_approximation",
+              "statement": "Relativistic neutrinos and negligible early dark energy",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "regime.single_momentum_neutrino": {
+              "id": "regime.single_momentum_neutrino",
+              "kind": "regime_approximation",
+              "statement": "Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_dovekie_split_sn"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.bc": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
+              "kind": "mathematical_premise",
+              "statement": "des_offset in [-1 mag, 1 mag]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::global_joint::box.b": {
+              "id": "std.cosmology.expansion.dovekie::global_joint::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::global_joint::box.bc": {
+              "id": "std.cosmology.expansion.dovekie::global_joint::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::global_joint::box.des_offset": {
+              "id": "std.cosmology.expansion.dovekie::global_joint::box.des_offset",
+              "kind": "mathematical_premise",
+              "statement": "des_offset in [-1 mag, 1 mag]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::global_joint::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::global_joint::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "des_dovekie_split_sn.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cepheid_crowding_dovekie.split,flat_lcdm_background.bao_ratios",
+        "measures": {
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.des_offset.hi": "1",
+          "at.des_offset.lo": "-1",
+          "at.des_offset.unit": "mag",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "chi2.hi": "86509639394837454943/2305843009213693952",
+          "chi2.lo": "346038557579289067899/9223372036854775808",
+          "des_dovekie_split_sn.chi2.hi": "3572761899265703/140737488355328",
+          "desi_dr2_bao.chi2.hi": "7333087395779228989107787/604462909807314587353088",
+          "joint.blocks": "std.cosmology.expansion.dovekie::dovekie_sn,std.cosmology.expansion.dovekie::bao_desi_dr2",
+          "joint.excluded": "std.cosmology.expansion.dovekie::shoes_mb: `des_dovekie_split_sn` and `shoes_2022_mb_marginal` both read the opaque lineage tag `benchmark.sn2001ah_event`, so the joint comparison would count it twice",
+          "witness.b": "526918146710169557/22517998136852480000",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "13510678494424349/90071992547409920",
+          "witness.bc.unit": "Dimensionless",
+          "witness.des_offset": "-77476950445055/9007199254740992",
+          "witness.des_offset.unit": "mag",
+          "witness.little_h": "62980362118239581/90071992547409920",
+          "witness.little_h.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.expansion.dovekie::shoes_mb": {
+        "obligation_id": "std.cosmology.expansion.dovekie::shoes_mb",
+        "observed": [
+          {
+            "name": "shoes_2022_mb_marginal",
+            "symbol": "std.astronomy.supernovae.shoes_2022.shoes_2022_mb_marginal",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
+                "std.astronomy.ladder.parallax.lmc_deb",
+                "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.supernovae.shoes_2022.r22_anand_common_events",
+                "std.astronomy.supernovae.shoes_2022.riess18_mw_spatial_scan_inputs",
+                "std.astronomy.supernovae.shoes_2022.shoes_2022_joint_fit",
+                "std.astronomy.supernovae.shoes_2022.sn2013aa_event",
+                "std.astronomy.supernovae.shoes_2022.sn2017cbv_event"
+              ],
+              "tags": [
+                "benchmark.sn1981b_event",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2001el_event",
+                "benchmark.sn2007sr_event",
+                "benchmark.sn2011fe_event",
+                "benchmark.sn2012cg_event",
+                "benchmark.sn2012fr_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
+              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
+              "prediction_sha256": "bridge:cepheid_crowding_dovekie.sn.m_b_pantheon_plus",
+              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
+              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
+              "value": "605336608244729072411491289327943052777099609375/113672559866347697905203828731483681331215855517696",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "candidate cepheid_crowding_dovekie.sn.m_b_pantheon_plus"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "candidate cepheid_crowding_dovekie.sn.m_b_pantheon_plus"
+            },
+            "regime.cand.fixed_r22_crowding_template": {
+              "id": "regime.cand.fixed_r22_crowding_template",
+              "kind": "regime_approximation",
+              "statement": "Hold the host and anchor distances fixed at the November R22 full-fit solution when projecting a residual HST Cepheid brightening through that GLS design.",
+              "introduced_by": "candidate cepheid_crowding_dovekie.sn.m_b_pantheon_plus"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.r22_gls_projection": {
+              "id": "stat.r22_gls_projection",
+              "kind": "statistical_model",
+              "statement": "Linear Gaussian projection of published R22 covariance",
+              "introduced_by": "shoes_2022_mb_marginal"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.M_B": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.fraction": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [0, 1]",
+              "introduced_by": "cepheid_crowding_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "shoes_2022_mb_marginal.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cepheid_crowding_dovekie.sn.m_b_pantheon_plus",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.fraction.hi": "1",
+          "at.fraction.lo": "0",
+          "at.fraction.unit": "Dimensionless",
+          "chi2.hi": "605336608244729072411491289327943052777099609375/113672559866347697905203828731483681331215855517696",
+          "chi2_min.hi": "605336608244729072411491289327943052777099609375/113672559866347697905203828731483681331215855517696",
+          "chi2_min.lo": "0",
+          "param.M_B.hi": "-392523/20480",
+          "param.M_B.lo": "-799931/40960",
+          "param.M_B.unit": "mag",
+          "param.fraction.hi": "1",
+          "param.fraction.lo": "0",
+          "param.fraction.unit": "Dimensionless",
+          "witness.M_B": "-387/20",
+          "witness.M_B.unit": "mag",
+          "witness.fraction": "1/2",
+          "witness.fraction.unit": "Dimensionless"
+        }
+      }
+    }
+  }
+}
