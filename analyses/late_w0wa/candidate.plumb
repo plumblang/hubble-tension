@@ -1,3 +1,4 @@
+import std.astronomy.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
 import std.astronomy.same_host_indicators (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
 import std.cosmology.hubble_backbone
 
@@ -6,6 +7,8 @@ import std.cosmology.cpl
 assumption ontology.cand.cpl_dark_energy: PhysicalOntology "Dynamical dark energy with w(a) = w0 + wa * (1 - a)"
 
 theory late_w0wa extends backbone_lcdm_baseline {
+  predict h0dn.five_log10_h0 = 5 mag * log10(H0 / 1 km/s/Mpc)
+    assuming stat.h0dn_gls, stat.h0dn_range_projection
   predict local_ladder.ceph_host_true_minus_gr = 0 mag
   predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
   predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
