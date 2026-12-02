@@ -1,16 +1,17 @@
 # Plumb Receipt: `papers/screened_fifth_force.plumb`
 
-- Attempt: `attempt-f6ee5d8f14ac478fb2496d7c65ca3b176ca59bd0a3f74cd574657758467fa70b`
+- Attempt: `attempt-1572cd070786c84ec26cdc75e9ee66765a78b209e5d2ee5f9b0567bf67065b6b`
 - Target: `papers/screened_fifth_force.plumb`
 - IR SHA-256: `22bc20922eb76b39de7b15a7a7e473b9a264a71e9d6812ddcfcc81fb51c76117`
 - Inputs SHA-256: `fc7227186cc7b98f511d7bdeccc91f4c8796db76951b1e32f7556ec462b5a201`
-- Body SHA-256: `655dca788505ab66409277e66076b7a82500e811df9d94bac542bdd35b82ceb4`
+- Body SHA-256: `fc590236bbdd312d8e1c6b3e46fffd8ca5746ce8bba76b7dcc14349eccf44247`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
-- Next Action: `hold_for_promotion`
+- Status: `accommodation`
+- Next Action: `reduce_freedom`
 - Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=3, price=7
+- Accommodation: x only fit conflict core [early_cmb_gaussian, r22_projection] relabeling [calibration.lmc_deb_sb, calibration.ngc4258_maser_disk, calibration.shoes_2022_baseline, calibration.sn_standardization, regime.r22_kinematic_q0j0, stat.anchor_systematic_gaussian, stat.gaussian_geometric, stat.r22_gls_projection]
 
 ## Coverage
 

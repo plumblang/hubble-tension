@@ -1,16 +1,17 @@
 # Plumb Receipt: `papers/late_w0wa.plumb`
 
-- Attempt: `attempt-0a8bc422450fff815ca76c40f48540ac3a09d358b737419a7612e08a7c1e2ff0`
+- Attempt: `attempt-b1768aacd99994a7bfae645e6359bc25ff30b9ee2fe2745a0e5e77d0efa71513`
 - Target: `papers/late_w0wa.plumb`
 - IR SHA-256: `6c4976083ae45c24ed9279aa3f4c23c5f64351e2038d75d89841bf0cf7da4cbd`
 - Inputs SHA-256: `98dbc83b05497c236efd26883e6aa6b661aa660095be6d3b79442ea494f5b4fb`
-- Body SHA-256: `509ef6aafa9b777e3fd163636f591d979e1dd0e3c9380b6d6f150b1e33ff80d2`
+- Body SHA-256: `267fecdbd015d6657a778317c18f0fef536e5f0c8897f115e8c9f58e32dc2be7`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=1, candidate_assumptions=15, price=6
+- Unsatisfied Conditioning: regime.r22_kinematic_q0j0
 
 ## Coverage
 

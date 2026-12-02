@@ -11,7 +11,7 @@
 | `baseline_lcdm` | `baseline_lcdm` | `ok` | **`contradicted`** | `retire` | 0 (0/0/0) | unresolved | `early_cmb_gaussian,r22_projection (proved)` | none |
 | `early_rd_shift` | `paper_early_rd_shift` | `ok` | **`uncovered`** | `escalate_tier` | 5 (1/1/3) | compared: [52.40, 59.05] | - | `bbn_deuterium` (calibration.primordial_deuterium_fit), `cmb_ladder` (regime.early_cmb_compression) |
 | `late_w0wa` | `late_w0wa` | `ok` | **`uncovered`** | `escalate_tier` | 6 (2/3/1) | compared: [50.41, 52.97] | - | `cmb_ladder` (regime.r22_kinematic_q0j0) |
-| `screened_fifth_force` | `screened_fifth_force` | `ok` | **`not_contradicted`** | `hold_for_promotion` | 7 (1/6/0) | compared: [62.84, 64.32] | - | none |
+| `screened_fifth_force` | `screened_fifth_force` | `ok` | **`accommodation`** | `reduce_freedom` | 7 (1/6/0) | compared: [62.84, 64.32] | - | none |
 
 ## Per-Paper Details
 
@@ -82,7 +82,7 @@
 
 - **Theory:** `screened_fifth_force`
 - **Witness:** `papers/screened_fifth_force.witness.json`
-- **Compile:** `ok` | **Verdict:** `not_contradicted` | **Next action:** `hold_for_promotion`
+- **Compile:** `ok` | **Verdict:** `accommodation` | **Next action:** `reduce_freedom`
 - **Complexity:** price=7, free_parameters=1, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=3
 - **Receipt:** `papers/triage/receipts/screened_fifth_force/receipt.json` (`ir_sha256=22bc20922eb76b39de7b15a7a7e473b9a264a71e9d6812ddcfcc81fb51c76117`)
 - **Global joint:** `compared` over 9 blocks (`cmb_ladder, bbn_deuterium, bbn_helium, bao_desi_dr2, sn_shape, chronometers, cosmic_age, growth_desi, shear_s8`); `joint.excluded`: none

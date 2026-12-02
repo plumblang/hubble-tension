@@ -1,16 +1,17 @@
 # Plumb Receipt: `papers/early_rd_shift.plumb`
 
-- Attempt: `attempt-6c07598c44221a719ad50e1508ca8a37673be96fc1d7490a6cd4b6c478c2110b`
+- Attempt: `attempt-30fb5076702c06cf1d7588c3f0041915702d9c05836633ed6e0e20bac986f5aa`
 - Target: `papers/early_rd_shift.plumb`
 - IR SHA-256: `855d834ed272ab2cdc836fd935c3ece146781505dfb3798a85ee4f37dbd303c6`
 - Inputs SHA-256: `70332fff4d7a4725b0891b55bb5c0d112a3b7318fa416aa3d697a2762496e181`
-- Body SHA-256: `e6ddd0c5f27b0600a983debf3b13d4db8f7d8d0b7bad959b4c9b8bb81b6e8342`
+- Body SHA-256: `ab2da2b66bb2b6f0c6fa01f042a03f0068c7ea4a3841b04f91f079a917708510`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=1, numeric_literals=1, dropped_assumptions=3, candidate_assumptions=8, price=5
+- Unsatisfied Conditioning: calibration.primordial_deuterium_fit, regime.early_cmb_compression
 
 ## Coverage
 
