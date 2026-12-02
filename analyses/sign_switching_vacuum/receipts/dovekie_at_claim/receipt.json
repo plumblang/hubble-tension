@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "8b5aa853c315fce25e06d1ef693d44ad79180d1b03a733d0fb97303bca655e70"
+      "4020efac5fd7dd432abae2b1c49696291499d19a36911ae6fbb0de3f195839d4"
     ],
-    "attempt_id": "attempt-42b612fa251f108ae6a6924d5bf88189826d7a1f4098b7cc58feeaa04e66b3a9",
-    "timestamp_utc": "unix:1796244719",
+    "attempt_id": "attempt-1f2c6b8590f05dc7603815275005f788c7815b18caa88b51b9c306683d95fa76",
+    "timestamp_utc": "unix:1796246983",
     "plumb_version": "0.0.1",
     "target": "analyses/sign_switching_vacuum/candidate.plumb",
-    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
-    "inputs_sha256": "c59dcecb98182a484372bb863e241f2f40c9b494c181910245e1e0957ce2ed65",
-    "ir_sha256": "bce497213058d4883d15ca6b25d3765c2ff2f0461c84cba267d11a68c87d4dad",
-    "body_sha256": "eada6871225062dd0d5fc42f6e0bd900c17780e16e14b7fe0c823b44f0a9c7c0",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "1874f5685cd46fa96b2f3d8ebcc5c7705c5f35047a6302c59092b8c14bf7f56e",
+    "ir_sha256": "caa08461594f49b61ab742c10d88f01eff7e6165df9219f6965bdf79fdfa575b",
+    "body_sha256": "eb39af906717b212bb30732d5245e8ab906050914d2e673d4c735b356b00952c",
     "execution": {
       "state": "completed"
     }
@@ -34,18 +34,18 @@
         "delay"
       ],
       "unsatisfied_conditioning": [
+        "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "bce497213058d4883d15ca6b25d3765c2ff2f0461c84cba267d11a68c87d4dad",
+    "ir_sha256": "caa08461594f49b61ab742c10d88f01eff7e6165df9219f6965bdf79fdfa575b",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
-      "uncovered": 2,
+      "uncovered": 3,
       "counts": {
-        "blocked": 1,
-        "compared": 1,
+        "blocked": 2,
         "unassessed": 1
       },
       "first_blocked": "std.cosmology.expansion.dovekie::bao_desi_dr2"
@@ -174,7 +174,8 @@
               ],
               "tags": [
                 "benchmark.des_cid1248677",
-                "benchmark.sn2001ah_event"
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
               ],
               "releases": {},
               "objects": {}
@@ -197,7 +198,7 @@
             "calibration.dovekie_split": {
               "id": "calibration.dovekie_split",
               "kind": "calibration_and_instrument",
-              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate sign_switching_vacuum_at_claim_dovekie.split"
             },
             "ontology.cand.mirror_vacuum": {
@@ -300,6 +301,7 @@
                 "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
                 "std.astronomy.ladder.parallax.lmc_deb",
                 "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.ladder.same_host.r22_ceph_host_overlap",
                 "std.astronomy.supernovae.shoes_2022.r22_anand_common_events",
                 "std.astronomy.supernovae.shoes_2022.riess18_mw_spatial_scan_inputs",
                 "std.astronomy.supernovae.shoes_2022.shoes_2022_joint_fit",
@@ -307,7 +309,9 @@
                 "std.astronomy.supernovae.shoes_2022.sn2017cbv_event"
               ],
               "tags": [
+                "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn1981b_event",
+                "benchmark.sn1999dq_event",
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2001el_event",
                 "benchmark.sn2007sr_event",
@@ -321,26 +325,16 @@
           }
         ],
         "execution": {
-          "state": "completed"
+          "state": "not_run"
         },
         "premise_admissibility": {
           "status": "unchecked"
         },
         "disposition": {
-          "disposition": "evaluated",
-          "outcome": {
-            "outcome": "compared",
-            "record": {
-              "metric": "chi2",
-              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
-              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
-              "prediction_sha256": "bridge:sign_switching_vacuum.sn.m_b_pantheon_plus",
-              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
-              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
-              "value": "0",
-              "unit": "dimensionless"
-            }
-          }
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.r22_kinematic_q0j0",
+          "detail": "`shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant"
         },
         "assumptions": {
           "assumptions": {
@@ -392,6 +386,12 @@
               "statement": "Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits.",
               "introduced_by": "candidate sign_switching_vacuum"
             },
+            "regime.r22_kinematic_q0j0": {
+              "id": "regime.r22_kinematic_q0j0",
+              "kind": "regime_approximation",
+              "statement": "Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows.",
+              "introduced_by": "shoes_2022_mb_marginal"
+            },
             "stat.anchor_systematic_gaussian": {
               "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
@@ -427,14 +427,7 @@
           "at.M_B.hi": "-191/10",
           "at.M_B.lo": "-98/5",
           "at.M_B.unit": "mag",
-          "chi2": "0",
-          "chi2_min.hi": "0",
-          "chi2_min.lo": "0",
-          "param.M_B.hi": "-1533/80",
-          "param.M_B.lo": "-12379/640",
-          "param.M_B.unit": "mag",
-          "witness.M_B": "-2406614639/125000000",
-          "witness.M_B.unit": "mag"
+          "conditioning.missing.shoes_2022_mb_marginal": "regime.r22_kinematic_q0j0"
         }
       }
     }

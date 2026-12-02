@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-193d5240061f6ae7feedb7df46c2f6da644266a0ecfee6ab87d30a2a5cb1e681",
-    "timestamp_utc": "unix:1796242412",
+    "attempt_id": "attempt-9c8b942670b915dae6abc3034b668165bec2a60c97d51b6e31b33906a08339bd",
+    "timestamp_utc": "unix:1796246360",
     "plumb_version": "0.0.1",
     "target": "analyses/late_w0wa/candidate.plumb",
-    "std_lock_sha256": "ca00390c0ad79f2d948bb972bfb5f790db27f4790127b898a4988136609724e5",
-    "inputs_sha256": "bcca4ab639d42584779f5686311176d648f95c93cb991f2e4e812e86602d893d",
-    "ir_sha256": "bab1f34482e7f9e7e9a267da4caf1e7022b10227e31637a4cb59996e6f612e42",
-    "body_sha256": "668ed7559daf17cc09d23c037f93655b42d5eaef483c9865bdc715c73dc25ec5",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "54ff5685355b0a34bdd7f3041e5d154e6083b0932e71c42a66d9a4fa7c8566ee",
+    "ir_sha256": "f261ae8cbd59b85852ab85e0f9e51ceb18ba6f09f5cdaa5a5a7b13a0d53dfd20",
+    "body_sha256": "0f9205abecc275937d61b6c5302882f7991d9ac0aa57fc48d14df27a9e4addc3",
     "execution": {
       "state": "completed"
     }
@@ -20,7 +20,7 @@
       "complexity": {
         "free_parameters": 7,
         "numeric_literals": 10,
-        "candidate_assumptions": 8,
+        "candidate_assumptions": 9,
         "dropped_assumptions": 10,
         "price": 27
       },
@@ -38,7 +38,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "bab1f34482e7f9e7e9a267da4caf1e7022b10227e31637a4cb59996e6f612e42",
+    "ir_sha256": "f261ae8cbd59b85852ab85e0f9e51ceb18ba6f09f5cdaa5a5a7b13a0d53dfd20",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
@@ -51,6 +51,20 @@
     "findings": {
       "std.cosmology.expansion.h0dn::bao_desi_dr2": {
         "obligation_id": "std.cosmology.expansion.h0dn::bao_desi_dr2",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "not_run"
         },
@@ -153,11 +167,29 @@
           "at.w0.unit": "Dimensionless",
           "at.wa_fraction.hi": "1",
           "at.wa_fraction.lo": "0",
-          "at.wa_fraction.unit": "Dimensionless"
+          "at.wa_fraction.unit": "Dimensionless",
+          "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
         }
       },
       "std.cosmology.expansion.h0dn::early_cmb": {
         "obligation_id": "std.cosmology.expansion.h0dn::early_cmb",
+        "observed": [
+          {
+            "name": "planck_pr4_camspec_compressed",
+            "symbol": "std.cosmology.cmb.early_lcdm.planck_pr4_camspec_compressed",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.planck_hfi_high_ell_sky",
+                "benchmark.planck_pr3_simall_ee_low_ell",
+                "benchmark.planck_pr4_camspec_ttteee",
+                "benchmark.planck_pr4_lensing"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "not_run"
         },
@@ -266,11 +298,37 @@
           "at.w0.unit": "Dimensionless",
           "at.wa_fraction.hi": "1",
           "at.wa_fraction.lo": "0",
-          "at.wa_fraction.unit": "Dimensionless"
+          "at.wa_fraction.unit": "Dimensionless",
+          "conditioning.missing.planck_pr4_camspec_compressed": "ontology.standard_bbn_recombination,regime.early_cmb_compression"
         }
       },
       "std.cosmology.expansion.h0dn::h0dn_local": {
         "obligation_id": "std.cosmology.expansion.h0dn::h0dn_local",
+        "observed": [
+          {
+            "name": "h0dn_v00_h0_mb",
+            "symbol": "std.astronomy.ladder.h0dn.h0dn_v00_h0_mb",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.h0dn.h0dn_ngc4993_sbf_flow",
+                "std.astronomy.ladder.h0dn.h0dn_shared_sample",
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
+                "std.astronomy.ladder.parallax.lmc_deb",
+                "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.ladder.same_host.f25_trgb_overlap",
+                "std.astronomy.ladder.same_host.r22_ceph_host_overlap"
+              ],
+              "tags": [
+                "benchmark.carrick2015_ngc4993_flow",
+                "benchmark.h0dn_hubble_flow_masers",
+                "benchmark.pantheon_plus_magnitude_covariance",
+                "benchmark.sn2001ah_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "not_run"
         },
@@ -296,6 +354,12 @@
               "kind": "calibration_and_instrument",
               "statement": "Keplerian water-maser disk in NGC 4258",
               "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_cepheid_distances": {
+              "id": "calibration.pantheon_cepheid_distances",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ standardized calibrator magnitudes and released Cepheid host moduli, including host covariance",
+              "introduced_by": "candidate late_w0wa.sn.m_b_pantheon_plus"
             },
             "calibration.primordial_deuterium_fit": {
               "id": "calibration.primordial_deuterium_fit",
@@ -336,7 +400,7 @@
             "regime.h0dn_flow_cosmography": {
               "id": "regime.h0dn_flow_cosmography",
               "kind": "regime_approximation",
-              "statement": "V00 condensed flow intercept at q0=-0.55, j0=1.",
+              "statement": "Use the released low-redshift flow reduction at q0=-0.55 and j0=1.",
               "introduced_by": "h0dn_v00_h0_mb"
             },
             "stat.anchor_systematic_gaussian": {
@@ -360,7 +424,7 @@
             "stat.h0dn_range_projection": {
               "id": "stat.h0dn_range_projection",
               "kind": "statistical_model",
-              "statement": "Explicit {0,1} integer range-basis projection B (255x183) discarding the 72 zero-variance host-anchor rectangles",
+              "statement": "Project 255 rows onto 183 coordinates using the integer basis orthogonal to 72 host-anchor rectangles. This treats the rounded covariance as numerically rank 183 and discards the rectangle contrasts.",
               "introduced_by": "candidate late_w0wa.h0dn.five_log10_h0"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.M_B": {
@@ -388,7 +452,8 @@
           "at.M_B.unit": "mag",
           "at.little_h.hi": "1",
           "at.little_h.lo": "1/5",
-          "at.little_h.unit": "Dimensionless"
+          "at.little_h.unit": "Dimensionless",
+          "conditioning.missing.h0dn_v00_h0_mb": "regime.h0dn_flow_cosmography"
         }
       }
     }

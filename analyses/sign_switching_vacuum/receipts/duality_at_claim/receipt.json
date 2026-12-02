@@ -1,0 +1,132 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-dabe5d917974162690dc2b85ae971bce97af69884bb679dc83cc773ec29830c0",
+    "timestamp_utc": "unix:1796247467",
+    "plumb_version": "0.0.1",
+    "target": "analyses/sign_switching_vacuum/candidate.plumb",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "d452976c1afde77bb067291fc9df8af360c9e5d62f58fad8a2dcf646edf01412",
+    "ir_sha256": "2f4064360b12d05dd8c4dab4d55866f371abb39c77fd4cc759aca9bd1fe64943",
+    "body_sha256": "e9cd9908b574c524512a398275c1108d60b13111b8439c25e7c5acdf465bea80",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 2,
+        "numeric_literals": 99,
+        "candidate_assumptions": 3,
+        "dropped_assumptions": 0,
+        "price": 101
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unused_parameters": [
+        "M_B",
+        "delay"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.template_near_fiducial"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "2f4064360b12d05dd8c4dab4d55866f371abb39c77fd4cc759aca9bd1fe64943",
+    "scope_id": "std.cosmology.duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.duality::duality_tilt"
+    },
+    "findings": {
+      "std.cosmology.duality::duality_tilt": {
+        "obligation_id": "std.cosmology.duality::duality_tilt",
+        "observed": [
+          {
+            "name": "artola_2026_duality_tilt",
+            "symbol": "std.cosmology.propagation.artola_2026_duality_tilt",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.template_near_fiducial",
+          "detail": "`desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.mirror_vacuum": {
+              "id": "ontology.cand.mirror_vacuum",
+              "kind": "physical_ontology",
+              "statement": "Spatially flat FLRW cosmology with equal and opposite vacuum densities on the two sides of the transition. The positive branch applies after the transition.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "regime.cand.thermal_neutrinos": {
+              "id": "regime.cand.thermal_neutrinos",
+              "kind": "regime_approximation",
+              "statement": "Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits.",
+              "introduced_by": "candidate sign_switching_vacuum"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_2026_duality_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_2026_duality_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_2026_duality_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "sign_switching_vacuum.propagation.tilt"
+      }
+    }
+  }
+}

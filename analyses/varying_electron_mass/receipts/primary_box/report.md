@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-8524d74c238c6b89e4b3f0425397ce2e854e0c9cf7606774a31b2992111537e9`
+- Attempt: `attempt-6c89382d3eff644496236b70441a4c0a99755a8eee3fe8bc6c7692828be1e26f`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `17cf2bc256116f87f778c8d2b954b5b99b9c68043044666b3be7af8240afcd23`
-- Inputs SHA-256: `93c9c0d4be12ee3a7c0981a5213fe112ca69c14048f41a564249ce6fb2061f21`
-- Body SHA-256: `e2800b31a79e31159287078c0eb8af5ea76b324aa9d43b0f9e784e49806ea6a1`
+- IR SHA-256: `1e12965604c454a3ccdc13fb5d5eb68bff15943478bfadcc8cf0acd7003a41cf`
+- Inputs SHA-256: `192348e1bc78a428a06e150543c75acb0e71177c2a69a3a49b62454d1f3b9a77`
+- Body SHA-256: `d8399cb9a92ea027ad4e5bc8f872321fd76b800f0ac8f6b64bbc1fac3f929cb0`
 
 ## Audit Summary
 
@@ -30,7 +30,7 @@
   - std.cosmology.expansion::clocks  COMPARED(chi2.hi=2245740607483019191149891111065436003270327/348449143727040986586495598010130648530944 dimensionless (~6.444959))  [assumptions=7, ontology=1]
   - std.cosmology.expansion::deuterium COMPARED(chi2.hi=409996096896333964096103924783429809553917179713041/346105288043196166831790482113932550672788124476100 dimensionless (~1.184599))  [assumptions=5, ontology=1]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=9, ontology=2]
-  - std.cosmology.expansion::global_joint UNASSESSED(NoApplicableChecker)  [assumptions=38, ontology=1]
+  - std.cosmology.expansion::global_joint UNASSESSED(NoApplicableChecker)  [assumptions=39, ontology=1]
   - std.cosmology.expansion::helium  COMPARED(chi2.hi=127172468291980695191687218739067973039032774496081/660860883576053881557605858668817148084022214716900 dimensionless (~0.192435))  [assumptions=5, ontology=1]
-  - std.cosmology.expansion::ladder  COMPARED(chi2=0 dimensionless)  [assumptions=9, ontology=1]
+  - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=10, ontology=1]
   - std.cosmology.expansion::sn_shape COMPARED(chi2=[8188130398850127/281474976710656, 8188130398851921/281474976710656] (~[29.090083, 29.090083]))  [assumptions=8, ontology=1]

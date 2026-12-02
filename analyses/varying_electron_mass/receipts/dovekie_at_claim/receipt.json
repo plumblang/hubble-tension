@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "5261f9f16261ca84a28eb1e9b3221c8ec034dfccb0cbe7b73608edced61a6dfe"
+      "4020efac5fd7dd432abae2b1c49696291499d19a36911ae6fbb0de3f195839d4"
     ],
-    "attempt_id": "attempt-aa91421a70729d02d74acf3b03d14498baeedd6f12fc5f71148dd1f983595b03",
-    "timestamp_utc": "unix:1796242381",
+    "attempt_id": "attempt-bf27c17c9d14c1125da270e6ec05c16c9a8b14f6889d43e9e0fd1cce9e1407b3",
+    "timestamp_utc": "unix:1796248797",
     "plumb_version": "0.0.1",
     "target": "analyses/varying_electron_mass/candidate.plumb",
-    "std_lock_sha256": "ca00390c0ad79f2d948bb972bfb5f790db27f4790127b898a4988136609724e5",
-    "inputs_sha256": "be3885ef0472168c903c324dbefc4d12f88a759bc6d3eba586d2eba1aaaf112e",
-    "ir_sha256": "d88cf969bab8f46db568196b2154a3e4a1cd2634e02c488ce582b2bf6eb6ff33",
-    "body_sha256": "cc21bde854205c580cc661242ef74d4bc82869de71e49a2e10bff9a7056c3c5a",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "5b8f2f9b669c79eb2ef634dd28f6532533ea7ca3af634aed960024fcda327ca3",
+    "ir_sha256": "62cc58b812bced2e5fa08bdde3af982f506dec8ac358b9eca482f5b924bd4557",
+    "body_sha256": "b68a5ee47b7acc674cc2a4008787fe2569a924e6bf40b156e31807466945cb35",
     "execution": {
       "state": "completed"
     }
@@ -31,18 +31,18 @@
         "limit price <= 12"
       ],
       "unsatisfied_conditioning": [
+        "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "d88cf969bab8f46db568196b2154a3e4a1cd2634e02c488ce582b2bf6eb6ff33",
+    "ir_sha256": "62cc58b812bced2e5fa08bdde3af982f506dec8ac358b9eca482f5b924bd4557",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
-      "total_obligations": 4,
+      "total_obligations": 3,
       "uncovered": 2,
       "counts": {
         "blocked": 2,
-        "compared": 1,
         "conflict": 1
       },
       "first_blocked": "std.cosmology.expansion.dovekie::bao_desi_dr2"
@@ -50,6 +50,20 @@
     "findings": {
       "std.cosmology.expansion.dovekie::bao_desi_dr2": {
         "obligation_id": "std.cosmology.expansion.dovekie::bao_desi_dr2",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "not_run"
         },
@@ -133,11 +147,30 @@
           "at.little_h.fixed": "1389990207/2000000000",
           "at.little_h.unit": "Dimensionless",
           "at.mass_ratio.fixed": "1007901667/1000000000",
-          "at.mass_ratio.unit": "Dimensionless"
+          "at.mass_ratio.unit": "Dimensionless",
+          "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
         }
       },
       "std.cosmology.expansion.dovekie::dovekie_sn": {
         "obligation_id": "std.cosmology.expansion.dovekie::dovekie_sn",
+        "observed": [
+          {
+            "name": "des_dovekie_split_sn",
+            "symbol": "std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "completed"
         },
@@ -158,7 +191,7 @@
             "calibration.dovekie_split": {
               "id": "calibration.dovekie_split",
               "kind": "calibration_and_instrument",
-              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate varying_electron_mass_at_claim_dovekie.split"
             },
             "ontology.cand.recombination_mass": {
@@ -224,8 +257,40 @@
           "chi2.lo": "3804038955627519/140737488355328"
         }
       },
-      "std.cosmology.expansion.dovekie::global_joint": {
-        "obligation_id": "std.cosmology.expansion.dovekie::global_joint",
+      "std.cosmology.expansion.dovekie::shoes_mb": {
+        "obligation_id": "std.cosmology.expansion.dovekie::shoes_mb",
+        "observed": [
+          {
+            "name": "shoes_2022_mb_marginal",
+            "symbol": "std.astronomy.supernovae.shoes_2022.shoes_2022_mb_marginal",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
+                "std.astronomy.ladder.parallax.lmc_deb",
+                "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.ladder.same_host.r22_ceph_host_overlap",
+                "std.astronomy.supernovae.shoes_2022.r22_anand_common_events",
+                "std.astronomy.supernovae.shoes_2022.riess18_mw_spatial_scan_inputs",
+                "std.astronomy.supernovae.shoes_2022.shoes_2022_joint_fit",
+                "std.astronomy.supernovae.shoes_2022.sn2013aa_event",
+                "std.astronomy.supernovae.shoes_2022.sn2017cbv_event"
+              ],
+              "tags": [
+                "benchmark.pantheon_plus_magnitude_covariance",
+                "benchmark.sn1981b_event",
+                "benchmark.sn1999dq_event",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2001el_event",
+                "benchmark.sn2007sr_event",
+                "benchmark.sn2011fe_event",
+                "benchmark.sn2012cg_event",
+                "benchmark.sn2012fr_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "not_run"
         },
@@ -234,17 +299,12 @@
         },
         "disposition": {
           "disposition": "blocked",
-          "reason": "unknown_dataset_dependence",
-          "detail": "`des_dovekie_split_sn` and `shoes_2022_mb_marginal` both read the opaque lineage tag `benchmark.sn2001ah_event`, so the joint comparison would count it twice"
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.r22_kinematic_q0j0",
+          "detail": "`shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant"
         },
         "assumptions": {
           "assumptions": {
-            "calibration.dovekie_split": {
-              "id": "calibration.dovekie_split",
-              "kind": "calibration_and_instrument",
-              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
-              "introduced_by": "candidate varying_electron_mass_at_claim_dovekie.split"
-            },
             "calibration.lmc_deb_sb": {
               "id": "calibration.lmc_deb_sb",
               "kind": "calibration_and_instrument",
@@ -256,6 +316,12 @@
               "kind": "calibration_and_instrument",
               "statement": "Keplerian water-maser disk in NGC 4258",
               "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_cepheid_distances": {
+              "id": "calibration.pantheon_cepheid_distances",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ standardized calibrator magnitudes and released Cepheid host moduli, including host covariance",
+              "introduced_by": "flat_lcdm_background.sn.m_b_pantheon_plus"
             },
             "calibration.shoes_2022_baseline": {
               "id": "calibration.shoes_2022_baseline",
@@ -275,177 +341,11 @@
               "statement": "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density.",
               "introduced_by": "candidate varying_electron_mass"
             },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
+            "regime.r22_kinematic_q0j0": {
+              "id": "regime.r22_kinematic_q0j0",
               "kind": "regime_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate varying_electron_mass_at_claim_dovekie.split"
-            },
-            "stat.anchor_systematic_gaussian": {
-              "id": "stat.anchor_systematic_gaussian",
-              "kind": "statistical_model",
-              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
-              "introduced_by": "maser_disk_sys"
-            },
-            "stat.gaussian_compressed": {
-              "id": "stat.gaussian_compressed",
-              "kind": "statistical_model",
-              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
-              "introduced_by": "des_dovekie_split_sn"
-            },
-            "stat.gaussian_geometric": {
-              "id": "stat.gaussian_geometric",
-              "kind": "statistical_model",
-              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
-              "introduced_by": "ngc4258_maser"
-            },
-            "stat.r22_gls_projection": {
-              "id": "stat.r22_gls_projection",
-              "kind": "statistical_model",
-              "statement": "Linear Gaussian projection of published R22 covariance",
+              "statement": "Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows.",
               "introduced_by": "shoes_2022_mb_marginal"
-            },
-            "std.cosmology.expansion.dovekie::dovekie_sn::box.b": {
-              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.b",
-              "kind": "mathematical_premise",
-              "statement": "b in [0.02269756303, 0.02269756303]",
-              "introduced_by": "varying_electron_mass_at_claim_dovekie"
-            },
-            "std.cosmology.expansion.dovekie::dovekie_sn::box.cdm": {
-              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.cdm",
-              "kind": "mathematical_premise",
-              "statement": "cdm in [0.1199036898, 0.1199036898]",
-              "introduced_by": "varying_electron_mass_at_claim_dovekie"
-            },
-            "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
-              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
-              "kind": "mathematical_premise",
-              "statement": "des_offset in [-1 mag, 1 mag]",
-              "introduced_by": "varying_electron_mass_at_claim_dovekie"
-            },
-            "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h": {
-              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h",
-              "kind": "mathematical_premise",
-              "statement": "little_h in [0.6949951035, 0.6949951035]",
-              "introduced_by": "varying_electron_mass_at_claim_dovekie"
-            },
-            "std.cosmology.expansion.dovekie::global_joint::box.M_B": {
-              "id": "std.cosmology.expansion.dovekie::global_joint::box.M_B",
-              "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
-              "introduced_by": "varying_electron_mass_at_claim_dovekie"
-            },
-            "std.cosmology.expansion.dovekie::global_joint::box.b": {
-              "id": "std.cosmology.expansion.dovekie::global_joint::box.b",
-              "kind": "mathematical_premise",
-              "statement": "b in [0.02269756303, 0.02269756303]",
-              "introduced_by": "varying_electron_mass_at_claim_dovekie"
-            },
-            "std.cosmology.expansion.dovekie::global_joint::box.cdm": {
-              "id": "std.cosmology.expansion.dovekie::global_joint::box.cdm",
-              "kind": "mathematical_premise",
-              "statement": "cdm in [0.1199036898, 0.1199036898]",
-              "introduced_by": "varying_electron_mass_at_claim_dovekie"
-            },
-            "std.cosmology.expansion.dovekie::global_joint::box.des_offset": {
-              "id": "std.cosmology.expansion.dovekie::global_joint::box.des_offset",
-              "kind": "mathematical_premise",
-              "statement": "des_offset in [-1 mag, 1 mag]",
-              "introduced_by": "varying_electron_mass_at_claim_dovekie"
-            },
-            "std.cosmology.expansion.dovekie::global_joint::box.little_h": {
-              "id": "std.cosmology.expansion.dovekie::global_joint::box.little_h",
-              "kind": "mathematical_premise",
-              "statement": "little_h in [0.6949951035, 0.6949951035]",
-              "introduced_by": "varying_electron_mass_at_claim_dovekie"
-            },
-            "std.cosmology.expansion.dovekie::shoes_mb::box.M_B": {
-              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.M_B",
-              "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
-              "introduced_by": "varying_electron_mass_at_claim_dovekie"
-            }
-          }
-        },
-        "active_biases": [
-          "des_dovekie_split_sn.noise",
-          "shoes_2022_mb_marginal.noise"
-        ],
-        "checker_id": "consistency_graph",
-        "measures": {
-          "at.M_B.hi": "-191/10",
-          "at.M_B.lo": "-98/5",
-          "at.M_B.unit": "mag",
-          "at.b.fixed": "2269756303/100000000000",
-          "at.b.unit": "Dimensionless",
-          "at.cdm.fixed": "599518449/5000000000",
-          "at.cdm.unit": "Dimensionless",
-          "at.des_offset.hi": "1",
-          "at.des_offset.lo": "-1",
-          "at.des_offset.unit": "mag",
-          "at.little_h.fixed": "1389990207/2000000000",
-          "at.little_h.unit": "Dimensionless",
-          "joint.blocks": "std.cosmology.expansion.dovekie::dovekie_sn,std.cosmology.expansion.dovekie::shoes_mb",
-          "overlap.class": "SharedLineage",
-          "overlap.count": "1",
-          "overlap.first": "benchmark.sn2001ah_event"
-        }
-      },
-      "std.cosmology.expansion.dovekie::shoes_mb": {
-        "obligation_id": "std.cosmology.expansion.dovekie::shoes_mb",
-        "execution": {
-          "state": "completed"
-        },
-        "premise_admissibility": {
-          "status": "unchecked"
-        },
-        "disposition": {
-          "disposition": "evaluated",
-          "outcome": {
-            "outcome": "compared",
-            "record": {
-              "metric": "chi2",
-              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
-              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
-              "prediction_sha256": "bridge:flat_lcdm_background.sn.m_b_pantheon_plus",
-              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
-              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
-              "value": "0",
-              "unit": "dimensionless"
-            }
-          }
-        },
-        "assumptions": {
-          "assumptions": {
-            "calibration.lmc_deb_sb": {
-              "id": "calibration.lmc_deb_sb",
-              "kind": "calibration_and_instrument",
-              "statement": "LMC eclipsing binary surface brightness",
-              "introduced_by": "lmc_deb"
-            },
-            "calibration.ngc4258_maser_disk": {
-              "id": "calibration.ngc4258_maser_disk",
-              "kind": "calibration_and_instrument",
-              "statement": "Keplerian water-maser disk in NGC 4258",
-              "introduced_by": "ngc4258_maser"
-            },
-            "calibration.shoes_2022_baseline": {
-              "id": "calibration.shoes_2022_baseline",
-              "kind": "calibration_and_instrument",
-              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
-              "introduced_by": "shoes_2022_joint_fit"
-            },
-            "calibration.sn_standardization": {
-              "id": "calibration.sn_standardization",
-              "kind": "calibration_and_instrument",
-              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
-              "introduced_by": "shoes_2022_mb_marginal"
-            },
-            "ontology.cand.recombination_mass": {
-              "id": "ontology.cand.recombination_mass",
-              "kind": "physical_ontology",
-              "statement": "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density.",
-              "introduced_by": "candidate varying_electron_mass"
             },
             "stat.anchor_systematic_gaussian": {
               "id": "stat.anchor_systematic_gaussian",
@@ -482,14 +382,7 @@
           "at.M_B.hi": "-191/10",
           "at.M_B.lo": "-98/5",
           "at.M_B.unit": "mag",
-          "chi2": "0",
-          "chi2_min.hi": "0",
-          "chi2_min.lo": "0",
-          "param.M_B.hi": "-1533/80",
-          "param.M_B.lo": "-12379/640",
-          "param.M_B.unit": "mag",
-          "witness.M_B": "-2406614639/125000000",
-          "witness.M_B.unit": "mag"
+          "conditioning.missing.shoes_2022_mb_marginal": "regime.r22_kinematic_q0j0"
         }
       }
     }

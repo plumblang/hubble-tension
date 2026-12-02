@@ -1,7 +1,5 @@
 # Sign-switching vacuum
 
-**Work in progress.** This snapshot contains 2 scope receipts from the published Plumb build `f3997b0`. The final repository-wide replay and integration with the shared baseline are pending.
-
 At the released World Cup fit to CMB, BAO and uncalibrated Pantheon+, the abrupt vacuum sign switch fits the published acoustic geometry. The absolute luminosity calibration gives a different result. The 77 Pantheon+ calibrator light curves and the retained Pantheon+ distance sample require disjoint ranges of absolute supernova magnitude at that cosmology. The DES-Dovekie distance shape also exceeds its budget slightly after its normalization is fitted independently. These conclusions concern one published cosmology. [World Cup II, §II.K and Tables XI–XII](https://arxiv.org/abs/2607.13283v1) · [Released fits and profiles](https://doi.org/10.5281/zenodo.21277319)
 
 ## Model and published point
@@ -42,7 +40,7 @@ The same-release STAT+SYS covariance supplies the 1 × 20 cross-block between th
 | H0DN, same-host distances and duality | The study's V00 extraction fixes q₀ = −0.55 and j₀ = 1. Its cosmography lacks a transfer check for this candidate. The same-host correction is zero for each local stellar indicator. Photon conservation gives zero propagation tilt, while the published duality reduction conditions on flat ΛCDM. |
 | Growth and shear | A background step alone does not fix the perturbations, their matching or the growth normalization needed for ShapeFit and DES shear. |
 
-Each sector can choose its own shared point. The numerical results above use the same-release calibrator and shape covariance. The primary verdict awaits the joint-covariance kernel replay for the [prior box](receipts/primary_box/report.md) and [paper point](receipts/primary_witness/report.md). The sector receipts give the [Dovekie](receipts/dovekie_at_claim/report.md), [H0DN](receipts/h0dn_at_claim/report.md), [same-host](receipts/same_host_at_claim/report.md), [duality](receipts/duality_at_claim/report.md) and [growth](receipts/growth_at_claim/report.md) results at the published cosmology. [DESI Lyα wavelength selection, §II.4](https://arxiv.org/html/2503.14739v1#S2.SS4) · [DESI DR2 covariance and early CMB reduction](https://arxiv.org/abs/2503.14738v3) · [DES-Dovekie](https://arxiv.org/abs/2511.07517v3) · [Study receipt index](../../triage_report.md)
+Each sector can choose its own shared point. The numerical results above use the same-release calibrator and shape covariance. The prior box is uncovered. At the published point, the bounds on the common absolute magnitude are incompatible. Conditional on the calibrator cut, the retained-shape χ² is at least 223.689 against a budget of 40. [Prior box](receipts/primary_box/report.md) · [Paper point](receipts/primary_witness/report.md). The sector receipts give the [Dovekie](receipts/dovekie_at_claim/report.md), [H0DN](receipts/h0dn_at_claim/report.md), [same-host](receipts/same_host_at_claim/report.md), [duality](receipts/duality_at_claim/report.md) and [growth](receipts/growth_at_claim/report.md) results at the published cosmology. [DESI Lyα wavelength selection, §II.4](https://arxiv.org/html/2503.14739v1#S2.SS4) · [DESI DR2 covariance and early CMB reduction](https://arxiv.org/abs/2503.14738v3) · [DES-Dovekie](https://arxiv.org/abs/2511.07517v3) · [Study receipt index](../../triage_report.md)
 
 To reproduce the reference checks, extract the chosen best-fit member from the archive and run the following with NumPy, SciPy, CAMB 1.6.5 and the indicated CLASS build.
 
@@ -50,9 +48,19 @@ To reproduce the reference checks, extract the chosen best-fit member from the a
 python reference.py /path/to/class /path/to/baseline_BS_switch.bestfit --camb --std-data /path/to/plumb/std/data
 ```
 
-## Receipts in this snapshot
+## Final scope receipts
 
 | Scope run | Verdict |
 |---|---|
-| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `uncovered` |
 | [primary_box](receipts/primary_box/report.md) | `uncovered` |
+| [primary_witness](receipts/primary_witness/report.md) | `contradicted` |
+| [growth](receipts/growth/report.md) | `uncovered` |
+| [growth_at_claim](receipts/growth_at_claim/report.md) | `uncovered` |
+| [dovekie](receipts/dovekie/report.md) | `uncovered` |
+| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `uncovered` |
+| [h0dn](receipts/h0dn/report.md) | `uncovered` |
+| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `uncovered` |
+| [same_host](receipts/same_host/report.md) | `vacuous` |
+| [same_host_at_claim](receipts/same_host_at_claim/report.md) | `vacuous` |
+| [duality](receipts/duality/report.md) | `uncovered` |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | `uncovered` |

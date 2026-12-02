@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-ad4d5e07e10321b5652812e371d67ab7e6a44e1be194a4205a8ea694b5ad2daf",
-    "timestamp_utc": "unix:1796244815",
+    "attempt_id": "attempt-8f46e0c2ede0d6e7c8a0b2adb7a9b1848367c1da9515fb6a318fec0be97d1ef8",
+    "timestamp_utc": "unix:1796246042",
     "plumb_version": "0.0.1",
     "target": "analyses/cold_nede/candidate.plumb",
-    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
-    "inputs_sha256": "ba692c39c8f9969b8c3b7726411188f58ee9736b126b64ac21da0b85896a6cfc",
-    "ir_sha256": "53d98633643ffb3fab2d3341aab89fb5d3de0f582320f381f3005c2192c85896",
-    "body_sha256": "a75ac988cf609f54ff4cd3ab27edd76463bdef9bd7338ab196ffea9e33e55df2",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "58b869188eb0ee94e3e80626703dd2e3b1baf9c9d4e62097cf81b1b1ecb846f9",
+    "ir_sha256": "e26939131b6aa3d0b2503c7cd2f82e73965e9cd4f06da94d86d1f268d6459110",
+    "body_sha256": "d402c6f76ab67b138c13b733a22d57450af285dd216f00e2050d1c8913ff06b6",
     "execution": {
       "state": "completed"
     }
@@ -34,7 +34,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "53d98633643ffb3fab2d3341aab89fb5d3de0f582320f381f3005c2192c85896",
+    "ir_sha256": "e26939131b6aa3d0b2503c7cd2f82e73965e9cd4f06da94d86d1f268d6459110",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
@@ -176,6 +176,7 @@
             "lineage": {
               "origins": [],
               "tags": [
+                "benchmark.planck_hfi_high_ell_sky",
                 "benchmark.planck_pr3_simall_ee_low_ell",
                 "benchmark.planck_pr4_camspec_ttteee",
                 "benchmark.planck_pr4_lensing"
@@ -293,14 +294,19 @@
             "symbol": "std.astronomy.ladder.h0dn.h0dn_v00_h0_mb",
             "lineage": {
               "origins": [
+                "std.astronomy.ladder.h0dn.h0dn_ngc4993_sbf_flow",
                 "std.astronomy.ladder.h0dn.h0dn_shared_sample",
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
                 "std.astronomy.ladder.parallax.lmc_deb",
                 "std.astronomy.ladder.parallax.ngc4258_maser",
                 "std.astronomy.ladder.same_host.f25_trgb_overlap",
                 "std.astronomy.ladder.same_host.r22_ceph_host_overlap"
               ],
               "tags": [
-                "benchmark.h0dn_hubble_flow_masers"
+                "benchmark.carrick2015_ngc4993_flow",
+                "benchmark.h0dn_hubble_flow_masers",
+                "benchmark.pantheon_plus_magnitude_covariance",
+                "benchmark.sn2001ah_event"
               ],
               "releases": {},
               "objects": {}
@@ -360,7 +366,7 @@
             "regime.h0dn_flow_cosmography": {
               "id": "regime.h0dn_flow_cosmography",
               "kind": "regime_approximation",
-              "statement": "V00 condensed flow intercept at q0=-0.55, j0=1.",
+              "statement": "Use the released low-redshift flow reduction at q0=-0.55 and j0=1.",
               "introduced_by": "h0dn_v00_h0_mb"
             },
             "stat.anchor_systematic_gaussian": {
@@ -384,7 +390,7 @@
             "stat.h0dn_range_projection": {
               "id": "stat.h0dn_range_projection",
               "kind": "statistical_model",
-              "statement": "Explicit {0,1} integer range-basis projection B (255x183) discarding the 72 zero-variance host-anchor rectangles",
+              "statement": "Project 255 rows onto 183 coordinates using the integer basis orthogonal to 72 host-anchor rectangles. This treats the rounded covariance as numerically rank 183 and discards the rectangle contrasts.",
               "introduced_by": "candidate cold_nede.h0dn.five_log10_h0"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.M_B": {

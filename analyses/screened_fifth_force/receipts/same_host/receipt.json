@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-75a12bb721b1a5b3c8aea85857001acc8712c34e2172812c19332e99837f81cb",
-    "timestamp_utc": "unix:1796242406",
+    "attempt_id": "attempt-392a6ead390350c3df801d76e04980fd36cb206f4b9c1b3d1afb590c4dc85676",
+    "timestamp_utc": "unix:1796246438",
     "plumb_version": "0.0.1",
     "target": "analyses/screened_fifth_force/candidate.plumb",
-    "std_lock_sha256": "ca00390c0ad79f2d948bb972bfb5f790db27f4790127b898a4988136609724e5",
-    "inputs_sha256": "d4ad32cc2994f7f049bfa275b386fa61c87787fcbe3115656cea4e0d85e1abe3",
-    "ir_sha256": "9ffce6c108cd359e18cb6639d7bfa565e29cf4a29d9c3f6e92d8b537270f540c",
-    "body_sha256": "17c6421516b1cdee1a185f0b56e0a6b6d24e7d9446d510916ac443a77e712769",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "434c2bed822018bd9a73346a54cb34c05ad3486ee402d9c6092d93f22d50c28a",
+    "ir_sha256": "999424462f801e72810f11316801990fc75a4fdfefc542f310fc48ebf1a4bb63",
+    "body_sha256": "9f357ebfc1d9541192e374e08a541a0b1362546ff1b756db4f938931d91200de",
     "execution": {
       "state": "completed"
     }
@@ -26,7 +26,7 @@
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "9ffce6c108cd359e18cb6639d7bfa565e29cf4a29d9c3f6e92d8b537270f540c",
+    "ir_sha256": "999424462f801e72810f11316801990fc75a4fdfefc542f310fc48ebf1a4bb63",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
@@ -39,6 +39,21 @@
     "findings": {
       "std.cosmology.same_host::paired_hosts": {
         "obligation_id": "std.cosmology.same_host::paired_hosts",
+        "observed": [
+          {
+            "name": "cchp_r24_ceph_minus_trgb",
+            "symbol": "std.astronomy.ladder.same_host.cchp_r24_ceph_minus_trgb",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.same_host.f25_trgb_overlap",
+                "std.astronomy.ladder.same_host.r22_ceph_host_overlap"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "completed"
         },
@@ -51,12 +66,11 @@
             "outcome": "compared",
             "record": {
               "metric": "chi2.hi",
-              "conditioning": "r24_hst_pl_fit(calibration.n4258_only);f25_jwst_tip_fit(calibration.n4258_only);matched_host_reduction(calibration.n4258_only,regime.paired_stellar_reduction)",
-              "observation_sha256": "inline:cchp_r24_ceph_minus_trgb",
+              "conditioning": "matched_host_reduction(calibration.n4258_only,regime.paired_stellar_reduction)",
+              "observation_sha256": "902b537baf2999a5e0a4006aa714c5068f0900d0f9fe8335d215c55e9a32ba11",
               "prediction_sha256": "bridge:n4258_stellar_contrast(screened_fifth_force.local_ladder.ceph_host_true_minus_gr,screened_fifth_force.local_ladder.ceph_n4258_true_minus_gr,screened_fifth_force.local_ladder.trgb_host_minus_n4258_correction)",
-              "covariance_sha256": "derived:cchp_r24_ceph_minus_trgb",
               "axis_sha256": "98f5d098a8d1df1e5eced1dcc2e3e9bca3c9a17f984aceb037194cc012ca4d8e",
-              "value": "231539787415767045798150818429585438013073930952168153345/29489131494388404973037067218102458250732969024624263168",
+              "value": "683979457644573138454811170207926986012797/87112285931760246646623899502532662132736",
               "unit": "dimensionless"
             }
           }
@@ -85,7 +99,7 @@
               "id": "stat.host_moduli_gaussian",
               "kind": "statistical_model",
               "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
-              "introduced_by": "r24_ceph_4258"
+              "introduced_by": "cchp_r24_ceph_minus_trgb"
             },
             "std.cosmology.same_host::paired_hosts::box.x": {
               "id": "std.cosmology.same_host::paired_hosts::box.x",
@@ -96,12 +110,10 @@
           }
         },
         "active_biases": [
-          "r24_ceph_4258.shared.ngc4258_geom",
-          "r24_ceph_4258.shared.n4258_ceph_intercept",
-          "r24_ceph_4258.noise",
-          "f25_trgb_4258.shared.ngc4258_geom",
-          "f25_trgb_4258.shared.n4258_trgb_tip",
-          "f25_trgb_4258.noise"
+          "cchp_r24_ceph_minus_trgb.shared.ngc4258_geom",
+          "cchp_r24_ceph_minus_trgb.shared.n4258_ceph_intercept",
+          "cchp_r24_ceph_minus_trgb.shared.n4258_trgb_tip",
+          "cchp_r24_ceph_minus_trgb.noise"
         ],
         "checker_id": "consistency_graph",
         "bridge_id": "n4258_stellar_contrast(screened_fifth_force.local_ladder.ceph_host_true_minus_gr,screened_fifth_force.local_ladder.ceph_n4258_true_minus_gr,screened_fifth_force.local_ladder.trgb_host_minus_n4258_correction)",
@@ -109,8 +121,8 @@
           "at.x.hi": "7/20",
           "at.x.lo": "0",
           "at.x.unit": "Dimensionless",
-          "chi2.hi": "231539787415767045798150818429585438013073930952168153345/29489131494388404973037067218102458250732969024624263168",
-          "chi2_min.hi": "231539787415767045798150818429585438013073930952168153345/29489131494388404973037067218102458250732969024624263168",
+          "chi2.hi": "683979457644573138454811170207926986012797/87112285931760246646623899502532662132736",
+          "chi2_min.hi": "683979457644573138454811170207926986012797/87112285931760246646623899502532662132736",
           "chi2_min.lo": "0",
           "param.x.hi": "10073/262144",
           "param.x.lo": "0",

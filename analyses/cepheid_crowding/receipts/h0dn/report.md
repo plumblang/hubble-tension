@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-5b49df183caec69e68aa1803c08306b7348ccafa34137a97b1681d294ad058bd`
+- Attempt: `attempt-7b98520dafc56cefab0c8128f96f22f8ac0d7355cd7aa2c596c44808a36e69b6`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `de024d5a4aaa9f0d542819ed7dc03f3599295f61700f19b6028bd347e51c8605`
-- Inputs SHA-256: `052c596b6bc5d6e421a4b5f23d832c710fbcf69c076e6a062a9c6fc86b7d3232`
-- Body SHA-256: `4eae992a433ab1749138b4f0128080d33cc33ac3ca19238eec2f08a662adc117`
+- IR SHA-256: `9540275f0308732bf882a44c4a4ca063535aca287a8481b493c09e9c99e68745`
+- Inputs SHA-256: `f86009ee02c88b57c9d341606b53350b20fbc25ee839ed0263310fe961c0fd18`
+- Body SHA-256: `b1bc914495e711ee59385e4c748fa95dab3f7d108bcedfb3d5d7461be822905d`
 
 ## Audit Summary
 
@@ -24,6 +24,6 @@
 ## Findings
 
   - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=32346764336771207539406928108090300069/1329227995784915872903807060280344576 dimensionless (~24.335001))  [assumptions=12, ontology=1]
-  - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2=38521415202539119555075194406897302421390858532088703796546561616167/800679738382910347511241887450324173899211718756705239040000000000000 dimensionless (~0.048111))  [assumptions=12, ontology=1]
-  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=323188070196432535387418677142699014379/21267647932558653966460912964485513216 dimensionless (~15.19623))  [assumptions=21, ontology=2]
+  - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  [assumptions=12, ontology=1]
+  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=322738094018841270614363372931313859065/21267647932558653966460912964485513216 dimensionless (~15.175072))  [assumptions=21, ontology=2]
   - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  [assumptions=7, ontology=0]

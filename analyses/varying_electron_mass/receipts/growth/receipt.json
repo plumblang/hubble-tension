@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-68701cf32c82cf5ea27ff805a978d4139ffdd7abc2f1bc247c209c9ef2e5c502",
-    "timestamp_utc": "unix:1796242354",
+    "attempt_id": "attempt-78f882e26ddecad54b17ccc896d778b7854f64b91cde4d6b6ef0319489f752ab",
+    "timestamp_utc": "unix:1796248781",
     "plumb_version": "0.0.1",
     "target": "analyses/varying_electron_mass/candidate.plumb",
-    "std_lock_sha256": "ca00390c0ad79f2d948bb972bfb5f790db27f4790127b898a4988136609724e5",
-    "inputs_sha256": "d1fd35c71657fe92c02c7a39440d3cfdeb154e465a62d19f68acdacfb41cf4d9",
-    "ir_sha256": "4b5b3b7de4b725d2e36ad10f7df3ce514564bf5dd433233177f95f743618be27",
-    "body_sha256": "464d9131e16bff7a24a8c08eb285ea38ff6117d58534a06320f4afad5b1a3576",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "fd000043323b7bd24d7606aa243773c1a69de96c1091cc37889fd9b951361485",
+    "ir_sha256": "758359f5d38b1ca13fb9a341b5692026053648658c4cb896536e558eceb3745c",
+    "body_sha256": "0ce70c3539b80475ceb76f152dd31fa402161d940f2c24097707325230a9124f",
     "execution": {
       "state": "completed"
     }
@@ -33,7 +33,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "4b5b3b7de4b725d2e36ad10f7df3ce514564bf5dd433233177f95f743618be27",
+    "ir_sha256": "758359f5d38b1ca13fb9a341b5692026053648658c4cb896536e558eceb3745c",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,
@@ -46,6 +46,23 @@
     "findings": {
       "std.cosmology.growth::growth_desi": {
         "obligation_id": "std.cosmology.growth::growth_desi",
+        "observed": [
+          {
+            "name": "desi_dr1_lrg2_fsigma8",
+            "symbol": "std.cosmology.lss.growth.desi_dr1_lrg2_fsigma8",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.growth.desi_growth_sample"
+              ],
+              "tags": [
+                "benchmark.desi_dr1_catalog"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "not_run"
         },
@@ -89,10 +106,27 @@
         "active_biases": [
           "desi_dr1_lrg2_fsigma8.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.desi_dr1_lrg2_fsigma8": "regime.shapefit_response,regime.velocity_index"
+        }
       },
       "std.cosmology.growth::shear_s8": {
         "obligation_id": "std.cosmology.growth::shear_s8",
+        "observed": [
+          {
+            "name": "des_y6_s8",
+            "symbol": "std.cosmology.lss.lensing.des_y6_s8",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.des_y3_shear_correlations"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "not_run"
         },
@@ -130,7 +164,10 @@
         "active_biases": [
           "des_y6_s8.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.des_y6_s8": "regime.s8_reduction"
+        }
       }
     }
   }

@@ -1,7 +1,5 @@
 # Cold new early dark energy
 
-**Work in progress.** This snapshot contains 15 scope receipts from the published Plumb build `f3997b0`. The final repository-wide replay and integration with the shared baseline are pending.
-
 A subdominant scalar field sets the time at which a metastable vacuum decays. The extra energy raises the expansion rate before recombination and shortens the acoustic ruler. The canonical model also specifies how fluctuations in the trigger seed fluctuations in the decay products. The source fit uses both effects. [Niedermann & Sloth, §§III–IV and Table I](https://arxiv.org/pdf/2006.06686v3) · [DOI](https://doi.org/10.1103/PhysRevD.102.063527)
 
 **Claim and witness.** The selected optimization combines Planck 2018 temperature, polarization and lensing, 6dF and SDSS MGS BAO, the joint BOSS DR12 BAO and redshift-space distortions, Pantheon, primordial helium and the SH0ES Gaussian H₀ = 74.03 ± 1.42 km s⁻¹ Mpc⁻¹. With cold NEDE the minimum χ² improves by 15.6 relative to ΛCDM on the same inputs. The archived optimizer has H₀ = 71.46053 km s⁻¹ Mpc⁻¹, ωb = 0.02296635, ωcdm = 0.1305682, f = 0.1296225 and log₁₀(m Mpc) = 2.574423. The candidate uses h = H₀/100 and ωbc = ωb + ωcdm = 0.15353455. The archive also gives ln(10¹⁰As) = 3.068168, ns = 0.9911919 and τ = 0.05718570 for the perturbation replay. The paper's H₀ = 71.4 ± 1.0 is a marginalized estimate. The input ladder, SN, CMB and helium data limit the independence of comparisons to their later reductions. [Source fit, Tables I–II](https://arxiv.org/pdf/2006.06686v3) · [Archive row](https://github.com/NEDE-Cosmo/TriggerCLASS/blob/c1fd794f24122522704f41654276a6f7a36e9011/montepython_tree/bestfit/runNEDE_base_wH0.bestfit)
@@ -39,22 +37,22 @@ To reproduce, build the linked TriggerCLASS revision (`make CC=gcc OPTFLAG='-O2 
 
 The pinned cosmology is **uncovered**. The CMB and DESI comparisons each lack their required transfer premise. At the witness, the 77-light-curve Pantheon+ calibration gives χ² = 4.91329 against 9, and Pantheon+ shape gives 32.30344 against 40. These are marginal block values. The joint search includes their cross-covariance and remains unresolved after 64 subdivisions. The other individual blocks give χ² = 5.46 for deuterium with Fields central rates, 0.31 for helium, 6.82 for chronometers and 6.59 for cluster age. The separate PArthENoPE deuterium check crosses its budget at the same pinned cosmology. The audit therefore provides no common-witness certificate. [Study protocol](../../ROADMAP.md)
 
-## Receipts in this snapshot
+## Final scope receipts
 
 | Scope run | Verdict |
 |---|---|
-| [bbn](receipts/bbn/report.md) | `vacuous` |
-| [bbn_at_claim](receipts/bbn_at_claim/report.md) | `vacuous` |
-| [dovekie](receipts/dovekie/report.md) | `uncovered` |
-| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `uncovered` |
-| [duality](receipts/duality/report.md) | `uncovered` |
-| [duality_at_claim](receipts/duality_at_claim/report.md) | `uncovered` |
-| [growth](receipts/growth/report.md) | `uncovered` |
-| [growth_at_claim](receipts/growth_at_claim/report.md) | `uncovered` |
-| [h0dn](receipts/h0dn/report.md) | `uncovered` |
-| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `uncovered` |
-| [parthenope_at_claim](receipts/parthenope_at_claim/report.md) | `contradicted` |
 | [primary_box](receipts/primary_box/report.md) | `uncovered` |
 | [primary_witness](receipts/primary_witness/report.md) | `uncovered` |
+| [parthenope_at_claim](receipts/parthenope_at_claim/report.md) | `contradicted` |
+| [growth](receipts/growth/report.md) | `uncovered` |
+| [growth_at_claim](receipts/growth_at_claim/report.md) | `uncovered` |
+| [dovekie](receipts/dovekie/report.md) | `uncovered` |
+| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `uncovered` |
+| [h0dn](receipts/h0dn/report.md) | `uncovered` |
+| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `uncovered` |
 | [same_host](receipts/same_host/report.md) | `vacuous` |
 | [same_host_at_claim](receipts/same_host_at_claim/report.md) | `vacuous` |
+| [duality](receipts/duality/report.md) | `uncovered` |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | `uncovered` |
+| [bbn](receipts/bbn/report.md) | `vacuous` |
+| [bbn_at_claim](receipts/bbn_at_claim/report.md) | `vacuous` |

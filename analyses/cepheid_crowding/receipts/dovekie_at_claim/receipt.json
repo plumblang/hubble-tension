@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "8b5aa853c315fce25e06d1ef693d44ad79180d1b03a733d0fb97303bca655e70"
+      "4020efac5fd7dd432abae2b1c49696291499d19a36911ae6fbb0de3f195839d4"
     ],
-    "attempt_id": "attempt-273b68cb3306adc024561b2b8f138c48e7ef538d52a3f4a21c662d4a1960bae4",
-    "timestamp_utc": "unix:1796244861",
+    "attempt_id": "attempt-d99c12d72c7065131c86e2d3427a75b72f8dee8e0e6bc0907f0189cb3cab1e0f",
+    "timestamp_utc": "unix:1796245927",
     "plumb_version": "0.0.1",
     "target": "analyses/cepheid_crowding/candidate.plumb",
-    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
-    "inputs_sha256": "ee3e29cf906cd0f1e55e3de4194d1f556db823cef20c890bdf93ed8aa2689306",
-    "ir_sha256": "b9e6bf6007ee4b1f353a62a7a8f90e83a19c00359f04d77c2b06cad381b9910d",
-    "body_sha256": "ddfdf83062d7a54c81f497972fc33f1245d4d72796690a74ca0b3a47b211d4c7",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "8161403cbe836164b917f89d9ca7c4655a59510700e1c68e97fb3b89cf9ad229",
+    "ir_sha256": "54a3df1bc9c01a9ed057864dfa0f9bc98cd872e69a451d9d17c753a0d08ceb68",
+    "body_sha256": "58d0fcb66799f53763b71de5008a1c8bb1728dc5cd50205e28026f3b07d09d99",
     "execution": {
       "state": "completed"
     }
@@ -26,18 +26,22 @@
         "candidate_assumptions": 5,
         "dropped_assumptions": 1,
         "price": 6
-      }
+      },
+      "unsatisfied_conditioning": [
+        "regime.r22_kinematic_q0j0"
+      ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "b9e6bf6007ee4b1f353a62a7a8f90e83a19c00359f04d77c2b06cad381b9910d",
+    "ir_sha256": "54a3df1bc9c01a9ed057864dfa0f9bc98cd872e69a451d9d17c753a0d08ceb68",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 4,
-      "uncovered": 0,
+      "uncovered": 1,
       "counts": {
-        "compared": 4
+        "blocked": 1,
+        "compared": 3
       },
-      "first_blocked": null
+      "first_blocked": "std.cosmology.expansion.dovekie::shoes_mb"
     },
     "findings": {
       "std.cosmology.expansion.dovekie::bao_desi_dr2": {
@@ -201,7 +205,8 @@
               ],
               "tags": [
                 "benchmark.des_cid1248677",
-                "benchmark.sn2001ah_event"
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
               ],
               "releases": {},
               "objects": {}
@@ -235,7 +240,7 @@
             "calibration.dovekie_split": {
               "id": "calibration.dovekie_split",
               "kind": "calibration_and_instrument",
-              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate cepheid_crowding_dovekie.split"
             },
             "regime.gl8_quadrature": {
@@ -307,7 +312,8 @@
               ],
               "tags": [
                 "benchmark.des_cid1248677",
-                "benchmark.sn2001ah_event"
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
               ],
               "releases": {},
               "objects": {}
@@ -359,7 +365,7 @@
             "calibration.dovekie_split": {
               "id": "calibration.dovekie_split",
               "kind": "calibration_and_instrument",
-              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate cepheid_crowding_dovekie.split"
             },
             "ontology.cold_dark_matter": {
@@ -496,7 +502,6 @@
           "des_dovekie_split_sn.chi2.hi": "3572761899265703/140737488355328",
           "desi_dr2_bao.chi2.hi": "7333087395779228989107787/604462909807314587353088",
           "joint.blocks": "std.cosmology.expansion.dovekie::dovekie_sn,std.cosmology.expansion.dovekie::bao_desi_dr2",
-          "joint.excluded": "std.cosmology.expansion.dovekie::shoes_mb: `des_dovekie_split_sn` and `shoes_2022_mb_marginal` both read the opaque lineage tag `benchmark.sn2001ah_event`, so the joint comparison would count it twice",
           "witness.b": "526918146710169557/22517998136852480000",
           "witness.b.unit": "Dimensionless",
           "witness.bc": "13510678494424349/90071992547409920",
@@ -518,6 +523,7 @@
                 "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
                 "std.astronomy.ladder.parallax.lmc_deb",
                 "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.ladder.same_host.r22_ceph_host_overlap",
                 "std.astronomy.supernovae.shoes_2022.r22_anand_common_events",
                 "std.astronomy.supernovae.shoes_2022.riess18_mw_spatial_scan_inputs",
                 "std.astronomy.supernovae.shoes_2022.shoes_2022_joint_fit",
@@ -525,7 +531,9 @@
                 "std.astronomy.supernovae.shoes_2022.sn2017cbv_event"
               ],
               "tags": [
+                "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn1981b_event",
+                "benchmark.sn1999dq_event",
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2001el_event",
                 "benchmark.sn2007sr_event",
@@ -539,26 +547,16 @@
           }
         ],
         "execution": {
-          "state": "completed"
+          "state": "not_run"
         },
         "premise_admissibility": {
           "status": "unchecked"
         },
         "disposition": {
-          "disposition": "evaluated",
-          "outcome": {
-            "outcome": "compared",
-            "record": {
-              "metric": "chi2.hi",
-              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
-              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
-              "prediction_sha256": "bridge:cepheid_crowding_dovekie.sn.m_b_pantheon_plus",
-              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
-              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
-              "value": "1098099761550968406891333346893961539556884765625/888066873955841389884404911964716260400123871232",
-              "unit": "dimensionless"
-            }
-          }
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.r22_kinematic_q0j0",
+          "detail": "`shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant"
         },
         "assumptions": {
           "assumptions": {
@@ -591,6 +589,12 @@
               "kind": "regime_approximation",
               "statement": "Hold the host and anchor distances fixed at the November R22 full-fit solution when projecting a residual HST Cepheid brightening through that GLS design.",
               "introduced_by": "candidate cepheid_crowding_dovekie.sn.m_b_pantheon_plus"
+            },
+            "regime.r22_kinematic_q0j0": {
+              "id": "regime.r22_kinematic_q0j0",
+              "kind": "regime_approximation",
+              "statement": "Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows.",
+              "introduced_by": "shoes_2022_mb_marginal"
             },
             "stat.anchor_systematic_gaussian": {
               "id": "stat.anchor_systematic_gaussian",
@@ -635,16 +639,7 @@
           "at.M_B.unit": "mag",
           "at.fraction.fixed": "1",
           "at.fraction.unit": "Dimensionless",
-          "chi2.hi": "1098099761550968406891333346893961539556884765625/888066873955841389884404911964716260400123871232",
-          "chi2_min.hi": "426275743915361409349255269933561752825927734375/454690239465390791620815314925934725324863422070784",
-          "chi2_min.lo": "0",
-          "param.M_B.hi": "-1585657/81920",
-          "param.M_B.lo": "-799931/40960",
-          "param.M_B.unit": "mag",
-          "witness.M_B": "-779/40",
-          "witness.M_B.unit": "mag",
-          "witness.fraction": "1",
-          "witness.fraction.unit": "Dimensionless"
+          "conditioning.missing.shoes_2022_mb_marginal": "regime.r22_kinematic_q0j0"
         }
       }
     }

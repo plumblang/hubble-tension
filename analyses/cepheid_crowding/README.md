@@ -1,7 +1,5 @@
 # Distance-dependent Cepheid crowding
 
-**Work in progress.** This snapshot contains 13 scope receipts from the published Plumb build `f3997b0`. The final repository-wide replay and integration with the shared baseline are pending.
-
 If residual starlight makes HST Cepheids appear brighter in distant supernova hosts, their inferred distance moduli decrease and the calibrated Hubble constant increases. Mochejska et al. measured optical blends in M31. Stanek & Udalski simulated the effect of worsening angular resolution with LMC Cepheids. The quantitative test here is the later Riess et al. hypothesis for residual brightening *after* the HST photometric corrections. [Mochejska et al., §3 and Table 2](https://arxiv.org/abs/astro-ph/9908293v2) · [Stanek & Udalski, Fig. 3](https://arxiv.org/abs/astro-ph/9909346v1) · [Riess et al. 2024, §3.2 and Fig. 8](https://arxiv.org/abs/2401.04773v1)
 
 **Claim and box.** Write the HST brightening as $b_h=\beta\max(\mu_h-\mu_{4258},0)$ in magnitudes. HST Cepheids measure $\mu_h-b_h$, so the predicted JWST-minus-HST modulus is positive beyond NGC 4258. Riess et al. tune the ramp to $5\log_{10}(73/67.5)=0.170095$ mag at the representative SH0ES modulus 31.7 mag. Their nominal NGC 4258 modulus is 29.397 mag. The benchmark slope is 0.0738582 mag/mag, quoted as approximately 0.07. The study scans from zero to that amplitude. The upper endpoint defines a tension-sized benchmark, with no claim about the prior probability of any slope. Only the amplitude is fixed in `cepheid_crowding_at_claim`. Its trial cosmological and supernova coordinates come from the study control. The growth amplitude 0.8 is a trial coordinate within the standard growth box. [Riess et al. 2024, Eq. 2 and Fig. 8](https://arxiv.org/pdf/2401.04773v1) · [Study control](../../baseline/witness.json)
@@ -38,20 +36,20 @@ To reproduce the tables, run from the flagship root with NumPy, SciPy and Astrop
 python analyses/cepheid_crowding/reference.py --ladder-cache .cache/upstream --paired-table ../plumb/std/data/cchp_r24_paired.table.json
 ```
 
-## Receipts in this snapshot
+## Final scope receipts
 
 | Scope run | Verdict |
 |---|---|
-| [dovekie](receipts/dovekie/report.md) | `uncovered` |
-| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `uncovered` |
-| [duality](receipts/duality/report.md) | `not_contradicted` |
-| [duality_at_claim](receipts/duality_at_claim/report.md) | `not_contradicted` |
+| [primary_box](receipts/primary_box/report.md) | `uncovered` |
+| [primary_witness](receipts/primary_witness/report.md) | `uncovered` |
 | [fixed_pantheon_template](receipts/fixed_pantheon_template/report.md) | `not_contradicted` |
 | [growth](receipts/growth/report.md) | `not_contradicted` |
 | [growth_at_claim](receipts/growth_at_claim/report.md) | `not_contradicted` |
+| [dovekie](receipts/dovekie/report.md) | `uncovered` |
+| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `uncovered` |
 | [h0dn](receipts/h0dn/report.md) | `uncovered` |
 | [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `uncovered` |
-| [primary_box](receipts/primary_box/report.md) | `uncovered` |
-| [primary_witness](receipts/primary_witness/report.md) | `uncovered` |
 | [same_host](receipts/same_host/report.md) | `uncovered` |
 | [same_host_at_claim](receipts/same_host_at_claim/report.md) | `uncovered` |
+| [duality](receipts/duality/report.md) | `not_contradicted` |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | `not_contradicted` |

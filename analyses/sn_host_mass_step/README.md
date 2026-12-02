@@ -1,7 +1,5 @@
 # Type Ia supernova host-mass correction
 
-**Work in progress.** This snapshot contains 1 scope receipts from the published Plumb build `f3997b0`. The final repository-wide replay and integration with the shared baseline are pending.
-
 Reassigning low-redshift Pantheon+ hosts to the appropriate mass-dependent bias correction lowers the H0 Distance Network estimate from **73.499 ± 0.809 to 73.264 ± 0.806 km/s/Mpc**. This is the magnitude-only comparison in Roy Choudhury’s Table 1. It uses the same network, supernovae, redshifts, peculiar-velocity treatment and covariance in both fits. The change is −0.235 km/s/Mpc. [Roy Choudhury, §§2.1–2.2 and 3.1, Eqs. 1–3 and Table 1](https://arxiv.org/abs/2607.24443v2)
 
 ## Which magnitudes change?
@@ -20,6 +18,8 @@ The primary uses 77 Pantheon+ calibrator light curves and 20 bins formed from 1,
 
 At H₀ = 73.264 km/s/Mpc, M_B = −19.250644038628 mag and Ωₘ = 0.3, the nominal and corrected calibrator χ² both equal 0.00342 (budget 9). The SN shape χ² changes from 40.04824 to 40.31187 (budget 40). Including the cross-covariance gives joint χ² of 40.06139 and 40.32796 respectively. The corrected control uses the same rows, compression and nominal STAT+SYS covariance, including its calibrator–shape block. Its calibrator meets its budget and the shape exceeds its budget at the specified point. The joint χ² reports the correlated residual size. The two marginal budgets determine the decision. [Fixed-point comparison](hoyt_control.plumb) · [Plumb receipt](controls/hoyt/report.md) · [Source covariance replay](reference.py)
 
+The primary prior box returns `uncovered`. The published-point audit at h = 0.73264 returns `contradicted`. Its early CMB finding gives χ² ≥ 103.189 against 9. Conditional on the calibrator budget, the joint receipt also certifies early CMB χ² ≥ 9.507 against 9. [Published-point receipt](receipts/primary_witness/report.md)
+
 The candidate predicts ordinary luminosity distances for the Hoyt-corrected vector. The fixed-point comparison explicitly selects the Hoyt vector. The primary selects the nominal vector, so its shape comparison remains uncovered. Reading the difference between the two measured magnitude columns in a prediction triggers the circular-calibration refusal because the prediction then reads the observed supernovae. The Dovekie companion retains the separate November R22 magnitude marginal. Transferring this Pantheon+ correction into the R22 fit requires matching its own source rows. [Primary definitions](../../README.md#shared-conventions) · [R22 projection](../../scripts/project_r22.py)
 
 The box applies the full published correction throughout the flat ΛCDM study ranges. The at-claim theory fixes only h = 0.73264, the magnitude-only H₀ from Table 1 divided by 100 km/s/Mpc. The source does not measure the baryon or matter densities, fluctuation amplitude or stellar formation delay. The proposed test point takes ωb = 0.022389, ωbc = 0.13983 and a 0.25 Gyr delay from the flat ΛCDM control and M_B = −19.250644038628 mag from the network refit. These choices seed the search. Only the growth theory carries the free fluctuation amplitude, with the standard flat ΛCDM growth and lensing predictions. Rechecking H0DN at its own fitted H₀ is an internal comparison. [Control witness](../../baseline/witness.json) · [Candidate witness](witness.json)
@@ -35,8 +35,19 @@ plumb check analyses/sn_host_mass_step/hoyt_control.plumb --out .cache/hoyt-cont
 OPENBLAS_NUM_THREADS=1 python analyses/sn_host_mass_step/reference.py --complete-rung --std-data ../plumb/std/data --control-receipt .cache/hoyt-control/receipt.json
 ```
 
-## Receipts in this snapshot
+## Final scope receipts
 
 | Scope run | Verdict |
 |---|---|
 | [primary_box](receipts/primary_box/report.md) | `uncovered` |
+| [primary_witness](receipts/primary_witness/report.md) | `contradicted` |
+| [growth](receipts/growth/report.md) | `not_contradicted` |
+| [growth_at_claim](receipts/growth_at_claim/report.md) | `not_contradicted` |
+| [dovekie](receipts/dovekie/report.md) | `uncovered` |
+| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `contradicted` |
+| [h0dn](receipts/h0dn/report.md) | `contradicted` |
+| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `contradicted` |
+| [same_host](receipts/same_host/report.md) | `not_contradicted` |
+| [same_host_at_claim](receipts/same_host_at_claim/report.md) | `not_contradicted` |
+| [duality](receipts/duality/report.md) | `not_contradicted` |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | `not_contradicted` |

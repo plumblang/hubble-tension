@@ -1,17 +1,17 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-ddbf99af56210bfeaa43ce5ff9a5c26bf4ba845d716e75ececd2866a9f130bea`
+- Attempt: `attempt-058c33c5e629d45862572b4094d8d0060c47a3d5a6453469e26e1094c451dae9`
 - Target: `analyses/extra_radiation/candidate.plumb`
-- IR SHA-256: `8e555b26b86c5ca7dc9d367cb6c50c4fcb9c98d6dd68f7bb2698d397d8a11cd3`
-- Inputs SHA-256: `13f4c5d81cdee609158b9b87c375b3d88387eac105ab04d128bd9621a4ed8432`
-- Body SHA-256: `8c883acc90cf13c6c91fa754e4be8174224fc53ef4cba2f2301aaa075b4e270a`
+- IR SHA-256: `4d673c3df8d82a284a1228c609bc95dcd46959a328fc0866fc130ec2d4b807d2`
+- Inputs SHA-256: `bc0b268fb4911cbb81d2594a8bf606df2560ac3bd08a7e59a5c76e51a39abde4`
+- Body SHA-256: `0ae35e5e46d9deeb4421f3ff8389730f74320254208ca241bdbea690ece06d5a`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=2, numeric_literals=5, dropped_assumptions=0, candidate_assumptions=1, price=7
-- Unsatisfied Conditioning: regime.flat_lcdm_background
+- Unsatisfied Conditioning: ontology.cold_dark_matter
 
 ## Coverage
 
@@ -22,4 +22,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `artola_2026_duality_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant  [assumptions=5, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]

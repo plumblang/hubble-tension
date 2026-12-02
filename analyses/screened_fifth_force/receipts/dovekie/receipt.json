@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "5261f9f16261ca84a28eb1e9b3221c8ec034dfccb0cbe7b73608edced61a6dfe"
+      "4020efac5fd7dd432abae2b1c49696291499d19a36911ae6fbb0de3f195839d4"
     ],
-    "attempt_id": "attempt-46fa763bd8188b922a343325dabd500f80e6f15fbe2c0ee7c4390f34725220e5",
-    "timestamp_utc": "unix:1796242396",
+    "attempt_id": "attempt-e2484d38b70ee2e034605cc08ef3171ca69d0192c6f2414eeeaa0c881a6edd58",
+    "timestamp_utc": "unix:1796246433",
     "plumb_version": "0.0.1",
     "target": "analyses/screened_fifth_force/candidate.plumb",
-    "std_lock_sha256": "ca00390c0ad79f2d948bb972bfb5f790db27f4790127b898a4988136609724e5",
-    "inputs_sha256": "6a620b1b0a83be301dcfbdde4a0a4d3b5a8a30a6461123e590d01191a9b0256c",
-    "ir_sha256": "a0aabde06d4d097e144045ac0ce03fdf6025f2f9be68db8a431da5b120fb3862",
-    "body_sha256": "b0e8f8725062098c9785ef4b534fd9c053725964b06e3e6762e8c2c8499cf5a2",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "3f8deea9b9aebae04fc3cd9a3aea0737eb20a4b0160aaefc27fbb41136fef472",
+    "ir_sha256": "160038af75ef024f8e35902fe4a069bfa34eb871fa0a361e2dbdbc3ce9f5b6c9",
+    "body_sha256": "856170fffbfd1ba2ab9e407ad6614be429cc0b1398f52d729696a57855ba9ce7",
     "execution": {
       "state": "completed"
     }
@@ -23,25 +23,43 @@
       "complexity": {
         "free_parameters": 2,
         "numeric_literals": 6,
-        "candidate_assumptions": 5,
-        "dropped_assumptions": 0,
-        "price": 8
-      }
+        "candidate_assumptions": 6,
+        "dropped_assumptions": 1,
+        "price": 9
+      },
+      "unsatisfied_conditioning": [
+        "regime.r22_kinematic_q0j0"
+      ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "a0aabde06d4d097e144045ac0ce03fdf6025f2f9be68db8a431da5b120fb3862",
+    "ir_sha256": "160038af75ef024f8e35902fe4a069bfa34eb871fa0a361e2dbdbc3ce9f5b6c9",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 4,
-      "uncovered": 0,
+      "uncovered": 1,
       "counts": {
-        "compared": 4
+        "blocked": 1,
+        "compared": 3
       },
-      "first_blocked": null
+      "first_blocked": "std.cosmology.expansion.dovekie::shoes_mb"
     },
     "findings": {
       "std.cosmology.expansion.dovekie::bao_desi_dr2": {
         "obligation_id": "std.cosmology.expansion.dovekie::bao_desi_dr2",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "completed"
         },
@@ -183,6 +201,24 @@
       },
       "std.cosmology.expansion.dovekie::dovekie_sn": {
         "obligation_id": "std.cosmology.expansion.dovekie::dovekie_sn",
+        "observed": [
+          {
+            "name": "des_dovekie_split_sn",
+            "symbol": "std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "completed"
         },
@@ -210,7 +246,7 @@
             "calibration.dovekie_split": {
               "id": "calibration.dovekie_split",
               "kind": "calibration_and_instrument",
-              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate screened_fifth_force_dovekie.split"
             },
             "ontology.cand.screened_fifth_force": {
@@ -278,6 +314,36 @@
       },
       "std.cosmology.expansion.dovekie::global_joint": {
         "obligation_id": "std.cosmology.expansion.dovekie::global_joint",
+        "observed": [
+          {
+            "name": "des_dovekie_split_sn",
+            "symbol": "std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
           "state": "completed"
         },
@@ -311,7 +377,7 @@
             "calibration.dovekie_split": {
               "id": "calibration.dovekie_split",
               "kind": "calibration_and_instrument",
-              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate screened_fifth_force_dovekie.split"
             },
             "ontology.cand.screened_fifth_force": {
@@ -454,7 +520,6 @@
           "des_dovekie_split_sn.chi2.hi": "3572761899265703/140737488355328",
           "desi_dr2_bao.chi2.hi": "7333087395779228989107787/604462909807314587353088",
           "joint.blocks": "std.cosmology.expansion.dovekie::dovekie_sn,std.cosmology.expansion.dovekie::bao_desi_dr2",
-          "joint.excluded": "std.cosmology.expansion.dovekie::shoes_mb: `des_dovekie_split_sn` and `shoes_2022_mb_marginal` both read the opaque lineage tag `benchmark.sn2001ah_event`, so the joint comparison would count it twice",
           "witness.b": "526918146710169557/22517998136852480000",
           "witness.b.unit": "Dimensionless",
           "witness.bc": "13510678494424349/90071992547409920",
@@ -467,27 +532,49 @@
       },
       "std.cosmology.expansion.dovekie::shoes_mb": {
         "obligation_id": "std.cosmology.expansion.dovekie::shoes_mb",
+        "observed": [
+          {
+            "name": "shoes_2022_mb_marginal",
+            "symbol": "std.astronomy.supernovae.shoes_2022.shoes_2022_mb_marginal",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
+                "std.astronomy.ladder.parallax.lmc_deb",
+                "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.ladder.same_host.r22_ceph_host_overlap",
+                "std.astronomy.supernovae.shoes_2022.r22_anand_common_events",
+                "std.astronomy.supernovae.shoes_2022.riess18_mw_spatial_scan_inputs",
+                "std.astronomy.supernovae.shoes_2022.shoes_2022_joint_fit",
+                "std.astronomy.supernovae.shoes_2022.sn2013aa_event",
+                "std.astronomy.supernovae.shoes_2022.sn2017cbv_event"
+              ],
+              "tags": [
+                "benchmark.pantheon_plus_magnitude_covariance",
+                "benchmark.sn1981b_event",
+                "benchmark.sn1999dq_event",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2001el_event",
+                "benchmark.sn2007sr_event",
+                "benchmark.sn2011fe_event",
+                "benchmark.sn2012cg_event",
+                "benchmark.sn2012fr_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
         "execution": {
-          "state": "completed"
+          "state": "not_run"
         },
         "premise_admissibility": {
           "status": "unchecked"
         },
         "disposition": {
-          "disposition": "evaluated",
-          "outcome": {
-            "outcome": "compared",
-            "record": {
-              "metric": "chi2.hi",
-              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
-              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
-              "prediction_sha256": "bridge:screened_fifth_force.sn.m_b_pantheon_plus",
-              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
-              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
-              "value": "1957781775032722693069113322713595971099853515625/3552267495823365559537619647858865041600495484928",
-              "unit": "dimensionless"
-            }
-          }
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.r22_kinematic_q0j0",
+          "detail": "`shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant"
         },
         "assumptions": {
           "assumptions": {
@@ -502,6 +589,12 @@
               "kind": "calibration_and_instrument",
               "statement": "Keplerian water-maser disk in NGC 4258",
               "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_cepheid_distances": {
+              "id": "calibration.pantheon_cepheid_distances",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ standardized calibrator magnitudes and released Cepheid host moduli, including host covariance",
+              "introduced_by": "candidate screened_fifth_force.sn.m_b_pantheon_plus"
             },
             "calibration.shoes_2022_baseline": {
               "id": "calibration.shoes_2022_baseline",
@@ -520,6 +613,12 @@
               "kind": "physical_ontology",
               "statement": "Screened fifth force enhancing G by (1 + x) in unscreened SN Ia Cepheid hosts relative to NGC 4258",
               "introduced_by": "candidate screened_fifth_force"
+            },
+            "regime.r22_kinematic_q0j0": {
+              "id": "regime.r22_kinematic_q0j0",
+              "kind": "regime_approximation",
+              "statement": "Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows.",
+              "introduced_by": "shoes_2022_mb_marginal"
             },
             "stat.anchor_systematic_gaussian": {
               "id": "stat.anchor_systematic_gaussian",
@@ -565,19 +664,7 @@
           "at.x.hi": "7/20",
           "at.x.lo": "0",
           "at.x.unit": "Dimensionless",
-          "chi2.hi": "1957781775032722693069113322713595971099853515625/3552267495823365559537619647858865041600495484928",
-          "chi2_min.hi": "1957781775032722693069113322713595971099853515625/3552267495823365559537619647858865041600495484928",
-          "chi2_min.lo": "0",
-          "param.M_B.hi": "-392523/20480",
-          "param.M_B.lo": "-98/5",
-          "param.M_B.unit": "mag",
-          "param.x.hi": "35077502633505589765067/377789318629571617095680",
-          "param.x.lo": "0",
-          "param.x.unit": "Dimensionless",
-          "witness.M_B": "-98/5",
-          "witness.M_B.unit": "mag",
-          "witness.x": "25426620491691572867/368934881474191032320",
-          "witness.x.unit": "Dimensionless"
+          "conditioning.missing.shoes_2022_mb_marginal": "regime.r22_kinematic_q0j0"
         }
       }
     }

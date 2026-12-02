@@ -1,0 +1,444 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-e23e04b125055c3b36f68143a706367e833039e5c15997dad3d282c1857bf25d",
+    "timestamp_utc": "unix:1796248552",
+    "plumb_version": "0.0.1",
+    "target": "analyses/sn_host_mass_step/candidate.plumb",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "bf22b266a3404b44889222696fb049c1e785baae38280c516182e210bb0e776c",
+    "ir_sha256": "5530cb31d4d6a00b93e148d3a886839f427bb239ac28026551cfb207553ca701",
+    "body_sha256": "28cf4a8108acd8b978c398954c1dd13fb329560c42e200fbb5fc8a58421748c8",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "not_contradicted",
+      "next_action": "hold_for_promotion",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 1,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 1
+      }
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "5530cb31d4d6a00b93e148d3a886839f427bb239ac28026551cfb207553ca701",
+    "scope_id": "std.cosmology.growth",
+    "coverage": {
+      "total_obligations": 3,
+      "uncovered": 0,
+      "counts": {
+        "compared": 3
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.growth::global_joint": {
+        "obligation_id": "std.cosmology.growth::global_joint",
+        "observed": [
+          {
+            "name": "desi_dr1_lrg2_fsigma8",
+            "symbol": "std.cosmology.lss.growth.desi_dr1_lrg2_fsigma8",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.growth.desi_growth_sample"
+              ],
+              "tags": [
+                "benchmark.desi_dr1_catalog"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "des_y6_s8",
+            "symbol": "std.cosmology.lss.lensing.des_y6_s8",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.des_y3_shear_correlations"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "desi_lrg2_shape_reduction(regime.velocity_index,regime.shapefit_response);des_y6_s8_reduction(regime.s8_reduction)",
+              "observation_sha256": "inline:desi_dr1_lrg2_fsigma8;inline:des_y6_s8",
+              "prediction_sha256": "bridge:flat_lcdm_growth.growth.desi_lrg2,flat_lcdm_growth.growth.s8",
+              "axis_sha256": ";",
+              "value": "1031096383891104886836640490246394397912744390625/4510281114912421469129315949206585817861527175168",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cand.host_mass_reassignment": {
+              "id": "calibration.cand.host_mass_reassignment",
+              "kind": "calibration_and_instrument",
+              "statement": "Roy Choudhury Eqs. 2–3: transfer affected Pantheon+ magnitudes between color-dependent bias branches at fixed redshifts and covariance.",
+              "introduced_by": "candidate sn_host_mass_step_growth"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y6_s8"
+            },
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "std.cosmology.growth::global_joint::box.bc": {
+              "id": "std.cosmology.growth::global_joint::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::global_joint::box.little_h": {
+              "id": "std.cosmology.growth::global_joint::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.73264, 0.73264]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::global_joint::box.sigma8": {
+              "id": "std.cosmology.growth::global_joint::box.sigma8",
+              "kind": "mathematical_premise",
+              "statement": "sigma8 in [0.7, 0.88]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::growth_desi::box.bc": {
+              "id": "std.cosmology.growth::growth_desi::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::growth_desi::box.little_h": {
+              "id": "std.cosmology.growth::growth_desi::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.73264, 0.73264]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::growth_desi::box.sigma8": {
+              "id": "std.cosmology.growth::growth_desi::box.sigma8",
+              "kind": "mathematical_premise",
+              "statement": "sigma8 in [0.7, 0.88]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::shear_s8::box.bc": {
+              "id": "std.cosmology.growth::shear_s8::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::shear_s8::box.little_h": {
+              "id": "std.cosmology.growth::shear_s8::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.73264, 0.73264]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::shear_s8::box.sigma8": {
+              "id": "std.cosmology.growth::shear_s8::box.sigma8",
+              "kind": "mathematical_premise",
+              "statement": "sigma8 in [0.7, 0.88]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr1_lrg2_fsigma8.noise",
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_lcdm_growth.growth.desi_lrg2,flat_lcdm_growth.growth.s8",
+        "measures": {
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.fixed": "4579/6250",
+          "at.little_h.unit": "Dimensionless",
+          "at.sigma8.hi": "22/25",
+          "at.sigma8.lo": "7/10",
+          "at.sigma8.unit": "Dimensionless",
+          "chi2.hi": "1031096383891104886836640490246394397912744390625/4510281114912421469129315949206585817861527175168",
+          "chi2_min.hi": "1031096383891104886836640490246394397912744390625/4510281114912421469129315949206585817861527175168",
+          "chi2_min.lo": "0",
+          "des_y6_s8.chi2.hi": "1849490791442230111223189547130241792515625/1605653654294204866190571715630682028430589952",
+          "desi_dr1_lrg2_fsigma8.chi2.hi": "3478668769863361485643902421090038888609375/15293650698894658301897908356413390495678464",
+          "joint.blocks": "std.cosmology.growth::growth_desi,std.cosmology.growth::shear_s8",
+          "param.bc.hi": "3/20",
+          "param.bc.lo": "13/100",
+          "param.bc.unit": "Dimensionless",
+          "param.sigma8.hi": "22/25",
+          "param.sigma8.lo": "112584271107027120045477227881/144616888012062769521166144000",
+          "param.sigma8.unit": "Dimensionless",
+          "q_dmap.hi": "1105491218164514453597843/4835703278458516698824704",
+          "q_dmap.lo": "-482535928858050759337267/4835703278458516698824704",
+          "witness.bc": "3/20",
+          "witness.bc.unit": "Dimensionless",
+          "witness.little_h": "4579/6250",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.sigma8": "230528949262758487880039936/282454859398560096721027625",
+          "witness.sigma8.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.growth::growth_desi": {
+        "obligation_id": "std.cosmology.growth::growth_desi",
+        "observed": [
+          {
+            "name": "desi_dr1_lrg2_fsigma8",
+            "symbol": "std.cosmology.lss.growth.desi_dr1_lrg2_fsigma8",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.growth.desi_growth_sample"
+              ],
+              "tags": [
+                "benchmark.desi_dr1_catalog"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "desi_lrg2_shape_reduction(regime.velocity_index,regime.shapefit_response)",
+              "observation_sha256": "inline:desi_dr1_lrg2_fsigma8",
+              "prediction_sha256": "bridge:flat_lcdm_growth.growth.desi_lrg2",
+              "axis_sha256": "",
+              "value": "652648664913231973604824157117990618734375/955853168680916143868619272275836905979904",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cand.host_mass_reassignment": {
+              "id": "calibration.cand.host_mass_reassignment",
+              "kind": "calibration_and_instrument",
+              "statement": "Roy Choudhury Eqs. 2–3: transfer affected Pantheon+ magnitudes between color-dependent bias branches at fixed redshifts and covariance.",
+              "introduced_by": "candidate sn_host_mass_step_growth"
+            },
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "std.cosmology.growth::growth_desi::box.bc": {
+              "id": "std.cosmology.growth::growth_desi::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::growth_desi::box.little_h": {
+              "id": "std.cosmology.growth::growth_desi::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.73264, 0.73264]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::growth_desi::box.sigma8": {
+              "id": "std.cosmology.growth::growth_desi::box.sigma8",
+              "kind": "mathematical_premise",
+              "statement": "sigma8 in [0.7, 0.88]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr1_lrg2_fsigma8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_lcdm_growth.growth.desi_lrg2",
+        "measures": {
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.fixed": "4579/6250",
+          "at.little_h.unit": "Dimensionless",
+          "at.sigma8.hi": "22/25",
+          "at.sigma8.lo": "7/10",
+          "at.sigma8.unit": "Dimensionless",
+          "chi2.hi": "652648664913231973604824157117990618734375/955853168680916143868619272275836905979904",
+          "chi2_min.hi": "1508477455991237481918089889059953116265625/15293650698894658301897908356413390495678464",
+          "chi2_min.lo": "0",
+          "param.bc.hi": "3/20",
+          "param.bc.lo": "13/100",
+          "param.bc.unit": "Dimensionless",
+          "param.sigma8.hi": "22/25",
+          "param.sigma8.lo": "7/10",
+          "param.sigma8.unit": "Dimensionless",
+          "witness.bc": "7/50",
+          "witness.bc.unit": "Dimensionless",
+          "witness.little_h": "4579/6250",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.sigma8": "79/100",
+          "witness.sigma8.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.growth::shear_s8": {
+        "obligation_id": "std.cosmology.growth::shear_s8",
+        "observed": [
+          {
+            "name": "des_y6_s8",
+            "symbol": "std.cosmology.lss.lensing.des_y6_s8",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.des_y3_shear_correlations"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "des_y6_s8_reduction(regime.s8_reduction)",
+              "observation_sha256": "inline:des_y6_s8",
+              "prediction_sha256": "bridge:flat_lcdm_growth.growth.s8",
+              "axis_sha256": "",
+              "value": "1849490791442230111223189547130241792515625/1605653654294204866190571715630682028430589952",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cand.host_mass_reassignment": {
+              "id": "calibration.cand.host_mass_reassignment",
+              "kind": "calibration_and_instrument",
+              "statement": "Roy Choudhury Eqs. 2–3: transfer affected Pantheon+ magnitudes between color-dependent bias branches at fixed redshifts and covariance.",
+              "introduced_by": "candidate sn_host_mass_step_growth"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y6_s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_y6_s8"
+            },
+            "std.cosmology.growth::shear_s8::box.bc": {
+              "id": "std.cosmology.growth::shear_s8::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::shear_s8::box.little_h": {
+              "id": "std.cosmology.growth::shear_s8::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.73264, 0.73264]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            },
+            "std.cosmology.growth::shear_s8::box.sigma8": {
+              "id": "std.cosmology.growth::shear_s8::box.sigma8",
+              "kind": "mathematical_premise",
+              "statement": "sigma8 in [0.7, 0.88]",
+              "introduced_by": "sn_host_mass_step_at_claim_growth"
+            }
+          }
+        },
+        "active_biases": [
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_lcdm_growth.growth.s8",
+        "measures": {
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.fixed": "4579/6250",
+          "at.little_h.unit": "Dimensionless",
+          "at.sigma8.hi": "22/25",
+          "at.sigma8.lo": "7/10",
+          "at.sigma8.unit": "Dimensionless",
+          "chi2.hi": "1849490791442230111223189547130241792515625/1605653654294204866190571715630682028430589952",
+          "chi2_min.hi": "1849490791442230111223189547130241792515625/1605653654294204866190571715630682028430589952",
+          "chi2_min.lo": "0",
+          "param.bc.hi": "3/20",
+          "param.bc.lo": "13/100",
+          "param.bc.unit": "Dimensionless",
+          "param.sigma8.hi": "22/25",
+          "param.sigma8.lo": "112584271107027120045477227881/144616888012062769521166144000",
+          "param.sigma8.unit": "Dimensionless",
+          "witness.bc": "3/20",
+          "witness.bc.unit": "Dimensionless",
+          "witness.little_h": "4579/6250",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.sigma8": "230528949262758487880039936/282454859398560096721027625",
+          "witness.sigma8.unit": "Dimensionless"
+        }
+      }
+    }
+  }
+}

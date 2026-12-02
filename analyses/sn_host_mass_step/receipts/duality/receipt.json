@@ -1,0 +1,130 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-0a39b7c6f72aa36b92c8a0220a9f013d5c2d2da37e3a3d2fbf098b9c9b1c5578",
+    "timestamp_utc": "unix:1796248779",
+    "plumb_version": "0.0.1",
+    "target": "analyses/sn_host_mass_step/candidate.plumb",
+    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
+    "inputs_sha256": "83123bf7d3e091cb85ab5f06d81f782809125ebe3e87d4ecf8c3dfa6390a3237",
+    "ir_sha256": "9cc6585e2f10bac21cdfe652eaf62934a4a217b747df1605a13bd7910b42d850",
+    "body_sha256": "28130e05f8b17b7a89c9c7daf2a1204320c070b37b2cfd81784a3bb0c70da5f6",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "not_contradicted",
+      "next_action": "hold_for_promotion",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 3,
+        "candidate_assumptions": 4,
+        "dropped_assumptions": 0,
+        "price": 3
+      }
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "9cc6585e2f10bac21cdfe652eaf62934a4a217b747df1605a13bd7910b42d850",
+    "scope_id": "std.cosmology.duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.duality::duality_tilt": {
+        "obligation_id": "std.cosmology.duality::duality_tilt",
+        "observed": [
+          {
+            "name": "artola_2026_duality_tilt",
+            "symbol": "std.cosmology.propagation.artola_2026_duality_tilt",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "flat_duality_fit(regime.flat_lcdm_background)",
+              "observation_sha256": "inline:artola_2026_duality_tilt",
+              "prediction_sha256": "bridge:sn_host_mass_step.propagation.tilt",
+              "axis_sha256": "",
+              "value": "841/225",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cand.host_mass_reassignment": {
+              "id": "calibration.cand.host_mass_reassignment",
+              "kind": "calibration_and_instrument",
+              "statement": "Roy Choudhury Eqs. 2–3: transfer affected Pantheon+ magnitudes between color-dependent bias branches at fixed redshifts and covariance.",
+              "introduced_by": "candidate sn_host_mass_step"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate sn_host_mass_step.propagation.tilt"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "candidate sn_host_mass_step.propagation.tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate sn_host_mass_step.propagation.tilt"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_2026_duality_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_2026_duality_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "sn_host_mass_step.propagation.tilt",
+        "measures": {
+          "chi2": "841/225",
+          "chi2_min.hi": "841/225",
+          "chi2_min.lo": "841/225"
+        }
+      }
+    }
+  }
+}

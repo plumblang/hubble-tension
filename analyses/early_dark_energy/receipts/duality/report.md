@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-630fec94d66fd1dc1af08994912b712be9cf3a78ff13f1df9bc65b9d5d5a7798`
+- Attempt: `attempt-6f772beabe69ddb3588a40c144fbbf4ba2ba1fecd8b863e58acd4a89db77c9b6`
 - Target: `analyses/early_dark_energy/candidate.plumb`
-- IR SHA-256: `08f0eef5b8afbea9a9244084a930d68aa2f29ca81ab6f7f0707d98bd8dbd6afa`
-- Inputs SHA-256: `01bcb3ce4cc4b93bcf174426fc7b0f101d8ccdfa1f5b52d49c7d3522111f50b2`
-- Body SHA-256: `0f2b5175fbda0cecff06389cb4847376dbf01e9797a3c8ed4e6e71355d7b679c`
+- IR SHA-256: `a711a39582b7a257cb597ba45701130b462dc42bfa012b2e0ccc072f82c048be`
+- Inputs SHA-256: `159b3fb243476fe99c11721d4ad68f5f1d86441d109c684fe8588d842fc39373`
+- Body SHA-256: `51f4d9f964d13f52b7ad32748187236f0a33ad4df4b26b7acf6381f28aabf939`
 
 ## Audit Summary
 
@@ -13,7 +13,7 @@
 - Complexity: free_parameters=3, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=1, price=13
 - Limits Exceeded: limit price <= 12
 - Unused Parameters: theta_i
-- Unsatisfied Conditioning: regime.flat_lcdm_background
+- Unsatisfied Conditioning: ontology.cold_dark_matter
 
 ## Coverage
 
@@ -24,4 +24,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `artola_2026_duality_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant  [assumptions=5, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]

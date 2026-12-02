@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-42b612fa251f108ae6a6924d5bf88189826d7a1f4098b7cc58feeaa04e66b3a9`
+- Attempt: `attempt-1f2c6b8590f05dc7603815275005f788c7815b18caa88b51b9c306683d95fa76`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `bce497213058d4883d15ca6b25d3765c2ff2f0461c84cba267d11a68c87d4dad`
-- Inputs SHA-256: `c59dcecb98182a484372bb863e241f2f40c9b494c181910245e1e0957ce2ed65`
-- Body SHA-256: `eada6871225062dd0d5fc42f6e0bd900c17780e16e14b7fe0c823b44f0a9c7c0`
+- IR SHA-256: `caa08461594f49b61ab742c10d88f01eff7e6165df9219f6965bdf79fdfa575b`
+- Inputs SHA-256: `1874f5685cd46fa96b2f3d8ebcc5c7705c5f35047a6302c59092b8c14bf7f56e`
+- Body SHA-256: `eb39af906717b212bb30732d5245e8ab906050914d2e673d4c735b356b00952c`
 
 ## Audit Summary
 
@@ -13,19 +13,18 @@
 - Complexity: free_parameters=3, numeric_literals=99, dropped_assumptions=7, candidate_assumptions=8, price=109
 - Limits Exceeded: limit price <= 12
 - Unused Parameters: delay
-- Unsatisfied Conditioning: regime.template_near_fiducial
+- Unsatisfied Conditioning: regime.r22_kinematic_q0j0, regime.template_near_fiducial
 
 ## Coverage
 
 | Class | Count |
 | --- | ---: |
 | total_obligations | 3 |
-| `blocked` | 1 |
-| `compared` | 1 |
+| `blocked` | 2 |
 | `unassessed` | 1 |
 
 ## Findings
 
   - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=10, ontology=2]
   - std.cosmology.expansion.dovekie::dovekie_sn UNASSESSED(NoApplicableChecker)  [assumptions=12, ontology=2]
-  - std.cosmology.expansion.dovekie::shoes_mb COMPARED(chi2=0 dimensionless)  [assumptions=12, ontology=2]
+  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=13, ontology=2]

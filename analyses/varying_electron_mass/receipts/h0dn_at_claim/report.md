@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-7ef6ab6a4cb90fddf9b2cdfac2194415a056d8c3a1ff91d5b971920dd2cfe638`
+- Attempt: `attempt-0a839c172872eae7de8b9ca55f19c13bfa27bc459bdfcca3b9de5c5972710db1`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `43352bf8e1a3146ad2dd41482ced851f9790f000821b22ea2bd0ecc63871299b`
-- Inputs SHA-256: `388050f7f1e4af567369402daf0f14ed27254f580805ed5b576a93caab6604e5`
-- Body SHA-256: `4435dabd8ef8ff434f246748fac1bf58f21d7d0de6de84ebafab4a78bcb0a98c`
+- IR SHA-256: `1847828ce1c6ac010fd236f57e7936d6237db503fa141b05465f5a436103f6c9`
+- Inputs SHA-256: `b6c27cdc9aed6b3749cf2cb9cd0789918a6a1b1056085546af0f8ae0418ec870`
+- Body SHA-256: `c7ae295aaee13fe9a2886606e3c0a51ca7a8def2c2670f22b97a3d968bfd0378`
 
 ## Audit Summary
 
@@ -25,4 +25,4 @@
 
   - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=9, ontology=2]
   - std.cosmology.expansion.h0dn::early_cmb BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=9, ontology=2]
-  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=12, ontology=1]
+  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=13, ontology=1]

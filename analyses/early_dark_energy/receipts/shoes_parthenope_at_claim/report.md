@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-a53e3ee960b64f4f4ba84bf947c25ddcf78f1a131dcbddfcee75cbdc51c55a84`
+- Attempt: `attempt-bd9e1676065a492781b51877753268f10caa8d7a037d4cf00eeca38dc7a3c431`
 - Target: `analyses/early_dark_energy/candidate.plumb`
-- IR SHA-256: `f51f8b2df19f0d29c1050b60fd6f8452caa9e9102a86ec5b1f502beeb2faa673`
-- Inputs SHA-256: `2f78b9ba1acd5ccf578a357d47b80127752ca58e3c02a20d7fb6685f240f021a`
-- Body SHA-256: `ee65826df47685637c72174fe075c4a4cbba657a47fcab573c78886bf02badee`
+- IR SHA-256: `029b08c06586200a16315412b0ca5f4a86963698d0da1b7d4d326e3c36ddda99`
+- Inputs SHA-256: `8c22bd104d74697abdac9887202db0cb37cc59cee2579298c23f5fec26466219`
+- Body SHA-256: `372a0d4ba852bf5c7c17b1da42ef8665fc9e385791136a9da3d858e387d5880d`
 
 ## Audit Summary
 
@@ -31,7 +31,7 @@
   - std.cosmology.expansion::clocks  COMPARED(chi2.hi=314063107304927421134361627692353281257145/43556142965880123323311949751266331066368 dimensionless (~7.210535))  [assumptions=6, ontology=1]
   - std.cosmology.expansion::deuterium CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [cooke_2018_dh]; joint chi2 >= 14332221766329581282116830677198155734737528161/1474560000000000000000000000000000000000000000  [assumptions=5, ontology=1]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  [assumptions=37, ontology=1]
+  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  [assumptions=38, ontology=1]
   - std.cosmology.expansion::helium  COMPARED(chi2.hi=787190720827102633380613856839375285683387979220569/2639837332428943396005405729093786204253528155750400 dimensionless (~0.298197))  [assumptions=6, ontology=1]
-  - std.cosmology.expansion::ladder  COMPARED(chi2=0 dimensionless)  [assumptions=9, ontology=1]
+  - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=10, ontology=1]
   - std.cosmology.expansion::sn_shape COMPARED(chi2=[2353328443173821/70368744177664, 1176664221587141/35184372088832] (~[33.442809, 33.442809]))  [assumptions=7, ontology=1]
