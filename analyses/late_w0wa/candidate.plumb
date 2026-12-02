@@ -35,7 +35,7 @@ theory late_w0wa {
   predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
   w0 in [-1.5, -0.5]
   wa in [-2, 1]
-  assume ontology.cand.cpl_dark_energy
+  assume ontology.cand.cpl_dark_energy, ontology.cold_dark_matter, calibration.primordial_deuterium_fit, calibration.primordial_helium_fit
   def light = t1_light(3.044)
   def rs(z): Mpc = rd_at_drag(z, baryons, matter_bc, 3.044, 2.7255 K)
   def dm_late(z): Mpc = c / H0 * gl8_cpl_chi_late(z, omega_m_total, w0, wa)
@@ -65,7 +65,12 @@ theory late_w0wa {
 }
 
 -- Apply the standard early response only to the source-checked point cosmologies below.
-theory late_w0wa_standard_early extends late_w0wa {
+theory late_w0wa_at_claim extends late_w0wa {
+  little_h in [0.6751241299, 0.6751241299]
+  b in [0.02223616255, 0.02223616255]
+  bc in [0.14127932985, 0.14127932985]
+  w0 in [-0.841069645, -0.841069645]
+  wa in [-0.6038280614, -0.6038280614]
   predict acoustic assuming regime.gl8_quadrature, regime.early_cmb_compression, ontology.standard_bbn_recombination, regime.t1_geometry, regime.t1_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
     early.theta_star = theta
     early.omega_b = baryons
@@ -84,7 +89,7 @@ theory late_w0wa_standard_early extends late_w0wa {
 
 -- The DES release subtracts a common nominal M0. Profile its additive
 -- normalization independently of the R22 absolute-magnitude marginal.
-theory late_w0wa_dovekie extends late_w0wa_standard_early {
+theory late_w0wa_dovekie extends late_w0wa_at_claim {
   des_offset in [-1, 1] mag
   predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
@@ -106,14 +111,6 @@ theory late_w0wa_prior extends late_w0wa {
     assuming calibration.cc_bc03, regime.stellar_clock
   predict age.globular_cluster = cosmic_age_gyr - delay
     assuming regime.gl8_quadrature, calibration.cluster_clock
-}
-
-theory late_w0wa_at_claim extends late_w0wa_standard_early {
-  little_h in [0.6751241299, 0.6751241299]
-  b in [0.02223616255, 0.02223616255]
-  bc in [0.14127932985, 0.14127932985]
-  w0 in [-0.841069645, -0.841069645]
-  wa in [-0.6038280614, -0.6038280614]
 }
 
 theory late_w0wa_dovekie_at_claim extends late_w0wa_dovekie {
