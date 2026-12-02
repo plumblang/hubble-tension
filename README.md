@@ -8,7 +8,7 @@ The installed Plumb standard library owns the data, axis manifests, covariance, 
 
 | Mechanism | Point tested | Interpretation of the point audit |
 |---|---|---|
-| [Axion-like early dark energy](analyses/early_dark_energy/README.md) | Jhaveri CMB + BAO and Poulin P-ACT-LBS + SH0ES | Both primary points lack early CMB and BAO coverage. At the SH0ES-inclusive point only, the alternate PArthENoPE calculation crosses the D/H budget. |
+| [Axion-like early dark energy](analyses/early_dark_energy/README.md) | Jhaveri CMB + BAO and Poulin P-ACT-LBS + SH0ES | Both primary points lack early CMB and BAO coverage. At the SH0ES-inclusive point, PArthENoPE with nuclear-rate uncertainty clears the D/H budget and PRIMAT crosses it. [D-only results](research/bbn_rates/README.md) |
 | [Extra radiation](analyses/extra_radiation/README.md) | ACT free-streaming, signed N_eff minimum | The ACT minimum fails to reconcile the local absolute scale with the SN distances. |
 | [Electron mass at recombination](analyses/varying_electron_mass/README.md) | ACT varying-mass minimum | The local absolute scale conflicts with the SN distances. The independent-of-normalization Dovekie shape also exceeds its companion budget. |
 | [Late evolving dark energy](analyses/late_w0wa/README.md) | DESI full-CMB MAP and DES-Dovekie highest-posterior chain sample | Both primary points conflict on R22 plus retained Pantheon+. The Dovekie sample meets the individual observational budgets. Its shared R22 supernova leaves the joint audit uncovered. |

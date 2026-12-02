@@ -1,25 +1,26 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-f0fc5ccac037040b0fcac0b397e9730a39c430b7a6e6d7f7fa2d29125150387e",
-    "timestamp_utc": "unix:1796240034",
+    "attempt_id": "attempt-8b97834ec9115a0105f772b961fc187eb56d07d4ac26541c39abad65627c1baa",
+    "timestamp_utc": "unix:1796240380",
     "plumb_version": "0.0.1",
     "target": "research/bbn_rates/varying_electron_mass.plumb",
     "std_lock_sha256": "d930191ed80b55050f2a208ca835075c153e82049e5e1f1e857ead57c6fea18b",
-    "inputs_sha256": "8d614e616cf536627caa10c1d37efc238b3118906033e8d12d1795ed86fe4d9e",
-    "ir_sha256": "429946c70419a02648e0174b0a83a9e0c28a4a39fde51da35580f8c1c68d644f",
-    "body_sha256": "a480c793f591a9ae2f576335a26cac47a0c3dab31d31fff0c9ba6d45577fca13",
+    "inputs_sha256": "f41d48b07e502041afa92fd28de8978c57cf9af5bf412f518cd0382a0dee6046",
+    "ir_sha256": "42c7c1ec86c4531caa3d7b33aec35306660172d947cd5550002087a8857955e5",
+    "body_sha256": "97fe4f069ba52ff90c78a65423bfe1c3b61084c83b0d23eef85e8090c5fe7e3a",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "429946c70419a02648e0174b0a83a9e0c28a4a39fde51da35580f8c1c68d644f",
+    "ir_sha256": "42c7c1ec86c4531caa3d7b33aec35306660172d947cd5550002087a8857955e5",
     "coverage": {
-      "total_obligations": 1,
+      "total_obligations": 2,
       "counts": {
-        "compared": 1
+        "compared": 1,
+        "conflict": 1
       },
       "first_blocked": null
     },
@@ -107,10 +108,94 @@
           "witness.b": "2269756303/100000000000",
           "witness.b.unit": "Dimensionless"
         }
+      },
+      "primat_post_bbn_mass": {
+        "obligation_id": "primat_post_bbn_mass",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [cooke_minus_post_bbn_mass]; joint chi2 >= 76459495388914560691285690000/6508775832706258113100360681"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.recombination_mass": {
+              "id": "ontology.cand.recombination_mass",
+              "kind": "physical_ontology",
+              "statement": "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density.",
+              "introduced_by": "act_post_bbn_mass"
+            },
+            "primat_post_bbn_mass::box.b": {
+              "id": "primat_post_bbn_mass::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02269756303, 0.02269756303]",
+              "introduced_by": "act_post_bbn_mass"
+            },
+            "regime.primat_bbn_history": {
+              "id": "regime.primat_bbn_history",
+              "kind": "regime_approximation",
+              "statement": "Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044.",
+              "introduced_by": "primat_post_bbn_mass_dh"
+            },
+            "regime.primat_grid": {
+              "id": "regime.primat_grid",
+              "kind": "regime_approximation",
+              "statement": "Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate.",
+              "introduced_by": "primat_post_bbn_mass_dh"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.primat_rate_mc": {
+              "id": "stat.primat_rate_mc",
+              "kind": "statistical_model",
+              "statement": "At fixed baryon density and DeltaN, approximate the PRIMAT D/H prediction by a Gaussian with the tabulated Monte Carlo standard deviation from nuclear rates and neutron lifetime (878.4 ± 0.5 s), independent of Cooke spectroscopy.",
+              "introduced_by": "primat_post_bbn_mass_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise",
+          "primat_post_bbn_mass_dh.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "act_post_bbn_mass.bbn.dh_residual",
+        "measures": {
+          "at.b.fixed": "2269756303/100000000000",
+          "at.b.unit": "Dimensionless",
+          "chi2_min.hi": "76459495388914560691285690000/6508775832706258113100360681",
+          "chi2_min.lo": "76459495388914560691285690000/6508775832706258113100360681",
+          "conflict_core": "cooke_minus_post_bbn_mass",
+          "conflict_core.assumptions": "calibration.primordial_deuterium_fit,ontology.cand.recombination_mass,primat_post_bbn_mass::box.b,regime.primat_bbn_history,regime.primat_grid,stat.abundance_marginal,stat.primat_rate_mc",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "cooke_minus_post_bbn_mass",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "76459495388914560691285690000/6508775832706258113100360681"
+        }
       }
     },
     "expectations": {
-      "parthenope_post_bbn_mass": true
+      "parthenope_post_bbn_mass": true,
+      "primat_post_bbn_mass": true
     }
   }
 }

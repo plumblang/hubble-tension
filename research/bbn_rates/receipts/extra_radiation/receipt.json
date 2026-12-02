@@ -1,25 +1,27 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-78163aa886c160715110ef2e598d3d430cb65ca98517f03f96172a72416c3b9f",
-    "timestamp_utc": "unix:1796240034",
+    "attempt_id": "attempt-ff08814068fb39874bff12612e014fcce82bcd40ca68cd541aa886dc31e40a7c",
+    "timestamp_utc": "unix:1796240380",
     "plumb_version": "0.0.1",
     "target": "research/bbn_rates/extra_radiation.plumb",
     "std_lock_sha256": "d930191ed80b55050f2a208ca835075c153e82049e5e1f1e857ead57c6fea18b",
-    "inputs_sha256": "4a6c28ab00254411fbe7f1adca4f7311df8186640b952160aea77be0df9f0b7f",
-    "ir_sha256": "77676680a6459cb4e48009a23d4da247d5d777bea8fb6898087f6d444f6bb5f1",
-    "body_sha256": "6b311c0b76244e85bd87d9fda00f21316e3ee89e2258947084435752b1622c7e",
+    "inputs_sha256": "5b31e862f54b5186c066294b9656d9d27eb85fb0008a60357266085116ed23cb",
+    "ir_sha256": "05616b3e81fd5cc081f5440aee664d6e7e5de204380be44daf0bfe3e409de0dc",
+    "body_sha256": "ae0ad6d74673cd3bc2699f2eb405c9896a83b0c5f969d712190e14f433cd9ca2",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "77676680a6459cb4e48009a23d4da247d5d777bea8fb6898087f6d444f6bb5f1",
+    "ir_sha256": "05616b3e81fd5cc081f5440aee664d6e7e5de204380be44daf0bfe3e409de0dc",
     "coverage": {
-      "total_obligations": 1,
+      "total_obligations": 4,
       "counts": {
-        "blocked": 1
+        "blocked": 2,
+        "compared": 1,
+        "conflict": 1
       },
       "first_blocked": "parthenope_signed_radiation"
     },
@@ -93,10 +95,227 @@
           "at.b.fixed": "558909577/25000000000",
           "at.b.unit": "Dimensionless"
         }
+      },
+      "primat_changed_weak_history": {
+        "obligation_id": "primat_changed_weak_history",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.primat_bbn_history",
+          "detail": "`primat_signed_radiation_dh` is conditioned on `primat_at_fixed_cosmology` requiring `regime.primat_bbn_history`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "regime.primat_bbn_history": {
+              "id": "regime.primat_bbn_history",
+              "kind": "regime_approximation",
+              "statement": "Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044.",
+              "introduced_by": "primat_signed_radiation_dh"
+            },
+            "regime.primat_grid": {
+              "id": "regime.primat_grid",
+              "kind": "regime_approximation",
+              "statement": "Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate.",
+              "introduced_by": "primat_signed_radiation_dh"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.primat_rate_mc": {
+              "id": "stat.primat_rate_mc",
+              "kind": "statistical_model",
+              "statement": "At fixed baryon density and DeltaN, approximate the PRIMAT D/H prediction by a Gaussian with the tabulated Monte Carlo standard deviation from nuclear rates and neutron lifetime (878.4 ± 0.5 s), independent of Cooke spectroscopy.",
+              "introduced_by": "primat_signed_radiation_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise",
+          "primat_signed_radiation_dh.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "changed_weak_history.bbn.dh_residual"
+      },
+      "primat_grid_reference": {
+        "obligation_id": "primat_grid_reference",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "absorber_deuterium_fit(calibration.primordial_deuterium_fit)",
+              "observation_sha256": "inline:cooke_2018_dh",
+              "prediction_sha256": "observable:primat_reference_dh",
+              "axis_sha256": "",
+              "value": "73918725760000/16455482803729",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "regime.primat_bbn_history": {
+              "id": "regime.primat_bbn_history",
+              "kind": "regime_approximation",
+              "statement": "Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044.",
+              "introduced_by": "primat_reference_dh"
+            },
+            "regime.primat_grid": {
+              "id": "regime.primat_grid",
+              "kind": "regime_approximation",
+              "statement": "Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate.",
+              "introduced_by": "primat_reference_dh"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.primat_rate_mc": {
+              "id": "stat.primat_rate_mc",
+              "kind": "statistical_model",
+              "statement": "At fixed baryon density and DeltaN, approximate the PRIMAT D/H prediction by a Gaussian with the tabulated Monte Carlo standard deviation from nuclear rates and neutron lifetime (878.4 ± 0.5 s), independent of Cooke spectroscopy.",
+              "introduced_by": "primat_reference_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise",
+          "primat_reference_dh.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "measures": {
+          "chi2": "73918725760000/16455482803729",
+          "predicted": "38141/1562500000",
+          "residual": "10747/12500000000"
+        }
+      },
+      "primat_signed_radiation": {
+        "obligation_id": "primat_signed_radiation",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [cooke_minus_signed_radiation]; joint chi2 >= 21350719485050761811111803485962554508450625/1585184556652908159747582205200676240822084"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.thermal_relic": {
+              "id": "ontology.cand.thermal_relic",
+              "kind": "physical_ontology",
+              "statement": "Signed change in massless thermal radiation present through BBN, unchanged nuclear rates, and no change to electron-neutrino weak spectra.",
+              "introduced_by": "act_signed_radiation"
+            },
+            "primat_signed_radiation::box.b": {
+              "id": "primat_signed_radiation::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02235638308, 0.02235638308]",
+              "introduced_by": "act_signed_radiation"
+            },
+            "primat_signed_radiation::box.neff": {
+              "id": "primat_signed_radiation::box.neff",
+              "kind": "mathematical_premise",
+              "statement": "neff in [2.833508707, 2.833508707]",
+              "introduced_by": "act_signed_radiation"
+            },
+            "regime.primat_bbn_history": {
+              "id": "regime.primat_bbn_history",
+              "kind": "regime_approximation",
+              "statement": "Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044.",
+              "introduced_by": "primat_signed_radiation_dh"
+            },
+            "regime.primat_grid": {
+              "id": "regime.primat_grid",
+              "kind": "regime_approximation",
+              "statement": "Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate.",
+              "introduced_by": "primat_signed_radiation_dh"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.primat_rate_mc": {
+              "id": "stat.primat_rate_mc",
+              "kind": "statistical_model",
+              "statement": "At fixed baryon density and DeltaN, approximate the PRIMAT D/H prediction by a Gaussian with the tabulated Monte Carlo standard deviation from nuclear rates and neutron lifetime (878.4 ± 0.5 s), independent of Cooke spectroscopy.",
+              "introduced_by": "primat_signed_radiation_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise",
+          "primat_signed_radiation_dh.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "act_signed_radiation.bbn.dh_residual",
+        "measures": {
+          "at.b.fixed": "558909577/25000000000",
+          "at.b.unit": "Dimensionless",
+          "at.neff.fixed": "2833508707/1000000000",
+          "at.neff.unit": "Dimensionless",
+          "chi2_min.hi": "21350719485050761811111803485962554508450625/1585184556652908159747582205200676240822084",
+          "chi2_min.lo": "21350719485050761811111803485962554508450625/1585184556652908159747582205200676240822084",
+          "conflict_core": "cooke_minus_signed_radiation",
+          "conflict_core.assumptions": "calibration.primordial_deuterium_fit,ontology.cand.thermal_relic,primat_signed_radiation::box.b,primat_signed_radiation::box.neff,regime.primat_bbn_history,regime.primat_grid,stat.abundance_marginal,stat.primat_rate_mc",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "cooke_minus_signed_radiation",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "21350719485050761811111803485962554508450625/1585184556652908159747582205200676240822084"
+        }
       }
     },
     "expectations": {
-      "parthenope_signed_radiation": true
+      "parthenope_signed_radiation": true,
+      "primat_changed_weak_history": true,
+      "primat_grid_reference": true,
+      "primat_signed_radiation": true
     }
   }
 }

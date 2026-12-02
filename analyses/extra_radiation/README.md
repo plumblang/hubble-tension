@@ -26,3 +26,5 @@ The cosmology stays fixed in the at-claim column. The unreported absolute magnit
 | h0dn | [uncovered](receipts/h0dn/report.md) | [uncovered](receipts/h0dn_at_claim/report.md) | V00 flow cosmography, CMB compression and BAO transfer. |
 | same_host | [not_contradicted](receipts/same_host/report.md) | [not_contradicted](receipts/same_host_at_claim/report.md) | The predicted host correction is zero. The test is insensitive to N_eff. |
 | duality | [uncovered](receipts/duality/report.md) | [uncovered](receipts/duality_at_claim/report.md) | The published tilt fit assumes flat ΛCDM and uses BAO. |
+
+With the signed radiation deficit already present during BBN and standard weak spectra, the PRIMAT rate-and-lifetime marginal gives D/H χ² = 13.469 against 9. The three-neutrino PArthENoPE baryon-density reduction refuses this history. [Nuclear-rate comparisons and receipts](../../research/bbn_rates/README.md)

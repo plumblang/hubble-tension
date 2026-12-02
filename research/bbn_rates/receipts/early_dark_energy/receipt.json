@@ -1,27 +1,29 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-ea1c3f4cf8d6e38ecadef463c7e7c4d81f1bb61e3c8fc0c20c0548ccc10a84a1",
-    "timestamp_utc": "unix:1796240034",
+    "attempt_id": "attempt-ebea3e0e168dc5c35ff25c2f7f4e1318ebe3d4701422ad9db69014e6c46a52e3",
+    "timestamp_utc": "unix:1796240379",
     "plumb_version": "0.0.1",
     "target": "research/bbn_rates/early_dark_energy.plumb",
     "std_lock_sha256": "d930191ed80b55050f2a208ca835075c153e82049e5e1f1e857ead57c6fea18b",
-    "inputs_sha256": "2da27c06c836bd6d61356ffcd623835fcedfae1caa69965f5cdda9e3f2ad5233",
-    "ir_sha256": "faf0abd5e6b9ae86cd6e8be486d0f7fa5cde9e497a38849cfded4a52d6f405ad",
-    "body_sha256": "5485ca1470fc40adbc4540ef458350cbe7f52aa6853f46e87eff28aaf9433719",
+    "inputs_sha256": "25f68b1347802e51c4a55059180a84daa937973d7599f98a2db51da774872657",
+    "ir_sha256": "26558c1f37fbd59a4a61748b54b96bebf1b3ae7866d2b08677aff307b5d65e14",
+    "body_sha256": "870ea46afbd72e19b7aee24178acb77ccaa7976fb6f9521df6054d925ba5b118",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "faf0abd5e6b9ae86cd6e8be486d0f7fa5cde9e497a38849cfded4a52d6f405ad",
+    "ir_sha256": "26558c1f37fbd59a4a61748b54b96bebf1b3ae7866d2b08677aff307b5d65e14",
     "coverage": {
-      "total_obligations": 2,
+      "total_obligations": 5,
       "counts": {
-        "compared": 2
+        "blocked": 1,
+        "compared": 2,
+        "conflict": 2
       },
-      "first_blocked": null
+      "first_blocked": "release_tests_share_cooke"
     },
     "findings": {
       "parthenope_jhaveri": {
@@ -191,11 +193,271 @@
           "witness.b": "457/20000",
           "witness.b.unit": "Dimensionless"
         }
+      },
+      "primat_jhaveri": {
+        "obligation_id": "primat_jhaveri",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [cooke_minus_jhaveri]; joint chi2 >= 1498246258423690000/163273459938922681"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.axion_fluid": {
+              "id": "ontology.cand.axion_fluid",
+              "kind": "physical_ontology",
+              "statement": "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics.",
+              "introduced_by": "jhaveri_standard_bbn"
+            },
+            "primat_jhaveri::box.b": {
+              "id": "primat_jhaveri::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.022606, 0.022606]",
+              "introduced_by": "jhaveri_standard_bbn"
+            },
+            "regime.primat_bbn_history": {
+              "id": "regime.primat_bbn_history",
+              "kind": "regime_approximation",
+              "statement": "Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044.",
+              "introduced_by": "primat_jhaveri_dh"
+            },
+            "regime.primat_grid": {
+              "id": "regime.primat_grid",
+              "kind": "regime_approximation",
+              "statement": "Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate.",
+              "introduced_by": "primat_jhaveri_dh"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.primat_rate_mc": {
+              "id": "stat.primat_rate_mc",
+              "kind": "statistical_model",
+              "statement": "At fixed baryon density and DeltaN, approximate the PRIMAT D/H prediction by a Gaussian with the tabulated Monte Carlo standard deviation from nuclear rates and neutron lifetime (878.4 ± 0.5 s), independent of Cooke spectroscopy.",
+              "introduced_by": "primat_jhaveri_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise",
+          "primat_jhaveri_dh.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "jhaveri_standard_bbn.bbn.dh_residual",
+        "measures": {
+          "at.b.fixed": "11303/500000",
+          "at.b.unit": "Dimensionless",
+          "chi2_min.hi": "1498246258423690000/163273459938922681",
+          "chi2_min.lo": "1498246258423690000/163273459938922681",
+          "conflict_core": "cooke_minus_jhaveri",
+          "conflict_core.assumptions": "calibration.primordial_deuterium_fit,ontology.cand.axion_fluid,primat_jhaveri::box.b,regime.primat_bbn_history,regime.primat_grid,stat.abundance_marginal,stat.primat_rate_mc",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "cooke_minus_jhaveri",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "1498246258423690000/163273459938922681"
+        }
+      },
+      "primat_poulin": {
+        "obligation_id": "primat_poulin",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [cooke_minus_poulin]; joint chi2 >= 4327876739560000/258884077123201"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.axion_fluid": {
+              "id": "ontology.cand.axion_fluid",
+              "kind": "physical_ontology",
+              "statement": "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics.",
+              "introduced_by": "poulin_standard_bbn"
+            },
+            "primat_poulin::box.b": {
+              "id": "primat_poulin::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02285, 0.02285]",
+              "introduced_by": "poulin_standard_bbn"
+            },
+            "regime.primat_bbn_history": {
+              "id": "regime.primat_bbn_history",
+              "kind": "regime_approximation",
+              "statement": "Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044.",
+              "introduced_by": "primat_poulin_dh"
+            },
+            "regime.primat_grid": {
+              "id": "regime.primat_grid",
+              "kind": "regime_approximation",
+              "statement": "Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate.",
+              "introduced_by": "primat_poulin_dh"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.primat_rate_mc": {
+              "id": "stat.primat_rate_mc",
+              "kind": "statistical_model",
+              "statement": "At fixed baryon density and DeltaN, approximate the PRIMAT D/H prediction by a Gaussian with the tabulated Monte Carlo standard deviation from nuclear rates and neutron lifetime (878.4 ± 0.5 s), independent of Cooke spectroscopy.",
+              "introduced_by": "primat_poulin_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise",
+          "primat_poulin_dh.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "poulin_standard_bbn.bbn.dh_residual",
+        "measures": {
+          "at.b.fixed": "457/20000",
+          "at.b.unit": "Dimensionless",
+          "chi2_min.hi": "4327876739560000/258884077123201",
+          "chi2_min.lo": "4327876739560000/258884077123201",
+          "conflict_core": "cooke_minus_poulin",
+          "conflict_core.assumptions": "calibration.primordial_deuterium_fit,ontology.cand.axion_fluid,primat_poulin::box.b,regime.primat_bbn_history,regime.primat_grid,stat.abundance_marginal,stat.primat_rate_mc",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "cooke_minus_poulin",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "4327876739560000/258884077123201"
+        }
+      },
+      "release_tests_share_cooke": {
+        "obligation_id": "release_tests_share_cooke",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`mossa_2020_bbn_baryon_density` and `cooke_minus_poulin` both read the literal value of `cooke_2018_dh`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.axion_fluid": {
+              "id": "ontology.cand.axion_fluid",
+              "kind": "physical_ontology",
+              "statement": "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics.",
+              "introduced_by": "poulin_standard_bbn"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            },
+            "regime.mossa_2020_rates": {
+              "id": "regime.mossa_2020_rates",
+              "kind": "regime_approximation",
+              "statement": "Mossa et al. use second-release PArthENoPE with three active neutrinos (N_eff = 3.045), their LUNA proton-capture result and their updated deuteron-transfer rates.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            },
+            "regime.primat_bbn_history": {
+              "id": "regime.primat_bbn_history",
+              "kind": "regime_approximation",
+              "statement": "Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044.",
+              "introduced_by": "primat_poulin_dh"
+            },
+            "regime.primat_grid": {
+              "id": "regime.primat_grid",
+              "kind": "regime_approximation",
+              "statement": "Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate.",
+              "introduced_by": "primat_poulin_dh"
+            },
+            "release_tests_share_cooke::box.b": {
+              "id": "release_tests_share_cooke::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02285, 0.02285]",
+              "introduced_by": "poulin_standard_bbn"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            },
+            "stat.primat_rate_mc": {
+              "id": "stat.primat_rate_mc",
+              "kind": "statistical_model",
+              "statement": "At fixed baryon density and DeltaN, approximate the PRIMAT D/H prediction by a Gaussian with the tabulated Monte Carlo standard deviation from nuclear rates and neutron lifetime (878.4 ± 0.5 s), independent of Cooke spectroscopy.",
+              "introduced_by": "primat_poulin_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "mossa_2020_bbn_baryon_density.noise",
+          "cooke_2018_dh.noise",
+          "primat_poulin_dh.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "at.b.fixed": "457/20000",
+          "at.b.unit": "Dimensionless",
+          "overlap.class": "Duplicate",
+          "overlap.count": "1",
+          "overlap.first": "std.cosmology.bbn.cooke_2018_dh"
+        }
       }
     },
     "expectations": {
       "parthenope_jhaveri": true,
-      "parthenope_poulin": true
+      "parthenope_poulin": true,
+      "primat_jhaveri": true,
+      "primat_poulin": true,
+      "release_tests_share_cooke": true
     }
   }
 }

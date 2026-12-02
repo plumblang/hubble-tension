@@ -29,7 +29,7 @@ def main():
             subprocess.run([binary, "check", source, "--out", out], cwd=ROOT, check=True)
             receipt = read_json(out / "receipt.json")
             expectations = receipt["body"]["expectations"]
-            if not expectations or not all(expectations.values()):
+            if expectations.keys() != receipt["body"]["findings"].keys() or not all(expectations.values()):
                 raise ValueError(f"comparison expectation failed in {idea}")
             dest = HERE / "receipts" / idea
             if args.check:

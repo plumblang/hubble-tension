@@ -1,12 +1,15 @@
 -- Pisanti et al., arXiv:2011.11537v1, Eqs. (23)–(25) and Fig. 14.
 -- The D-only PArthENoPE fit uses Cooke and simultaneously varied nuclear rates.
-import std.cosmology.deuterium_abundance (mossa_2020_bbn_baryon_density, cosmo.physical_baryon_density, regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio)
-import std.cosmology.bbn (calibration.primordial_deuterium_fit)
+import std.cosmology.deuterium_abundance (bbn.dh_residual, mossa_2020_bbn_baryon_density, cosmo.physical_baryon_density, regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio)
+import std.cosmology.bbn (bbn.deuterium_ratio, cooke_2018_dh, calibration.primordial_deuterium_fit)
+import research.bbn_rates.primat (standard_dh, standard_sigma, regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid)
 import analyses.early_dark_energy.candidate (early_dark_energy_at_claim, early_dark_energy_shoes)
 
 theory jhaveri_standard_bbn extends early_dark_energy_at_claim {
   predict cosmo.physical_baryon_density = b
     assuming regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio, calibration.primordial_deuterium_fit
+  predict bbn.dh_residual = if b == omega_jhaveri and dne == 0 then 0 else 1 / 0
+    assuming regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid, calibration.primordial_deuterium_fit
 }
 
 compare parthenope_jhaveri: mossa_2020_bbn_baryon_density ~ jhaveri_standard_bbn
@@ -17,9 +20,48 @@ compare parthenope_jhaveri: mossa_2020_bbn_baryon_density ~ jhaveri_standard_bbn
 theory poulin_standard_bbn extends early_dark_energy_shoes {
   predict cosmo.physical_baryon_density = b
     assuming regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio, calibration.primordial_deuterium_fit
+  predict bbn.dh_residual = if b == omega_poulin and dne == 0 then 0 else 1 / 0
+    assuming regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid, calibration.primordial_deuterium_fit
 }
 
 compare parthenope_poulin: mossa_2020_bbn_baryon_density ~ poulin_standard_bbn
   accept chi2 <= 9
   expect compared
+  by consistency_graph
+
+def omega_jhaveri = 0.022606
+
+prediction primat_jhaveri_dh: bbn.deuterium_ratio = standard_dh(omega_jhaveri) +- standard_sigma(omega_jhaveri) {
+  derived from benchmark.primat_september_2024_grid, benchmark.luna_mossa_2020_deuterium_burning
+  conditioned on primat_at_fixed_cosmology requires regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid
+}
+
+inference cooke_minus_jhaveri: bbn.dh_residual {
+  value cooke_2018_dh - primat_jhaveri_dh
+}
+
+compare primat_jhaveri: cooke_minus_jhaveri ~ jhaveri_standard_bbn
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+def omega_poulin = 0.02285
+
+prediction primat_poulin_dh: bbn.deuterium_ratio = standard_dh(omega_poulin) +- standard_sigma(omega_poulin) {
+  derived from benchmark.primat_september_2024_grid, benchmark.luna_mossa_2020_deuterium_burning
+  conditioned on primat_at_fixed_cosmology requires regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid
+}
+
+inference cooke_minus_poulin: bbn.dh_residual {
+  value cooke_2018_dh - primat_poulin_dh
+}
+
+compare primat_poulin: cooke_minus_poulin ~ poulin_standard_bbn
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare release_tests_share_cooke: mossa_2020_bbn_baryon_density, cooke_minus_poulin ~ poulin_standard_bbn
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
   by consistency_graph
