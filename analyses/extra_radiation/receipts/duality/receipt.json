@@ -1,0 +1,99 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-3f5e20d411156f9f8753c3fbbbe4d2585d4e563303c680763357677f07a8a76f",
+    "timestamp_utc": "unix:1796226564",
+    "plumb_version": "0.0.1",
+    "target": "analyses/extra_radiation/candidate.plumb",
+    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
+    "inputs_sha256": "3acff1d37aa8c8d1f5c24a0913d5ec3b3234f73a368383e0603f5c1d83b7ca6d",
+    "ir_sha256": "d4318e268b9c90063056b95f3bfced94cfbf258f0b31c0a66dc7892634c4d6a8",
+    "body_sha256": "28216a216d9ed2cd4e919e84cf8d4282405eb252c6169644016f1b8edc39a22b",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 2,
+        "numeric_literals": 8,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 10
+      },
+      "unsatisfied_conditioning": [
+        "regime.flat_lcdm_background"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "d4318e268b9c90063056b95f3bfced94cfbf258f0b31c0a66dc7892634c4d6a8",
+    "scope_id": "std.cosmology.hubble_companion_duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.hubble_companion_duality::duality_tilt"
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_duality::duality_tilt": {
+        "obligation_id": "std.cosmology.hubble_companion_duality::duality_tilt",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.flat_lcdm_background",
+          "detail": "`artola_dovekie_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.thermal_relic": {
+              "id": "ontology.cand.thermal_relic",
+              "kind": "physical_ontology",
+              "statement": "Signed change in massless thermal radiation present through BBN, unchanged nuclear rates, and no change to electron-neutrino weak spectra.",
+              "introduced_by": "candidate extra_radiation"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_dovekie_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_dovekie_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_dovekie_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "extra_radiation.propagation.tilt"
+      }
+    }
+  }
+}

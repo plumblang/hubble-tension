@@ -1,0 +1,137 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-9b8d7bd9aa0cb0646f3b818f65df8203c4a88d6b6f48c603993908a334db000b",
+    "timestamp_utc": "unix:1796226557",
+    "plumb_version": "0.0.1",
+    "target": "analyses/extra_radiation/candidate.plumb",
+    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
+    "inputs_sha256": "0454de256bb2689fd8406931162544ed221ee9af4f860c40643393813c5fe1ae",
+    "ir_sha256": "862785190342637e10b4915ce431257ae7980177d42a6d8684ef3c255bafc682",
+    "body_sha256": "eeea18059b1b385a4ed4c5453ff3c69d03ed407ebdf9ef6ede47d00189d6b6ff",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 12,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 3,
+        "price": 15
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.s8_reduction",
+        "regime.velocity_index"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "862785190342637e10b4915ce431257ae7980177d42a6d8684ef3c255bafc682",
+    "scope_id": "std.cosmology.hubble_companion_growth",
+    "coverage": {
+      "total_obligations": 2,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 2
+      },
+      "first_blocked": "std.cosmology.hubble_companion_growth::growth_desi"
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_growth::growth_desi": {
+        "obligation_id": "std.cosmology.hubble_companion_growth::growth_desi",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.velocity_index",
+          "detail": "`desi_lrg2_shape` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.thermal_relic": {
+              "id": "ontology.cand.thermal_relic",
+              "kind": "physical_ontology",
+              "statement": "Signed change in massless thermal radiation present through BBN, unchanged nuclear rates, and no change to electron-neutrino weak spectra.",
+              "introduced_by": "candidate extra_radiation"
+            },
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg2_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg2_shape.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "std.cosmology.hubble_companion_growth::shear_s8": {
+        "obligation_id": "std.cosmology.hubble_companion_growth::shear_s8",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.s8_reduction",
+          "detail": "`des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.thermal_relic": {
+              "id": "ontology.cand.thermal_relic",
+              "kind": "physical_ontology",
+              "statement": "Signed change in massless thermal radiation present through BBN, unchanged nuclear rates, and no change to electron-neutrino weak spectra.",
+              "introduced_by": "candidate extra_radiation"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y6_s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_y6_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "consistency_graph"
+      }
+    }
+  }
+}

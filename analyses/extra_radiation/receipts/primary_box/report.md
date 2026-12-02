@@ -1,0 +1,36 @@
+# Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
+
+- Attempt: `attempt-af9570a03a4ec5cec83592bbbc8f28cafe438af43152f8efe54e7cdc77ee17f1`
+- Target: `analyses/extra_radiation/candidate.plumb`
+- IR SHA-256: `33e7b109c516b9b38a8f784d766136ed9924dc59227fbb0b1434d7584cb5ca50`
+- Inputs SHA-256: `02920067ce8716ad4abcfac05d2404ec1718092c20cbd204056eb709de13e71d`
+- Body SHA-256: `8c68df805a3f52d1a4df669dbc6d7233758f6eed6020f2b18a0ba1d6e5f51343`
+
+## Audit Summary
+
+- Status: `uncovered`
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=2, numeric_literals=8, dropped_assumptions=12, candidate_assumptions=10, price=22
+- Limits Exceeded: limit price <= 12
+- Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
+
+## Coverage
+
+| Class | Count |
+| --- | ---: |
+| total_obligations | 9 |
+| `blocked` | 2 |
+| `compared` | 6 |
+| `unassessed` | 1 |
+
+## Findings
+
+  - std.cosmology.hubble_backbone::age COMPARED(chi2.hi=171563711472344724451228013258732173535/1361129467683753853853498429727072845824 dimensionless (~0.126045))  [assumptions=9, ontology=1]
+  - std.cosmology.hubble_backbone::bao BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=9, ontology=2]
+  - std.cosmology.hubble_backbone::clocks COMPARED(chi2.hi=242112506954977223222544235441908474682313/21778071482940061661655974875633165533184 dimensionless (~11.117261))  [assumptions=7, ontology=1]
+  - std.cosmology.hubble_backbone::deuterium COMPARED(chi2.hi=66309294658876367462851694852704786746596195134096/17546268643501066594384829549442249975819178392441 dimensionless (~3.779111))  [assumptions=5, ontology=1]
+  - std.cosmology.hubble_backbone::early BLOCKED(IncompatibleConditioning): `early_cmb_gaussian` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=9, ontology=2]
+  - std.cosmology.hubble_backbone::global_joint UNASSESSED(NoApplicableChecker)  [assumptions=40, ontology=1]
+  - std.cosmology.hubble_backbone::helium COMPARED(chi2.hi=57092208651657006547312851310701661656640625/805614420296918760987977822599422059403542528 dimensionless (~0.070868))  [assumptions=5, ontology=1]
+  - std.cosmology.hubble_backbone::ladder COMPARED(chi2=0 dimensionless)  [assumptions=9, ontology=1]
+  - std.cosmology.hubble_backbone::sn_shape COMPARED(chi2=[8184688493191605/281474976710656, 4092344246596705/140737488355328] (~[29.077855, 29.077855]))  [assumptions=8, ontology=1]
