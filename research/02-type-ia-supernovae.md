@@ -200,6 +200,8 @@ To regenerate the calibrator magnitude, variance and 1 × 20 nominal cross-covar
 python scripts/r22_dependence.py .cache/upstream --retained-cov ../plumb/std/data/pantheon_disjoint_cov.csv --output .cache/pantheon-calibration
 ```
 
+For the Hoyt low-redshift sensitivity, both source files have 1,701 rows in the same order. Three CID strings use alternate spellings. All numerical fields other than `m_b_corr` agree, including the flags, redshifts and Cepheid distances. All 77 calibrator magnitudes agree. Of the 114 shifted magnitudes, 61 survive the identical 1,298-row cut. The retained bin design and calibrator weighting therefore agree under Hoyt's prescription to hold the published STAT+SYS covariance fixed. The same 1 × 20 cross-block then applies. The nominal and Hoyt factors are alternative reductions of the same events. [Hoyt correction and covariance prescription](https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/README.md#covariance-matrix) · [Source-row checks](../scripts/project_pantheon.py)
+
 ### 3.2 Other products
 
 | Product | URL / access | Format | Notes |

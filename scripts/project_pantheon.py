@@ -20,6 +20,7 @@ Method:
 import argparse
 import hashlib
 import json
+from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
@@ -65,6 +66,36 @@ def load_table(path: Path):
     lines = [ln for ln in path.read_text().splitlines() if ln.strip()]
     hdr = lines[0].split()
     return [dict(zip(hdr, ln.split(), strict=True)) for ln in lines[1:]]
+
+
+def check_hoyt_rows(nominal, hoyt):
+    # Hoyt normalizes three CID spellings. The two tables retain identical order.
+    aliases = {"1994DRichmond": "1994D", "2005df_ANU": "2005df", "2008fv_comb": "2008fv"}
+    def retained(rows):
+        flagged = {r["CID"] for r in rows if r["IS_CALIBRATOR"] == "1" or r["USED_IN_SH0ES_HF"] == "1"}
+        return [r["CID"] not in flagged and Decimal(r["zHD"]) > Decimal("0.01") for r in rows]
+
+    keep = retained(nominal)
+    if len(keep) != 1701 or sum(keep) != 1298 or keep != retained(hoyt):
+        raise ValueError("Hoyt and nominal retained row selections differ")
+    changed = changed_retained = calibrators = 0
+    for i, (a, b) in enumerate(zip(nominal, hoyt, strict=True)):
+        if a.keys() != b.keys() or aliases.get(a["CID"], a["CID"]) != b["CID"]:
+            raise ValueError(f"Unmatched Hoyt source row {i}")
+        for column in a.keys() - {"CID", "m_b_corr"}:
+            if Decimal(a[column]) != Decimal(b[column]):
+                raise ValueError(f"Changed {column} on Hoyt source row {i}")
+        delta = Decimal(a["m_b_corr"]) != Decimal(b["m_b_corr"])
+        if a["IS_CALIBRATOR"] == "1":
+            calibrators += 1
+            if delta:
+                raise ValueError(f"Changed calibrator magnitude at row {i}")
+        changed += int(delta)
+        changed_retained += int(delta and keep[i])
+    if (calibrators, changed, changed_retained) != (77, 114, 61):
+        raise ValueError("Unexpected number of Hoyt calibrators or shifted magnitudes")
+    print("Hoyt mean-only replay: 77 unchanged calibrator rows, 61 shifted retained magnitudes;"
+          " retained design, release row order and STAT+SYS weighting shared")
 
 
 def load_cov(path: Path):
@@ -252,7 +283,7 @@ def main():
     rows_std = load_table(args.cache / "Pantheon+SH0ES.dat")
     rows_hoyt = load_table(args.cache / "Pantheon+SH0ES_HoytFixLowZbiasCorr.dat")
     cov_full, asym = load_cov(args.cache / "Pantheon+SH0ES_STAT+SYS.cov")
-    assert len(rows_std) == 1701 and len(rows_hoyt) == 1701
+    check_hoyt_rows(rows_std, rows_hoyt)
 
     cids = [r["CID"] for r in rows_std]
     z_hd = np.array([float(r["zHD"]) for r in rows_std])
