@@ -65,6 +65,8 @@ def summarize(receipt, stored, name, scope, model):
         joint = next(iter(findings.values()))
     blocked = sorted(key.rsplit("::", 1)[-1] for key, finding in findings.items()
                      if finding["disposition"]["disposition"] == "blocked")
+    conflicts = sorted(key.rsplit("::", 1)[-1] for key, finding in findings.items()
+                       if finding["disposition"].get("outcome", {}).get("outcome") == "conflict")
     cores = sorted({
         core
         for finding in findings.values()
@@ -80,6 +82,7 @@ def summarize(receipt, stored, name, scope, model):
         "next_action": summary["next_action"],
         "chi2": chi2(joint) if joint else "unavailable",
         "cores": cores,
+        "conflicting_blocks": conflicts,
         "baseline_core": accommodation.get("conflict_core", []),
         "witness_budget_upper": {
             key.removesuffix(".chi2.hi"): endpoint(value, ceil)
@@ -97,14 +100,34 @@ def audit(binary, folder, temporary, check):
     theory = "baseline_lcdm" if control else folder.name
     target = folder.relative_to(ROOT) / "candidate.plumb"
     witness = target.with_name("witness.json")
-    cases = [("primary_box", PRIMARY, theory)]
+    paper_point = folder.name in {
+        "early_dark_energy", "extra_radiation", "varying_electron_mass", "late_w0wa"
+    }
+    box = "late_w0wa_prior" if theory == "late_w0wa" else theory
+    cases = [("primary_box", PRIMARY, box)]
     if (ROOT / witness).exists():
-        cases.append(("primary_witness", PRIMARY, theory))
+        cases.append(("primary_witness", PRIMARY, f"{theory}_at_claim" if paper_point else theory))
+    if theory in {"early_dark_energy", "varying_electron_mass"}:
+        cases.append(("parthenope_at_claim", PRIMARY, f"{theory}_parthenope"))
+    if theory == "extra_radiation":
+        cases.append(("positive_box", PRIMARY, "additional_radiation"))
+    if theory == "late_w0wa":
+        cases.extend([
+            ("standard_early_box", PRIMARY, theory),
+            ("primary_dovekie_witness", PRIMARY, "late_w0wa_dovekie_at_claim"),
+            ("dovekie_witness", "std.cosmology.hubble_companion_dovekie", "late_w0wa_dovekie_at_claim"),
+        ])
     for name in COMPANIONS:
-        model = "baseline_growth" if control and name == "growth" else theory
+        model = "baseline_growth" if control and name == "growth" else box
         if name == "dovekie":
-            model = f"{theory}_dovekie"
-        cases.append((name, f"std.cosmology.hubble_companion_{name}", model))
+            model = f"{box}_dovekie"
+        scope = f"std.cosmology.hubble_companion_{name}"
+        cases.append((name, scope, model))
+        if paper_point:
+            pinned = f"{theory}_at_claim"
+            if name == "dovekie":
+                pinned += "_dovekie"
+            cases.append((f"{name}_at_claim", scope, pinned))
     if check:
         expected = {name for name, _, _ in cases}
         actual = {p.name for p in (folder / "receipts").iterdir()}
@@ -115,8 +138,10 @@ def audit(binary, folder, temporary, check):
         out = temporary / target.parent / name
         out.parent.mkdir(parents=True, exist_ok=True)
         command = [binary, "audit", str(target), "--theory", model, "--scope", scope, "--out", str(out)]
-        if name == "primary_witness":
+        if name in {"primary_witness", "parthenope_at_claim"}:
             command.extend(["--witness", str(witness)])
+        if name in {"primary_dovekie_witness", "dovekie_witness"}:
+            command.extend(["--witness", str(witness.with_name("dovekie_witness.json"))])
         start = time.monotonic()
         subprocess.run(command, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
         seconds = time.monotonic() - start
@@ -160,12 +185,13 @@ def main():
 def write_index(report, check):
     md = ["# Hubble proposal audits", "", "Each scope can choose its own witness. Some companions reuse primary observations, so read their verdicts separately.", ""]
     for title, entries in [("Reference control", {"baseline": report["baseline"]}), ("Proposals", report["analyses"])]:
-        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Conflict core |", "|---|---|---|---|---|---|"])
+        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Conflicting blocks | Conflict core |", "|---|---|---|---|---|---|---|"])
         for idea, rows in entries.items():
             for row in rows:
                 core = ", ".join(row["cores"]) or ("baseline: " + ", ".join(row["baseline_core"]) if row["baseline_core"] else "—")
                 blocked = ", ".join(row["blocked_blocks"]) or "—"
-                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['chi2']} | {blocked} | {core} |")
+                conflicts = ", ".join(row["conflicting_blocks"]) or "—"
+                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['chi2']} | {blocked} | {conflicts} | {core} |")
         md.append("")
     for name, content in [("triage_report.json", json.dumps(report, indent=2) + "\n"), ("triage_report.md", "\n".join(md))]:
         path = ROOT / name

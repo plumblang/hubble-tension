@@ -104,12 +104,21 @@ Elapsed wall time includes loading the locked workspace, checking every block an
 | CPL | 67.33 | 31.23, 30.15, 30.72 | 30.72 | 593.54 | 30.55, 30.08 |
 | Screened fifth force | 20.57 | 6.48, 6.36, 6.43 | 6.43 | 23.18 | 5.08, 4.99 |
 
-The ΛCDM and screened boxes meet the 10 s median target. The CPL box and all three witness audits exceed their targets. CPL continues searching when the supplied point fails the compressed CMB budget. These timings measure that complete audit.
+In this benchmark the ΛCDM and screened boxes met the 10 s median target. The historical CPL box and all three witness runs exceeded their targets. The CPL run continued searching after its reconstructed point failed the compressed CMB budget. The literature-point runs below use pinned cosmological coordinates.
+
+At Plumb commit `49cf6d7`, a warm release-build replay of all receipts produced these primary wall times. Each cell is one complete run, including scope loading and writing its receipt. The broad CPL box declines standard early transfer; the historical conditional box still took 30.509 s and returned unresolved. Each broad case met 10 s in this run with uncovered observations. Each at-claim case exceeded 1 s.
+
+| Literature case | Prior box (s) | At claim, study nuisances profiled (s) |
+|---|---:|---:|
+| Axion-like EDE | 1.942 | 1.137 |
+| ACT radiation | 2.427 | 1.240 |
+| ACT electron mass | 3.029 | 1.131 |
+| DESI CPL | 4.447 | 5.265 |
 
 ## 7. Study and publication gates
 
 - Run the baseline and each mechanism with the same primary and companion scopes. Keep reconstructed witnesses and paper-quoted estimates explicitly distinguished.
-- A calibrated baseline exclusion, omission controls and predictive-surplus controls are required before making a corpus-wide counter-constraint claim. The six-block primary now certifies the baseline conflict. Each proper pair of the three-observation core has a verified shared point in the original box.
+- A calibrated baseline exclusion, omission controls and predictive-surplus controls are required before making a corpus-wide counter-constraint claim. The primary with separate CMB, deuterium and helium blocks certifies the baseline conflict. Each proper pair of the three-observation core has a verified shared point in the original box.
 - Refit the source-ordered R22 FITS data, qualify shared calibration against the excised Pantheon+ sample, and bound the uniform residuals of the fast response functions before publishing Paper II.
 - Preregister the sample and double encoding. Report the fraction of certified conflicts caused by observations absent from the original analysis, with thresholds preregistered and calibrated by dimension. The working χ² cuts alone do not establish a five-sigma claim.
 - Develop deep-tier or external CLASS/CAMB checks only where named unsupported assumptions require them. Full spectra and credible-interval likelihoods remain open for appropriate mechanisms.

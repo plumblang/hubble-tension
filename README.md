@@ -2,7 +2,25 @@
 
 Each directory in `analyses/` represents one proposed mechanism. Its README identifies the source papers, equations, test point and limits. Its candidate predicts observables under stated assumptions. The [triage report](triage_report.md) links each verdict to the receipt. [Flat ΛCDM](baseline/README.md) is the reference control.
 
-The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **a11491a59ffa1529939fb43fa508157fd0a3969c**, with embedded standard-library lock SHA-256 **baa4ad5c674332395340d0f66578b56e4342fc62fd14e14ebf2871c6c3bd0703**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
+The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **49cf6d7610ea25627822d39f0c60e9c49a4d64c9**, with embedded standard-library lock SHA-256 **c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
+
+## Literature analyses
+
+| Mechanism | Point tested | Conflict outside the fitted data |
+|---|---|---|
+| [Axion-like early dark energy](analyses/early_dark_energy/README.md) | Jhaveri CMB + DESI DR2 BAO | Cooke D/H at backbone nuclear rates. Changing the rate response clears this conflict. |
+| [Extra radiation](analyses/extra_radiation/README.md) | ACT free-streaming, signed N_eff minimum | R22 and Pantheon+ require disjoint absolute magnitudes. |
+| [Electron mass at recombination](analyses/varying_electron_mass/README.md) | ACT varying-mass minimum | Cooke at fixed rates, R22 with Pantheon+, and the separate Dovekie shape test. |
+| [Late evolving dark energy](analyses/late_w0wa/README.md) | DESI full-CMB MAP and DES-Dovekie highest-posterior chain sample | Both primary points conflict on R22 plus retained Pantheon+. R22 is external to both fits. The Dovekie sample meets its companion's observational budgets. |
+| [Screened fifth force](analyses/screened_fifth_force/README.md) | Reconstructed stellar-response witness | Primary accommodation; see the diagnostic companions. |
+
+Each of the four literature cosmologies has a primary audit with its cosmological coordinates pinned and the unreported study nuisances free. The paper's mechanism range is also audited. Its acoustic-angle prior generally does not project to a rectangular H₀ box; each analysis specifies its projected or restricted domain. A contradiction at a published point applies only to that cosmology and the stated calibrations.
+
+## Shared conventions
+
+The candidate parameters use h = H₀/(100 km/s/Mpc), ωi = Ωi h² and ωbc = ωb + ωc. DESI DR2 Eqs. (1)–(6), (11)–(12) specify the ruler and dilation ratios, including the cube root in D_V; the locked axes select D_M, D_H or D_V row by row. The baseline's drag and decoupling seeds use Aizpuru Eqs. (A2), (A4) with convention offsets checked against CAMB. The radiation temperature is 2.7255 K. None of these epoch seeds has a box-wide error certificate for new recombination physics. [DESI, arXiv:2503.14738v3](https://arxiv.org/abs/2503.14738v3) · [DOI](https://doi.org/10.1103/tr6y-kpc6) · [Aizpuru et al., arXiv:2106.00428v1](https://arxiv.org/abs/2106.00428v1) · [DOI](https://doi.org/10.1103/PhysRevD.104.043521)
+
+The magnitude convention is m_B = M_B + 25 + 5 log₁₀(D_L/Mpc). The 5 mag coefficient in the H₀ projection follows the same distance-modulus relation. A zero indicator correction denotes standard local stellar physics, and zero propagation tilt assumes metric distances and photon conservation. The H0DN release additionally fixes q₀ = −0.55 and j₀ = 1. The candidates withhold this extraction premise without a transfer check. The R22 allowable interval in each analysis is its locked mean −19.252917112 mag ± 3√0.00083513407479 mag, from the variance in mag². The Pantheon+ intervals solve the one-dimensional GLS quadratic in that same M_B with its full 20-bin covariance and χ² budget 40. Scope thresholds, nuisance ranges and rounded quadrature nodes are study definitions. [Riess et al., arXiv:2112.04510v1, Eqs. 4–6 and Table 5](https://arxiv.org/abs/2112.04510v1) · [DOI](https://doi.org/10.3847/2041-8213/ac5c5b) · [R22 projection](scripts/project_r22.py) · [Pantheon+ projection](scripts/project_pantheon.py)
 
 ## Reproduce the audits
 
@@ -17,6 +35,12 @@ scripts/triage.py --check
 
 For one result, run `plumb audit baseline/candidate.plumb --theory baseline_lcdm --scope std.cosmology.hubble_backbone`. Add `--witness baseline/witness.json` to propose a common point. A failed point can still lead to a box search. Run `scripts/triage.py` to generate the receipts and indexes, or supply `--plumb /path/to/plumb` to choose an executable.
 
-The primary local block uses the R22 full-fit absolute-magnitude marginal. Flat ΛCDM cannot meet the early CMB, R22 magnitude and disjoint Pantheon+ shape budgets simultaneously. Each pair admits a point inside the original parameter ranges. The screened proposal accommodates the conflict by shifting the inferred ladder magnitude. The CPL box remains unresolved. See the [baseline omission controls](baseline/core_controls.plumb) and the [study protocol](ROADMAP.md).
+The primary local block uses the R22 full-fit absolute-magnitude marginal. Flat ΛCDM cannot meet the early CMB, R22 magnitude and disjoint Pantheon+ shape budgets simultaneously. Each pair admits a point inside the original parameter ranges. The screened proposal accommodates the conflict by shifting the inferred ladder magnitude. The conditional standard-early CPL box remains unresolved. The wider published CPL domain lacks uniform early CMB and BAO coverage. See the [baseline omission controls](baseline/core_controls.plumb) and the [study protocol](ROADMAP.md).
 
-Read each companion separately because some reuse primary observations. Dovekie profiles one common survey normalization. The H0DN flow intercept and the duality reduction retain their background assumptions. The growth reference contains velocity and shear responses that the two proposals would need to supply. The [open gaps](GAPS_FOR_PLUMB.md) identify outstanding calibration, numerical and publication requirements.
+Read each companion separately because some reuse primary observations. Dovekie profiles one common survey normalization. The H0DN flow intercept and the duality reduction retain their background assumptions. The growth reference contains velocity and shear responses that the background-only proposals would need to supply. The [open gaps](GAPS_FOR_PLUMB.md) identify outstanding calibration, numerical and publication requirements.
+
+Independent background checks use CAMB 1.6.5, CLASS commit `3ad9caf3f9425cc7d6e17298e82c5b7b61f7bee3` and CLASS_EDE commit `5a131c91d657dd9a7c6364cc45b038710f8d0d97`. Run the applicable backends with NumPy available.
+
+```sh
+OMP_NUM_THREADS=1 python scripts/literature_reference.py --camb --class-public /path/to/class_public/class --class-ede /path/to/class_ede/class
+```
