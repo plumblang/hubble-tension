@@ -2,41 +2,41 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "e8bc239e35ad4aa66c249e66646a102141a744941d78e227c71683ea20325550"
+      "7d2cf2fa5244ddd9bf1923ad602b1fdaeed6b7196f2c5ef4d55300336221d510"
     ],
-    "attempt_id": "attempt-216d6bd8fcb3f6a348d611fad281c08809fb64359ae94dd6e0b4ab93af49bceb",
-    "timestamp_utc": "unix:1796218483",
+    "attempt_id": "attempt-698e157d266075f49007686c4c7babfcdb0ced67d5fac3c34b94075f41236dcd",
+    "timestamp_utc": "unix:1796223697",
     "plumb_version": "0.0.1",
     "target": "baseline/candidate.plumb",
-    "std_lock_sha256": "57ef1abc6de34c804c4cbf44df94a9f63a417cf089142770a5878342aec96bf6",
-    "inputs_sha256": "9454acd11b95d70352445392a4591dd0e1c7179839b37a44d92d6ed2b77c04ea",
-    "ir_sha256": "ada73f7f53438b488f6e5cb1e5f501c1c467eca0c51784b05846a6e3f525593a",
-    "body_sha256": "8a5b45c58a8a119ec478f0f3ac8c6b87a963df789b0013f85f181c71247277df",
+    "std_lock_sha256": "baa4ad5c674332395340d0f66578b56e4342fc62fd14e14ebf2871c6c3bd0703",
+    "inputs_sha256": "20763a683e5e16e0d49169c6e0a84548441303e3a269bcad6ab65cbcc25840e6",
+    "ir_sha256": "67000fd949876729ad3b3569ef10f6451cfa7f93d8538b6b76cb77a898ea1bbc",
+    "body_sha256": "d8b34271d5f0703e126189d0342c222308fe841ceb057c9204af39a39d122406",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "unresolved",
-      "next_action": "supply_witness",
+      "status": "contradicted",
+      "next_action": "retire",
       "complexity": {
         "free_parameters": 0,
-        "numeric_literals": 0,
+        "numeric_literals": 3,
         "candidate_assumptions": 0,
         "dropped_assumptions": 0,
-        "price": 0
+        "price": 3
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "ada73f7f53438b488f6e5cb1e5f501c1c467eca0c51784b05846a6e3f525593a",
+    "ir_sha256": "67000fd949876729ad3b3569ef10f6451cfa7f93d8538b6b76cb77a898ea1bbc",
     "scope_id": "std.cosmology.hubble_backbone",
     "coverage": {
       "total_obligations": 7,
       "uncovered": 0,
       "counts": {
         "compared": 6,
-        "unresolved": 1
+        "conflict": 1
       },
       "first_blocked": null
     },
@@ -681,9 +681,10 @@
         "disposition": {
           "disposition": "evaluated",
           "outcome": {
-            "outcome": "unresolved",
-            "reason": "bound_too_loose",
-            "detail": "validated enclosures straddle a block budget after 64 boxes (search limit 64)"
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "the affine budget projections in [early_cmb_gaussian,mb_projection,pantheon_disjoint_sn] force pantheon_disjoint_sn above its budget"
           }
         },
         "assumptions": {
@@ -746,7 +747,7 @@
               "id": "calibration.sn_standardization",
               "kind": "calibration_and_instrument",
               "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
-              "introduced_by": "r22_projection"
+              "introduced_by": "mb_projection"
             },
             "ontology.cold_dark_matter": {
               "id": "ontology.cold_dark_matter",
@@ -801,12 +802,6 @@
               "kind": "regime_approximation",
               "statement": "First-order acoustic-angle response around the archived Planck PR3 centre. The residual across the parameter box is unbounded by the two reference checks.",
               "introduced_by": "backbone_lcdm_baseline.acoustic"
-            },
-            "regime.r22_kinematic_q0j0": {
-              "id": "regime.r22_kinematic_q0j0",
-              "kind": "regime_approximation",
-              "statement": "R22 fixed deceleration and jerk",
-              "introduced_by": "r22_projection"
             },
             "regime.radiation_matter_drag": {
               "id": "regime.radiation_matter_drag",
@@ -872,7 +867,7 @@
               "id": "stat.r22_gls_projection",
               "kind": "statistical_model",
               "statement": "Linear Gaussian projection of published R22 covariance",
-              "introduced_by": "r22_projection"
+              "introduced_by": "mb_projection"
             },
             "std.cosmology.hubble_backbone::age::box.M_B": {
               "id": "std.cosmology.hubble_backbone::age::box.M_B",
@@ -1087,7 +1082,7 @@
           }
         },
         "active_biases": [
-          "r22_projection.noise",
+          "mb_projection.noise",
           "pantheon_disjoint_sn.noise",
           "desi_dr2_bao.noise",
           "early_cmb_gaussian.noise",
@@ -1098,7 +1093,7 @@
           "valcin26.shared.valcin_stellar_scale"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "backbone_lcdm_baseline.sn.m_b_pantheon_plus,backbone_lcdm_baseline.sn.flow_magnitude,backbone_lcdm_baseline.sn.pantheon_disjoint_mb,backbone_lcdm_baseline.bao_ratios,backbone_lcdm_baseline.acoustic,backbone_lcdm_baseline.bbn.deuterium_ratio,yp_from_delta_neff(backbone_lcdm_baseline.particle.delta_neff),backbone_lcdm_baseline.cc.bc03_rate,backbone_lcdm_baseline.age.globular_cluster",
+        "bridge_id": "backbone_lcdm_baseline.sn.m_b_pantheon_plus,backbone_lcdm_baseline.sn.pantheon_disjoint_mb,backbone_lcdm_baseline.bao_ratios,backbone_lcdm_baseline.acoustic,backbone_lcdm_baseline.bbn.deuterium_ratio,yp_from_delta_neff(backbone_lcdm_baseline.particle.delta_neff),backbone_lcdm_baseline.cc.bc03_rate,backbone_lcdm_baseline.age.globular_cluster",
         "measures": {
           "at.M_B.hi": "-191/10",
           "at.M_B.lo": "-98/5",
@@ -1115,8 +1110,11 @@
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "68923454115151487921845882737410279/576460752303423488",
-          "chi2.lo": "0",
+          "conditional.chi2.lo": "1815926463244657679484162189764338669244125316480109332160255172371646910678402538599631446557536227/18322065128907653469483677063746739498550781193355349643929770474449641170221374730403840000000000",
+          "conditional.observed": "pantheon_disjoint_sn",
+          "conflict_core": "early_cmb_gaussian,mb_projection,pantheon_disjoint_sn",
+          "conflict_core.minimal": "unproved",
+          "conflict_cores.complete": "false",
           "joint.blocks": "std.cosmology.hubble_backbone::ladder,std.cosmology.hubble_backbone::sn_shape,std.cosmology.hubble_backbone::bao,std.cosmology.hubble_backbone::early,std.cosmology.hubble_backbone::clocks,std.cosmology.hubble_backbone::age"
         }
       },
@@ -1133,13 +1131,13 @@
           "outcome": {
             "outcome": "compared",
             "record": {
-              "metric": "chi2.hi",
-              "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization)",
-              "observation_sha256": "37da2dbbd6100e651c1e25dd812095c72876617541a6620afdf41a125717e68d",
-              "prediction_sha256": "bridge:backbone_lcdm_baseline.sn.m_b_pantheon_plus,backbone_lcdm_baseline.sn.flow_magnitude",
-              "covariance_sha256": "83e4b16c5bae6035b6ccccd76bf616f1c546319ad533c1208d6eedc691be6834",
-              "axis_sha256": "3a13a0aa7b9f1648cf2250095b25a900bbe2f5767f64499e1040cc5682f85bba",
-              "value": "12419984770062795762526808085765151109318727636431813/2220167184889603474711012279911790651000309678080000",
+              "metric": "chi2",
+              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
+              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
+              "prediction_sha256": "bridge:backbone_lcdm_baseline.sn.m_b_pantheon_plus",
+              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
+              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
+              "value": "0",
               "unit": "dimensionless"
             }
           }
@@ -1168,13 +1166,7 @@
               "id": "calibration.sn_standardization",
               "kind": "calibration_and_instrument",
               "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
-              "introduced_by": "r22_projection"
-            },
-            "regime.r22_kinematic_q0j0": {
-              "id": "regime.r22_kinematic_q0j0",
-              "kind": "regime_approximation",
-              "statement": "R22 fixed deceleration and jerk",
-              "introduced_by": "r22_projection"
+              "introduced_by": "mb_projection"
             },
             "stat.anchor_systematic_gaussian": {
               "id": "stat.anchor_systematic_gaussian",
@@ -1192,7 +1184,7 @@
               "id": "stat.r22_gls_projection",
               "kind": "statistical_model",
               "statement": "Linear Gaussian projection of published R22 covariance",
-              "introduced_by": "r22_projection"
+              "introduced_by": "mb_projection"
             },
             "std.cosmology.hubble_backbone::ladder::box.M_B": {
               "id": "std.cosmology.hubble_backbone::ladder::box.M_B",
@@ -1227,10 +1219,10 @@
           }
         },
         "active_biases": [
-          "r22_projection.noise"
+          "mb_projection.noise"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "backbone_lcdm_baseline.sn.m_b_pantheon_plus,backbone_lcdm_baseline.sn.flow_magnitude",
+        "bridge_id": "backbone_lcdm_baseline.sn.m_b_pantheon_plus",
         "measures": {
           "at.M_B.hi": "-191/10",
           "at.M_B.lo": "-98/5",
@@ -1247,11 +1239,11 @@
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "12419984770062795762526808085765151109318727636431813/2220167184889603474711012279911790651000309678080000",
-          "chi2_min.hi": "12419984770062795762526808085765151109318727636431813/2220167184889603474711012279911790651000309678080000",
+          "chi2": "0",
+          "chi2_min.hi": "0",
           "chi2_min.lo": "0",
           "param.M_B.hi": "-191/10",
-          "param.M_B.lo": "-98/5",
+          "param.M_B.lo": "-387/20",
           "param.M_B.unit": "mag",
           "param.b.hi": "117/5000",
           "param.b.lo": "107/5000",
@@ -1265,15 +1257,15 @@
           "param.little_h.hi": "4/5",
           "param.little_h.lo": "3/5",
           "param.little_h.unit": "Dimensionless",
-          "witness.M_B": "-1543/80",
+          "witness.M_B": "-2406614639/125000000",
           "witness.M_B.unit": "mag",
-          "witness.b": "433/20000",
+          "witness.b": "14/625",
           "witness.b.unit": "Dimensionless",
-          "witness.bc": "53/400",
+          "witness.bc": "7/50",
           "witness.bc.unit": "Dimensionless",
-          "witness.delay": "9/40",
+          "witness.delay": "3/10",
           "witness.delay.unit": "Gyr",
-          "witness.little_h": "29/40",
+          "witness.little_h": "7/10",
           "witness.little_h.unit": "Dimensionless"
         }
       },

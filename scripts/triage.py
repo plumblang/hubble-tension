@@ -43,6 +43,9 @@ def endpoint(value, round_integer):
 def chi2(finding):
     disposition = finding["disposition"]
     outcome = disposition.get("outcome", {})
+    measures = finding.get("measures", {})
+    if "conditional.chi2.lo" in measures:
+        return f"{measures['conditional.observed']} ≥ {endpoint(measures['conditional.chi2.lo'], floor)} (given the other core budgets)"
     if outcome.get("outcome") != "compared":
         return outcome.get("outcome", disposition["disposition"])
     record = outcome["record"]
@@ -67,14 +70,22 @@ def summarize(receipt, stored, name, scope, model):
         for finding in findings.values()
         if (core := finding.get("measures", {}).get("conflict_core"))
     })
+    summary = receipt["body"]["audit_summary"]
+    accommodation = summary.get("accommodation", {})
     return {
         "case": name,
         "theory": model,
         "scope": scope,
-        "status": receipt["body"]["audit_summary"]["status"],
-        "next_action": receipt["body"]["audit_summary"]["next_action"],
+        "status": summary["status"],
+        "next_action": summary["next_action"],
         "chi2": chi2(joint) if joint else "unavailable",
         "cores": cores,
+        "baseline_core": accommodation.get("conflict_core", []),
+        "witness_budget_upper": {
+            key.removesuffix(".chi2.hi"): endpoint(value, ceil)
+            for key, value in (joint or {}).get("measures", {}).items()
+            if key.endswith(".chi2.hi")
+        },
         "blocked_blocks": blocked,
         "receipt": str((stored / "receipt.json").relative_to(ROOT)),
         "body_sha256": receipt["envelope"]["body_sha256"],
@@ -147,12 +158,12 @@ def main():
 
 
 def write_index(report, check):
-    md = ["# Hubble proposal audits", "", "Companions reuse some primary observations. Read each column independently.", ""]
+    md = ["# Hubble proposal audits", "", "Each scope can choose its own witness. Some companions reuse primary observations, so read their verdicts separately.", ""]
     for title, entries in [("Reference control", {"baseline": report["baseline"]}), ("Proposals", report["analyses"])]:
-        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | χ² of evaluated observations | Blocked blocks | Conflict core |", "|---|---|---|---|---|---|"])
+        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Conflict core |", "|---|---|---|---|---|---|"])
         for idea, rows in entries.items():
             for row in rows:
-                core = ", ".join(row["cores"]) or "—"
+                core = ", ".join(row["cores"]) or ("baseline: " + ", ".join(row["baseline_core"]) if row["baseline_core"] else "—")
                 blocked = ", ".join(row["blocked_blocks"]) or "—"
                 md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['chi2']} | {blocked} | {core} |")
         md.append("")

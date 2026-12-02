@@ -1,17 +1,16 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-e7b1e27ead8abeed0bcc0bb724a31cb4ecc8dcf6bacd6420d77d74bf33940d13`
+- Attempt: `attempt-378d1dffc6c9907977f54c9cb1300d70c97a64012bd8882d0f2d5da74e9f8024`
 - Target: `baseline/candidate.plumb`
-- IR SHA-256: `c6bfdbc1d9f9a3ce5460001aa6dd77f4dfdb6fcf3ce475cd3de32be877a8d41f`
-- Inputs SHA-256: `98c27f943b3194e9aa37fb2201bab3f3cf2bb7b2d672ef049a228080a7fd01e3`
-- Body SHA-256: `7186d039ec2fe85aae9af582edd030a10e5e11eae5554b1b66e362b8169bcce6`
+- IR SHA-256: `1fe444649c172ca8c13bdd7d23fc690df2dc399c1930efc33285523e20140c29`
+- Inputs SHA-256: `2f5b4bb67ebf70d21cf4e3f1db1c6ce377ba5a045176100129361d5cde4ab56e`
+- Body SHA-256: `5db2c3ac7752ca63d0f11dd39b0e023f2f61395cfaaffd6f9522c80eec1ec1e2`
 
 ## Audit Summary
 
-- Status: `vacuous`
-- Next Action: `reduce_freedom`
+- Status: `not_contradicted`
+- Next Action: `hold_for_promotion`
 - Complexity: free_parameters=0, numeric_literals=0, dropped_assumptions=0, candidate_assumptions=0, price=0
-- Unused Parameters: M_B, b, delay
 
 ## Coverage
 

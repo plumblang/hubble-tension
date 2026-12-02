@@ -2,7 +2,7 @@
 
 Each directory in `analyses/` represents one proposed mechanism. Its README identifies the source papers, equations, test point and limits. Its candidate predicts observables under stated assumptions. The [triage report](triage_report.md) links each verdict to the receipt. [Flat ΛCDM](baseline/README.md) is the reference control.
 
-The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **8474c34d72935722e4d0811c7613d9867b0014d4**, with embedded standard-library lock SHA-256 **57ef1abc6de34c804c4cbf44df94a9f63a417cf089142770a5878342aec96bf6**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
+The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **a11491a59ffa1529939fb43fa508157fd0a3969c**, with embedded standard-library lock SHA-256 **baa4ad5c674332395340d0f66578b56e4342fc62fd14e14ebf2871c6c3bd0703**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
 
 ## Reproduce the audits
 
@@ -17,6 +17,6 @@ scripts/triage.py --check
 
 For one result, run `plumb audit baseline/candidate.plumb --theory baseline_lcdm --scope std.cosmology.hubble_backbone`. Add `--witness baseline/witness.json` to propose a common point. A failed point can still lead to a box search. Run `scripts/triage.py` to generate the receipts and indexes, or supply `--plumb /path/to/plumb` to choose an executable.
 
-The primary local block uses the correlated R22 magnitude and flow projection. Each companion has a separate audit because some observations recur across scopes. The baseline joint result and outstanding calibration, numerical and publication gates are described in the [study protocol](ROADMAP.md) and [open gaps](GAPS_FOR_PLUMB.md).
+The primary local block uses the R22 full-fit absolute-magnitude marginal. Flat ΛCDM cannot meet the early CMB, R22 magnitude and disjoint Pantheon+ shape budgets simultaneously. Each pair admits a point inside the original parameter ranges. The screened proposal accommodates the conflict by shifting the inferred ladder magnitude. The CPL box remains unresolved. See the [baseline omission controls](baseline/core_controls.plumb) and the [study protocol](ROADMAP.md).
 
-The Dovekie and H0DN companion totals include only the observations their candidates cover. All three encodings lack the Dovekie survey-split calibration and H0DN network-fit conditioning. The index lists those blocked blocks beside each χ². The separate growth control predicts both DESI growth and DES shear. Neither proposal supplies both responses.
+Read each companion separately because some reuse primary observations. Dovekie profiles one common survey normalization. The H0DN flow intercept and the duality reduction retain their background assumptions. The growth reference contains velocity and shear responses that the two proposals would need to supply. The [open gaps](GAPS_FOR_PLUMB.md) identify outstanding calibration, numerical and publication requirements.

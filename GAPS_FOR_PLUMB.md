@@ -1,30 +1,10 @@
-# Open Hubble verification gaps
+# Hubble verification gaps
 
-## Dense joint search across primary block budgets
+## Primary box certification
 
-Reproduce with the pinned build from the repository root.
+The primary now uses the R22 full-fit magnitude marginal. Plumb projects the affine early-CMB and R22 ellipsoids onto their parameter coordinates. Over the resulting box a rational dual inequality gives a lower bound on the correlated Pantheon+ χ². The [joint receipt](baseline/receipts/primary_box/receipt.json) records the three observations and the conditional lower bound. The [pairwise controls](baseline/core_controls.plumb) establish minimality by checking every one-observation omission. With the previous correlated R22 flow projection restored, both the two-observation comparison and the eight-observation joint comparison return the same proved minimal core of early CMB and R22. The correlated projection remains available separately.
 
-```sh
-plumb audit baseline/candidate.plumb --theory baseline_lcdm --scope std.cosmology.hubble_backbone
-```
-
-The six individual blocks can find different acceptable points. The global finding reports `BoundTooLoose` after 64 boxes. A complete box certificate would require a common witness or a lower-bound proof covering the full parameter domain. The dense validated path splits by absolute coordinate width and stops at 64 boxes. The exact path has a separate 4,096-node limit. Raising a limit alone gives no guarantee of either a certificate or the 10-second latency target. Implement dimensionless, constraint-informed branching or a verified conflict-core projection, then measure both successful and inconclusive cases.
-
-The local-factor design trial used `mb_projection` in place of `r22_projection` with every other block unchanged. The 20 Pantheon+ magnitudes use the same $M_B$ parameter and depend on $H_0$ through luminosity distance. A floating-point profile over the five stated boxes, profiling the symmetric Valcin bound separately, gave total χ² ≈88.80. An independent SN intercept diagnostic gave ≈57.78. Minimizing the largest per-observation budget fraction gave ≈1.554. These numerical fits indicate tension but supply no universal lower bound. The trial's dense joint audit was unresolved. The shipped fallback retains the full correlated R22 projection and its fixed cosmography. The separate early and ladder blocks still require a global certificate.
-
-The shipped R22 fallback has an independently certified two-observation core. Save this check in a separate temporary directory and run `plumb check local_early.plumb` using the same binary.
-
-```plumb
-import std.cosmology.hubble_backbone
-
-compare local_early: early_cmb_gaussian, r22_projection ~ backbone_lcdm_baseline
-  accept early_cmb_gaussian.chi2 <= 9
-  accept r22_projection.chi2 <= 9
-  expect conflict certified_enclosure
-  by consistency_graph
-```
-
-The exact evaluator reports both observations in a proved minimal core. Each has its own χ² budget of 9. No common point can therefore satisfy the six-block primary under the same assumptions. The primary audit itself reports unresolved and emits no core. A dense-scope implementation that reuses this type of certificate must preserve the per-observation budgets, data-dependence and shared-nuisance gates.
+The CPL primary remains unresolved. The 64-box dense search still has a finite work limit. It now splits relative to each declared width, tries common nonlinear points and can reuse small exact conflicts or an affine projection certificate. Inconclusive searches provide neither a passing point nor an exclusion. The exact pair search tries up to 12 eligible pairs. The coordinate projection requires a square invertible affine map on its active coordinates. Cross-observation noise covariance and shared-response columns need an explicit joint reduction before these shortcuts can use them. Other dense subsets can still return unresolved.
 
 ## Additional compiler needs
 
@@ -39,8 +19,8 @@ The exact evaluator reports both observations in a proved minimal core. Each has
 - Common-exposure photometry in the same-host contrast needs a source-supported cross-method covariance. The shared geometric zero point cancels algebraically.
 - Full early spectra, non-FLRW BAO transfer, and a velocity/lensing response for modified gravity require additional physics. Treat uncovered observations as open obligations.
 
-## Complexity price of numerical integration
+## Numerical integration and complexity
 
-Run `plumb audit analyses/late_w0wa/candidate.plumb --theory late_w0wa --scope std.cosmology.hubble_backbone`. The candidate imports the physical baseline and owns the CPL-specific GL8 implementation. The audit charges 190 numeric literals, including fixed quadrature nodes and weights, alongside two free parameters and two dropped assumptions. Its price is 194 against a limit of 12. Moving the same numerical implementation outside the trusted referee changes the complexity classification. This is a live limitation of interpreting literal count as fitted freedom. Any future treatment of fixed numerical algorithms must preserve detection of fitted constants disguised as helpers.
+The CPL GL8 weights and nodes live in the standard cosmology library. The candidate's own constants and physical freedoms still enter its price. As a control, moving the same two quadrature coefficients from a library function into a candidate function increases its charged literal count from zero to two. The primary CPL price fell from 194 to 8. The supplied point fails the compressed CMB cut, and certified shared feasibility over the wider CPL box remains open.
 
-At the supplied CPL point, `plumb parity analyses/late_w0wa/candidate.plumb --theory late_w0wa --scope std.cosmology.hubble_backbone --points analyses/late_w0wa/witness.json --json` reports early-block χ² ≈327.531. Fixed-point parity labels this multi-observation budget `unassessed` and excludes it from its joint total. By contrast, the primary box audit can satisfy the early block at a different point. The parity joint value describes only its listed blocks.
+The native CPL comoving-distance integral provides a pointwise reference. Substituting it for the late-distance surrogate in a full CPL box audit did not finish within a 75-second trial. At $(w_0,w_a)=(-0.9,-0.3)$, adaptive quadrature certifies the late-age GL8 difference below 0.001 Gyr for $H_0=67.4$ km/s/Mpc and $\Omega_m=0.315$. For the early distance at $z=1090$, $\omega_{bc}=0.142$, light density 0.00004 and vacuum density 0.31 in units of the $H_{100}$ critical density, the same comparison returns unresolved at 0.1 Mpc. A uniform acoustic-angle or GL8 error enclosure tight enough to propagate through these budgets is still missing. The receipts condition on the stated response and quadrature approximations.

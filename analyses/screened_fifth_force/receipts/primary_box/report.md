@@ -1,24 +1,24 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-4ab0f704f0a226ec3eb399bc16222b9939a9d7c63f1b3ebf6441aa7359c0d2bd`
+- Attempt: `attempt-2f3a184d7ae5d0c7c97ff0e8d8a88f50d83d80c18096f78f0ff22902c3f13cfb`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
-- IR SHA-256: `7b7dafc8b8fc2036e5c88ad1d8ede0a50f807cf9e91282419979a825fafe21ab`
-- Inputs SHA-256: `1e77e8f5aca1f54c8ceffe021c67d691fa9b5b68d38d2e2c80357489bafda26d`
-- Body SHA-256: `c12242170509b93abf2d680f792176492729c1c2da8bbe2b93b0a0c1f7519d9d`
+- IR SHA-256: `4dac9a4bce022a1123fbee70fc3123548062d16ea13d78284caff5f14326e34f`
+- Inputs SHA-256: `3e3df8cdd593e8f43edab017eb372b524a73f07eb271d67daa21e458dd0a3e6b`
+- Body SHA-256: `664d65e3a3974f5e262088d54db844635d0d22b23423e4f37219245b4f70d02f`
 
 ## Audit Summary
 
-- Status: `unresolved`
-- Next Action: `supply_witness`
+- Status: `accommodation`
+- Next Action: `reduce_freedom`
 - Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=3, price=7
+- Accommodation: x only fit conflict core [early_cmb_gaussian, mb_projection, pantheon_disjoint_sn] relabeling [calibration.lmc_deb_sb, calibration.ngc4258_maser_disk, calibration.shoes_2022_baseline, calibration.sn_standardization, stat.anchor_systematic_gaussian, stat.gaussian_geometric, stat.r22_gls_projection]
 
 ## Coverage
 
 | Class | Count |
 | --- | ---: |
 | total_obligations | 7 |
-| `compared` | 6 |
-| `unresolved` | 1 |
+| `compared` | 7 |
 
 ## Findings
 
@@ -26,6 +26,6 @@
   - std.cosmology.hubble_backbone::bao COMPARED(chi2.hi=32346764336771207539406928108090300069/1329227995784915872903807060280344576 dimensionless (~24.335001))  [assumptions=13, ontology=2]
   - std.cosmology.hubble_backbone::clocks COMPARED(chi2.hi=2256527180071238748721494321138408837088011/348449143727040986586495598010130648530944 dimensionless (~6.475915))  [assumptions=6, ontology=1]
   - std.cosmology.hubble_backbone::early COMPARED(chi2.hi=31829021313185018924447852023613393037095/12292700505018901992614407693472626638848 dimensionless (~2.589262))  [assumptions=19, ontology=2]
-  - std.cosmology.hubble_backbone::global_joint UNRESOLVED(BoundTooLoose): validated enclosures straddle a block budget after 64 boxes (search limit 64)  [assumptions=55, ontology=3]
-  - std.cosmology.hubble_backbone::ladder COMPARED(chi2.hi=43369030201468251590582923698718416261168702121611/9472713322195641492100319060956973444267987959808 dimensionless (~4.578311))  [assumptions=12, ontology=1]
-  - std.cosmology.hubble_backbone::sn_shape COMPARED(chi2=[8426370076063103/281474976710656, 8426370076064893/281474976710656] (~[29.93648, 29.93648]))  [assumptions=7, ontology=1]
+  - std.cosmology.hubble_backbone::global_joint COMPARED(chi2=[581552442437555446829/9223372036854775808, 288185597232331509/4503599627370496] (~[63.052042, 63.990057]))  [assumptions=53, ontology=3]
+  - std.cosmology.hubble_backbone::ladder COMPARED(chi2.hi=1957781775032722693069113322713595971099853515625/3552267495823365559537619647858865041600495484928 dimensionless (~0.551136))  [assumptions=10, ontology=1]
+  - std.cosmology.hubble_backbone::sn_shape COMPARED(chi2=[4472212103002195/140737488355328, 4472212103003095/140737488355328] (~[31.776978, 31.776978]))  [assumptions=7, ontology=1]

@@ -1,19 +1,17 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-d2ca8d3ae0a9d7c2083286d457a24be1aed46e3d6026a76936107c8b4b677339`
+- Attempt: `attempt-1d33ffc94bcc47616325bd9a78b5870b7a3e382a2ac688b2d98af9992e229ece`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `eff0393551760db7af12ae492b83e84577c89ac9cdaa010f4f00e74b7ec04a15`
-- Inputs SHA-256: `644e21143ec21c60ee529885a261db5b79878c625d5424a440c8451dd6fa0e1f`
-- Body SHA-256: `c905a8bfcaef6934520b161277c520710b2210f9f0b0b7dbe777f3c2b2e5031c`
+- IR SHA-256: `6ce72ec539221ac016459f12a00d696b435d8e646bc280653b0cec1a94b9dfdb`
+- Inputs SHA-256: `85859be35948f236821239e86bcc14adb3a9754aecfddccb1fbe12e793b22b30`
+- Body SHA-256: `026252bd2b38cd308cf2b2a748cc3c25b06cc60a7bee07a2e39509cc9187e536`
 
 ## Audit Summary
 
-- Status: `vacuous`
-- Next Action: `reduce_freedom`
-- Complexity: free_parameters=7, numeric_literals=190, dropped_assumptions=0, candidate_assumptions=11, price=197
-- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
-- Unused Parameters: M_B, delay
-- Unsatisfied Conditioning: stat.h0dn_gls
+- Status: `uncovered`
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=2, numeric_literals=5, dropped_assumptions=1, candidate_assumptions=13, price=8
+- Unsatisfied Conditioning: regime.h0dn_flow_cosmography
 
 ## Coverage
 
@@ -25,7 +23,7 @@
 
 ## Findings
 
-  - std.cosmology.hubble_companion_h0dn::bao_desi_dr2 COMPARED(chi2.hi=91026127510889762817767852536969270305/10633823966279326983230456482242756608 dimensionless (~8.560056))  [assumptions=15, ontology=2]
-  - std.cosmology.hubble_companion_h0dn::early_cmb COMPARED(chi2.hi=22024970042628598042547907457313155930838373331332871/2953062092302982086849875395520776403411991992991744 dimensionless (~7.45835))  [assumptions=15, ontology=2]
-  - std.cosmology.hubble_companion_h0dn::global_joint COMPARED(chi2.hi=341002446577866949360271437402625843559/10633823966279326983230456482242756608 dimensionless (~32.067716))  [assumptions=27, ontology=3]
-  - std.cosmology.hubble_companion_h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  [assumptions=7, ontology=1]
+  - std.cosmology.hubble_companion_h0dn::bao_desi_dr2 COMPARED(chi2.hi=51752622992287670721343158995475035127/5316911983139663491615228241121378304 dimensionless (~9.733587))  [assumptions=15, ontology=2]
+  - std.cosmology.hubble_companion_h0dn::early_cmb COMPARED(chi2.hi=7564676455301743657748209472813122777342909757179629/23624496738423856694799003164166211227295935943933952 dimensionless (~0.320205))  [assumptions=15, ontology=2]
+  - std.cosmology.hubble_companion_h0dn::global_joint COMPARED(chi2.hi=323787261824447969936938320600020637257/10633823966279326983230456482242756608 dimensionless (~30.448808))  [assumptions=27, ontology=3]
+  - std.cosmology.hubble_companion_h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=12, ontology=1]

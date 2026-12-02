@@ -1,26 +1,24 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-32ea041c45f09e8501fffaa21cad07810070e548c90a32a1e52daccbe4258acd`
+- Attempt: `attempt-c431c8491e187a189fce5918f4fcf9d6534b94f92228297dc8d999274a2cb4d9`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `b3301900f2d15b42a479d0ac2ef49b51a57fb3151c9766fe05b9262ee6a0a3c0`
-- Inputs SHA-256: `9251f84d679b0d0641481884bb8edf69fc8d77691bf84a354f4161969374464b`
-- Body SHA-256: `e65ef0fec4688a8081a09c2172dcae44fc1b9828df341353f6b94bcab62eb882`
+- IR SHA-256: `e3454a17de8fca508129e2f459de0b1c656a5daeaee41dac88552668c9d4bda5`
+- Inputs SHA-256: `7a962f0854b5c3e6631b767119ebc55ce83364d0b6856cd12ef77491f9a5c963`
+- Body SHA-256: `9d3a19b6082227dbb7693df4a5754f471902009d3f08894cfbff990dc1c5891b`
 
 ## Audit Summary
 
-- Status: `vacuous`
-- Next Action: `reduce_freedom`
-- Complexity: free_parameters=7, numeric_literals=190, dropped_assumptions=0, candidate_assumptions=1, price=197
-- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
-- Unused Parameters: M_B, b, bc, delay, little_h, w0, wa
+- Status: `not_contradicted`
+- Next Action: `hold_for_promotion`
+- Complexity: free_parameters=2, numeric_literals=5, dropped_assumptions=0, candidate_assumptions=1, price=7
 
 ## Coverage
 
 | Class | Count |
 | --- | ---: |
 | total_obligations | 1 |
-| `blocked` | 1 |
+| `compared` | 1 |
 
 ## Findings
 
-  - std.cosmology.hubble_companion_same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `late_w0wa` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=4, ontology=1]
+  - std.cosmology.hubble_companion_same_host::paired_hosts COMPARED(chi2=2565570031457820002108634191372193866/507058725992252991607672324038102065 dimensionless (~5.05971))  [assumptions=4, ontology=1]

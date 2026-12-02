@@ -1,50 +1,43 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-8e4e796d179d14ae2a2546764c143c06c088fbb38d6e508135d64e33b12d273b",
-    "timestamp_utc": "unix:1796219576",
+    "certificate_memo_hits": [
+      "5261f9f16261ca84a28eb1e9b3221c8ec034dfccb0cbe7b73608edced61a6dfe"
+    ],
+    "attempt_id": "attempt-b454ef010fa71abcb974b5a28e6f5a93730fd51364531f56479fb2a954ab90e3",
+    "timestamp_utc": "unix:1796223817",
     "plumb_version": "0.0.1",
     "target": "analyses/screened_fifth_force/candidate.plumb",
-    "std_lock_sha256": "57ef1abc6de34c804c4cbf44df94a9f63a417cf089142770a5878342aec96bf6",
-    "inputs_sha256": "729bdfc8165521b802946f873e0d3269301edebdcf834e54b094ec111ead53a7",
-    "ir_sha256": "fbd84bfb14162747ad2112bec461fcfbbb50e5200c9c4d40b07d012662d3c860",
-    "body_sha256": "2c991a0db9ae5e9a2864f294b561e6c9e006e9384f0f409503df733b0f9409fe",
+    "std_lock_sha256": "baa4ad5c674332395340d0f66578b56e4342fc62fd14e14ebf2871c6c3bd0703",
+    "inputs_sha256": "d3f79bb2a05d81fb47b565346c6b3637f689fb9989daf6788e0fadae60dcd8fe",
+    "ir_sha256": "2aba5002495d653f4d3d91f2d6ea129d980b64c8cf879536c6eea12b82782377",
+    "body_sha256": "bfba89284bb63b4d614b1298018390d9f7a668146f253ea765b3bd63a82bc4a2",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "vacuous",
-      "next_action": "reduce_freedom",
+      "status": "not_contradicted",
+      "next_action": "hold_for_promotion",
       "complexity": {
-        "free_parameters": 6,
+        "free_parameters": 2,
         "numeric_literals": 6,
-        "candidate_assumptions": 3,
+        "candidate_assumptions": 5,
         "dropped_assumptions": 0,
-        "price": 12
-      },
-      "exceeded_limits": [
-        "limit free_parameters <= 4"
-      ],
-      "unused_parameters": [
-        "delay"
-      ],
-      "unsatisfied_conditioning": [
-        "calibration.dovekie_split"
-      ]
+        "price": 8
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "fbd84bfb14162747ad2112bec461fcfbbb50e5200c9c4d40b07d012662d3c860",
+    "ir_sha256": "2aba5002495d653f4d3d91f2d6ea129d980b64c8cf879536c6eea12b82782377",
     "scope_id": "std.cosmology.hubble_companion_dovekie",
     "coverage": {
       "total_obligations": 4,
-      "uncovered": 1,
+      "uncovered": 0,
       "counts": {
-        "blocked": 1,
-        "compared": 3
+        "compared": 4
       },
-      "first_blocked": "std.cosmology.hubble_companion_dovekie::dovekie_sn"
+      "first_blocked": null
     },
     "findings": {
       "std.cosmology.hubble_companion_dovekie::bao_desi_dr2": {
@@ -137,19 +130,19 @@
               "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.0214, 0.0234]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.bc": {
               "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.little_h": {
               "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             }
           }
         },
@@ -191,16 +184,26 @@
       "std.cosmology.hubble_companion_dovekie::dovekie_sn": {
         "obligation_id": "std.cosmology.hubble_companion_dovekie::dovekie_sn",
         "execution": {
-          "state": "not_run"
+          "state": "completed"
         },
         "premise_admissibility": {
           "status": "unchecked"
         },
         "disposition": {
-          "disposition": "blocked",
-          "reason": "incompatible_conditioning",
-          "blocked_by": "calibration.dovekie_split",
-          "detail": "`dovekie_split_sn` is conditioned on `dovekie_22bin_compression` requiring `calibration.dovekie_split`, which the model does not grant"
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split)",
+              "observation_sha256": "ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7",
+              "prediction_sha256": "bridge:screened_fifth_force_dovekie.split",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b",
+              "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
+              "value": "[455014443281793/17592186044416, 7280231092510561/281474976710656]",
+              "unit": "1"
+            }
+          }
         },
         "assumptions": {
           "assumptions": {
@@ -208,7 +211,7 @@
               "id": "calibration.dovekie_split",
               "kind": "calibration_and_instrument",
               "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
-              "introduced_by": "dovekie_split_sn"
+              "introduced_by": "candidate screened_fifth_force_dovekie.split"
             },
             "ontology.cand.screened_fifth_force": {
               "id": "ontology.cand.screened_fifth_force",
@@ -216,18 +219,62 @@
               "statement": "Screened fifth force enhancing G by (1 + x) in unscreened SN Ia Cepheid hosts relative to NGC 4258",
               "introduced_by": "candidate screened_fifth_force"
             },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate screened_fifth_force_dovekie.split"
+            },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
               "introduced_by": "dovekie_split_sn"
+            },
+            "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.bc": {
+              "id": "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "screened_fifth_force_dovekie"
+            },
+            "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.des_offset": {
+              "id": "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.des_offset",
+              "kind": "mathematical_premise",
+              "statement": "des_offset in [-1 mag, 1 mag]",
+              "introduced_by": "screened_fifth_force_dovekie"
+            },
+            "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.little_h": {
+              "id": "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "screened_fifth_force_dovekie"
             }
           }
         },
         "active_biases": [
           "dovekie_split_sn.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "bridge_id": "screened_fifth_force_dovekie.split",
+        "measures": {
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.des_offset.hi": "1",
+          "at.des_offset.lo": "-1",
+          "at.des_offset.unit": "mag",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "chi2.hi": "7280231092510561/281474976710656",
+          "chi2.lo": "455014443281793/17592186044416",
+          "witness.bc": "33776696236060873/225179981368524800",
+          "witness.bc.unit": "Dimensionless",
+          "witness.des_offset": "-17665490618197/9007199254740992",
+          "witness.des_offset.unit": "mag",
+          "witness.little_h": "7901449434629539/11258999068426240",
+          "witness.little_h.unit": "Dimensionless"
+        }
       },
       "std.cosmology.hubble_companion_dovekie::global_joint": {
         "obligation_id": "std.cosmology.hubble_companion_dovekie::global_joint",
@@ -242,14 +289,14 @@
           "outcome": {
             "outcome": "compared",
             "record": {
-              "metric": "chi2.hi",
-              "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial);r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
-              "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8;e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
-              "prediction_sha256": "bridge:backbone_lcdm_baseline.bao_ratios,screened_fifth_force.sn.m_b_pantheon_plus",
-              "covariance_sha256": "13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685;77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
-              "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c;f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
-              "value": "35039180014096432356919435043926147537306951004785/1776133747911682779768809823929432520800247742464",
-              "unit": "dimensionless"
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial);r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
+              "observation_sha256": "ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7;fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8;e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
+              "prediction_sha256": "bridge:screened_fifth_force_dovekie.split,backbone_lcdm_baseline.bao_ratios,screened_fifth_force.sn.m_b_pantheon_plus",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b;13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685;77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
+              "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106;8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c;f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
+              "value": "[174492216940070448685/4611686018427387904, 348984433880201485403/9223372036854775808]",
+              "unit": "1"
             }
           }
         },
@@ -260,6 +307,12 @@
               "kind": "calibration_and_instrument",
               "statement": "CODATA 2022 recommended adjustment of fundamental physical constants.",
               "introduced_by": "backbone_lcdm_baseline.bao_ratios"
+            },
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "candidate screened_fifth_force_dovekie.split"
             },
             "calibration.lmc_deb_sb": {
               "id": "calibration.lmc_deb_sb",
@@ -307,7 +360,7 @@
               "id": "regime.gl8_quadrature",
               "kind": "regime_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "backbone_lcdm_baseline.bao_ratios"
+              "introduced_by": "candidate screened_fifth_force_dovekie.split"
             },
             "regime.radiation_matter_drag": {
               "id": "regime.radiation_matter_drag",
@@ -343,7 +396,7 @@
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
-              "introduced_by": "desi_dr2_bao"
+              "introduced_by": "dovekie_split_sn"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -361,70 +414,95 @@
               "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.0214, 0.0234]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.bc": {
               "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.little_h": {
               "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
+            },
+            "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.bc": {
+              "id": "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "screened_fifth_force_dovekie"
+            },
+            "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.des_offset": {
+              "id": "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.des_offset",
+              "kind": "mathematical_premise",
+              "statement": "des_offset in [-1 mag, 1 mag]",
+              "introduced_by": "screened_fifth_force_dovekie"
+            },
+            "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.little_h": {
+              "id": "std.cosmology.hubble_companion_dovekie::dovekie_sn::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::global_joint::box.M_B": {
               "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.M_B",
               "kind": "mathematical_premise",
               "statement": "M_B in [-19.6 mag, -19.1 mag]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::global_joint::box.b": {
               "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.0214, 0.0234]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::global_joint::box.bc": {
               "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
+            },
+            "std.cosmology.hubble_companion_dovekie::global_joint::box.des_offset": {
+              "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.des_offset",
+              "kind": "mathematical_premise",
+              "statement": "des_offset in [-1 mag, 1 mag]",
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::global_joint::box.little_h": {
               "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::global_joint::box.x": {
               "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.x",
               "kind": "mathematical_premise",
               "statement": "x in [0, 0.35]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::shoes_mb::box.M_B": {
               "id": "std.cosmology.hubble_companion_dovekie::shoes_mb::box.M_B",
               "kind": "mathematical_premise",
               "statement": "M_B in [-19.6 mag, -19.1 mag]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::shoes_mb::box.x": {
               "id": "std.cosmology.hubble_companion_dovekie::shoes_mb::box.x",
               "kind": "mathematical_premise",
               "statement": "x in [0, 0.35]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             }
           }
         },
         "active_biases": [
+          "dovekie_split_sn.noise",
           "desi_dr2_bao.noise",
           "mb_projection.noise"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "backbone_lcdm_baseline.bao_ratios,screened_fifth_force.sn.m_b_pantheon_plus",
+        "bridge_id": "screened_fifth_force_dovekie.split,backbone_lcdm_baseline.bao_ratios,screened_fifth_force.sn.m_b_pantheon_plus",
         "measures": {
           "at.M_B.hi": "-191/10",
           "at.M_B.lo": "-98/5",
@@ -435,44 +513,32 @@
           "at.bc.hi": "3/20",
           "at.bc.lo": "13/100",
           "at.bc.unit": "Dimensionless",
+          "at.des_offset.hi": "1",
+          "at.des_offset.lo": "-1",
+          "at.des_offset.unit": "mag",
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
           "at.x.hi": "7/20",
           "at.x.lo": "0",
           "at.x.unit": "Dimensionless",
-          "chi2.hi": "35039180014096432356919435043926147537306951004785/1776133747911682779768809823929432520800247742464",
-          "chi2_min.hi": "9398347412390071629332387468931295592041770126595/592044582637227593256269941309810840266749247488",
-          "chi2_min.lo": "0",
-          "desi_dr2_bao.chi2.hi": "274890405441169584717712277982418719415/21267647932558653966460912964485513216",
-          "joint.blocks": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2,std.cosmology.hubble_companion_dovekie::shoes_mb",
-          "mb_projection.chi2.hi": "377567049138141189563997449503096657025146484375/55504179622240086867775306997794766275007741952",
-          "param.M_B.hi": "-191/10",
-          "param.M_B.lo": "-98/5",
-          "param.M_B.unit": "mag",
-          "param.b.hi": "117/5000",
-          "param.b.lo": "107/5000",
-          "param.b.unit": "Dimensionless",
-          "param.bc.hi": "3/20",
-          "param.bc.lo": "13/100",
-          "param.bc.unit": "Dimensionless",
-          "param.little_h.hi": "4/5",
-          "param.little_h.lo": "3/5",
-          "param.little_h.unit": "Dimensionless",
-          "param.x.hi": "7/40",
-          "param.x.lo": "0",
-          "param.x.unit": "Dimensionless",
-          "q_dmap.hi": "9595480798030245579975111/604462909807314587353088",
-          "q_dmap.lo": "-32984461922541670099952933/1208925819614629174706176",
-          "witness.M_B": "-1563/80",
+          "chi2.hi": "348984433880201485403/9223372036854775808",
+          "chi2.lo": "174492216940070448685/4611686018427387904",
+          "desi_dr2_bao.chi2.hi": "14680615928433049332783927/1208925819614629174706176",
+          "dovekie_split_sn.chi2.hi": "885048055031095/35184372088832",
+          "joint.blocks": "std.cosmology.hubble_companion_dovekie::dovekie_sn,std.cosmology.hubble_companion_dovekie::bao_desi_dr2,std.cosmology.hubble_companion_dovekie::shoes_mb",
+          "mb_projection.chi2.hi": "325726087568514728670729/604462909807314587353088",
+          "witness.M_B": "-1765408044237055957/90071992547409920",
           "witness.M_B.unit": "mag",
-          "witness.b": "433/20000",
+          "witness.b": "526918146710169557/22517998136852480000",
           "witness.b.unit": "Dimensionless",
-          "witness.bc": "53/400",
+          "witness.bc": "13510678494424349/90071992547409920",
           "witness.bc.unit": "Dimensionless",
-          "witness.little_h": "27/40",
+          "witness.des_offset": "-54115790542253/4503599627370496",
+          "witness.des_offset.unit": "mag",
+          "witness.little_h": "1964364899013419/2814749767106560",
           "witness.little_h.unit": "Dimensionless",
-          "witness.x": "7/160",
+          "witness.x": "6211744140680659/90071992547409920",
           "witness.x.unit": "Dimensionless"
         }
       },
@@ -495,7 +561,7 @@
               "prediction_sha256": "bridge:screened_fifth_force.sn.m_b_pantheon_plus",
               "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
               "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
-              "value": "377567049138141189563997449503096657025146484375/55504179622240086867775306997794766275007741952",
+              "value": "1957781775032722693069113322713595971099853515625/3552267495823365559537619647858865041600495484928",
               "unit": "dimensionless"
             }
           }
@@ -554,13 +620,13 @@
               "id": "std.cosmology.hubble_companion_dovekie::shoes_mb::box.M_B",
               "kind": "mathematical_premise",
               "statement": "M_B in [-19.6 mag, -19.1 mag]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             },
             "std.cosmology.hubble_companion_dovekie::shoes_mb::box.x": {
               "id": "std.cosmology.hubble_companion_dovekie::shoes_mb::box.x",
               "kind": "mathematical_premise",
               "statement": "x in [0, 0.35]",
-              "introduced_by": "screened_fifth_force"
+              "introduced_by": "screened_fifth_force_dovekie"
             }
           }
         },
@@ -576,18 +642,18 @@
           "at.x.hi": "7/20",
           "at.x.lo": "0",
           "at.x.unit": "Dimensionless",
-          "chi2.hi": "377567049138141189563997449503096657025146484375/55504179622240086867775306997794766275007741952",
-          "chi2_min.hi": "218250324812262524880235239456951344317626953125/74005572829653449157033742663726355033343655936",
+          "chi2.hi": "1957781775032722693069113322713595971099853515625/3552267495823365559537619647858865041600495484928",
+          "chi2_min.hi": "1957781775032722693069113322713595971099853515625/3552267495823365559537619647858865041600495484928",
           "chi2_min.lo": "0",
-          "param.M_B.hi": "-3140159/163840",
+          "param.M_B.hi": "-392523/20480",
           "param.M_B.lo": "-98/5",
           "param.M_B.unit": "mag",
-          "param.x.hi": "12173/131072",
+          "param.x.hi": "35077502633505589765067/377789318629571617095680",
           "param.x.lo": "0",
           "param.x.unit": "Dimensionless",
-          "witness.M_B": "-1563/80",
+          "witness.M_B": "-98/5",
           "witness.M_B.unit": "mag",
-          "witness.x": "7/160",
+          "witness.x": "25426620491691572867/368934881474191032320",
           "witness.x.unit": "Dimensionless"
         }
       }

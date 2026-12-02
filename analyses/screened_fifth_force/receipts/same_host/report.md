@@ -1,18 +1,16 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-ebc7ff1299ac759a36472b4ccf2ce91ae37a1734196a87d41e056940ee7993f8`
+- Attempt: `attempt-e4a1508a0482fd16268d17618a46f051177248d4a3083634ece867a21843f8d9`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
-- IR SHA-256: `72cf103e1c56e4c1c78239ff41036ee86db3079a41178dfb5c0fb9f421c64f34`
-- Inputs SHA-256: `f57568f39db826574cea7e4824f2b8136d334df6890df8c0afa05ae32e2e7ebf`
-- Body SHA-256: `cfca73dd10c5b51ce45f6315be267eccc4941901b29d2f26d83115c9f1399e09`
+- IR SHA-256: `f9734ff3bc7cca0f00bba64c4cc9ca31382447870ce6e5d56be0fb7c92f743a2`
+- Inputs SHA-256: `9971d2cf8fa2d2ded97532a8487955eb04c125ec1350dcc9cd2296a0bed9e53a`
+- Body SHA-256: `bd5ecfee9a64963ec58fe7a84c1651cdbde13ca02b0168083f734c77f3f5f16f`
 
 ## Audit Summary
 
-- Status: `vacuous`
-- Next Action: `reduce_freedom`
-- Complexity: free_parameters=6, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=1, price=12
-- Limits Exceeded: limit free_parameters <= 4
-- Unused Parameters: M_B, b, bc, delay, little_h
+- Status: `not_contradicted`
+- Next Action: `hold_for_promotion`
+- Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=1, price=7
 
 ## Coverage
 

@@ -1,31 +1,27 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-f111d8d9cf2c26a7cd8524f3a5b3daa73a87ddedfaef34cf20be26f53e93a7e5`
+- Attempt: `attempt-632cdb25c9b4853bdbf6ccfe6407f7a2549f633ca33b156bd601eb24a7eeb84b`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `b8fb556544afcb0c8c301a8a0e077d30434e8d8efec29566e9a12d3201242178`
-- Inputs SHA-256: `62d4cb1b653fa26afb9c8ac04f4f8af9943896b15f4ad3a7b2c30ea73b99dd59`
-- Body SHA-256: `73a03c2fb732ff0ade4ea12982e40d1d033ccbbe3e094d0ee3c86eaa70063ce9`
+- IR SHA-256: `7ccaa953c18840b1734e8106dfdda4637dee5243211efe05dc1c4d70032d686e`
+- Inputs SHA-256: `f005dfc67eafe46f9612d73c744a41416b8b65d4e6c807be153e16c696b4f571`
+- Body SHA-256: `6a064f2c2f733ff7464087c6d99c48c9e2604c4cf0d9aa92b1763f8165f65046`
 
 ## Audit Summary
 
-- Status: `vacuous`
-- Next Action: `reduce_freedom`
-- Complexity: free_parameters=7, numeric_literals=190, dropped_assumptions=0, candidate_assumptions=9, price=197
-- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
-- Unused Parameters: delay
-- Unsatisfied Conditioning: calibration.dovekie_split
+- Status: `not_contradicted`
+- Next Action: `hold_for_promotion`
+- Complexity: free_parameters=3, numeric_literals=5, dropped_assumptions=0, candidate_assumptions=10, price=8
 
 ## Coverage
 
 | Class | Count |
 | --- | ---: |
 | total_obligations | 4 |
-| `blocked` | 1 |
-| `compared` | 3 |
+| `compared` | 4 |
 
 ## Findings
 
-  - std.cosmology.hubble_companion_dovekie::bao_desi_dr2 COMPARED(chi2.hi=91026127510889762817767852536969270305/10633823966279326983230456482242756608 dimensionless (~8.560056))  [assumptions=15, ontology=2]
-  - std.cosmology.hubble_companion_dovekie::dovekie_sn BLOCKED(IncompatibleConditioning): `dovekie_split_sn` is conditioned on `dovekie_22bin_compression` requiring `calibration.dovekie_split`, which the model does not grant  [assumptions=3, ontology=1]
-  - std.cosmology.hubble_companion_dovekie::global_joint COMPARED(chi2.hi=1756388593968286864010914760902304195832526089206349/185013932074133622892584356659315887583359139840000 dimensionless (~9.493277))  [assumptions=29, ontology=2]
+  - std.cosmology.hubble_companion_dovekie::bao_desi_dr2 COMPARED(chi2.hi=51752622992287670721343158995475035127/5316911983139663491615228241121378304 dimensionless (~9.733587))  [assumptions=15, ontology=2]
+  - std.cosmology.hubble_companion_dovekie::dovekie_sn COMPARED(chi2=[5969225782041013/281474976710656, 1492306445510659/70368744177664] (~[21.20695, 21.20695]))  [assumptions=9, ontology=1]
+  - std.cosmology.hubble_companion_dovekie::global_joint COMPARED(chi2=[831526871685811676367/18446744073709551616, 831526871685923415249/18446744073709551616] (~[45.077162, 45.077162]))  [assumptions=36, ontology=2]
   - std.cosmology.hubble_companion_dovekie::shoes_mb COMPARED(chi2=0 dimensionless)  [assumptions=9, ontology=1]
