@@ -91,6 +91,8 @@ def audit(binary, folder, temporary, check):
         cases.append(("primary_witness", PRIMARY, theory))
     for name in COMPANIONS:
         model = "baseline_growth" if control and name == "growth" else theory
+        if name == "dovekie":
+            model = f"{theory}_dovekie"
         cases.append((name, f"std.cosmology.hubble_companion_{name}", model))
     if check:
         expected = {name for name, _, _ in cases}

@@ -1,3 +1,4 @@
+import std.astronomy.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
 import std.astronomy.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection, regime.h0dn_flow_cosmography)
 import std.astronomy.same_host_indicators (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
 import std.cosmology.hubble_backbone
@@ -15,4 +16,14 @@ theory baseline_lcdm extends backbone_lcdm_baseline {
 }
 
 theory baseline_growth extends backbone_lcdm_growth {
+}
+
+-- The DES release subtracts a common nominal M0. Profile its additive
+-- normalization independently of the R22 absolute-magnitude marginal.
+theory baseline_lcdm_dovekie extends baseline_lcdm {
+  des_offset in [-1, 1] mag
+  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+    sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
 }

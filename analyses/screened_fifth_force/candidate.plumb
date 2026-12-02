@@ -1,3 +1,4 @@
+import std.astronomy.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
 import std.cosmology.hubble_backbone
 import std.astronomy.same_host_indicators (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
 import std.cosmology.distance_duality (propagation.tilt)
@@ -25,4 +26,14 @@ theory screened_fifth_force extends backbone_lcdm_baseline {
   predict local_ladder.ceph_host_true_minus_gr = ff_cepheid_mu_shift(x)
   predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
   predict local_ladder.trgb_host_minus_n4258_correction = ff_trgb_contrast(x)
+}
+
+-- The DES release subtracts a common nominal M0. Profile its additive
+-- normalization independently of the R22 absolute-magnitude marginal.
+theory screened_fifth_force_dovekie extends screened_fifth_force {
+  des_offset in [-1, 1] mag
+  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+    sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
 }
