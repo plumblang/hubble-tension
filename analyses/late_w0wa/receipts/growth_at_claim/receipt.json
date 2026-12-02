@@ -1,0 +1,137 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-d522fa883066ba47a02aa724f63235338182137e52120d11911e656960c76c80",
+    "timestamp_utc": "unix:1796226992",
+    "plumb_version": "0.0.1",
+    "target": "analyses/late_w0wa/candidate.plumb",
+    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
+    "inputs_sha256": "fde69401d75d0d4676b21c0161842c9038b671377a287a7faccae13e4b64b269",
+    "ir_sha256": "be101210f0ecbc8a3e3edc8deb2c8f0616f3f2904c29911f8a751911fd30bc1e",
+    "body_sha256": "7c8bfb43dc98be1f1fc9f154ede35e137e44eb6e8fb54a56b8449a9b9e8fd163",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 13,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 3,
+        "price": 16
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.s8_reduction",
+        "regime.velocity_index"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "be101210f0ecbc8a3e3edc8deb2c8f0616f3f2904c29911f8a751911fd30bc1e",
+    "scope_id": "std.cosmology.hubble_companion_growth",
+    "coverage": {
+      "total_obligations": 2,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 2
+      },
+      "first_blocked": "std.cosmology.hubble_companion_growth::growth_desi"
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_growth::growth_desi": {
+        "obligation_id": "std.cosmology.hubble_companion_growth::growth_desi",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.velocity_index",
+          "detail": "`desi_lrg2_shape` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_lrg2_shape"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_lrg2_shape"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_lrg2_shape.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "std.cosmology.hubble_companion_growth::shear_s8": {
+        "obligation_id": "std.cosmology.hubble_companion_growth::shear_s8",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.s8_reduction",
+          "detail": "`des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y6_s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_y6_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "consistency_graph"
+      }
+    }
+  }
+}

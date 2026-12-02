@@ -1,0 +1,102 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-0bdeb0f88c01ccc07ddb32e49b6bcf926aecc57e3e49b792e4d0c3d996208346",
+    "timestamp_utc": "unix:1796227001",
+    "plumb_version": "0.0.1",
+    "target": "analyses/late_w0wa/candidate.plumb",
+    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
+    "inputs_sha256": "f0fee1e2e5347c9e53c3061442fdc2f8ab4201e2c005ca2ea7c461f41b7e5753",
+    "ir_sha256": "78c5578fce1c68f3cc364c000c6857bbb04a898c45c64404c82a02ed2d3136be",
+    "body_sha256": "d7393456326c59af6e63e0748c52be4d3204f9e9487256b78dbd204cd771bef0",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 13,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 13
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.flat_lcdm_background"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "78c5578fce1c68f3cc364c000c6857bbb04a898c45c64404c82a02ed2d3136be",
+    "scope_id": "std.cosmology.hubble_companion_duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.hubble_companion_duality::duality_tilt"
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_duality::duality_tilt": {
+        "obligation_id": "std.cosmology.hubble_companion_duality::duality_tilt",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.flat_lcdm_background",
+          "detail": "`artola_dovekie_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_dovekie_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_dovekie_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_dovekie_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.propagation.tilt"
+      }
+    }
+  }
+}

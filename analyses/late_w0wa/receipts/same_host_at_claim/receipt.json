@@ -1,0 +1,113 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-e42bef5631f19f999420b94fe4249666dc18b7e95ab53cc4f8dc724bc96e29b4",
+    "timestamp_utc": "unix:1796227000",
+    "plumb_version": "0.0.1",
+    "target": "analyses/late_w0wa/candidate.plumb",
+    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
+    "inputs_sha256": "a0805d4082851981d70ef294e116ac6f5da37f4d6397470cc4c62a0d8610be3c",
+    "ir_sha256": "504d520a7baa38e6604cf07a2e91ea532071abf6e11d884233a16c83d8242057",
+    "body_sha256": "baeb8d8a92325a7c82633ffdec31bf2622d1f4083158a055e9d8d208b898b2fa",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "vacuous",
+      "next_action": "reduce_freedom",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 13,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 13
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "504d520a7baa38e6604cf07a2e91ea532071abf6e11d884233a16c83d8242057",
+    "scope_id": "std.cosmology.hubble_companion_same_host",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_same_host::paired_hosts": {
+        "obligation_id": "std.cosmology.hubble_companion_same_host::paired_hosts",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "r24_hst_pl_fit(calibration.n4258_only);f25_jwst_tip_fit(calibration.n4258_only);matched_host_reduction(calibration.n4258_only,regime.paired_stellar_reduction)",
+              "observation_sha256": "inline:matched_delta",
+              "prediction_sha256": "bridge:n4258_stellar_contrast(late_w0wa.local_ladder.ceph_host_true_minus_gr,late_w0wa.local_ladder.ceph_n4258_true_minus_gr,late_w0wa.local_ladder.trgb_host_minus_n4258_correction)",
+              "covariance_sha256": "derived:matched_delta",
+              "axis_sha256": "98f5d098a8d1df1e5eced1dcc2e3e9bca3c9a17f984aceb037194cc012ca4d8e",
+              "value": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.n4258_only": {
+              "id": "calibration.n4258_only",
+              "kind": "calibration_and_instrument",
+              "statement": "",
+              "introduced_by": "ngc4258_geom"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "regime.paired_stellar_reduction": {
+              "id": "regime.paired_stellar_reduction",
+              "kind": "regime_approximation",
+              "statement": "",
+              "introduced_by": "matched_delta"
+            },
+            "stat.host_moduli_gaussian": {
+              "id": "stat.host_moduli_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
+              "introduced_by": "ceph_4258"
+            }
+          }
+        },
+        "active_biases": [
+          "ceph_4258.shared.ngc4258_geom",
+          "ceph_4258.shared.n4258_ceph_intercept",
+          "ceph_4258.noise",
+          "trgb_4258.shared.ngc4258_geom",
+          "trgb_4258.shared.n4258_trgb_tip",
+          "trgb_4258.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "n4258_stellar_contrast(late_w0wa.local_ladder.ceph_host_true_minus_gr,late_w0wa.local_ladder.ceph_n4258_true_minus_gr,late_w0wa.local_ladder.trgb_host_minus_n4258_correction)",
+        "measures": {
+          "chi2": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+          "chi2_min.hi": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+          "chi2_min.lo": "2565570031457820002108634191372193866/507058725992252991607672324038102065"
+        }
+      }
+    }
+  }
+}
