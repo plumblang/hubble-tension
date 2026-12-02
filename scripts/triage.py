@@ -12,6 +12,9 @@ import tempfile
 import time
 from pathlib import Path
 
+from fit_lineage import FITS, classify, conflict_sets, point_fit
+
+
 ROOT = Path(__file__).resolve().parents[1]
 PRIMARY = "std.cosmology.expansion"
 COMPANIONS = {
@@ -101,7 +104,7 @@ def summarize(receipt, stored, name, scope, model):
     }
 
 
-def audit(binary, folder, temporary, check):
+def audit(binary, folder, temporary, check, reference_cores):
     control = folder.name == "baseline"
     theory = "baseline_lcdm" if control else folder.name
     target = folder.relative_to(ROOT) / "candidate.plumb"
@@ -170,6 +173,12 @@ def audit(binary, folder, temporary, check):
             for filename in ("receipt.json", "report.md"):
                 shutil.copyfile(out / filename, stored / filename)
         row = summarize(receipt, stored, name, scope, model)
+        if control and name == "primary_box" and row["status"] == "contradicted":
+            reference_cores.extend(conflict_sets(body["findings"]).values())
+        fit = point_fit(folder.name, name)
+        row["fit_source"] = FITS[fit][0] if fit else None
+        row["fit_id"] = fit
+        row["conflict_lineage"] = classify(body["findings"], row["status"], fit, reference_cores)
         rows.append(row)
         print(f"{target.parent} {name}: {row['status']} ({seconds:.3f} s)", flush=True)
     return rows
@@ -187,21 +196,30 @@ def main():
     analyses = sorted(p for p in (ROOT / "analyses").glob("*") if p.is_dir())
     with tempfile.TemporaryDirectory() as workspace:
         tmp = Path(workspace)
-        report = {"baseline": audit(binary, ROOT / "baseline", tmp, args.check),
-                  "analyses": {p.name: audit(binary, p, tmp, args.check) for p in analyses}}
+        reference_cores = []
+        report = {"baseline": audit(binary, ROOT / "baseline", tmp, args.check, reference_cores),
+                  "analyses": {p.name: audit(binary, p, tmp, args.check, reference_cores) for p in analyses}}
     write_index(report, args.check)
 
 
 def write_index(report, check):
-    md = ["# Hubble proposal audits", "", "Each scope can choose its own witness. Some companions reuse primary observations, so read their verdicts separately.", ""]
+    md = ["# Hubble proposal audits", "", "Each scope can choose its own witness. Some companions reuse primary observations, so read their verdicts separately.", "",
+          "For each certified conflict, the last column compares its observations with the primary control’s certified conflict subsets and the fitted paper data. Outside-fit means the identified observations were absent from that fit. Shared calibration and unregistered covariance can still couple distinct datasets.", ""]
     for title, entries in [("Reference control", {"baseline": report["baseline"]}), ("Proposals", report["analyses"])]:
-        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Conflicting blocks | Conflict core |", "|---|---|---|---|---|---|---|"])
+        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Conflicting blocks | Conflict core | Conflict lineage |", "|---|---|---|---|---|---|---|---|"])
         for idea, rows in entries.items():
             for row in rows:
                 core = ", ".join(row["cores"]) or ("baseline: " + ", ".join(row["baseline_core"]) if row["baseline_core"] else "—")
                 blocked = ", ".join(row["blocked_blocks"]) or "—"
                 conflicts = ", ".join(row["conflicting_blocks"]) or "—"
-                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['chi2']} | {blocked} | {conflicts} | {core} |")
+                labels = []
+                for conflict in row["conflict_lineage"]:
+                    label = conflict["control_relation"].replace("_", " ")
+                    if row["fit_id"]:
+                        label += ", " + conflict["fit_relation"].replace("_", " ")
+                    labels.append(label)
+                lineage = " / ".join(labels) or ("unlocalized" if row["status"] == "contradicted" else "—")
+                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['chi2']} | {blocked} | {conflicts} | {core} | {lineage} |")
         md.append("")
     for name, content in [("triage_report.json", json.dumps(report, indent=2) + "\n"), ("triage_report.md", "\n".join(md))]:
         path = ROOT / name
