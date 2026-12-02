@@ -1,0 +1,31 @@
+import std.astronomy.supernovae.pantheon_plus
+import std.cosmology.lcdm
+
+-- Roy Choudhury (2607.24443v2), Table 1 magnitude-only H0 and replayed M_B.
+-- Omega_m = 0.3 is the Pantheon+ compression reference. All rows and
+-- STAT+SYS weights are held fixed when the host reassignment changes means.
+theory hoyt_ladder_control {
+  def H0: km/s/Mpc = 73.264 km/s/Mpc
+  def M_B: mag = -19.250644038628 mag
+  def dl(z): Mpc = c / H0 * (1 + z) * gl8_flat_chi(z, 0.3)
+  predict sn.m_b_pantheon_plus = M_B
+    assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization
+  predict sn.pantheon_disjoint_mb(z) = obs_mu(dl(z), M_B)
+    assuming regime.gl8_quadrature, calibration.pantheon_hoyt_lowz, stat.pantheon_hoyt_mean_only
+}
+
+compare hoyt_calibration_at_point: pantheon_plus_calibrator_mb ~ hoyt_ladder_control
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare hoyt_shape_at_point: pantheon_plus_hoyt_disjoint_sn ~ hoyt_ladder_control
+  accept chi2 <= 40
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare hoyt_joint_at_point: pantheon_plus_calibrator_mb, pantheon_plus_hoyt_disjoint_sn ~ hoyt_ladder_control
+  accept pantheon_plus_calibrator_mb.chi2 <= 9
+  accept pantheon_plus_hoyt_disjoint_sn.chi2 <= 40
+  expect conflict certified_enclosure
+  by consistency_graph
