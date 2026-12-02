@@ -1,0 +1,97 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-51051bd52b58ca4f4e865c1240382be5aa5c7cd8dd02808c0af0ce83d42cbba8",
+    "timestamp_utc": "unix:1796217992",
+    "plumb_version": "0.0.1",
+    "target": "baseline/candidate.plumb",
+    "std_lock_sha256": "57ef1abc6de34c804c4cbf44df94a9f63a417cf089142770a5878342aec96bf6",
+    "inputs_sha256": "4dbc544525028bf9ce6f4ce5fcb17a9c0991d74b433ae085b6b36cf78375718b",
+    "ir_sha256": "9a48f95cc9cd8b11e2966e08c3d7f522203a7f89aed80753e682539f7d7bea1a",
+    "body_sha256": "81ee2e7444f2faa357aff0b5ae79f9202c51a2cea3fe5baac854f8fd41b2609d",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "vacuous",
+      "next_action": "reduce_freedom",
+      "complexity": {
+        "free_parameters": 5,
+        "numeric_literals": 0,
+        "candidate_assumptions": 0,
+        "dropped_assumptions": 0,
+        "price": 5
+      },
+      "exceeded_limits": [
+        "limit free_parameters <= 4"
+      ],
+      "unused_parameters": [
+        "M_B",
+        "b",
+        "bc",
+        "delay",
+        "little_h"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "9a48f95cc9cd8b11e2966e08c3d7f522203a7f89aed80753e682539f7d7bea1a",
+    "scope_id": "std.cosmology.hubble_companion_same_host",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.hubble_companion_same_host::paired_hosts"
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_same_host::paired_hosts": {
+        "obligation_id": "std.cosmology.hubble_companion_same_host::paired_hosts",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "missing_bridge",
+          "detail": "no prediction maps theory `baseline_lcdm` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.n4258_only": {
+              "id": "calibration.n4258_only",
+              "kind": "calibration_and_instrument",
+              "statement": "",
+              "introduced_by": "ngc4258_geom"
+            },
+            "regime.paired_stellar_reduction": {
+              "id": "regime.paired_stellar_reduction",
+              "kind": "regime_approximation",
+              "statement": "",
+              "introduced_by": "matched_delta"
+            },
+            "stat.host_moduli_gaussian": {
+              "id": "stat.host_moduli_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
+              "introduced_by": "ceph_4258"
+            }
+          }
+        },
+        "active_biases": [
+          "ceph_4258.shared.ngc4258_geom",
+          "ceph_4258.shared.n4258_ceph_intercept",
+          "ceph_4258.noise",
+          "trgb_4258.shared.ngc4258_geom",
+          "trgb_4258.shared.n4258_trgb_tip",
+          "trgb_4258.noise"
+        ],
+        "checker_id": "consistency_graph"
+      }
+    }
+  }
+}

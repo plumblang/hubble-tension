@@ -1,0 +1,11 @@
+import std.cosmology.hubble_backbone
+import std.cosmology.hubble_companions (backbone_lcdm_growth)
+import std.cosmology.distance_duality (propagation.tilt)
+
+theory baseline_lcdm extends backbone_lcdm_baseline {
+  predict propagation.tilt = 0
+    assuming regime.flat_lcdm_background, ontology.cold_dark_matter, regime.template_near_fiducial
+}
+
+theory baseline_growth extends backbone_lcdm_growth {
+}

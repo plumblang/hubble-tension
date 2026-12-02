@@ -1,0 +1,114 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-4b287e06726eadf80d3d54974a4d2770c1c7684c1c466d7ff724241b8868d59a",
+    "timestamp_utc": "unix:1796217992",
+    "plumb_version": "0.0.1",
+    "target": "baseline/candidate.plumb",
+    "std_lock_sha256": "57ef1abc6de34c804c4cbf44df94a9f63a417cf089142770a5878342aec96bf6",
+    "inputs_sha256": "54de53ea68f490e7a8440251ecd264bb72738253f28a0413fbbe2593db2fa6e3",
+    "ir_sha256": "0f9b6ee270ab7509dd0f93c8576d6ac56c1dd86b9bc2ddce486b520acb31295b",
+    "body_sha256": "cc7d464b3da9afe48f935996771c71a00689e980c8e0b4bde12e88cf23205438",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "vacuous",
+      "next_action": "reduce_freedom",
+      "complexity": {
+        "free_parameters": 5,
+        "numeric_literals": 0,
+        "candidate_assumptions": 3,
+        "dropped_assumptions": 0,
+        "price": 5
+      },
+      "exceeded_limits": [
+        "limit free_parameters <= 4"
+      ],
+      "unused_parameters": [
+        "M_B",
+        "b",
+        "bc",
+        "delay",
+        "little_h"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "0f9b6ee270ab7509dd0f93c8576d6ac56c1dd86b9bc2ddce486b520acb31295b",
+    "scope_id": "std.cosmology.hubble_companion_duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_duality::duality_tilt": {
+        "obligation_id": "std.cosmology.hubble_companion_duality::duality_tilt",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "flat_duality_fit(regime.flat_lcdm_background)",
+              "observation_sha256": "inline:artola_dovekie_tilt",
+              "prediction_sha256": "bridge:baseline_lcdm.propagation.tilt",
+              "axis_sha256": "",
+              "value": "841/225",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate baseline_lcdm.propagation.tilt"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "candidate baseline_lcdm.propagation.tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate baseline_lcdm.propagation.tilt"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_dovekie_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_dovekie_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "baseline_lcdm.propagation.tilt",
+        "measures": {
+          "chi2": "841/225",
+          "chi2_min.hi": "841/225",
+          "chi2_min.lo": "841/225"
+        }
+      }
+    }
+  }
+}

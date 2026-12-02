@@ -1,0 +1,5 @@
+# Flat ΛCDM reference control
+
+The standard library supplies the flat background, standard early-sector response and observation model. The control adds transparent metric propagation for the duality companion. The growth companion uses the same background with the reference growth index and a free fluctuation amplitude. Growth amplitude enters only this companion. The primary witness is a reconstructed inverse-ladder control point. All fitted coordinates, including the stellar formation delay, are supplied in the witness file. This control is excluded from the literature sample.
+
+The full primary audit reports `unresolved` for both modes. An independent check on the same parameter box proves that the compressed early CMB and correlated R22 factor cannot both satisfy their individual χ² budgets of 9. This implication applies to the full scope under its declared model assumptions. The [minimal reproduction](../GAPS_FOR_PLUMB.md) distinguishes that certificate from the status recorded by the global audit.

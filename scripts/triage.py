@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Audit each idea on the same primary and companion scopes and replay its receipts."""
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PRIMARY = "std.cosmology.hubble_backbone"
+COMPANIONS = ("growth", "dovekie", "h0dn", "same_host", "duality")
+
+
+def read_json(path):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate JSON key {key} in {path}")
+            result[key] = value
+        return result
+    return json.loads(path.read_text(), object_pairs_hook=unique)
+
+
+def stable(receipt):
+    envelope = dict(receipt["envelope"])
+    envelope.pop("timestamp_utc")
+    envelope.pop("certificate_memo_hits", None)
+    return {"envelope": envelope, "body": receipt["body"]}
+
+
+def audit(binary, folder, temporary, check):
+    control = folder.name == "baseline"
+    theory = "baseline_lcdm" if control else folder.name
+    target = folder.relative_to(ROOT) / "candidate.plumb"
+    witness = target.with_name("witness.json")
+    cases = [("primary_box", PRIMARY, theory)]
+    if (ROOT / witness).exists():
+        cases.append(("primary_witness", PRIMARY, theory))
+    for name in COMPANIONS:
+        model = "baseline_growth" if control and name == "growth" else theory
+        cases.append((name, f"std.cosmology.hubble_companion_{name}", model))
+    if check:
+        expected = {name for name, _, _ in cases}
+        actual = {p.name for p in (folder / "receipts").iterdir()}
+        if expected != actual:
+            raise ValueError(f"{target}: receipt folders differ: {expected ^ actual}")
+    rows = []
+    for name, scope, model in cases:
+        out = temporary / target.parent / name
+        out.parent.mkdir(parents=True, exist_ok=True)
+        command = [binary, "audit", str(target), "--theory", model, "--scope", scope, "--out", str(out)]
+        if name == "primary_witness":
+            command.extend(["--witness", str(witness)])
+        start = time.monotonic()
+        subprocess.run(command, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        seconds = time.monotonic() - start
+        receipt = read_json(out / "receipt.json")
+        body = receipt["body"]
+        if receipt["envelope"]["execution"]["state"] != "completed" or body["scope_id"] != scope:
+            raise ValueError(f"incomplete or mismatched audit: {target} {name}")
+        stored = folder / "receipts" / name
+        if check:
+            if stable(receipt) != stable(read_json(stored / "receipt.json")):
+                raise ValueError(f"receipt mismatch: {stored}")
+            if (stored / "report.md").read_bytes() != (out / "report.md").read_bytes():
+                raise ValueError(f"report mismatch: {stored}")
+        else:
+            stored.mkdir(parents=True, exist_ok=True)
+            for filename in ("receipt.json", "report.md"):
+                shutil.copyfile(out / filename, stored / filename)
+        row = {"case": name, "theory": model, "scope": scope,
+               "status": body["audit_summary"]["status"], "next_action": body["audit_summary"]["next_action"],
+               "receipt": str((stored / "receipt.json").relative_to(ROOT)),
+               "body_sha256": receipt["envelope"]["body_sha256"]}
+        rows.append(row)
+        print(f"{target.parent} {name}: {row['status']} ({seconds:.3f} s)", flush=True)
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plumb", default="plumb")
+    parser.add_argument("--check", action="store_true", help="replay every receipt and compare the generated index")
+    args = parser.parse_args()
+    command = shutil.which(args.plumb)
+    if command is None:
+        parser.error(f"Plumb executable not found: {args.plumb}")
+    binary = str(Path(command).resolve())
+    analyses = sorted(p for p in (ROOT / "analyses").glob("*") if p.is_dir())
+    with tempfile.TemporaryDirectory() as workspace:
+        tmp = Path(workspace)
+        report = {"baseline": audit(binary, ROOT / "baseline", tmp, args.check),
+                  "analyses": {p.name: audit(binary, p, tmp, args.check) for p in analyses}}
+    md = ["# Hubble proposal audits", "", "Companions reuse some primary observations. Read each column independently.", ""]
+    for title, entries in [("Reference control", {"baseline": report["baseline"]}), ("Proposals", report["analyses"])]:
+        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | Next action |", "|---|---|---|---|"])
+        for idea, rows in entries.items():
+            for row in rows:
+                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['next_action']} |")
+        md.append("")
+    for name, content in [("triage_report.json", json.dumps(report, indent=2) + "\n"), ("triage_report.md", "\n".join(md))]:
+        path = ROOT / name
+        if args.check:
+            if path.read_text() != content:
+                raise ValueError(f"stale index: {path}")
+        else:
+            path.write_text(content)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

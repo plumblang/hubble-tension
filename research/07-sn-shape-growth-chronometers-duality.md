@@ -255,9 +255,10 @@ t_0=\frac{2}{3H_0\sqrt{1-\Omega_m}}\,
 $$
 Using the parsec definition and Julian years gives **12.91355 Gyr** at $(H_0,\Omega_m)=(73,0.30)$ (about 12.9 Gyr), and **13.79623 Gyr** at $(67.4,0.315)$ (13.80 Gyr rounded). These are evaluations of the formula with radiation neglected. Planck's directly published base-ΛCDM fit with TT,TE,EE+lowE+lensing is $13.797\pm0.023$ Gyr. The first benchmark is younger than the central stellar estimates even before a formation delay. A certified conflict requires an upper age over the entire candidate parameter box below an independently established lower age at the declared statistical budget, after allowing the bounded stellar response and formation-time support. A single central value comparison is a screen. For numerical certification of the matter-plus-Λ benchmark, change variables $a=x^2$ and bound the smooth dimensionless integrand $2x^2/\sqrt{\Omega_m+(1-\Omega_m)x^6}$ on $[0,1]$ before multiplying by $H_0^{-1}$. For other models certify the endpoint via an appropriate variable transform or analytic tail enclosure, and propagate error outward. [Cimatti & Moresco Eq. (1)](https://arxiv.org/abs/2302.07899), [Planck VI Table 2](https://arxiv.org/abs/1807.06209), [IAU nominal units and parsec relation](https://arxiv.org/abs/1510.07674).
 
-## 6. Plumb design and ownership
+## Executable reductions
 
-The roles should identify the quantity, units, source axes and frame. Bind model and survey assumptions to the bridge with evidence for their applicable domain. Preserve the declared ordering from the release or record an explicit permutation. Public reduced vectors are usable numerical factors, with their scientific conditioning in `.plumb`. Keep raw numeric tables, axes and matrices in strict byte-pinned JSON with exact decimal or rational strings. Record the upstream byte hash, extraction rule, release version, observation IDs and likelihood convention. A published data URL establishes access. Confirm redistribution terms before standard-library admission. [Plumb architecture](../../plumb/docs/architecture.md), [Plumb vocabulary](../../plumb/docs/vocabulary.md), [Hubble roadmap](../ROADMAP.md).
+Use `plumb doc std.cosmology.hubble_backbone` and `plumb doc std.cosmology.hubble_companions` for the exact reductions and current scope membership. The study records each proposal and its dependence on these inputs separately.
+
 
 | Possible future standard-library definition or factor | Flagship-only design and validation |
 | --- | --- |
