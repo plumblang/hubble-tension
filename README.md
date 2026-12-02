@@ -24,6 +24,7 @@ This branch carries one active editorial benchmark and its reproducible source i
 |---|---|---|
 | [Cold NEDE](analyses/cold_nede/README.md) | `ede-cold-nede` | Niedermann–Sloth joint optimizer including the SH0ES likelihood. |
 | [Sign-switching vacuum](analyses/sign_switching_vacuum/README.md) | `late-de-vacuum-sign-switch` | World Cup optimizer with CMB, BAO and relative Pantheon+ distances. |
+| [Distance-dependent Cepheid crowding](analyses/cepheid_crowding/README.md) | `cepheid-unrecognized-crowding` | Linear magnitude bias normalized to bridge the full reported distance-scale difference. |
 
 ## Shared conventions
 

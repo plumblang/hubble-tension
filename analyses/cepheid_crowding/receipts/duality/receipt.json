@@ -1,0 +1,123 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-e9141731c5475aa5dfec5cb3f1e73f12e73073e651476b30ebbf2fea52e345de",
+    "timestamp_utc": "unix:1796244873",
+    "plumb_version": "0.0.1",
+    "target": "analyses/cepheid_crowding/candidate.plumb",
+    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
+    "inputs_sha256": "4dda59fb422e875b66a24fbbc7e6cc07bdf6e30d478431583fabf42757094b9b",
+    "ir_sha256": "8a0e6d8f660add960be33f61f07f89b1ccc5079da408647ee99c9b54e6706c6b",
+    "body_sha256": "52ed73358bc3a99b09f1c17b58c9b100ce1f2ae050c54e4bbab35346681d2eaa",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "not_contradicted",
+      "next_action": "hold_for_promotion",
+      "complexity": {
+        "free_parameters": 2,
+        "numeric_literals": 3,
+        "candidate_assumptions": 3,
+        "dropped_assumptions": 0,
+        "price": 5
+      }
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "8a0e6d8f660add960be33f61f07f89b1ccc5079da408647ee99c9b54e6706c6b",
+    "scope_id": "std.cosmology.duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.duality::duality_tilt": {
+        "obligation_id": "std.cosmology.duality::duality_tilt",
+        "observed": [
+          {
+            "name": "artola_2026_duality_tilt",
+            "symbol": "std.cosmology.propagation.artola_2026_duality_tilt",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "flat_duality_fit(regime.flat_lcdm_background)",
+              "observation_sha256": "inline:artola_2026_duality_tilt",
+              "prediction_sha256": "bridge:cepheid_crowding.propagation.tilt",
+              "axis_sha256": "",
+              "value": "841/225",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate cepheid_crowding.propagation.tilt"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "candidate cepheid_crowding.propagation.tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate cepheid_crowding.propagation.tilt"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_2026_duality_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_2026_duality_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cepheid_crowding.propagation.tilt",
+        "measures": {
+          "chi2": "841/225",
+          "chi2_min.hi": "841/225",
+          "chi2_min.lo": "841/225"
+        }
+      }
+    }
+  }
+}
