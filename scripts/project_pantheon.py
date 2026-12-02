@@ -142,13 +142,13 @@ def export_artifacts(dest: Path, bin_z, mb_std, mb_hoyt, c_b):
     axis_hash = write_json(
         dest,
         "pantheon_disjoint_axes.json",
-        dict(schema_version="plumb.axis_manifest/v0", id="pantheon_disjoint_axes", items=items),
+        dict(schema_version="plumb.axis_manifest/v1", id="pantheon_disjoint_axes", items=items),
     )
     write_json(
         dest,
         "pantheon_disjoint_means.json",
         dict(
-            schema_version="plumb.table/v0",
+            schema_version="plumb.table/v1",
             id="pantheon_disjoint_means",
             axis_manifest_sha256=axis_hash,
             columns=["value", "hoyt_value"],

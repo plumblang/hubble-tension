@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/candidates/cand_late_w0wa_sn_xcal.plumb`
 
-- Attempt: `attempt-09a8c94006d21e17d2bcc665dd5c1330781ded95e887c45c6afe1bd1aaaf2058`
+- Attempt: `attempt-d7291eef808b484dfd0aa2c2b6b95a025d650da8df192394493632c637e961b1`
 - Target: `ladder/candidates/cand_late_w0wa_sn_xcal.plumb`
-- IR SHA-256: `a5890642ce5da4a8eeef42c73fabb4a7a6ab7f99773d3696afac154e5d5175a9`
-- Inputs SHA-256: `9bb0a6228223d79f694d951bec88e17686d77cdcebf7decfba6917204357e184`
-- Body SHA-256: `1452fe55b66730705fe98618b13462c9abdd0d460fd835126f591c10abfd7dc7`
+- IR SHA-256: `36dbf1aab75471315d83d84ad819f8b301098c9b3058a14e879ed410eaeee852`
+- Inputs SHA-256: `49e24b44a46e34d0e16bb54cf3f1d83b76da42cb147e2012144c6b1bfbb7571c`
+- Body SHA-256: `1da37a40a2650f9df1c5d935eec14dfbc8cd67858155de227d6c4efe0fcb2206`
 
 ## Audit Summary
 
@@ -24,7 +24,7 @@
 ## Findings
 
   - damping_tail                     UNASSESSED(NoCatalogueEntry): CMB damping tail with a versioned Boltzmann backend  [assumptions=0, ontology=0]
-  - hubble.resolution_audit::bao_product BLOCKED(IncompatibleConditioning): `desi_hrd` is conditioned on `desi_hrd_model` requiring `regime.flat_lcdm_background`, which the model does not grant; candidate `early_rd_shift.cosmo.drag_horizon` asserts it, but candidate grants carry no authority under audit  [assumptions=6, ontology=1]
-  - hubble.resolution_audit::ruler   BLOCKED(IncompatibleConditioning): `planck_2018_rd` is conditioned on `base_lcdm_recombination` requiring `ontology.cold_dark_matter`, which the model does not grant; candidate `late_w0wa_only` asserts it, but candidate grants carry no authority under audit  [assumptions=6, ontology=3]
+  - hubble.resolution_audit::bao_product BLOCKED(IncompatibleConditioning): `desi_hrd` is conditioned on `desi_hrd_model` requiring `regime.flat_lcdm_background`, which the model does not grant  [assumptions=6, ontology=1]
+  - hubble.resolution_audit::ruler   BLOCKED(IncompatibleConditioning): `planck_2018_rd` is conditioned on `base_lcdm_recombination` requiring `ontology.cold_dark_matter`, which the model does not grant; candidate `late_w0wa_only` asserts it, but candidate grants carry no authority under audit  [assumptions=7, ontology=4]
   - hubble.resolution_audit::sn_intercept BLOCKED(IncompatibleConditioning): `r22_intercept` is conditioned on `r22_hubble_flow` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=12, ontology=1]
   - jwst_holdout                     UNASSESSED(NoCatalogueEntry): Independent JWST CCHP host holdout  [assumptions=0, ontology=0]

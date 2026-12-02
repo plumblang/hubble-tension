@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/candidates/cand_modified_gravity_growth.plumb`
 
-- Attempt: `attempt-3406c75fcdea94c854f325031b22437f23b832ecf11e25f5f395e946999d0f6c`
+- Attempt: `attempt-dc209633e161abb61c7ead06b30ab2486a3b52a583d8632a2846ea944d4a9c07`
 - Target: `ladder/candidates/cand_modified_gravity_growth.plumb`
-- IR SHA-256: `283036198eb754c8261f92ce7ea71e5e816e813354f2ce0c301ea4dce40f7486`
-- Inputs SHA-256: `4088251399b7606fd68347bfb9c872f388fc387eae3d8ba90342a23bb9c4fa59`
-- Body SHA-256: `a04ba980f8596c0bd27e8863d243d72b6248cf257e1c50ed5a7e3638e5450da8`
+- IR SHA-256: `375c3f66a30bb9f4f056160349726e56708264edb240f0dfeb66c959a2ba3786`
+- Inputs SHA-256: `2fdd01620b80923f6261b5c8cb518bcd294417c4d43e10e4929f2ccae18c26a7`
+- Body SHA-256: `61f3cd88a62f7ea88c66198a9d16c001900fa87bcc7bf77c563ada44fe357b57`
 
 ## Audit Summary
 

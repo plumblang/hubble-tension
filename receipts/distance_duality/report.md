@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/distance_duality.plumb`
 
-- Attempt: `attempt-859f4ada0556f26fc220c0efe62e3d57b0aa5195e3f99371e356fa08ae29e273`
+- Attempt: `attempt-33c234ade7f0293da38707d5d45b1617c12c4f436db22371963ac7253f2588cc`
 - Target: `ladder/distance_duality.plumb`
-- IR SHA-256: `62f6fabe768312299e23cd81668466ba400bc6a412b67803d1756e37ffcab1bd`
-- Inputs SHA-256: `8df2d8fe8826e7e69201d114cfac96e7478b75cbe9e9d3e8ed7d4171c0f50631`
-- Body SHA-256: `829bbd234eef7b0bdacb853a48fd9912e43764162563aee357d5e24ac9917427`
+- IR SHA-256: `613b0c75deea1b2193d549ae011eb5793f90f021eada11d5931ee4c67be21353`
+- Inputs SHA-256: `2b489aebfbf2dd4971193286ca301669a73701292780263f0b42d20245fdaa0e`
+- Body SHA-256: `5671a7bafd46941185773b0a4e19ade1eef8df81dbd2f4b66ed7cf81191ebe1e`
 
 ## Coverage
 

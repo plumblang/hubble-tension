@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-09a8c94006d21e17d2bcc665dd5c1330781ded95e887c45c6afe1bd1aaaf2058",
-    "timestamp_utc": "unix:1796163710",
-    "plumb_version": "0.0.0",
+    "attempt_id": "attempt-d7291eef808b484dfd0aa2c2b6b95a025d650da8df192394493632c637e961b1",
+    "timestamp_utc": "unix:1796177520",
+    "plumb_version": "0.0.1",
     "target": "ladder/candidates/cand_late_w0wa_sn_xcal.plumb",
-    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
-    "inputs_sha256": "9bb0a6228223d79f694d951bec88e17686d77cdcebf7decfba6917204357e184",
-    "ir_sha256": "a5890642ce5da4a8eeef42c73fabb4a7a6ab7f99773d3696afac154e5d5175a9",
-    "body_sha256": "1452fe55b66730705fe98618b13462c9abdd0d460fd835126f591c10abfd7dc7",
+    "std_lock_sha256": "2043f374191b78c19d0e3e664b09b502c25c0c9fa0c2d381612b12cd193de6ac",
+    "inputs_sha256": "49e24b44a46e34d0e16bb54cf3f1d83b76da42cb147e2012144c6b1bfbb7571c",
+    "ir_sha256": "36dbf1aab75471315d83d84ad819f8b301098c9b3058a14e879ed410eaeee852",
+    "body_sha256": "1da37a40a2650f9df1c5d935eec14dfbc8cd67858155de227d6c4efe0fcb2206",
     "execution": {
       "state": "completed"
     }
@@ -32,7 +32,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "a5890642ce5da4a8eeef42c73fabb4a7a6ab7f99773d3696afac154e5d5175a9",
+    "ir_sha256": "36dbf1aab75471315d83d84ad819f8b301098c9b3058a14e879ed410eaeee852",
     "scope_id": "hubble.resolution_audit",
     "coverage": {
       "total_obligations": 5,
@@ -76,7 +76,7 @@
           "disposition": "blocked",
           "reason": "incompatible_conditioning",
           "blocked_by": "regime.flat_lcdm_background",
-          "detail": "`desi_hrd` is conditioned on `desi_hrd_model` requiring `regime.flat_lcdm_background`, which the model does not grant; candidate `early_rd_shift.cosmo.drag_horizon` asserts it, but candidate grants carry no authority under audit"
+          "detail": "`desi_hrd` is conditioned on `desi_hrd_model` requiring `regime.flat_lcdm_background`, which the model does not grant"
         },
         "assumptions": {
           "assumptions": {
@@ -159,6 +159,12 @@
               "kind": "physical_ontology",
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "candidate late_w0wa_only"
+            },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
             },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
@@ -267,11 +273,11 @@
               "statement": "R22 fixed deceleration and jerk",
               "introduced_by": "r22_intercept"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -287,7 +293,9 @@
             }
           }
         },
-        "active_biases": [],
+        "active_biases": [
+          "shoes_hubble_flow_aB.noise"
+        ],
         "checker_id": "consistency_graph",
         "bridge_id": "late_w0wa_only.astro.hubble_intercept",
         "measures": {
@@ -319,7 +327,6 @@
           "phenomenon": "Independent JWST CCHP host holdout"
         }
       }
-    },
-    "emitted_artifacts": {}
+    }
   }
 }

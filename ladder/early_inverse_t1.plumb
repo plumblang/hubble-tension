@@ -87,6 +87,7 @@ theory t1_geometry {
   predict bbn.baryons_from_deuterium = baryons
   predict early.drag_redshift = zd
   predict particle.delta_neff = dne
+    assuming regime.bbn_equivalent_radiation, regime.bbn_linear_helium, calibration.primordial_helium_fit
   predict cosmo.hubble_constant = little_h * H100
   predict cosmo.drag_horizon = ruler
   def dm_ratio(z) = dm(z) / ruler
@@ -113,7 +114,7 @@ theory t1_standard extends t1_geometry {
   predict bbn.baryons_from_deuterium = baryons
     assuming ontology.standard_bbn_recombination, calibration.primordial_deuterium_fit
   predict cosmo.drag_horizon = ruler
-    assuming regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter, regime.t1_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022
+    assuming regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter, ontology.planck_base_gravity, regime.t1_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022
 }
 
 -- Cooke et al., arXiv:1710.11129, Eqs. 12 and 14. The inherited Gaussian
@@ -187,12 +188,12 @@ inference planck_drag_epoch_control: early.drag_redshift = 1059.94 +- 0.3 {
   assuming stat.gaussian_compressed
   shared t1_drag_calibration along 1
   derived from planck_2018_base_lcdm_posterior
-  conditioned on base_lcdm_recombination requires regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter
+  conditioned on base_lcdm_recombination requires regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter, ontology.planck_base_gravity
 }
 
 theory t1_epoch_control {
   predict early.drag_redshift = t1_drag(0.02237, 0.14237)
-    assuming regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter, regime.t1_epochs
+    assuming regime.flat_lcdm_background, ontology.standard_bbn_recombination, ontology.standard_neutrinos_neff3046, ontology.cold_dark_matter, ontology.planck_base_gravity, regime.t1_epochs
 }
 
 compare drag_epoch_box_control: planck_drag_epoch_control ~ t1_epoch_control
@@ -207,6 +208,10 @@ theory t1_dark_radiation extends t1_geometry {
   excess in [0, 1]
   def dne = excess
   predict particle.delta_neff = excess
+  -- Extends the linear helium-4 slope 0.2471 + 0.0137 * Delta N_eff across [0, 1]
+  -- (outside std.cosmology.bbn's local [-0.1, 0.1] rule guard).
+  predict bbn.helium_mass_fraction = 0.2471 + 0.0137 * excess
+    assuming regime.bbn_equivalent_radiation, regime.bbn_linear_helium, calibration.primordial_helium_fit
   predict t1_bao assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.t1_geometry, regime.t1_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
     bao.d_m_over_r_d(z) = dm_ratio(z)
     bao.d_h_over_r_d(z) = dh_ratio(z)
@@ -223,7 +228,7 @@ compare helium_high_radiation: aver_2021_yp ~ t1_dark_radiation
 theory t1_free_neff_coordinate {
   excess in [0, 1]
   predict particle.delta_neff = excess
-    assuming regime.planck_free_neff, ontology.cold_dark_matter, regime.flat_lcdm_background
+    assuming regime.planck_free_neff, ontology.cold_dark_matter, regime.flat_lcdm_background, ontology.planck_base_gravity
 }
 
 compare free_neff_high_radiation: planck_2018_delta_neff ~ t1_free_neff_coordinate

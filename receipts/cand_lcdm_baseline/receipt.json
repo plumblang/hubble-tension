@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-06ef74059586b94b11061191c6418fc4f888b08850fac2a929950de351746622",
-    "timestamp_utc": "unix:1796163711",
-    "plumb_version": "0.0.0",
+    "attempt_id": "attempt-c121357c87b944751dcd501f17e87f05c1be0c92c40aee245020a222beef6d9e",
+    "timestamp_utc": "unix:1796177520",
+    "plumb_version": "0.0.1",
     "target": "ladder/candidates/cand_lcdm_baseline.plumb",
-    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
-    "inputs_sha256": "25299a52fcd16a8565ab29ff6ffaf247625faabf297f0426799b2d34aec32f34",
-    "ir_sha256": "fdd54176df7f5c437b2549f3be9e46ef3ccc6dbcdcf06bb09b881471c5e5ea00",
-    "body_sha256": "6e91a45ad47ba39797b1ed3107b20fd7ddd0d15c6c89359b890da00e33086195",
+    "std_lock_sha256": "2043f374191b78c19d0e3e664b09b502c25c0c9fa0c2d381612b12cd193de6ac",
+    "inputs_sha256": "76b22ed6bea05ad19c03357fa66bf9c34a0f77b9a12e27a59e01805f8a2cfd03",
+    "ir_sha256": "b9bc3c91f228a19727985d205b9f11e296b377eae728fb4d7bcd081d0ecb2af1",
+    "body_sha256": "6307c2b748cc12ce6f9ef840309c397bc01c8bbdf3ca2d997e29f6d998d23029",
     "execution": {
       "state": "completed"
     }
@@ -20,7 +20,7 @@
       "complexity": {
         "free_parameters": 4,
         "numeric_literals": 1,
-        "candidate_assumptions": 9,
+        "candidate_assumptions": 10,
         "dropped_assumptions": 0,
         "price": 5
       },
@@ -31,7 +31,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "fdd54176df7f5c437b2549f3be9e46ef3ccc6dbcdcf06bb09b881471c5e5ea00",
+    "ir_sha256": "b9bc3c91f228a19727985d205b9f11e296b377eae728fb4d7bcd081d0ecb2af1",
     "scope_id": "hubble.h0dn_audit",
     "coverage": {
       "total_obligations": 2,
@@ -75,7 +75,7 @@
           "disposition": "blocked",
           "reason": "incompatible_conditioning",
           "blocked_by": "stat.h0dn_gls",
-          "detail": "`h0dn_v00` is conditioned on `h0dn_v00_model` requiring `stat.h0dn_gls`, which the model does not grant; candidate `early_rd_shift.cosmo.hubble_constant` asserts it, but candidate grants carry no authority under audit"
+          "detail": "`h0dn_v00` is conditioned on `h0dn_v00_model` requiring `stat.h0dn_gls`, which the model does not grant; candidate `reference_background.cosmo.hubble_constant` asserts it, but candidate grants carry no authority under audit"
         },
         "assumptions": {
           "assumptions": {
@@ -115,6 +115,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "candidate reference_background.cosmo.hubble_constant"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "candidate reference_background.cosmo.hubble_constant"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -145,11 +151,11 @@
               "statement": "Low-redshift Hubble-flow expansion",
               "introduced_by": "candidate reference_background.cosmo.hubble_constant"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "lmc_deb"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "lmc_deb_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -189,7 +195,6 @@
           "at.H0.unit": "km/s/Mpc"
         }
       }
-    },
-    "emitted_artifacts": {}
+    }
   }
 }

@@ -1,16 +1,16 @@
 # Plumb Receipt: `ladder/candidates/cand_lcdm_t0.plumb`
 
-- Attempt: `attempt-8d72a71a903585f4e3ec80cafff99ff3ad9f8f37193639b9c8ad5645a8a79883`
+- Attempt: `attempt-17139acb1c4a775db2186151b4f97ad0bb5297c847f15347bc1e080a5c50c420`
 - Target: `ladder/candidates/cand_lcdm_t0.plumb`
-- IR SHA-256: `5d11bd0d67c3539112f31a6137745794d1791e50e96cd5292dd161bdbd740513`
-- Inputs SHA-256: `a33b18cad1fac0664746981bcb0ebe1b7f981ab3c1c20a22a6cc6198f9035d99`
-- Body SHA-256: `ee9aa742ddcf2fc0d1a50dd73201fd77ab52af0be9a0cecf83cd21560a55d77c`
+- IR SHA-256: `87218b32aa7b8944b06facb925c11f290ac01d81b79ef0ca8cee212d27bf0522`
+- Inputs SHA-256: `cd9f4ce714a7afdc73328216de89d47b406809b2c0ae99e6e7c8c41b1a847006`
+- Body SHA-256: `13e8f324ab7d1aa5259a5000beaf6fe9f4e18b1b7c2baf5792d407cee06c1282`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=4, numeric_literals=1, dropped_assumptions=0, candidate_assumptions=9, price=5
+- Complexity: free_parameters=4, numeric_literals=1, dropped_assumptions=0, candidate_assumptions=10, price=5
 - Unused Parameters: M_B, Omega_m, r_d
 
 ## Coverage
@@ -23,5 +23,5 @@
 
 ## Findings
 
-  - hubble.t0_core_audit::core       BLOCKED(IncompatibleConditioning): `shoes_2022_h0` is conditioned on `shoes_cepheid_sn_ladder` requiring `calibration.shoes_2022_baseline`, which the model does not grant; candidate `early_rd_shift.cosmo.hubble_constant` asserts it, but candidate grants carry no authority under audit  [assumptions=16, ontology=4]
+  - hubble.t0_core_audit::core       BLOCKED(IncompatibleConditioning): `shoes_2022_h0` is conditioned on `shoes_cepheid_sn_ladder` requiring `calibration.shoes_2022_baseline`, which the model does not grant; candidate `reference_background.cosmo.hubble_constant` asserts it, but candidate grants carry no authority under audit  [assumptions=17, ontology=5]
   - native_r22                       UNASSESSED(NoCatalogueEntry): Native 3492 by 47 GLS fit and projection certificate  [assumptions=0, ontology=0]

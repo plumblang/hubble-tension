@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/timescape.plumb`
 
-- Attempt: `attempt-a02bf873ceb719a57233b1a3622595b1deb5111801ca0092d0cbde31e05cb2ee`
+- Attempt: `attempt-9a93a9ac7b29cb247cf1a114ce021c5749f7cc9983e870e9fd8206731ffed6b6`
 - Target: `ladder/timescape.plumb`
-- IR SHA-256: `92ab7c08d87878678bde4729d5a00ffeadfd811690171293593d30ec56d23df1`
-- Inputs SHA-256: `7be653ddec8332bcf569096f7da138b942039b053795a9931c700a0298ee0f27`
-- Body SHA-256: `b4f92a2631450d1ec4bb919e61361aa1dd94536880864ce8db79b5df4a8938ce`
+- IR SHA-256: `dfa767f0ad9dab69b7cb643d3f0b4e1addfa788ffdd4a8336b71b6100e50d3bd`
+- Inputs SHA-256: `fdcf9b697292cfb18796d7349a1eba6f9215f1c2b768dfc9b29f6fbf912659e0`
+- Body SHA-256: `682b3566bb069c71b9691fa8c1a6e05ad8544a1532f1fa47d7c44d6c766e5457`
 
 ## Coverage
 
@@ -22,7 +22,7 @@
   - angular_shape_lower              CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
   - angular_shape_upper              CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
   - b_recovers_today_fraction        CONDITIONAL(ReviewedAnalytic): the exact rational comparisons hold on the declared inputs  [assumptions=0, ontology=0]
-  - dr2_without_transfer             BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=5, ontology=2]
+  - dr2_without_transfer             BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
   - dressed_rate_today               CONDITIONAL(ReviewedAnalytic): the exact rational comparisons hold on the declared inputs  [assumptions=0, ontology=0]
   - duley_volume_lower               CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]
   - duley_volume_upper               CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=0, ontology=0]

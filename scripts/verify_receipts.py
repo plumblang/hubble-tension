@@ -29,7 +29,8 @@ def main():
             )
             report = json.loads(result.stdout)
             if report["diagnostics"] or any(
-                report.get(k, {}) != body.get(k, {}) for k in ("ir_sha256", "findings", "coverage", "expectations")
+                report.get(k, {}) != body.get(k, {})
+                for k in ("ir_sha256", "findings", "coverage", "expectations", "emitted")
             ):
                 raise SystemExit(f"replay differs: {receipt.parent.name} ({call[0]})")
         print(receipt.parent.name, len(body["findings"]), "findings", flush=True)

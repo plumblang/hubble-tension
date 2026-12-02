@@ -1,0 +1,28 @@
+-- Early-universe sound-horizon reduction proposal (e.g., EDE / pre-recombination
+-- ruler rescaling) audited against hubble.backbone_t1 over real physical boxes.
+-- Extends backbone_lcdm_baseline with one extra free parameter (rd_scale) while
+-- honestly dropping standard-recombination CMB compression and BBN D/H inversion,
+-- escalating early_cmb and bbn_deuterium to a T3 Boltzmann backend.
+import ladder.backbone
+
+assumption ontology.cand.early_ruler_shift: PhysicalOntology "Pre-recombination physics reduces the comoving drag horizon by factor rd_scale"
+
+theory paper_early_rd_shift extends backbone_lcdm_baseline {
+  rd_scale in [0.9, 1.02]
+  assume ontology.cand.early_ruler_shift
+  def ruler: Mpc = rd_scale * rs(zd)
+  -- Deliberately drops regime.early_cmb_compression and calibration.primordial_deuterium_fit:
+  -- altered pre-recombination physics invalidates standard-LCDM CMB compression and standard-BBN D/H.
+  predict acoustic {
+    early.theta_star = theta
+    early.omega_b = baryons
+    early.omega_bc = matter_bc
+  }
+  predict bbn.deuterium_ratio = backbone_dh_standard(baryons)
+  -- Preserves late-time flat-LCDM geometry, BAO template, SN shape, clocks, and growth.
+  predict bao_ratios assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.t1_geometry, regime.t1_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
+    bao.d_m_over_r_d(z) = dm_late(z) / ruler
+    bao.d_h_over_r_d(z) = c / (H_late(z) * ruler)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
+  }
+}

@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/growth_s8.plumb`
 
-- Attempt: `attempt-7f0b7f94a1da6e11eb0965d31f53707a78b1d54f67c5c955b336c192db4d08b4`
+- Attempt: `attempt-78964ed3d58d30686d048946a5ee2998cdd4df79680fea3ae421cb33627cee16`
 - Target: `ladder/growth_s8.plumb`
-- IR SHA-256: `ddccab1979d80d1d52510b0a65e7ff9b7d1a6359d4b5671e8b6ab147510817a2`
-- Inputs SHA-256: `a2a352b885b33e9a6d6aaf23e2b1d90bcb6f5d981e5f926dce8d30ed8e2f80b7`
-- Body SHA-256: `c7322305aaeed89dd9c9acd5651335993c7cad88d00b42841b72beb6a579e9b1`
+- IR SHA-256: `bfc4b43c6c505a536c9f12056052dcc3df539592b13cc96ae8f333eb9a53c004`
+- Inputs SHA-256: `8f4c367784b43eca7ab1cd3ad19e1b29653796a8f644af9e61ef233d1a2cf45e`
+- Body SHA-256: `56b11972ee99248b6644c751173fd62f0efd84938c4d831134a5b0c379d854b8`
 
 ## Coverage
 
@@ -34,7 +34,7 @@
   - kids_reference_lower             CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=1, ontology=0]
   - kids_reference_upper             CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=1, ontology=0]
   - overlapping_des                  BLOCKED(UnknownDatasetDependence): `des_y3_s8` and `des_y6_s8` both read the shared lineage origin `des_shear_catalogue`, so the joint comparison would count it twice  [assumptions=6, ontology=1]
-  - overlapping_planck               BLOCKED(UnknownDatasetDependence): `planck_primary_s8` and `planck_with_lensing_s8` both read the shared lineage origin `planck_2018_cmb_likelihood`, so the joint comparison would count it twice  [assumptions=6, ontology=1]
+  - overlapping_planck               BLOCKED(UnknownDatasetDependence): `planck_primary_s8` and `planck_with_lensing_s8` both read the opaque lineage tag `benchmark.planck_pr3_commander_tt_simall_ee_low_ell`, the shared lineage origin `planck_2018_cmb_likelihood`, so the joint comparison would count it twice  [assumptions=6, ontology=1]
   - screen_des_y6                    COMPARED(chi2=169/36)  [assumptions=4, ontology=1]
   - screen_joint_cmb_lensing         COMPARED(chi2=169/144)  [assumptions=4, ontology=1]
   - screen_planck_primary            COMPARED(chi2=361/256)  [assumptions=4, ontology=1]

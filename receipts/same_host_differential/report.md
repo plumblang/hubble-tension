@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/same_host_differential.plumb`
 
-- Attempt: `attempt-d4dccbd705667cd58c69e7cf89664713446e65271072ed8cbb75855b96a6d9e3`
+- Attempt: `attempt-2a5b652dfd98208f0f4e86ddfbe90f88e42db21551c9bf7565e552c213348cc4`
 - Target: `ladder/same_host_differential.plumb`
-- IR SHA-256: `6d6cf0c83ec47c7b32eb75231e748e5716c1be25e5da70e6f918cac4552e6b0b`
-- Inputs SHA-256: `bd8f212dced4e578839a19bc663a4c92b8a545b9a24baf33d1e97eb82c5bf740`
-- Body SHA-256: `4d40a31c978dbe7b83b2e87eccce2ce19a237332748e75ccb0c7f74ffa2a5582`
+- IR SHA-256: `114637cacbd040768348d46f0ac2da692df8ecf44fe58fc027e0ba4f5df3d444`
+- Inputs SHA-256: `9c04d3d77558e589ad83af770d9e4bf6cd935eaf1e8f7aa736d4d774cbc17ee0`
+- Body SHA-256: `84d85a8975fceb347754cf1c6bc26f86a4c5c79f0e205c1c4a7613d57822a116`
 
 ## Coverage
 

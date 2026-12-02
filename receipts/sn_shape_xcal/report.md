@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/sn_shape_xcal.plumb`
 
-- Attempt: `attempt-63e84abf23de8d2301048844a395d66020564115d925106188c464c6c52ca04f`
+- Attempt: `attempt-3f01a727fc4ce41f10892b1d4a9b21febde4891d86044d9a0edca46e3e13e7a1`
 - Target: `ladder/sn_shape_xcal.plumb`
-- IR SHA-256: `1860cbceb25c4ae0a8ab15d847469098904fe6621dce8ab172eb845d700a3a82`
-- Inputs SHA-256: `47b86692ac102f1c7311b731101ec1ee5cf51229e078e63cf9ae66ad73a844ef`
-- Body SHA-256: `c2dae2f3bd3ac1f02419f626d7128e02a88c11d73e6b27ab742075842d7ed99c`
+- IR SHA-256: `ed490e4ed0336a28333c3341ef09e9920e01f696b4469b4aaf5062178a142bd1`
+- Inputs SHA-256: `4775f7ef88d20618bd0888a09a02d815bb20bdb5b33ba4806fe2b8c8fd4e2218`
+- Body SHA-256: `fe626df98497d33b0badc3e9ca511a7e91f9b8afc416f777046a47005ae30b05`
 
 ## Coverage
 

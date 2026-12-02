@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-a93ad81cb470b09a9f731b8e05836a4989e4a7fa010bd2e8a898aa825fb6e15c",
-    "timestamp_utc": "unix:1796163735",
-    "plumb_version": "0.0.0",
+    "attempt_id": "attempt-4b3375d144d4a6b0cbb203d12887ee0a3f67261de0568df4430ac4a73d289279",
+    "timestamp_utc": "unix:1796177521",
+    "plumb_version": "0.0.1",
     "target": "ladder/conditioning.plumb",
-    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
-    "inputs_sha256": "8b6aa8a5ddf1e2f6ddcc9a46db00687d009dd6cfcd2e2afbc8068980f91dea69",
-    "ir_sha256": "0303885af50de16c1c769aa78cbc26dccdacb7402adf9aa56ba2cb2122fb8d09",
-    "body_sha256": "7425036489a60d25b8b1d2c3eb432ca129ef9e8f7dac7bcda55c07586c65da21",
+    "std_lock_sha256": "2043f374191b78c19d0e3e664b09b502c25c0c9fa0c2d381612b12cd193de6ac",
+    "inputs_sha256": "c47ed1149d73262074c85809415e94684cdff408b066663338b634c04754ab52",
+    "ir_sha256": "5e6d8ad08455159d3f013b877f8ad139e55b0b98c55f60dbd0d6dda15868b9b0",
+    "body_sha256": "8fca3104044f630893ed44004ff7828b28b831bde9cc495df1322138f3d512a8",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "0303885af50de16c1c769aa78cbc26dccdacb7402adf9aa56ba2cb2122fb8d09",
+    "ir_sha256": "5e6d8ad08455159d3f013b877f8ad139e55b0b98c55f60dbd0d6dda15868b9b0",
     "coverage": {
       "total_obligations": 5,
       "counts": {
@@ -40,10 +40,10 @@
             "record": {
               "metric": "chi2",
               "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
-              "observation_sha256": "dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05",
+              "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
               "prediction_sha256": "bridge:reference_background.background_bao",
-              "covariance_sha256": "9c96b525fcfae85ff10d99adfdf6a42b79025d0701d5eae34542bba9a081efdf",
-              "axis_sha256": "1ffde35b63c1677972c985041f72eee0e0df4bb179566f7fb78b1a696663d13d",
+              "covariance_sha256": "13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685",
+              "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
               "value": "[47366923349853812653/4611686018427387904, 189467693402138844125/18446744073709551616]",
               "unit": "1"
             }
@@ -96,10 +96,10 @@
             "record": {
               "metric": "chi2",
               "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial)",
-              "observation_sha256": "31566b7dd6c4aba333f1d2efd7d09ac953f4f15750e9fb158f1660d586e128f2;inline:desi_hrd",
+              "observation_sha256": "37da2dbbd6100e651c1e25dd812095c72876617541a6620afdf41a125717e68d;inline:desi_hrd",
               "prediction_sha256": "bridge:flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.sn.flow_magnitude,early_rd_shift.early.hr_d",
-              "covariance_sha256": "95cf6d049ffa58e1bec8f5eb80a2078de8234bd37c4206c40200cba25c02eb14",
-              "axis_sha256": "0764e7dee2f4de4fec781099b1298ae1ab0bc35a324ec9f9ecd8fb6f9ded2012;",
+              "covariance_sha256": "83e4b16c5bae6035b6ccccd76bf616f1c546319ad533c1208d6eedc691be6834",
+              "axis_sha256": "3a13a0aa7b9f1648cf2250095b25a900bbe2f5767f64499e1040cc5682f85bba;",
               "value": "[24322993977524316691/18446744073709551616, 6080748494381079173/4611686018427387904]",
               "unit": "1"
             }
@@ -155,11 +155,11 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -212,6 +212,12 @@
               "id": "ontology.cold_dark_matter",
               "kind": "physical_ontology",
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
               "introduced_by": "planck_2018_base_lcdm_posterior"
             },
             "ontology.standard_bbn_recombination": {
@@ -304,11 +310,11 @@
               "statement": "R22 fixed deceleration and jerk",
               "introduced_by": "r22_intercept"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -324,7 +330,9 @@
             }
           }
         },
-        "active_biases": [],
+        "active_biases": [
+          "shoes_hubble_flow_aB.noise"
+        ],
         "checker_id": "gaussian_ldlt",
         "bridge_id": "late_w0wa_only.astro.hubble_intercept"
       },
@@ -387,7 +395,6 @@
       "early_shift_requires_recombination": true,
       "r22_blocks_cpl": true,
       "surveys_need_transfer": true
-    },
-    "emitted_artifacts": {}
+    }
   }
 }

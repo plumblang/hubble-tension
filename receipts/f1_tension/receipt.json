@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-48084dc6062d18e68fb229f5605d98a626b951fdecd3f8ed069ecba1cef88a43",
-    "timestamp_utc": "unix:1796163766",
-    "plumb_version": "0.0.0",
+    "attempt_id": "attempt-02620fe7276e27f937f30139ee1d2990abe6796e6d5a36e390a46a6ce5bff31f",
+    "timestamp_utc": "unix:1796177537",
+    "plumb_version": "0.0.1",
     "target": "ladder/tension_f1.plumb",
-    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
-    "inputs_sha256": "5621d2f841ad744bc1d0c165d440617593e1ce7235c655ee0f0fa780c1a6594d",
-    "ir_sha256": "968e871e10b0c0379d97f7c98650718e1bb63f1f9f31c3ec58b6689b8c8100d1",
-    "body_sha256": "8e363177fb4305c538fb4aba424152250950f08ca13320e7bfd53b4db3de20b7",
+    "std_lock_sha256": "2043f374191b78c19d0e3e664b09b502c25c0c9fa0c2d381612b12cd193de6ac",
+    "inputs_sha256": "105a0c7334b280ef6bc3da7b0d4f503fe793e38bdb17a0895d9e471e6fa23508",
+    "ir_sha256": "b1f263fbfdef6c19e23aadf07f100d27707d4f324316bc808d817d5d600e8b20",
+    "body_sha256": "c7c521ecdfff1f282a4c4b9637db67717384619e41beb7aae8102d9c18511598",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "968e871e10b0c0379d97f7c98650718e1bb63f1f9f31c3ec58b6689b8c8100d1",
+    "ir_sha256": "b1f263fbfdef6c19e23aadf07f100d27707d4f324316bc808d817d5d600e8b20",
     "coverage": {
       "total_obligations": 11,
       "counts": {
@@ -40,11 +40,11 @@
             "outcome": "compared",
             "record": {
               "metric": "chi2",
-              "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background)",
-              "observation_sha256": "31566b7dd6c4aba333f1d2efd7d09ac953f4f15750e9fb158f1660d586e128f2;inline:desi_hrd;inline:planck_2018_rd",
+              "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background,ontology.planck_base_gravity)",
+              "observation_sha256": "37da2dbbd6100e651c1e25dd812095c72876617541a6620afdf41a125717e68d;inline:desi_hrd;inline:planck_2018_rd",
               "prediction_sha256": "bridge:flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.sn.flow_magnitude,flat_lcdm_baseline.early.hr_d,flat_lcdm_baseline.cosmo.drag_horizon",
-              "covariance_sha256": "95cf6d049ffa58e1bec8f5eb80a2078de8234bd37c4206c40200cba25c02eb14",
-              "axis_sha256": "0764e7dee2f4de4fec781099b1298ae1ab0bc35a324ec9f9ecd8fb6f9ded2012;;",
+              "covariance_sha256": "83e4b16c5bae6035b6ccccd76bf616f1c546319ad533c1208d6eedc691be6834",
+              "axis_sha256": "3a13a0aa7b9f1648cf2250095b25a900bbe2f5767f64499e1040cc5682f85bba;;",
               "value": "[120370250396633985201/9223372036854775808, 240740500793267970403/18446744073709551616]",
               "unit": "1"
             }
@@ -82,6 +82,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "desi_dr2_bao"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -112,11 +118,11 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -217,6 +223,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "desi_dr2_bao"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -247,11 +259,11 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -293,7 +305,7 @@
           "chi2_min.hi": "6835805815383232938427591648257613137/20769187434139310514121985316880384",
           "chi2_min.lo": "191812198157057020887812675096388821611/21267647932558653966460912964485513216",
           "conflict_core": "desi_hrd,planck_2018_rd,r22_projection",
-          "conflict_core.assumptions": "calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,calibration.shoes_2022_baseline,calibration.sn_standardization,four_inputs_9::box.H0,four_inputs_9::box.M_B,four_inputs_9::box.r_d,ontology.cold_dark_matter,ontology.standard_bbn_recombination,ontology.standard_neutrinos_neff3046,regime.flat_lcdm_background,regime.r22_kinematic_q0j0,regime.template_near_fiducial,stat.box_bound_modeling,stat.gaussian_compressed,stat.gaussian_geometric,stat.r22_gls_projection",
+          "conflict_core.assumptions": "calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,calibration.shoes_2022_baseline,calibration.sn_standardization,four_inputs_9::box.H0,four_inputs_9::box.M_B,four_inputs_9::box.r_d,ontology.cold_dark_matter,ontology.planck_base_gravity,ontology.standard_bbn_recombination,ontology.standard_neutrinos_neff3046,regime.flat_lcdm_background,regime.r22_kinematic_q0j0,regime.template_near_fiducial,stat.anchor_systematic_gaussian,stat.gaussian_compressed,stat.gaussian_geometric,stat.r22_gls_projection",
           "conflict_core.minimal": "proved",
           "conflict_core.size": "3",
           "conflict_cores": "desi_hrd,planck_2018_rd,r22_projection",
@@ -317,11 +329,11 @@
             "outcome": "compared",
             "record": {
               "metric": "chi2",
-              "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background)",
-              "observation_sha256": "31566b7dd6c4aba333f1d2efd7d09ac953f4f15750e9fb158f1660d586e128f2;inline:planck_2018_rd",
+              "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background,ontology.planck_base_gravity)",
+              "observation_sha256": "37da2dbbd6100e651c1e25dd812095c72876617541a6620afdf41a125717e68d;inline:planck_2018_rd",
               "prediction_sha256": "bridge:flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.sn.flow_magnitude,flat_lcdm_baseline.cosmo.drag_horizon",
-              "covariance_sha256": "95cf6d049ffa58e1bec8f5eb80a2078de8234bd37c4206c40200cba25c02eb14",
-              "axis_sha256": "0764e7dee2f4de4fec781099b1298ae1ab0bc35a324ec9f9ecd8fb6f9ded2012;",
+              "covariance_sha256": "83e4b16c5bae6035b6ccccd76bf616f1c546319ad533c1208d6eedc691be6834",
+              "axis_sha256": "3a13a0aa7b9f1648cf2250095b25a900bbe2f5767f64499e1040cc5682f85bba;",
               "value": "[152487746113017/18446744073709551616, 76243873056509/9223372036854775808]",
               "unit": "1"
             }
@@ -359,6 +371,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "planck_2018_base_lcdm_posterior"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -383,11 +401,11 @@
               "statement": "R22 fixed deceleration and jerk",
               "introduced_by": "r22_projection"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -434,11 +452,11 @@
             "outcome": "compared",
             "record": {
               "metric": "chi2",
-              "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background)",
-              "observation_sha256": "31566b7dd6c4aba333f1d2efd7d09ac953f4f15750e9fb158f1660d586e128f2;inline:planck_2018_rd",
+              "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background,ontology.planck_base_gravity)",
+              "observation_sha256": "37da2dbbd6100e651c1e25dd812095c72876617541a6620afdf41a125717e68d;inline:planck_2018_rd",
               "prediction_sha256": "bridge:flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.sn.flow_magnitude,flat_lcdm_baseline.cosmo.drag_horizon",
-              "covariance_sha256": "95cf6d049ffa58e1bec8f5eb80a2078de8234bd37c4206c40200cba25c02eb14",
-              "axis_sha256": "0764e7dee2f4de4fec781099b1298ae1ab0bc35a324ec9f9ecd8fb6f9ded2012;",
+              "covariance_sha256": "83e4b16c5bae6035b6ccccd76bf616f1c546319ad533c1208d6eedc691be6834",
+              "axis_sha256": "3a13a0aa7b9f1648cf2250095b25a900bbe2f5767f64499e1040cc5682f85bba;",
               "value": "[152487746113017/18446744073709551616, 76243873056509/9223372036854775808]",
               "unit": "1"
             }
@@ -476,6 +494,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "planck_2018_base_lcdm_posterior"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -500,11 +524,11 @@
               "statement": "R22 fixed deceleration and jerk",
               "introduced_by": "r22_projection"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -552,10 +576,10 @@
             "record": {
               "metric": "chi2",
               "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial)",
-              "observation_sha256": "31566b7dd6c4aba333f1d2efd7d09ac953f4f15750e9fb158f1660d586e128f2;inline:desi_hrd",
+              "observation_sha256": "37da2dbbd6100e651c1e25dd812095c72876617541a6620afdf41a125717e68d;inline:desi_hrd",
               "prediction_sha256": "bridge:flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.sn.flow_magnitude,flat_lcdm_baseline.early.hr_d",
-              "covariance_sha256": "95cf6d049ffa58e1bec8f5eb80a2078de8234bd37c4206c40200cba25c02eb14",
-              "axis_sha256": "0764e7dee2f4de4fec781099b1298ae1ab0bc35a324ec9f9ecd8fb6f9ded2012;",
+              "covariance_sha256": "83e4b16c5bae6035b6ccccd76bf616f1c546319ad533c1208d6eedc691be6834",
+              "axis_sha256": "3a13a0aa7b9f1648cf2250095b25a900bbe2f5767f64499e1040cc5682f85bba;",
               "value": "[229075434593031/576460752303423488, 7330413906976993/18446744073709551616]",
               "unit": "1"
             }
@@ -611,11 +635,11 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -663,10 +687,10 @@
             "record": {
               "metric": "chi2",
               "conditioning": "r22_projection_fit(regime.r22_kinematic_q0j0,calibration.shoes_2022_baseline,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial)",
-              "observation_sha256": "31566b7dd6c4aba333f1d2efd7d09ac953f4f15750e9fb158f1660d586e128f2;inline:desi_hrd",
+              "observation_sha256": "37da2dbbd6100e651c1e25dd812095c72876617541a6620afdf41a125717e68d;inline:desi_hrd",
               "prediction_sha256": "bridge:flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.sn.flow_magnitude,flat_lcdm_baseline.early.hr_d",
-              "covariance_sha256": "95cf6d049ffa58e1bec8f5eb80a2078de8234bd37c4206c40200cba25c02eb14",
-              "axis_sha256": "0764e7dee2f4de4fec781099b1298ae1ab0bc35a324ec9f9ecd8fb6f9ded2012;",
+              "covariance_sha256": "83e4b16c5bae6035b6ccccd76bf616f1c546319ad533c1208d6eedc691be6834",
+              "axis_sha256": "3a13a0aa7b9f1648cf2250095b25a900bbe2f5767f64499e1040cc5682f85bba;",
               "value": "[229075434593031/576460752303423488, 7330413906976993/18446744073709551616]",
               "unit": "1"
             }
@@ -722,11 +746,11 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -773,11 +797,11 @@
             "outcome": "compared",
             "record": {
               "metric": "chi2",
-              "conditioning": "calibrator_fit(calibration.shoes_2022_baseline,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background)",
-              "observation_sha256": "cb41c4b12f0f093bd786a19edd0173d0a030fdc809849d6850a1a09c4adfc675;inline:desi_hrd;inline:planck_2018_rd",
+              "conditioning": "calibrator_fit(calibration.shoes_2022_baseline,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background,ontology.planck_base_gravity)",
+              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651;inline:desi_hrd;inline:planck_2018_rd",
               "prediction_sha256": "bridge:flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.early.hr_d,flat_lcdm_baseline.cosmo.drag_horizon",
-              "covariance_sha256": "15722c9a80146e08b55192830a9cdbf64127004ab40d1c23e489286ac9e19ee6",
-              "axis_sha256": "86e23b78c84d1eaf5a69594cb15d976ee48cc1c99373ac516530170aaf7eefc6;;",
+              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
+              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d;;",
               "value": "1554982244845881391/44504294845559100000000",
               "unit": "1"
             }
@@ -815,6 +839,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "desi_dr2_bao"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -839,11 +869,11 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -890,11 +920,11 @@
             "outcome": "compared",
             "record": {
               "metric": "chi2",
-              "conditioning": "calibrator_fit(calibration.shoes_2022_baseline,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background)",
-              "observation_sha256": "cb41c4b12f0f093bd786a19edd0173d0a030fdc809849d6850a1a09c4adfc675;inline:desi_hrd;inline:planck_2018_rd",
+              "conditioning": "calibrator_fit(calibration.shoes_2022_baseline,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background,ontology.planck_base_gravity)",
+              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651;inline:desi_hrd;inline:planck_2018_rd",
               "prediction_sha256": "bridge:flat_lcdm_baseline.sn.m_b_pantheon_plus,flat_lcdm_baseline.early.hr_d,flat_lcdm_baseline.cosmo.drag_horizon",
-              "covariance_sha256": "15722c9a80146e08b55192830a9cdbf64127004ab40d1c23e489286ac9e19ee6",
-              "axis_sha256": "86e23b78c84d1eaf5a69594cb15d976ee48cc1c99373ac516530170aaf7eefc6;;",
+              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
+              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d;;",
               "value": "1554982244845881391/44504294845559100000000",
               "unit": "1"
             }
@@ -932,6 +962,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "desi_dr2_bao"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -956,11 +992,11 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -1007,11 +1043,11 @@
             "outcome": "compared",
             "record": {
               "metric": "chi2",
-              "conditioning": "flow_fit(regime.r22_kinematic_q0j0,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background)",
-              "observation_sha256": "87336ed21630b95f2adde312f8863ac9267bb1b0896f41d56bdf03098552847a;inline:desi_hrd;inline:planck_2018_rd",
+              "conditioning": "flow_fit(regime.r22_kinematic_q0j0,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background,ontology.planck_base_gravity)",
+              "observation_sha256": "8917b6acf0a47ffc42c4f241e99bf5b9fd90c8464c821cc7dddd77ebce0fab55;inline:desi_hrd;inline:planck_2018_rd",
               "prediction_sha256": "bridge:flat_lcdm_baseline.sn.flow_magnitude,flat_lcdm_baseline.early.hr_d,flat_lcdm_baseline.cosmo.drag_horizon",
-              "covariance_sha256": "5117f9d640a725f6fde6e96c232b4be365f7879c61699981783a62f3f9266f3a",
-              "axis_sha256": "03b782b44dc56c441591f737bdec237c8d4f4066807d36a5dc982cd893a5ecde;;",
+              "covariance_sha256": "6923d91e074b9dfacd4e9e1186cc2f1b51c9c31f7773f389b8a70cf4249227d6",
+              "axis_sha256": "980d79886a1fd1330ee47fee9954f70a9a152ed3cab9d23a614d8be45e557fac;;",
               "value": "[89778786604425257/18446744073709551616, 44889393302212629/9223372036854775808]",
               "unit": "1"
             }
@@ -1049,6 +1085,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "desi_dr2_bao"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -1079,11 +1121,11 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -1131,11 +1173,11 @@
             "outcome": "compared",
             "record": {
               "metric": "chi2",
-              "conditioning": "flow_fit(regime.r22_kinematic_q0j0,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background)",
-              "observation_sha256": "87336ed21630b95f2adde312f8863ac9267bb1b0896f41d56bdf03098552847a;inline:desi_hrd;inline:planck_2018_rd",
+              "conditioning": "flow_fit(regime.r22_kinematic_q0j0,calibration.sn_standardization);desi_hrd_model(regime.flat_lcdm_background,regime.template_near_fiducial);base_lcdm_recombination(ontology.cold_dark_matter,ontology.standard_neutrinos_neff3046,ontology.standard_bbn_recombination,regime.flat_lcdm_background,ontology.planck_base_gravity)",
+              "observation_sha256": "8917b6acf0a47ffc42c4f241e99bf5b9fd90c8464c821cc7dddd77ebce0fab55;inline:desi_hrd;inline:planck_2018_rd",
               "prediction_sha256": "bridge:flat_lcdm_baseline.sn.flow_magnitude,flat_lcdm_baseline.early.hr_d,flat_lcdm_baseline.cosmo.drag_horizon",
-              "covariance_sha256": "5117f9d640a725f6fde6e96c232b4be365f7879c61699981783a62f3f9266f3a",
-              "axis_sha256": "03b782b44dc56c441591f737bdec237c8d4f4066807d36a5dc982cd893a5ecde;;",
+              "covariance_sha256": "6923d91e074b9dfacd4e9e1186cc2f1b51c9c31f7773f389b8a70cf4249227d6",
+              "axis_sha256": "980d79886a1fd1330ee47fee9954f70a9a152ed3cab9d23a614d8be45e557fac;;",
               "value": "[89778786604425257/18446744073709551616, 44889393302212629/9223372036854775808]",
               "unit": "1"
             }
@@ -1173,6 +1215,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "desi_dr2_bao"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -1203,11 +1251,11 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -1298,11 +1346,11 @@
               "statement": "R22 fixed deceleration and jerk",
               "introduced_by": "flow_projection"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -1348,7 +1396,6 @@
       "omit_ladder_25": true,
       "omit_ladder_9": true,
       "r22_as_independent_marginals": true
-    },
-    "emitted_artifacts": {}
+    }
   }
 }

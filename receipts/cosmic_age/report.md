@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/cosmic_age.plumb`
 
-- Attempt: `attempt-d7dda999f085aaac2365f475f36dc7a206298d78fbf80f2190638baedbf3d652`
+- Attempt: `attempt-cc37d067b60b6a674440938ab00afeff91b512305e6e26aa86de0b1cea97fddb`
 - Target: `ladder/cosmic_age.plumb`
-- IR SHA-256: `0aa5316ac8d893ae13717eab7f70f55478d6c77d2db94608358ccc546a18bf6b`
-- Inputs SHA-256: `edc2e7f0b554c7632e7d766b3e5f9086d2155b51c840e90b03f99e7c5c79fee1`
-- Body SHA-256: `b82a1e697c831ea63544e1f9a8286ac39c1d8134398408f5ac66de264d9672d8`
+- IR SHA-256: `e610241654b3527940ab53fd3946654e32778f77cb123099b7a7593ccd52bfa1`
+- Inputs SHA-256: `8402cca11ace7b92a893b9a565eb82ed9431492510cdfd2b60e0cf5fc2963181`
+- Body SHA-256: `798d4db0a1db433c5b376cf5e861f69426ab454fdedb0485e384dd7015340dd2`
 
 ## Coverage
 

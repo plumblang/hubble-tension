@@ -73,13 +73,13 @@ def write_block(output, tag, mean, cov, indices):
     roles = [roles[i] for i in indices]
     items = [dict(id=k, role=r, unit="mag", coordinate="") for k, r in zip(labels, roles)]
     digest = write_json(output, f"{tag}.axes.json", dict(
-        schema_version="plumb.axis_manifest/v0", id=f"{tag}_axes", items=items))
+        schema_version="plumb.axis_manifest/v1", id=f"{tag}_axes", items=items))
     rows = [dict(label=k, values={"value": f"{v:.10f}"}) for k, v in zip(labels, mean)]
     write_json(output, f"{tag}.table.json", dict(
-        schema_version="plumb.table/v0", id=f"{tag}_mean", axis_manifest_sha256=digest,
+        schema_version="plumb.table/v1", id=f"{tag}_mean", axis_manifest_sha256=digest,
         columns=["value"], rows=rows))
     write_json(output, f"{tag}.cov.json", dict(
-        schema_version="plumb.matrix/v0", id=f"{tag}_covariance", axis_manifest_sha256=digest,
+        schema_version="plumb.matrix/v1", id=f"{tag}_covariance", axis_manifest_sha256=digest,
         labels=labels, includes=[], entries=[[f"{v:.14f}" for v in row] for row in cov]))
 
 

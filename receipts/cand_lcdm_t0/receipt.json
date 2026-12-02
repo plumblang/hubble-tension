@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-8d72a71a903585f4e3ec80cafff99ff3ad9f8f37193639b9c8ad5645a8a79883",
-    "timestamp_utc": "unix:1796163711",
-    "plumb_version": "0.0.0",
+    "attempt_id": "attempt-17139acb1c4a775db2186151b4f97ad0bb5297c847f15347bc1e080a5c50c420",
+    "timestamp_utc": "unix:1796177520",
+    "plumb_version": "0.0.1",
     "target": "ladder/candidates/cand_lcdm_t0.plumb",
-    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
-    "inputs_sha256": "a33b18cad1fac0664746981bcb0ebe1b7f981ab3c1c20a22a6cc6198f9035d99",
-    "ir_sha256": "5d11bd0d67c3539112f31a6137745794d1791e50e96cd5292dd161bdbd740513",
-    "body_sha256": "ee9aa742ddcf2fc0d1a50dd73201fd77ab52af0be9a0cecf83cd21560a55d77c",
+    "std_lock_sha256": "2043f374191b78c19d0e3e664b09b502c25c0c9fa0c2d381612b12cd193de6ac",
+    "inputs_sha256": "cd9f4ce714a7afdc73328216de89d47b406809b2c0ae99e6e7c8c41b1a847006",
+    "ir_sha256": "87218b32aa7b8944b06facb925c11f290ac01d81b79ef0ca8cee212d27bf0522",
+    "body_sha256": "13e8f324ab7d1aa5259a5000beaf6fe9f4e18b1b7c2baf5792d407cee06c1282",
     "execution": {
       "state": "completed"
     }
@@ -20,7 +20,7 @@
       "complexity": {
         "free_parameters": 4,
         "numeric_literals": 1,
-        "candidate_assumptions": 9,
+        "candidate_assumptions": 10,
         "dropped_assumptions": 0,
         "price": 5
       },
@@ -31,7 +31,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "5d11bd0d67c3539112f31a6137745794d1791e50e96cd5292dd161bdbd740513",
+    "ir_sha256": "87218b32aa7b8944b06facb925c11f290ac01d81b79ef0ca8cee212d27bf0522",
     "scope_id": "hubble.t0_core_audit",
     "coverage": {
       "total_obligations": 2,
@@ -55,7 +55,7 @@
           "disposition": "blocked",
           "reason": "incompatible_conditioning",
           "blocked_by": "calibration.shoes_2022_baseline",
-          "detail": "`shoes_2022_h0` is conditioned on `shoes_cepheid_sn_ladder` requiring `calibration.shoes_2022_baseline`, which the model does not grant; candidate `early_rd_shift.cosmo.hubble_constant` asserts it, but candidate grants carry no authority under audit"
+          "detail": "`shoes_2022_h0` is conditioned on `shoes_cepheid_sn_ladder` requiring `calibration.shoes_2022_baseline`, which the model does not grant; candidate `reference_background.cosmo.hubble_constant` asserts it, but candidate grants carry no authority under audit"
         },
         "assumptions": {
           "assumptions": {
@@ -95,6 +95,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "candidate reference_background.cosmo.hubble_constant"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "candidate reference_background.cosmo.hubble_constant"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -125,11 +131,11 @@
               "statement": "Low-redshift Hubble-flow expansion",
               "introduced_by": "candidate reference_background.cosmo.hubble_constant"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -189,7 +195,6 @@
           "phenomenon": "Native 3492 by 47 GLS fit and projection certificate"
         }
       }
-    },
-    "emitted_artifacts": {}
+    }
   }
 }

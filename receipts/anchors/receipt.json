@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-52821a10819c66cb3fc97553233a810b0d81dd87a966fbebc8859d63975749d2",
-    "timestamp_utc": "unix:1796163709",
-    "plumb_version": "0.0.0",
+    "attempt_id": "attempt-19015abf42547b2b020b32b991bf7416891dad8dd8908f998f0dc4a518f090e5",
+    "timestamp_utc": "unix:1796177520",
+    "plumb_version": "0.0.1",
     "target": "ladder/anchors.plumb",
-    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
-    "inputs_sha256": "17ad10973c4b84a74e25d2de15a632fb84757b6ae86707cab4db54c3427775cd",
-    "ir_sha256": "3d11fcbef5a3492ca486ab74ff0e059484619e5db0fc25365b31e0050ac670c2",
-    "body_sha256": "2a4a7cdef8eb8c59ce85ecb55e6bbf60dc4b4f588ec257eab46b8ed43db5bd9b",
+    "std_lock_sha256": "2043f374191b78c19d0e3e664b09b502c25c0c9fa0c2d381612b12cd193de6ac",
+    "inputs_sha256": "a477ed4ecf9a166801349bcce94ffc1dabc91383fe6fb4f94b41039b3b9eb409",
+    "ir_sha256": "95de5345805288a78d0f6280f8fc3c0dcb20c83a6c6fdfe7904601f1412eb0e5",
+    "body_sha256": "00f2bb40d9cb431f6c643b683feb24f3237449f2e9abe4765a754703c037c9d0",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "3d11fcbef5a3492ca486ab74ff0e059484619e5db0fc25365b31e0050ac670c2",
+    "ir_sha256": "95de5345805288a78d0f6280f8fc3c0dcb20c83a6c6fdfe7904601f1412eb0e5",
     "coverage": {
       "total_obligations": 7,
       "counts": {
@@ -71,11 +71,11 @@
               "statement": "Keplerian water-maser disk in NGC 4258",
               "introduced_by": "ngc4258_maser"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -87,7 +87,7 @@
         },
         "active_biases": [
           "ngc4258_maser.noise",
-          "ngc4258_maser.maser_disk_sys",
+          "ngc4258_maser.shared.maser_disk_sys",
           "reid_modulus.noise"
         ],
         "checker_id": "consistency_graph",
@@ -274,11 +274,11 @@
               "statement": "mu = 29.55 mag",
               "introduced_by": "shifted_disk_modulus"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -308,7 +308,6 @@
       "gaia_field_within_std_bound": true,
       "gaia_reference_parallax": true,
       "shifted_disk_modulus": true
-    },
-    "emitted_artifacts": {}
+    }
   }
 }

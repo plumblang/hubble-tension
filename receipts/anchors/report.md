@@ -1,10 +1,10 @@
 # Plumb Receipt: `ladder/anchors.plumb`
 
-- Attempt: `attempt-52821a10819c66cb3fc97553233a810b0d81dd87a966fbebc8859d63975749d2`
+- Attempt: `attempt-19015abf42547b2b020b32b991bf7416891dad8dd8908f998f0dc4a518f090e5`
 - Target: `ladder/anchors.plumb`
-- IR SHA-256: `3d11fcbef5a3492ca486ab74ff0e059484619e5db0fc25365b31e0050ac670c2`
-- Inputs SHA-256: `17ad10973c4b84a74e25d2de15a632fb84757b6ae86707cab4db54c3427775cd`
-- Body SHA-256: `2a4a7cdef8eb8c59ce85ecb55e6bbf60dc4b4f588ec257eab46b8ed43db5bd9b`
+- IR SHA-256: `95de5345805288a78d0f6280f8fc3c0dcb20c83a6c6fdfe7904601f1412eb0e5`
+- Inputs SHA-256: `a477ed4ecf9a166801349bcce94ffc1dabc91383fe6fb4f94b41039b3b9eb409`
+- Body SHA-256: `00f2bb40d9cb431f6c643b683feb24f3237449f2e9abe4765a754703c037c9d0`
 
 ## Coverage
 

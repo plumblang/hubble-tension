@@ -25,7 +25,7 @@ SOURCES = [
 
 
 def write(directory, name, schema, **fields):
-    doc = dict(schema_version=f"plumb.{schema}/v0", id=name, **fields)
+    doc = dict(schema_version=f"plumb.{schema}/v1", id=name, **fields)
     data = (json.dumps(doc, indent=2) + "\n").encode()
     (directory / (name + ".json")).write_bytes(data)
     digest = hashlib.sha256(data).hexdigest()

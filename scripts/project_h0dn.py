@@ -256,7 +256,7 @@ def export_artifacts(dest: Path, b_labels, res_p, c_p, params_p, invsol_p, ihub,
     hash_183 = write_json(
         dest,
         "h0dn_v00_proj_axes.json",
-        dict(schema_version="plumb.axis_manifest/v0", id="h0dn_v00_proj_axes", items=axes_183),
+        dict(schema_version="plumb.axis_manifest/v1", id="h0dn_v00_proj_axes", items=axes_183),
     )
     rows_183 = [
         dict(label=lbl, values={"value": f"{val:.12f}"})
@@ -266,7 +266,7 @@ def export_artifacts(dest: Path, b_labels, res_p, c_p, params_p, invsol_p, ihub,
         dest,
         "h0dn_v00_proj_means.json",
         dict(
-            schema_version="plumb.table/v0",
+            schema_version="plumb.table/v1",
             id="h0dn_v00_proj_means",
             axis_manifest_sha256=hash_183,
             columns=["value"],
@@ -295,13 +295,13 @@ def export_artifacts(dest: Path, b_labels, res_p, c_p, params_p, invsol_p, ihub,
     hash_2 = write_json(
         dest,
         "h0dn_v00_h0_mb_axes.json",
-        dict(schema_version="plumb.axis_manifest/v0", id="h0dn_v00_h0_mb_axes", items=axes_2),
+        dict(schema_version="plumb.axis_manifest/v1", id="h0dn_v00_h0_mb_axes", items=axes_2),
     )
     write_json(
         dest,
         "h0dn_v00_h0_mb_means.json",
         dict(
-            schema_version="plumb.table/v0",
+            schema_version="plumb.table/v1",
             id="h0dn_v00_h0_mb_means",
             axis_manifest_sha256=hash_2,
             columns=["value"],
@@ -312,7 +312,7 @@ def export_artifacts(dest: Path, b_labels, res_p, c_p, params_p, invsol_p, ihub,
         dest,
         "h0dn_v00_h0_mb_cov.json",
         dict(
-            schema_version="plumb.matrix/v0",
+            schema_version="plumb.matrix/v1",
             id="h0dn_v00_h0_mb_cov",
             axis_manifest_sha256=hash_2,
             labels=labels_2,

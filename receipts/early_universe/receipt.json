@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-e80b53c324272159610cea8c060ca277fbda6d0c30af36e94f0e976b1bedf04b",
-    "timestamp_utc": "unix:1796163762",
-    "plumb_version": "0.0.0",
+    "attempt_id": "attempt-55090a4681cb12e7dcf10b6d6eda03374c8e73000d1eff98abd4f76f350667e1",
+    "timestamp_utc": "unix:1796177535",
+    "plumb_version": "0.0.1",
     "target": "ladder/early_universe.plumb",
-    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
-    "inputs_sha256": "7d90faa653939ab9ca651955111098c3d993051d6acb9b1e0dee814e91331689",
-    "ir_sha256": "d55e3987c35c056fea967e8fabc2e729cd7135cb552586c2816b025c62a8761f",
-    "body_sha256": "ce9ca4fb8be4225ae49ce81e75829655ec314f9a243ee782626620c93e1ba526",
+    "std_lock_sha256": "2043f374191b78c19d0e3e664b09b502c25c0c9fa0c2d381612b12cd193de6ac",
+    "inputs_sha256": "facce862c66af69299b9950487825e002dd9ab15d71039b41d1237e708f871fc",
+    "ir_sha256": "85026af7bcff6ad62ad07038cab60b68c8d9b29973e99780b2e7dd7e4e927a0d",
+    "body_sha256": "577c881709a6444b963b0a7a51050d04f91910e66b73aae17723e6b0cc7165e5",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "d55e3987c35c056fea967e8fabc2e729cd7135cb552586c2816b025c62a8761f",
+    "ir_sha256": "85026af7bcff6ad62ad07038cab60b68c8d9b29973e99780b2e7dd7e4e927a0d",
     "coverage": {
       "total_obligations": 6,
       "counts": {
@@ -89,6 +89,12 @@
               "kind": "physical_ontology",
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "p_act_lb"
+            },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "summary_lcdm.cosmo.hubble_constant"
             },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
@@ -166,6 +172,12 @@
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "desi_dr2_bao"
             },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "summary_lcdm.cosmo.hubble_constant"
+            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
@@ -212,7 +224,7 @@
         "measures": {
           "overlap.class": "Duplicate",
           "overlap.count": "1",
-          "overlap.first": "dc61b5df4381ab9617a50152045ba007e2eb0c82c6942ce35bd667a6860f1c05#value"
+          "overlap.first": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8#value"
         }
       },
       "inverse_ladder_at_eq19": {
@@ -368,7 +380,7 @@
         "disposition": {
           "disposition": "blocked",
           "reason": "unknown_dataset_dependence",
-          "detail": "`planck_2018_h0` and `planck_2018_rd` both read the shared lineage origin `planck_2018_base_lcdm_posterior`, the shared lineage origin `planck_2018_cmb_likelihood`, so the joint comparison would count it twice"
+          "detail": "`planck_2018_h0` and `planck_2018_rd` both read the opaque lineage tag `benchmark.planck_pr3_commander_tt_simall_ee_low_ell`, the shared lineage origin `planck_2018_base_lcdm_posterior`, the shared lineage origin `planck_2018_cmb_likelihood`, so the joint comparison would count it twice"
         },
         "assumptions": {
           "assumptions": {
@@ -382,6 +394,12 @@
               "id": "ontology.cold_dark_matter",
               "kind": "physical_ontology",
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
               "introduced_by": "planck_2018_base_lcdm_posterior"
             },
             "ontology.standard_bbn_recombination": {
@@ -429,8 +447,8 @@
         "checker_id": "consistency_graph",
         "measures": {
           "overlap.class": "SharedLineage",
-          "overlap.count": "2",
-          "overlap.first": "std.cosmology.cmb_bao.planck_2018_base_lcdm_posterior, std.cosmology.cmb_bao.planck_2018_cmb_likelihood"
+          "overlap.count": "3",
+          "overlap.first": "benchmark.planck_pr3_commander_tt_simall_ee_low_ell, std.cosmology.cmb_bao.planck_2018_base_lcdm_posterior, std.cosmology.cmb_bao.planck_2018_cmb_likelihood"
         }
       }
     },
@@ -441,7 +459,6 @@
       "inverse_ladder_at_eq19": true,
       "inverse_ladder_at_local_rate": true,
       "planck_joint_marginals": true
-    },
-    "emitted_artifacts": {}
+    }
   }
 }

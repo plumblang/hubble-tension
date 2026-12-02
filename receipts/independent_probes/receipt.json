@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-db3b61026e1fd892281511100de1d77debc951bc935b94c0d17269ff3292bb41",
-    "timestamp_utc": "unix:1796163774",
-    "plumb_version": "0.0.0",
+    "attempt_id": "attempt-8b24f64fe6125416731da3049875e51b32e9c5115fc782dfdc3c72cd18abae44",
+    "timestamp_utc": "unix:1796177539",
+    "plumb_version": "0.0.1",
     "target": "ladder/independent_probes.plumb",
-    "std_lock_sha256": "94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53",
-    "inputs_sha256": "26cbc60f3c2343f417b85e1bfb0fab5164ef28e3e3aae6b105463a91d56892e5",
-    "ir_sha256": "9896f3eaaa9b6b64e5d4778fb002c9b2cb25188286771b9ea562ae3616fb7f01",
-    "body_sha256": "30a1c4e8e5029ebb204d413e5c6917081b6bb57d460dccca3f21eee8fbc8cbe9",
+    "std_lock_sha256": "2043f374191b78c19d0e3e664b09b502c25c0c9fa0c2d381612b12cd193de6ac",
+    "inputs_sha256": "496ba35759332ce58a45fc6d97064594041e482547d5da0650b0622c32b45555",
+    "ir_sha256": "cb0abd357c3df9ca7dee804718b2383be2f7b54ea2cc3a49c444d1f3fb4c49d6",
+    "body_sha256": "509e438c338e61852f867f7826c3a15857f693f3eff013abb987376ca4968ccc",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "9896f3eaaa9b6b64e5d4778fb002c9b2cb25188286771b9ea562ae3616fb7f01",
+    "ir_sha256": "cb0abd357c3df9ca7dee804718b2383be2f7b54ea2cc3a49c444d1f3fb4c49d6",
     "coverage": {
       "total_obligations": 12,
       "counts": {
@@ -140,6 +140,7 @@
           }
         },
         "active_biases": [
+          "epm_statistical.noise",
           "epm_transfer_sensitivity.epm_transfer_scenario"
         ],
         "checker_id": "bounded_gaussian",
@@ -177,6 +178,12 @@
               "kind": "physical_ontology",
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
+              "introduced_by": "summary_lcdm.cosmo.hubble_constant"
             },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
@@ -239,7 +246,7 @@
         "disposition": {
           "disposition": "blocked",
           "reason": "unknown_dataset_dependence",
-          "detail": "`xu_frb` and `planck_2018_h0` both read the shared lineage origin `planck_2018_cmb_likelihood`, so the joint comparison would count it twice"
+          "detail": "`xu_frb` and `planck_2018_h0` both read the opaque lineage tag `benchmark.planck_pr3_commander_tt_simall_ee_low_ell`, the shared lineage origin `planck_2018_cmb_likelihood`, so the joint comparison would count it twice"
         },
         "assumptions": {
           "assumptions": {
@@ -253,6 +260,12 @@
               "id": "ontology.cold_dark_matter",
               "kind": "physical_ontology",
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "planck_2018_base_lcdm_posterior"
+            },
+            "ontology.planck_base_gravity": {
+              "id": "ontology.planck_base_gravity",
+              "kind": "physical_ontology",
+              "statement": "The expansion, perturbations and lensing used to extract the base-Lambda CDM marginals obey general relativity with constant Newtonian G.",
               "introduced_by": "planck_2018_base_lcdm_posterior"
             },
             "ontology.standard_bbn_recombination": {
@@ -307,8 +320,8 @@
           "at.H0.fixed": "70",
           "at.H0.unit": "km/s/Mpc",
           "overlap.class": "SharedLineage",
-          "overlap.count": "1",
-          "overlap.first": "std.cosmology.cmb_bao.planck_2018_cmb_likelihood"
+          "overlap.count": "2",
+          "overlap.first": "benchmark.planck_pr3_commander_tt_simall_ee_low_ell, std.cosmology.cmb_bao.planck_2018_cmb_likelihood"
         }
       },
       "lens_des_shape_reused": {
@@ -437,11 +450,11 @@
               "statement": "R22 fixed deceleration and jerk",
               "introduced_by": "r22_intercept"
             },
-            "stat.box_bound_modeling": {
-              "id": "stat.box_bound_modeling",
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -457,7 +470,9 @@
             }
           }
         },
-        "active_biases": [],
+        "active_biases": [
+          "shoes_hubble_flow_aB.noise"
+        ],
         "checker_id": "consistency_graph",
         "measures": {
           "overlap.class": "SharedLineage",
@@ -504,11 +519,17 @@
               "statement": "JWST tip calibrated fluctuation magnitudes",
               "introduced_by": "trgb_sbf"
             },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
             "stat.box_bound_modeling": {
               "id": "stat.box_bound_modeling",
               "kind": "statistical_model",
-              "statement": "Published systematics treated as hard bounds",
-              "introduced_by": "ngc4258_maser"
+              "statement": "Assumed hard envelope for sensitivity studies",
+              "introduced_by": "pv_flow_model_sys"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -690,7 +711,6 @@
       "sheet_rescales_source": true,
       "td26_reference_membership": true,
       "td26_reference_outside": true
-    },
-    "emitted_artifacts": {}
+    }
   }
 }

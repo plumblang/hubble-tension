@@ -174,7 +174,7 @@ def export_artifacts(dest: Path, bin_z, mu_b, c_b, bin_leg):
     axis_hash = write_json(
         dest,
         "dovekie_split_axes.json",
-        dict(schema_version="plumb.axis_manifest/v0", id="dovekie_split_axes", items=axes_items),
+        dict(schema_version="plumb.axis_manifest/v1", id="dovekie_split_axes", items=axes_items),
     )
     rows = [
         dict(
@@ -187,7 +187,7 @@ def export_artifacts(dest: Path, bin_z, mu_b, c_b, bin_leg):
         dest,
         "dovekie_split_means.json",
         dict(
-            schema_version="plumb.table/v0",
+            schema_version="plumb.table/v1",
             id="dovekie_split_means",
             axis_manifest_sha256=axis_hash,
             columns=["value", "is_legacy"],
