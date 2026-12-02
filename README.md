@@ -2,7 +2,7 @@
 
 Each directory in `analyses/` represents one proposed mechanism. Its README identifies the source papers, equations, test point and limits. Its candidate predicts observables under stated assumptions. The [triage report](triage_report.md) links each verdict to the receipt. [Flat ΛCDM](baseline/README.md) is the reference control.
 
-The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **9f3e95dae1b9689fe70a0237de4a454ab4f2c495**, with embedded standard-library lock SHA-256 **ca00390c0ad79f2d948bb972bfb5f790db27f4790127b898a4988136609724e5**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
+The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **f3997b08df54f2842c8c2982e0197ad466cc22da**, with embedded standard-library lock SHA-256 **d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
 
 ## Literature analyses
 
@@ -11,7 +11,7 @@ The installed Plumb standard library owns the data, axis manifests, covariance, 
 | [Axion-like early dark energy](analyses/early_dark_energy/README.md) | Jhaveri CMB + BAO and Poulin P-ACT-LBS + SH0ES | Both primary points lack early CMB and BAO coverage. At the SH0ES-inclusive point, PArthENoPE with nuclear-rate uncertainty clears the D/H budget and PRIMAT crosses it. [D-only results](research/bbn_rates/README.md) |
 | [Extra radiation](analyses/extra_radiation/README.md) | ACT free-streaming, signed N_eff minimum | The ACT minimum fails to reconcile the local absolute scale with the SN distances. |
 | [Electron mass at recombination](analyses/varying_electron_mass/README.md) | ACT varying-mass minimum | The local absolute scale conflicts with the SN distances. The independent-of-normalization Dovekie shape also exceeds its companion budget. |
-| [Late evolving dark energy](analyses/late_w0wa/README.md) | DESI full-CMB MAP and DES-Dovekie highest-posterior chain sample | Both primary points conflict on R22 plus retained Pantheon+. The Dovekie sample meets the individual observational budgets. Its shared R22 supernova leaves the joint audit uncovered. |
+| [Late evolving dark energy](analyses/late_w0wa/README.md) | DESI full-CMB MAP and DES-Dovekie highest-posterior chain sample | Both primary points conflict on the Pantheon+ Cepheid calibration and retained supernova distances. The Dovekie sample meets the individual observational budgets. Its shared R22 supernova leaves the joint audit uncovered. |
 | [Screened fifth force](analyses/screened_fifth_force/README.md) | Reconstructed stellar-response witness | Primary accommodation; see the diagnostic companions. |
 
 Each of the four literature cosmologies has a primary audit with its cosmological coordinates pinned and the unreported study nuisances free. The paper's mechanism range is also audited. Its acoustic-angle prior generally does not project to a rectangular H₀ box; each analysis specifies its projected or restricted domain. A contradiction at a published point applies only to that cosmology and the stated calibrations.
