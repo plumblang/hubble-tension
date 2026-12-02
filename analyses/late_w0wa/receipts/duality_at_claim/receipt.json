@@ -1,0 +1,118 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-01ae836e4edad184426f97e097fa4a40f8a89752da9621d0a4e94e6c3088fb18",
+    "timestamp_utc": "unix:1796228893",
+    "plumb_version": "0.0.1",
+    "target": "analyses/late_w0wa/candidate.plumb",
+    "std_lock_sha256": "d930191ed80b55050f2a208ca835075c153e82049e5e1f1e857ead57c6fea18b",
+    "inputs_sha256": "caf777626528ef4b73be6cc018df657004ac2fc427b66af9b99e10d35b0e4026",
+    "ir_sha256": "5056c2c5daceb399fbc44293894a174fe0ac75609a9f89549e866965131487d5",
+    "body_sha256": "8abffb29557fa41bb10b1e4d5e66b079de8aee29d45b9816305d4dd9c7ae0fa1",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 2,
+        "numeric_literals": 17,
+        "candidate_assumptions": 4,
+        "dropped_assumptions": 0,
+        "price": 19
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unused_parameters": [
+        "M_B",
+        "delay"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.flat_lcdm_background"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "5056c2c5daceb399fbc44293894a174fe0ac75609a9f89549e866965131487d5",
+    "scope_id": "std.cosmology.hubble_companion_duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.hubble_companion_duality::duality_tilt"
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_duality::duality_tilt": {
+        "obligation_id": "std.cosmology.hubble_companion_duality::duality_tilt",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.flat_lcdm_background",
+          "detail": "`artola_dovekie_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_dovekie_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_dovekie_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_dovekie_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.propagation.tilt"
+      }
+    }
+  }
+}

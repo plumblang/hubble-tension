@@ -1,10 +1,10 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-5dbff33243aa5cecfde73478c5f7262d82b2116a55f490d51ccda6bfdf72452f`
+- Attempt: `attempt-166db45e5d2ab8913fc3088f20561d22d8dcb74fc37b55136100f27630ab5cd9`
 - Target: `baseline/candidate.plumb`
-- IR SHA-256: `1cb88d6a418cf1f6717fb82256bc17e057c0f5f5c4f027245109c33055710c04`
-- Inputs SHA-256: `c260787104090934a1f16922f1d400749d7d117d91c14e7c5385dcd7683c757c`
-- Body SHA-256: `8c36a3920a417f189855e466be09f2628274e0650ebb8c3efb5a26dfb9f7e24f`
+- IR SHA-256: `cfd0bdc39a9f042a0a8adc1c2e1a2a28bdcae39fbc9ebdbd649b3148a77b6f8d`
+- Inputs SHA-256: `130572f2214c2788b94d9e2d73f3501ec13eb96430f87333fb159fee7f21c6d5`
+- Body SHA-256: `baee46134f178a775150428b65c89cb81a28d78b71f8e10e02a5d560befb8d19`
 
 ## Audit Summary
 

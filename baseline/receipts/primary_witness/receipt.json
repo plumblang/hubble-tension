@@ -4,14 +4,14 @@
     "certificate_memo_hits": [
       "7d2cf2fa5244ddd9bf1923ad602b1fdaeed6b7196f2c5ef4d55300336221d510"
     ],
-    "attempt_id": "attempt-698e157d266075f49007686c4c7babfcdb0ced67d5fac3c34b94075f41236dcd",
-    "timestamp_utc": "unix:1796223697",
+    "attempt_id": "attempt-4be243d4cf7165a6cd7f766cb08dea631880c71e4e770bf245378371abd2f614",
+    "timestamp_utc": "unix:1796228772",
     "plumb_version": "0.0.1",
     "target": "baseline/candidate.plumb",
-    "std_lock_sha256": "baa4ad5c674332395340d0f66578b56e4342fc62fd14e14ebf2871c6c3bd0703",
-    "inputs_sha256": "20763a683e5e16e0d49169c6e0a84548441303e3a269bcad6ab65cbcc25840e6",
-    "ir_sha256": "67000fd949876729ad3b3569ef10f6451cfa7f93d8538b6b76cb77a898ea1bbc",
-    "body_sha256": "d8b34271d5f0703e126189d0342c222308fe841ceb057c9204af39a39d122406",
+    "std_lock_sha256": "d930191ed80b55050f2a208ca835075c153e82049e5e1f1e857ead57c6fea18b",
+    "inputs_sha256": "4420882624ba723323240b77ddc48cda2a7da011b6b57c7bebb3f6e5008120bd",
+    "ir_sha256": "fbe1a09585267df256598202dcc9b9702e0294c75d1cd69a171b91be832d7862",
+    "body_sha256": "22207cf8245bf25f07cb5674b76bc1df691abfc8808ab1ac191c31793020e37c",
     "execution": {
       "state": "completed"
     }
@@ -29,13 +29,13 @@
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "67000fd949876729ad3b3569ef10f6451cfa7f93d8538b6b76cb77a898ea1bbc",
+    "ir_sha256": "fbe1a09585267df256598202dcc9b9702e0294c75d1cd69a171b91be832d7862",
     "scope_id": "std.cosmology.hubble_backbone",
     "coverage": {
-      "total_obligations": 7,
+      "total_obligations": 9,
       "uncovered": 0,
       "counts": {
-        "compared": 6,
+        "compared": 8,
         "conflict": 1
       },
       "first_blocked": null
@@ -464,6 +464,144 @@
           "witness.little_h.unit": "Dimensionless"
         }
       },
+      "std.cosmology.hubble_backbone::deuterium": {
+        "obligation_id": "std.cosmology.hubble_backbone::deuterium",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "absorber_deuterium_fit(calibration.primordial_deuterium_fit)",
+              "observation_sha256": "inline:cooke_2018_dh",
+              "prediction_sha256": "bridge:backbone_lcdm_baseline.bbn.deuterium_ratio",
+              "axis_sha256": "",
+              "value": "14864955176238123739596600207472481914499897892481/13154638780217017480898342267759387724789756877956",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
+            },
+            "regime.bbn_equivalent_radiation": {
+              "id": "regime.bbn_equivalent_radiation",
+              "kind": "regime_approximation",
+              "statement": "Constant equivalent radiation at weak freezeout",
+              "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "std.cosmology.hubble_backbone::deuterium::box.M_B": {
+              "id": "std.cosmology.hubble_backbone::deuterium::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.hubble_backbone::deuterium"
+            },
+            "std.cosmology.hubble_backbone::deuterium::box.b": {
+              "id": "std.cosmology.hubble_backbone::deuterium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "std.cosmology.hubble_backbone::deuterium"
+            },
+            "std.cosmology.hubble_backbone::deuterium::box.bc": {
+              "id": "std.cosmology.hubble_backbone::deuterium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "std.cosmology.hubble_backbone::deuterium"
+            },
+            "std.cosmology.hubble_backbone::deuterium::box.delay": {
+              "id": "std.cosmology.hubble_backbone::deuterium::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.hubble_backbone::deuterium"
+            },
+            "std.cosmology.hubble_backbone::deuterium::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::deuterium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "std.cosmology.hubble_backbone::deuterium"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "backbone_lcdm_baseline.bbn.deuterium_ratio",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "chi2.hi": "14864955176238123739596600207472481914499897892481/13154638780217017480898342267759387724789756877956",
+          "chi2_min.hi": "326840836101631903285989896379625656910705059779281/329382357030488398802011053890592230356333908456900",
+          "chi2_min.lo": "0",
+          "param.M_B.hi": "-191/10",
+          "param.M_B.lo": "-98/5",
+          "param.M_B.unit": "mag",
+          "param.b.hi": "117/5000",
+          "param.b.lo": "107/5000",
+          "param.b.unit": "Dimensionless",
+          "param.bc.hi": "3/20",
+          "param.bc.lo": "13/100",
+          "param.bc.unit": "Dimensionless",
+          "param.delay.hi": "2/5",
+          "param.delay.lo": "1/5",
+          "param.delay.unit": "Gyr",
+          "param.little_h.hi": "4/5",
+          "param.little_h.lo": "3/5",
+          "param.little_h.unit": "Dimensionless",
+          "witness.M_B": "-2426/125",
+          "witness.M_B.unit": "mag",
+          "witness.b": "22389/1000000",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "13983/100000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.delay": "1/4",
+          "witness.delay.unit": "Gyr",
+          "witness.little_h": "68339/100000",
+          "witness.little_h.unit": "Dimensionless"
+        }
+      },
       "std.cosmology.hubble_backbone::early": {
         "obligation_id": "std.cosmology.hubble_backbone::early",
         "execution": {
@@ -477,13 +615,13 @@
           "outcome": {
             "outcome": "compared",
             "record": {
-              "metric": "chi2.hi",
-              "conditioning": "early_lcdm(regime.early_cmb_compression,ontology.standard_bbn_recombination);absorber_deuterium_fit(calibration.primordial_deuterium_fit);nebular_helium_fit(calibration.primordial_helium_fit)",
-              "observation_sha256": "fcb5aa0c9c0306c6d1cfce57ba41ff26ad4d14e6e95ec94f9d139d807b6ad2a5;inline:cooke_2018_dh;inline:aver_2021_yp",
-              "prediction_sha256": "bridge:backbone_lcdm_baseline.acoustic,backbone_lcdm_baseline.bbn.deuterium_ratio,yp_from_delta_neff(backbone_lcdm_baseline.particle.delta_neff)",
+              "metric": "chi2",
+              "conditioning": "early_lcdm(regime.early_cmb_compression,ontology.standard_bbn_recombination)",
+              "observation_sha256": "fcb5aa0c9c0306c6d1cfce57ba41ff26ad4d14e6e95ec94f9d139d807b6ad2a5",
+              "prediction_sha256": "bridge:backbone_lcdm_baseline.acoustic",
               "covariance_sha256": "6a5160f988adaadd3e2e699778c53ac6d2b4d0a87b567400cc002edac1adbe4d",
-              "axis_sha256": "6c7e52af53d43ab452e7de7a85f83b8e8d9cd5e6e3eb48735ea365712e93201f;;",
-              "value": "114526799245385925738784824438024771534743/12292700505018901992614407693472626638848",
+              "axis_sha256": "6c7e52af53d43ab452e7de7a85f83b8e8d9cd5e6e3eb48735ea365712e93201f",
+              "value": "17848261402260848922938421665645470839/4934569868850512248501408515625000000",
               "unit": "dimensionless"
             }
           }
@@ -496,35 +634,11 @@
               "statement": "CODATA 2022 recommended adjustment of fundamental physical constants.",
               "introduced_by": "backbone_lcdm_baseline.acoustic"
             },
-            "calibration.primordial_deuterium_fit": {
-              "id": "calibration.primordial_deuterium_fit",
-              "kind": "calibration_and_instrument",
-              "statement": "Metal-poor absorber deuterium profiles",
-              "introduced_by": "cooke_2018_dh"
-            },
-            "calibration.primordial_helium_fit": {
-              "id": "calibration.primordial_helium_fit",
-              "kind": "calibration_and_instrument",
-              "statement": "Nebular helium extrapolation to zero metallicity",
-              "introduced_by": "aver_2021_yp"
-            },
             "ontology.standard_bbn_recombination": {
               "id": "ontology.standard_bbn_recombination",
               "kind": "physical_ontology",
               "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
               "introduced_by": "early_cmb_gaussian"
-            },
-            "regime.bbn_equivalent_radiation": {
-              "id": "regime.bbn_equivalent_radiation",
-              "kind": "regime_approximation",
-              "statement": "Constant equivalent radiation at weak freezeout",
-              "introduced_by": "backbone_lcdm_baseline.particle.delta_neff"
-            },
-            "regime.bbn_linear_helium": {
-              "id": "regime.bbn_linear_helium",
-              "kind": "regime_approximation",
-              "statement": "Adopt the expansion-only first derivative at fixed baryon density for |Delta N_eff| <= 0.1 as a local sensitivity model. Its curvature is unquantified.",
-              "introduced_by": "backbone_lcdm_baseline.particle.delta_neff"
             },
             "regime.blackbody_photon_gas": {
               "id": "regime.blackbody_photon_gas",
@@ -537,12 +651,6 @@
               "kind": "regime_approximation",
               "statement": "Standard early physics with late effects marginalized",
               "introduced_by": "early_cmb_gaussian"
-            },
-            "regime.fixed_cooke_rates": {
-              "id": "regime.fixed_cooke_rates",
-              "kind": "regime_approximation",
-              "statement": "Use the Cooke Eq. 11 deuterium response with fixed nuclear rates.",
-              "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
             },
             "regime.linearized_theta_star": {
               "id": "regime.linearized_theta_star",
@@ -567,12 +675,6 @@
               "kind": "regime_approximation",
               "statement": "Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance",
               "introduced_by": "backbone_lcdm_baseline.acoustic"
-            },
-            "stat.abundance_marginal": {
-              "id": "stat.abundance_marginal",
-              "kind": "statistical_model",
-              "statement": "Gaussian primordial abundance uncertainty",
-              "introduced_by": "cooke_2018_dh"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -613,12 +715,10 @@
           }
         },
         "active_biases": [
-          "early_cmb_gaussian.noise",
-          "cooke_2018_dh.noise",
-          "aver_2021_yp.noise"
+          "early_cmb_gaussian.noise"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "backbone_lcdm_baseline.acoustic,backbone_lcdm_baseline.bbn.deuterium_ratio,yp_from_delta_neff(backbone_lcdm_baseline.particle.delta_neff)",
+        "bridge_id": "backbone_lcdm_baseline.acoustic",
         "measures": {
           "at.M_B.hi": "-191/10",
           "at.M_B.lo": "-98/5",
@@ -635,12 +735,9 @@
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
-          "aver_2021_yp.chi2.hi": "81/289",
-          "chi2.hi": "114526799245385925738784824438024771534743/12292700505018901992614407693472626638848",
-          "chi2_min.hi": "114526799245385925738784824438024771534743/12292700505018901992614407693472626638848",
+          "chi2": "17848261402260848922938421665645470839/4934569868850512248501408515625000000",
+          "chi2_min.hi": "48453638427629548403552087283953982441957091413450462997745093210608425399/104946694669324825068993496671888890121317478400878869091450880000000000000",
           "chi2_min.lo": "0",
-          "cooke_2018_dh.chi2.hi": "46408869991672584235122607256608166888427734375/8563486156235759286349715816696970818296479744",
-          "early_cmb_gaussian.chi2.hi": "17848261402260848922938421665645470839/4934569868850512248501408515625000000",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
           "param.M_B.unit": "mag",
@@ -653,11 +750,9 @@
           "param.delay.hi": "2/5",
           "param.delay.lo": "1/5",
           "param.delay.unit": "Gyr",
-          "param.little_h.hi": "4/5",
+          "param.little_h.hi": "7/10",
           "param.little_h.lo": "3/5",
           "param.little_h.unit": "Dimensionless",
-          "q_dmap.hi": "10924305947258777732845099/1208925819614629174706176",
-          "q_dmap.lo": "-1955115848345983672351363/302231454903657293676544",
           "witness.M_B": "-2426/125",
           "witness.M_B.unit": "mag",
           "witness.b": "22389/1000000",
@@ -765,13 +860,7 @@
               "id": "regime.bbn_equivalent_radiation",
               "kind": "regime_approximation",
               "statement": "Constant equivalent radiation at weak freezeout",
-              "introduced_by": "backbone_lcdm_baseline.particle.delta_neff"
-            },
-            "regime.bbn_linear_helium": {
-              "id": "regime.bbn_linear_helium",
-              "kind": "regime_approximation",
-              "statement": "Adopt the expansion-only first derivative at fixed baryon density for |Delta N_eff| <= 0.1 as a local sensitivity model. Its curvature is unquantified.",
-              "introduced_by": "backbone_lcdm_baseline.particle.delta_neff"
+              "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
             },
             "regime.blackbody_photon_gas": {
               "id": "regime.blackbody_photon_gas",
@@ -785,10 +874,10 @@
               "statement": "Standard early physics with late effects marginalized",
               "introduced_by": "early_cmb_gaussian"
             },
-            "regime.fixed_cooke_rates": {
-              "id": "regime.fixed_cooke_rates",
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
               "kind": "regime_approximation",
-              "statement": "Use the Cooke Eq. 11 deuterium response with fixed nuclear rates.",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
               "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
             },
             "regime.gl8_quadrature": {
@@ -959,6 +1048,36 @@
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "std.cosmology.hubble_backbone::clocks"
             },
+            "std.cosmology.hubble_backbone::deuterium::box.M_B": {
+              "id": "std.cosmology.hubble_backbone::deuterium::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.hubble_backbone::deuterium"
+            },
+            "std.cosmology.hubble_backbone::deuterium::box.b": {
+              "id": "std.cosmology.hubble_backbone::deuterium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "std.cosmology.hubble_backbone::deuterium"
+            },
+            "std.cosmology.hubble_backbone::deuterium::box.bc": {
+              "id": "std.cosmology.hubble_backbone::deuterium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "std.cosmology.hubble_backbone::deuterium"
+            },
+            "std.cosmology.hubble_backbone::deuterium::box.delay": {
+              "id": "std.cosmology.hubble_backbone::deuterium::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.hubble_backbone::deuterium"
+            },
+            "std.cosmology.hubble_backbone::deuterium::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::deuterium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "std.cosmology.hubble_backbone::deuterium"
+            },
             "std.cosmology.hubble_backbone::early::box.M_B": {
               "id": "std.cosmology.hubble_backbone::early::box.M_B",
               "kind": "mathematical_premise",
@@ -1018,6 +1137,36 @@
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "std.cosmology.hubble_backbone::global_joint"
+            },
+            "std.cosmology.hubble_backbone::helium::box.M_B": {
+              "id": "std.cosmology.hubble_backbone::helium::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.hubble_backbone::helium"
+            },
+            "std.cosmology.hubble_backbone::helium::box.b": {
+              "id": "std.cosmology.hubble_backbone::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "std.cosmology.hubble_backbone::helium"
+            },
+            "std.cosmology.hubble_backbone::helium::box.bc": {
+              "id": "std.cosmology.hubble_backbone::helium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "std.cosmology.hubble_backbone::helium"
+            },
+            "std.cosmology.hubble_backbone::helium::box.delay": {
+              "id": "std.cosmology.hubble_backbone::helium::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.hubble_backbone::helium"
+            },
+            "std.cosmology.hubble_backbone::helium::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::helium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "std.cosmology.hubble_backbone::helium"
             },
             "std.cosmology.hubble_backbone::ladder::box.M_B": {
               "id": "std.cosmology.hubble_backbone::ladder::box.M_B",
@@ -1093,7 +1242,7 @@
           "valcin26.shared.valcin_stellar_scale"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "backbone_lcdm_baseline.sn.m_b_pantheon_plus,backbone_lcdm_baseline.sn.pantheon_disjoint_mb,backbone_lcdm_baseline.bao_ratios,backbone_lcdm_baseline.acoustic,backbone_lcdm_baseline.bbn.deuterium_ratio,yp_from_delta_neff(backbone_lcdm_baseline.particle.delta_neff),backbone_lcdm_baseline.cc.bc03_rate,backbone_lcdm_baseline.age.globular_cluster",
+        "bridge_id": "backbone_lcdm_baseline.sn.m_b_pantheon_plus,backbone_lcdm_baseline.sn.pantheon_disjoint_mb,backbone_lcdm_baseline.bao_ratios,backbone_lcdm_baseline.acoustic,backbone_lcdm_baseline.bbn.deuterium_ratio,backbone_lcdm_baseline.bbn.helium_mass_fraction,backbone_lcdm_baseline.cc.bc03_rate,backbone_lcdm_baseline.age.globular_cluster",
         "measures": {
           "at.M_B.hi": "-191/10",
           "at.M_B.lo": "-98/5",
@@ -1115,7 +1264,139 @@
           "conflict_core": "early_cmb_gaussian,mb_projection,pantheon_disjoint_sn",
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false",
-          "joint.blocks": "std.cosmology.hubble_backbone::ladder,std.cosmology.hubble_backbone::sn_shape,std.cosmology.hubble_backbone::bao,std.cosmology.hubble_backbone::early,std.cosmology.hubble_backbone::clocks,std.cosmology.hubble_backbone::age"
+          "joint.blocks": "std.cosmology.hubble_backbone::ladder,std.cosmology.hubble_backbone::sn_shape,std.cosmology.hubble_backbone::bao,std.cosmology.hubble_backbone::early,std.cosmology.hubble_backbone::deuterium,std.cosmology.hubble_backbone::helium,std.cosmology.hubble_backbone::clocks,std.cosmology.hubble_backbone::age"
+        }
+      },
+      "std.cosmology.hubble_backbone::helium": {
+        "obligation_id": "std.cosmology.hubble_backbone::helium",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "nebular_helium_fit(calibration.primordial_helium_fit)",
+              "observation_sha256": "inline:aver_2021_yp",
+              "prediction_sha256": "bridge:backbone_lcdm_baseline.bbn.helium_mass_fraction",
+              "axis_sha256": "",
+              "value": "629463174488907944940261176032847394687543621473641/2639837332428943396005405729093786204253528155750400",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "aver_2021_yp"
+            },
+            "regime.bbn_equivalent_radiation": {
+              "id": "regime.bbn_equivalent_radiation",
+              "kind": "regime_approximation",
+              "statement": "Constant equivalent radiation at weak freezeout",
+              "introduced_by": "backbone_lcdm_baseline.bbn.helium_mass_fraction"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "backbone_lcdm_baseline.bbn.helium_mass_fraction"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "aver_2021_yp"
+            },
+            "std.cosmology.hubble_backbone::helium::box.M_B": {
+              "id": "std.cosmology.hubble_backbone::helium::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "std.cosmology.hubble_backbone::helium"
+            },
+            "std.cosmology.hubble_backbone::helium::box.b": {
+              "id": "std.cosmology.hubble_backbone::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "std.cosmology.hubble_backbone::helium"
+            },
+            "std.cosmology.hubble_backbone::helium::box.bc": {
+              "id": "std.cosmology.hubble_backbone::helium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "std.cosmology.hubble_backbone::helium"
+            },
+            "std.cosmology.hubble_backbone::helium::box.delay": {
+              "id": "std.cosmology.hubble_backbone::helium::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "std.cosmology.hubble_backbone::helium"
+            },
+            "std.cosmology.hubble_backbone::helium::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::helium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "std.cosmology.hubble_backbone::helium"
+            }
+          }
+        },
+        "active_biases": [
+          "aver_2021_yp.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "backbone_lcdm_baseline.bbn.helium_mass_fraction",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "chi2.hi": "629463174488907944940261176032847394687543621473641/2639837332428943396005405729093786204253528155750400",
+          "chi2_min.hi": "7670239568087560008173550424252688812898094390502009/42310129970086980758090309402440216489988479082292100",
+          "chi2_min.lo": "28094448940928575298046725268283894680543428461249/216257266087640617797213546018499967547591419822500",
+          "param.M_B.hi": "-191/10",
+          "param.M_B.lo": "-98/5",
+          "param.M_B.unit": "mag",
+          "param.b.hi": "117/5000",
+          "param.b.lo": "107/5000",
+          "param.b.unit": "Dimensionless",
+          "param.bc.hi": "3/20",
+          "param.bc.lo": "13/100",
+          "param.bc.unit": "Dimensionless",
+          "param.delay.hi": "2/5",
+          "param.delay.lo": "1/5",
+          "param.delay.unit": "Gyr",
+          "param.little_h.hi": "4/5",
+          "param.little_h.lo": "3/5",
+          "param.little_h.unit": "Dimensionless",
+          "witness.M_B": "-2426/125",
+          "witness.M_B.unit": "mag",
+          "witness.b": "22389/1000000",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "13983/100000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.delay": "1/4",
+          "witness.delay.unit": "Gyr",
+          "witness.little_h": "68339/100000",
+          "witness.little_h.unit": "Dimensionless"
         }
       },
       "std.cosmology.hubble_backbone::ladder": {

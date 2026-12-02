@@ -1,27 +1,31 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-632cdb25c9b4853bdbf6ccfe6407f7a2549f633ca33b156bd601eb24a7eeb84b`
+- Attempt: `attempt-4b57e634ee7e1cfe5eb6bf8b42da4d9d9eb89026ecf4f0fd10dc9749da23929c`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `7ccaa953c18840b1734e8106dfdda4637dee5243211efe05dc1c4d70032d686e`
-- Inputs SHA-256: `f005dfc67eafe46f9612d73c744a41416b8b65d4e6c807be153e16c696b4f571`
-- Body SHA-256: `6a064f2c2f733ff7464087c6d99c48c9e2604c4cf0d9aa92b1763f8165f65046`
+- IR SHA-256: `0aa7ff37d3a770c86fa47388f89cf668ec3606ef67793ca24ea5116e65d4a710`
+- Inputs SHA-256: `96136f3efada7e9d88f147a7c0d0675bd1de8d6dafc075de917c6672a41943f2`
+- Body SHA-256: `18d1cf8498d2aed69681df71a9104cbc3f828f5db1fc978b17bcc640f2254516`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
-- Next Action: `hold_for_promotion`
-- Complexity: free_parameters=3, numeric_literals=5, dropped_assumptions=0, candidate_assumptions=10, price=8
+- Status: `uncovered`
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=8, numeric_literals=10, dropped_assumptions=6, candidate_assumptions=8, price=24
+- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
+- Unused Parameters: delay
+- Unsatisfied Conditioning: regime.template_near_fiducial
 
 ## Coverage
 
 | Class | Count |
 | --- | ---: |
-| total_obligations | 4 |
-| `compared` | 4 |
+| total_obligations | 3 |
+| `blocked` | 1 |
+| `compared` | 1 |
+| `unassessed` | 1 |
 
 ## Findings
 
-  - std.cosmology.hubble_companion_dovekie::bao_desi_dr2 COMPARED(chi2.hi=51752622992287670721343158995475035127/5316911983139663491615228241121378304 dimensionless (~9.733587))  [assumptions=15, ontology=2]
-  - std.cosmology.hubble_companion_dovekie::dovekie_sn COMPARED(chi2=[5969225782041013/281474976710656, 1492306445510659/70368744177664] (~[21.20695, 21.20695]))  [assumptions=9, ontology=1]
-  - std.cosmology.hubble_companion_dovekie::global_joint COMPARED(chi2=[831526871685811676367/18446744073709551616, 831526871685923415249/18446744073709551616] (~[45.077162, 45.077162]))  [assumptions=36, ontology=2]
-  - std.cosmology.hubble_companion_dovekie::shoes_mb COMPARED(chi2=0 dimensionless)  [assumptions=9, ontology=1]
+  - std.cosmology.hubble_companion_dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=11, ontology=2]
+  - std.cosmology.hubble_companion_dovekie::dovekie_sn UNASSESSED(NoApplicableChecker)  [assumptions=13, ontology=2]
+  - std.cosmology.hubble_companion_dovekie::shoes_mb COMPARED(chi2=0 dimensionless)  [assumptions=12, ontology=2]

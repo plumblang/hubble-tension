@@ -1,31 +1,36 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-e7bd73376b767d228cf90c6eb44ffefa42920c046e7da74b2b2830090e56afc7`
+- Attempt: `attempt-dc4d1455532fd4cd80248be12f5cd10a2d8d0f19a9205aa2cc3e2a3a3c14c03c`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `b1f45935c54b459312d515b850dbda3d2a7967fdd62d300aac89f3a1b817f507`
-- Inputs SHA-256: `22abefd3ae34123f07e3b3a0d0d9de335157b79d21ef0f39c5b5f8b7b6a8f1ff`
-- Body SHA-256: `caff24644646bffe2289784a3a837131cd20e19e2a799f4482ecbe8957f0ce2f`
+- IR SHA-256: `0b071642e5fba8462b06729f0eef955fc489199fbd3656bb98b5c2fe2fe9dd31`
+- Inputs SHA-256: `86bd3fd131870b989188e6b802f5e250506e98a483357186eec0a99cca318503`
+- Body SHA-256: `897ea1d666561affce6705c47a060a631b77a67037a8c57ef1fb8cfcae25842b`
 
 ## Audit Summary
 
-- Status: `unresolved`
-- Next Action: `supply_witness`
-- Complexity: free_parameters=2, numeric_literals=5, dropped_assumptions=1, candidate_assumptions=15, price=8
+- Status: `uncovered`
+- Next Action: `provide_bridge`
+- Complexity: free_parameters=7, numeric_literals=10, dropped_assumptions=11, candidate_assumptions=11, price=28
+- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
+- Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
 
 ## Coverage
 
 | Class | Count |
 | --- | ---: |
-| total_obligations | 7 |
-| `compared` | 6 |
-| `unresolved` | 1 |
+| total_obligations | 9 |
+| `blocked` | 4 |
+| `compared` | 4 |
+| `unassessed` | 1 |
 
 ## Findings
 
-  - std.cosmology.hubble_backbone::age COMPARED(chi2.hi=282934928336637768332800826026521372109/5444517870735015415413993718908291383296 dimensionless (~0.051967))  [assumptions=10, ontology=1]
-  - std.cosmology.hubble_backbone::bao COMPARED(chi2.hi=51752622992287670721343158995475035127/5316911983139663491615228241121378304 dimensionless (~9.733587))  [assumptions=15, ontology=2]
-  - std.cosmology.hubble_backbone::clocks COMPARED(chi2.hi=1190423129194977211402113342956793275241211/174224571863520493293247799005065324265472 dimensionless (~6.832694))  [assumptions=8, ontology=1]
-  - std.cosmology.hubble_backbone::early COMPARED(chi2.hi=36274669532122492172299789650887267662113/12292700505018901992614407693472626638848 dimensionless (~2.950911))  [assumptions=21, ontology=2]
-  - std.cosmology.hubble_backbone::global_joint UNRESOLVED(BoundTooLoose): validated enclosures straddle a block budget after 64 boxes (search limit 64)  [assumptions=62, ontology=3]
-  - std.cosmology.hubble_backbone::ladder COMPARED(chi2=0 dimensionless)  [assumptions=9, ontology=1]
-  - std.cosmology.hubble_backbone::sn_shape COMPARED(chi2=[1011098850735789/35184372088832, 4044395402944043/140737488355328] (~[28.737158, 28.737158]))  [assumptions=9, ontology=1]
+  - std.cosmology.hubble_backbone::age COMPARED(chi2.hi=7475212439799221456847767275977568897/1329227995784915872903807060280344576 dimensionless (~5.623725))  [assumptions=14, ontology=2]
+  - std.cosmology.hubble_backbone::bao BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=11, ontology=2]
+  - std.cosmology.hubble_backbone::clocks COMPARED(chi2.hi=5167318989486211117917005713624783124930587/348449143727040986586495598010130648530944 dimensionless (~14.829478))  [assumptions=12, ontology=2]
+  - std.cosmology.hubble_backbone::deuterium BLOCKED(MissingBridge): no prediction maps theory `late_w0wa_prior` onto role `bbn.deuterium_ratio`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=2]
+  - std.cosmology.hubble_backbone::early BLOCKED(IncompatibleConditioning): `early_cmb_gaussian` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=12, ontology=3]
+  - std.cosmology.hubble_backbone::global_joint COMPARED(chi2.hi=947739740690669239422142470137427795149123/43556142965880123323311949751266331066368 dimensionless (~21.759037))  [assumptions=36, ontology=2]
+  - std.cosmology.hubble_backbone::helium BLOCKED(MissingBridge): no prediction maps theory `late_w0wa_prior` onto role `bbn.helium_mass_fraction`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=2]
+  - std.cosmology.hubble_backbone::ladder COMPARED(chi2=0 dimensionless)  [assumptions=12, ontology=2]
+  - std.cosmology.hubble_backbone::sn_shape UNASSESSED(NoApplicableChecker)  [assumptions=13, ontology=2]

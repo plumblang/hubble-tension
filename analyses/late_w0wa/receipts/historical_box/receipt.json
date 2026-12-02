@@ -1,0 +1,1249 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "certificate_memo_hits": [
+      "7d2cf2fa5244ddd9bf1923ad602b1fdaeed6b7196f2c5ef4d55300336221d510"
+    ],
+    "attempt_id": "attempt-ec9bb26f55ef9508e07d9a162510b73854b06bd6a5b2990ff809ed00c285a046",
+    "timestamp_utc": "unix:1796228879",
+    "plumb_version": "0.0.1",
+    "target": "analyses/late_w0wa/candidate.plumb",
+    "std_lock_sha256": "d930191ed80b55050f2a208ca835075c153e82049e5e1f1e857ead57c6fea18b",
+    "inputs_sha256": "6a4804acef0a37b110f540413b486c4906cf929d72e7feb5d56618edc8e0df38",
+    "ir_sha256": "a74580aebd6a17b3e8e4d5ff893fc3e73de192dc0d4f4b7a59c5e2a8d73ebfa9",
+    "body_sha256": "8354d8fe3739fe2a0483a88b2abe4c0f2f958d19eacc8d4863ed8e70b3becb3a",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "provide_bridge",
+      "complexity": {
+        "free_parameters": 7,
+        "numeric_literals": 8,
+        "candidate_assumptions": 12,
+        "dropped_assumptions": 11,
+        "price": 26
+      },
+      "exceeded_limits": [
+        "limit price <= 12",
+        "limit free_parameters <= 4"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.early_cmb_compression",
+        "regime.template_near_fiducial"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "a74580aebd6a17b3e8e4d5ff893fc3e73de192dc0d4f4b7a59c5e2a8d73ebfa9",
+    "scope_id": "std.cosmology.hubble_backbone",
+    "coverage": {
+      "total_obligations": 9,
+      "uncovered": 4,
+      "counts": {
+        "blocked": 4,
+        "compared": 5
+      },
+      "first_blocked": "std.cosmology.hubble_backbone::bao"
+    },
+    "findings": {
+      "std.cosmology.hubble_backbone::age": {
+        "obligation_id": "std.cosmology.hubble_backbone::age",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "stellar_age(calibration.cluster_clock)",
+              "observation_sha256": "inline:valcin26",
+              "prediction_sha256": "bridge:late_w0wa.age.globular_cluster",
+              "axis_sha256": "",
+              "value": "282934928336637768332800826026521372109/5444517870735015415413993718908291383296",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "candidate late_w0wa.age.globular_cluster"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate late_w0wa.age.globular_cluster"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Assumed hard envelope for sensitivity studies",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "valcin26"
+            },
+            "std.cosmology.hubble_backbone::age::box.bc": {
+              "id": "std.cosmology.hubble_backbone::age::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::age::box.delay": {
+              "id": "std.cosmology.hubble_backbone::age::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::age::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::age::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::age::box.w0": {
+              "id": "std.cosmology.hubble_backbone::age::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::age::box.wa": {
+              "id": "std.cosmology.hubble_backbone::age::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            }
+          }
+        },
+        "active_biases": [
+          "valcin26.noise",
+          "valcin26.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.age.globular_cluster",
+        "measures": {
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "at.w0.hi": "-1/2",
+          "at.w0.lo": "-3/2",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.hi": "1",
+          "at.wa.lo": "-2",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "282934928336637768332800826026521372109/5444517870735015415413993718908291383296",
+          "chi2_min.hi": "282934928336637768332800826026521372109/5444517870735015415413993718908291383296",
+          "chi2_min.lo": "0",
+          "param.bc.hi": "3/20",
+          "param.bc.lo": "13/100",
+          "param.bc.unit": "Dimensionless",
+          "param.delay.hi": "2/5",
+          "param.delay.lo": "1/5",
+          "param.delay.unit": "Gyr",
+          "param.little_h.hi": "4/5",
+          "param.little_h.lo": "3/5",
+          "param.little_h.unit": "Dimensionless",
+          "param.w0.hi": "-1/2",
+          "param.w0.lo": "-3/2",
+          "param.w0.unit": "Dimensionless",
+          "param.wa.hi": "1",
+          "param.wa.lo": "-2",
+          "param.wa.unit": "Dimensionless",
+          "witness.bc": "7/50",
+          "witness.bc.unit": "Dimensionless",
+          "witness.delay": "3/10",
+          "witness.delay.unit": "Gyr",
+          "witness.little_h": "7/10",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.w0": "-1",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "-1/2",
+          "witness.wa.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.hubble_backbone::bao": {
+        "obligation_id": "std.cosmology.hubble_backbone::bao",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.template_near_fiducial",
+          "detail": "`desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa, candidate late_w0wa.bao_ratios"
+            },
+            "regime.cand.endpoint_proxy": {
+              "id": "regime.cand.endpoint_proxy",
+              "kind": "regime_approximation",
+              "statement": "Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "std.cosmology.hubble_backbone::bao::box.b": {
+              "id": "std.cosmology.hubble_backbone::bao::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::bao::box.bc": {
+              "id": "std.cosmology.hubble_backbone::bao::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::bao::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::bao::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::bao::box.w0": {
+              "id": "std.cosmology.hubble_backbone::bao::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::bao::box.wa": {
+              "id": "std.cosmology.hubble_backbone::bao::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.bao_ratios",
+        "measures": {
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "at.w0.hi": "-1/2",
+          "at.w0.lo": "-3/2",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.hi": "1",
+          "at.wa.lo": "-2",
+          "at.wa.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.hubble_backbone::clocks": {
+        "obligation_id": "std.cosmology.hubble_backbone::clocks",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
+              "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
+              "prediction_sha256": "bridge:late_w0wa.cc.bc03_rate",
+              "covariance_sha256": "1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
+              "value": "1190423129194977211402113342956793275241211/174224571863520493293247799005065324265472",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate late_w0wa.cc.bc03_rate"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate late_w0wa.cc.bc03_rate"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "cc15_correlated"
+            },
+            "std.cosmology.hubble_backbone::clocks::box.bc": {
+              "id": "std.cosmology.hubble_backbone::clocks::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::clocks::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::clocks::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::clocks::box.w0": {
+              "id": "std.cosmology.hubble_backbone::clocks::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::clocks::box.wa": {
+              "id": "std.cosmology.hubble_backbone::clocks::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            }
+          }
+        },
+        "active_biases": [
+          "cc15_correlated.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.cc.bc03_rate",
+        "measures": {
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "at.w0.hi": "-1/2",
+          "at.w0.lo": "-3/2",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.hi": "1",
+          "at.wa.lo": "-2",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "1190423129194977211402113342956793275241211/174224571863520493293247799005065324265472",
+          "chi2_min.hi": "592431546321415404744678184618718789961333/87112285931760246646623899502532662132736",
+          "chi2_min.lo": "0",
+          "param.bc.hi": "3/20",
+          "param.bc.lo": "13/100",
+          "param.bc.unit": "Dimensionless",
+          "param.little_h.hi": "4/5",
+          "param.little_h.lo": "3/5",
+          "param.little_h.unit": "Dimensionless",
+          "param.w0.hi": "-1/2",
+          "param.w0.lo": "-3/2",
+          "param.w0.unit": "Dimensionless",
+          "param.wa.hi": "1",
+          "param.wa.lo": "-2",
+          "param.wa.unit": "Dimensionless",
+          "witness.bc": "7/50",
+          "witness.bc.unit": "Dimensionless",
+          "witness.little_h": "7/10",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.w0": "-1",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "-1/2",
+          "witness.wa.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.hubble_backbone::deuterium": {
+        "obligation_id": "std.cosmology.hubble_backbone::deuterium",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "missing_bridge",
+          "detail": "no prediction maps theory `late_w0wa` onto role `bbn.deuterium_ratio`, and no chain of at most 6 rules reaches it"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "std.cosmology.hubble_backbone::early": {
+        "obligation_id": "std.cosmology.hubble_backbone::early",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.early_cmb_compression",
+          "detail": "`early_cmb_gaussian` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "early_cmb_gaussian"
+            },
+            "regime.cand.endpoint_proxy": {
+              "id": "regime.cand.endpoint_proxy",
+              "kind": "regime_approximation",
+              "statement": "Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template.",
+              "introduced_by": "candidate late_w0wa.acoustic"
+            },
+            "regime.early_cmb_compression": {
+              "id": "regime.early_cmb_compression",
+              "kind": "regime_approximation",
+              "statement": "Standard early physics with late effects marginalized",
+              "introduced_by": "early_cmb_gaussian"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "early_cmb_gaussian"
+            },
+            "std.cosmology.hubble_backbone::early::box.b": {
+              "id": "std.cosmology.hubble_backbone::early::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::early::box.bc": {
+              "id": "std.cosmology.hubble_backbone::early::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::early::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::early::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::early::box.w0": {
+              "id": "std.cosmology.hubble_backbone::early::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::early::box.wa": {
+              "id": "std.cosmology.hubble_backbone::early::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            }
+          }
+        },
+        "active_biases": [
+          "early_cmb_gaussian.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.acoustic",
+        "measures": {
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "at.w0.hi": "-1/2",
+          "at.w0.lo": "-3/2",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.hi": "1",
+          "at.wa.lo": "-2",
+          "at.wa.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.hubble_backbone::global_joint": {
+        "obligation_id": "std.cosmology.hubble_backbone::global_joint",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization);pp_disjoint_20bin(calibration.pantheon_disjoint);differential_clock(calibration.cc_bc03,regime.stellar_clock);stellar_age(calibration.cluster_clock)",
+              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651;15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e;cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61;inline:valcin26",
+              "prediction_sha256": "bridge:late_w0wa.sn.m_b_pantheon_plus,late_w0wa.sn.pantheon_disjoint_mb,late_w0wa.cc.bc03_rate,late_w0wa.age.globular_cluster",
+              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4;bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27;1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d;a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704;fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa;",
+              "value": "[825610439601639279825/18446744073709551616, 224758411656754180645/4611686018427387904]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate late_w0wa.cc.bc03_rate"
+            },
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "candidate late_w0wa.age.globular_cluster"
+            },
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_disjoint": {
+              "id": "calibration.pantheon_disjoint",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ STAT+SYS 20-bin GLS compression over 1,298 SH0ES-disjoint rows (zHD > 0.01)",
+              "introduced_by": "candidate late_w0wa.sn.pantheon_disjoint_mb"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "candidate late_w0wa.sn.m_b_pantheon_plus"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "candidate late_w0wa.sn.m_b_pantheon_plus"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate late_w0wa.age.globular_cluster, candidate late_w0wa.sn.pantheon_disjoint_mb"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate late_w0wa.cc.bc03_rate"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Assumed hard envelope for sensitivity studies",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "pantheon_disjoint_sn"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.r22_gls_projection": {
+              "id": "stat.r22_gls_projection",
+              "kind": "statistical_model",
+              "statement": "Linear Gaussian projection of published R22 covariance",
+              "introduced_by": "mb_projection"
+            },
+            "std.cosmology.hubble_backbone::age::box.bc": {
+              "id": "std.cosmology.hubble_backbone::age::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::age::box.delay": {
+              "id": "std.cosmology.hubble_backbone::age::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::age::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::age::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::age::box.w0": {
+              "id": "std.cosmology.hubble_backbone::age::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::age::box.wa": {
+              "id": "std.cosmology.hubble_backbone::age::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::clocks::box.bc": {
+              "id": "std.cosmology.hubble_backbone::clocks::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::clocks::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::clocks::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::clocks::box.w0": {
+              "id": "std.cosmology.hubble_backbone::clocks::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::clocks::box.wa": {
+              "id": "std.cosmology.hubble_backbone::clocks::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::global_joint::box.M_B": {
+              "id": "std.cosmology.hubble_backbone::global_joint::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::global_joint::box.bc": {
+              "id": "std.cosmology.hubble_backbone::global_joint::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::global_joint::box.delay": {
+              "id": "std.cosmology.hubble_backbone::global_joint::box.delay",
+              "kind": "mathematical_premise",
+              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::global_joint::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::global_joint::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::global_joint::box.w0": {
+              "id": "std.cosmology.hubble_backbone::global_joint::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::global_joint::box.wa": {
+              "id": "std.cosmology.hubble_backbone::global_joint::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::ladder::box.M_B": {
+              "id": "std.cosmology.hubble_backbone::ladder::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::sn_shape::box.M_B": {
+              "id": "std.cosmology.hubble_backbone::sn_shape::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::sn_shape::box.bc": {
+              "id": "std.cosmology.hubble_backbone::sn_shape::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::sn_shape::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::sn_shape::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::sn_shape::box.w0": {
+              "id": "std.cosmology.hubble_backbone::sn_shape::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::sn_shape::box.wa": {
+              "id": "std.cosmology.hubble_backbone::sn_shape::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            }
+          }
+        },
+        "active_biases": [
+          "mb_projection.noise",
+          "pantheon_disjoint_sn.noise",
+          "cc15_correlated.noise",
+          "valcin26.noise",
+          "valcin26.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.sn.m_b_pantheon_plus,late_w0wa.sn.pantheon_disjoint_mb,late_w0wa.cc.bc03_rate,late_w0wa.age.globular_cluster",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.delay.hi": "2/5",
+          "at.delay.lo": "1/5",
+          "at.delay.unit": "Gyr",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "at.w0.hi": "-1/2",
+          "at.w0.lo": "-3/2",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.hi": "1",
+          "at.wa.lo": "-2",
+          "at.wa.unit": "Dimensionless",
+          "cc15_correlated.chi2.hi": "9132549888510090033076265/1208925819614629174706176",
+          "chi2.hi": "224758411656754180645/4611686018427387904",
+          "chi2.lo": "825610439601639279825/18446744073709551616",
+          "joint.blocks": "std.cosmology.hubble_backbone::ladder,std.cosmology.hubble_backbone::sn_shape,std.cosmology.hubble_backbone::clocks,std.cosmology.hubble_backbone::age",
+          "mb_projection.chi2.hi": "4216570164183495539157691/604462909807314587353088",
+          "pantheon_disjoint_sn.chi2.hi": "2125158547039309/70368744177664",
+          "valcin26.chi2.hi": "1513572817211327404322867927/377789318629571617095680000",
+          "witness.M_B": "-870511724216167811/45035996273704960",
+          "witness.M_B.unit": "mag",
+          "witness.bc": "936758353508034281/7205759403792793600",
+          "witness.bc.unit": "Dimensionless",
+          "witness.delay": "9007801193176687/45035996273704960",
+          "witness.delay.unit": "Gyr",
+          "witness.little_h": "31648799376827401/45035996273704960",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.w0": "-3465665885722395/4503599627370496",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "-871927139057173/2251799813685248",
+          "witness.wa.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.hubble_backbone::helium": {
+        "obligation_id": "std.cosmology.hubble_backbone::helium",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "missing_bridge",
+          "detail": "no prediction maps theory `late_w0wa` onto role `bbn.helium_mass_fraction`, and no chain of at most 6 rules reaches it"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "aver_2021_yp"
+            }
+          }
+        },
+        "active_biases": [
+          "aver_2021_yp.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "std.cosmology.hubble_backbone::ladder": {
+        "obligation_id": "std.cosmology.hubble_backbone::ladder",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
+              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
+              "prediction_sha256": "bridge:late_w0wa.sn.m_b_pantheon_plus",
+              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
+              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
+              "value": "0",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "candidate late_w0wa.sn.m_b_pantheon_plus"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "candidate late_w0wa.sn.m_b_pantheon_plus"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.r22_gls_projection": {
+              "id": "stat.r22_gls_projection",
+              "kind": "statistical_model",
+              "statement": "Linear Gaussian projection of published R22 covariance",
+              "introduced_by": "mb_projection"
+            },
+            "std.cosmology.hubble_backbone::ladder::box.M_B": {
+              "id": "std.cosmology.hubble_backbone::ladder::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "late_w0wa"
+            }
+          }
+        },
+        "active_biases": [
+          "mb_projection.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.sn.m_b_pantheon_plus",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "chi2": "0",
+          "chi2_min.hi": "0",
+          "chi2_min.lo": "0",
+          "param.M_B.hi": "-1533/80",
+          "param.M_B.lo": "-12379/640",
+          "param.M_B.unit": "mag",
+          "witness.M_B": "-2406614639/125000000",
+          "witness.M_B.unit": "mag"
+        }
+      },
+      "std.cosmology.hubble_backbone::sn_shape": {
+        "obligation_id": "std.cosmology.hubble_backbone::sn_shape",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "pp_disjoint_20bin(calibration.pantheon_disjoint)",
+              "observation_sha256": "15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e",
+              "prediction_sha256": "bridge:late_w0wa.sn.pantheon_disjoint_mb",
+              "covariance_sha256": "bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27",
+              "axis_sha256": "a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704",
+              "value": "[1011098850735789/35184372088832, 4044395402944043/140737488355328]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.pantheon_disjoint": {
+              "id": "calibration.pantheon_disjoint",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ STAT+SYS 20-bin GLS compression over 1,298 SH0ES-disjoint rows (zHD > 0.01)",
+              "introduced_by": "candidate late_w0wa.sn.pantheon_disjoint_mb"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate late_w0wa.sn.pantheon_disjoint_mb"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "pantheon_disjoint_sn"
+            },
+            "std.cosmology.hubble_backbone::sn_shape::box.M_B": {
+              "id": "std.cosmology.hubble_backbone::sn_shape::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::sn_shape::box.bc": {
+              "id": "std.cosmology.hubble_backbone::sn_shape::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::sn_shape::box.little_h": {
+              "id": "std.cosmology.hubble_backbone::sn_shape::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::sn_shape::box.w0": {
+              "id": "std.cosmology.hubble_backbone::sn_shape::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_backbone::sn_shape::box.wa": {
+              "id": "std.cosmology.hubble_backbone::sn_shape::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            }
+          }
+        },
+        "active_biases": [
+          "pantheon_disjoint_sn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.sn.pantheon_disjoint_mb",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "at.w0.hi": "-1/2",
+          "at.w0.lo": "-3/2",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.hi": "1",
+          "at.wa.lo": "-2",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "4044395402944043/140737488355328",
+          "chi2.lo": "1011098850735789/35184372088832",
+          "witness.M_B": "-217808959809526969/11258999068426240",
+          "witness.M_B.unit": "mag",
+          "witness.bc": "13510678494424349/90071992547409920",
+          "witness.bc.unit": "Dimensionless",
+          "witness.little_h": "62984030180582093/90071992547409920",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.w0": "-1031099666280493/1125899906842624",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "-424757182118665/9007199254740992",
+          "witness.wa.unit": "Dimensionless"
+        }
+      }
+    }
+  }
+}
