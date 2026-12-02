@@ -21,8 +21,8 @@ theory early_dark_energy extends backbone_lcdm_baseline {
   def rs(z): Mpc = c / H100 * integral(a in range(0, 1 / (1 + z)), sound_speed_over_c(a, baryons, omega_gamma_of(2.7255 K)) / sqrt(q(a)))
   def dm_early(z): Mpc = c / H100 * integral(x in range(1 / sqrt(1 + z), 1), 2 * x / sqrt(q(x^2)))
   def theta = rs(zs) / dm_early(zs)
-  predict bbn.deuterium_ratio = cooke_dh_scaling(baryons)
-    assuming regime.fixed_cooke_rates, calibration.primordial_deuterium_fit
+  predict bbn.deuterium_ratio = fields_deuterium(fields_eta10(baryons, 3), 3)
+    assuming regime.fields_central_rates, calibration.primordial_deuterium_fit
   predict acoustic assuming regime.cand.endpoint_proxy {
     early.theta_star = theta
     early.omega_b = baryons

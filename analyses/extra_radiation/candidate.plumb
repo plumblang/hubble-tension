@@ -18,10 +18,9 @@ theory extra_radiation extends backbone_lcdm_baseline {
   def dne = neff - 3.046
   def theta = rs(zs) / t1_dm(zs, bc, light, 0, vacuum)
   def species = neff / 1.0147
-  def eta_seed = 273.754 * b
-  def eta10 = eta_seed / (1 - 0.007131 * (fields_helium(eta_seed, species) - 0.245))
+  def eta10 = fields_eta10(b, species)
   predict bbn.deuterium_ratio = fields_deuterium(eta10, species)
-    assuming calibration.primordial_deuterium_fit
+    assuming regime.fields_central_rates, calibration.primordial_deuterium_fit
   predict bbn.helium_mass_fraction = fields_helium(eta10, species)
     assuming calibration.primordial_helium_fit
   predict acoustic assuming regime.cand.endpoint_proxy {
