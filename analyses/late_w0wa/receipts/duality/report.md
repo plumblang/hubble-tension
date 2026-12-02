@@ -1,17 +1,18 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-3592767f2f5c414557c57b7c8ceb80815df1a3bea944340301ba9ae461c961c7`
+- Attempt: `attempt-1115ee842836cad980ad0897cbd12aa71f95d6a48f61638bfab08ca8b1ee786c`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `70810d3ad4aa5d3781cf588df834e4c3aa2785fe0ee959ddc428ef2137124ec4`
-- Inputs SHA-256: `fc900e7c4bb6f1fd6806c622ca3b8887f96c61003ac5a696fc14e32108ffed4a`
-- Body SHA-256: `e217f0ec16192f31c9f27eef14686c67d7fadcbc8db0a944bf73fc617cf11fa1`
+- IR SHA-256: `082311c167427ab54efcea94d4d0ca1dcefedc52bfd85f5e4c3728c25ddce193`
+- Inputs SHA-256: `6a04c2cb4013425fe0d5153918366fea8137423fb1791e3db8ea011de3c5ea6b`
+- Body SHA-256: `a90183e370ad5a8f2251f736e173e8b3c192025295e185602d6199e16df71aec`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=3, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=1, price=13
-- Limits Exceeded: limit price <= 12
+- Complexity: free_parameters=7, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=4, price=17
+- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
+- Unused Parameters: M_B, b, cdm, delay, little_h, w0, wa_fraction
 - Unsatisfied Conditioning: regime.flat_lcdm_background
 
 ## Coverage
@@ -23,4 +24,4 @@
 
 ## Findings
 
-  - std.cosmology.hubble_companion_duality::duality_tilt BLOCKED(IncompatibleConditioning): `artola_dovekie_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant  [assumptions=5, ontology=2]
+  - std.cosmology.hubble_companion_duality::duality_tilt BLOCKED(IncompatibleConditioning): `artola_dovekie_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant  [assumptions=7, ontology=2]

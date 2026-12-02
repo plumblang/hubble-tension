@@ -18,9 +18,11 @@ Each scope can choose its own witness. Some companions reuse primary observation
 
 | Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Conflicting blocks | Conflict core |
 |---|---|---|---|---|---|---|
-| early_dark_energy | primary_box | [uncovered](analyses/early_dark_energy/receipts/primary_box/receipt.json) | [54.742, 58.063] | bao, early | — | — |
-| early_dark_energy | primary_witness | [contradicted](analyses/early_dark_energy/receipts/primary_witness/receipt.json) | conflict | bao, early | deuterium, global_joint | cooke_2018_dh |
-| early_dark_energy | parthenope_at_claim | [uncovered](analyses/early_dark_energy/receipts/parthenope_at_claim/receipt.json) | [51.632, 59.184] | bao, early | — | — |
+| early_dark_energy | primary_box | [uncovered](analyses/early_dark_energy/receipts/primary_box/receipt.json) | [54.719, 58.040] | bao, early | — | — |
+| early_dark_energy | primary_witness | [uncovered](analyses/early_dark_energy/receipts/primary_witness/receipt.json) | [48.862, 56.414] | bao, early | — | — |
+| early_dark_energy | parthenope_at_claim | [uncovered](analyses/early_dark_energy/receipts/parthenope_at_claim/receipt.json) | [51.618, 59.170] | bao, early | — | — |
+| early_dark_energy | shoes_at_claim | [uncovered](analyses/early_dark_energy/receipts/shoes_at_claim/receipt.json) | unresolved | bao, early | — | — |
+| early_dark_energy | shoes_parthenope_at_claim | [contradicted](analyses/early_dark_energy/receipts/shoes_parthenope_at_claim/receipt.json) | conflict | bao, early | deuterium, global_joint | cooke_2018_dh |
 | early_dark_energy | growth | [uncovered](analyses/early_dark_energy/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — |
 | early_dark_energy | growth_at_claim | [uncovered](analyses/early_dark_energy/receipts/growth_at_claim/receipt.json) | unavailable | growth_desi, shear_s8 | — | — |
 | early_dark_energy | dovekie | [uncovered](analyses/early_dark_energy/receipts/dovekie/receipt.json) | [25.864, 25.865] | bao_desi_dr2 | — | — |
@@ -44,9 +46,9 @@ Each scope can choose its own witness. Some companions reuse primary observation
 | extra_radiation | same_host_at_claim | [not_contradicted](analyses/extra_radiation/receipts/same_host_at_claim/receipt.json) | ≈ 5.060 | — | — | — |
 | extra_radiation | duality | [uncovered](analyses/extra_radiation/receipts/duality/receipt.json) | blocked | duality_tilt | — | — |
 | extra_radiation | duality_at_claim | [uncovered](analyses/extra_radiation/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — |
-| late_w0wa | primary_box | [uncovered](analyses/late_w0wa/receipts/primary_box/receipt.json) | ≤ 8.175 | bao, early | — | — |
+| late_w0wa | primary_box | [uncovered](analyses/late_w0wa/receipts/primary_box/receipt.json) | ≤ 21.760 | bao, deuterium, early, helium | — | — |
 | late_w0wa | primary_witness | [contradicted](analyses/late_w0wa/receipts/primary_witness/receipt.json) | pantheon_disjoint_sn ≥ 355.377 (given the other core budgets) | — | global_joint | mb_projection,pantheon_disjoint_sn |
-| late_w0wa | standard_early_box | [unresolved](analyses/late_w0wa/receipts/standard_early_box/receipt.json) | unresolved | — | — | — |
+| late_w0wa | historical_box | [uncovered](analyses/late_w0wa/receipts/historical_box/receipt.json) | [44.756, 48.737] | bao, deuterium, early, helium | — | — |
 | late_w0wa | primary_dovekie_witness | [contradicted](analyses/late_w0wa/receipts/primary_dovekie_witness/receipt.json) | pantheon_disjoint_sn ≥ 352.927 (given the other core budgets) | early | global_joint | mb_projection,pantheon_disjoint_sn |
 | late_w0wa | dovekie_witness | [vacuous](analyses/late_w0wa/receipts/dovekie_witness/receipt.json) | [31.556, 31.557] | — | — | — |
 | late_w0wa | growth | [uncovered](analyses/late_w0wa/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — |
@@ -59,15 +61,15 @@ Each scope can choose its own witness. Some companions reuse primary observation
 | late_w0wa | same_host_at_claim | [vacuous](analyses/late_w0wa/receipts/same_host_at_claim/receipt.json) | ≈ 5.060 | — | — | — |
 | late_w0wa | duality | [uncovered](analyses/late_w0wa/receipts/duality/receipt.json) | blocked | duality_tilt | — | — |
 | late_w0wa | duality_at_claim | [uncovered](analyses/late_w0wa/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — |
-| screened_fifth_force | primary_box | [accommodation](analyses/screened_fifth_force/receipts/primary_box/receipt.json) | [63.052, 63.991] | — | — | baseline: early_cmb_gaussian, mb_projection, pantheon_disjoint_sn |
-| screened_fifth_force | primary_witness | [accommodation](analyses/screened_fifth_force/receipts/primary_witness/receipt.json) | [60.910, 62.400] | — | — | baseline: early_cmb_gaussian, mb_projection, pantheon_disjoint_sn |
+| screened_fifth_force | primary_box | [accommodation](analyses/screened_fifth_force/receipts/primary_box/receipt.json) | [61.173, 62.263] | — | — | baseline: early_cmb_gaussian, mb_projection, pantheon_disjoint_sn |
+| screened_fifth_force | primary_witness | [accommodation](analyses/screened_fifth_force/receipts/primary_witness/receipt.json) | [56.943, 58.433] | — | — | baseline: early_cmb_gaussian, mb_projection, pantheon_disjoint_sn |
 | screened_fifth_force | growth | [uncovered](analyses/screened_fifth_force/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — |
 | screened_fifth_force | dovekie | [not_contradicted](analyses/screened_fifth_force/receipts/dovekie/receipt.json) | [37.836, 37.837] | — | — | — |
 | screened_fifth_force | h0dn | [uncovered](analyses/screened_fifth_force/receipts/h0dn/receipt.json) | ≤ 15.197 | h0dn_local | — | — |
 | screened_fifth_force | same_host | [not_contradicted](analyses/screened_fifth_force/receipts/same_host/receipt.json) | ≤ 7.852 | — | — | — |
 | screened_fifth_force | duality | [not_contradicted](analyses/screened_fifth_force/receipts/duality/receipt.json) | ≈ 3.738 | — | — | — |
-| varying_electron_mass | primary_box | [uncovered](analyses/varying_electron_mass/receipts/primary_box/receipt.json) | [50.888, 56.366] | bao, early | — | — |
-| varying_electron_mass | primary_witness | [contradicted](analyses/varying_electron_mass/receipts/primary_witness/receipt.json) | conflict | bao, early | deuterium, global_joint | cooke_2018_dh |
+| varying_electron_mass | primary_box | [uncovered](analyses/varying_electron_mass/receipts/primary_box/receipt.json) | unassessed | bao, early | — | — |
+| varying_electron_mass | primary_witness | [contradicted](analyses/varying_electron_mass/receipts/primary_witness/receipt.json) | pantheon_disjoint_sn ≥ 110.853 (given the other core budgets) | bao, early | global_joint | mb_projection,pantheon_disjoint_sn |
 | varying_electron_mass | parthenope_at_claim | [contradicted](analyses/varying_electron_mass/receipts/parthenope_at_claim/receipt.json) | pantheon_disjoint_sn ≥ 110.853 (given the other core budgets) | bao, early | global_joint | mb_projection,pantheon_disjoint_sn |
 | varying_electron_mass | growth | [uncovered](analyses/varying_electron_mass/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — |
 | varying_electron_mass | growth_at_claim | [uncovered](analyses/varying_electron_mass/receipts/growth_at_claim/receipt.json) | unavailable | growth_desi, shear_s8 | — | — |
@@ -76,6 +78,6 @@ Each scope can choose its own witness. Some companions reuse primary observation
 | varying_electron_mass | h0dn | [uncovered](analyses/varying_electron_mass/receipts/h0dn/receipt.json) | unavailable | bao_desi_dr2, early_cmb, h0dn_local | — | — |
 | varying_electron_mass | h0dn_at_claim | [uncovered](analyses/varying_electron_mass/receipts/h0dn_at_claim/receipt.json) | unavailable | bao_desi_dr2, early_cmb, h0dn_local | — | — |
 | varying_electron_mass | same_host | [not_contradicted](analyses/varying_electron_mass/receipts/same_host/receipt.json) | ≈ 5.060 | — | — | — |
-| varying_electron_mass | same_host_at_claim | [not_contradicted](analyses/varying_electron_mass/receipts/same_host_at_claim/receipt.json) | ≈ 5.060 | — | — | — |
+| varying_electron_mass | same_host_at_claim | [vacuous](analyses/varying_electron_mass/receipts/same_host_at_claim/receipt.json) | ≈ 5.060 | — | — | — |
 | varying_electron_mass | duality | [uncovered](analyses/varying_electron_mass/receipts/duality/receipt.json) | blocked | duality_tilt | — | — |
 | varying_electron_mass | duality_at_claim | [uncovered](analyses/varying_electron_mass/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — |

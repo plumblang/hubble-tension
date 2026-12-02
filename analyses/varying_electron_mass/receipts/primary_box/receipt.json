@@ -4,14 +4,14 @@
     "certificate_memo_hits": [
       "7d2cf2fa5244ddd9bf1923ad602b1fdaeed6b7196f2c5ef4d55300336221d510"
     ],
-    "attempt_id": "attempt-c74a741908cb67dddb4b36becbc88cf2d8eecc34f6a7e18f2c344a291511d812",
-    "timestamp_utc": "unix:1796226648",
+    "attempt_id": "attempt-6a80e7cbaffc79ef2c300f4fd6301a31793294895a2723dcd8c4fa90e5e14b98",
+    "timestamp_utc": "unix:1796228923",
     "plumb_version": "0.0.1",
     "target": "analyses/varying_electron_mass/candidate.plumb",
-    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
-    "inputs_sha256": "a0c889d8961ea1a7e9098b75ef280ab1ad2287e47c8e97704f3bfd801ede7fd2",
-    "ir_sha256": "e4f6d516f21f159a4d88e0cec448ae0df1a4249353a19f1caa7848403b6fc387",
-    "body_sha256": "0ea04f7f827e9c6501ec05a291ef83e86904f8c55a225d1e4fd552a942eb14e7",
+    "std_lock_sha256": "d930191ed80b55050f2a208ca835075c153e82049e5e1f1e857ead57c6fea18b",
+    "inputs_sha256": "8bd40530bd5ee9aa3e5266126bd26ffaf1510dfeef3f0e37548f30afcf9cf6a8",
+    "ir_sha256": "6fddae137c6bfc480c6c412cef16906f8daccbdeeb566c34fc0a877198bbb12d",
+    "body_sha256": "cf923e9d639c46b492d2eea55055860b040a6d36273d33c451387dbb4b164f19",
     "execution": {
       "state": "completed"
     }
@@ -22,10 +22,10 @@
       "next_action": "escalate_tier",
       "complexity": {
         "free_parameters": 2,
-        "numeric_literals": 6,
-        "candidate_assumptions": 13,
-        "dropped_assumptions": 9,
-        "price": 17
+        "numeric_literals": 10,
+        "candidate_assumptions": 11,
+        "dropped_assumptions": 10,
+        "price": 22
       },
       "exceeded_limits": [
         "limit price <= 12"
@@ -36,14 +36,15 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "e4f6d516f21f159a4d88e0cec448ae0df1a4249353a19f1caa7848403b6fc387",
+    "ir_sha256": "6fddae137c6bfc480c6c412cef16906f8daccbdeeb566c34fc0a877198bbb12d",
     "scope_id": "std.cosmology.hubble_backbone",
     "coverage": {
       "total_obligations": 9,
-      "uncovered": 2,
+      "uncovered": 3,
       "counts": {
         "blocked": 2,
-        "compared": 7
+        "compared": 6,
+        "unassessed": 1
       },
       "first_blocked": "std.cosmology.hubble_backbone::bao"
     },
@@ -388,7 +389,7 @@
               "observation_sha256": "inline:cooke_2018_dh",
               "prediction_sha256": "bridge:varying_electron_mass.bbn.deuterium_ratio",
               "axis_sha256": "",
-              "value": "316326566188318141484606271390732475482451573129/328837868399453156595829087361163679422584822169600",
+              "value": "409996096896333964096103924783429809553917179713041/346105288043196166831790482113932550672788124476100",
               "unit": "dimensionless"
             }
           }
@@ -407,10 +408,10 @@
               "statement": "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density.",
               "introduced_by": "candidate varying_electron_mass"
             },
-            "regime.fixed_cooke_rates": {
-              "id": "regime.fixed_cooke_rates",
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
               "kind": "regime_approximation",
-              "statement": "Use the Cooke Eq. 11 deuterium response with fixed nuclear rates.",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
               "introduced_by": "candidate varying_electron_mass.bbn.deuterium_ratio"
             },
             "stat.abundance_marginal": {
@@ -436,13 +437,13 @@
           "at.b.hi": "17/500",
           "at.b.lo": "1/100",
           "at.b.unit": "Dimensionless",
-          "chi2.hi": "316326566188318141484606271390732475482451573129/328837868399453156595829087361163679422584822169600",
-          "chi2_min.hi": "316326566188318141484606271390732475482451573129/328837868399453156595829087361163679422584822169600",
+          "chi2.hi": "409996096896333964096103924783429809553917179713041/346105288043196166831790482113932550672788124476100",
+          "chi2_min.hi": "409996096896333964096103924783429809553917179713041/346105288043196166831790482113932550672788124476100",
           "chi2_min.lo": "0",
-          "param.b.hi": "92173/4096000",
-          "param.b.lo": "176411/8192000",
+          "param.b.hi": "75641/3276800",
+          "param.b.lo": "1/100",
           "param.b.unit": "Dimensionless",
-          "witness.b": "11/500",
+          "witness.b": "91/4000",
           "witness.b.unit": "Dimensionless"
         }
       },
@@ -541,26 +542,15 @@
       "std.cosmology.hubble_backbone::global_joint": {
         "obligation_id": "std.cosmology.hubble_backbone::global_joint",
         "execution": {
-          "state": "completed"
+          "state": "failed",
+          "error": "prediction `varying_electron_mass.bbn.deuterium_ratio`: power: base [1029871385088680003/2305843009213693952, 28014838723537583205/18446744073709551616] outside certified domain for exponent -1597/1000"
         },
         "premise_admissibility": {
           "status": "unchecked"
         },
         "disposition": {
-          "disposition": "evaluated",
-          "outcome": {
-            "outcome": "compared",
-            "record": {
-              "metric": "chi2",
-              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization);pp_disjoint_20bin(calibration.pantheon_disjoint);absorber_deuterium_fit(calibration.primordial_deuterium_fit);nebular_helium_fit(calibration.primordial_helium_fit);differential_clock(calibration.cc_bc03,regime.stellar_clock);stellar_age(calibration.cluster_clock)",
-              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651;15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e;inline:cooke_2018_dh;inline:aver_2021_yp;cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61;inline:valcin26",
-              "prediction_sha256": "bridge:backbone_lcdm_baseline.sn.m_b_pantheon_plus,varying_electron_mass.sn.pantheon_disjoint_mb,varying_electron_mass.bbn.deuterium_ratio,yp_from_delta_neff(varying_electron_mass.particle.delta_neff),varying_electron_mass.cc.bc03_rate,varying_electron_mass.age.globular_cluster",
-              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4;bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27;1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
-              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d;a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704;;;fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa;",
-              "value": "[234680066668274313305/4611686018427387904, 1039753539375788374131/18446744073709551616]",
-              "unit": "1"
-            }
-          }
+          "disposition": "unassessed",
+          "reason": "no_applicable_checker"
         },
         "assumptions": {
           "assumptions": {
@@ -604,7 +594,7 @@
               "id": "calibration.primordial_helium_fit",
               "kind": "calibration_and_instrument",
               "statement": "Nebular helium extrapolation to zero metallicity",
-              "introduced_by": "candidate varying_electron_mass.particle.delta_neff"
+              "introduced_by": "candidate varying_electron_mass.bbn.helium_mass_fraction"
             },
             "calibration.shoes_2022_baseline": {
               "id": "calibration.shoes_2022_baseline",
@@ -624,23 +614,11 @@
               "statement": "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density.",
               "introduced_by": "candidate varying_electron_mass"
             },
-            "regime.bbn_equivalent_radiation": {
-              "id": "regime.bbn_equivalent_radiation",
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
               "kind": "regime_approximation",
-              "statement": "Constant equivalent radiation at weak freezeout",
-              "introduced_by": "candidate varying_electron_mass.particle.delta_neff"
-            },
-            "regime.bbn_linear_helium": {
-              "id": "regime.bbn_linear_helium",
-              "kind": "regime_approximation",
-              "statement": "Adopt the expansion-only first derivative at fixed baryon density for |Delta N_eff| <= 0.1 as a local sensitivity model. Its curvature is unquantified.",
-              "introduced_by": "candidate varying_electron_mass.particle.delta_neff"
-            },
-            "regime.fixed_cooke_rates": {
-              "id": "regime.fixed_cooke_rates",
-              "kind": "regime_approximation",
-              "statement": "Use the Cooke Eq. 11 deuterium response with fixed nuclear rates.",
-              "introduced_by": "candidate varying_electron_mass.bbn.deuterium_ratio"
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "candidate varying_electron_mass.bbn.deuterium_ratio, candidate varying_electron_mass.bbn.helium_mass_fraction"
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
@@ -768,6 +746,12 @@
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "varying_electron_mass"
             },
+            "std.cosmology.hubble_backbone::helium::box.b": {
+              "id": "std.cosmology.hubble_backbone::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.01, 0.034]",
+              "introduced_by": "varying_electron_mass"
+            },
             "std.cosmology.hubble_backbone::ladder::box.M_B": {
               "id": "std.cosmology.hubble_backbone::ladder::box.M_B",
               "kind": "mathematical_premise",
@@ -810,7 +794,7 @@
           "valcin26.shared.valcin_stellar_scale"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "backbone_lcdm_baseline.sn.m_b_pantheon_plus,varying_electron_mass.sn.pantheon_disjoint_mb,varying_electron_mass.bbn.deuterium_ratio,yp_from_delta_neff(varying_electron_mass.particle.delta_neff),varying_electron_mass.cc.bc03_rate,varying_electron_mass.age.globular_cluster",
+        "bridge_id": "backbone_lcdm_baseline.sn.m_b_pantheon_plus,varying_electron_mass.sn.pantheon_disjoint_mb,varying_electron_mass.bbn.deuterium_ratio,varying_electron_mass.bbn.helium_mass_fraction,varying_electron_mass.cc.bc03_rate,varying_electron_mass.age.globular_cluster",
         "measures": {
           "at.M_B.hi": "-191/10",
           "at.M_B.lo": "-98/5",
@@ -827,25 +811,7 @@
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
-          "aver_2021_yp.chi2.hi": "81/289",
-          "cc15_correlated.chi2.hi": "8004092495335511264850529/1208925819614629174706176",
-          "chi2.hi": "1039753539375788374131/18446744073709551616",
-          "chi2.lo": "234680066668274313305/4611686018427387904",
-          "cooke_2018_dh.chi2.hi": "1907048634780740905267033/9903520314283042199192993792",
-          "joint.blocks": "std.cosmology.hubble_backbone::ladder,std.cosmology.hubble_backbone::sn_shape,std.cosmology.hubble_backbone::deuterium,std.cosmology.hubble_backbone::helium,std.cosmology.hubble_backbone::clocks,std.cosmology.hubble_backbone::age",
-          "mb_projection.chi2.hi": "4843524696392991478658969/604462909807314587353088",
-          "pantheon_disjoint_sn.chi2.hi": "5017417961680305/140737488355328",
-          "valcin26.chi2.hi": "547795881452310911228869013/94447329657392904273920000",
-          "witness.M_B": "-1741516847295047667/90071992547409920",
-          "witness.M_B.unit": "mag",
-          "witness.b": "24772908321175603/1125899906842624000",
-          "witness.b.unit": "Dimensionless",
-          "witness.cdm": "689480169024917/5629499534213120",
-          "witness.cdm.unit": "Dimensionless",
-          "witness.delay": "9007801193176687/45035996273704960",
-          "witness.delay.unit": "Gyr",
-          "witness.little_h": "15968472914994361/22517998136852480",
-          "witness.little_h.unit": "Dimensionless"
+          "joint.blocks": "std.cosmology.hubble_backbone::ladder,std.cosmology.hubble_backbone::sn_shape,std.cosmology.hubble_backbone::deuterium,std.cosmology.hubble_backbone::helium,std.cosmology.hubble_backbone::clocks,std.cosmology.hubble_backbone::age"
         }
       },
       "std.cosmology.hubble_backbone::helium": {
@@ -861,12 +827,12 @@
           "outcome": {
             "outcome": "compared",
             "record": {
-              "metric": "chi2",
+              "metric": "chi2.hi",
               "conditioning": "nebular_helium_fit(calibration.primordial_helium_fit)",
               "observation_sha256": "inline:aver_2021_yp",
-              "prediction_sha256": "bridge:yp_from_delta_neff(varying_electron_mass.particle.delta_neff)",
+              "prediction_sha256": "bridge:varying_electron_mass.bbn.helium_mass_fraction",
               "axis_sha256": "",
-              "value": "81/289",
+              "value": "127172468291980695191687218739067973039032774496081/660860883576053881557605858668817148084022214716900",
               "unit": "dimensionless"
             }
           }
@@ -877,7 +843,7 @@
               "id": "calibration.primordial_helium_fit",
               "kind": "calibration_and_instrument",
               "statement": "Nebular helium extrapolation to zero metallicity",
-              "introduced_by": "candidate varying_electron_mass.particle.delta_neff"
+              "introduced_by": "candidate varying_electron_mass.bbn.helium_mass_fraction"
             },
             "ontology.cand.recombination_mass": {
               "id": "ontology.cand.recombination_mass",
@@ -885,23 +851,23 @@
               "statement": "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density.",
               "introduced_by": "candidate varying_electron_mass"
             },
-            "regime.bbn_equivalent_radiation": {
-              "id": "regime.bbn_equivalent_radiation",
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
               "kind": "regime_approximation",
-              "statement": "Constant equivalent radiation at weak freezeout",
-              "introduced_by": "candidate varying_electron_mass.particle.delta_neff"
-            },
-            "regime.bbn_linear_helium": {
-              "id": "regime.bbn_linear_helium",
-              "kind": "regime_approximation",
-              "statement": "Adopt the expansion-only first derivative at fixed baryon density for |Delta N_eff| <= 0.1 as a local sensitivity model. Its curvature is unquantified.",
-              "introduced_by": "candidate varying_electron_mass.particle.delta_neff"
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "candidate varying_electron_mass.bbn.helium_mass_fraction"
             },
             "stat.abundance_marginal": {
               "id": "stat.abundance_marginal",
               "kind": "statistical_model",
               "statement": "Gaussian primordial abundance uncertainty",
               "introduced_by": "aver_2021_yp"
+            },
+            "std.cosmology.hubble_backbone::helium::box.b": {
+              "id": "std.cosmology.hubble_backbone::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.01, 0.034]",
+              "introduced_by": "varying_electron_mass"
             }
           }
         },
@@ -909,11 +875,19 @@
           "aver_2021_yp.noise"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "yp_from_delta_neff(varying_electron_mass.particle.delta_neff)",
+        "bridge_id": "varying_electron_mass.bbn.helium_mass_fraction",
         "measures": {
-          "chi2": "81/289",
-          "chi2_min.hi": "81/289",
-          "chi2_min.lo": "81/289"
+          "at.b.hi": "17/500",
+          "at.b.lo": "1/100",
+          "at.b.unit": "Dimensionless",
+          "chi2.hi": "127172468291980695191687218739067973039032774496081/660860883576053881557605858668817148084022214716900",
+          "chi2_min.hi": "31757220724576135925264610470075980619921875/51559322899002800703230580646363011801826721792",
+          "chi2_min.lo": "0",
+          "param.b.hi": "17/500",
+          "param.b.lo": "1/100",
+          "param.b.unit": "Dimensionless",
+          "witness.b": "11/500",
+          "witness.b.unit": "Dimensionless"
         }
       },
       "std.cosmology.hubble_backbone::ladder": {

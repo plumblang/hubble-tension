@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-8ffddfc794299b103d31b45a235a9192b310bee2b08010cf27a21925493b30a9`
+- Attempt: `attempt-8cad1851c3a256d591c43286bbccbc62be35352d1c96a973c7e3ae9f51a56bfc`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `05b32330ffdb5602caa4539c6301012a0e3a47beb538b38446239a5f2af2e758`
-- Inputs SHA-256: `d475e43186b7e3a3bbd380efbaf9c3d57af663cf6aeb2a3766d5b09f7dc34062`
-- Body SHA-256: `ee3b7d378977d431cd76aab9aaebbe2e2f130c68d2d19cd663225031d2283b35`
+- IR SHA-256: `036298fa84d09645c58c94219ebe154308777e2e0acfd95a1f77f15dbbe4bad6`
+- Inputs SHA-256: `fe7156a9ae56503ad0ae2d6a4e7ad9f8d885c1651574a5921ac770fd2fc3258a`
+- Body SHA-256: `df823137704cbe435cff892f0eabe325ce67a9e9ab8b18be0d89d50834d0a9d9`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
-- Complexity: free_parameters=1, numeric_literals=10, dropped_assumptions=6, candidate_assumptions=5, price=17
+- Complexity: free_parameters=1, numeric_literals=14, dropped_assumptions=6, candidate_assumptions=5, price=21
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.template_near_fiducial
 

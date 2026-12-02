@@ -4,14 +4,14 @@
     "certificate_memo_hits": [
       "7d2cf2fa5244ddd9bf1923ad602b1fdaeed6b7196f2c5ef4d55300336221d510"
     ],
-    "attempt_id": "attempt-460034a9061ae12a06b3859e1e1936d5780153421ea5fe40b7bc9ff14455d42a",
-    "timestamp_utc": "unix:1796226627",
+    "attempt_id": "attempt-f7bd08919153c5fdd4e331ea5854556c7a3837409144b4494cf44443327aaace",
+    "timestamp_utc": "unix:1796228903",
     "plumb_version": "0.0.1",
     "target": "analyses/screened_fifth_force/candidate.plumb",
-    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
-    "inputs_sha256": "e191ff773949c8b3a0de79e60b0194bdf63dbb543fa264eb7828d97e34956868",
-    "ir_sha256": "15940dec3521aaac1bda4a75ff32b2a1b25868165065431362413b8b896809b3",
-    "body_sha256": "d9c254214b3c92fa2b67a5d3260fe145d91b99c8a7b2336efc91d38f4cd28744",
+    "std_lock_sha256": "d930191ed80b55050f2a208ca835075c153e82049e5e1f1e857ead57c6fea18b",
+    "inputs_sha256": "20577c2d170d813b9117db20466eb166d0b335864801448784bb6b75fce585b1",
+    "ir_sha256": "b62fb19730c05d37f3a128b6509792be32c132fee5db15af65c6983fd57ec648",
+    "body_sha256": "5354dc13aa8c15fe9599e650c817b22d700404f97b4e2e201d1c2d4cc3c2a44f",
     "execution": {
       "state": "completed"
     }
@@ -48,7 +48,7 @@
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "15940dec3521aaac1bda4a75ff32b2a1b25868165065431362413b8b896809b3",
+    "ir_sha256": "b62fb19730c05d37f3a128b6509792be32c132fee5db15af65c6983fd57ec648",
     "scope_id": "std.cosmology.hubble_backbone",
     "coverage": {
       "total_obligations": 9,
@@ -420,7 +420,7 @@
               "observation_sha256": "inline:cooke_2018_dh",
               "prediction_sha256": "bridge:backbone_lcdm_baseline.bbn.deuterium_ratio",
               "axis_sha256": "",
-              "value": "130780676152973071648654721662122366998291015625/22835963083295358096932575511191922182123945984",
+              "value": "326840836101631903285989896379625656910705059779281/329382357030488398802011053890592230356333908456900",
               "unit": "dimensionless"
             }
           }
@@ -445,10 +445,16 @@
               "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
               "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
             },
-            "regime.fixed_cooke_rates": {
-              "id": "regime.fixed_cooke_rates",
+            "regime.bbn_equivalent_radiation": {
+              "id": "regime.bbn_equivalent_radiation",
               "kind": "regime_approximation",
-              "statement": "Use the Cooke Eq. 11 deuterium response with fixed nuclear rates.",
+              "statement": "Constant equivalent radiation at weak freezeout",
+              "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
               "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
             },
             "stat.abundance_marginal": {
@@ -474,11 +480,11 @@
           "at.b.hi": "117/5000",
           "at.b.lo": "107/5000",
           "at.b.unit": "Dimensionless",
-          "chi2.hi": "130780676152973071648654721662122366998291015625/22835963083295358096932575511191922182123945984",
-          "chi2_min.hi": "2509787283271828438234240537817296050307713951025/5846006549323611672814739330865132078623730171904",
+          "chi2.hi": "326840836101631903285989896379625656910705059779281/329382357030488398802011053890592230356333908456900",
+          "chi2_min.hi": "9530743296507889275151364203166288340091178134081/37918797973569309159045828195800715832862120602500",
           "chi2_min.lo": "0",
-          "param.b.hi": "1843463/81920000",
-          "param.b.lo": "220511/10240000",
+          "param.b.hi": "236381/10240000",
+          "param.b.lo": "226061/10240000",
           "param.b.unit": "Dimensionless",
           "witness.b": "14/625",
           "witness.b.unit": "Dimensionless"
@@ -641,10 +647,10 @@
               "metric": "chi2",
               "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization);pp_disjoint_20bin(calibration.pantheon_disjoint);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial);early_lcdm(regime.early_cmb_compression,ontology.standard_bbn_recombination);absorber_deuterium_fit(calibration.primordial_deuterium_fit);nebular_helium_fit(calibration.primordial_helium_fit);differential_clock(calibration.cc_bc03,regime.stellar_clock);stellar_age(calibration.cluster_clock)",
               "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651;15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e;fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8;fcb5aa0c9c0306c6d1cfce57ba41ff26ad4d14e6e95ec94f9d139d807b6ad2a5;inline:cooke_2018_dh;inline:aver_2021_yp;cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61;inline:valcin26",
-              "prediction_sha256": "bridge:screened_fifth_force.sn.m_b_pantheon_plus,backbone_lcdm_baseline.sn.pantheon_disjoint_mb,backbone_lcdm_baseline.bao_ratios,backbone_lcdm_baseline.acoustic,backbone_lcdm_baseline.bbn.deuterium_ratio,yp_from_delta_neff(backbone_lcdm_baseline.particle.delta_neff),backbone_lcdm_baseline.cc.bc03_rate,backbone_lcdm_baseline.age.globular_cluster",
+              "prediction_sha256": "bridge:screened_fifth_force.sn.m_b_pantheon_plus,backbone_lcdm_baseline.sn.pantheon_disjoint_mb,backbone_lcdm_baseline.bao_ratios,backbone_lcdm_baseline.acoustic,backbone_lcdm_baseline.bbn.deuterium_ratio,backbone_lcdm_baseline.bbn.helium_mass_fraction,backbone_lcdm_baseline.cc.bc03_rate,backbone_lcdm_baseline.age.globular_cluster",
               "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4;bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27;13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685;6a5160f988adaadd3e2e699778c53ac6d2b4d0a87b567400cc002edac1adbe4d;1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
               "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d;a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704;8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c;6c7e52af53d43ab452e7de7a85f83b8e8d9cd5e6e3eb48735ea365712e93201f;;;fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa;",
-              "value": "[581552442437555446829/9223372036854775808, 288185597232331509/4503599627370496]",
+              "value": "[1128459940785175534141/18446744073709551616, 1148537272982409697725/18446744073709551616]",
               "unit": "1"
             }
           }
@@ -733,13 +739,7 @@
               "id": "regime.bbn_equivalent_radiation",
               "kind": "regime_approximation",
               "statement": "Constant equivalent radiation at weak freezeout",
-              "introduced_by": "backbone_lcdm_baseline.particle.delta_neff"
-            },
-            "regime.bbn_linear_helium": {
-              "id": "regime.bbn_linear_helium",
-              "kind": "regime_approximation",
-              "statement": "Adopt the expansion-only first derivative at fixed baryon density for |Delta N_eff| <= 0.1 as a local sensitivity model. Its curvature is unquantified.",
-              "introduced_by": "backbone_lcdm_baseline.particle.delta_neff"
+              "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
             },
             "regime.blackbody_photon_gas": {
               "id": "regime.blackbody_photon_gas",
@@ -753,10 +753,10 @@
               "statement": "Standard early physics with late effects marginalized",
               "introduced_by": "early_cmb_gaussian"
             },
-            "regime.fixed_cooke_rates": {
-              "id": "regime.fixed_cooke_rates",
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
               "kind": "regime_approximation",
-              "statement": "Use the Cooke Eq. 11 deuterium response with fixed nuclear rates.",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
               "introduced_by": "backbone_lcdm_baseline.bbn.deuterium_ratio"
             },
             "regime.gl8_quadrature": {
@@ -945,6 +945,12 @@
               "statement": "x in [0, 0.35]",
               "introduced_by": "screened_fifth_force"
             },
+            "std.cosmology.hubble_backbone::helium::box.b": {
+              "id": "std.cosmology.hubble_backbone::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "screened_fifth_force"
+            },
             "std.cosmology.hubble_backbone::ladder::box.M_B": {
               "id": "std.cosmology.hubble_backbone::ladder::box.M_B",
               "kind": "mathematical_premise",
@@ -989,7 +995,7 @@
           "valcin26.shared.valcin_stellar_scale"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "screened_fifth_force.sn.m_b_pantheon_plus,backbone_lcdm_baseline.sn.pantheon_disjoint_mb,backbone_lcdm_baseline.bao_ratios,backbone_lcdm_baseline.acoustic,backbone_lcdm_baseline.bbn.deuterium_ratio,yp_from_delta_neff(backbone_lcdm_baseline.particle.delta_neff),backbone_lcdm_baseline.cc.bc03_rate,backbone_lcdm_baseline.age.globular_cluster",
+        "bridge_id": "screened_fifth_force.sn.m_b_pantheon_plus,backbone_lcdm_baseline.sn.pantheon_disjoint_mb,backbone_lcdm_baseline.bao_ratios,backbone_lcdm_baseline.acoustic,backbone_lcdm_baseline.bbn.deuterium_ratio,backbone_lcdm_baseline.bbn.helium_mass_fraction,backbone_lcdm_baseline.cc.bc03_rate,backbone_lcdm_baseline.age.globular_cluster",
         "measures": {
           "at.M_B.hi": "-191/10",
           "at.M_B.lo": "-98/5",
@@ -1009,28 +1015,28 @@
           "at.x.hi": "7/20",
           "at.x.lo": "0",
           "at.x.unit": "Dimensionless",
-          "aver_2021_yp.chi2.hi": "81/289",
-          "cc15_correlated.chi2.hi": "235215951455912859570897/37778931862957161709568",
-          "chi2.hi": "288185597232331509/4503599627370496",
-          "chi2.lo": "581552442437555446829/9223372036854775808",
-          "cooke_2018_dh.chi2.hi": "4923485649663795264726055908203125/1460333491462920270524202092593152",
-          "desi_dr2_bao.chi2.hi": "10951181723019244543321185/604462909807314587353088",
-          "early_cmb_gaussian.chi2.hi": "499168879567896363707417/302231454903657293676544",
+          "aver_2021_yp.chi2.hi": "356686023039657316842398828125/1431058685413899597783387602944",
+          "cc15_correlated.chi2.hi": "7530863358121401445218927/1208925819614629174706176",
+          "chi2.hi": "1148537272982409697725/18446744073709551616",
+          "chi2.lo": "1128459940785175534141/18446744073709551616",
+          "cooke_2018_dh.chi2.hi": "2261636762646315120959649658203125/7788445287802241442795744493830144",
+          "desi_dr2_bao.chi2.hi": "10420797244299239732680077/604462909807314587353088",
+          "early_cmb_gaussian.chi2.hi": "2123629724047254774649045/604462909807314587353088",
           "joint.blocks": "std.cosmology.hubble_backbone::ladder,std.cosmology.hubble_backbone::sn_shape,std.cosmology.hubble_backbone::bao,std.cosmology.hubble_backbone::early,std.cosmology.hubble_backbone::deuterium,std.cosmology.hubble_backbone::helium,std.cosmology.hubble_backbone::clocks,std.cosmology.hubble_backbone::age",
-          "mb_projection.chi2.hi": "1293477370467779101988081/604462909807314587353088",
-          "pantheon_disjoint_sn.chi2.hi": "8800447470337063/281474976710656",
-          "valcin26.chi2.hi": "90719237640826719432483068687/96714065569170333976494080000",
-          "witness.M_B": "-3499587423549610959/180143985094819840",
+          "mb_projection.chi2.hi": "1336276815124347065858047/604462909807314587353088",
+          "pantheon_disjoint_sn.chi2.hi": "1106239718155743/35184372088832",
+          "valcin26.chi2.hi": "6578940214351358139373422457/6044629098073145873530880000",
+          "witness.M_B": "-1749364876242161407/90071992547409920",
           "witness.M_B.unit": "mag",
-          "witness.b": "1004591699034622429/45035996273704960000",
+          "witness.b": "126526248482960203/5629499534213120000",
           "witness.b.unit": "Dimensionless",
-          "witness.bc": "317675574418831/2251799813685248",
+          "witness.bc": "63598229767326301/450359962737049600",
           "witness.bc.unit": "Dimensionless",
-          "witness.delay": "4611994210906463509/23058430092136939520",
+          "witness.delay": "576499276363307939/2882303761517117440",
           "witness.delay.unit": "Gyr",
-          "witness.little_h": "61070297796945807/90071992547409920",
+          "witness.little_h": "12244116258871679/18014398509481984",
           "witness.little_h.unit": "Dimensionless",
-          "witness.x": "39291064872977673/1441151880758558720",
+          "witness.x": "7527831304801941/288230376151711744",
           "witness.x.unit": "Dimensionless"
         }
       },
@@ -1047,12 +1053,12 @@
           "outcome": {
             "outcome": "compared",
             "record": {
-              "metric": "chi2",
+              "metric": "chi2.hi",
               "conditioning": "nebular_helium_fit(calibration.primordial_helium_fit)",
               "observation_sha256": "inline:aver_2021_yp",
-              "prediction_sha256": "bridge:yp_from_delta_neff(backbone_lcdm_baseline.particle.delta_neff)",
+              "prediction_sha256": "bridge:backbone_lcdm_baseline.bbn.helium_mass_fraction",
               "axis_sha256": "",
-              "value": "81/289",
+              "value": "633055868094488899750261273472032780665605137588441/2639837332428943396005405729093786204253528155750400",
               "unit": "dimensionless"
             }
           }
@@ -1075,19 +1081,25 @@
               "id": "regime.bbn_equivalent_radiation",
               "kind": "regime_approximation",
               "statement": "Constant equivalent radiation at weak freezeout",
-              "introduced_by": "backbone_lcdm_baseline.particle.delta_neff"
+              "introduced_by": "backbone_lcdm_baseline.bbn.helium_mass_fraction"
             },
-            "regime.bbn_linear_helium": {
-              "id": "regime.bbn_linear_helium",
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
               "kind": "regime_approximation",
-              "statement": "Adopt the expansion-only first derivative at fixed baryon density for |Delta N_eff| <= 0.1 as a local sensitivity model. Its curvature is unquantified.",
-              "introduced_by": "backbone_lcdm_baseline.particle.delta_neff"
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "backbone_lcdm_baseline.bbn.helium_mass_fraction"
             },
             "stat.abundance_marginal": {
               "id": "stat.abundance_marginal",
               "kind": "statistical_model",
               "statement": "Gaussian primordial abundance uncertainty",
               "introduced_by": "aver_2021_yp"
+            },
+            "std.cosmology.hubble_backbone::helium::box.b": {
+              "id": "std.cosmology.hubble_backbone::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "screened_fifth_force"
             }
           }
         },
@@ -1095,11 +1107,19 @@
           "aver_2021_yp.noise"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "yp_from_delta_neff(backbone_lcdm_baseline.particle.delta_neff)",
+        "bridge_id": "backbone_lcdm_baseline.bbn.helium_mass_fraction",
         "measures": {
-          "chi2": "81/289",
-          "chi2_min.hi": "81/289",
-          "chi2_min.lo": "81/289"
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "chi2.hi": "633055868094488899750261273472032780665605137588441/2639837332428943396005405729093786204253528155750400",
+          "chi2_min.hi": "727794589645243419632901251190095834939300138003641/4705337736420725298796672936645954111091864044500100",
+          "chi2_min.lo": "28094448940928575298046725268283894680543428461249/216257266087640617797213546018499967547591419822500",
+          "param.b.hi": "117/5000",
+          "param.b.lo": "107/5000",
+          "param.b.unit": "Dimensionless",
+          "witness.b": "14/625",
+          "witness.b.unit": "Dimensionless"
         }
       },
       "std.cosmology.hubble_backbone::ladder": {

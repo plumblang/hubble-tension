@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-c356b96388c7ddd6b2329284e1a01771512f45edfb0681ac98e7072e3382286a`
+- Attempt: `attempt-1e54dce63717360b90ce5f545e4409f1ecbb83be2bb1a21bf998bdf3a2ec79fa`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `1bf5ae69e21836525f6f9b2a70f9eb261eb997d577fa1b2c41299160f76fafb6`
-- Inputs SHA-256: `f5a5f89e223afba82a6390c95180e22224f934a7c280ead14a78c1dac82585dc`
-- Body SHA-256: `9631fdb1198bf5e6d17058d2b95577f49eccc892c05592142c6d58f0af644cbf`
+- IR SHA-256: `05694048d800041ca7892c2463dabd0c5c9da1fbe2f7a18ebcc206e27cd41957`
+- Inputs SHA-256: `900436ed2c08a5e3a56e80560154279b01937f38745aded553ce9c3a2cc9781c`
+- Body SHA-256: `5598cd6bbc59508ba26d5a99a86ab56b0c8cbf5aa7072f815c893d281aa9a7b7`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=6, dropped_assumptions=3, candidate_assumptions=1, price=11
+- Complexity: free_parameters=2, numeric_literals=10, dropped_assumptions=3, candidate_assumptions=1, price=15
+- Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index
 
 ## Coverage
