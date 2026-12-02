@@ -16,6 +16,14 @@ The installed Plumb standard library owns the data, axis manifests, covariance, 
 
 Each of the four literature cosmologies has a primary audit with its cosmological coordinates pinned and the unreported study nuisances free. The paper's mechanism range is also audited. Its acoustic-angle prior generally does not project to a rectangular H₀ box; each analysis specifies its projected or restricted domain. A contradiction at a published point applies only to that cosmology and the stated calibrations.
 
+## Ranked corpus analyses
+
+This branch carries one active editorial benchmark and its reproducible source inputs.
+
+| Mechanism | Corpus ID | Point or correction tested |
+|---|---|---|
+| [Sign-switching vacuum](analyses/sign_switching_vacuum/README.md) | `late-de-vacuum-sign-switch` | World Cup optimizer with CMB, BAO and relative Pantheon+ distances. |
+
 ## Shared conventions
 
 The candidate parameters use h = H₀/(100 km/s/Mpc), ωi = Ωi h² and ωbc = ωb + ωc. DESI DR2 Eqs. (1)–(6), (11)–(12) specify the ruler and dilation ratios, including the cube root in D_V; the locked axes select D_M, D_H or D_V row by row. The baseline's drag and decoupling seeds use Aizpuru Eqs. (A2), (A4) with convention offsets checked against CAMB. The radiation temperature is 2.7255 K. None of these epoch seeds has a box-wide error certificate for new recombination physics. [DESI, arXiv:2503.14738v3](https://arxiv.org/abs/2503.14738v3) · [DOI](https://doi.org/10.1103/tr6y-kpc6) · [Aizpuru et al., arXiv:2106.00428v1](https://arxiv.org/abs/2106.00428v1) · [DOI](https://doi.org/10.1103/PhysRevD.104.043521)
