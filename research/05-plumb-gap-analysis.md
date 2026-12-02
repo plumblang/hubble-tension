@@ -362,7 +362,7 @@ plumb-hubble/
     convert_*.py                # pure, deterministic, input/output digests checked; deleted once B1 lands
     solve_r22.py                # external GLS proposer -> q_hat / Sigma_q certificate artifact (M1)
   receipts/<milestone>/<attempt-id>/{receipt.json,report.md}   # committed golden receipts, never overwritten
-  research/  notes/
+  research/
 ```
 
 Conventions:
