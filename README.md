@@ -62,11 +62,6 @@ python scripts/verify_inhomogeneous.py
 
 See [GAPS_FOR_PLUMB.md](GAPS_FOR_PLUMB.md) for resolved compiler features and remaining compiler gaps, and [ROADMAP.md](ROADMAP.md) for tier semantics and latency targets.
 
-## Paper and Figures
+## Paper
 
-The preprint manuscript lives in [paper/main.tex](paper/main.tex) (compiled PDF: [paper/main.pdf](paper/main.pdf); standalone arXiv source archive: [paper/arxiv_bundle.tar.gz](paper/arxiv_bundle.tar.gz)). To regenerate all four vector PDF figures from the pinned data and compile the manuscript:
-
-```sh
-uv run --with matplotlib --with numpy --with scipy paper/make_figures.py
-tectonic -X compile --keep-intermediates paper/main.tex
-```
+These results are written up in *The Hubble Tension, Link by Link* (Prajs, in preparation), the second paper of a two-part series whose first paper, *Plumb: Formal Verification for Physics*, describes the language. The manuscripts are maintained separately; this repository holds the modules, pinned data and receipts they rely on.
