@@ -14,7 +14,7 @@ The former conditional standard-early CPL search ended unresolved. Both current 
 
 ## Empirical and numerical qualification
 
-- The R22 $M_B$ marginal comes from the 3,492-row full fit. A calibrator-only refit with source row identities and a verified propagated factor is required for that interpretation. The Pantheon+ CID cut removes shared events. Its remaining calibration cross-covariance with R22 is unverified.
+- The R22 $M_B$ marginal comes from the 3,492-row full fit. A calibrator-only refit with source row identities and a verified propagated factor is required for that interpretation. The Pantheon+ CID cut removes shared events. The full-fit estimator has a sum of absolute Hubble-flow weights of 0.31219. In the Pantheon+ release every entry of the 77-by-1,298 calibrator-to-retained covariance block is nonzero. The same-release calibrator estimate has covariance −1.4866150 × 10⁻⁶ mag² with the retained common magnitude offset. The November R22 FITS require a separate source-aligned cross-covariance. [Projection and input hashes](scripts/r22_dependence.py)
 - The sampled epoch convention offsets, linearized acoustic angle and fixed-order quadrature lack a uniform error certificate over the study boxes. Their regimes enter the predictions explicitly.
 - Common-exposure photometry in the same-host contrast needs a source-supported cross-method covariance. The shared geometric zero point cancels algebraically.
 - Full early spectra, non-FLRW BAO transfer, and a velocity/lensing response for modified gravity require additional physics. Treat uncovered observations as open obligations.
