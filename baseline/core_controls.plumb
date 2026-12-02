@@ -1,0 +1,21 @@
+-- Removing each member of the certified three-observation baseline core leaves
+-- a shared point inside the original box. Compare with the primary box receipt.
+import std.cosmology.hubble_backbone
+
+compare early_and_ladder: early_cmb_gaussian, mb_projection ~ backbone_lcdm_baseline
+  at little_h = 0.6724786, b = 0.02223208, bc = 0.14207901, M_B = -19.252917112 mag
+  accept early_cmb_gaussian.chi2 <= 9, mb_projection.chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare early_and_shape: early_cmb_gaussian, pantheon_disjoint_sn ~ backbone_lcdm_baseline
+  at little_h = 0.6724786, b = 0.02223208, bc = 0.14207901, M_B = -19.44253 mag
+  accept early_cmb_gaussian.chi2 <= 9, pantheon_disjoint_sn.chi2 <= 40
+  expect compared
+  by consistency_graph
+
+compare ladder_and_shape: mb_projection, pantheon_disjoint_sn ~ backbone_lcdm_baseline
+  at little_h = 0.72, bc = 0.149, M_B = -19.30421 mag
+  accept mb_projection.chi2 <= 9, pantheon_disjoint_sn.chi2 <= 40
+  expect compared
+  by consistency_graph
