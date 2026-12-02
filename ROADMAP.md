@@ -123,6 +123,19 @@ At Plumb commit `49cf6d7`, a warm release-build replay of all receipts produced 
 - Preregister the sample and double encoding. Record membership and overlap of each conflict core with the original likelihood. Count a core requiring the local absolute calibration as a tension-resolution test. Count a separate external counter-constraint only when a certified conflict remains without the tension-defining calibration and its data lineage is qualified. Report rate-prescription dependence and distinguish fixed points from full mechanism boxes. Preregister thresholds and calibrate them by dimension. The working χ² cuts alone do not establish a five-sigma claim.
 - Develop deep-tier or external CLASS/CAMB checks only where named unsupported assumptions require them. Full spectra and credible-interval likelihoods remain open for appropriate mechanisms.
 
+### Remaining editorial benchmarks
+
+Four of the first ten corpus benchmarks are active in this batch: cold NEDE, sign-switching vacuum, distance-dependent Cepheid crowding and the SN Ia host-mass step. The following six stay open for publication. Each needs an integrated audit on the shared primary and applicable sector scopes before it has a study verdict. The unmerged branch `drafts/paused-ideas` preserves the six candidates, source references and witness files. [Draft snapshot, 1d2090d](https://github.com/sprajs/plumb-hubble/tree/1d2090d485c55bb7abdb36d6bea0a2f254fe7a1c/analyses) · [Selection protocol](research/corpus/README.md#proposed-preregistration)
+
+| Corpus rank | Open case | Quantity or assumption to carry into the audit |
+|---:|---|---|
+| 2 | PMF baryon clumping (`recombination-pmf-mhd`) | Propagate the simulation-calibrated recombination history and distinguish reconstructed marginal medians from a joint fit. |
+| 4 | Interacting vacuum (`ide-vacuum-h-rho-de`) | Keep the geodesic vacuum benchmark separate from the near-vacuum fluid fits and their effective-density convention. |
+| 7 | Compensated ΛLTB void (`local-void-gr-compensated-ltb`) | Match the profile to the published fit and propagate the light cone into the survey's redshift and velocity frame. |
+| 8 | Self-interacting dark radiation (`radiation-constant-fluid`) | Match the populated radiation history and validate the fluid acoustic phase. |
+| 9 | Quartic early modified gravity (`emg-quartic-positive-xi`) | Verify the scalar-potential normalization, perturbation stability and abundance response. |
+| 10 | Wess–Zumino stepped dark radiation (`radiation-wzdr-step`) | Use the fitted entropy jump and population epoch consistently for BBN and the CMB. |
+
 ## 8. Do-not-build list
 
 Do **not** build inside Plumb:
