@@ -28,3 +28,5 @@ The cosmology stays fixed in the at-claim column. The unreported absolute magnit
 | duality | [uncovered](receipts/duality/report.md) | [uncovered](receipts/duality_at_claim/report.md) | The published tilt fit uses a flat ΛCDM BAO reduction. |
 
 At the post-BBN mass point, the PArthENoPE D-only likelihood gives χ² = 1.042 with nuclear-rate uncertainty. The independent calculation using PRIMAT’s 2024 grid gives 11.747 against the same budget of 9. Both reuse Cooke's absorbers. [Nuclear-rate comparisons and receipts](../../research/bbn_rates/README.md)
+
+The [fixed-point drag calculation](drag_point.plumb) binds the CLASS/HyRec drag horizon to the conditional DESI scope, with the released electron-mass ratio, transition at $z=50$, one 0.06 eV neutrino and $N_{\\rm ur}=2.0308$. Its 0.002 Mpc allowance covers the difference between the independent 146.06177 Mpc thermodynamics calculation and the archived 146.06026 Mpc at this point. The diagnostic assumes the DESI template transfers and uses the study’s flat late-distance geometry. The [spectral calculation](../../research/09-spectral-points.md) evaluates the released CMB likelihoods separately.
