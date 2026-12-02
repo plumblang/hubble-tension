@@ -18,3 +18,45 @@ The difference changes the early CMB block’s decision in both directions. Hold
 3. Add this remainder to the largest absolute enclosed vertex residual. Bisect cells whose sum exceeds the requested bound. The corner $(h,b,m)=(0.8,0.0234,0.13)$ supplies the lower bound on the supremum. All function, derivative and integral evaluations include outward rounding, including the SI conversion of $H_{100}$ and the photon density. [FLINT validated integration](https://flintlib.org/doc/acb_calc/index.html)
 
 These are deterministic errors in a model prediction. The current receipts use the affine prediction as written. The two witnesses test the early block only. A verdict for the joint scope under the T1 angle requires a new shared-parameter audit.
+
+## Rounded eight-node quadrature
+
+Run `uv run scripts/certify_gl8.py`. The bounds cover the actual decimal nodes and weights over the baseline box and the historical CPL rectangle $w_0\in[-1.5,-0.5]$, $w_a\in[-2,1]$ with the same $h,b,m$. Late distances cover every redshift from zero through the DESI Lyα row at 2.33. The early distance uses the candidate’s two panels and fitted $z_*(b,m)$. Errors are relative to the continuous integrals of the same expansion histories. [Executable certificate](../scripts/certify_gl8.py) · [Pinned CPL rules](https://github.com/sprajs/plumb/blob/a3e6d458fa9d0ccf829a5613f8427fb8573c56da/std/cosmology/cpl.plumb) · [Candidate domains](https://github.com/sprajs/plumb-hubble/blob/f7a324e0ffa88f21254197afb7c0fc280fd326e3/analyses/late_w0wa/candidate.plumb)
+
+| Quantity | Flat ΛCDM absolute error bound | Historical CPL absolute error bound |
+|---|---:|---:|
+| Late comoving distance $\chi=H_0 D_M/c$ | $2\times10^{-7}z$ | $4.2\times10^{-4}z$ |
+| Cosmic age | 0.000043 Gyr | 0.42 Gyr |
+| $D_M(z_*)$ from the two-panel rule | — | 34 Mpc |
+| $r_s(z_*)/D_M(z_*)$ from that rule | — | 0.00014 rad |
+
+The flat late-distance bound implies less than 0.00233 Mpc at $z=2.33$ and $H_0\ge60$ km/s/Mpc. In the historical rectangle the corresponding limit is 4.9 Mpc. The historical early-angle bound is too large to settle the compressed CMB cut. Early dark energy can also invalidate the assumed epoch and sound horizon there, independently of distance quadrature.
+
+**Proof.** Write $L(f)$ for the continuous integral minus the rounded rule on the unit interval. For an analytic integrand bounded in modulus by $M$ inside a Bernstein ellipse of radius $\rho>1$, the Chebyshev coefficients satisfy $|a_k|\le 2M\rho^{-k}$. The program applies $L$ to the first 96 mapped Chebyshev polynomials, including low-degree errors from the rounded nodes and weights. For the higher modes $|L(T_k)|\le2$ because both positive measures have mass at most one. Summing the first 96 bounds and the geometric tail gives the error. [Trefethen, *Approximation Theory and Approximation Practice*, Theorem 8.1](https://people.maths.ox.ac.uk/trefethen/trefethen_sample.pdf#page=21)
+
+| Integrand | Interval | $\rho$ | $M$ |
+|---|---|---:|---:|
+| Flat $1/E$ in $1+z$ | $[1,3.33]$ | 3 | 5 |
+| CPL $1/E$ in $1+z$ | $[1,3.33]$ | 1.9 | 6 |
+| CPL age kernel divided by $x^2$ | $[0.06,1]$ | 1.5 | 7 |
+| Early CPL distance kernel | $[0.029,0.2]$ | 1.95 | 12 |
+| Early CPL distance kernel | $[0.2,1]$ | 1.6 | 12 |
+
+Interval subdivision covers the filled ellipses and continuous parameter boxes. A positive lower modulus bound excludes zeros of each outer square-root denominator, so the real branch extends analytically over the simply connected ellipse. The inner massive-neutrino square root is checked against its branch cut. All variable-power bases have positive real part. Conjugation covers the lower half ellipse. For shorter panels sharing an endpoint with a tabulated panel, their ellipses lie inside the tabulated ellipse by convexity.
+
+For age, the exponent of $x$ varies continuously and $x=0$ can be a branch point. Over $[0,0.06]$ both the integral and the omitted quadrature contributions are between zero and their respective integrals or sums of $2x^2/\sqrt{0.2}$. Over the rest the proof uses Chebyshev moments weighted by $x^2$ and the retained original nodes. The flat age has an exact primitive $H_0 t_0=2\log[(1+\sqrt{1-\Omega_m})/\sqrt{\Omega_m}]/[3\sqrt{1-\Omega_m}]$. A Taylor expansion of the difference from the rounded rule through degree two, with an interval third-derivative remainder on each of 64 matter-fraction intervals, gives the flat age bound.
+
+For the historical angle, the program bounds $r_s<149$ Mpc and $D_M>6075$ Mpc. In the distance integral $x=\sqrt a$, the CPL density increases with $w_0$ and $w_a$ because $-\log x$ and $x^2-1-2\log x$ are nonnegative. A lower sum over $[0.032,1]$ at their upper endpoints bounds the full positive distance from below. For distance error $e<D_M$, the angle error is at most $r_s e/[D_M(D_M-e)]$.
+
+**Published CPL points.** Direct validated integration at the two fixed cosmologies gives the following signed differences (rounded rule minus continuous integral). The age integral on $[0,2^{-18}]$ is enclosed between zero and the integral of $2x^2/\sqrt{\Omega_m}$. The two early-angle calculations retain their respective $N_{\rm eff}$, 3.044 and 3.046.
+
+| Cosmology | Age difference (Gyr) | Early distance difference (Mpc) | Angle difference (rad) |
+|---|---:|---:|---:|
+| DESI + Pantheon+ MAP | $-0.000080964$ | $+0.004842$ | $-3.625\times10^{-9}$ |
+| DES-Dovekie highest-posterior chain row | $-0.000125036$ | $+0.008002$ | $-6.004\times10^{-9}$ |
+
+**Wide CPL prior.** A real-valued uniform error bound for its late-distance and age rules is impossible on the supplied domain. Take $h=0.25$, $b=0.05$, $\omega_c=0.75$, $w_0=0.9$ and `wa_fraction` $=20/21$, giving $w_a=-1$ strictly inside the source cut $w_0+w_a<0$. At the observed redshift $z=0.51$, the candidate’s $E^2$ is below $-54.87$. The age denominator squared has the same sign at $x=(1+z)^{-1/2}$. A certificate on a restricted region would need to state its physical domain explicitly.
+
+**Other flagship domains.** The early-dark-energy, extra-radiation and varying-electron-mass candidates compute their own early angles. The flat late-distance result above applies wherever they inherit that rule and $0.2\le\Omega_m\le0.42$. The flat age bound in Gyr also uses $h\ge0.6$. The complete extra-radiation and varying-electron-mass prior boxes extend outside these ranges. Their recombination and early-sector model errors remain open.
+
+A coarser bound covers the inherited flat rules throughout those wider boxes. For the decimal weights, let $D$ be the maximum difference between the cumulative quadrature weight and the uniform cumulative mass on $[0,1]$. Taking the larger difference on the two sides of each of the eight nodes gives exactly $D=0.091717321248$. Integration by parts bounds the error by $D$ times the integrand’s total variation. Flat $1/E$ decreases from one, so $|\Delta\chi|\le Dz$. The flat age kernel $f(x)=2x^2/[\Omega_m+(1-\Omega_m)x^6]^{1/2}$ has endpoints zero and two, with at most one interior maximum. Throughout these priors $\Omega_m>0.075$, so $f(x)\le f(x;0.075)$. The latter peaks at $x^6=2(0.075)/(1-0.075)$ below 2.31. Thus $|H_0\Delta t|\le D(2\times2.31-2)<0.241$. This broad bound does not resolve the age budget.
