@@ -2,15 +2,15 @@
 
 Each directory in `analyses/` represents one proposed mechanism. Its README identifies the source papers, equations, test point and limits. Its candidate predicts observables under stated assumptions. The [triage report](triage_report.md) links each verdict to the receipt. [Flat ΛCDM](baseline/README.md) is the reference control.
 
-The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **49cf6d7610ea25627822d39f0c60e9c49a4d64c9**, with embedded standard-library lock SHA-256 **c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
+The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **60b3fccae7843b0e23126cceec22fa3e84790c59**, with embedded standard-library lock SHA-256 **75f73fdb4a556736be34e1976949a2b100e8e483c24c327e84f561af07864b72**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
 
 ## Literature analyses
 
-| Mechanism | Point tested | Conflict outside the fitted data |
+| Mechanism | Point tested | Interpretation of the point audit |
 |---|---|---|
-| [Axion-like early dark energy](analyses/early_dark_energy/README.md) | Jhaveri CMB + DESI DR2 BAO | Cooke D/H at backbone nuclear rates. Changing the rate response clears this conflict. |
-| [Extra radiation](analyses/extra_radiation/README.md) | ACT free-streaming, signed N_eff minimum | R22 and Pantheon+ require disjoint absolute magnitudes. |
-| [Electron mass at recombination](analyses/varying_electron_mass/README.md) | ACT varying-mass minimum | Cooke at fixed rates, R22 with Pantheon+, and the separate Dovekie shape test. |
+| [Axion-like early dark energy](analyses/early_dark_energy/README.md) | Jhaveri CMB + BAO and Poulin P-ACT-LBS + SH0ES | Both primary points lack early CMB and BAO coverage. At the SH0ES-inclusive point only, the alternate PArthENoPE calculation crosses the D/H budget. |
+| [Extra radiation](analyses/extra_radiation/README.md) | ACT free-streaming, signed N_eff minimum | The ACT minimum fails to reconcile the local absolute scale with the SN distances. |
+| [Electron mass at recombination](analyses/varying_electron_mass/README.md) | ACT varying-mass minimum | The local absolute scale conflicts with the SN distances. The independent-of-normalization Dovekie shape also exceeds its companion budget. |
 | [Late evolving dark energy](analyses/late_w0wa/README.md) | DESI full-CMB MAP and DES-Dovekie highest-posterior chain sample | Both primary points conflict on R22 plus retained Pantheon+. R22 is external to both fits. The Dovekie sample meets its companion's observational budgets. |
 | [Screened fifth force](analyses/screened_fifth_force/README.md) | Reconstructed stellar-response witness | Primary accommodation; see the diagnostic companions. |
 
@@ -35,7 +35,7 @@ scripts/triage.py --check
 
 For one result, run `plumb audit baseline/candidate.plumb --theory baseline_lcdm --scope std.cosmology.hubble_backbone`. Add `--witness baseline/witness.json` to propose a common point. A failed point can still lead to a box search. Run `scripts/triage.py` to generate the receipts and indexes, or supply `--plumb /path/to/plumb` to choose an executable.
 
-The primary local block uses the R22 full-fit absolute-magnitude marginal. Flat ΛCDM cannot meet the early CMB, R22 magnitude and disjoint Pantheon+ shape budgets simultaneously. Each pair admits a point inside the original parameter ranges. The screened proposal accommodates the conflict by shifting the inferred ladder magnitude. The conditional standard-early CPL box remains unresolved. The wider published CPL domain lacks uniform early CMB and BAO coverage. See the [baseline omission controls](baseline/core_controls.plumb) and the [study protocol](ROADMAP.md).
+The primary local block uses the R22 full-fit absolute-magnitude marginal. Flat ΛCDM cannot meet the early CMB, R22 magnitude and disjoint Pantheon+ shape budgets simultaneously. Each pair admits a point inside the original parameter ranges. The screened proposal accommodates the conflict by shifting the inferred ladder magnitude. Both CPL search boxes lack qualified early CMB, BAO and abundance responses across their full domains. See the [baseline omission controls](baseline/core_controls.plumb) and the [study protocol](ROADMAP.md).
 
 Read each companion separately because some reuse primary observations. Dovekie profiles one common survey normalization. The H0DN flow intercept and the duality reduction retain their background assumptions. The growth reference contains velocity and shear responses that the background-only proposals would need to supply. The [open gaps](GAPS_FOR_PLUMB.md) identify outstanding calibration, numerical and publication requirements.
 

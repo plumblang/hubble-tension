@@ -33,7 +33,7 @@ Audits against a frozen, lockfile-pinned scope return a deterministic receipt (`
 | Tier | Hubble-flagship inputs | Role |
 | --- | --- | --- |
 | **T0** | Published scalars with explicit conditioning: $H_0$, $M_B$, $a_B$, BAO $h\cdot r_d$, Planck $r_d$, BBN $\omega_b$, H0DN Table 4. | Sanity checks, structural scaling kills, quick routing. |
-| **T1** | Correlated compressed likelihoods: DESI DR2 13-row BAO + covariance, early-$\Lambda$CDM $(\theta_*, \omega_b, \omega_{bc})$ 3×3 block, fixed-rate Cooke D/H and Aver helium, SH0ES-excised Pantheon+ magnitudes, the R22 full-fit magnitude marginal and analytic drag ruler, correlated chronometers, globular-cluster age. | **Primary triage backbone** (`std.cosmology.hubble_backbone`). |
+| **T1** | Correlated compressed likelihoods: DESI DR2 13-row BAO + covariance, early-$\Lambda$CDM $(\theta_*, \omega_b, \omega_{bc})$ 3×3 block, Cooke D/H and Aver helium with explicit central-rate BBN responses, SH0ES-excised Pantheon+ magnitudes, the R22 full-fit magnitude marginal and analytic drag ruler, correlated chronometers, globular-cluster age. | **Primary triage backbone** (`std.cosmology.hubble_backbone`). |
 | **T2** | Byte-pinned primary data vectors: SH0ES R22 FITS $y, L, C$ ($3492\times 47$), Pantheon+ (1701 SNe), DES-Dovekie, H0DN covariances. | Native re-derivation (`M1`), baseline tier coherence, finalist deep-checks. |
 | **T3** | Optional versioned external backends (CLASS/CAMB Boltzmann codes; full Planck, ACT, SPT TT/TE/EE likelihoods) behind versioned pins and code-discrepancy bounds. | Optional depth for finalists only. Always tagged **backend-evaluated**, never kernel-certified. |
 
@@ -67,7 +67,7 @@ The primary scope is `std.cosmology.hubble_backbone`. Each listed budget is an e
 | ladder | R22 full-fit $M_B$ marginal, 9. Its variance is the magnitude diagonal of the published projection. |
 | sn_shape | 20-bin SH0ES-excised Pantheon+ magnitudes, 40. |
 | bao | DESI DR2 13-row distance ratios, 25. |
-| early | Early CMB Gaussian, Cooke D/H (fixed rates), Aver helium, 9 each. |
+| early | Early CMB Gaussian, Cooke D/H (Fields central rates in the baseline), Aver helium, 9 each. |
 | clocks | Correlated 15-row Moresco BC03 chronometers, 25. |
 | age | Valcin cluster age with shared stellar-scale bound, 9. |
 
@@ -120,7 +120,7 @@ At Plumb commit `49cf6d7`, a warm release-build replay of all receipts produced 
 - Run the baseline and each mechanism with the same primary and companion scopes. Keep reconstructed witnesses and paper-quoted estimates explicitly distinguished.
 - A calibrated baseline exclusion, omission controls and predictive-surplus controls are required before making a corpus-wide counter-constraint claim. The primary with separate CMB, deuterium and helium blocks certifies the baseline conflict. Each proper pair of the three-observation core has a verified shared point in the original box.
 - Refit the source-ordered R22 FITS data, qualify shared calibration against the excised Pantheon+ sample, and bound the uniform residuals of the fast response functions before publishing Paper II.
-- Preregister the sample and double encoding. Report the fraction of certified conflicts caused by observations absent from the original analysis, with thresholds preregistered and calibrated by dimension. The working χ² cuts alone do not establish a five-sigma claim.
+- Preregister the sample and double encoding. Record membership and overlap of each conflict core with the original likelihood. Count a core requiring the local absolute calibration as a tension-resolution test. Count a separate external counter-constraint only when a certified conflict remains without the tension-defining calibration and its data lineage is qualified. Report rate-prescription dependence and distinguish fixed points from full mechanism boxes. Preregister thresholds and calibrate them by dimension. The working χ² cuts alone do not establish a five-sigma claim.
 - Develop deep-tier or external CLASS/CAMB checks only where named unsupported assumptions require them. Full spectra and credible-interval likelihoods remain open for appropriate mechanisms.
 
 ## 8. Do-not-build list
