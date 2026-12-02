@@ -113,7 +113,7 @@ def audit(binary, folder, temporary, check):
         cases.append(("positive_box", PRIMARY, "additional_radiation"))
     if theory == "late_w0wa":
         cases.extend([
-            ("standard_early_box", PRIMARY, theory),
+            ("historical_box", PRIMARY, theory),
             ("primary_dovekie_witness", PRIMARY, "late_w0wa_dovekie_at_claim"),
             ("dovekie_witness", "std.cosmology.hubble_companion_dovekie", "late_w0wa_dovekie_at_claim"),
         ])
