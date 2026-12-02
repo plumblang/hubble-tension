@@ -1,0 +1,99 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-a0844ed7444bb1afcb76527713e7f6cfedb3e2805f278a5e36362a32b5aa03a4",
+    "timestamp_utc": "unix:1796226667",
+    "plumb_version": "0.0.1",
+    "target": "analyses/varying_electron_mass/candidate.plumb",
+    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
+    "inputs_sha256": "df94da96d9c9e3076f754b4c12d61f0005840e4ca3ab5af8c9da02a467e41bf9",
+    "ir_sha256": "1f26bb1ed9fecd1bef5b395f420d47ee7d8a2972bdcf8e08ed202728af8aa511",
+    "body_sha256": "8c343f4f30b4b5ca33c8cf03fb3fcbd35343a47ac73563d04033af13e7379404",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 10,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 10
+      },
+      "unsatisfied_conditioning": [
+        "regime.flat_lcdm_background"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "1f26bb1ed9fecd1bef5b395f420d47ee7d8a2972bdcf8e08ed202728af8aa511",
+    "scope_id": "std.cosmology.hubble_companion_duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.hubble_companion_duality::duality_tilt"
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_duality::duality_tilt": {
+        "obligation_id": "std.cosmology.hubble_companion_duality::duality_tilt",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.flat_lcdm_background",
+          "detail": "`artola_dovekie_tilt` is conditioned on `flat_duality_fit` requiring `regime.flat_lcdm_background`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.recombination_mass": {
+              "id": "ontology.cand.recombination_mass",
+              "kind": "physical_ontology",
+              "statement": "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density.",
+              "introduced_by": "candidate varying_electron_mass"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_dovekie_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_dovekie_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_dovekie_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "varying_electron_mass.propagation.tilt"
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-ebc53932123637c4c1b8b1e42fe2fed18ccff1233ffff98c036c94e9fca09e9b",
+    "timestamp_utc": "unix:1796226666",
+    "plumb_version": "0.0.1",
+    "target": "analyses/varying_electron_mass/candidate.plumb",
+    "std_lock_sha256": "c635fe3b3c64baac3e0a119f2921ec69c71ad2e2701f8b4399f14f0a881897ef",
+    "inputs_sha256": "742699ea2a537a4e1228aa84824ea0434e72842a7f6ec0ad946b8c6a6e2b1a3f",
+    "ir_sha256": "c84a5477b4fe65fe8f189b5e9db487bd727d520123bdd9eb315cd43238f09cc5",
+    "body_sha256": "03c9afaf640c991228e0cc0a425c28a6d9ebc051bf841a022f2b68d39e6bcd90",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "not_contradicted",
+      "next_action": "hold_for_promotion",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 10,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 10
+      }
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "c84a5477b4fe65fe8f189b5e9db487bd727d520123bdd9eb315cd43238f09cc5",
+    "scope_id": "std.cosmology.hubble_companion_same_host",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_same_host::paired_hosts": {
+        "obligation_id": "std.cosmology.hubble_companion_same_host::paired_hosts",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "r24_hst_pl_fit(calibration.n4258_only);f25_jwst_tip_fit(calibration.n4258_only);matched_host_reduction(calibration.n4258_only,regime.paired_stellar_reduction)",
+              "observation_sha256": "inline:matched_delta",
+              "prediction_sha256": "bridge:n4258_stellar_contrast(varying_electron_mass.local_ladder.ceph_host_true_minus_gr,varying_electron_mass.local_ladder.ceph_n4258_true_minus_gr,varying_electron_mass.local_ladder.trgb_host_minus_n4258_correction)",
+              "covariance_sha256": "derived:matched_delta",
+              "axis_sha256": "98f5d098a8d1df1e5eced1dcc2e3e9bca3c9a17f984aceb037194cc012ca4d8e",
+              "value": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.n4258_only": {
+              "id": "calibration.n4258_only",
+              "kind": "calibration_and_instrument",
+              "statement": "",
+              "introduced_by": "ngc4258_geom"
+            },
+            "ontology.cand.recombination_mass": {
+              "id": "ontology.cand.recombination_mass",
+              "kind": "physical_ontology",
+              "statement": "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density.",
+              "introduced_by": "candidate varying_electron_mass"
+            },
+            "regime.paired_stellar_reduction": {
+              "id": "regime.paired_stellar_reduction",
+              "kind": "regime_approximation",
+              "statement": "",
+              "introduced_by": "matched_delta"
+            },
+            "stat.host_moduli_gaussian": {
+              "id": "stat.host_moduli_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
+              "introduced_by": "ceph_4258"
+            }
+          }
+        },
+        "active_biases": [
+          "ceph_4258.shared.ngc4258_geom",
+          "ceph_4258.shared.n4258_ceph_intercept",
+          "ceph_4258.noise",
+          "trgb_4258.shared.ngc4258_geom",
+          "trgb_4258.shared.n4258_trgb_tip",
+          "trgb_4258.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "n4258_stellar_contrast(varying_electron_mass.local_ladder.ceph_host_true_minus_gr,varying_electron_mass.local_ladder.ceph_n4258_true_minus_gr,varying_electron_mass.local_ladder.trgb_host_minus_n4258_correction)",
+        "measures": {
+          "chi2": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+          "chi2_min.hi": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+          "chi2_min.lo": "2565570031457820002108634191372193866/507058725992252991607672324038102065"
+        }
+      }
+    }
+  }
+}

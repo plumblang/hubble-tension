@@ -1,0 +1,80 @@
+import std.cosmology.deuterium_abundance (pisanti_2021_standard_dh, regime.pisanti_2021_standard_fit)
+import std.cosmology.distance_duality (propagation.tilt)
+import std.astronomy.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
+import std.astronomy.same_host_indicators (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.cosmology.hubble_backbone
+
+assumption regime.cand.endpoint_proxy: RegimeApproximation "Leading mass-scaled epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template."
+
+assumption ontology.cand.recombination_mass: PhysicalOntology "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density."
+
+theory varying_electron_mass extends backbone_lcdm_baseline {
+  mass_ratio in [0.4, 1.6]
+  b in [0.01, 0.034]
+  cdm in [0.04, 0.2]
+  def bc = b + cdm
+  assume ontology.cand.recombination_mass
+  def light = t1_light(3.044)
+  def rs(z): Mpc = rd_at_drag(z, baryons, matter_bc, 3.044, 2.7255 K)
+  def zd = mass_ratio * (1 + t1_drag(b, bc)) - 1
+  def zs = mass_ratio * (1 + t1_star(b, bc)) - 1
+  def theta = rs(zs) / t1_dm(zs, bc, light, 0, vacuum)
+  predict bbn.deuterium_ratio = cooke_dh_scaling(baryons)
+    assuming regime.fixed_cooke_rates, calibration.primordial_deuterium_fit
+  predict particle.delta_neff = dne
+    assuming regime.bbn_equivalent_radiation, regime.bbn_linear_helium, calibration.primordial_helium_fit
+  predict acoustic assuming regime.cand.endpoint_proxy {
+    early.theta_star = theta
+    early.omega_b = baryons
+    early.omega_bc = matter_bc
+  }
+  predict bao_ratios assuming regime.cand.endpoint_proxy, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = dm_late(z) / ruler
+    bao.d_h_over_r_d(z) = c / (H_late(z) * ruler)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
+  }
+  predict propagation.tilt = 0
+  predict local_ladder.ceph_host_true_minus_gr = 0 mag
+  predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
+  predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
+  predict h0dn.five_log10_h0 = 5 mag * log10(H0 / 1 km/s/Mpc)
+    assuming stat.h0dn_gls, stat.h0dn_range_projection
+  predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
+    assuming regime.gl8_quadrature, calibration.pantheon_disjoint
+  predict cc.bc03_rate(z) = H_late(z)
+    assuming calibration.cc_bc03, regime.stellar_clock
+  predict age.globular_cluster = cosmic_age_gyr - delay
+    assuming regime.gl8_quadrature, calibration.cluster_clock
+}
+
+-- The DES release subtracts a common nominal M0. Profile its additive
+-- normalization independently of the R22 absolute-magnitude marginal.
+theory varying_electron_mass_dovekie extends varying_electron_mass {
+  des_offset in [-1, 1] mag
+  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+    sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+}
+
+theory varying_electron_mass_at_claim extends varying_electron_mass {
+  little_h in [0.6949951035, 0.6949951035]
+  b in [0.02269756303, 0.02269756303]
+  cdm in [0.1199036898, 0.1199036898]
+  mass_ratio in [1.007901667, 1.007901667]
+}
+
+theory varying_electron_mass_at_claim_dovekie extends varying_electron_mass_at_claim {
+  des_offset in [-1, 1] mag
+  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+    sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+}
+
+-- Pisanti et al., Appendix B, central nuclear rates. Same cosmological point.
+theory varying_electron_mass_parthenope extends varying_electron_mass_at_claim {
+  predict bbn.deuterium_ratio = pisanti_2021_standard_dh(baryons)
+    assuming regime.pisanti_2021_standard_fit, calibration.primordial_deuterium_fit
+}
