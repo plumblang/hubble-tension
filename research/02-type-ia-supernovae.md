@@ -194,6 +194,12 @@ Let $P$ be the retained Pantheon+ common magnitude offset at fixed distance-reds
 
 One can measure a cross-block entirely inside the Pantheon+ release. Fit a common absolute magnitude to the 77 values of `m_b_corr - CEPH_DIST` using their STAT+SYS principal covariance (which includes host-distance uncertainties). Project the released calibrator-to-retained block with those GLS weights and the retained 20-bin weights. This gives $M_B=-19.24888454\pm0.03010569$ mag with $\mathrm{Cov}(M_B,P)=-1.4866150\times10^{-6}$ mag². The 21 × 21 covariance of this compressed vector is positive definite. This calculation describes the Pantheon+ host-distance likelihood. Transferring its cross-block to the November R22 FITS refit would require a source-aligned cross-release covariance or shared systematic responses. [Pantheon+ data and covariance definition](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/README) · [Author likelihood](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/5_COSMOLOGY/cosmosis_likelihoods/Pantheon%2BSH0ES_cosmosis_likelihood.py)
 
+To regenerate the calibrator magnitude, variance and 1 × 20 nominal cross-covariance, run the command below with the pinned source files. The projection checks its 20-bin marginal against the supplied covariance, lifts all 21 estimates back onto the 1,701 original rows, and checks the serialized joint covariance for positive definiteness.
+
+```sh
+python scripts/r22_dependence.py .cache/upstream --retained-cov ../plumb/std/data/pantheon_disjoint_cov.csv --output .cache/pantheon-calibration
+```
+
 ### 3.2 Other products
 
 | Product | URL / access | Format | Notes |

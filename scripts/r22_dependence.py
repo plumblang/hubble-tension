@@ -13,7 +13,7 @@ from astropy.io import fits
 from scipy.linalg import cho_factor, cho_solve, cholesky, solve_triangular
 
 from fetch_upstream import FILES, fetch
-from project_pantheon import BIN_EDGES, load_cov, load_table
+from project_pantheon import BIN_EDGES, load_cov, load_table, write_json
 
 
 def ladder_weights(y, design, cov):
@@ -29,7 +29,22 @@ def ladder_weights(y, design, cov):
     return weights, weights @ y, a @ a
 
 
-def report(cache, dovekie):
+def export_calibration(dest, mb, covariance):
+    """Serialize the first row of the joint covariance, in retained-bin order."""
+    dest.mkdir(parents=True, exist_ok=True)
+    item = dict(id="calibrator_mb", role="sn.m_b_pantheon_plus", unit="mag", coordinate="")
+    axis = write_json(dest, "pantheon_calibrator_axes.json", dict(
+        schema_version="plumb.axis_manifest/v1", id="pantheon_calibrator_axes", items=[item]))
+    write_json(dest, "pantheon_calibrator_mean.json", dict(
+        schema_version="plumb.table/v1", id="pantheon_calibrator_mean",
+        axis_manifest_sha256=axis, columns=["value"],
+        rows=[dict(label=item["id"], values={"value": f"{mb:.10f}"})]))
+    for name, row in (("cov", covariance[0, :1]), ("shape_cross", covariance[0, 1:])):
+        data = (",".join(f"{v:.10e}" for v in row) + "\n").encode("ascii")
+        (dest / f"pantheon_calibrator_{name}.csv").write_bytes(data)
+
+
+def report(cache, dovekie, output, retained_cov):
     for host, path, digest in FILES:
         if path.endswith((".fits", "SH0ES.dat", "STAT+SYS.cov")):
             fetch(cache, host, path, digest)
@@ -88,6 +103,21 @@ def report(cache, dovekie):
     joint = np.block([[np.array([[w @ cal_cov @ w]]), bin_cross[None, :]],
                       [bin_cross[:, None], bin_cov]])
     cholesky(joint)
+    # An independent multiplication lifts each output back to its original
+    # Pantheon+ release rows (including all the zero-weight excisions).
+    projector = np.zeros((len(bin_cov) + 1, len(pp)))
+    projector[0, cal] = w
+    projector[1:, retained] = bin_cov @ cho_solve(metric, design).T
+    np.testing.assert_allclose(projector @ pp @ projector.T, joint, atol=1e-16, rtol=1e-11)
+    if output:
+        locked = np.loadtxt(retained_cov, delimiter=",")
+        np.testing.assert_allclose(locked, bin_cov, atol=1e-15, rtol=1e-12)
+        export_calibration(output, w @ cal_mag, joint)
+        # Check the positive definiteness of the serialized block, including
+        # the same rounded diagonal shape block used by the Plumb module.
+        var_file = np.loadtxt(output / "pantheon_calibrator_cov.csv", ndmin=2)
+        cross_file = np.loadtxt(output / "pantheon_calibrator_shape_cross.csv", delimiter=",", ndmin=2)
+        cholesky(np.block([[var_file, cross_file], [cross_file.T, locked]]))
     print("Pantheon+-native calibrator M_B, sigma, cross with retained common offset:",
           w @ cal_mag, np.sqrt(w @ cal_cov @ w), raw_cross @ v)
     print("Pantheon+-native calibrator M_B cross with the 20 retained bins:", bin_cross.tolist())
@@ -113,5 +143,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
     parser.add_argument("--dovekie", type=Path)
+    parser.add_argument("--output", type=Path, help="export the Pantheon+-native calibration and cross-block")
+    parser.add_argument("--retained-cov", type=Path, help="existing primary pantheon_disjoint_cov.csv")
     args = parser.parse_args()
-    report(args.cache, args.dovekie)
+    if args.output and not args.retained_cov:
+        parser.error("--output requires --retained-cov")
+    report(args.cache, args.dovekie, args.output, args.retained_cov)
