@@ -1,6 +1,6 @@
 # The Hubble tension and universal cosmological observables in Plumb
 
-This repository is a formal, mechanically verified cosmological referee network built in **Plumb v3**. Starting from byte-pinned upstream data releases and exact first-principles equations—without smuggling model ontology into raw measurements or folding deterministic systematics into Gaussian covariance—it tests flat $\Lambda$CDM alongside major early-universe, late-time, modified-gravity, fifth-force, and inhomogeneous alternatives across the astronomical distance ladder and universal cosmological observables.
+This repository is a formal, mechanically verified cosmological referee network built in **Plumb**. Starting from byte-pinned upstream data releases and exact first-principles equations—without smuggling model ontology into raw measurements or folding deterministic systematics into Gaussian covariance—it tests flat $\Lambda$CDM alongside major early-universe, late-time, modified-gravity, fifth-force, and inhomogeneous alternatives across the astronomical distance ladder and universal cosmological observables.
 
 ## Headline verified findings
 
@@ -20,7 +20,7 @@ This repository is a formal, mechanically verified cosmological referee network 
 
 ## Inventory
 
-All **41** `.plumb` modules, **35** byte-pinned data artifacts, and **38** golden receipts verify **370** findings and **298** inline expectations with zero diagnostics on Plumb 0.0.0 Wave 2A (`4224fb2`):
+All **41** `.plumb` modules, **35** byte-pinned data artifacts, and **38** golden receipts verify **370** findings and **298** inline expectations with zero diagnostics on Plumb `4224fb2`:
 - **89** numerical comparisons within budget (`compared`)
 - **49** certified or budget-exceeded conflicts (`conflict`)
 - **1** explicitly `systematics_limited` comparison (Valcin 2021 stellar-scale envelope)
@@ -39,7 +39,7 @@ All **41** `.plumb` modules, **35** byte-pinned data artifacts, and **38** golde
 
 ## Reproduce all checks
 
-Using Plumb 0.0.0 Wave 2A (`4224fb2`, executable SHA-256 `7039eeb83f9014dce100c815c4723f3d9bfdbbf586d8f5e2ea16856ea1462cf2`, embedded `std_lock_sha256 = 94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53`):
+Using Plumb `4224fb2` (executable SHA-256 `7039eeb83f9014dce100c815c4723f3d9bfdbbf586d8f5e2ea16856ea1462cf2`, embedded `std_lock_sha256 = 94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53`):
 
 ```sh
 plumb fmt --check ladder/*.plumb ladder/candidates/*.plumb
@@ -60,4 +60,13 @@ python scripts/project_pantheon.py --cache .cache/upstream --output .cache/repro
 python scripts/verify_inhomogeneous.py
 ```
 
-See [GAPS_FOR_PLUMB.md](GAPS_FOR_PLUMB.md) for resolved Wave 1 compiler features and remaining Wave 2/3 compiler gaps, and [ROADMAP.md](ROADMAP.md) for tier semantics and latency targets.
+See [GAPS_FOR_PLUMB.md](GAPS_FOR_PLUMB.md) for resolved compiler features and remaining compiler gaps, and [ROADMAP.md](ROADMAP.md) for tier semantics and latency targets.
+
+## Paper and Figures
+
+The preprint manuscript lives in [paper/main.tex](paper/main.tex) (compiled PDF: [paper/main.pdf](paper/main.pdf); standalone arXiv source archive: [paper/arxiv_bundle.tar.gz](paper/arxiv_bundle.tar.gz)). To regenerate all four vector PDF figures from the pinned data and compile the manuscript:
+
+```sh
+uv run --with matplotlib --with numpy --with scipy paper/make_figures.py
+tectonic -X compile --keep-intermediates paper/main.tex
+```
