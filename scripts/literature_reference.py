@@ -75,6 +75,7 @@ if __name__ == "__main__":
     if args.class_ede:
         for name, h, b, cdm, logz, fraction, angle in [
             ("Jhaveri", .7087, .022606, .12736, 3.54, .09, 2.76),
+            ("Poulin with SH0ES", .7249, .02285, .1322, 3.563, .133, 2.716),
             ("Smith", .7219, .02253, .1306, 3.562, .122, 2.83),
         ]:
             run_class(args.class_ede, name, h, b, cdm, 2.0328,
