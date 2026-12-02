@@ -7,3 +7,5 @@ At the reconstructed control's ωb = 0.022389 the Fields central rates give D/H 
 Both primary audits return `contradicted`. At any ΛCDM point satisfying the early CMB and R22 magnitude cuts, the Pantheon+ shape χ² exceeds 99.11 (budget 40). The joint receipt records the conditional lower bound. Each [pairwise control](core_controls.plumb) checks one omission under the original budgets. Their shared witnesses establish minimality independently of the joint receipt's core search.
 
 The paired-host null prediction sets all three true-minus-GR corrections to zero. The compact H0DN factor uses its published range projection and the condensed flow reduction at fixed deceleration and jerk. The Dovekie companion profiles a common additive modulus offset across its 22 bins.
+
+Across the baseline box the linear acoustic angle differs from the flat T1 reference by less than 0.0000215 radians. The difference can change whether the early CMB block clears its budget. [Proof and boundary witnesses](../research/09-surrogate-errors.md)
