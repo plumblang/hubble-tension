@@ -18,6 +18,12 @@ Each CMB column is the release likelihood's −2 log likelihood with its own add
 
 These are backend-evaluated point diagnostics. All three cosmologies were fitted using some of the same CMB data. The primary scope's CMB budget of 9 applies to its three-coordinate compression. Applying a pass or conflict criterion to spectra requires its own predeclared scope, observing assumptions and budget. The frozen primary still reports uncovered for the Jhaveri point and contradicted on the local scale for the two ACT points. All three mechanism boxes remain uncovered. [Primary receipts](../triage_report.md)
 
+## Drag-ruler checks in Plumb
+
+Two native point receipts evaluate the same 13-row DESI comparison with a CLASS thermodynamics ruler and the study’s flat matter-plus-Λ late distances. At Jhaveri, CLASS_EDE gives 142.498755 Mpc. Propagating the declared ±0.02 Mpc discrepancy and ±0.0000005 Mpc print rounding gives χ² ∈ [11.778009, 12.270838]. At the ACT electron-mass point, CLASS with its bundled BBN helium prescription gives 146.061766 Mpc. The ±0.002 Mpc discrepancy and the same print rounding give χ² ∈ [10.381918, 10.427965]. Both upper endpoints clear the conditional budget of 25. The spectral table above uses distances from the solver and fixes the electron-mass point’s helium fraction to the archived value.
+
+Both receipts label the ruler `T3` and `backend_evaluated`. Each records one DESI finding conditional on template transfer. Cold and warm runs produced identical receipt bodies at each point.
+
 ## Reproduce
 
 From the study root, run a point with Python 3.12, uv, Make and C/C++ compilers. Use a writable cache directory on disk. The script verifies the source archives and data files by SHA-256 and matches the flagship witness coordinates to the published point. It builds the relevant CLASS source from scratch or runs CAMB, and prints the executable or shared-library digest. The ACT input is the production SACC file from LAMBDA, SHA-256 `c887dc9178d81f5e5e0ce76eca0cd3c9f089056630ab78a1cc4bb28ff8751c29`. [Reproduction script and pins](../scripts/spectral_point.py) · [ACT production data](https://lambda.gsfc.nasa.gov/data/act/pspipe/sacc_files/dr6_data_cmbonly.tar.gz)
