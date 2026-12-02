@@ -2,7 +2,7 @@
 
 Each directory in `analyses/` represents one proposed mechanism. Its README identifies the source papers, equations, test point and limits. Its candidate predicts observables under stated assumptions. The [triage report](triage_report.md) links each verdict to the receipt. [Flat ΛCDM](baseline/README.md) is the reference control.
 
-The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **f3997b08df54f2842c8c2982e0197ad466cc22da**, with embedded standard-library lock SHA-256 **d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
+The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **11410f9a5d8b45465670a1e230941b9d3e39c6ef**, with embedded standard-library lock SHA-256 **ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
 
 ## Literature analyses
 
@@ -18,7 +18,7 @@ Each of the four literature cosmologies has a primary audit with its cosmologica
 
 ## Ranked corpus analyses
 
-This branch carries one active editorial benchmark and its reproducible source inputs.
+Each row identifies the source point or correction used for a ranked proposal.
 
 | Mechanism | Corpus ID | Point or correction tested |
 |---|---|---|
