@@ -1,0 +1,15 @@
+-- Pisanti et al., arXiv:2011.11537v1, Eqs. (23)–(25) and Fig. 14.
+-- The D-only PArthENoPE fit uses Cooke and simultaneously varied nuclear rates.
+import std.cosmology.deuterium_abundance (mossa_2020_bbn_baryon_density, cosmo.physical_baryon_density, regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio)
+import std.cosmology.bbn (calibration.primordial_deuterium_fit)
+import analyses.extra_radiation.candidate (extra_radiation_at_claim)
+
+theory act_signed_radiation extends extra_radiation_at_claim {
+  predict cosmo.physical_baryon_density = b
+    assuming regime.conserved_baryon_photon_ratio, calibration.primordial_deuterium_fit
+}
+
+compare parthenope_signed_radiation: mossa_2020_bbn_baryon_density ~ act_signed_radiation
+  accept chi2 <= 9
+  expect blocked incompatible_conditioning from regime.mossa_2020_rates
+  by consistency_graph

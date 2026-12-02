@@ -1,0 +1,201 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-ea1c3f4cf8d6e38ecadef463c7e7c4d81f1bb61e3c8fc0c20c0548ccc10a84a1",
+    "timestamp_utc": "unix:1796240034",
+    "plumb_version": "0.0.1",
+    "target": "research/bbn_rates/early_dark_energy.plumb",
+    "std_lock_sha256": "d930191ed80b55050f2a208ca835075c153e82049e5e1f1e857ead57c6fea18b",
+    "inputs_sha256": "2da27c06c836bd6d61356ffcd623835fcedfae1caa69965f5cdda9e3f2ad5233",
+    "ir_sha256": "faf0abd5e6b9ae86cd6e8be486d0f7fa5cde9e497a38849cfded4a52d6f405ad",
+    "body_sha256": "5485ca1470fc40adbc4540ef458350cbe7f52aa6853f46e87eff28aaf9433719",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "faf0abd5e6b9ae86cd6e8be486d0f7fa5cde9e497a38849cfded4a52d6f405ad",
+    "coverage": {
+      "total_obligations": 2,
+      "counts": {
+        "compared": 2
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "parthenope_jhaveri": {
+        "obligation_id": "parthenope_jhaveri",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "mossa_d_three_nu(regime.mossa_2020_rates,regime.conserved_baryon_photon_ratio,calibration.primordial_deuterium_fit)",
+              "observation_sha256": "inline:mossa_2020_bbn_baryon_density",
+              "prediction_sha256": "bridge:jhaveri_standard_bbn.cosmo.physical_baryon_density",
+              "axis_sha256": "",
+              "value": "529/900",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.axion_fluid": {
+              "id": "ontology.cand.axion_fluid",
+              "kind": "physical_ontology",
+              "statement": "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics.",
+              "introduced_by": "jhaveri_standard_bbn"
+            },
+            "parthenope_jhaveri::box.b": {
+              "id": "parthenope_jhaveri::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.022606, 0.022606]",
+              "introduced_by": "jhaveri_standard_bbn"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            },
+            "regime.mossa_2020_rates": {
+              "id": "regime.mossa_2020_rates",
+              "kind": "regime_approximation",
+              "statement": "Mossa et al. use second-release PArthENoPE with three active neutrinos (N_eff = 3.045), their LUNA proton-capture result and their updated deuteron-transfer rates.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            }
+          }
+        },
+        "active_biases": [
+          "mossa_2020_bbn_baryon_density.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "jhaveri_standard_bbn.cosmo.physical_baryon_density",
+        "measures": {
+          "at.b.fixed": "11303/500000",
+          "at.b.unit": "Dimensionless",
+          "chi2": "529/900",
+          "chi2_min.hi": "529/900",
+          "chi2_min.lo": "529/900",
+          "witness.b": "11303/500000",
+          "witness.b.unit": "Dimensionless"
+        }
+      },
+      "parthenope_poulin": {
+        "obligation_id": "parthenope_poulin",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "mossa_d_three_nu(regime.mossa_2020_rates,regime.conserved_baryon_photon_ratio,calibration.primordial_deuterium_fit)",
+              "observation_sha256": "inline:mossa_2020_bbn_baryon_density",
+              "prediction_sha256": "bridge:poulin_standard_bbn.cosmo.physical_baryon_density",
+              "axis_sha256": "",
+              "value": "169/81",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.axion_fluid": {
+              "id": "ontology.cand.axion_fluid",
+              "kind": "physical_ontology",
+              "statement": "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics.",
+              "introduced_by": "poulin_standard_bbn"
+            },
+            "parthenope_poulin::box.b": {
+              "id": "parthenope_poulin::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02285, 0.02285]",
+              "introduced_by": "poulin_standard_bbn"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            },
+            "regime.mossa_2020_rates": {
+              "id": "regime.mossa_2020_rates",
+              "kind": "regime_approximation",
+              "statement": "Mossa et al. use second-release PArthENoPE with three active neutrinos (N_eff = 3.045), their LUNA proton-capture result and their updated deuteron-transfer rates.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            }
+          }
+        },
+        "active_biases": [
+          "mossa_2020_bbn_baryon_density.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "poulin_standard_bbn.cosmo.physical_baryon_density",
+        "measures": {
+          "at.b.fixed": "457/20000",
+          "at.b.unit": "Dimensionless",
+          "chi2": "169/81",
+          "chi2_min.hi": "169/81",
+          "chi2_min.lo": "169/81",
+          "witness.b": "457/20000",
+          "witness.b.unit": "Dimensionless"
+        }
+      }
+    },
+    "expectations": {
+      "parthenope_jhaveri": true,
+      "parthenope_poulin": true
+    }
+  }
+}
