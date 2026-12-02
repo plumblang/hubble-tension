@@ -1,14 +1,14 @@
 -- ACT P-ACT-LB CLASS minimum, post-BBN electron mass; see the released
 -- point and thermodynamics cross-check in the analysis README.
 import baseline.conditional_desi (regime.low_redshift_flat_matter_lambda)
-import std.cosmology.hubble_backbone
+import std.cosmology.expansion
 
 theory act_mass_ruler {
   h in [0.6949951035, 0.6949951035]
   wb in [0.02269756303, 0.02269756303]
   wc in [0.1199036898, 0.1199036898]
   ruler : Mpc from class.drag_horizon(h, wb, wc, 2.0308, 1.007901667, 0.002 Mpc)
-  def matter_fraction = (wb + wc + t1_massive(1)) / h^2
+  def matter_fraction = (wb + wc + flrw_massive_nu(1)) / h^2
   def H0: km/s/Mpc = h * H100
   predict bao_ratios assuming regime.low_redshift_flat_matter_lambda, regime.gl8_quadrature, regime.template_near_fiducial, ontology.cold_dark_matter {
     bao.d_m_over_r_d(z) = c / (H0 * ruler) * gl8_flat_chi(z, matter_fraction)

@@ -1,12 +1,12 @@
 -- Pisanti et al., arXiv:2011.11537v1, Eqs. (23)–(25) and Fig. 14.
 -- The D-only PArthENoPE fit uses Cooke and simultaneously varied nuclear rates.
-import std.cosmology.deuterium_abundance (bbn.dh_residual, mossa_2020_bbn_baryon_density, cosmo.physical_baryon_density, regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio)
-import std.cosmology.bbn (bbn.deuterium_ratio, cooke_2018_dh, calibration.primordial_deuterium_fit)
+import std.cosmology.bbn.deuterium (bbn.dh_residual, mossa_2020_bbn_baryon_density, cosmo.omega_b, regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio)
+import std.cosmology.bbn.primordial (bbn.deuterium_ratio, cooke_2018_dh, calibration.primordial_deuterium_fit)
 import research.bbn_rates.primat (deficit_dh, deficit_sigma, regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid)
 import analyses.extra_radiation.candidate (extra_radiation_at_claim)
 
 theory act_signed_radiation extends extra_radiation_at_claim {
-  predict cosmo.physical_baryon_density = b
+  predict cosmo.omega_b = b
     assuming regime.conserved_baryon_photon_ratio, calibration.primordial_deuterium_fit
   predict bbn.dh_residual = if b == omega_signed_radiation and neff == neff_act then 0 else 1 / 0
     assuming regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid, calibration.primordial_deuterium_fit

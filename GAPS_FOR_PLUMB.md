@@ -21,6 +21,8 @@ The former conditional standard-early CPL search ended unresolved. Both current 
 
 ## Numerical integration and complexity
 
+The primary audit latency targets are at most 1 second at a supplied point and a median of at most 10 seconds over boxes. Timing them requires replaying the registered receipts after the scope and calibration changes. [Study targets](ROADMAP.md#6-per-candidate-latency-targets)
+
 The CPL GL8 weights and nodes live in the standard cosmology library. The candidate's own constants and physical freedoms still enter its price. As a control, moving the same two quadrature coefficients from a library function into a candidate function increases its charged literal count from zero to two. The historical CPL price fell from 194 to 8 at the original encoding. The current DESI MAP clears the compressed CMB cut and conflicts on the R22–Pantheon+ shared magnitude. The wider prior includes early histories beyond the calibrated compression.
 
 The native CPL comoving-distance integral provides a pointwise reference. Substituting it for the late-distance surrogate in a full CPL box audit did not finish within a 75-second trial. At $(w_0,w_a)=(-0.9,-0.3)$, adaptive quadrature certifies the late-age GL8 difference below 0.001 Gyr for $H_0=67.4$ km/s/Mpc and $\Omega_m=0.315$. For the early distance at $z=1090$, $\omega_{bc}=0.142$, light density 0.00004 and vacuum density 0.31 in units of the $H_{100}$ critical density, the same comparison returns unresolved at 0.1 Mpc. The certified bounds now distinguish the flat box and historical CPL rectangle from the wider prior. Their size can exceed a budget margin. The receipts condition on the stated response and quadrature approximations.
