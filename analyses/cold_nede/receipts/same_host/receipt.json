@@ -1,0 +1,130 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-a8981897b7e1ec27199f5d16da38d35ed13aa1b79479a0e147fd0d4b50bd1b0b",
+    "timestamp_utc": "unix:1796244816",
+    "plumb_version": "0.0.1",
+    "target": "analyses/cold_nede/candidate.plumb",
+    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
+    "inputs_sha256": "b0e5048cc65f34ec1be069cc9c2b387471d4994770c1e92e4fc4dace82cf3e03",
+    "ir_sha256": "a6b0a417b69d217ac15eb56831cd8fe05e88003c95e3b2cd2f8030d217b2363c",
+    "body_sha256": "35bc02c0ed2cc7c51d0f4f7e1ec14486d9daaa1c9c1f2b5dfa5dd79c1c4220e9",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "vacuous",
+      "next_action": "reduce_freedom",
+      "complexity": {
+        "free_parameters": 2,
+        "numeric_literals": 15,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 17
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "a6b0a417b69d217ac15eb56831cd8fe05e88003c95e3b2cd2f8030d217b2363c",
+    "scope_id": "std.cosmology.same_host",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.same_host::paired_hosts": {
+        "obligation_id": "std.cosmology.same_host::paired_hosts",
+        "observed": [
+          {
+            "name": "cchp_r24_ceph_minus_trgb",
+            "symbol": "std.astronomy.ladder.same_host.cchp_r24_ceph_minus_trgb",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.same_host.f25_trgb_4258",
+                "std.astronomy.ladder.same_host.f25_trgb_overlap",
+                "std.astronomy.ladder.same_host.r22_ceph_host_overlap",
+                "std.astronomy.ladder.same_host.r24_ceph_4258"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "r24_hst_pl_fit(calibration.n4258_only);f25_jwst_tip_fit(calibration.n4258_only);matched_host_reduction(calibration.n4258_only,regime.paired_stellar_reduction)",
+              "observation_sha256": "inline:cchp_r24_ceph_minus_trgb",
+              "prediction_sha256": "bridge:n4258_stellar_contrast(cold_nede.local_ladder.ceph_host_true_minus_gr,cold_nede.local_ladder.ceph_n4258_true_minus_gr,cold_nede.local_ladder.trgb_host_minus_n4258_correction)",
+              "covariance_sha256": "derived:cchp_r24_ceph_minus_trgb",
+              "axis_sha256": "98f5d098a8d1df1e5eced1dcc2e3e9bca3c9a17f984aceb037194cc012ca4d8e",
+              "value": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.n4258_only": {
+              "id": "calibration.n4258_only",
+              "kind": "calibration_and_instrument",
+              "statement": "",
+              "introduced_by": "ngc4258_geom"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "candidate cold_nede"
+            },
+            "regime.paired_stellar_reduction": {
+              "id": "regime.paired_stellar_reduction",
+              "kind": "regime_approximation",
+              "statement": "",
+              "introduced_by": "cchp_r24_ceph_minus_trgb"
+            },
+            "stat.host_moduli_gaussian": {
+              "id": "stat.host_moduli_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
+              "introduced_by": "r24_ceph_4258"
+            }
+          }
+        },
+        "active_biases": [
+          "r24_ceph_4258.shared.ngc4258_geom",
+          "r24_ceph_4258.shared.n4258_ceph_intercept",
+          "r24_ceph_4258.noise",
+          "f25_trgb_4258.shared.ngc4258_geom",
+          "f25_trgb_4258.shared.n4258_trgb_tip",
+          "f25_trgb_4258.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "n4258_stellar_contrast(cold_nede.local_ladder.ceph_host_true_minus_gr,cold_nede.local_ladder.ceph_n4258_true_minus_gr,cold_nede.local_ladder.trgb_host_minus_n4258_correction)",
+        "measures": {
+          "chi2": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+          "chi2_min.hi": "2565570031457820002108634191372193866/507058725992252991607672324038102065",
+          "chi2_min.lo": "2565570031457820002108634191372193866/507058725992252991607672324038102065"
+        }
+      }
+    }
+  }
+}
