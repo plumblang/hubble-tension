@@ -1,0 +1,106 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-32ea041c45f09e8501fffaa21cad07810070e548c90a32a1e52daccbe4258acd",
+    "timestamp_utc": "unix:1796219382",
+    "plumb_version": "0.0.1",
+    "target": "analyses/late_w0wa/candidate.plumb",
+    "std_lock_sha256": "57ef1abc6de34c804c4cbf44df94a9f63a417cf089142770a5878342aec96bf6",
+    "inputs_sha256": "9251f84d679b0d0641481884bb8edf69fc8d77691bf84a354f4161969374464b",
+    "ir_sha256": "b3301900f2d15b42a479d0ac2ef49b51a57fb3151c9766fe05b9262ee6a0a3c0",
+    "body_sha256": "e65ef0fec4688a8081a09c2172dcae44fc1b9828df341353f6b94bcab62eb882",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "vacuous",
+      "next_action": "reduce_freedom",
+      "complexity": {
+        "free_parameters": 7,
+        "numeric_literals": 190,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 197
+      },
+      "exceeded_limits": [
+        "limit price <= 12",
+        "limit free_parameters <= 4"
+      ],
+      "unused_parameters": [
+        "M_B",
+        "b",
+        "bc",
+        "delay",
+        "little_h",
+        "w0",
+        "wa"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "b3301900f2d15b42a479d0ac2ef49b51a57fb3151c9766fe05b9262ee6a0a3c0",
+    "scope_id": "std.cosmology.hubble_companion_same_host",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.hubble_companion_same_host::paired_hosts"
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_same_host::paired_hosts": {
+        "obligation_id": "std.cosmology.hubble_companion_same_host::paired_hosts",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "missing_bridge",
+          "detail": "no prediction maps theory `late_w0wa` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.n4258_only": {
+              "id": "calibration.n4258_only",
+              "kind": "calibration_and_instrument",
+              "statement": "",
+              "introduced_by": "ngc4258_geom"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "regime.paired_stellar_reduction": {
+              "id": "regime.paired_stellar_reduction",
+              "kind": "regime_approximation",
+              "statement": "",
+              "introduced_by": "matched_delta"
+            },
+            "stat.host_moduli_gaussian": {
+              "id": "stat.host_moduli_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
+              "introduced_by": "ceph_4258"
+            }
+          }
+        },
+        "active_biases": [
+          "ceph_4258.shared.ngc4258_geom",
+          "ceph_4258.shared.n4258_ceph_intercept",
+          "ceph_4258.noise",
+          "trgb_4258.shared.ngc4258_geom",
+          "trgb_4258.shared.n4258_trgb_tip",
+          "trgb_4258.noise"
+        ],
+        "checker_id": "consistency_graph"
+      }
+    }
+  }
+}

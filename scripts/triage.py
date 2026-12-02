@@ -2,6 +2,9 @@
 """Audit each idea on the same primary and companion scopes and replay its receipts."""
 import argparse
 import json
+from decimal import Decimal
+from fractions import Fraction
+from math import ceil, floor
 import shutil
 import subprocess
 import sys
@@ -29,7 +32,53 @@ def stable(receipt):
     envelope = dict(receipt["envelope"])
     envelope.pop("timestamp_utc")
     envelope.pop("certificate_memo_hits", None)
-    return {"envelope": envelope, "body": receipt["body"]}
+    return {**receipt, "envelope": envelope}
+
+
+def endpoint(value, round_integer):
+    thousandths = round_integer(1000 * Fraction(value))
+    return f"{Decimal(thousandths).scaleb(-3):.3f}"
+
+
+def chi2(finding):
+    disposition = finding["disposition"]
+    outcome = disposition.get("outcome", {})
+    if outcome.get("outcome") != "compared":
+        return outcome.get("outcome", disposition["disposition"])
+    record = outcome["record"]
+    value = record["value"]
+    if value.startswith("["):
+        low, high = value.strip("[]").split(",")
+        return f"[{endpoint(low.strip(), floor)}, {endpoint(high.strip(), ceil)}]"
+    if record["metric"] == "chi2.hi":
+        return "≤ " + endpoint(value, ceil)
+    return f"≈ {float(Fraction(value)):.3f}"
+
+
+def summarize(receipt, stored, name, scope, model):
+    findings = receipt["body"]["findings"]
+    joint = findings.get(f"{scope}::global_joint")
+    if joint is None and len(findings) == 1:
+        joint = next(iter(findings.values()))
+    blocked = sorted(key.rsplit("::", 1)[-1] for key, finding in findings.items()
+                     if finding["disposition"]["disposition"] == "blocked")
+    cores = sorted({
+        core
+        for finding in findings.values()
+        if (core := finding.get("measures", {}).get("conflict_core"))
+    })
+    return {
+        "case": name,
+        "theory": model,
+        "scope": scope,
+        "status": receipt["body"]["audit_summary"]["status"],
+        "next_action": receipt["body"]["audit_summary"]["next_action"],
+        "chi2": chi2(joint) if joint else "unavailable",
+        "cores": cores,
+        "blocked_blocks": blocked,
+        "receipt": str((stored / "receipt.json").relative_to(ROOT)),
+        "body_sha256": receipt["envelope"]["body_sha256"],
+    }
 
 
 def audit(binary, folder, temporary, check):
@@ -72,10 +121,7 @@ def audit(binary, folder, temporary, check):
             stored.mkdir(parents=True, exist_ok=True)
             for filename in ("receipt.json", "report.md"):
                 shutil.copyfile(out / filename, stored / filename)
-        row = {"case": name, "theory": model, "scope": scope,
-               "status": body["audit_summary"]["status"], "next_action": body["audit_summary"]["next_action"],
-               "receipt": str((stored / "receipt.json").relative_to(ROOT)),
-               "body_sha256": receipt["envelope"]["body_sha256"]}
+        row = summarize(receipt, stored, name, scope, model)
         rows.append(row)
         print(f"{target.parent} {name}: {row['status']} ({seconds:.3f} s)", flush=True)
     return rows
@@ -95,16 +141,22 @@ def main():
         tmp = Path(workspace)
         report = {"baseline": audit(binary, ROOT / "baseline", tmp, args.check),
                   "analyses": {p.name: audit(binary, p, tmp, args.check) for p in analyses}}
+    write_index(report, args.check)
+
+
+def write_index(report, check):
     md = ["# Hubble proposal audits", "", "Companions reuse some primary observations. Read each column independently.", ""]
     for title, entries in [("Reference control", {"baseline": report["baseline"]}), ("Proposals", report["analyses"])]:
-        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | Next action |", "|---|---|---|---|"])
+        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | χ² of evaluated observations | Blocked blocks | Conflict core |", "|---|---|---|---|---|---|"])
         for idea, rows in entries.items():
             for row in rows:
-                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['next_action']} |")
+                core = ", ".join(row["cores"]) or "—"
+                blocked = ", ".join(row["blocked_blocks"]) or "—"
+                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['chi2']} | {blocked} | {core} |")
         md.append("")
     for name, content in [("triage_report.json", json.dumps(report, indent=2) + "\n"), ("triage_report.md", "\n".join(md))]:
         path = ROOT / name
-        if args.check:
+        if check:
             if path.read_text() != content:
                 raise ValueError(f"stale index: {path}")
         else:

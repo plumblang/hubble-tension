@@ -1,0 +1,134 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-ebc7ff1299ac759a36472b4ccf2ce91ae37a1734196a87d41e056940ee7993f8",
+    "timestamp_utc": "unix:1796219582",
+    "plumb_version": "0.0.1",
+    "target": "analyses/screened_fifth_force/candidate.plumb",
+    "std_lock_sha256": "57ef1abc6de34c804c4cbf44df94a9f63a417cf089142770a5878342aec96bf6",
+    "inputs_sha256": "f57568f39db826574cea7e4824f2b8136d334df6890df8c0afa05ae32e2e7ebf",
+    "ir_sha256": "72cf103e1c56e4c1c78239ff41036ee86db3079a41178dfb5c0fb9f421c64f34",
+    "body_sha256": "cfca73dd10c5b51ce45f6315be267eccc4941901b29d2f26d83115c9f1399e09",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "vacuous",
+      "next_action": "reduce_freedom",
+      "complexity": {
+        "free_parameters": 6,
+        "numeric_literals": 6,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 12
+      },
+      "exceeded_limits": [
+        "limit free_parameters <= 4"
+      ],
+      "unused_parameters": [
+        "M_B",
+        "b",
+        "bc",
+        "delay",
+        "little_h"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "72cf103e1c56e4c1c78239ff41036ee86db3079a41178dfb5c0fb9f421c64f34",
+    "scope_id": "std.cosmology.hubble_companion_same_host",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_same_host::paired_hosts": {
+        "obligation_id": "std.cosmology.hubble_companion_same_host::paired_hosts",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "r24_hst_pl_fit(calibration.n4258_only);f25_jwst_tip_fit(calibration.n4258_only);matched_host_reduction(calibration.n4258_only,regime.paired_stellar_reduction)",
+              "observation_sha256": "inline:matched_delta",
+              "prediction_sha256": "bridge:n4258_stellar_contrast(screened_fifth_force.local_ladder.ceph_host_true_minus_gr,screened_fifth_force.local_ladder.ceph_n4258_true_minus_gr,screened_fifth_force.local_ladder.trgb_host_minus_n4258_correction)",
+              "covariance_sha256": "derived:matched_delta",
+              "axis_sha256": "98f5d098a8d1df1e5eced1dcc2e3e9bca3c9a17f984aceb037194cc012ca4d8e",
+              "value": "231539787415767045798150818429585438013073930952168153345/29489131494388404973037067218102458250732969024624263168",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.n4258_only": {
+              "id": "calibration.n4258_only",
+              "kind": "calibration_and_instrument",
+              "statement": "",
+              "introduced_by": "ngc4258_geom"
+            },
+            "ontology.cand.screened_fifth_force": {
+              "id": "ontology.cand.screened_fifth_force",
+              "kind": "physical_ontology",
+              "statement": "Screened fifth force enhancing G by (1 + x) in unscreened SN Ia Cepheid hosts relative to NGC 4258",
+              "introduced_by": "candidate screened_fifth_force"
+            },
+            "regime.paired_stellar_reduction": {
+              "id": "regime.paired_stellar_reduction",
+              "kind": "regime_approximation",
+              "statement": "",
+              "introduced_by": "matched_delta"
+            },
+            "stat.host_moduli_gaussian": {
+              "id": "stat.host_moduli_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
+              "introduced_by": "ceph_4258"
+            },
+            "std.cosmology.hubble_companion_same_host::paired_hosts::box.x": {
+              "id": "std.cosmology.hubble_companion_same_host::paired_hosts::box.x",
+              "kind": "mathematical_premise",
+              "statement": "x in [0, 0.35]",
+              "introduced_by": "screened_fifth_force"
+            }
+          }
+        },
+        "active_biases": [
+          "ceph_4258.shared.ngc4258_geom",
+          "ceph_4258.shared.n4258_ceph_intercept",
+          "ceph_4258.noise",
+          "trgb_4258.shared.ngc4258_geom",
+          "trgb_4258.shared.n4258_trgb_tip",
+          "trgb_4258.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "n4258_stellar_contrast(screened_fifth_force.local_ladder.ceph_host_true_minus_gr,screened_fifth_force.local_ladder.ceph_n4258_true_minus_gr,screened_fifth_force.local_ladder.trgb_host_minus_n4258_correction)",
+        "measures": {
+          "at.x.hi": "7/20",
+          "at.x.lo": "0",
+          "at.x.unit": "Dimensionless",
+          "chi2.hi": "231539787415767045798150818429585438013073930952168153345/29489131494388404973037067218102458250732969024624263168",
+          "chi2_min.hi": "231539787415767045798150818429585438013073930952168153345/29489131494388404973037067218102458250732969024624263168",
+          "chi2_min.lo": "0",
+          "param.x.hi": "10073/262144",
+          "param.x.lo": "0",
+          "param.x.unit": "Dimensionless",
+          "witness.x": "7/320",
+          "witness.x.unit": "Dimensionless"
+        }
+      }
+    }
+  }
+}

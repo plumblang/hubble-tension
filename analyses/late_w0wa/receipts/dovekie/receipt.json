@@ -1,0 +1,631 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-f111d8d9cf2c26a7cd8524f3a5b3daa73a87ddedfaef34cf20be26f53e93a7e5",
+    "timestamp_utc": "unix:1796219274",
+    "plumb_version": "0.0.1",
+    "target": "analyses/late_w0wa/candidate.plumb",
+    "std_lock_sha256": "57ef1abc6de34c804c4cbf44df94a9f63a417cf089142770a5878342aec96bf6",
+    "inputs_sha256": "62d4cb1b653fa26afb9c8ac04f4f8af9943896b15f4ad3a7b2c30ea73b99dd59",
+    "ir_sha256": "b8fb556544afcb0c8c301a8a0e077d30434e8d8efec29566e9a12d3201242178",
+    "body_sha256": "73a03c2fb732ff0ade4ea12982e40d1d033ccbbe3e094d0ee3c86eaa70063ce9",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "vacuous",
+      "next_action": "reduce_freedom",
+      "complexity": {
+        "free_parameters": 7,
+        "numeric_literals": 190,
+        "candidate_assumptions": 9,
+        "dropped_assumptions": 0,
+        "price": 197
+      },
+      "exceeded_limits": [
+        "limit price <= 12",
+        "limit free_parameters <= 4"
+      ],
+      "unused_parameters": [
+        "delay"
+      ],
+      "unsatisfied_conditioning": [
+        "calibration.dovekie_split"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "b8fb556544afcb0c8c301a8a0e077d30434e8d8efec29566e9a12d3201242178",
+    "scope_id": "std.cosmology.hubble_companion_dovekie",
+    "coverage": {
+      "total_obligations": 4,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1,
+        "compared": 3
+      },
+      "first_blocked": "std.cosmology.hubble_companion_dovekie::dovekie_sn"
+    },
+    "findings": {
+      "std.cosmology.hubble_companion_dovekie::bao_desi_dr2": {
+        "obligation_id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
+              "prediction_sha256": "bridge:late_w0wa.bao_ratios",
+              "covariance_sha256": "13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685",
+              "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
+              "value": "91026127510889762817767852536969270305/10633823966279326983230456482242756608",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.codata_2022": {
+              "id": "calibration.codata_2022",
+              "kind": "calibration_and_instrument",
+              "statement": "CODATA 2022 recommended adjustment of fundamental physical constants.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.blackbody_photon_gas": {
+              "id": "regime.blackbody_photon_gas",
+              "kind": "regime_approximation",
+              "statement": "The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.radiation_matter_drag": {
+              "id": "regime.radiation_matter_drag",
+              "kind": "regime_approximation",
+              "statement": "Relativistic neutrinos and negligible early dark energy",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.t1_epochs": {
+              "id": "regime.t1_epochs",
+              "kind": "regime_approximation",
+              "statement": "Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.t1_geometry": {
+              "id": "regime.t1_geometry",
+              "kind": "regime_approximation",
+              "statement": "Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.b": {
+              "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.bc": {
+              "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.little_h": {
+              "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.w0": {
+              "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.wa": {
+              "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.bao_ratios",
+        "measures": {
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "at.w0.hi": "-1/2",
+          "at.w0.lo": "-3/2",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.hi": "1",
+          "at.wa.lo": "-2",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "91026127510889762817767852536969270305/10633823966279326983230456482242756608",
+          "chi2_min.hi": "91026127510889762817767852536969270305/10633823966279326983230456482242756608",
+          "chi2_min.lo": "0",
+          "param.b.hi": "117/5000",
+          "param.b.lo": "107/5000",
+          "param.b.unit": "Dimensionless",
+          "param.bc.hi": "3/20",
+          "param.bc.lo": "13/100",
+          "param.bc.unit": "Dimensionless",
+          "param.little_h.hi": "4/5",
+          "param.little_h.lo": "3/5",
+          "param.little_h.unit": "Dimensionless",
+          "param.w0.hi": "-1/2",
+          "param.w0.lo": "-3/2",
+          "param.w0.unit": "Dimensionless",
+          "param.wa.hi": "1",
+          "param.wa.lo": "-2",
+          "param.wa.unit": "Dimensionless",
+          "witness.b": "219/10000",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "27/200",
+          "witness.bc.unit": "Dimensionless",
+          "witness.little_h": "13/20",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.w0": "-3/4",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "-1/2",
+          "witness.wa.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.hubble_companion_dovekie::dovekie_sn": {
+        "obligation_id": "std.cosmology.hubble_companion_dovekie::dovekie_sn",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.dovekie_split",
+          "detail": "`dovekie_split_sn` is conditioned on `dovekie_22bin_compression` requiring `calibration.dovekie_split`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "DES-Dovekie 22-bin survey-separated GLS compression (6 legacy + 16 DES)",
+              "introduced_by": "dovekie_split_sn"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "dovekie_split_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "dovekie_split_sn.noise"
+        ],
+        "checker_id": "consistency_graph"
+      },
+      "std.cosmology.hubble_companion_dovekie::global_joint": {
+        "obligation_id": "std.cosmology.hubble_companion_dovekie::global_joint",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial);r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
+              "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8;e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
+              "prediction_sha256": "bridge:late_w0wa.bao_ratios,backbone_lcdm_baseline.sn.m_b_pantheon_plus",
+              "covariance_sha256": "13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685;77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
+              "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c;f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
+              "value": "1756388593968286864010914760902304195832526089206349/185013932074133622892584356659315887583359139840000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.codata_2022": {
+              "id": "calibration.codata_2022",
+              "kind": "calibration_and_instrument",
+              "statement": "CODATA 2022 recommended adjustment of fundamental physical constants.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "shoes_2022_joint_fit"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "mb_projection"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.blackbody_photon_gas": {
+              "id": "regime.blackbody_photon_gas",
+              "kind": "regime_approximation",
+              "statement": "The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.radiation_matter_drag": {
+              "id": "regime.radiation_matter_drag",
+              "kind": "regime_approximation",
+              "statement": "Relativistic neutrinos and negligible early dark energy",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.t1_epochs": {
+              "id": "regime.t1_epochs",
+              "kind": "regime_approximation",
+              "statement": "Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.t1_geometry": {
+              "id": "regime.t1_geometry",
+              "kind": "regime_approximation",
+              "statement": "Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate late_w0wa.bao_ratios"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.r22_gls_projection": {
+              "id": "stat.r22_gls_projection",
+              "kind": "statistical_model",
+              "statement": "Linear Gaussian projection of published R22 covariance",
+              "introduced_by": "mb_projection"
+            },
+            "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.b": {
+              "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.bc": {
+              "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.little_h": {
+              "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.w0": {
+              "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.wa": {
+              "id": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::global_joint::box.M_B": {
+              "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::global_joint::box.b": {
+              "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::global_joint::box.bc": {
+              "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::global_joint::box.little_h": {
+              "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::global_joint::box.w0": {
+              "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.w0",
+              "kind": "mathematical_premise",
+              "statement": "w0 in [-1.5, -0.5]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::global_joint::box.wa": {
+              "id": "std.cosmology.hubble_companion_dovekie::global_joint::box.wa",
+              "kind": "mathematical_premise",
+              "statement": "wa in [-2, 1]",
+              "introduced_by": "late_w0wa"
+            },
+            "std.cosmology.hubble_companion_dovekie::shoes_mb::box.M_B": {
+              "id": "std.cosmology.hubble_companion_dovekie::shoes_mb::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "late_w0wa"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise",
+          "mb_projection.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "late_w0wa.bao_ratios,backbone_lcdm_baseline.sn.m_b_pantheon_plus",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "at.w0.hi": "-1/2",
+          "at.w0.lo": "-3/2",
+          "at.w0.unit": "Dimensionless",
+          "at.wa.hi": "1",
+          "at.wa.lo": "-2",
+          "at.wa.unit": "Dimensionless",
+          "chi2.hi": "1756388593968286864010914760902304195832526089206349/185013932074133622892584356659315887583359139840000",
+          "chi2_min.hi": "1756388593968286864010914760902304195832526089206349/185013932074133622892584356659315887583359139840000",
+          "chi2_min.lo": "0",
+          "desi_dr2_bao.chi2.hi": "91026127510889762817767852536969270305/10633823966279326983230456482242756608",
+          "joint.blocks": "std.cosmology.hubble_companion_dovekie::bao_desi_dr2,std.cosmology.hubble_companion_dovekie::shoes_mb",
+          "mb_projection.chi2.hi": "16236773800428/17398626558125",
+          "param.M_B.hi": "-191/10",
+          "param.M_B.lo": "-387/20",
+          "param.M_B.unit": "mag",
+          "param.b.hi": "117/5000",
+          "param.b.lo": "107/5000",
+          "param.b.unit": "Dimensionless",
+          "param.bc.hi": "3/20",
+          "param.bc.lo": "13/100",
+          "param.bc.unit": "Dimensionless",
+          "param.little_h.hi": "4/5",
+          "param.little_h.lo": "3/5",
+          "param.little_h.unit": "Dimensionless",
+          "param.w0.hi": "-1/2",
+          "param.w0.lo": "-3/2",
+          "param.w0.unit": "Dimensionless",
+          "param.wa.hi": "1",
+          "param.wa.lo": "-2",
+          "param.wa.unit": "Dimensionless",
+          "q_dmap.hi": "5738334126302689282808885/604462909807314587353088",
+          "q_dmap.lo": "-10348472586757652927391047/1208925819614629174706176",
+          "witness.M_B": "-769/40",
+          "witness.M_B.unit": "mag",
+          "witness.b": "219/10000",
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "27/200",
+          "witness.bc.unit": "Dimensionless",
+          "witness.little_h": "13/20",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.w0": "-3/4",
+          "witness.w0.unit": "Dimensionless",
+          "witness.wa": "-1/2",
+          "witness.wa.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.hubble_companion_dovekie::shoes_mb": {
+        "obligation_id": "std.cosmology.hubble_companion_dovekie::shoes_mb",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "r22_full_fit_marginal(calibration.shoes_2022_baseline,calibration.sn_standardization)",
+              "observation_sha256": "e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651",
+              "prediction_sha256": "bridge:backbone_lcdm_baseline.sn.m_b_pantheon_plus",
+              "covariance_sha256": "77bd759b9c352203bc17d7c6db52b36082149949bbddbbfc8561828ad3fd8df4",
+              "axis_sha256": "f6dbdb7602fe8264cd87a2d76fb908511a2b0f1352d31ea5e132b960c49ee03d",
+              "value": "0",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "shoes_2022_joint_fit"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "mb_projection"
+            },
+            "ontology.cand.cpl_dark_energy": {
+              "id": "ontology.cand.cpl_dark_energy",
+              "kind": "physical_ontology",
+              "statement": "Dynamical dark energy with w(a) = w0 + wa * (1 - a)",
+              "introduced_by": "candidate late_w0wa"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.r22_gls_projection": {
+              "id": "stat.r22_gls_projection",
+              "kind": "statistical_model",
+              "statement": "Linear Gaussian projection of published R22 covariance",
+              "introduced_by": "mb_projection"
+            },
+            "std.cosmology.hubble_companion_dovekie::shoes_mb::box.M_B": {
+              "id": "std.cosmology.hubble_companion_dovekie::shoes_mb::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "introduced_by": "late_w0wa"
+            }
+          }
+        },
+        "active_biases": [
+          "mb_projection.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "backbone_lcdm_baseline.sn.m_b_pantheon_plus",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "chi2": "0",
+          "chi2_min.hi": "0",
+          "chi2_min.lo": "0",
+          "param.M_B.hi": "-1533/80",
+          "param.M_B.lo": "-12379/640",
+          "param.M_B.unit": "mag",
+          "witness.M_B": "-2406614639/125000000",
+          "witness.M_B.unit": "mag"
+        }
+      }
+    }
+  }
+}

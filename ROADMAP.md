@@ -14,7 +14,6 @@ Plumb owns the observational backbone and its uncertainty model. This repository
 
 Audits against a frozen, lockfile-pinned scope return a deterministic receipt (`plumb.receipt/v1` + `plumb.audit_body/v1`).
 
-**Implemented on Plumb `166ccc3` (`AuditStatus` in `src/domain/verdict.rs`):**
 - **`Contradicted` (`contradicted`):** Certified universal lower bound $\inf_{\theta,\delta}\chi^2 > B$ over the declared parameter and systematic box (or a violated per-block budget), with bounded MARCO minimal conflict core(s) and assumption ledger. Final for that box; widening the box registers a new candidate.
 - **`Uncovered` (`uncovered`):** At least one required scope observation is blocked (`IncompatibleConditioning` → `escalate_tier` with `unsatisfied_conditioning`, or `MissingBridge` → `provide_bridge`), unassessed, or excluded from `global_joint` due to overlap (`joint.excluded`). Never a survivor.
 - **`NotContradicted` (`not_contradicted`):** Full coverage of the executable scope with **one shared witness** $\theta^*$ in the declared boxes satisfying **every pre-registered per-block $\chi^2$ budget** (and declared partition-tension $Q_{\mathrm{DMAP}}$ where applicable). A single global $\chi^2$ budget is disallowed because well-fit rows dilute a real single-probe pull.
@@ -44,7 +43,7 @@ Photometry, crowding simulations, SALT2/SALT3 fits, and BBC pipelines are **out 
 
 ---
 
-## 4. Cross-module factor form and stacking gates *(implemented on `80aa15a`)*
+## 4. Cross-module factor form and stacking gates
 
 Cross-module fit outputs (`fit ... emit` → `body.emitted`, consumed via `pin`) are **affine-Gaussian-plus-box factors**, never posterior samples, KDEs, or opaque likelihood handles. Each factor carries:
 1. Certified value and statistical covariance $\Sigma_{\mathrm{stat}}$ on typed axes/units;
@@ -82,12 +81,24 @@ The primary and companions keep their explicit limits of 12 price units and four
 | --- | --- | --- |
 | **T0** | $\le 50\text{ ms}$ | Structural checks + scalar comparisons. |
 | **T1** | $\le 1\text{ s}$ witness check; $\le 10\text{ s}$ box certify (p50) | Needs broader dependency-aware quadrature/integrand memoization beyond the current 64-entry closed-integrand cache. |
-| **T2** | $\le 60\text{ s}$ on cached SPD certificate | Cold SPD proof $\le 120\text{ s}$ (8 cores, $\le 2\text{ GiB}$ RSS); SPD disk memo + parallel `validate` are landed on `80aa15a`. |
+| **T2** | $\le 60\text{ s}$ on cached SPD certificate | Cold SPD proof $\le 120\text{ s}$ (8 cores, $\le 2\text{ GiB}$ RSS). |
 | **T3** | External backend time (optional) | $\le 1\text{ s}$ in kernel to emit `Uncovered` / `escalate_tier`. |
 
 Strategy: accelerate witness-first evaluation (`--witness`), dependency-aware quadrature/prefix memoization, and cached SPD certificates—never weaken certification tolerances or drop box verification.
 
 ---
+
+### Measured primary audit latency
+
+Elapsed wall time includes loading the locked workspace, checking every block and writing the receipt and report. Each command used the pinned release binary on an Intel Core i9-9900K with warm covariance certificates. The replay supplied one witness timing and the first box run. Two further sequential box runs give three samples per candidate. Separate compiler tests ran during part of the CPL witness measurement.
+
+| Candidate | Witness audit (s) | Box runs (s) | Box p50 (s) |
+|---|---:|---|---:|
+| baseline | 19.71 | 20.30, 20.48, 20.50 | 20.48 |
+| late_w0wa | 593.54 | 66.73, 67.37, 67.33 | 67.33 |
+| screened_fifth_force | 23.18 | 21.54, 20.52, 20.57 | 20.57 |
+
+All three candidates exceed the 1 s witness and 10 s median box targets. A witness audit can continue searching after the submitted point fails a budget. The CPL timing includes that search.
 
 ## 7. Study and publication gates
 

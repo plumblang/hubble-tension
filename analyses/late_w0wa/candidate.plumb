@@ -1,0 +1,50 @@
+import std.cosmology.hubble_backbone
+
+def obs_cpl_e(z, om, w, v) = sqrt(om * (1 + z)^3 + (1 - om) * (1 + z)^(3 * (1 + w + v)) * exp(-3 * v * z / (1 + z)))
+
+def cpl_age_kernel(x, om, w, v) = 2 * x^2 / sqrt(om + (1 - om) * x^(-6 * (w + v)) * exp(3 * v * (x^2 - 1)))
+
+def gl8_cpl_chi_late(z, om, w0, wa) = z * (0.050614268145 * (1 / obs_cpl_e(z * 0.019855071751, om, w0, wa) + 1 / obs_cpl_e(z * 0.980144928249, om, w0, wa)) + 0.111190517227 * (1 / obs_cpl_e(z * 0.101666761293, om, w0, wa) + 1 / obs_cpl_e(z * 0.898333238707, om, w0, wa)) + 0.156853322939 * (1 / obs_cpl_e(z * 0.237233795042, om, w0, wa) + 1 / obs_cpl_e(z * 0.762766204958, om, w0, wa)) + 0.181341891689 * (1 / obs_cpl_e(z * 0.408282678752, om, w0, wa) + 1 / obs_cpl_e(z * 0.591717321248, om, w0, wa)))
+
+def gl8_cpl_age(h: km/s/Mpc, om, w0, wa): Gyr = (0.050614268145 * (cpl_age_kernel(0.019855071751, om, w0, wa) + cpl_age_kernel(0.980144928249, om, w0, wa)) + 0.111190517227 * (cpl_age_kernel(0.101666761293, om, w0, wa) + cpl_age_kernel(0.898333238707, om, w0, wa)) + 0.156853322939 * (cpl_age_kernel(0.237233795042, om, w0, wa) + cpl_age_kernel(0.762766204958, om, w0, wa)) + 0.181341891689 * (cpl_age_kernel(0.408282678752, om, w0, wa) + cpl_age_kernel(0.591717321248, om, w0, wa))) / h
+
+-- Flat CPL expansion helper q(a) = a^4 H(a)^2 / H100^2 matching t1_q at (w0, wa) = (-1, 0).
+def backbone_cpl_q(a, bc, light, vacuum, w0, wa) = light + t1_massive(a) + bc * a + vacuum * a^(1 - 3 * (w0 + wa)) * exp(-3 * wa * (1 - a))
+
+def backbone_cpl_chi_integrand(x, bc, light, vacuum, w0, wa) = 2 * x / sqrt(backbone_cpl_q(x^2, bc, light, vacuum, w0, wa))
+
+def gl8_cpl_panel(x1, x2, bc, light, vacuum, w0, wa) = let d = x2 - x1 in d * (0.050614268145 * (backbone_cpl_chi_integrand(x1 + d * 0.019855071751, bc, light, vacuum, w0, wa) + backbone_cpl_chi_integrand(x1 + d * 0.980144928249, bc, light, vacuum, w0, wa)) + 0.111190517227 * (backbone_cpl_chi_integrand(x1 + d * 0.101666761293, bc, light, vacuum, w0, wa) + backbone_cpl_chi_integrand(x1 + d * 0.898333238707, bc, light, vacuum, w0, wa)) + 0.156853322939 * (backbone_cpl_chi_integrand(x1 + d * 0.237233795042, bc, light, vacuum, w0, wa) + backbone_cpl_chi_integrand(x1 + d * 0.762766204958, bc, light, vacuum, w0, wa)) + 0.181341891689 * (backbone_cpl_chi_integrand(x1 + d * 0.408282678752, bc, light, vacuum, w0, wa) + backbone_cpl_chi_integrand(x1 + d * 0.591717321248, bc, light, vacuum, w0, wa)))
+
+def backbone_cpl_dm_early(z, bc, light, vacuum, w0, wa): Mpc = let x0 = 1 / sqrt(1 + z) in c / H100 * (gl8_cpl_panel(x0, 0.2, bc, light, vacuum, w0, wa) + gl8_cpl_panel(0.2, 1, bc, light, vacuum, w0, wa))
+
+assumption ontology.cand.cpl_dark_energy: PhysicalOntology "Dynamical dark energy with w(a) = w0 + wa * (1 - a)"
+
+theory late_w0wa extends backbone_lcdm_baseline {
+  w0 in [-1.5, -0.5]
+  wa in [-2, 1]
+  assume ontology.cand.cpl_dark_energy
+  def dm_late(z): Mpc = c / H0 * gl8_cpl_chi_late(z, omega_m_total, w0, wa)
+  def H_late(z): km/s/Mpc = H0 * obs_cpl_e(z, omega_m_total, w0, wa)
+  def dl_late(z): Mpc = (1 + z) * dm_late(z)
+  def theta = rs(zs) / backbone_cpl_dm_early(zs, matter_bc, light, vacuum, w0, wa)
+  def cosmic_age_gyr: Gyr = gl8_cpl_age(H0, omega_m_total, w0, wa)
+  predict acoustic assuming regime.gl8_quadrature, regime.early_cmb_compression, ontology.standard_bbn_recombination, regime.t1_geometry, regime.t1_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
+    early.theta_star = theta
+    early.omega_b = baryons
+    early.omega_bc = matter_bc
+  }
+  predict bao_ratios assuming regime.gl8_quadrature, regime.template_near_fiducial, ontology.cold_dark_matter, regime.t1_geometry, regime.t1_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
+    bao.d_m_over_r_d(z) = dm_late(z) / ruler
+    bao.d_h_over_r_d(z) = c / (H_late(z) * ruler)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
+  }
+  -- Deliberately drops regime.r22_kinematic_q0j0: evolving w(z) alters q0 and j0.
+  predict sn.flow_magnitude = M_B - 5 mag * log10(H0 / 1 km/s/Mpc)
+    assuming calibration.sn_standardization
+  predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
+    assuming regime.gl8_quadrature, calibration.pantheon_disjoint
+  predict cc.bc03_rate(z) = H_late(z)
+    assuming calibration.cc_bc03, regime.stellar_clock
+  predict age.globular_cluster = cosmic_age_gyr - delay
+    assuming regime.gl8_quadrature, calibration.cluster_clock
+}

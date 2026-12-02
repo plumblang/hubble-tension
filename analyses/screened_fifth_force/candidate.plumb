@@ -1,0 +1,28 @@
+import std.cosmology.hubble_backbone
+import std.astronomy.same_host_indicators (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.cosmology.distance_duality (propagation.tilt)
+
+assumption ontology.cand.screened_fifth_force: PhysicalOntology "Screened fifth force enhancing G by (1 + x) in unscreened SN Ia Cepheid hosts relative to NGC 4258"
+
+def ff_cepheid_mu_shift(x): mag = 2.5 mag * 4.5 * log10(1 + x)
+
+def ff_trgb_tip_bracket(x) = 1 - 0.04663 * (1 + x)^8.389
+
+def ff_calibrated_tip(x) = if x < 0 then 0 else if x > 0.35 then 0 else ff_trgb_tip_bracket(x)
+
+def ff_trgb_contrast(x): mag = 2.5 mag * log10(ff_calibrated_tip(x) / ff_calibrated_tip(0))
+
+theory screened_fifth_force extends backbone_lcdm_baseline {
+  x in [0, 0.35]
+  assume ontology.cand.screened_fifth_force
+  -- Unscreened Cepheids in SN hosts appear brighter, biasing SH0ES inferred M_B
+  -- upward by +ff_cepheid_mu_shift(x) while Hubble-flow SNe keep true M_B.
+  predict sn.m_b_pantheon_plus = M_B + ff_cepheid_mu_shift(x)
+    assuming calibration.shoes_2022_baseline, calibration.sn_standardization
+  predict propagation.tilt = 0
+    assuming regime.flat_lcdm_background, ontology.cold_dark_matter, regime.template_near_fiducial
+  -- Same-host Cepheid-vs-TRGB predictions for the same-host holdout.
+  predict local_ladder.ceph_host_true_minus_gr = ff_cepheid_mu_shift(x)
+  predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
+  predict local_ladder.trgb_host_minus_n4258_correction = ff_trgb_contrast(x)
+}

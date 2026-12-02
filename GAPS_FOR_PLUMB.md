@@ -38,3 +38,9 @@ The exact evaluator reports both observations in a proved minimal core. Each has
 - The sampled epoch convention offsets, linearized acoustic angle and fixed-order quadrature lack a uniform error certificate over the study boxes. Their regimes enter the predictions explicitly.
 - Common-exposure photometry in the same-host contrast needs a source-supported cross-method covariance. The shared geometric zero point cancels algebraically.
 - Full early spectra, non-FLRW BAO transfer, and a velocity/lensing response for modified gravity require additional physics. Treat uncovered observations as open obligations.
+
+## Complexity price of numerical integration
+
+Run `plumb audit analyses/late_w0wa/candidate.plumb --theory late_w0wa --scope std.cosmology.hubble_backbone`. The candidate imports the physical baseline and owns the CPL-specific GL8 implementation. The audit charges 190 numeric literals, including fixed quadrature nodes and weights, alongside two free parameters and two dropped assumptions. Its price is 194 against a limit of 12. Moving the same numerical implementation outside the trusted referee changes the complexity classification. This is a live limitation of interpreting literal count as fitted freedom. Any future treatment of fixed numerical algorithms must preserve detection of fitted constants disguised as helpers.
+
+At the supplied CPL point, `plumb parity analyses/late_w0wa/candidate.plumb --theory late_w0wa --scope std.cosmology.hubble_backbone --points analyses/late_w0wa/witness.json --json` reports early-block χ² ≈327.531. Fixed-point parity labels this multi-observation budget `unassessed` and excludes it from its joint total. By contrast, the primary box audit can satisfy the early block at a different point. The parity joint value describes only its listed blocks.
