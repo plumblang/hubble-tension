@@ -173,7 +173,7 @@ An untrusted external orchestrator owns scheduling, proposer large language mode
 and behavioural clustering), Breaker agents (trying to sneak known-false canaries past the kernel), a Curator
 (receipt-only escalation packets), attempt hash-chain storage, and holdout secrecy (Fable, Neon). Plumb is the single
 trusted referee: `plumb audit cand.plumb --scope std.cosmology.scopes.hubble_t1 [--witness w.json] [--parent
-attempt-…] --json`, emitting `audit_body/v2` with a closed-enum `next_action` (Fable):
+attempt-…] --json`, emitting an extended `audit_body` with a closed-enum `next_action` (Fable):
 
 | Receipt status | Scientific verdict mapping | Machine `next_action` |
 | --- | --- | --- |
@@ -289,7 +289,7 @@ refusal** triad fixtures. Order follows `JUDGMENT.md`:
   - *Commits:* (1) Parameterised `scope ... for T` + dedicated `plumb audit` (`src/bin/plumb.rs:35`). (2) Candidate
     whitelist, `*.cand.*` quarantine, `P0341` no-shadowing, `P0340` global witness. (3) Complexity ledger (with literal
     counting) + identifiability gate (`vacuous`). (4) Witness artifact import, `predecessor_attempt_id` chain check
-    (`src/runner/mod.rs:124`), `audit_body/v2` with `next_action` and fingerprint.
+    (`src/runner/mod.rs:124`), `audit_body` with `next_action` and fingerprint.
   - *Triad:* Pass: 1-param $r_d$-rescale → `Uncovered` (`escalate_tier: 3`), `price = 2`. Conflict: baseline $\Lambda$CDM
     → `Contradicted`. Refusal (canaries): `accept chi2 <= 1000`, `fudge`, hidden fitted constant, forged grant, shadowing.
 - **S0 — Mock-universe calibration.**

@@ -171,7 +171,7 @@ scope hubble.t1 {
 
 Submission: `plumb audit cand.plumb --scope std.cosmology.scopes.hubble_t1 [--witness w.json] [--parent attempt-…]
 --out dir --json`. The witness file is a raw numeric artifact (parameter name → decimal in declared units), which
-rule 2 allows. The reply is `receipt.json` with an `audit_body/v2` section (unknown fields still rejected). The
+rule 2 allows. The reply is `receipt.json` with an extended `audit_body` section (unknown fields still rejected). The
 values below are illustrative:
 
 ```json
@@ -297,7 +297,7 @@ structures that were registered. Level 3 is the only complete answer, which is w
 | Witness artifact import; witnesses printed in declared units | Clustering, ranking, Pareto fronts |
 | Minimal-scale certificate for relaxations | Escalation packets and human queue |
 | Fit-optimality certificate and confidence-box enclosure (for level 2) | Mock-universe data generation (outputs are pinned artifacts) |
-| `audit_body/v2` with verdict, fingerprint and `next_action` | T3 backend execution |
+| `audit_body` with verdict, fingerprint and `next_action` | T3 backend execution |
 | Chain link (`parent`) verified; workspace pins enforced | Lemma library index (lemmas themselves are `.plumb` claims) |
 | Scope pack cache, validated float LA | Dashboards |
 
@@ -336,7 +336,7 @@ refusal fixtures of K1.
 | --- | --- | --- | --- |
 | **K0** | Close the referee holes (1 week) | Enforce workspace pins in `check`; two-sided `chi2_min` enclosure on `Compared`; witnesses in declared units; `gaussian_ldlt` heterogeneous or retire it for joint use. | Trustworthy receipts. |
 | **F1** | **First real result: M_B vs r_d at T1** | With today's `consistency_graph` plus per-block budgets: BBN ω_b + θ* + DESI DR2 with r_d *computed* by quadrature inside the theory, against compressed M_B. Certify that each triple of {ladder M_B, SN shape, BAO, BBN + θ* r_d} is consistent and all four are not. | README claim 1 at compressed level; the baseline for every scope. |
-| **K1** | Scope as referee | `scope … for T`, blocks with budgets, baseline, one global witness; candidate whitelist and quarantine; complexity ledger and literal counting; `audit_body/v2` with verdict and `next_action`; witness artifact import; `parent` chain link. | **The swarm becomes safe to run.** |
+| **K1** | Scope as referee | `scope … for T`, blocks with budgets, baseline, one global witness; candidate whitelist and quarantine; complexity ledger and literal counting; `audit_body` with verdict and `next_action`; witness artifact import; `parent` chain link. | **The swarm becomes safe to run.** |
 | **S0** | Mock-universe calibration | Orchestrator MVP; canary suite; three mock scopes. | Measured error rates of the loop. |
 | **K2** | Variants and relaxations | `variant … swap/free/relax`, consequence closure through interface members, `relaxable` knobs, minimal-scale certificate, all cores and hitting sets over declared knobs (flagship M3). | Systematics candidates; README claims 3 and 4. |
 | **S1** | **One-knob census at T1** | As §3.9. | **The swarm becomes useful.** |

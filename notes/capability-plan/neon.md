@@ -127,7 +127,7 @@ Built directly atop today's `.plumb` grammar (`src/syntax/ast.rs`), avoiding key
    - `variant v_name of base_obligation` supports surgical edits: `relax <assumption_id>`, `swap <bridge_or_theory> := <alt>`, `drop <obs>`, `free <param> in [lo, hi]`.
    - `compare` gains symmetric `q_dmap` (unioning both sides' conditioning into the ledger instead of one-directional gating, reporting $\chi^2_{\text{joint}}$, $Q_{\text{DMAP}}$, dof, and certified $\sigma$-equivalent).
    - `audit_cores <name> : <base_compare> over [v1, v2, ...]` `:= by hitting_sets` enumerates **all** minimal conflict cores and **all** minimal assumption hitting sets over the declared relaxation basis using exact `BTreeSet` MARCO/HS-DAG search.
-6. **`interface` / `realizes` (Phase 2 swarm multiplier):**
+6. **`interface` / `realizes` (later swarm multiplier):**
    - `interface BackgroundExpansion` declares typed `def` signatures (`E(z)`, `D_M(z)`). Standard survey modules (`desi_dr2_bao`, `pantheon_plus`, `cmb_theta_star`) write **one** bridge each from the interface; any swarm candidate `theory cand_ede realizes BackgroundExpansion, SoundHorizon` plugs in automatically with zero boilerplate bridges.
 
 ### 3.3 Worked Sketch: The Hubble Ladder End-to-End
@@ -206,7 +206,7 @@ artifact r22_axes: Axes     from "data/raw/shoes_r22.axes.json"                r
 artifact r22_y:    Table    from "data/raw/ally_shoes_ceph_topantheonwt6.fits" format fits axes r22_axes rows 3492
 artifact r22_L:    Matrix   from "data/raw/alll_shoes_ceph_topantheonwt6.fits" format fits axes r22_axes
 artifact r22_C:    Matrix   from "data/raw/allc_shoes_ceph_topantheonwt6.fits" format fits axes r22_axes includes mu_anchor_n4258
-artifact r22_prop: Proposal from "proposals/shoes_r22_gls.v1.json"
+artifact r22_prop: Proposal from "proposals/shoes_r22_gls.json"
 
 inference shoes_y: Vector[r22_axes, mag] {
   tier T2
@@ -331,10 +331,10 @@ scope hubble_swarm_t1_cal {
 | Selective-import closure fix + bridge-scoped `grants` + `fix`/`free` polarity | **Essential** | Fixes the two live bugs we hit today on `f34b552` and enforces honest Conflict premises. |
 | Symmetric `q_dmap` + `variant` + all-MUS `hitting_sets` | **Essential** | Core Hubble-tension scientific output (Claim 1–4) and multi-DoF tension honesty. |
 | `plumb audit` guardrails (`P0340`, `P0341`, quarantine, cal/val split, attempt chain, CAS cache) | **Essential** | Minimum viable harness before turning an autonomous swarm loose. |
-| `interface` / `realizes` | **Nice-to-have (Phase 2)** | Huge ergonomic multiplier for 1,000-candidate swarms, but M1–M3 work fine with explicit bridges. |
-| Non-Gaussian `tabulated` 1D/2D likelihood grids | **Nice-to-have (Phase 2)** | Needed for honest TDCOSMO-2026 / GWTC-5 / EDE side probes, not for M1–M2 Gaussian core. |
-| Versioned Boltzmann/recombination backend protocol (HyRec-2/CAMB) | **Nice-to-have (Phase 2)** | Required for T2 EDE/damping-tail adjudication; T1 uses locked $z_d$ tables + closed-form $r_d$. |
-| Parallel B&B box-cover verification (`rayon` w/ deterministic `BTreeMap` merge) | **Nice-to-have (Phase 2)** | Important for multi-param T1/T2 universal conflict throughput; single-thread f64 suffices at M2. |
+| `interface` / `realizes` | **Nice-to-have (later)** | Huge ergonomic multiplier for 1,000-candidate swarms, but M1–M3 work fine with explicit bridges. |
+| Non-Gaussian `tabulated` 1D/2D likelihood grids | **Nice-to-have (later)** | Needed for honest TDCOSMO-2026 / GWTC-5 / EDE side probes, not for M1–M2 Gaussian core. |
+| Versioned Boltzmann/recombination backend protocol (HyRec-2/CAMB) | **Nice-to-have (later)** | Required for T2 EDE/damping-tail adjudication; T1 uses locked $z_d$ tables + closed-form $r_d$. |
+| Parallel B&B box-cover verification (`rayon` w/ deterministic `BTreeMap` merge) | **Nice-to-have (later)** | Important for multi-param T1/T2 universal conflict throughput; single-thread f64 suffices at M2. |
 | `plumb trace --diff` / `--suspects` interactive UX + extra units (`rad`, `Msun`, `Gyr`) | **Nice-to-have** | Quick ergonomic wins; `rad` can land in a 1-hour PR before M2. |
 
 ---

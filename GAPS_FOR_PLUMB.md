@@ -1,16 +1,18 @@
 # Plumb gaps exposed by the Hubble ladder
 
-Updated on **Plumb 0.0.0 Wave 2A (`4224fb2`)**, executable SHA-256 `7039eeb83f9014dce100c815c4723f3d9bfdbbf586d8f5e2ea16856ea1462cf2`, embedded standard library `std_lock_sha256 = 94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53`. All **41** modules, **35** numeric artifacts, **38** golden receipts, **370** findings, and **298** inline expectations pass cleanly with zero diagnostics.
+Updated on **Plumb `4224fb2`**, executable SHA-256 `7039eeb83f9014dce100c815c4723f3d9bfdbbf586d8f5e2ea16856ea1462cf2`, embedded standard library `std_lock_sha256 = 94c71a5b811dfd44e68089afa0663dee6e88392cd71bacbb0357278c841e5a53`. All **41** modules, **35** numeric artifacts, **38** golden receipts, **370** findings, and **298** inline expectations pass cleanly with zero diagnostics.
 
-## Resolved in Wave 2A (`4224fb2`)
+Plumb has no version names before its first major release: it is just Plumb, never v1/v3, a wave or a phase. Builds are named by commit.
+
+## Resolved at `4224fb2`
 
 - **Pure CSV/FITS numeric readers & `validated_ldlt`:** CSV `layout matrix` covariances route through validated floating-point LDLT with certified `[chi2.lo, chi2.hi]` bounds. This enabled direct Plumb certification of the full **183×183** range-projected H0DN V00 SPD covariance (`chi2 = [117.559682, 117.559682]` in `< 0.5 s` in `ladder/h0dn_network.plumb`), the **22-bin** survey-separated DES-Dovekie covariance (`ladder/dovekie_claim4.plumb`), and the **20-bin** SH0ES-disjoint Pantheon+ covariance (`ladder/pantheon_disjoint.plumb`).
 - **Release/catalogue row & object identity tracking:** `catalogue`, `release`, and `release`-bound `Axes` manifests mechanically detect overlapping SN releases (`pantheon_std_hoyt_overlap` in `ladder/pantheon_disjoint.plumb`).
 - **Frozen scope policies, complexity ledger (`audit_summary`), MARCO all-MUS cores & `Q_DMAP`:** Exercised live on `hubble.dovekie_claim4` / `cand_dovekie_cpl_xcal.plumb` (`status: uncovered`, `next_action: escalate_tier`, `price = 7`).
 
-## Resolved in Wave 1 (`09abc8b`)
+## Resolved at `09abc8b`
 
-- **Local conditioning grants in joint blocks + candidate grant quarantine** (formerly Gap #1 and K0 #3): candidates can no longer forge referee grants across roles or scopes. Replaying Phase 1 candidates on `09abc8b` cleanly blocked loose grants in `cand_early_rd_shift`, `cand_delta_neff`, `cand_lcdm_bao_point`, and the baseline cores.
+- **Local conditioning grants in joint blocks + candidate grant quarantine** (formerly Gap #1 and K0 #3): candidates can no longer forge referee grants across roles or scopes. Replaying the earlier candidates on `09abc8b` cleanly blocked loose grants in `cand_early_rd_shift`, `cand_delta_neff`, `cand_lcdm_bao_point`, and the baseline cores.
 - **Canonical embedded `std_lock_sha256`** (formerly Gap #4): embedded receipts now record the exact `std/lock.json` digest (`e399041c...`) without requiring `--std`.
 - **Validated scalar noise `sigma = sqrt(...)`** (formerly Gap #8 scalar part): reproduced the 1×1 R22 covariance result (`χ² = 0.34943498443`) directly as a scalar inference in `ladder/early_inverse_t1.plumb`.
 - **Logarithmic scaling normalization** (formerly Gap #9): `exact_scaling` now proves absolute-scale invariance directly on `M_B + 5 * log10(D_L / 10 pc)` in `ladder/sne_ia.plumb`.
@@ -18,8 +20,8 @@ Updated on **Plumb 0.0.0 Wave 2A (`4224fb2`)**, executable SHA-256 `7039eeb83f90
 
 ## Open compiler and kernel work, in priority order
 
-1. **Native GLS certification (`fit ... by validated_gls`) & PSD / rank-deficient covariance projection (Wave 2B).**
-   - `artifact r22: FITS` and `validated_ldlt` are now landed in Wave 2A; `fit r22: data ~ linear by validated_gls` is still required to verify raw SH0ES (3,492 × 47) and H0DN reductions inside Plumb rather than consuming externally projected factors.
+1. **Native GLS certification (`fit ... by validated_gls`) & PSD / rank-deficient covariance projection.**
+   - `artifact r22: FITS` and `validated_ldlt` landed at `4224fb2`; `fit r22: data ~ linear by validated_gls` is still required to verify raw SH0ES (3,492 × 47) and H0DN reductions inside Plumb rather than consuming externally projected factors.
    - **H0DN null-mode residual (now projected via explicit `{0, 1}` basis $B$ in `scripts/project_h0dn.py`):** Auditing H0DN (*A&A* **708**, A166, 2026) established that all 72 null directions of the released `255 × 255` covariance (rank 183) are spanned by 72 exact `{-1, 0, +1}` host-anchor rectangles across the 37 R22 HST Cepheid hosts × 3 anchors, of which **65 carry nonzero data contrasts** $v^\top Y \neq 0$ (up to $+0.151\ \mathrm{mag}$ on N3147/MW and $+0.150\ \mathrm{mag}$ on N3147/LMC). `validated_gls` must refuse unprojected singular covariances or accept a verified explicit range-basis projection `(Bᵀ Y, Bᵀ A, Bᵀ C B)`.
 
 2. **Transitive upstream `active_biases` reporting (`src/evaluate/compare/mod.rs:138-161`).**
@@ -35,8 +37,8 @@ Updated on **Plumb 0.0.0 Wave 2A (`4224fb2`)**, executable SHA-256 `7039eeb83f90
 5. **Quadrature memoization and parallel module validation (roadmap T1 latency target).**
    - `early_inverse_t1.plumb` (40 findings) and `cand_w0wa_xcal.plumb` (22-knot Union3 + 13-row DESI DR2 + 15-row CC + Age) still take ~180–250 s sequentially under adaptive quadrature. Caching interval/quadrature evaluations across repeated boxes/findings and parallelizing `plumb validate` across modules will cut wall-clock latency by an order of magnitude.
 
-6. **Tier promotion (`supersedes_for`), versioned external backends (K5), and exhaustive relaxation / holdout scoring (K1/K2 / Wave 3).**
-   - `supersedes_for`, `backend`, `variant` / `relaxable` minimal-hitting-set enumeration (`Accommodation` vs `Explains@T`), and `noise tabulated(...)` for asymmetric posterior grids (TDCOSMO, GW, FRB, KiDS-Legacy) remain open for Wave 3.
+6. **Tier promotion (`supersedes_for`), versioned external backends (K5), and exhaustive relaxation / holdout scoring (K1/K2).**
+   - `supersedes_for`, `backend`, `variant` / `relaxable` minimal-hitting-set enumeration (`Accommodation` vs `Explains@T`), and `noise tabulated(...)` for asymmetric posterior grids (TDCOSMO, GW, FRB, KiDS-Legacy) remain open.
 
 7. **Nonlinear bounded scalar comparisons.**
    - Scalar `ngc4258_maser ~ geometric_anchor_points` at `mu = 29.397 mag` still yields `Unassessed(NoApplicableChecker)` with `bounded_gaussian` and `Unresolved(OptimizerInconclusive)` with `consistency_graph` even though interval claims certify the exact same distance function.
