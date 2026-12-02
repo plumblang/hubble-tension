@@ -1,0 +1,272 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "certificate_memo_hits": [
+      "193c11dc1e849d1c818f41ac7c170c8f52b09712ae8e4ea6cb30f80f8c3d87b2",
+      "9b8087b8c3642b9656de459e42256ea48136894c4351e5c71a5d03960ded6511"
+    ],
+    "attempt_id": "attempt-ec09d4d6b64bcd290d8adcef074bcd1c01fa7cbcb0fdf7309545fe16c74d630f",
+    "timestamp_utc": "unix:1796244778",
+    "plumb_version": "0.0.1",
+    "target": "analyses/sn_host_mass_step/hoyt_control.plumb",
+    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
+    "inputs_sha256": "9291f1259da7834b324eefeeec1901c29a862100515266d9de54a098a34a46a8",
+    "ir_sha256": "e88637ffd198d6ec530e9ae95cd84c9fbd0c73a7d7d1fa31ea592190c0ca44d9",
+    "body_sha256": "51e712e7126a04d7e933d4cf60741ab720b8209655f54a9596ede3d3b048d505",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "e88637ffd198d6ec530e9ae95cd84c9fbd0c73a7d7d1fa31ea592190c0ca44d9",
+    "coverage": {
+      "total_obligations": 3,
+      "counts": {
+        "compared": 1,
+        "conflict": 2
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "hoyt_calibration_at_point": {
+        "obligation_id": "hoyt_calibration_at_point",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "pantheon_cepheid_calibration(calibration.pantheon_cepheid_distances,calibration.sn_standardization)",
+              "observation_sha256": "4080c9fbcdd2ec927fc3d936ff706f72a40ae5a2ba74bd86716eaa30a20093be",
+              "prediction_sha256": "bridge:hoyt_ladder_control.sn.m_b_pantheon_plus",
+              "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974",
+              "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df",
+              "value": "[3938041934208755/1152921504606846976, 3938041934209073/1152921504606846976]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_cepheid_distances": {
+              "id": "calibration.pantheon_cepheid_distances",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ standardized calibrator magnitudes and released Cepheid host moduli, including host covariance",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            }
+          }
+        },
+        "active_biases": [
+          "pantheon_plus_calibrator_mb.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "hoyt_ladder_control.sn.m_b_pantheon_plus",
+        "measures": {
+          "chi2.hi": "3938041934209073/1152921504606846976",
+          "chi2.lo": "3938041934208755/1152921504606846976"
+        }
+      },
+      "hoyt_joint_at_point": {
+        "obligation_id": "hoyt_joint_at_point",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "a certified block lower bound exceeds its budget throughout the parameter domain"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_cepheid_distances": {
+              "id": "calibration.pantheon_cepheid_distances",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ standardized calibrator magnitudes and released Cepheid host moduli, including host covariance",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "calibration.pantheon_hoyt_lowz": {
+              "id": "calibration.pantheon_hoyt_lowz",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ HoytFixLowZbiasCorr low-redshift bias correction over the same 1,298 rows",
+              "introduced_by": "pantheon_plus_hoyt_disjoint_sn"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "hoyt_ladder_control.sn.pantheon_disjoint_mb"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "pantheon_plus_calibrator_mb"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.pantheon_calibrator_shape": {
+              "id": "stat.pantheon_calibrator_shape",
+              "kind": "statistical_model",
+              "statement": "Joint Gaussian projection of the nominal Pantheon+ STAT+SYS covariance onto the calibrator magnitude and retained redshift bins",
+              "introduced_by": "pantheon_calibrator_hoyt_shape_covariance"
+            },
+            "stat.pantheon_hoyt_mean_only": {
+              "id": "stat.pantheon_hoyt_mean_only",
+              "kind": "statistical_model",
+              "statement": "Apply the Hoyt low-z correction to mean magnitudes with the nominal Pantheon+ STAT+SYS covariance and both GLS operators fixed",
+              "introduced_by": "pantheon_calibrator_hoyt_shape_covariance"
+            }
+          }
+        },
+        "active_biases": [
+          "pantheon_plus_calibrator_mb.noise",
+          "pantheon_plus_hoyt_disjoint_sn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "hoyt_ladder_control.sn.m_b_pantheon_plus,hoyt_ladder_control.sn.pantheon_disjoint_mb",
+        "measures": {
+          "chi2.hi": "371959772466615139431/9223372036854775808",
+          "chi2.lo": "743919544933230278859/18446744073709551616"
+        }
+      },
+      "hoyt_shape_at_point": {
+        "obligation_id": "hoyt_shape_at_point",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "a certified block lower bound exceeds its budget throughout the parameter domain"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.pantheon_hoyt_lowz": {
+              "id": "calibration.pantheon_hoyt_lowz",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ HoytFixLowZbiasCorr low-redshift bias correction over the same 1,298 rows",
+              "introduced_by": "pantheon_plus_hoyt_disjoint_sn"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "hoyt_ladder_control.sn.pantheon_disjoint_mb"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "pantheon_plus_hoyt_disjoint_sn"
+            },
+            "stat.pantheon_hoyt_mean_only": {
+              "id": "stat.pantheon_hoyt_mean_only",
+              "kind": "statistical_model",
+              "statement": "Apply the Hoyt low-z correction to mean magnitudes with the nominal Pantheon+ STAT+SYS covariance and both GLS operators fixed",
+              "introduced_by": "pantheon_plus_hoyt_disjoint_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "pantheon_plus_hoyt_disjoint_sn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "hoyt_ladder_control.sn.pantheon_disjoint_mb",
+        "measures": {
+          "chi2.hi": "2836695951697843/70368744177664",
+          "chi2.lo": "2836695951697317/70368744177664"
+        }
+      }
+    },
+    "expectations": {
+      "hoyt_calibration_at_point": true,
+      "hoyt_joint_at_point": true,
+      "hoyt_shape_at_point": true
+    }
+  }
+}

@@ -1,0 +1,70 @@
+import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.ladder.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection, regime.h0dn_flow_cosmography)
+import std.astronomy.supernovae.pantheon_plus
+import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.cosmology.propagation (propagation.tilt)
+import std.cosmology.expansion
+
+assumption calibration.cand.host_mass_reassignment: CalibrationAndInstrument "Roy Choudhury Eqs. 2–3: transfer affected Pantheon+ magnitudes between color-dependent bias branches at fixed redshifts and covariance."
+
+theory sn_host_mass_step extends flat_lcdm_background {
+  assume calibration.cand.host_mass_reassignment
+  -- No calibrator magnitude or host modulus in the Pantheon+ release changes.
+  predict sn.m_b_pantheon_plus = M_B
+    assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization
+  -- The separate R22 full-fit flow response has no verified row transfer.
+  predict sn.flow_magnitude = M_B - 5 mag * log10(H0 / 1 km/s/Mpc)
+  -- The ordinary distance bridge is valid for the already corrected Hoyt vector.
+  predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
+    assuming regime.gl8_quadrature, calibration.pantheon_hoyt_lowz, stat.pantheon_hoyt_mean_only
+  predict local_ladder.ceph_host_true_minus_gr = 0 mag
+  predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
+  predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
+  predict propagation.tilt = 0
+    assuming regime.flat_lcdm_background, ontology.cold_dark_matter, regime.template_near_fiducial
+}
+
+-- Table 1's magnitude-only H0. The paper fits a local network, leaving the
+-- matter densities unmeasured. They remain free within the study domain.
+theory sn_host_mass_step_at_claim extends sn_host_mass_step {
+  little_h in [0.73264, 0.73264]
+}
+
+-- reference.py refits the complete network before and after the row changes.
+-- To compare to the frozen original means, subtract (corrected minus original)
+-- from the physical prediction on BOTH axes of its original joint covariance.
+theory sn_host_mass_step_h0dn extends sn_host_mass_step {
+  predict h0dn_joint assuming stat.h0dn_gls, stat.h0dn_range_projection, regime.h0dn_flow_cosmography {
+    h0dn.five_log10_h0 = 5 mag * log10(H0 / 1 km/s/Mpc) + 0.006958322668 mag
+    sn.m_b_pantheon_plus = M_B - 0.001179368749 mag
+  }
+}
+
+theory sn_host_mass_step_at_claim_h0dn extends sn_host_mass_step_h0dn {
+  little_h in [0.73264, 0.73264]
+}
+
+-- The correction changes supernova standardization only. Velocity growth and
+-- weak lensing use the standard library's GR response and fluctuation amplitude.
+theory sn_host_mass_step_growth extends flat_lcdm_growth {
+  assume calibration.cand.host_mass_reassignment
+}
+
+theory sn_host_mass_step_at_claim_growth extends sn_host_mass_step_growth {
+  little_h in [0.73264, 0.73264]
+}
+
+-- The Dovekie-only Hubble diagram uses its published modulus convention.
+theory sn_host_mass_step_dovekie extends sn_host_mass_step {
+  -- This companion uses the R22 marginal instead of the Pantheon+ calibrators.
+  predict sn.m_b_pantheon_plus = M_B
+  des_offset in [-1, 1] mag
+  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+    sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+}
+
+theory sn_host_mass_step_at_claim_dovekie extends sn_host_mass_step_dovekie {
+  little_h in [0.73264, 0.73264]
+}
