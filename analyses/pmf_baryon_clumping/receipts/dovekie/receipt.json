@@ -1,0 +1,404 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "certificate_memo_hits": [
+      "d5800f13d245e50cb61d6dd73a4c4d9f8f873f1d23b53ca460cb016092a12e50"
+    ],
+    "attempt_id": "attempt-5ed2ead93a5cf212a065cbb90cd27ab7fe058332830240e0955076075552184e",
+    "timestamp_utc": "unix:1796328836",
+    "plumb_version": "0.0.1",
+    "target": "analyses/pmf_baryon_clumping/candidate.plumb",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "a8624b22c88e4a5fe94588200e69ca965e350a5ea4bc9a91f854fbf32da70824",
+    "ir_sha256": "0d2e5d1045d3179f8f6d2fa7188dded9a738e215f416b9bfaff162943ab2eca4",
+    "body_sha256": "2f96d11982e383bd4eba1749e417c1a612157b39bffc08f86d3cb924d39d5dd2",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "secondary_statuses": [
+        "vacuous"
+      ],
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 2,
+        "numeric_literals": 31,
+        "candidate_assumptions": 5,
+        "dropped_assumptions": 6,
+        "price": 39
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.r22_kinematic_q0j0",
+        "regime.template_near_fiducial"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "0d2e5d1045d3179f8f6d2fa7188dded9a738e215f416b9bfaff162943ab2eca4",
+    "scope_id": "std.cosmology.expansion.dovekie",
+    "coverage": {
+      "total_obligations": 3,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 2,
+        "compared": 1
+      },
+      "first_blocked": "std.cosmology.expansion.dovekie::bao_desi_dr2"
+    },
+    "findings": {
+      "std.cosmology.expansion.dovekie::bao_desi_dr2": {
+        "obligation_id": "std.cosmology.expansion.dovekie::bao_desi_dr2",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.template_near_fiducial",
+          "detail": "`desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.batchelor_pmf": {
+              "id": "ontology.cand.batchelor_pmf",
+              "kind": "physical_ontology",
+              "statement": "Nonhelical Batchelor magnetic initial conditions with negligible background stress and standard light-element synthesis. Magnetic stresses generate baryon clumping near recombination; Lyman-alpha photons mix between regions. Local stars and photon propagation follow standard physics.",
+              "introduced_by": "candidate pmf_baryon_clumping"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate pmf_baryon_clumping.bao_ratios"
+            },
+            "regime.cand.mhd_endpoints": {
+              "id": "regime.cand.mhd_endpoints",
+              "kind": "regime_approximation",
+              "statement": "Interpolate drag and last-scattering redshift shifts from the mean MHD ionization histories at the simulation cosmology. Transfer to other densities and neglect of realization scatter lack uniform error bounds.",
+              "introduced_by": "candidate pmf_baryon_clumping.bao_ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0214, 0.0234]",
+              "introduced_by": "pmf_baryon_clumping_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "pmf_baryon_clumping_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "pmf_baryon_clumping_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.pmf": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.pmf",
+              "kind": "mathematical_premise",
+              "statement": "pmf in [0, 3.66e-15] T",
+              "introduced_by": "pmf_baryon_clumping_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "pmf_baryon_clumping.bao_ratios",
+        "measures": {
+          "at.b.hi": "117/5000",
+          "at.b.lo": "107/5000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "at.pmf.hi": "183/50000000000000000",
+          "at.pmf.lo": "0",
+          "at.pmf.unit": "T",
+          "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
+        }
+      },
+      "std.cosmology.expansion.dovekie::dovekie_sn": {
+        "obligation_id": "std.cosmology.expansion.dovekie::dovekie_sn",
+        "observed": [
+          {
+            "name": "des_dovekie_split_sn",
+            "symbol": "std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split)",
+              "observation_sha256": "ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7",
+              "prediction_sha256": "bridge:pmf_baryon_clumping_dovekie.split",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b",
+              "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
+              "value": "[455014443281793/17592186044416, 7280231092510561/281474976710656]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
+              "introduced_by": "candidate pmf_baryon_clumping_dovekie.split"
+            },
+            "ontology.cand.batchelor_pmf": {
+              "id": "ontology.cand.batchelor_pmf",
+              "kind": "physical_ontology",
+              "statement": "Nonhelical Batchelor magnetic initial conditions with negligible background stress and standard light-element synthesis. Magnetic stresses generate baryon clumping near recombination; Lyman-alpha photons mix between regions. Local stars and photon propagation follow standard physics.",
+              "introduced_by": "candidate pmf_baryon_clumping"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate pmf_baryon_clumping_dovekie.split"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_dovekie_split_sn"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.bc": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.13, 0.15]",
+              "introduced_by": "pmf_baryon_clumping_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
+              "kind": "mathematical_premise",
+              "statement": "des_offset in [-1, 1] mag",
+              "introduced_by": "pmf_baryon_clumping_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6, 0.8]",
+              "introduced_by": "pmf_baryon_clumping_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "des_dovekie_split_sn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "pmf_baryon_clumping_dovekie.split",
+        "measures": {
+          "at.bc.hi": "3/20",
+          "at.bc.lo": "13/100",
+          "at.bc.unit": "Dimensionless",
+          "at.des_offset.hi": "1",
+          "at.des_offset.lo": "-1",
+          "at.des_offset.unit": "mag",
+          "at.little_h.hi": "4/5",
+          "at.little_h.lo": "3/5",
+          "at.little_h.unit": "Dimensionless",
+          "chi2.hi": "7280231092510561/281474976710656",
+          "chi2.lo": "455014443281793/17592186044416",
+          "witness.bc": "33776696236060873/225179981368524800",
+          "witness.bc.unit": "Dimensionless",
+          "witness.des_offset": "-17665490618197/9007199254740992",
+          "witness.des_offset.unit": "mag",
+          "witness.little_h": "7901449434629539/11258999068426240",
+          "witness.little_h.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.expansion.dovekie::shoes_mb": {
+        "obligation_id": "std.cosmology.expansion.dovekie::shoes_mb",
+        "observed": [
+          {
+            "name": "shoes_2022_mb_marginal",
+            "symbol": "std.astronomy.supernovae.shoes_2022.shoes_2022_mb_marginal",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
+                "std.astronomy.ladder.parallax.lmc_deb",
+                "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.ladder.same_host.r22_ceph_host_overlap",
+                "std.astronomy.supernovae.shoes_2022.r22_anand_common_events",
+                "std.astronomy.supernovae.shoes_2022.riess18_mw_spatial_scan_inputs",
+                "std.astronomy.supernovae.shoes_2022.shoes_2022_joint_fit",
+                "std.astronomy.supernovae.shoes_2022.sn2013aa_event",
+                "std.astronomy.supernovae.shoes_2022.sn2017cbv_event"
+              ],
+              "tags": [
+                "benchmark.pantheon_plus_magnitude_covariance",
+                "benchmark.sn1981b_event",
+                "benchmark.sn1999dq_event",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2001el_event",
+                "benchmark.sn2007sr_event",
+                "benchmark.sn2011fe_event",
+                "benchmark.sn2012cg_event",
+                "benchmark.sn2012fr_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.r22_kinematic_q0j0",
+          "detail": "`shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_cepheid_distances": {
+              "id": "calibration.pantheon_cepheid_distances",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ standardized calibrator magnitudes and released Cepheid host moduli, including host covariance",
+              "introduced_by": "flat_lcdm_background.sn.m_b_pantheon_plus"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "shoes_2022_joint_fit"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "shoes_2022_mb_marginal"
+            },
+            "ontology.cand.batchelor_pmf": {
+              "id": "ontology.cand.batchelor_pmf",
+              "kind": "physical_ontology",
+              "statement": "Nonhelical Batchelor magnetic initial conditions with negligible background stress and standard light-element synthesis. Magnetic stresses generate baryon clumping near recombination; Lyman-alpha photons mix between regions. Local stars and photon propagation follow standard physics.",
+              "introduced_by": "candidate pmf_baryon_clumping"
+            },
+            "regime.r22_kinematic_q0j0": {
+              "id": "regime.r22_kinematic_q0j0",
+              "kind": "regime_approximation",
+              "statement": "Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows.",
+              "introduced_by": "shoes_2022_mb_marginal"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.r22_gls_projection": {
+              "id": "stat.r22_gls_projection",
+              "kind": "statistical_model",
+              "statement": "Linear Gaussian projection of published R22 covariance",
+              "introduced_by": "shoes_2022_mb_marginal"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.M_B": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6, -19.1] mag",
+              "introduced_by": "pmf_baryon_clumping_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "shoes_2022_mb_marginal.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "flat_lcdm_background.sn.m_b_pantheon_plus",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "conditioning.missing.shoes_2022_mb_marginal": "regime.r22_kinematic_q0j0"
+        }
+      }
+    }
+  }
+}
