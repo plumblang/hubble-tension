@@ -1,3 +1,4 @@
+# TODO(plumb-native): replace this external 255x255 range projection with native `fit ... projected by B emit` once rounding-aware covariance projection lands (see plumb-notes/TODO.md K4, E1).
 """Fetch, verify, and range-project the H0DN 255x255 network (A&A 708, A166, 2026).
 
 Pinned public release:

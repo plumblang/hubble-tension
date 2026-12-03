@@ -1,3 +1,4 @@
+# TODO(plumb-native): replace this external NumPy/SciPy projection with a native `fit ... projected by ... emit` -> `pin` reduction in `std/` once cross-release R22/Pantheon+ work resumes (see plumb-notes/TODO.md P1, E1).
 """Reproduce the R22 two-coordinate GLS summary (NumPy, SciPy, Astropy).
 
 Inputs: arXiv:2112.04510 Eq. 6, 2021-11-22 y, L and C. Downstream

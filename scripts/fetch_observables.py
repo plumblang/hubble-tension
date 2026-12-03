@@ -1,3 +1,4 @@
+# TODO(plumb-native): populate `"includes"` on folded covariances (e.g. cc_moresco15_cov.json) so Plumb's double-count guard executes on real flagship data (see plumb-notes/TODO.md E2).
 """Convert the pinned Union3 and BC03 releases. Requires astropy and numpy."""
 import argparse
 import csv

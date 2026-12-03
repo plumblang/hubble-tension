@@ -1,3 +1,4 @@
+# TODO(plumb-native): move this 20-bin SH0ES-disjoint GLS compression onto native `fit ... emit` -> `pin` when std/ conversion work begins (see plumb-notes/TODO.md E1).
 """Project byte-pinned Pantheon+ (standard and Hoyt low-z bias fix) into verified SH0ES-disjoint shape factors.
 
 Inputs (SHA-256 pinned):

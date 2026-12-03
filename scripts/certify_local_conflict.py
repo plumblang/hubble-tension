@@ -1,6 +1,7 @@
 # /// script
 # dependencies = ["python-flint==0.9.0"]
 # ///
+# TODO(plumb-native): retire this python-flint escape back into native Plumb claims once adaptive interval precision (>80 bits) lands (see plumb-notes/TODO.md K1, E4).
 """Check the baseline marginal-budget exclusion with the full flat-T1 angle error."""
 
 import argparse

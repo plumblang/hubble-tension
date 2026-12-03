@@ -1,3 +1,4 @@
+# TODO(plumb-native): move this 22-bin survey-split projection onto native `fit ... emit` -> `pin` when std/ conversion work begins (see plumb-notes/TODO.md E1).
 """Fetch and project the byte-pinned DES-Dovekie SN Ia release into a verified 22-bin DES+legacy split.
 
 Inputs (SHA-256 pinned):

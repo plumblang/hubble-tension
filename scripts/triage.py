@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# TODO(plumb-native): adopt `plumb audit --fix` (eliminating coincident-bound child theories), `--json` static error reports, and parallel execution (`PF4`) once plumb-hubble bumps its Plumb pin (see plumb-notes/TODO.md E5, PF4).
 """Audit each idea on the same primary and companion scopes and replay its receipts."""
 import argparse
 import json

@@ -1,6 +1,7 @@
 # /// script
 # dependencies = ["python-flint==0.9.0"]
 # ///
+# TODO(plumb-native): retire this python-flint escape back into native Plumb interval claims once adaptive interval precision (>80 bits) and bisection depth (>12) land (see plumb-notes/TODO.md K1, E4).
 """Enclose the acoustic-angle linearization relative to Plumb's flat T1 reference."""
 
 from fractions import Fraction as F
