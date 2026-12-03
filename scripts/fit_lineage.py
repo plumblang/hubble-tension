@@ -10,6 +10,23 @@ FITS = {
     "act_me": ("https://arxiv.org/html/2503.14454v2", {"planck", "act", "desi"}),
     "desi_cpl": ("https://arxiv.org/html/2503.14738v3", {"planck", "act", "desi", "pantheon"}),
     "popovic": ("https://arxiv.org/html/2511.07517v3", {"planck", "act", "spt", "desi", "dovekie"}),
+    # Table I with local H0: Planck 2018 spectra and lensing, Pantheon,
+    # 6dF/MGS BAO, BOSS DR12 BAO+RSD, Aver 2015 helium, Riess 2019 H0.
+    "cold_nede": (
+        "https://arxiv.org/abs/2006.06686v3",
+        {"planck", "pantheon_2017", "6df_bao", "sdss_mgs_bao", "boss_dr12_bao_rsd", "aver", "shoes_r19"},
+    ),
+    # CMB_BAO_SNe archive row. Includes ACT+Planck and SPT lensing.
+    # The separate CMB_BAO_SNe_Mb optimizer uses the absolute SH0ES prior.
+    "sign_switching_vacuum": (
+        "https://arxiv.org/abs/2607.13283v1", {"planck", "act", "spt", "desi", "pantheon"},
+    ),
+    # Riess 2024 Tables 3–4: JWST and SH0ES HST Cepheids tied to NGC 4258.
+    # Their tested ramp is a benchmark constructed from the Hubble discrepancy.
+    "cepheid_crowding": ("https://arxiv.org/abs/2401.04773v1", {"r22", "riess24_jwst_ceph"}),
+    # Roy Choudhury Table 1 magnitude-only row: H0DN V00, Hoyt-corrected
+    # Pantheon+ flow magnitudes and the unchanged multi-indicator calibration.
+    "sn_host_mass_step": ("https://arxiv.org/abs/2607.24443v2", {"h0dn", "pantheon", "r22", "f25_trgb"}),
 }
 
 PRIMARY_FITS = {
@@ -17,6 +34,9 @@ PRIMARY_FITS = {
     "extra_radiation": "act_neff",
     "varying_electron_mass": "act_me",
     "late_w0wa": "desi_cpl",
+    "cold_nede": "cold_nede",
+    "sign_switching_vacuum": "sign_switching_vacuum",
+    "sn_host_mass_step": "sn_host_mass_step",
 }
 
 
@@ -25,8 +45,10 @@ def point_fit(idea, case):
         return "poulin"
     if case in {"primary_dovekie_witness", "dovekie_witness"} and idea == "late_w0wa":
         return "popovic"
-    if case == "parthenope_at_claim" and idea in {"early_dark_energy", "varying_electron_mass"}:
+    if case == "parthenope_at_claim" and idea in {"early_dark_energy", "varying_electron_mass", "cold_nede"}:
         return PRIMARY_FITS[idea]
+    if case == "bbn_at_claim" and idea == "cold_nede":
+        return "cold_nede"
     if case in {
         "primary_witness", "growth_at_claim", "dovekie_at_claim",
         "h0dn_at_claim", "same_host_at_claim", "duality_at_claim",
@@ -45,6 +67,8 @@ PRIMORDIAL = "std.cosmology.bbn.primordial"
 COOKE = f"{PRIMORDIAL}.cooke_2018_dh"
 
 IDENTITIES = {
+    "benchmark.planck_hfi_high_ell_sky": {"planck"},
+    "benchmark.planck_pr3_commander_tt_low_ell": {"planck"},
     "benchmark.planck_pr3_simall_ee_low_ell": {"planck"},
     "benchmark.planck_pr4_camspec_ttteee": {"planck"},
     "benchmark.planck_pr4_lensing": {"planck"},
@@ -52,17 +76,19 @@ IDENTITIES = {
     "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers": {"desi"},
     "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao": {"desi"},
     f"{PANTHEON}.pantheon_disjoint_1298": {"pantheon"},
+    "benchmark.pantheon_plus_magnitude_covariance": {"pantheon"},
     # The 77 light curves use released SH0ES Cepheid moduli. Some calibrator
     # CIDs enter the relative Pantheon+ zHD cut. None enter Dovekie.
     f"{PANTHEON}.pantheon_calibrators_77": {"pantheon", "r22"},
     f"{PANTHEON}.pantheon_plus_sn": set(),
     f"{SHOES}.shoes_2022_joint_fit": {"r22", "pantheon"},
-    f"{SHOES}.riess18_mw_spatial_scan_inputs": {"r22"},
+    f"{SHOES}.riess18_mw_spatial_scan_inputs": {"r22", "shoes_r19"},
     f"{SHOES}.r22_anand_common_events": {"r22"},
     f"{SHOES}.sn2013aa_event": {"r22"},
     f"{SHOES}.sn2017cbv_event": {"r22"},
     "std.astronomy.ladder.parallax.ngc4258_maser": {"r22"},
-    "std.astronomy.ladder.parallax.lmc_deb": {"r22"},
+    # Riess 2019 and 2022 use the same Pietrzyński et al. LMC DEB anchor.
+    "std.astronomy.ladder.parallax.lmc_deb": {"r22", "shoes_r19"},
     "std.astronomy.ladder.mw_parallax.riess21_mw_inputs": {"r22"},
     "benchmark.sn2011fe_event": {"r22"},
     "benchmark.sn2012fr_event": {"r22"},
@@ -73,13 +99,24 @@ IDENTITIES = {
     f"{DOVEKIE}.dovekie_shape_sample": {"dovekie"},
     "benchmark.sn2001ah_event": {"r22", "dovekie"},
     "benchmark.des_cid1248677": {"pantheon", "dovekie"},
+    # Both events are in the original Pantheon distance release.
+    "benchmark.sn1999dq_event": {"r22", "pantheon_2017"},
+    "benchmark.sn2006ob_event": {"pantheon", "dovekie", "pantheon_2017"},
     # V00 flow uses Pantheon+ and shares CIDs with the Dovekie legacy sample.
     "std.astronomy.ladder.h0dn.h0dn_v00_h0_mb": {"h0dn", "r22", "pantheon", "dovekie"},
+    "std.astronomy.ladder.h0dn.h0dn_shared_sample": {"h0dn"},
+    "std.astronomy.ladder.h0dn.h0dn_ngc4993_sbf_flow": {"h0dn"},
+    "benchmark.h0dn_hubble_flow_masers": {"h0dn"},
+    "benchmark.carrick2015_ngc4993_flow": {"h0dn"},
     f"{SAME_HOST}.r22_ceph_host_overlap": {"r22"},
+    f"{SAME_HOST}.f25_trgb_overlap": {"f25_trgb"},
     COOKE: {"cooke"},
     "benchmark.hebcd_sbs0940_544_2": {"aver"},
     "std.cosmology.chronometers.cc15_sample": {"moresco"},
     "std.cosmology.age.valcin_clusters": {"valcin"},
+    "std.cosmology.lss.growth.desi_growth_sample": {"desi"},
+    "benchmark.des_y3_shear_correlations": {"des_y3_shear"},
+    "std.cosmology.lss.lensing.des_y6_s8": {"des_y6_3x2pt"},
 }
 
 # For an outside-fit conclusion we require a reviewed observation, in addition
@@ -96,6 +133,11 @@ REVIEWED = {
     f"{PRIMORDIAL}.aver_2021_yp",
     "std.cosmology.chronometers.moresco_2020_cc15",
     "std.cosmology.age.valcin_2026_gc_age",
+    "std.astronomy.ladder.h0dn.h0dn_v00_h0_mb",
+    f"{SAME_HOST}.cchp_r24_ceph_minus_trgb",
+    "std.cosmology.lss.growth.desi_dr1_lrg2_fsigma8",
+    "std.cosmology.lss.lensing.des_y6_s8",
+    "std.cosmology.propagation.artola_2026_duality_tilt",
 }
 
 

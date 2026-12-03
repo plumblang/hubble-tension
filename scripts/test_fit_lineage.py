@@ -1,6 +1,8 @@
+import json
 import unittest
+from pathlib import Path
 
-from fit_lineage import classify, point_fit
+from fit_lineage import FITS, REVIEWED, classify, dataset_families, point_fit, qualified
 
 
 def observation(module, name, tags=(), origins=(), releases=None, objects=None):
@@ -106,6 +108,58 @@ class FitLineageTest(unittest.TestCase):
         self.assertEqual(classify({"scope::global_joint": conflict(self.mb, self.sn)}, "contradicted", "desi_cpl", self.control), [])
         self.assertEqual(classify({"scope::dh": conflict(self.dh)}, "uncovered", "poulin", self.control), [])
 
+    def test_published_fit_inventories(self):
+        expected = {
+            "jhaveri": {"planck", "act", "spt", "desi"},
+            "poulin": {"planck", "act", "desi", "pantheon", "r22"},
+            "act_neff": {"planck", "act", "desi"},
+            "act_me": {"planck", "act", "desi"},
+            "desi_cpl": {"planck", "act", "desi", "pantheon"},
+            "popovic": {"planck", "act", "spt", "desi", "dovekie"},
+            "cold_nede": {"planck", "pantheon_2017", "6df_bao", "sdss_mgs_bao", "boss_dr12_bao_rsd",
+                          "aver", "shoes_r19"},
+            "sign_switching_vacuum": {"planck", "act", "spt", "desi", "pantheon"},
+            "cepheid_crowding": {"r22", "riess24_jwst_ceph"},
+            "sn_host_mass_step": {"h0dn", "pantheon", "r22", "f25_trgb"},
+        }
+        self.assertEqual({key: families for key, (_, families) in FITS.items()}, expected)
+
+    def test_ranked_conflicts_distinguish_shared_inputs_and_comparators(self):
+        helium = observation("std.cosmology.bbn.primordial", "aver_2021_yp",
+                             tags=["benchmark.hebcd_sbs0940_544_2"])
+        sn = observation(self.pantheon, "pantheon_plus_disjoint_sn", tags=["benchmark.sn2006ob_event"])
+        h0dn = observation("std.astronomy.ladder.h0dn", "h0dn_v00_h0_mb",
+                           tags=["benchmark.h0dn_hubble_flow_masers"])
+        for fit, obs, expected in (
+            ("cold_nede", helium, ["aver"]),
+            ("cold_nede", self.dh, []),
+            ("cold_nede", sn, ["pantheon_2017"]),
+            ("cold_nede", self.mb, ["shoes_r19"]),
+            ("sign_switching_vacuum", sn, ["pantheon"]),
+            ("sn_host_mass_step", h0dn, ["h0dn", "pantheon", "r22"]),
+            ("sn_host_mass_step", self.early, []),
+            (None, self.mb, []),
+        ):
+            with self.subTest(fit=fit, observation=obs["name"]):
+                result, = classify({"scope::one": conflict(obs)}, "contradicted", fit, self.control)
+                self.assertEqual(result["shared_families"], expected)
+                relation = "shares_fit_inputs" if expected else "outside_fit"
+                self.assertEqual(result["fit_relation"], relation if fit else "no_published_point")
+
+    def test_reviewed_observations_covered_in_current_receipts(self):
+        root = Path(__file__).resolve().parents[1]
+        seen = set()
+        for section in ("baseline", "analyses", "research"):
+            for path in (root / section).rglob("receipt.json"):
+                findings = json.loads(path.read_text())["body"]["findings"]
+                for finding in findings.values():
+                    for obs in finding.get("observed", ()):
+                        if obs["symbol"] in REVIEWED:
+                            self.assertTrue(dataset_families(obs), (path, obs))
+                            self.assertTrue(qualified(obs), (path, obs))
+                            seen.add(obs["symbol"])
+        self.assertEqual(seen, REVIEWED)
+
     def test_publication_matches_case(self):
         self.assertEqual(point_fit("late_w0wa", "dovekie_at_claim"), "desi_cpl")
         self.assertEqual(point_fit("late_w0wa", "primary_dovekie_witness"), "popovic")
@@ -119,6 +173,13 @@ class FitLineageTest(unittest.TestCase):
         self.assertIsNone(point_fit("screened_fifth_force", "primary_witness"))
         self.assertIsNone(point_fit("baseline", "primary_witness"))
         self.assertIsNone(point_fit("late_w0wa", "unregistered_at_claim"))
+        self.assertEqual(point_fit("cold_nede", "primary_witness"), "cold_nede")
+        self.assertEqual(point_fit("cold_nede", "bbn_at_claim"), "cold_nede")
+        self.assertEqual(point_fit("cold_nede", "parthenope_at_claim"), "cold_nede")
+        self.assertEqual(point_fit("sign_switching_vacuum", "dovekie_at_claim"), "sign_switching_vacuum")
+        self.assertEqual(point_fit("sn_host_mass_step", "h0dn_at_claim"), "sn_host_mass_step")
+        self.assertIsNone(point_fit("cepheid_crowding", "primary_witness"))
+        self.assertIsNone(point_fit("cepheid_crowding", "fixed_pantheon_template"))
 
 
 if __name__ == "__main__":
