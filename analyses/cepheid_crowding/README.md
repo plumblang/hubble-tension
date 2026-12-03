@@ -28,7 +28,7 @@ V_\beta=(A_\beta^\mathsf{T}A_\beta)^{-1},
 C_{\mu\mu}(\beta)=(V_\beta)_{0:37,0:37}.
 $$
 
-Indices are zero-based and the slice covers all 37 hosts in FITS order. The reference checks QR against a column-scaled SVD. It bounds the variance across the whole slope interval by enclosing the design perturbation relative to the QR factor at each grid point. It also checks via a displacement bound that the fitted host centers keep the same ordering relative to the fitted pivot throughout the interval. The variance interval evaluates to $[8.27395,8.97862]\times10^{-4}\ {\rm mag}^2$ with outward-rounded decimal endpoints. This is a floating-point evaluation of the analytic envelope, conditional on the released row likelihood and fixed ramp law. [Reference calculation](reference.py)
+Indices are zero-based and the slice covers all 37 hosts in FITS order. The reference checks QR against a column-scaled SVD. It bounds the variance across the whole slope interval by enclosing the design perturbation relative to the QR factor at each grid point. It also checks via a first-order displacement estimate that the fitted host centers keep the same ordering relative to the fitted pivot throughout the interval. The variance interval evaluates to $[8.27395,8.97862]\times10^{-4}\ {\rm mag}^2$ with outward-rounded decimal endpoints. This is a floating-point evaluation of the analytic envelope, conditional on the released row likelihood and fixed ramp law. [Reference calculation](reference.py)
 
 | $\beta$ (mag/mag) | $\operatorname{Var}(M_B)$ (mag²) | Range of host variances (mag²) | Range of host–anchor covariances (mag²) |
 |---:|---:|---:|---:|
