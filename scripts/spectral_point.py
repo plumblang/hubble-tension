@@ -3,7 +3,7 @@
 # requires-python = ">=3.12,<3.14"
 # dependencies = ["camb==1.6.5", "cobaya==3.6.2", "sacc==2.4", "PyYAML==6.0.4", "numpy==2.5.5", "scipy==1.18.1", "astropy==8.0.3"]
 # ///
-"""Evaluate released CMB likelihoods at a published flagship point. See research/09-spectral-points.md."""
+"""Score a published flagship point against the fixed flat ΛCDM control on matching releases."""
 
 import argparse
 import hashlib
@@ -203,10 +203,28 @@ def class_spectra(cache, work, name, point, z):
     return {k: np.pad(v, (2, 0)) for k, v in zip(("tt", "te", "ee"), (tt, te, ee))}, rd, dm, dh
 
 
+def baseline_inputs():
+    witness = read_json(ROOT / "baseline/witness.json")
+    # Complete the fixed background with the released ACT P-ACT spectrum
+    # coordinates. These are fixed controls, independent of each candidate.
+    return {
+        "H0": 100 * Decimal(witness["little_h"]),
+        "ombh2": witness["b"],
+        "omch2": Decimal(witness["bc"]) - Decimal(witness["b"]),
+        "nnu": "3.046",
+        "YHe": None,  # CAMB BBN consistency at the control densities.
+        "As": np.exp(3.050789144) * 1e-10,
+        "ns": "0.9700695084",
+        "tau": "0.05719987087",
+    }
+
+
 def camb_spectra(point, z):
     params = camb.CAMBparams()
     params.set_cosmology(
-        **{k: float(point[k]) for k in ("H0", "ombh2", "omch2", "nnu", "tau", "YHe")}, mnu=0.06
+        **{k: float(point[k]) for k in ("H0", "ombh2", "omch2", "nnu", "tau")},
+        YHe=None if point["YHe"] is None else float(point["YHe"]),
+        mnu=0.06,
     )
     params.InitPower.set_params(As=float(point["As"]), ns=float(point["ns"]))
     params.set_for_lmax(9000, lens_potential_accuracy=8, lens_margin=2050)
@@ -224,7 +242,7 @@ def camb_spectra(point, z):
     )
 
 
-def cmb_scores(cache, work, cl, a_cal, p_cal):
+def cmb_likelihoods(cache, work):
     # Only the release's single likelihood source module is needed. It reads the
     # production FITS separately; the test SACC file in the Git repository differs.
     code = release(
@@ -251,17 +269,34 @@ def cmb_scores(cache, work, cl, a_cal, p_cal):
             bundle.extractall(folder)
             (folder / "version.dat").write_text("v1\n")
     kw = {"packages_path": str(work)}
-    act = module.ACTDR6CMBonly({}, **kw)
-    plik = TTTEEE_lite_native({}, **kw)
+    return module.ACTDR6CMBonly({}, **kw), TTTEEE_lite_native({}, **kw), TT({}, **kw), EE({}, **kw)
+
+
+def cmb_scores(likelihoods, cl, a_cal, p_cal):
+    act, plik, commander, simall = likelihoods
     return {
         "ACT DR6 CMB-only TT TE EE": act.chi_square(cl, a_cal, p_cal),
         "Planck Plik-lite TT TE EE": plik.get_chi_squared(0, cl["tt"], cl["te"], cl["ee"], a_cal),
-        "Planck Commander TT": -2 * TT({}, **kw).log_likelihood(cl["tt"], a_cal),
-        "Planck SimAll EE": -2 * EE({}, **kw).log_likelihood(cl["ee"], a_cal),
+        "Planck Commander TT": -2 * commander.log_likelihood(cl["tt"], a_cal),
+        "Planck SimAll EE": -2 * simall.log_likelihood(cl["ee"], a_cal),
     }
 
 
-def run(cache, name):
+def print_scores(name, rd, rd_ref, a_cal, p_cal, scores, reference):
+    print(name, "backend-evaluated point; r_drag [Mpc]", rd, "A_cal", a_cal, "P_act", p_cal)
+    print("flat LCDM control; r_drag [Mpc]", rd_ref)
+    print(f"{'Likelihood':40} {'point':>13} {'control':>13} {'point - control':>16}")
+    # Match likelihoods and calibrations before subtraction. ACT and
+    # full-range Plik share sky and multipoles.
+    for survey, score in scores.items():
+        control = reference[survey]
+        if not np.all(np.isfinite([score, control])):
+            raise ValueError(f"non-finite score for {survey}")
+        print(f"{survey:40} {score:13.7f} {control:13.7f} {score - control:16.7f}")
+    sys.stdout.flush()
+
+
+def run(cache, names):
     cache.mkdir(parents=True, exist_ok=True)
     for host, path, pin in FILES:
         if path.startswith(BAO):
@@ -269,35 +304,47 @@ def run(cache, name):
     z, obs, role = np.loadtxt(cache / "desi_gaussian_bao_ALL_GCcomb_mean.txt", dtype=str, unpack=True)
     z, obs = z.astype(float), obs.astype(float)
     cov = np.loadtxt(cache / "desi_gaussian_bao_ALL_GCcomb_cov.txt")
-    point, a_cal, p_cal = model_inputs(cache, name)
-    with tempfile.TemporaryDirectory(dir=cache) as directory:
-        work = Path(directory).resolve()
-        if name == "extra_radiation":
-            cl, rd, dm, dh = camb_spectra(point, z)
-        else:
-            cl, rd, dm, dh = class_spectra(cache, work, name, point, z)
-        scores = cmb_scores(cache, work, cl, a_cal, p_cal)
-    distances = {"DM_over_rs": dm, "DH_over_rs": dh, "DV_over_rs": np.cbrt(z * dm**2 * dh)}
-    distance = np.array([distances[r][i] for i, r in enumerate(role)])
 
-    def bao_chi2(ruler):
-        residual = distance / ruler - obs
+    def bao_chi2(dm, dh, ruler):
+        distances = {"DM_over_rs": dm, "DH_over_rs": dh, "DV_over_rs": np.cbrt(z * dm**2 * dh)}
+        residual = np.array([distances[r][i] for i, r in enumerate(role)]) / ruler - obs
         return residual @ np.linalg.solve(cov, residual)
 
-    scores["DESI DR2 conditional on BAO template"] = bao_chi2(rd)
-    if name == "early_dark_energy":
-        # Hold every distance and the DR2 reduction fixed; change only the ruler.
-        scores["DESI DR2 with 140.7353 Mpc fluid ruler"] = bao_chi2(140.73532346)
-    print(name, "backend-evaluated point; r_drag [Mpc]", rd, "A_cal", a_cal, "P_act", p_cal)
-    for survey, score in scores.items():
-        if not np.isfinite(score):
-            raise ValueError(f"non-finite score for {survey}")
-        print(f"{survey:40} {score:.7f}")
+    with tempfile.TemporaryDirectory(dir=cache) as directory:
+        work = Path(directory).resolve()
+        likelihoods = cmb_likelihoods(cache, work)
+        cl_ref, rd_ref, dm_ref, dh_ref = camb_spectra(baseline_inputs(), z)
+        bao_key = "DESI DR2 conditional on BAO template"
+        bao_ref = bao_chi2(dm_ref, dh_ref, rd_ref)
+        for name in names:
+            if name == "baseline":
+                reference = cmb_scores(likelihoods, cl_ref, 1.0, 1.0)
+                reference[bao_key] = bao_ref
+                print_scores(name, rd_ref, rd_ref, 1.0, 1.0, reference, reference)
+                continue
+            point, a_cal, p_cal = model_inputs(cache, name)
+            reference = cmb_scores(likelihoods, cl_ref, a_cal, p_cal)
+            reference[bao_key] = bao_ref
+            if name == "extra_radiation":
+                cl, rd, dm, dh = camb_spectra(point, z)
+            else:
+                case_dir = work / name
+                case_dir.mkdir()
+                cl, rd, dm, dh = class_spectra(cache, case_dir, name, point, z)
+            scores = cmb_scores(likelihoods, cl, a_cal, p_cal)
+            scores[bao_key] = bao_chi2(dm, dh, rd)
+            if name == "early_dark_energy":
+                # Hold every distance and the DR2 reduction fixed; change only the ruler.
+                fluid_key = "DESI DR2 with 140.7353 Mpc fluid ruler"
+                scores[fluid_key] = bao_chi2(dm, dh, 140.73532346)
+                reference[fluid_key] = bao_ref
+            print_scores(name, rd, rd_ref, a_cal, p_cal, scores, reference)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("analysis", choices=("early_dark_energy", *CHAINS))
+    cases = ("baseline", "early_dark_energy", *CHAINS)
+    parser.add_argument("analysis", choices=(*cases, "all"))
     parser.add_argument("download_cache", type=Path)
     args = parser.parse_args()
-    run(args.download_cache.resolve(), args.analysis)
+    run(args.download_cache.resolve(), cases if args.analysis == "all" else (args.analysis,))
