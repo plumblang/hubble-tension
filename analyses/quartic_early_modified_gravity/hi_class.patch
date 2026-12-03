@@ -1,0 +1,47 @@
+diff --git i/gravity_smg/gravity_models_smg.c w/gravity_smg/gravity_models_smg.c
+index 08dc877..7b10490 100644
+--- i/gravity_smg/gravity_models_smg.c
++++ w/gravity_smg/gravity_models_smg.c
+@@ -115,6 +115,19 @@ int gravity_models_gravity_properties_smg(
+      class_read_double("quintessence_w_safe_smg", pba->quintessence_w_safe_smg);
+    }
+
++  if (strcmp(string1,"quartic_emg") == 0) {
++    /* Same two field initial conditions as the monomial model. */
++    pba->gravity_model_smg = quintessence_monomial;
++    pba->field_evolution_smg = _TRUE_;
++    pba->is_quintessence_smg = _FALSE_;
++    flag2 = _TRUE_;
++    pba->parameters_size_smg = 5;
++    class_read_list_of_doubles("parameters_smg",pba->parameters_smg,pba->parameters_size_smg);
++    /* Flatness shoots the constant vacuum density in units of 3 H0^2. */
++    pba->tuning_index_smg = 4;
++    pba->tuning_dxdy_guess_smg = 1.;
++  }
++
+   if (strcmp(string1,"quintessence_monomial") == 0) {
+      pba->gravity_model_smg = quintessence_monomial;
+      pba->field_evolution_smg = _TRUE_;
+@@ -869,7 +882,21 @@ int gravity_models_get_Gs_smg(
+   double X = 0.5*pow(phi_prime/a,2);
+
+   /* Overwrite the Horneski functions and their partial derivatives depending on the model */
+-  if (pba->gravity_model_smg == quintessence_monomial) {
++  if (pba->gravity_model_smg == quintessence_monomial && pba->parameters_size_smg == 5) {
++    double xi = pba->parameters_smg[0];
++    double k = pba->parameters_smg[1];
++    double vacuum = 3. * pow(pba->H0, 2) * pba->parameters_smg[4];
++    pgf->G2 = X - k * pow(phi, 4) / 4. - vacuum;
++    pgf->G2_X = 1.;
++    pgf->G2_phi = -k * pow(phi, 3);
++    pgf->G2_phiphi = -3. * k * phi * phi;
++    pgf->DG4 = xi * phi * phi / 2.;
++    pgf->G4 = 0.5 + pgf->DG4;
++    pgf->G4_phi = xi * phi;
++    pgf->G4_phiphi = xi;
++  }
++
++  else if (pba->gravity_model_smg == quintessence_monomial) {
+
+     double N = pba->parameters_smg[0];
+     double V0 = pba->parameters_smg[1];
