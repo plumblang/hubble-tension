@@ -1,0 +1,139 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-38dd286621b8d58b0e4e81ff0e1893bfb961d7519bf4a28226fd807390062a94",
+    "timestamp_utc": "unix:1796323456",
+    "plumb_version": "0.0.1",
+    "target": "analyses/ide_h_rho_dm/candidate.plumb",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "76b41f66b1570f68018733e44a5320c205dc7db3cb3d38eaead6094cef6cb04f",
+    "ir_sha256": "d1e2e4e07e67081661349351a0d42fe5e12f7f1cd7ad2fe09f93ac3490a68899",
+    "body_sha256": "ecb0da4d11c5eb37344e5110a611aeaadcf06b4b12b556256441dab0d4936cad",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "secondary_statuses": [
+        "vacuous"
+      ],
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 6,
+        "numeric_literals": 82,
+        "candidate_assumptions": 2,
+        "dropped_assumptions": 0,
+        "price": 88
+      },
+      "exceeded_limits": [
+        "limit price <= 12",
+        "limit free_parameters <= 4"
+      ],
+      "unused_parameters": [
+        "M_B",
+        "b",
+        "cdm",
+        "delay",
+        "delta0",
+        "little_h"
+      ],
+      "unsatisfied_conditioning": [
+        "ontology.cold_dark_matter"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "d1e2e4e07e67081661349351a0d42fe5e12f7f1cd7ad2fe09f93ac3490a68899",
+    "scope_id": "std.cosmology.duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.duality::duality_tilt"
+    },
+    "findings": {
+      "std.cosmology.duality::duality_tilt": {
+        "obligation_id": "std.cosmology.duality::duality_tilt",
+        "observed": [
+          {
+            "name": "artola_2026_duality_tilt",
+            "symbol": "std.cosmology.propagation.artola_2026_duality_tilt",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "ontology.cold_dark_matter",
+          "detail": "`desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.interacting_cdm": {
+              "id": "ontology.cand.interacting_cdm",
+              "kind": "physical_ontology",
+              "statement": "Pan et al. Eqs. (4)–(7): vacuum energy exchanges energy with CDM at Q = -delta0 H rho_c; the effective vacuum density is signed.",
+              "introduced_by": "candidate ide_h_rho_dm"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.cand.ide_late_dust": {
+              "id": "regime.cand.ide_late_dust",
+              "kind": "regime_approximation",
+              "statement": "Late background drops radiation and treats the massive neutrino as nonrelativistic, including in the age integral.",
+              "introduced_by": "candidate ide_h_rho_dm"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_2026_duality_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_2026_duality_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_2026_duality_tilt.noise"
+        ],
+        "checker_id": "consistency_graph"
+      }
+    }
+  }
+}
