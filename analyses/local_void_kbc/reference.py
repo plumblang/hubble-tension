@@ -17,7 +17,7 @@ def main():
         return strength * (3 * sqrt(pi / 2) * erf(x / sqrt(2))
                            - x * (x*x + 3) * exp(-x*x / 2))
 
-    # Compare the Eq. (48) primitive with numerical integration of Eq. (47).
+    # Compare the Eq. (50) primitive with numerical integration of Eq. (49).
     for r in (40, 135, 300, 1000):
         x = r / radius
         step = x / 8192
@@ -28,7 +28,7 @@ def main():
     def newtonian(g):
         return g*g / (1 + g)
 
-    # Eq. (49) inverts the 'simple' MOND interpolation. Eq. (42) applies the
+    # Eq. (51) inverts the 'simple' MOND interpolation. Eq. (44) applies the
     # same boost to the internal component, using the total Newtonian norm.
     n_ext = newtonian(external)
     internal = 0.01  # numerical fixture in units of a0
