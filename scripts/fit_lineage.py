@@ -10,8 +10,9 @@ FITS = {
     "act_me": ("https://arxiv.org/html/2503.14454v2", {"planck", "act", "desi"}),
     "desi_cpl": ("https://arxiv.org/html/2503.14738v3", {"planck", "act", "desi", "pantheon"}),
     "popovic": ("https://arxiv.org/html/2511.07517v3", {"planck", "act", "spt", "desi", "dovekie"}),
-    # Table I with local H0: Planck 2018 spectra and lensing, Pantheon,
-    # 6dF/MGS BAO, BOSS DR12 BAO+RSD, Aver 2015 helium, Riess 2019 H0.
+    # Table I with local H0. TriggerCLASS c1fd794f, montepython_tree/input/
+    # runNEDE_base_wH0.param:2 enables He. Paper §IV.A uses the Gaussian
+    # Yp = 0.2449 ± 0.0040 from ref. [108] (arXiv:1503.08146).
     "cold_nede": (
         "https://arxiv.org/abs/2006.06686v3",
         {"planck", "pantheon_2017", "6df_bao", "sdss_mgs_bao", "boss_dr12_bao_rsd", "aver", "shoes_r19"},
@@ -21,8 +22,9 @@ FITS = {
     "sign_switching_vacuum": (
         "https://arxiv.org/abs/2607.13283v1", {"planck", "act", "spt", "desi", "pantheon"},
     ),
-    # Riess 2024 Tables 3–4: JWST and SH0ES HST Cepheids tied to NGC 4258.
-    # Their tested ramp is a benchmark constructed from the Hubble discrepancy.
+    # Riess 2024 Tables 3–4 record JWST and SH0ES HST Cepheids tied to NGC 4258.
+    # Reference only: point_fit omits the benchmark ramp tested against JWST
+    # because it has no published cosmological fit.
     "cepheid_crowding": ("https://arxiv.org/abs/2401.04773v1", {"r22", "riess24_jwst_ceph"}),
     # Roy Choudhury Table 1 magnitude-only row: H0DN V00, Hoyt-corrected
     # Pantheon+ flow magnitudes and the unchanged multi-indicator calibration.
@@ -68,7 +70,6 @@ COOKE = f"{PRIMORDIAL}.cooke_2018_dh"
 
 IDENTITIES = {
     "benchmark.planck_hfi_high_ell_sky": {"planck"},
-    "benchmark.planck_pr3_commander_tt_low_ell": {"planck"},
     "benchmark.planck_pr3_simall_ee_low_ell": {"planck"},
     "benchmark.planck_pr4_camspec_ttteee": {"planck"},
     "benchmark.planck_pr4_lensing": {"planck"},
