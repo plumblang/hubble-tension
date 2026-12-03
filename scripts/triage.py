@@ -144,7 +144,8 @@ def chi2(finding):
 
 
 def summarize(receipt, stored, name, scope, model):
-    findings = receipt["body"]["findings"]
+    body = receipt["body"]
+    findings = body["findings"]
     joint = findings.get(f"{scope}::global_joint")
     if joint is None and len(findings) == 1:
         joint = next(iter(findings.values()))
@@ -157,7 +158,7 @@ def summarize(receipt, stored, name, scope, model):
         for finding in findings.values()
         if (core := finding.get("measures", {}).get("conflict_core"))
     })
-    summary = receipt["body"]["audit_summary"]
+    summary = body["audit_summary"]
     accommodation = summary.get("accommodation", {})
     return {
         "case": name,
@@ -175,6 +176,9 @@ def summarize(receipt, stored, name, scope, model):
             if key.endswith(".chi2.hi")
         },
         "blocked_blocks": blocked,
+        "joint_excluded": [
+            key.rsplit("::", 1)[-1] for key in body.get("coverage", {}).get("joint_excluded", [])
+        ],
         "receipt": str((stored / "receipt.json").relative_to(ROOT)),
         "body_sha256": receipt["envelope"]["body_sha256"],
     }
@@ -271,6 +275,7 @@ def main():
 
 def write_index(report, check):
     md = ["# Hubble proposal audits", "", "Each scope can choose its own witness. Some companions reuse primary observations, so read their verdicts separately.", "",
+          "Joint excluded lists blocks omitted from the joint evaluation because of overlapping data or absorbed shared nuisances.", "",
           "For each certified conflict, the last column compares its observations with the primary control’s certified conflict subsets and the fitted paper data. Outside-fit means the identified observations were absent from that fit. Shared calibration and unregistered covariance can still couple distinct datasets.", ""]
     analyses = report["analyses"]
     groups = [
@@ -281,11 +286,12 @@ def write_index(report, check):
     for title, entries in groups:
         if not entries:
             continue
-        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Conflicting blocks | Conflict core | Conflict lineage |", "|---|---|---|---|---|---|---|---|"])
+        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Joint excluded | Conflicting blocks | Conflict core | Conflict lineage |", "|---|---|---|---|---|---|---|---|---|"])
         for idea, rows in entries.items():
             for row in rows:
                 core = ", ".join(row["cores"]) or ("baseline: " + ", ".join(row["baseline_core"]) if row["baseline_core"] else "—")
                 blocked = ", ".join(row["blocked_blocks"]) or "—"
+                joint_excluded = ", ".join(row["joint_excluded"]) or "—"
                 conflicts = ", ".join(row["conflicting_blocks"]) or "—"
                 labels = []
                 for conflict in row["conflict_lineage"]:
@@ -294,7 +300,7 @@ def write_index(report, check):
                         label += ", " + conflict["fit_relation"].replace("_", " ")
                     labels.append(label)
                 lineage = " / ".join(labels) or ("unlocalized" if row["status"] == "contradicted" else "—")
-                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['chi2']} | {blocked} | {conflicts} | {core} | {lineage} |")
+                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['chi2']} | {blocked} | {joint_excluded} | {conflicts} | {core} | {lineage} |")
         md.append("")
     for name, content in [("triage_report.json", json.dumps(report, indent=2) + "\n"), ("triage_report.md", "\n".join(md))]:
         path = ROOT / name
