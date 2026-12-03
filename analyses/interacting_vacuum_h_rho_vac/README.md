@@ -65,7 +65,7 @@ Plumb certifies the same two-observation core at all four fixed backgrounds. Enf
 | [Fluid A](receipts/fluid_uncalibrated/report.md) | 303.55106 |
 | [Fluid A+B, reconstructed](receipts/fluid_calibrated/report.md) | 174.03867 |
 
-The model preserves photon reciprocity and stellar physics. The same-host correction is zero and its paired-host χ² is at most 5.05972 against 18. The Artola reduction conditions on flat ΛCDM, and H0DN conditions on the frozen flow cosmography. Dovekie profiles a common additive offset in [−1, 1] mag. Its shape χ² is 24.631988 in the box and 24.532073 at the benchmark, below 27 in both cases. Its DESI BAO and R22 magnitude marginal remain blocked. [Receipt index](../../triage_report.md)
+The model preserves photon reciprocity and stellar physics. The same-host correction is zero and its paired-host χ² is at most 5.05971 against 18. The Artola reduction conditions on flat ΛCDM, and H0DN conditions on the frozen flow cosmography. Dovekie profiles a common additive offset in [−1, 1] mag. Its shape χ² is 24.631988 in the box and 24.532073 at the benchmark, below 27 in both cases. Its DESI BAO and R22 magnitude marginal remain blocked. [Receipt index](../../triage_report.md)
 
 | Companion scope | Box | Figure 6 benchmark |
 |---|---|---|
