@@ -1,0 +1,288 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-4b38a57bbbf0a060e590a0581a78ae3495b49f852268a6f79636f1e830661600",
+    "timestamp_utc": "unix:1796325479",
+    "plumb_version": "0.0.1",
+    "target": "analyses/timescape/candidate.plumb",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "370742b4fbbf425c4135b8b12b0b7e21d3145824e8658e612ef7498b03af7b15",
+    "ir_sha256": "ecbfc6abb104977f268f4028f772128f5487423105654e4d971f84faef2e886f",
+    "body_sha256": "3ebfd79ddc955ac5c02a564d27f3f94e9de685b776b83ad8a3b45c83a766a837",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "secondary_statuses": [
+        "vacuous"
+      ],
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 3,
+        "numeric_literals": 23,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 11,
+        "price": 37
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unused_parameters": [
+        "H_bare",
+        "M_B",
+        "delay"
+      ],
+      "unsatisfied_conditioning": [
+        "ontology.cold_dark_matter",
+        "regime.early_cmb_compression",
+        "stat.h0dn_gls"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "ecbfc6abb104977f268f4028f772128f5487423105654e4d971f84faef2e886f",
+    "scope_id": "std.cosmology.expansion.h0dn",
+    "coverage": {
+      "total_obligations": 3,
+      "uncovered": 3,
+      "counts": {
+        "blocked": 3
+      },
+      "first_blocked": "std.cosmology.expansion.h0dn::bao_desi_dr2"
+    },
+    "findings": {
+      "std.cosmology.expansion.h0dn::bao_desi_dr2": {
+        "obligation_id": "std.cosmology.expansion.h0dn::bao_desi_dr2",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "ontology.cold_dark_matter",
+          "detail": "`desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.timescape_tracker": {
+              "id": "ontology.cand.timescape_tracker",
+              "kind": "physical_ontology",
+              "statement": "Two-scale Buchert dust tracker with wall dressing, metric photon propagation and unmodified local stellar physics.",
+              "introduced_by": "candidate timescape_calibration"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.desi_dr2_bao": "ontology.cold_dark_matter,regime.template_near_fiducial"
+        }
+      },
+      "std.cosmology.expansion.h0dn::early_cmb": {
+        "obligation_id": "std.cosmology.expansion.h0dn::early_cmb",
+        "observed": [
+          {
+            "name": "planck_pr4_camspec_compressed",
+            "symbol": "std.cosmology.cmb.early_lcdm.planck_pr4_camspec_compressed",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.planck_hfi_high_ell_sky",
+                "benchmark.planck_pr3_simall_ee_low_ell",
+                "benchmark.planck_pr4_camspec_ttteee",
+                "benchmark.planck_pr4_lensing"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.early_cmb_compression",
+          "detail": "`planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.timescape_tracker": {
+              "id": "ontology.cand.timescape_tracker",
+              "kind": "physical_ontology",
+              "statement": "Two-scale Buchert dust tracker with wall dressing, metric photon propagation and unmodified local stellar physics.",
+              "introduced_by": "candidate timescape_calibration"
+            },
+            "ontology.standard_bbn_recombination": {
+              "id": "ontology.standard_bbn_recombination",
+              "kind": "physical_ontology",
+              "statement": "Standard nucleosynthesis and hydrogen–helium recombination",
+              "introduced_by": "planck_pr4_camspec_compressed"
+            },
+            "regime.early_cmb_compression": {
+              "id": "regime.early_cmb_compression",
+              "kind": "regime_approximation",
+              "statement": "Standard early physics with late effects marginalized",
+              "introduced_by": "planck_pr4_camspec_compressed"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "planck_pr4_camspec_compressed"
+            }
+          }
+        },
+        "active_biases": [
+          "planck_pr4_camspec_compressed.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.planck_pr4_camspec_compressed": "ontology.standard_bbn_recombination,regime.early_cmb_compression"
+        }
+      },
+      "std.cosmology.expansion.h0dn::h0dn_local": {
+        "obligation_id": "std.cosmology.expansion.h0dn::h0dn_local",
+        "observed": [
+          {
+            "name": "h0dn_v00_h0_mb",
+            "symbol": "std.astronomy.ladder.h0dn.h0dn_v00_h0_mb",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.h0dn.h0dn_ngc4993_sbf_flow",
+                "std.astronomy.ladder.h0dn.h0dn_shared_sample",
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
+                "std.astronomy.ladder.parallax.lmc_deb",
+                "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.ladder.same_host.f25_trgb_overlap",
+                "std.astronomy.ladder.same_host.r22_ceph_host_overlap"
+              ],
+              "tags": [
+                "benchmark.carrick2015_ngc4993_flow",
+                "benchmark.h0dn_hubble_flow_masers",
+                "benchmark.pantheon_plus_magnitude_covariance",
+                "benchmark.sn2001ah_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "stat.h0dn_gls",
+          "detail": "`h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "ontology.cand.timescape_tracker": {
+              "id": "ontology.cand.timescape_tracker",
+              "kind": "physical_ontology",
+              "statement": "Two-scale Buchert dust tracker with wall dressing, metric photon propagation and unmodified local stellar physics.",
+              "introduced_by": "candidate timescape_calibration"
+            },
+            "regime.h0dn_flow_cosmography": {
+              "id": "regime.h0dn_flow_cosmography",
+              "kind": "regime_approximation",
+              "statement": "Use the released low-redshift flow reduction at q0=-0.55 and j0=1.",
+              "introduced_by": "h0dn_v00_h0_mb"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "lmc_deb_sys"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "lmc_deb"
+            },
+            "stat.h0dn_gls": {
+              "id": "stat.h0dn_gls",
+              "kind": "statistical_model",
+              "statement": "Distance network covariance weighted magnitude fit",
+              "introduced_by": "h0dn_v00_h0_mb"
+            },
+            "stat.h0dn_range_projection": {
+              "id": "stat.h0dn_range_projection",
+              "kind": "statistical_model",
+              "statement": "Project 255 rows onto 183 coordinates using the integer basis orthogonal to 72 host-anchor rectangles. This treats the rounded covariance as numerically rank 183 and discards the rectangle contrasts.",
+              "introduced_by": "h0dn_v00_h0_mb"
+            }
+          }
+        },
+        "active_biases": [
+          "h0dn_v00_h0_mb.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.h0dn_v00_h0_mb": "regime.h0dn_flow_cosmography,stat.h0dn_gls,stat.h0dn_range_projection"
+        }
+      }
+    }
+  }
+}

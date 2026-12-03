@@ -1,0 +1,182 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-f21dc5679700703051033525340d3eafdf7839f897aa9ae9fd6c83f1e19fa956",
+    "timestamp_utc": "unix:1796325446",
+    "plumb_version": "0.0.1",
+    "target": "analyses/timescape/candidate.plumb",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "2b751c450bd79f1071ce8e5c6394aa1367f39f9b5771ca29464a7c33b8bacbf7",
+    "ir_sha256": "dab68a53346c167af6485c61eaa1f26c5f443359df029aa7315a07acbee7e3ff",
+    "body_sha256": "d06adff880f6ba80a0379b732da140e13c25ba433c311f565e2710da6aa19474",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "secondary_statuses": [
+        "vacuous"
+      ],
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 3,
+        "numeric_literals": 23,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 3,
+        "price": 29
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unused_parameters": [
+        "H_bare",
+        "M_B",
+        "delay"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.s8_reduction",
+        "regime.velocity_index"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "dab68a53346c167af6485c61eaa1f26c5f443359df029aa7315a07acbee7e3ff",
+    "scope_id": "std.cosmology.growth",
+    "coverage": {
+      "total_obligations": 2,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 2
+      },
+      "first_blocked": "std.cosmology.growth::growth_desi"
+    },
+    "findings": {
+      "std.cosmology.growth::growth_desi": {
+        "obligation_id": "std.cosmology.growth::growth_desi",
+        "observed": [
+          {
+            "name": "desi_dr1_lrg2_fsigma8",
+            "symbol": "std.cosmology.lss.growth.desi_dr1_lrg2_fsigma8",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.growth.desi_growth_sample"
+              ],
+              "tags": [
+                "benchmark.desi_dr1_catalog"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.velocity_index",
+          "detail": "`desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.timescape_tracker": {
+              "id": "ontology.cand.timescape_tracker",
+              "kind": "physical_ontology",
+              "statement": "Two-scale Buchert dust tracker with wall dressing, metric photon propagation and unmodified local stellar physics.",
+              "introduced_by": "candidate timescape_calibration"
+            },
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr1_lrg2_fsigma8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.desi_dr1_lrg2_fsigma8": "regime.shapefit_response,regime.velocity_index"
+        }
+      },
+      "std.cosmology.growth::shear_s8": {
+        "obligation_id": "std.cosmology.growth::shear_s8",
+        "observed": [
+          {
+            "name": "des_y6_s8",
+            "symbol": "std.cosmology.lss.lensing.des_y6_s8",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.des_y3_shear_correlations"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.s8_reduction",
+          "detail": "`des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.timescape_tracker": {
+              "id": "ontology.cand.timescape_tracker",
+              "kind": "physical_ontology",
+              "statement": "Two-scale Buchert dust tracker with wall dressing, metric photon propagation and unmodified local stellar physics.",
+              "introduced_by": "candidate timescape_calibration"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y6_s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_y6_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.des_y6_s8": "regime.s8_reduction"
+        }
+      }
+    }
+  }
+}
