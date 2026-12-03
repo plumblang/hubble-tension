@@ -1,0 +1,181 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-e7fa5e40ff0132f62bd522436754c3fed705c9a2e5c9061681baea8e49ccecd5",
+    "timestamp_utc": "unix:1796323468",
+    "plumb_version": "0.0.1",
+    "target": "analyses/pmf_phenomenological_clumping/candidate.plumb",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "674d6040e23c2b289d269dec4289f89d4cfd3118759a11f92f07f8bdb50f5487",
+    "ir_sha256": "9fad88743fbbd09aaa836ca82f149372e005de6dd27790fb81e946b222684efb",
+    "body_sha256": "e7e3b16b12611339f914cadf7d5d655fbebee46c076f828a624aef222a5a2744",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "secondary_statuses": [
+        "vacuous"
+      ],
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 2,
+        "numeric_literals": 15,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 3,
+        "price": 20
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unused_parameters": [
+        "M_B",
+        "delay"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.s8_reduction",
+        "regime.velocity_index"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "9fad88743fbbd09aaa836ca82f149372e005de6dd27790fb81e946b222684efb",
+    "scope_id": "std.cosmology.growth",
+    "coverage": {
+      "total_obligations": 2,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 2
+      },
+      "first_blocked": "std.cosmology.growth::growth_desi"
+    },
+    "findings": {
+      "std.cosmology.growth::growth_desi": {
+        "obligation_id": "std.cosmology.growth::growth_desi",
+        "observed": [
+          {
+            "name": "desi_dr1_lrg2_fsigma8",
+            "symbol": "std.cosmology.lss.growth.desi_dr1_lrg2_fsigma8",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.growth.desi_growth_sample"
+              ],
+              "tags": [
+                "benchmark.desi_dr1_catalog"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.velocity_index",
+          "detail": "`desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.three_zone_clumping": {
+              "id": "ontology.cand.three_zone_clumping",
+              "kind": "physical_ontology",
+              "statement": "Jedamzik–Pogosian M1: post-BBN three-zone density PDF enters recombination, with no magnetic stress in the homogeneous expansion.",
+              "introduced_by": "candidate pmf_phenomenological_clumping"
+            },
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr1_lrg2_fsigma8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.desi_dr1_lrg2_fsigma8": "regime.shapefit_response,regime.velocity_index"
+        }
+      },
+      "std.cosmology.growth::shear_s8": {
+        "obligation_id": "std.cosmology.growth::shear_s8",
+        "observed": [
+          {
+            "name": "des_y6_s8",
+            "symbol": "std.cosmology.lss.lensing.des_y6_s8",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.des_y3_shear_correlations"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.s8_reduction",
+          "detail": "`des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.three_zone_clumping": {
+              "id": "ontology.cand.three_zone_clumping",
+              "kind": "physical_ontology",
+              "statement": "Jedamzik–Pogosian M1: post-BBN three-zone density PDF enters recombination, with no magnetic stress in the homogeneous expansion.",
+              "introduced_by": "candidate pmf_phenomenological_clumping"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y6_s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_y6_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.des_y6_s8": "regime.s8_reduction"
+        }
+      }
+    }
+  }
+}
