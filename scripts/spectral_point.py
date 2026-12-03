@@ -3,7 +3,7 @@
 # requires-python = ">=3.12,<3.14"
 # dependencies = ["camb==1.6.5", "cobaya==3.6.2", "sacc==2.4", "PyYAML==6.0.4", "numpy==2.5.5", "scipy==1.18.1", "astropy==8.0.3"]
 # ///
-"""Score a published flagship point against the fixed flat ΛCDM control on matching releases."""
+"""Score published flagship points against solver-matched flat ΛCDM controls."""
 
 import argparse
 import hashlib
@@ -58,6 +58,10 @@ CHAINS = {
         "b7fc7ecbf10172cfb6fcae699fa1e93f1c17cf0b8de8be5c39430411919eaca8",
     ),
 }
+LCDM_CHAIN = (
+    "lcdm/p-actlite_lcdm_camb",
+    "4cc5291f9e179511b08a7a086dfc0c91c2b3b627c99e2b81b5cbb2a482976fbc",
+)
 CLASS_SOURCES = {
     "early_dark_energy": (
         "mwt5345/class_ede",
@@ -80,6 +84,16 @@ def digest(path):
 def release(cache, host, path, sha):
     fetch(cache, host, path, sha)
     return cache / Path(path).name
+
+
+def chain_minimum(cache, chain, sha):
+    archive = release(cache, ACT, f"chains/{chain}.tar.gz", sha)
+    prefix = Path(chain).name
+    with tarfile.open(archive) as tar:
+        body = tar.extractfile(f"{prefix}/{prefix}.minimum").read().decode()
+        config = yaml.safe_load(tar.extractfile(f"{prefix}/{prefix}.input.yaml"))
+    best = {key: value for value, key in re.findall(r"^\s*\d+\s+(\S+)\s+(\S+)", body, re.MULTILINE)}
+    return best, config
 
 
 def model_inputs(cache, name):
@@ -121,13 +135,7 @@ def model_inputs(cache, name):
         }
         a_cal, p_cal = 1.0, 1.0
     else:
-        chain, sha = CHAINS[name]
-        archive = release(cache, ACT, f"chains/{chain}.tar.gz", sha)
-        prefix = Path(chain).name
-        with tarfile.open(archive) as tar:
-            body = tar.extractfile(f"{prefix}/{prefix}.minimum").read().decode()
-            config = yaml.safe_load(tar.extractfile(f"{prefix}/{prefix}.input.yaml"))
-        best = {key: value for value, key in re.findall(r"^\s*\d+\s+(\S+)\s+(\S+)", body, re.MULTILINE)}
+        best, config = chain_minimum(cache, *CHAINS[name])
         coords = {"little_h": Decimal(best["H0"]) / 100}
         a_cal = float(best["A_planck"])
         if name == "varying_electron_mass":
@@ -147,7 +155,7 @@ def model_inputs(cache, name):
     return point, a_cal, p_cal
 
 
-def class_spectra(cache, work, name, point, z):
+def build_class(cache, work, name):
     repo, commit, sha = CLASS_SOURCES[name]
     archive = release(cache, "https://codeload.github.com/", f"{repo}/tar.gz/{commit}", sha)
     with tarfile.open(archive) as tar:
@@ -162,6 +170,11 @@ def class_spectra(cache, work, name, point, z):
         env={**os.environ, "TMPDIR": str(work)},
     )
     print("solver", repo, commit, "binary_sha256", digest(binary))
+    return binary
+
+
+def class_spectra(binary, work, point, z):
+    work.mkdir()
     settings = {
         "N_ncdm": 1,
         "m_ncdm": 0.06,
@@ -203,27 +216,40 @@ def class_spectra(cache, work, name, point, z):
     return {k: np.pad(v, (2, 0)) for k, v in zip(("tt", "te", "ee"), (tt, te, ee))}, rd, dm, dh
 
 
-def baseline_inputs():
-    witness = read_json(ROOT / "baseline/witness.json")
-    # Complete the fixed background with the released ACT P-ACT spectrum
-    # coordinates. These are fixed controls, independent of each candidate.
-    return {
-        "H0": 100 * Decimal(witness["little_h"]),
-        "ombh2": witness["b"],
-        "omch2": Decimal(witness["bc"]) - Decimal(witness["b"]),
-        "nnu": "3.046",
-        "YHe": None,  # CAMB BBN consistency at the control densities.
-        "As": np.exp(3.050789144) * 1e-10,
-        "ns": "0.9700695084",
-        "tau": "0.05719987087",
+def lcdm_inputs(cache):
+    best, _ = chain_minimum(cache, *LCDM_CHAIN)
+    # ACT DR6 extended-model analysis §III fixes this value for ΛCDM.
+    return {**best, "nnu": "3.044"}
+
+
+def class_control(name, point, lcdm):
+    control = {
+        **point,
+        "h": Decimal(lcdm["H0"]) / 100,
+        "omega_b": lcdm["ombh2"],
+        "omega_cdm": lcdm["omch2"],
+        "n_s": lcdm["ns"],
+        "tau_reio": lcdm["tau"],
+        "A_s": lcdm["As"],
     }
+    if name == "early_dark_energy":
+        # Switch off the scalar shooting and close the flat background with Λ.
+        for key in (
+            "fEDE", "log10z_c", "thetai_scf", "Omega_Lambda", "attractor_ic_scf",
+            "scf_parameters", "scf_tuning_index", "n_scf", "CC_scf", "ln_A_s_1e10",
+        ):
+            del control[key]
+        control["Omega_scf"] = 0
+    else:
+        control.update(varying_me=1, YHe=lcdm["YHe"])
+    return control
 
 
 def camb_spectra(point, z):
     params = camb.CAMBparams()
     params.set_cosmology(
         **{k: float(point[k]) for k in ("H0", "ombh2", "omch2", "nnu", "tau")},
-        YHe=None if point["YHe"] is None else float(point["YHe"]),
+        YHe=float(point["YHe"]),
         mnu=0.06,
     )
     params.InitPower.set_params(As=float(point["As"]), ns=float(point["ns"]))
@@ -284,7 +310,7 @@ def cmb_scores(likelihoods, cl, a_cal, p_cal):
 
 def print_scores(name, rd, rd_ref, a_cal, p_cal, scores, reference):
     print(name, "backend-evaluated point; r_drag [Mpc]", rd, "A_cal", a_cal, "P_act", p_cal)
-    print("flat LCDM control; r_drag [Mpc]", rd_ref)
+    print("solver-matched P-ACT-lite flat LCDM control; r_drag [Mpc]", rd_ref)
     print(f"{'Likelihood':40} {'point':>13} {'control':>13} {'point - control':>16}")
     # Match likelihoods and calibrations before subtraction. ACT and
     # full-range Plik share sky and multipoles.
@@ -298,6 +324,7 @@ def print_scores(name, rd, rd_ref, a_cal, p_cal, scores, reference):
 
 def run(cache, names):
     cache.mkdir(parents=True, exist_ok=True)
+    lcdm = lcdm_inputs(cache)
     for host, path, pin in FILES:
         if path.startswith(BAO):
             fetch(cache, host, path, pin)
@@ -313,38 +340,43 @@ def run(cache, names):
     with tempfile.TemporaryDirectory(dir=cache) as directory:
         work = Path(directory).resolve()
         likelihoods = cmb_likelihoods(cache, work)
-        cl_ref, rd_ref, dm_ref, dh_ref = camb_spectra(baseline_inputs(), z)
         bao_key = "DESI DR2 conditional on BAO template"
-        bao_ref = bao_chi2(dm_ref, dh_ref, rd_ref)
         for name in names:
+            print("evaluating", name, flush=True)
             if name == "baseline":
+                cl_ref, rd_ref, dm_ref, dh_ref = camb_spectra(lcdm, z)
                 reference = cmb_scores(likelihoods, cl_ref, 1.0, 1.0)
-                reference[bao_key] = bao_ref
+                reference[bao_key] = bao_chi2(dm_ref, dh_ref, rd_ref)
                 print_scores(name, rd_ref, rd_ref, 1.0, 1.0, reference, reference)
                 continue
             point, a_cal, p_cal = model_inputs(cache, name)
-            reference = cmb_scores(likelihoods, cl_ref, a_cal, p_cal)
-            reference[bao_key] = bao_ref
             if name == "extra_radiation":
                 cl, rd, dm, dh = camb_spectra(point, z)
+                cl_ref, rd_ref, dm_ref, dh_ref = camb_spectra(lcdm, z)
             else:
                 case_dir = work / name
                 case_dir.mkdir()
-                cl, rd, dm, dh = class_spectra(cache, case_dir, name, point, z)
+                binary = build_class(cache, case_dir, name)
+                cl, rd, dm, dh = class_spectra(binary, case_dir / "point", point, z)
+                cl_ref, rd_ref, dm_ref, dh_ref = class_spectra(
+                    binary, case_dir / "control", class_control(name, point, lcdm), z,
+                )
+            reference = cmb_scores(likelihoods, cl_ref, a_cal, p_cal)
+            reference[bao_key] = bao_chi2(dm_ref, dh_ref, rd_ref)
             scores = cmb_scores(likelihoods, cl, a_cal, p_cal)
             scores[bao_key] = bao_chi2(dm, dh, rd)
             if name == "early_dark_energy":
                 # Hold every distance and the DR2 reduction fixed; change only the ruler.
                 fluid_key = "DESI DR2 with 140.7353 Mpc fluid ruler"
                 scores[fluid_key] = bao_chi2(dm, dh, 140.73532346)
-                reference[fluid_key] = bao_ref
+                reference[fluid_key] = reference[bao_key]
             print_scores(name, rd, rd_ref, a_cal, p_cal, scores, reference)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    cases = ("baseline", "early_dark_energy", *CHAINS)
-    parser.add_argument("analysis", choices=(*cases, "all"))
+    cases = ("early_dark_energy", *CHAINS)
+    parser.add_argument("analysis", choices=("baseline", *cases, "all"))
     parser.add_argument("download_cache", type=Path)
     args = parser.parse_args()
     run(args.download_cache.resolve(), cases if args.analysis == "all" else (args.analysis,))
