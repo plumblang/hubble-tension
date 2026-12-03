@@ -4,25 +4,26 @@
     "certificate_memo_hits": [
       "d5800f13d245e50cb61d6dd73a4c4d9f8f873f1d23b53ca460cb016092a12e50"
     ],
-    "attempt_id": "attempt-cecc0dc4c3aace908c5b44a44acb0d2e853843d1729b709f1b97c9fe81be14b2",
-    "timestamp_utc": "unix:1796327616",
+    "attempt_id": "attempt-eae08d8790abffe620790a0b085d9dbf824a88e47ef90795208d5e5cd4a5ca88",
+    "timestamp_utc": "unix:1796330766",
     "plumb_version": "0.0.1",
     "target": "analyses/timescape/candidate.plumb",
     "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "310db517aaedf604f3ad2a5b344d5bb564a0bb74fe0b59e7019e0ebfbe4c608a",
-    "ir_sha256": "399796a4af209df031f7c4018d0dd15a3ca21ca0dac3c8d4959e072ebb9d4f6e",
-    "body_sha256": "80f83d271cdc35c8e1d651503f1881f5b8370a3adc6473afe872c450f1bf1cab",
+    "inputs_sha256": "807e925ca809f3cd868302b5e1f3c4a3c2665ed2a9642766295daecb44418c4a",
+    "ir_sha256": "f9a615f36aee87b23e5fa62cdda455bec9df660157aae125d20b786e2ce14959",
+    "body_sha256": "e49b22873806a314a4a8306fbfe286641a52e27afc88148ebbd330eb7d407ce0",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "contradicted",
       "secondary_statuses": [
+        "uncovered",
         "vacuous"
       ],
-      "next_action": "escalate_tier",
+      "next_action": "retire",
       "complexity": {
         "free_parameters": 2,
         "numeric_literals": 15,
@@ -39,13 +40,14 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "399796a4af209df031f7c4018d0dd15a3ca21ca0dac3c8d4959e072ebb9d4f6e",
+    "ir_sha256": "f9a615f36aee87b23e5fa62cdda455bec9df660157aae125d20b786e2ce14959",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
-      "uncovered": 3,
+      "uncovered": 2,
       "counts": {
-        "blocked": 3
+        "blocked": 2,
+        "conflict": 1
       },
       "first_blocked": "std.cosmology.expansion.dovekie::bao_desi_dr2"
     },
@@ -135,16 +137,19 @@
           }
         ],
         "execution": {
-          "state": "not_run"
+          "state": "completed"
         },
         "premise_admissibility": {
           "status": "unchecked"
         },
         "disposition": {
-          "disposition": "blocked",
-          "reason": "domain_violation",
-          "blocked_by": "des_dovekie_split_sn",
-          "detail": "prediction `timescape_dovekie.split`: certified_root: residual is not defined throughout the bracket"
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "a certified block lower bound exceeds its budget throughout the parameter domain"
+          }
         },
         "assumptions": {
           "assumptions": {
@@ -169,7 +174,7 @@
             "std.cosmology.expansion.dovekie::dovekie_sn::box.F": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.F",
               "kind": "mathematical_premise",
-              "statement": "F in [0.763, 0.763]",
+              "statement": "F in [0.675, 0.675]",
               "introduced_by": "timescape_at_claim_dovekie"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
@@ -186,11 +191,13 @@
         "checker_id": "consistency_graph",
         "bridge_id": "timescape_dovekie.split",
         "measures": {
-          "at.F.fixed": "763/1000",
+          "at.F.fixed": "27/40",
           "at.F.unit": "Dimensionless",
           "at.des_offset.hi": "1",
           "at.des_offset.lo": "-1",
-          "at.des_offset.unit": "mag"
+          "at.des_offset.unit": "mag",
+          "chi2.hi": "25029145704672040",
+          "chi2.lo": "7669673547515199/281474976710656"
         }
       },
       "std.cosmology.expansion.dovekie::shoes_mb": {

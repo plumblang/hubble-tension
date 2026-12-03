@@ -11,12 +11,6 @@ assumption ontology.cand.timescape_tracker: PhysicalOntology "Two-scale Buchert 
 -- Wiltshire (2009), Eqs. (38)-(42) and (B1)-(B9). x = (t/t0)^(1/3).
 def tracker_n(f) = 4 * f^2 + f + 4
 
-def tracker_s(x, F) = 1 - F * (1 - x^3)
-
-def tracker_fv(x, F) = F * x^3 / tracker_s(x, F)
-
-def tracker_lapse(f) = 1 + f / 2
-
 def tracker_h0(F, H_bare: km/s/Mpc): km/s/Mpc = H_bare * tracker_n(F) / (2 * (2 + F))
 
 def tracker_t0(F, H_bare: km/s/Mpc): Gyr = (2 + F) / (3 * H_bare)
@@ -63,10 +57,10 @@ theory timescape extends timescape_calibration {
   predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
 }
 
--- Lane et al. (2025), Table B2, frequentist shape coordinate. The SN fit
--- leaves the absolute scale degenerate with its own magnitude convention.
+-- Lane et al. (2025), arXiv:2311.01438v2, Sec. 4.5 and Figs. 1, 8.
+-- The P+1690 profile at z_CMB >= 0.033 fixes the shape and leaves the absolute scale degenerate.
 theory timescape_at_claim extends timescape {
-  F in [0.763, 0.763]
+  F in [0.675, 0.675]
 }
 
 theory timescape_dovekie extends timescape_calibration {
@@ -78,5 +72,5 @@ theory timescape_dovekie extends timescape_calibration {
 }
 
 theory timescape_at_claim_dovekie extends timescape_dovekie {
-  F in [0.763, 0.763]
+  F in [0.675, 0.675]
 }

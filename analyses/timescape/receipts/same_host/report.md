@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-9e0d1d79fde98622e7799ee29b4472ea1b7ff6c5f006d53b2e537ecc7054f551`
+- Attempt: `attempt-c5d3c0179c8192a3ae7ec3e822e60fc2d58728e97a597246b3099426742fd442`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `5242903cbb40ec76064f4f9b909fe01a890af3e45d544cda9da84f4bc7dd305d`
-- Inputs SHA-256: `6b0db5a5cf393365227e37434a81696d76c792214e50fb8a6fb8d1941a798c10`
-- Body SHA-256: `0dcab0884253b3182a1e842a124e391f15d9d6e9b7f96467aac630427ca98e1e`
+- IR SHA-256: `33fa93ce9786450bd1d7acb89795fdad0847a9523997efb4c439862dbdb43e5b`
+- Inputs SHA-256: `876ee609c8eb17696b38948915d37f863ef91302aadf1edc32eff47494ca341b`
+- Body SHA-256: `97c33678bd3094c5aac2a732aecbb033e09f2d8f2e474b1962d1e635ff5e231d`
 
 ## Audit Summary
 

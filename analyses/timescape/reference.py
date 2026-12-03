@@ -15,8 +15,12 @@ from scipy.optimize import brentq
 HERE = Path(__file__).resolve().parent
 C = 299792.458  # km/s
 HUBBLE_TIME = (648000 / np.pi * 149597870700) * 1000 / (365.25 * 86400 * 1e9)
-LANE_F = 0.763  # Lane et al. Table B2, frequentist column.
+LANE_F = 0.675  # Lane et al. arXiv:2311.01438v2, section 4.5 and Figs. 1, 8.
 BARE_PIVOT = 50
+AGE_MEAN, AGE_SIGMA, AGE_SHIFT = 13.61, 0.25, 0.23
+DELAY_BOX = (0.2, 0.4)
+BARE_BOX = (40, 65)
+SN_BUDGET, DOVEKIE_BUDGET, LADDER_BUDGET, AGE_BUDGET = 40, 27, 9, 9
 
 
 def n(f):
@@ -90,9 +94,9 @@ def check_geometry(zs):
     # central values to the dust limit using the quoted bare scale.
     for label, f, bare in [
         ("Wiltshire 2007", 0.759, 48.4),
-        ("Duley Table 1", 0.695, 50.1),
-        ("Lane Table B2 (scale illustrative)", LANE_F, BARE_PIVOT),
-        ("Seifert section 3 (scale illustrative)", 0.737, BARE_PIVOT),
+        ("Duley Table 1 (Planck angular/drag-scale matching)", 0.695, 50.1),
+        ("Lane section 4.5 (scale illustrative)", LANE_F, BARE_PIVOT),
+        ("Seifert section 3, Fig. 1 (scale illustrative)", 0.737, BARE_PIVOT),
     ]:
         dressed = bare * rate_conversion(f)
         t0, wall0 = times(f, bare)
@@ -143,6 +147,72 @@ def chi2(residual, cov):
 def fit_offset(predicted, observed, cov):
     one = np.ones(len(observed))
     return (one @ np.linalg.solve(cov, observed - predicted)) / (one @ np.linalg.solve(cov, one))
+
+
+def profile_shape(sample, f):
+    redshifts, observed, cov = sample
+    predicted = modulus(redshifts, f, BARE_PIVOT)
+    offset = fit_offset(predicted, observed, cov)
+    return offset, chi2(predicted + offset - observed, cov)
+
+
+def read_point(name):
+    witness = json.loads((HERE / name).read_text())
+    return {key: float(value.split()[0]) for key, value in witness.items()}
+
+
+def age_scores(cluster_age):
+    residual = abs(cluster_age - AGE_MEAN)
+    return ((max(residual - AGE_SHIFT, 0) / AGE_SIGMA)**2,
+            (residual / AGE_SIGMA)**2,
+            ((residual + AGE_SHIFT) / AGE_SIGMA)**2)
+
+
+def check_joint_feasibility(pantheon, calibrator, lane_shape):
+    zs, y, cov = pantheon
+    _, cal, cal_cov = calibrator
+    offset, minimum = lane_shape
+    assert minimum > SN_BUDGET
+
+    # At fixed F, profile M_B within the ladder interval and eliminate delay
+    # by requiring the cluster age to fit at both stellar-scale endpoints.
+    cal_mean, = cal
+    cal_halfwidth = np.sqrt(LADDER_BUDGET * cal_cov[0, 0])
+    m_lo, m_hi = max(-19.8, cal_mean - cal_halfwidth), min(-18.8, cal_mean + cal_halfwidth)
+    age_halfwidth = AGE_SIGMA * np.sqrt(AGE_BUDGET) - AGE_SHIFT
+    age_lo, age_hi = AGE_MEAN - age_halfwidth, AGE_MEAN + age_halfwidth
+    wall_scale = times(LANE_F, 1)[1]
+    h_lo = max(BARE_BOX[0], wall_scale / (age_hi + DELAY_BOX[1]))
+    h_hi = min(BARE_BOX[1], wall_scale / (age_lo + DELAY_BOX[0]))
+    h = np.linspace(h_lo, h_hi, 10001)
+    scale = 5 * np.log10(h / BARE_PIVOT)
+    m_b = np.clip(offset + scale, m_lo, m_hi)
+    one = np.ones(len(y))
+    precision = one @ np.linalg.solve(cov, one)
+    scores = minimum + precision * (m_b - scale - offset)**2
+    best = np.argmin(scores)
+
+    # The intercept is monotone in both coordinates, so the endpoints also
+    # bound the exact continuous profile between grid points.
+    intercept = np.clip(offset, m_lo - scale[-1], m_hi - scale[0])
+    constrained_minimum = minimum + precision * (intercept - offset)**2
+    np.testing.assert_allclose(scores[best], constrained_minimum, atol=1e-9, rtol=0)
+    print(f"Lane ladder + worst-case age: H_bare in [{h_lo:.8f}, {h_hi:.8f}], "
+          f"M_B in [{m_lo:.8f}, {m_hi:.8f}], minimum SN chi2={constrained_minimum:.8f} "
+          f"at H_bare={h[best]:.8f}, M_B={m_b[best]:.8f}")
+
+    point = read_point("broad_witness.json")
+    f, h, mb, delay = (point[k] for k in ("F", "H_bare", "M_B", "delay"))
+    assert 0.5 <= f <= 0.799 and BARE_BOX[0] <= h <= BARE_BOX[1]
+    assert DELAY_BOX[0] <= delay <= DELAY_BOX[1] and m_lo <= mb <= m_hi
+    cluster_age = times(f, h)[1] - delay
+    _, central_age, worst_age = age_scores(cluster_age)
+    ladder = chi2(mb - cal, cal_cov)
+    shape = chi2(modulus(zs, f, h) + mb - y, cov)
+    assert ladder < LADDER_BUDGET and shape < SN_BUDGET and worst_age < AGE_BUDGET
+    print(f"Broad witness: cluster age={cluster_age:.8f} Gyr, ladder chi2={ladder:.8f}, "
+          f"SN chi2={shape:.8f}, central age chi2={central_age:.8f}, "
+          f"worst-case age chi2={worst_age:.8f}")
 
 
 def reconstruct(pantheon, calibrator, pivot_moduli, cross):
@@ -201,7 +271,7 @@ def check_raw_compression(cache, pantheon, dovekie):
     design = np.column_stack([(z_hd >= lo) & (z_hd < hi) for lo, hi in zip(pp.BIN_EDGES, pp.BIN_EDGES[1:])])
     assert np.all(design.sum(axis=1) == 1)
     score = raw_score(z_hd, z_hel, y, precision, design, *pantheon, pp.mu_model(z_hd, z_hel, 0.3, -1, 0))
-    assert score[0] < 40 and score[1] < 40
+    assert score[0] > SN_BUDGET and score[1] > SN_BUDGET
     print(f"Pantheon+ compression at Lane shape: raw effective chi2={score[0]:.8f}, "
           f"binned chi2={score[1]:.8f}, max row residual approximation={score[2]:.8f} mag")
 
@@ -213,7 +283,7 @@ def check_raw_compression(cache, pantheon, dovekie):
     ])
     assert len(z_hd) == 1820 and np.all(design.sum(axis=1) == 1)
     score = raw_score(z_hd, z_hel, y, precision, design, *dovekie, des.mu_model(z_hd, z_hel, 0.3, -1, 0))
-    assert score[0] > 27 and score[1] > 27
+    assert score[0] > DOVEKIE_BUDGET and score[1] > DOVEKIE_BUDGET
     print(f"Dovekie compression at Lane shape: raw effective chi2={score[0]:.8f}, "
           f"binned chi2={score[1]:.8f}, max row residual approximation={score[2]:.8f} mag")
 
@@ -264,34 +334,44 @@ def main():
                           "M_B": f"{m_b:.10f} mag", "delay": "0.3 Gyr"}, indent=2))
         return
     check_geometry(sorted(set(zs + dovekie[0])))
-    witness = json.loads((HERE / "witness.json").read_text())
-    f = float(witness["F"])
-    h, mb, delay = [float(witness[key].split()[0]) for key in ("H_bare", "M_B", "delay")]
+    witness = read_point("witness.json")
+    f, h, mb, delay = (witness[k] for k in ("F", "H_bare", "M_B", "delay"))
     assert f == LANE_F
     np.testing.assert_allclose([h, mb], [bare, m_b], atol=6e-11, rtol=0)
     shape_resid = modulus(zs, f, h) + mb - y
     cal_resid = mb - cal[1]
     age = times(f, h)[1] - delay
-    raw_age = age - 13.61
-    min_age_chi2 = (max(abs(raw_age) - 0.23, 0) / 0.25)**2
-    max_age_chi2 = ((abs(raw_age) + 0.23) / 0.25)**2
+    min_age_chi2, central_age_chi2, max_age_chi2 = age_scores(age)
     print(f"Pantheon+ witness: H0={h * rate_conversion(f):.8f}, cluster age={age:.8f} Gyr")
     cal_chi2 = chi2(cal_resid, cal[2])
     shape_chi2 = chi2(shape_resid, shape_cov)
     print(f"calibrator chi2={cal_chi2:.8f}, SN chi2={shape_chi2:.8f}, "
           f"correlated SN+calibrator chi2={chi2(np.r_[cal_resid, shape_resid], joint_cov):.8f}")
-    print(f"age chi2 with stellar-scale bound: [{min_age_chi2:.8f}, {max_age_chi2:.8f}]")
+    print(f"age chi2: central={central_age_chi2:.8f}, "
+          f"with stellar-scale bound=[{min_age_chi2:.8f}, {max_age_chi2:.8f}]")
+    lane_shape = profile_shape(pantheon, LANE_F)
+    lane_des_offset, lane_des_chi2 = profile_shape(dovekie, LANE_F)
+    des_point = read_point("dovekie_witness.json")
+    assert des_point["F"] == LANE_F and -1 <= lane_des_offset <= 1
+    assert lane_des_chi2 > DOVEKIE_BUDGET
+    np.testing.assert_allclose(des_point["des_offset"], lane_des_offset, atol=5e-13, rtol=0)
     for label, f in [("Lane", LANE_F), ("Seifert", 0.737), ("Duley", 0.695)]:
-        for survey, redshifts, values, cov in [("Pantheon+", *pantheon), ("Dovekie", *dovekie)]:
-            predicted = modulus(redshifts, f, BARE_PIVOT)
-            offset = fit_offset(predicted, values, cov)
-            print(f"{label} {survey} shape: pivot offset={offset:.8f}, chi2={chi2(predicted + offset - values, cov):.8f}")
+        for survey, sample in [("Pantheon+", pantheon), ("Dovekie", dovekie)]:
+            offset, score = profile_shape(sample, f)
+            print(f"{label} {survey} shape: pivot offset={offset:.12f}, chi2={score:.8f}")
+    check_joint_feasibility(pantheon, cal, lane_shape)
 
     host_chi2 = same_host_score(data)
     print(f"same-host zero-contrast chi2={host_chi2:.8f}")
     if args.check_receipts:
         check_receipt("primary_witness", "ladder", cal_chi2)
         check_receipt("primary_witness", "sn_shape", shape_chi2)
+        for case in ("primary_box", "primary_witness"):
+            measures = receipt_finding(case, "age")["measures"]
+            f, h, delay = [float(Fraction(measures[f"witness.{key}"]))
+                           for key in ("F", "H_bare", "delay")]
+            _, central, _ = age_scores(times(f, h)[1] - delay)
+            check_receipt(case, "age", central)
         box = receipt_finding("primary_box", "sn_shape")["measures"]
         box_f, box_h, box_mb = [float(Fraction(box[f"witness.{key}"])) for key in ("F", "H_bare", "M_B")]
         box_chi2 = chi2(modulus(zs, box_f, box_h) + box_mb - y, shape_cov)
@@ -301,6 +381,7 @@ def main():
         des_z, des_y, des_cov = dovekie
         des_chi2 = chi2(modulus(des_z, des_f, BARE_PIVOT) + offset - des_y, des_cov)
         check_receipt("dovekie", "dovekie_sn", des_chi2)
+        check_receipt("dovekie_at_claim", "dovekie_sn", lane_des_chi2)
         check_receipt("same_host", "paired_hosts", host_chi2)
         check_receipt("same_host_at_claim", "paired_hosts", host_chi2)
     if args.raw_cache is not None:
