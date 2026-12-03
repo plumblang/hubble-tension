@@ -1,0 +1,131 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-0edfe43400d74f4edd9124f63f31350245626177d85d4a306815aa32931b38c6",
+    "timestamp_utc": "unix:1796322954",
+    "plumb_version": "0.0.1",
+    "target": "analyses/wess_zumino_dark_radiation/candidate.plumb",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "5e710ee6b3528d9439361b604d768c36d09bafc98e38dc43d9fd15321d0aa840",
+    "ir_sha256": "175782d40380c544a35455a1fb393a8403cbf77c31b676c6bf73e43550bd3a5a",
+    "body_sha256": "46eaa160cdc4a3a17116c19d8284b9bd66136a3ae908cbe2aca71b27a815c560",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "secondary_statuses": [
+        "vacuous"
+      ],
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 28,
+        "candidate_assumptions": 2,
+        "dropped_assumptions": 0,
+        "price": 28
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unsatisfied_conditioning": [
+        "ontology.cold_dark_matter"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "175782d40380c544a35455a1fb393a8403cbf77c31b676c6bf73e43550bd3a5a",
+    "scope_id": "std.cosmology.duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.duality::duality_tilt"
+    },
+    "findings": {
+      "std.cosmology.duality::duality_tilt": {
+        "obligation_id": "std.cosmology.duality::duality_tilt",
+        "observed": [
+          {
+            "name": "artola_2026_duality_tilt",
+            "symbol": "std.cosmology.propagation.artola_2026_duality_tilt",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "ontology.cold_dark_matter",
+          "detail": "`desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.wz_after_bbn": {
+              "id": "ontology.cand.wz_after_bbn",
+              "kind": "physical_ontology",
+              "statement": "The sector is populated after nucleosynthesis with no change to weak rates or nuclear yields. The pre-annihilation dark density refers to the populated sector. The production process is unspecified.",
+              "introduced_by": "candidate wess_zumino_dark_radiation"
+            },
+            "ontology.cand.wz_fluid": {
+              "id": "ontology.cand.wz_fluid",
+              "kind": "physical_ontology",
+              "statement": "Aloni et al., arXiv:2111.00014v2, Eq. (2) and Appendix A. After production a complex scalar heats a Weyl fermion in a self-interacting thermal fluid; the effective massive-to-light degree ratio is 8/7.",
+              "introduced_by": "candidate wess_zumino_dark_radiation"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_2026_duality_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_2026_duality_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_2026_duality_tilt.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "wess_zumino_dark_radiation.propagation.tilt"
+      }
+    }
+  }
+}
