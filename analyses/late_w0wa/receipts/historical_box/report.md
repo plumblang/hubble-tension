@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-f36db8d07b4fe3bfd8ad6b43e68178ad0564600b37998f5c64ed18cc8f92320d`
+- Attempt: `attempt-3484ce26afbe796f105aec4585a1f998949c5bb0950fe9d515de7b9d91286ffa`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `ecbf3086fe7a33627bf6603204cff3d89c8055577f769b6c827685c310bbd076`
-- Inputs SHA-256: `5d418697428ef929c0b8dc4debf4ad327d5e1e2b3b49fc6962c1ba488eff863b`
-- Body SHA-256: `30ff9bc192c07e3eea0e06442640f7646575703055c5307fe45746f7af3b3e7a`
+- IR SHA-256: `0a80d153f01109c56c8b924f37f555d45a713d4405290ef63c136d8cc80148da`
+- Inputs SHA-256: `1093c3d3bce5a787e556b70c73c21f2ec3314578d0bd0171f2899fa426f28f77`
+- Body SHA-256: `b1daf5a430d0a13f7919b14ec59a1e0bd6e57b4464d653a549e27338c255a0ab`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `provide_bridge`
 - Complexity: free_parameters=7, numeric_literals=8, dropped_assumptions=11, candidate_assumptions=13, price=26
+- Also: `vacuous`, `unresolved`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
 
@@ -30,7 +31,7 @@
   - std.cosmology.expansion::clocks  COMPARED(chi2.hi=1190423129194977211402113342956793275241211/174224571863520493293247799005065324265472 dimensionless (~6.832694))  [assumptions=11, ontology=2]
   - std.cosmology.expansion::deuterium BLOCKED(MissingBridge): no prediction maps theory `late_w0wa` onto role `bbn.deuterium_ratio`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=2]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=13, ontology=3]
-  - std.cosmology.expansion::global_joint UNRESOLVED(BoundTooLoose): validated enclosures straddle a block budget after 64 boxes (search limit 64)  [assumptions=40, ontology=2]
+  - std.cosmology.expansion::global_joint UNRESOLVED(BoundTooLoose): validated enclosures straddle a block budget after 64 boxes (search limit 64)  [assumptions=41, ontology=2]
   - std.cosmology.expansion::helium  BLOCKED(MissingBridge): no prediction maps theory `late_w0wa` onto role `bbn.helium_mass_fraction`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=2]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=13, ontology=2]
   - std.cosmology.expansion::sn_shape COMPARED(chi2=[1011098850735789/35184372088832, 4044395402944043/140737488355328] (~[28.737158, 28.737158]))  [assumptions=12, ontology=2]

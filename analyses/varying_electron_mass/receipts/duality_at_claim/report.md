@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-b98e553084cf06bb9cd7c3da65424e88168a2ee53e9b93bf391e3af733722b72`
+- Attempt: `attempt-f8125e37da7d56fa9acaf568a8e0892ed7eb7366ff4791509057b4fb666c6d40`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `72233f6e78cac79cb493c266853c95e9d0ec923edc4d81ed99816db71957b1e1`
-- Inputs SHA-256: `0c048d6072e8c431504f3176978353055cdcc4e26eb1b4d7c50d0927d8b831d0`
-- Body SHA-256: `c64ecc43e346ae2b244ba583bc6598a87680341fc711bc6f7a2023c90887593c`
+- IR SHA-256: `c278d226128d198366297f9f882f2a75b1c95cd29692db8ecb152c5409585d19`
+- Inputs SHA-256: `95bfe617a99a825df0692f59518d531216c0b8430df76b425f8186169c7e9bce`
+- Body SHA-256: `e1fd311b273b5530623232a2da6f4083942d1e7083f60c4f47c19403e8d47228`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=0, numeric_literals=14, dropped_assumptions=0, candidate_assumptions=1, price=14
+- Also: `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: ontology.cold_dark_matter
 

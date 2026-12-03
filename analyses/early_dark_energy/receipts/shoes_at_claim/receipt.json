@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "05138f0e73d44f666f3202ae2ce023a1652eba3c7af00a4c7bdf6ddcf3ba1957",
-      "b38d9c4f99ebb56addd47773f4e161806d289fdd40e7ed526877c2205de329f9"
+      "8299ca174e40bcdf9ed4296225fc69d5fe73ffc7fef98504210afb0af5eb32bc",
+      "8cd25bd985ef5f60b0283add1eb692c083c82953bc63ab3e65407666bf58e61e"
     ],
-    "attempt_id": "attempt-f49405481785e0a57ef7d55c1938d02941b32dd8ec1a77a338e56bca9d4700ad",
-    "timestamp_utc": "unix:1796246242",
+    "attempt_id": "attempt-5fc52a781b0fcd348954151d201833926c5b225bb58d2c8da39a25ee03ea3d0e",
+    "timestamp_utc": "unix:1796334127",
     "plumb_version": "0.0.1",
     "target": "analyses/early_dark_energy/candidate.plumb",
-    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
-    "inputs_sha256": "3ae2badc40439389b048f45d6d5879bf8b27efe7e117437031c378e38345a62b",
-    "ir_sha256": "d5d1df24322126ade0e667ae8f7973fc5abcd053ffe68242c9c63ddafbcd309e",
-    "body_sha256": "f04db14596427ae85261cef9e6c7ca2ad000850eb5de02e32ab05d58ae6caef2",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "65d2b680f2f1f31cadf821567ce6a1c595e6f7aced9b3258a68b66bdb870e75a",
+    "ir_sha256": "bac94bc2dfbb4cebe1960336d312317f1e164830248fb3ea9edbb1470a434532",
+    "body_sha256": "39f2da2b021aa0083ade0a539f27ccd8098db97fa86c624817bb6ba41b9c5f1e",
     "execution": {
       "state": "completed"
     }
@@ -20,6 +20,11 @@
   "body": {
     "audit_summary": {
       "status": "uncovered",
+      "secondary_statuses": [
+        "vacuous",
+        "unresolved",
+        "systematics_limited"
+      ],
       "next_action": "escalate_tier",
       "complexity": {
         "free_parameters": 0,
@@ -37,7 +42,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "d5d1df24322126ade0e667ae8f7973fc5abcd053ffe68242c9c63ddafbcd309e",
+    "ir_sha256": "bac94bc2dfbb4cebe1960336d312317f1e164830248fb3ea9edbb1470a434532",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -109,10 +114,10 @@
               "statement": "Assumed hard envelope for sensitivity studies",
               "introduced_by": "valcin_stellar_scale"
             },
-            "stat.gaussian_compressed": {
-              "id": "stat.gaussian_compressed",
+            "stat.valcin_2026_intrinsic_dispersion": {
+              "id": "stat.valcin_2026_intrinsic_dispersion",
               "kind": "statistical_model",
-              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "statement": "The 0.25 Gyr Gaussian width follows Valcin et al. (2026), Eq. (3.3), using the intrinsic dispersion of the oldest age-mixture component as the uncertainty scale.",
               "introduced_by": "valcin_2026_gc_age"
             },
             "std.cosmology.expansion::age::box.bc": {
@@ -124,7 +129,7 @@
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::age::box.little_h": {
@@ -805,6 +810,12 @@
               "statement": "Joint Gaussian projection of the nominal Pantheon+ STAT+SYS covariance onto the calibrator magnitude and retained redshift bins",
               "introduced_by": "pantheon_calibrator_shape_covariance"
             },
+            "stat.valcin_2026_intrinsic_dispersion": {
+              "id": "stat.valcin_2026_intrinsic_dispersion",
+              "kind": "statistical_model",
+              "statement": "The 0.25 Gyr Gaussian width follows Valcin et al. (2026), Eq. (3.3), using the intrinsic dispersion of the oldest age-mixture component as the uncertainty scale.",
+              "introduced_by": "valcin_2026_gc_age"
+            },
             "std.cosmology.expansion::age::box.bc": {
               "id": "std.cosmology.expansion::age::box.bc",
               "kind": "mathematical_premise",
@@ -814,7 +825,7 @@
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::age::box.little_h": {
@@ -844,7 +855,7 @@
             "std.cosmology.expansion::global_joint::box.M_B": {
               "id": "std.cosmology.expansion::global_joint::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::global_joint::box.b": {
@@ -862,7 +873,7 @@
             "std.cosmology.expansion::global_joint::box.delay": {
               "id": "std.cosmology.expansion::global_joint::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::global_joint::box.little_h": {
@@ -880,13 +891,13 @@
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::sn_shape::box.bc": {
@@ -1138,7 +1149,7 @@
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "early_dark_energy_shoes"
             }
           }
@@ -1231,7 +1242,7 @@
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::sn_shape::box.bc": {

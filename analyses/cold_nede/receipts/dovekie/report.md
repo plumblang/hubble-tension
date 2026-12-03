@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-a04888c9a58e0dbf8997f595005adba5a17353375f30031b408849c04a5950dd`
+- Attempt: `attempt-4c3e37b8569eb5f73a44cbf64d0b88df30a141450babf1d624c9b40535bab948`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `51f9b368db6900823e907fba9f06966132f1d4ef8457d197412d8a92b23dee04`
-- Inputs SHA-256: `1ff16d4858f989e2cf978737cceaa08ae282ff2f2090becf54b7324cee57f97f`
-- Body SHA-256: `9da505ceb03c6432db8cda6f5e48cc9330d1f3a2dab8a3827db5c9011dbce19e`
+- IR SHA-256: `90f402b4bdc7c380942db0b41c65cd5b2c6c016b685b68f9d5b9736b9afd5b2f`
+- Inputs SHA-256: `d09a71189137dcfae0e6dc520eb6ea5945735cfe95b6f3ec6bac5fc9eabba371`
+- Body SHA-256: `ef6ed657db8cb5ccc1d4aa3a76a5f577a3c8869e62ce3d67b5f4f13cbfd22690`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=3, numeric_literals=15, dropped_assumptions=6, candidate_assumptions=6, price=24
+- Also: `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.r22_kinematic_q0j0, regime.template_near_fiducial
 

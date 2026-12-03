@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-cf923591c6a8500a12ad17672e4dcc391f1a81cb97e38bf136f2e66295b8d370`
+- Attempt: `attempt-f7829662fe7438a456424af8d389620e8e46b62ba8a2bf0f2eb2759200cbdf25`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
 - IR SHA-256: `d6424492669ce9ffc966f5b5ac35064d8602c65b96ec15dec7bf54fc6ba87b65`
-- Inputs SHA-256: `3299d27a5e8c01bf023a009da050cd02532160a6f30d3e48d8ffcbdf35ee0a78`
+- Inputs SHA-256: `876ec00cebc68a65e5047c9301da5d14ecbb7173d4f442c949a3ae9960a46cf4`
 - Body SHA-256: `ff527e3994bf39f611ccb1169fc6b1058751fdb61e77237574ac5eae20eb1cb3`
 
 ## Audit Summary

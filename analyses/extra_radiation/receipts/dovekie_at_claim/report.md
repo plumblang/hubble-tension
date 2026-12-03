@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-62ea8456b64d7e800f43780b725cbd2132879d45fc85472971e639498c8d6de9`
+- Attempt: `attempt-1d69bf53208638659e67a0a742ffe150049bdef3dcabbcf2b746fc2e59f7f45f`
 - Target: `analyses/extra_radiation/candidate.plumb`
-- IR SHA-256: `1b8bc4159a1b5e29290c7ab1c33bc0dfeee135d5e596384425a36a790eb33994`
-- Inputs SHA-256: `bc2b2316e43004dd6649c1eca70b8681af6ed94f6160d5cd87cb7972dd56c0b9`
-- Body SHA-256: `ecd3a07342cfbd60ec8091a67e86e67aeab3d0219154c46127720827590a5512`
+- IR SHA-256: `9b15339fb269af6f6ac941cb267e3e29d5f0be393114b00a191329bfaaf2cd8e`
+- Inputs SHA-256: `7a741539efdd6f2fd549451455256684536ffda395c0a12738e9dc9aac39d375`
+- Body SHA-256: `9a7d64d4c2a9d672fa1e81fdca1753abdec4b70d56f2c81ce36ba2f56146d454`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=1, numeric_literals=9, dropped_assumptions=6, candidate_assumptions=5, price=16
+- Also: `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.r22_kinematic_q0j0, regime.template_near_fiducial
 

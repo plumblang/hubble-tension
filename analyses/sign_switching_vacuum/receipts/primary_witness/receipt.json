@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "05138f0e73d44f666f3202ae2ce023a1652eba3c7af00a4c7bdf6ddcf3ba1957",
-      "b38d9c4f99ebb56addd47773f4e161806d289fdd40e7ed526877c2205de329f9"
+      "8299ca174e40bcdf9ed4296225fc69d5fe73ffc7fef98504210afb0af5eb32bc",
+      "8cd25bd985ef5f60b0283add1eb692c083c82953bc63ab3e65407666bf58e61e"
     ],
-    "attempt_id": "attempt-1db722643d5ce1068a7f1e9605bbfa6532d36653cad05a05b71dfaa8215097fb",
-    "timestamp_utc": "unix:1796246606",
+    "attempt_id": "attempt-051f53a62bf1f7547d49f699ee28f3a2a42e930f488449250df457236044d1b5",
+    "timestamp_utc": "unix:1796333825",
     "plumb_version": "0.0.1",
     "target": "analyses/sign_switching_vacuum/candidate.plumb",
-    "std_lock_sha256": "ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19",
-    "inputs_sha256": "88fa89f4b3e4b361cf3af44d318874ebd82e372b2b22e6ae0b1f126b8d566f69",
-    "ir_sha256": "6b24d3842350748007edc8f8239855b54122392e0866b36636f1e0ad61876e4f",
-    "body_sha256": "6beac7a2738303bcaa7faba3d6a375933f7333dfb9db616959554a6582ec85fe",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "b1a383fc5ad29150ce56694f63803dda70c12001e52503787920a0022e8ae008",
+    "ir_sha256": "ff0ba8535dd603b4a97760b5464ea59ba32eb1c254ae0159c0d1f3f6a9eb0209",
+    "body_sha256": "d5e3d6989b48898f4a908a07715cd2d2a8603b9818c0ae5248d8d9cd431861b5",
     "execution": {
       "state": "completed"
     }
@@ -20,6 +20,10 @@
   "body": {
     "audit_summary": {
       "status": "contradicted",
+      "secondary_statuses": [
+        "uncovered",
+        "vacuous"
+      ],
       "next_action": "retire",
       "complexity": {
         "free_parameters": 2,
@@ -36,7 +40,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "6b24d3842350748007edc8f8239855b54122392e0866b36636f1e0ad61876e4f",
+    "ir_sha256": "ff0ba8535dd603b4a97760b5464ea59ba32eb1c254ae0159c0d1f3f6a9eb0209",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -124,16 +128,16 @@
               "statement": "Assumed hard envelope for sensitivity studies",
               "introduced_by": "valcin_stellar_scale"
             },
-            "stat.gaussian_compressed": {
-              "id": "stat.gaussian_compressed",
+            "stat.valcin_2026_intrinsic_dispersion": {
+              "id": "stat.valcin_2026_intrinsic_dispersion",
               "kind": "statistical_model",
-              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "statement": "The 0.25 Gyr Gaussian width follows Valcin et al. (2026), Eq. (3.3), using the intrinsic dispersion of the oldest age-mixture component as the uncertainty scale.",
               "introduced_by": "valcin_2026_gc_age"
             },
             "std.cosmology.expansion::age::box.M_B": {
               "id": "std.cosmology.expansion::age::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.b": {
@@ -151,7 +155,7 @@
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.little_h": {
@@ -163,7 +167,7 @@
             "std.cosmology.expansion::age::box.mass_coordinate": {
               "id": "std.cosmology.expansion::age::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.zt": {
@@ -285,7 +289,7 @@
             "std.cosmology.expansion::bao::box.M_B": {
               "id": "std.cosmology.expansion::bao::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.b": {
@@ -303,7 +307,7 @@
             "std.cosmology.expansion::bao::box.delay": {
               "id": "std.cosmology.expansion::bao::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.little_h": {
@@ -315,7 +319,7 @@
             "std.cosmology.expansion::bao::box.mass_coordinate": {
               "id": "std.cosmology.expansion::bao::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.zt": {
@@ -430,7 +434,7 @@
             "std.cosmology.expansion::clocks::box.M_B": {
               "id": "std.cosmology.expansion::clocks::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.b": {
@@ -448,7 +452,7 @@
             "std.cosmology.expansion::clocks::box.delay": {
               "id": "std.cosmology.expansion::clocks::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
@@ -460,7 +464,7 @@
             "std.cosmology.expansion::clocks::box.mass_coordinate": {
               "id": "std.cosmology.expansion::clocks::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.zt": {
@@ -594,7 +598,7 @@
             "std.cosmology.expansion::deuterium::box.M_B": {
               "id": "std.cosmology.expansion::deuterium::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.b": {
@@ -612,7 +616,7 @@
             "std.cosmology.expansion::deuterium::box.delay": {
               "id": "std.cosmology.expansion::deuterium::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.little_h": {
@@ -624,7 +628,7 @@
             "std.cosmology.expansion::deuterium::box.mass_coordinate": {
               "id": "std.cosmology.expansion::deuterium::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.zt": {
@@ -800,7 +804,7 @@
             "std.cosmology.expansion::early::box.M_B": {
               "id": "std.cosmology.expansion::early::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.b": {
@@ -818,7 +822,7 @@
             "std.cosmology.expansion::early::box.delay": {
               "id": "std.cosmology.expansion::early::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.little_h": {
@@ -830,7 +834,7 @@
             "std.cosmology.expansion::early::box.mass_coordinate": {
               "id": "std.cosmology.expansion::early::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.zt": {
@@ -1191,10 +1195,16 @@
               "statement": "Joint Gaussian projection of the nominal Pantheon+ STAT+SYS covariance onto the calibrator magnitude and retained redshift bins",
               "introduced_by": "pantheon_calibrator_shape_covariance"
             },
+            "stat.valcin_2026_intrinsic_dispersion": {
+              "id": "stat.valcin_2026_intrinsic_dispersion",
+              "kind": "statistical_model",
+              "statement": "The 0.25 Gyr Gaussian width follows Valcin et al. (2026), Eq. (3.3), using the intrinsic dispersion of the oldest age-mixture component as the uncertainty scale.",
+              "introduced_by": "valcin_2026_gc_age"
+            },
             "std.cosmology.expansion::age::box.M_B": {
               "id": "std.cosmology.expansion::age::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.b": {
@@ -1212,7 +1222,7 @@
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.little_h": {
@@ -1224,7 +1234,7 @@
             "std.cosmology.expansion::age::box.mass_coordinate": {
               "id": "std.cosmology.expansion::age::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.zt": {
@@ -1236,7 +1246,7 @@
             "std.cosmology.expansion::clocks::box.M_B": {
               "id": "std.cosmology.expansion::clocks::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.b": {
@@ -1254,7 +1264,7 @@
             "std.cosmology.expansion::clocks::box.delay": {
               "id": "std.cosmology.expansion::clocks::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
@@ -1266,7 +1276,7 @@
             "std.cosmology.expansion::clocks::box.mass_coordinate": {
               "id": "std.cosmology.expansion::clocks::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.zt": {
@@ -1278,7 +1288,7 @@
             "std.cosmology.expansion::deuterium::box.M_B": {
               "id": "std.cosmology.expansion::deuterium::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.b": {
@@ -1296,7 +1306,7 @@
             "std.cosmology.expansion::deuterium::box.delay": {
               "id": "std.cosmology.expansion::deuterium::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.little_h": {
@@ -1308,7 +1318,7 @@
             "std.cosmology.expansion::deuterium::box.mass_coordinate": {
               "id": "std.cosmology.expansion::deuterium::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.zt": {
@@ -1320,7 +1330,7 @@
             "std.cosmology.expansion::early::box.M_B": {
               "id": "std.cosmology.expansion::early::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.b": {
@@ -1338,7 +1348,7 @@
             "std.cosmology.expansion::early::box.delay": {
               "id": "std.cosmology.expansion::early::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.little_h": {
@@ -1350,7 +1360,7 @@
             "std.cosmology.expansion::early::box.mass_coordinate": {
               "id": "std.cosmology.expansion::early::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.zt": {
@@ -1362,7 +1372,7 @@
             "std.cosmology.expansion::global_joint::box.M_B": {
               "id": "std.cosmology.expansion::global_joint::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.b": {
@@ -1380,7 +1390,7 @@
             "std.cosmology.expansion::global_joint::box.delay": {
               "id": "std.cosmology.expansion::global_joint::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.little_h": {
@@ -1392,7 +1402,7 @@
             "std.cosmology.expansion::global_joint::box.mass_coordinate": {
               "id": "std.cosmology.expansion::global_joint::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.zt": {
@@ -1404,7 +1414,7 @@
             "std.cosmology.expansion::helium::box.M_B": {
               "id": "std.cosmology.expansion::helium::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.b": {
@@ -1422,7 +1432,7 @@
             "std.cosmology.expansion::helium::box.delay": {
               "id": "std.cosmology.expansion::helium::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.little_h": {
@@ -1434,7 +1444,7 @@
             "std.cosmology.expansion::helium::box.mass_coordinate": {
               "id": "std.cosmology.expansion::helium::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.zt": {
@@ -1446,7 +1456,7 @@
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.b": {
@@ -1464,7 +1474,7 @@
             "std.cosmology.expansion::ladder::box.delay": {
               "id": "std.cosmology.expansion::ladder::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.little_h": {
@@ -1476,7 +1486,7 @@
             "std.cosmology.expansion::ladder::box.mass_coordinate": {
               "id": "std.cosmology.expansion::ladder::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.zt": {
@@ -1488,7 +1498,7 @@
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
@@ -1506,7 +1516,7 @@
             "std.cosmology.expansion::sn_shape::box.delay": {
               "id": "std.cosmology.expansion::sn_shape::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
@@ -1518,7 +1528,7 @@
             "std.cosmology.expansion::sn_shape::box.mass_coordinate": {
               "id": "std.cosmology.expansion::sn_shape::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.zt": {
@@ -1644,7 +1654,7 @@
             "std.cosmology.expansion::helium::box.M_B": {
               "id": "std.cosmology.expansion::helium::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.b": {
@@ -1662,7 +1672,7 @@
             "std.cosmology.expansion::helium::box.delay": {
               "id": "std.cosmology.expansion::helium::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.little_h": {
@@ -1674,7 +1684,7 @@
             "std.cosmology.expansion::helium::box.mass_coordinate": {
               "id": "std.cosmology.expansion::helium::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.zt": {
@@ -1858,7 +1868,7 @@
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.b": {
@@ -1876,7 +1886,7 @@
             "std.cosmology.expansion::ladder::box.delay": {
               "id": "std.cosmology.expansion::ladder::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.little_h": {
@@ -1888,7 +1898,7 @@
             "std.cosmology.expansion::ladder::box.mass_coordinate": {
               "id": "std.cosmology.expansion::ladder::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.zt": {
@@ -2024,7 +2034,7 @@
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
               "kind": "mathematical_premise",
-              "statement": "M_B in [-19.6 mag, -19.1 mag]",
+              "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
@@ -2042,7 +2052,7 @@
             "std.cosmology.expansion::sn_shape::box.delay": {
               "id": "std.cosmology.expansion::sn_shape::box.delay",
               "kind": "mathematical_premise",
-              "statement": "delay in [0.2 Gyr, 0.4 Gyr]",
+              "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
@@ -2054,7 +2064,7 @@
             "std.cosmology.expansion::sn_shape::box.mass_coordinate": {
               "id": "std.cosmology.expansion::sn_shape::box.mass_coordinate",
               "kind": "mathematical_premise",
-              "statement": "mass_coordinate in [0.003143434 eV, 0.003143434 eV]",
+              "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.zt": {

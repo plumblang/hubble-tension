@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-3edd3dadc2026db105fc23e3e258bdf97158cbc5f7ca809e82ea420b5741eb3a`
+- Attempt: `attempt-35d6bc7216ee8c63c1aa55e9e298d09625f216f9c83b0c88346c6e9843c70111`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `5b14b2abed513a66eade290e2c23302b88c8035717a683b568e8fc94e73fc757`
-- Inputs SHA-256: `3adb8cde7c5d5e59c66338e3aa0314f291114649e2a62bf15c1b68a53c57f43c`
-- Body SHA-256: `2a7c421800ad27a3c4e6e454386138f02a7e73aaf7f7140f313becf9507958ca`
+- IR SHA-256: `ff45422cf8b8fee314f4ad461e175772173b1006cc45ebd3b2fac1318e42f818`
+- Inputs SHA-256: `2336d76ce49383aaa44d81bdf267b06d8a5e4093bb75c65f48c4a75ddb9b5a56`
+- Body SHA-256: `d306204f4c0e68d7f343a54697b65c76ee96154c010f4be77f3898bfef2c31e1`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
 - Complexity: free_parameters=1, numeric_literals=4, dropped_assumptions=3, candidate_assumptions=3, price=8
+- Also: `uncovered`, `unresolved`
 - Unsatisfied Conditioning: calibration.shoes_2022_baseline
 
 ## Coverage

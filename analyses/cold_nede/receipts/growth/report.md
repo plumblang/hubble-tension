@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-7718d425daf52f4609d3ec58f558eb7359f79f111bedeb24bdf1cd9fd5814bbb`
+- Attempt: `attempt-e8f1b4aa2d32cde41d9f99cfc077b5e1b8af3675dd7a765e03895543260ab7ce`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `aad1ad29eacceb9054bc11248892aa217ec3391bcff14204b15a35525ea97626`
-- Inputs SHA-256: `0733fa2e67919e0f5d1d14e04dcde059ebfcaa5603718664c3e345ef9c19f31a`
-- Body SHA-256: `c13cdb11876fcc80d4fb1bac0233513cd98379045b585485355587fca47245fb`
+- IR SHA-256: `955c31dda10abae26089139771c94b9962876447ca7913257e49b4ae01e29903`
+- Inputs SHA-256: `cc0261c39edf504fe4f1fe590bf416283e781d63700c7020caedf3928f740021`
+- Body SHA-256: `7a100c9b2bf2813456b21645f5cf6695600708fe4c7098b1406ac29dd7310a76`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=2, numeric_literals=15, dropped_assumptions=3, candidate_assumptions=1, price=20
+- Also: `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index
 

@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-034b2923d790f48eac6c3487a565f3802b7407f8f60d2e29c25a5da6280a8375`
+- Attempt: `attempt-adf2812032c7584222b625b3293f216dd70800c5b65fa3cbd3651be275043f93`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `e43aff4d294f93874d423b7e3e1c05d21759c1bea6e18bda35644738a508492d`
-- Inputs SHA-256: `655e11a055ed4faedd3a59cc94262f401bcfff694510bdfce0411b2ec0c26a00`
-- Body SHA-256: `4692acac3ad6d839ea3723c75884c590111a2a96aef88ae2598f345738d08ec7`
+- IR SHA-256: `ff6fb8a9786b8883f3327a62dafe078b4e6b19f162a33dabc475763177458c92`
+- Inputs SHA-256: `eb830a10fa00496b28fbdf5ad783ee12edae5f7c0a8ba49d7c9505ca0d1afa92`
+- Body SHA-256: `51befcf258c974727c233f9f9c74f29b2337600c56f093ff59464c9c82cffc5b`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=0, numeric_literals=20, dropped_assumptions=0, candidate_assumptions=1, price=20
+- Also: `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: ontology.cold_dark_matter
 

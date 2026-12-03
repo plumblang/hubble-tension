@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-373d14e748752787d2ae28fb472da7ddf020bc0167c2107bccb37c593bdebed7`
+- Attempt: `attempt-5d141a3ed1ed83954d102f934a9435816c65b8513d2bf82378d54af23a5f0db8`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `1bb00132280e55defa13782a4001b000202cb47faaafc7ab77a9d7ff6635fac9`
-- Inputs SHA-256: `58337df200a94fe9f3f513bcd4a377ce028db5c75488f6de90cfca03899172e2`
-- Body SHA-256: `5e75cf5719f5546eed086ab7ed76669b1ccecff1e4ce6a62ab7d1250a7836ca4`
+- IR SHA-256: `f2dc1d88f64b89dceb79c9faef7a01d876e13ec6b285579f6c035cc510885746`
+- Inputs SHA-256: `cd4a89923327bfec005e89e64eccdb082b92e7d452cdefbb785da4688fce4ad2`
+- Body SHA-256: `faec7e9c92609b919906e711cf3746d1574fa57b3bbbe659a81f0e8837b68269`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=2, numeric_literals=15, dropped_assumptions=9, candidate_assumptions=11, price=26
+- Also: `vacuous`, `unresolved`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
 
@@ -30,7 +31,7 @@
   - std.cosmology.expansion::clocks  COMPARED(chi2.hi=8942704312787380099249780392084442685378193/1393796574908163946345982392040522594123776 dimensionless (~6.416076))  [assumptions=7, ontology=1]
   - std.cosmology.expansion::deuterium COMPARED(chi2.hi=326840836101631903285989896379625656910705059779281/329382357030488398802011053890592230356333908456900 dimensionless (~0.992284))  [assumptions=5, ontology=1]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.expansion::global_joint UNRESOLVED(BoundTooLoose): validated enclosures straddle a block budget after 64 boxes (search limit 64)  [assumptions=38, ontology=1]
+  - std.cosmology.expansion::global_joint UNRESOLVED(BoundTooLoose): validated enclosures straddle a block budget after 64 boxes (search limit 64)  [assumptions=39, ontology=1]
   - std.cosmology.expansion::helium  COMPARED(chi2.hi=633055868094488899750261273472032780665605137588441/2639837332428943396005405729093786204253528155750400 dimensionless (~0.239809))  [assumptions=6, ontology=1]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=10, ontology=1]
   - std.cosmology.expansion::sn_shape COMPARED(chi2=[4146533783908897/140737488355328, 8293067567819565/281474976710656] (~[29.462895, 29.462895]))  [assumptions=8, ontology=1]

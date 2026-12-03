@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-7aa3568161dddaf8cb58e0808f5ef01cee5021c692cfdf5fbe6f37660fa67ce7`
+- Attempt: `attempt-9c41ffe01970f9ab7329e9584ae87c522a38e4e6837b27a6ed9adda69257e9dd`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `ce47f0a5bd0ada0a5adb3c1be49a367de8201a103e6e23f4664e08a005f7ff09`
-- Inputs SHA-256: `00b6906bbfe7c8b1b4319a715cf4d265e4413b3e722d0502330b742bc809ae6e`
-- Body SHA-256: `867cc1d2ea0c68c860d11133b45005d7d8abaec2d5a84ca3e471b047387ecc98`
+- IR SHA-256: `90b8e649224aea52164e10a468ce08b12ad18c8a81b505032180377b6fdddea2`
+- Inputs SHA-256: `005228c754d1aecabb63273e4deaec082de0cac12568b45a72e3580b4167bcda`
+- Body SHA-256: `22ef12e879a82e394b993824af8974b357a97bda27dd777a3a21cbc3e6792602`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=2, numeric_literals=17, dropped_assumptions=0, candidate_assumptions=4, price=19
+- Also: `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unused Parameters: M_B, delay
 - Unsatisfied Conditioning: regime.template_near_fiducial
