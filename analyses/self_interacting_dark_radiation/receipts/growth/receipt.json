@@ -1,0 +1,171 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-fc0526df3d6c6b96bcfbc254b10237a6bcd39d994146edfb869768a19a00270e",
+    "timestamp_utc": "unix:1796322812",
+    "plumb_version": "0.0.1",
+    "target": "analyses/self_interacting_dark_radiation/candidate.plumb",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "4b400f618ad867c12f10f41b3ebab5424de4c9c3ba32e6b7e4fca01c8c10d641",
+    "ir_sha256": "24a54078b7f6d6bffe9aecbf6d8679c9e212a1cf19ad82950570c933fa5326a5",
+    "body_sha256": "5f87da50b09350353f6d159d3f39b37b06f093d1b152f4eef94db226c2082d32",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 2,
+        "numeric_literals": 7,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 3,
+        "price": 12
+      },
+      "unsatisfied_conditioning": [
+        "regime.s8_reduction",
+        "regime.velocity_index"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "24a54078b7f6d6bffe9aecbf6d8679c9e212a1cf19ad82950570c933fa5326a5",
+    "scope_id": "std.cosmology.growth",
+    "coverage": {
+      "total_obligations": 2,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 2
+      },
+      "first_blocked": "std.cosmology.growth::growth_desi"
+    },
+    "findings": {
+      "std.cosmology.growth::growth_desi": {
+        "obligation_id": "std.cosmology.growth::growth_desi",
+        "observed": [
+          {
+            "name": "desi_dr1_lrg2_fsigma8",
+            "symbol": "std.cosmology.lss.growth.desi_dr1_lrg2_fsigma8",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.growth.desi_growth_sample"
+              ],
+              "tags": [
+                "benchmark.desi_dr1_catalog"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.velocity_index",
+          "detail": "`desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.primordial_fluid": {
+              "id": "ontology.cand.primordial_fluid",
+              "kind": "physical_ontology",
+              "statement": "Massless hidden radiation present through BBN, with w = c_s² = 1/3, vanishing anisotropic stress, unchanged active-neutrino weak spectra, and zero dark-matter momentum exchange.",
+              "introduced_by": "candidate self_interacting_dark_radiation"
+            },
+            "regime.shapefit_response": {
+              "id": "regime.shapefit_response",
+              "kind": "regime_approximation",
+              "statement": "T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "regime.velocity_index": {
+              "id": "regime.velocity_index",
+              "kind": "regime_approximation",
+              "statement": "Scale-independent linear growing mode and standard velocity-density continuity",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr1_lrg2_fsigma8"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr1_lrg2_fsigma8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.desi_dr1_lrg2_fsigma8": "regime.shapefit_response,regime.velocity_index"
+        }
+      },
+      "std.cosmology.growth::shear_s8": {
+        "obligation_id": "std.cosmology.growth::shear_s8",
+        "observed": [
+          {
+            "name": "des_y6_s8",
+            "symbol": "std.cosmology.lss.lensing.des_y6_s8",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.des_y3_shear_correlations"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.s8_reduction",
+          "detail": "`des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.primordial_fluid": {
+              "id": "ontology.cand.primordial_fluid",
+              "kind": "physical_ontology",
+              "statement": "Massless hidden radiation present through BBN, with w = c_s² = 1/3, vanishing anisotropic stress, unchanged active-neutrino weak spectra, and zero dark-matter momentum exchange.",
+              "introduced_by": "candidate self_interacting_dark_radiation"
+            },
+            "regime.s8_reduction": {
+              "id": "regime.s8_reduction",
+              "kind": "regime_approximation",
+              "statement": "Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response",
+              "introduced_by": "des_y6_s8"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_y6_s8"
+            }
+          }
+        },
+        "active_biases": [
+          "des_y6_s8.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.des_y6_s8": "regime.s8_reduction"
+        }
+      }
+    }
+  }
+}

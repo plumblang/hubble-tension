@@ -1,0 +1,377 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-bdba0a6810fc28d487cedec47dd5911821ef0ed4e69524c0a9e20b024301a705",
+    "timestamp_utc": "unix:1796322805",
+    "plumb_version": "0.0.1",
+    "target": "analyses/self_interacting_dark_radiation/candidate.plumb",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "348d9eac958b9478cbd44780c0cefc887bc31c771557750abbcdb97f7b293cab",
+    "ir_sha256": "81d497254d35ccd9881e9cadb816586eeaa610264e2919ef6f33fd5a741c1a84",
+    "body_sha256": "aa3485452b0d5e9ef306b07d93d56cef0fb37eada70406ec6a9790447c34da93",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "vacuous",
+      "next_action": "reduce_freedom",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 11,
+        "candidate_assumptions": 4,
+        "dropped_assumptions": 2,
+        "price": 13
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "81d497254d35ccd9881e9cadb816586eeaa610264e2919ef6f33fd5a741c1a84",
+    "scope_id": "std.cosmology.bbn",
+    "coverage": {
+      "total_obligations": 3,
+      "uncovered": 0,
+      "counts": {
+        "compared": 3
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "std.cosmology.bbn::deuterium": {
+        "obligation_id": "std.cosmology.bbn::deuterium",
+        "observed": [
+          {
+            "name": "cooke_2018_dh",
+            "symbol": "std.cosmology.bbn.primordial.cooke_2018_dh",
+            "lineage": {
+              "origins": [],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "absorber_deuterium_fit(calibration.primordial_deuterium_fit)",
+              "observation_sha256": "inline:cooke_2018_dh",
+              "prediction_sha256": "bridge:self_interacting_dark_radiation.bbn.deuterium_ratio",
+              "axis_sha256": "",
+              "value": "1971651918364068855891639087892092712502548121929/338596178912743096988731548734082534551104688304900",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate self_interacting_dark_radiation.bbn.deuterium_ratio"
+            },
+            "ontology.cand.primordial_fluid": {
+              "id": "ontology.cand.primordial_fluid",
+              "kind": "physical_ontology",
+              "statement": "Massless hidden radiation present through BBN, with w = c_s² = 1/3, vanishing anisotropic stress, unchanged active-neutrino weak spectra, and zero dark-matter momentum exchange.",
+              "introduced_by": "candidate self_interacting_dark_radiation"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "candidate self_interacting_dark_radiation.bbn.deuterium_ratio"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "std.cosmology.bbn::deuterium::box.b": {
+              "id": "std.cosmology.bbn::deuterium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02259426168, 0.02259426168]",
+              "introduced_by": "self_interacting_dark_radiation_at_claim"
+            },
+            "std.cosmology.bbn::deuterium::box.fluid_neff": {
+              "id": "std.cosmology.bbn::deuterium::box.fluid_neff",
+              "kind": "mathematical_premise",
+              "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
+              "introduced_by": "self_interacting_dark_radiation_at_claim"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "self_interacting_dark_radiation.bbn.deuterium_ratio",
+        "measures": {
+          "at.b.fixed": "282428271/12500000000",
+          "at.b.unit": "Dimensionless",
+          "at.fluid_neff.fixed": "570275859/25000000000",
+          "at.fluid_neff.unit": "Dimensionless",
+          "chi2.hi": "1971651918364068855891639087892092712502548121929/338596178912743096988731548734082534551104688304900",
+          "chi2_min.hi": "1971651918364068855891639087892092712502548121929/338596178912743096988731548734082534551104688304900",
+          "chi2_min.lo": "1971651918364068855877400953829462658233780167609/338596178912743096988733204822561207480912112488225",
+          "witness.b": "282428271/12500000000",
+          "witness.b.unit": "Dimensionless",
+          "witness.fluid_neff": "570275859/25000000000",
+          "witness.fluid_neff.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.bbn::global_joint": {
+        "obligation_id": "std.cosmology.bbn::global_joint",
+        "observed": [
+          {
+            "name": "cooke_2018_dh",
+            "symbol": "std.cosmology.bbn.primordial.cooke_2018_dh",
+            "lineage": {
+              "origins": [],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "aver_2021_yp",
+            "symbol": "std.cosmology.bbn.primordial.aver_2021_yp",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.hebcd_sbs0940_544_2"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "absorber_deuterium_fit(calibration.primordial_deuterium_fit);nebular_helium_fit(calibration.primordial_helium_fit)",
+              "observation_sha256": "inline:cooke_2018_dh;inline:aver_2021_yp",
+              "prediction_sha256": "bridge:self_interacting_dark_radiation.bbn.deuterium_ratio,self_interacting_dark_radiation.bbn.helium_mass_fraction",
+              "axis_sha256": ";",
+              "value": "501637318206567364695194554042848209169/1361129467683753853853498429727072845824",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "candidate self_interacting_dark_radiation.bbn.deuterium_ratio"
+            },
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate self_interacting_dark_radiation.bbn.helium_mass_fraction"
+            },
+            "ontology.cand.primordial_fluid": {
+              "id": "ontology.cand.primordial_fluid",
+              "kind": "physical_ontology",
+              "statement": "Massless hidden radiation present through BBN, with w = c_s² = 1/3, vanishing anisotropic stress, unchanged active-neutrino weak spectra, and zero dark-matter momentum exchange.",
+              "introduced_by": "candidate self_interacting_dark_radiation"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "candidate self_interacting_dark_radiation.bbn.deuterium_ratio, candidate self_interacting_dark_radiation.bbn.helium_mass_fraction"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "std.cosmology.bbn::deuterium::box.b": {
+              "id": "std.cosmology.bbn::deuterium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02259426168, 0.02259426168]",
+              "introduced_by": "self_interacting_dark_radiation_at_claim"
+            },
+            "std.cosmology.bbn::deuterium::box.fluid_neff": {
+              "id": "std.cosmology.bbn::deuterium::box.fluid_neff",
+              "kind": "mathematical_premise",
+              "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
+              "introduced_by": "self_interacting_dark_radiation_at_claim"
+            },
+            "std.cosmology.bbn::global_joint::box.b": {
+              "id": "std.cosmology.bbn::global_joint::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02259426168, 0.02259426168]",
+              "introduced_by": "self_interacting_dark_radiation_at_claim"
+            },
+            "std.cosmology.bbn::global_joint::box.fluid_neff": {
+              "id": "std.cosmology.bbn::global_joint::box.fluid_neff",
+              "kind": "mathematical_premise",
+              "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
+              "introduced_by": "self_interacting_dark_radiation_at_claim"
+            },
+            "std.cosmology.bbn::helium::box.b": {
+              "id": "std.cosmology.bbn::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02259426168, 0.02259426168]",
+              "introduced_by": "self_interacting_dark_radiation_at_claim"
+            },
+            "std.cosmology.bbn::helium::box.fluid_neff": {
+              "id": "std.cosmology.bbn::helium::box.fluid_neff",
+              "kind": "mathematical_premise",
+              "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
+              "introduced_by": "self_interacting_dark_radiation_at_claim"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_dh.noise",
+          "aver_2021_yp.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "self_interacting_dark_radiation.bbn.deuterium_ratio,self_interacting_dark_radiation.bbn.helium_mass_fraction",
+        "measures": {
+          "at.b.fixed": "282428271/12500000000",
+          "at.b.unit": "Dimensionless",
+          "at.fluid_neff.fixed": "570275859/25000000000",
+          "at.fluid_neff.unit": "Dimensionless",
+          "aver_2021_yp.chi2.hi": "146106987439802821156959287184618501523046875/402807210148459380493988911299711029701771264",
+          "chi2.hi": "501637318206567364695194554042848209169/1361129467683753853853498429727072845824",
+          "chi2_min.hi": "501637318206567364695194554042848209169/1361129467683753853853498429727072845824",
+          "chi2_min.lo": "250818659103283682347470055881437626149/680564733841876926926749214863536422912",
+          "cooke_2018_dh.chi2.hi": "1971651918364068855891639087892092712502548121929/338596178912743096988731548734082534551104688304900",
+          "joint.blocks": "std.cosmology.bbn::deuterium,std.cosmology.bbn::helium",
+          "q_dmap.hi": "254655082565560593/1361129467683753853853498429727072845824",
+          "q_dmap.lo": "-127261025665269979/680564733841876926926749214863536422912",
+          "witness.b": "282428271/12500000000",
+          "witness.b.unit": "Dimensionless",
+          "witness.fluid_neff": "570275859/25000000000",
+          "witness.fluid_neff.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.bbn::helium": {
+        "obligation_id": "std.cosmology.bbn::helium",
+        "observed": [
+          {
+            "name": "aver_2021_yp",
+            "symbol": "std.cosmology.bbn.primordial.aver_2021_yp",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.hebcd_sbs0940_544_2"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "nebular_helium_fit(calibration.primordial_helium_fit)",
+              "observation_sha256": "inline:aver_2021_yp",
+              "prediction_sha256": "bridge:self_interacting_dark_radiation.bbn.helium_mass_fraction",
+              "axis_sha256": "",
+              "value": "146106987439802821156959287184618501523046875/402807210148459380493988911299711029701771264",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_helium_fit": {
+              "id": "calibration.primordial_helium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Nebular helium extrapolation to zero metallicity",
+              "introduced_by": "candidate self_interacting_dark_radiation.bbn.helium_mass_fraction"
+            },
+            "ontology.cand.primordial_fluid": {
+              "id": "ontology.cand.primordial_fluid",
+              "kind": "physical_ontology",
+              "statement": "Massless hidden radiation present through BBN, with w = c_s² = 1/3, vanishing anisotropic stress, unchanged active-neutrino weak spectra, and zero dark-matter momentum exchange.",
+              "introduced_by": "candidate self_interacting_dark_radiation"
+            },
+            "regime.fields_central_rates": {
+              "id": "regime.fields_central_rates",
+              "kind": "regime_approximation",
+              "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
+              "introduced_by": "candidate self_interacting_dark_radiation.bbn.helium_mass_fraction"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "aver_2021_yp"
+            },
+            "std.cosmology.bbn::helium::box.b": {
+              "id": "std.cosmology.bbn::helium::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02259426168, 0.02259426168]",
+              "introduced_by": "self_interacting_dark_radiation_at_claim"
+            },
+            "std.cosmology.bbn::helium::box.fluid_neff": {
+              "id": "std.cosmology.bbn::helium::box.fluid_neff",
+              "kind": "mathematical_premise",
+              "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
+              "introduced_by": "self_interacting_dark_radiation_at_claim"
+            }
+          }
+        },
+        "active_biases": [
+          "aver_2021_yp.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "self_interacting_dark_radiation.bbn.helium_mass_fraction",
+        "measures": {
+          "at.b.fixed": "282428271/12500000000",
+          "at.b.unit": "Dimensionless",
+          "at.fluid_neff.fixed": "570275859/25000000000",
+          "at.fluid_neff.unit": "Dimensionless",
+          "chi2.hi": "146106987439802821156959287184618501523046875/402807210148459380493988911299711029701771264",
+          "chi2_min.hi": "146106987439802821156959287184618501523046875/402807210148459380493988911299711029701771264",
+          "chi2_min.lo": "146106987439802821156900938265424854485546875/402807210148459380493988911299711029701771264",
+          "witness.b": "282428271/12500000000",
+          "witness.b.unit": "Dimensionless",
+          "witness.fluid_neff": "570275859/25000000000",
+          "witness.fluid_neff.unit": "Dimensionless"
+        }
+      }
+    }
+  }
+}
