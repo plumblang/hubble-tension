@@ -1,0 +1,113 @@
+import std.cosmology.expansion
+import std.cosmology.same_host
+import analyses.screened_fifth_force.candidate
+
+-- Shared primary point from witness.json. Keep the measured Pantheon+ cross block.
+compare screened_primary_witness: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn, desi_dr2_bao, planck_pr4_camspec_compressed, cooke_2018_dh, aver_2021_yp, moresco_2020_cc15, valcin_2026_gc_age ~ screened_fifth_force
+  at little_h = 0.6834, b = 0.02238, bc = 0.1398, M_B = -19.408 mag, delay = 0.25 Gyr, x = 0.032
+  accept pantheon_plus_calibrator_mb.chi2 <= 9
+  accept pantheon_plus_disjoint_sn.chi2 <= 40
+  accept desi_dr2_bao.chi2 <= 25
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  accept cooke_2018_dh.chi2 <= 9
+  accept aver_2021_yp.chi2 <= 9
+  accept moresco_2020_cc15.chi2 <= 25
+  accept valcin_2026_gc_age.chi2 <= 9
+  expect compared
+  by consistency_graph
+
+-- Same omission points as baseline/core_controls.plumb. The triple uses the full baseline box.
+compare early_and_ladder: planck_pr4_camspec_compressed, pantheon_plus_calibrator_mb ~ flat_lcdm_background
+  at little_h = 0.6724786, b = 0.02223208, bc = 0.14207901, M_B = -19.252917112 mag
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  accept pantheon_plus_calibrator_mb.chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare early_and_shape: planck_pr4_camspec_compressed, pantheon_plus_disjoint_sn ~ flat_lcdm_background
+  at little_h = 0.6724786, b = 0.02223208, bc = 0.14207901, M_B = -19.44253 mag
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  accept pantheon_plus_disjoint_sn.chi2 <= 40
+  expect compared
+  by consistency_graph
+
+compare ladder_and_shape: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ flat_lcdm_background
+  at little_h = 0.72, bc = 0.149, M_B = -19.30421 mag
+  accept pantheon_plus_calibrator_mb.chi2 <= 9
+  accept pantheon_plus_disjoint_sn.chi2 <= 40
+  expect compared
+  by consistency_graph
+
+compare baseline_triple: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn, planck_pr4_camspec_compressed ~ flat_lcdm_background
+  accept pantheon_plus_calibrator_mb.chi2 <= 9
+  accept pantheon_plus_disjoint_sn.chi2 <= 40
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+-- Leave x unbound. Only a comparison whose routed prediction reads x gets its default box.
+compare reads_ladder: pantheon_plus_calibrator_mb ~ screened_fifth_force
+  at M_B = -19.408 mag
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare reads_shape: pantheon_plus_disjoint_sn ~ screened_fifth_force
+  at little_h = 0.6834, bc = 0.1398, M_B = -19.408 mag
+  accept chi2 <= 40
+  expect compared
+  by consistency_graph
+
+compare reads_bao: desi_dr2_bao ~ screened_fifth_force
+  at little_h = 0.6834, b = 0.02238, bc = 0.1398
+  accept chi2 <= 25
+  expect compared
+  by consistency_graph
+
+compare reads_early: planck_pr4_camspec_compressed ~ screened_fifth_force
+  at little_h = 0.6834, b = 0.02238, bc = 0.1398
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare reads_deuterium: cooke_2018_dh ~ screened_fifth_force
+  at b = 0.02238
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare reads_helium: aver_2021_yp ~ screened_fifth_force
+  at b = 0.02238
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare reads_clocks: moresco_2020_cc15 ~ screened_fifth_force
+  at little_h = 0.6834, bc = 0.1398
+  accept chi2 <= 25
+  expect compared
+  by consistency_graph
+
+compare reads_age: valcin_2026_gc_age ~ screened_fifth_force
+  at little_h = 0.6834, bc = 0.1398, delay = 0.25 Gyr
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare reads_same_host: cchp_r24_ceph_minus_trgb ~ screened_fifth_force
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+-- The two routed x dependencies also change the budget decision.
+compare ladder_at_zero_enhancement: pantheon_plus_calibrator_mb ~ screened_fifth_force
+  at M_B = -19.408 mag, x = 0
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare same_host_at_max_enhancement: cchp_r24_ceph_minus_trgb ~ screened_fifth_force
+  at x = 0.35
+  accept chi2 <= 18
+  expect conflict certified_enclosure
+  by consistency_graph
