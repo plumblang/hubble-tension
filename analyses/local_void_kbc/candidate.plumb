@@ -1,0 +1,36 @@
+import std.cosmology.expansion
+
+assumption ontology.cand.hbk_mond_void: PhysicalOntology "Haslbauer, Banik and Kroupa: Maxwell–Boltzmann seed in a flat matter-plus-Lambda exterior, MOND shell acceleration and a time-independent external field."
+
+def hbk_seed_deficit(x, strength) = strength * x^2 * exp(-x^2 / 2)
+def hbk_seed_mass_deficit(x, strength) = strength * x^5 * integral(u in range(0, 1), u^4 * exp(-(x * u)^2 / 2))
+def hbk_newtonian_external(external) = external^2 / (1 + external)
+def hbk_mond_ratio(internal, external) = if internal == 0 then 0 else internal * (0.5 + sqrt(0.25 + 1 / sqrt(internal^2 + external^2)))
+def hbk_redshift_factor(a, beta, potential) = sqrt((1 + beta) / (1 - beta)) * exp(potential) / a
+
+theory local_void_kbc {
+  radius in [50, 1030] Mpc
+  strength in [0.00001, 0.01]
+  external in [0, 0.5]
+  assume ontology.cand.hbk_mond_void
+  def background_rate(z): km/s/Mpc = 67.4 km/s/Mpc * E_flat(z, 0.315)
+  def dimensionless_seed(r: Mpc) = hbk_seed_deficit(r / radius, strength)
+  def enclosed_seed_mass_deficit(r: Mpc) = hbk_seed_mass_deficit(r / radius, strength)
+  def radial_acceleration_over_a0(n) = hbk_mond_ratio(n, hbk_newtonian_external(external))
+}
+
+theory local_void_kbc_at_claim extends local_void_kbc {
+  radius in [228.2, 228.2] Mpc
+  strength in [0.0000376, 0.0000376]
+  external in [0.055, 0.055]
+}
+
+theory local_void_kbc_dovekie extends local_void_kbc {
+}
+
+theory local_void_kbc_at_claim_dovekie extends local_void_kbc_at_claim {
+}
+
+claim hbk_redshift_without_void: hbk_redshift_factor(1 / 2, 0, 0) == 2
+  expect conditional_result
+  by interval_enclosure

@@ -1,0 +1,123 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-a35e33ea294f16e267f750cb2c5cb9c0414bc86ed3064f8cbfd751aaca7673a7",
+    "timestamp_utc": "unix:1796323466",
+    "plumb_version": "0.0.1",
+    "target": "analyses/local_void_kbc/candidate.plumb",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "f5edc3b046075364b3a240107337904fdf42a7980a3fc82140da37a4818c985f",
+    "ir_sha256": "adc454fcfaea8a5bd446edc2f540e0d7fde1e573b9071911b5ce31840c977723",
+    "body_sha256": "f2b9ce0f706060f15129e32d41afe10dc031bc418117d825a37e125c312f33b6",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 3,
+        "numeric_literals": 6,
+        "candidate_assumptions": 1,
+        "dropped_assumptions": 0,
+        "price": 9
+      },
+      "unused_parameters": [
+        "external",
+        "radius",
+        "strength"
+      ],
+      "unsatisfied_conditioning": [
+        "ontology.cold_dark_matter"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "adc454fcfaea8a5bd446edc2f540e0d7fde1e573b9071911b5ce31840c977723",
+    "scope_id": "std.cosmology.duality",
+    "coverage": {
+      "total_obligations": 1,
+      "uncovered": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "std.cosmology.duality::duality_tilt"
+    },
+    "findings": {
+      "std.cosmology.duality::duality_tilt": {
+        "obligation_id": "std.cosmology.duality::duality_tilt",
+        "observed": [
+          {
+            "name": "artola_2026_duality_tilt",
+            "symbol": "std.cosmology.propagation.artola_2026_duality_tilt",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers",
+                "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "ontology.cold_dark_matter",
+          "detail": "`desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cand.hbk_mond_void": {
+              "id": "ontology.cand.hbk_mond_void",
+              "kind": "physical_ontology",
+              "statement": "Haslbauer, Banik and Kroupa: Maxwell–Boltzmann seed in a flat matter-plus-Lambda exterior, MOND shell acceleration and a time-independent external field.",
+              "introduced_by": "candidate local_void_kbc"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "regime.flat_lcdm_background": {
+              "id": "regime.flat_lcdm_background",
+              "kind": "regime_approximation",
+              "statement": "Spatially flat FLRW radiation + matter + cosmological-constant background.",
+              "introduced_by": "artola_2026_duality_tilt"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "artola_2026_duality_tilt"
+            }
+          }
+        },
+        "active_biases": [
+          "artola_2026_duality_tilt.noise"
+        ],
+        "checker_id": "consistency_graph"
+      }
+    }
+  }
+}
