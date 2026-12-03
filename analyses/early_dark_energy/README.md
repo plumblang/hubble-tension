@@ -14,6 +14,8 @@ An initially frozen scalar briefly raises the expansion rate near matter–radia
 
 The [spectral point comparison](../../research/09-spectral-points.md) evaluates the lensed TT, TE and EE predictions against the ACT and Planck releases at this cosmology.
 
+The study box covers the mechanism prior in f_c, log₁₀z_c and θ_i and restricts the background to h ∈ [0.6, 0.8], ωb ∈ [0.0214, 0.0234] and ωbc ∈ [0.13, 0.15]. The Jhaveri point is inside it. The Poulin SH0ES-inclusive point at ωbc = 0.15505 is tested separately. The scalar visibility angle needs a map to the source's acoustic coordinate and the primary compression's last-scattering convention. The fluid envelope omits the θ_i response and has a 1.24% drag-radius discrepancy at Jhaveri. The two fixed scalar tests establish no bound on the scalar or BAO response over the box. The BBN calculation assumes negligible frozen scalar energy during nucleosynthesis and no coupling to the plasma. [Domain and replacement checks](../../research/09-spectral-points.md#parameter-domains)
+
 ### Reproduce the scalar ruler in Plumb
 
 The [fixed-point theory](scalar_point.plumb) shoots the scalar with CLASS_EDE to compute the drag radius and uses it in the 13 DESI DR2 distance ratios. The [referee scope](../../baseline/conditional_desi.plumb) explicitly grants the literature analysis its fiducial-template transfer and uses the study's χ² budget of 25. The late distances use its flat matter-plus-Λ quadrature. The spectral calculation above instead takes all distances directly from CLASS.
