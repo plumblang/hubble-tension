@@ -1,0 +1,489 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "certificate_memo_hits": [
+      "d5800f13d245e50cb61d6dd73a4c4d9f8f873f1d23b53ca460cb016092a12e50"
+    ],
+    "attempt_id": "attempt-f3a4f3e4e2ce84dded66fd07e58ce4301c6fb500313aadff90dcad643c8f6fb7",
+    "timestamp_utc": "unix:1796328060",
+    "plumb_version": "0.0.1",
+    "target": "analyses/interacting_vacuum_h_rho_vac/candidate.plumb",
+    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
+    "inputs_sha256": "422d8210e40db8087200ad1bf689f930f327a5bf1ca09f005bf04963dc50e526",
+    "ir_sha256": "553b00078e9862a8468f830e98ba324aa9fe5f19d522b8beb9f8716e947b70d2",
+    "body_sha256": "b3f713e0a9d62583a8f7196fab46b90825524e5d1774460b5ae41a11a04a8de8",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "status": "uncovered",
+      "secondary_statuses": [
+        "vacuous"
+      ],
+      "next_action": "escalate_tier",
+      "complexity": {
+        "free_parameters": 3,
+        "numeric_literals": 197,
+        "candidate_assumptions": 11,
+        "dropped_assumptions": 7,
+        "price": 207
+      },
+      "exceeded_limits": [
+        "limit price <= 12"
+      ],
+      "unused_parameters": [
+        "delay"
+      ],
+      "unsatisfied_conditioning": [
+        "regime.r22_kinematic_q0j0",
+        "regime.template_near_fiducial"
+      ]
+    },
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "553b00078e9862a8468f830e98ba324aa9fe5f19d522b8beb9f8716e947b70d2",
+    "scope_id": "std.cosmology.expansion.dovekie",
+    "coverage": {
+      "total_obligations": 3,
+      "uncovered": 2,
+      "counts": {
+        "blocked": 2,
+        "compared": 1
+      },
+      "first_blocked": "std.cosmology.expansion.dovekie::bao_desi_dr2"
+    },
+    "findings": {
+      "std.cosmology.expansion.dovekie::bao_desi_dr2": {
+        "obligation_id": "std.cosmology.expansion.dovekie::bao_desi_dr2",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.template_near_fiducial",
+          "detail": "`desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "calibration.pantheon_disjoint": {
+              "id": "calibration.pantheon_disjoint",
+              "kind": "calibration_and_instrument",
+              "statement": "Use the Pantheon+ STAT+SYS marginal of 1,298 SH0ES-excised rows with zHD > 0.01. Approximate residuals from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 20 redshift bins.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "ontology.cand.geodesic_vacuum": {
+              "id": "ontology.cand.geodesic_vacuum",
+              "kind": "physical_ontology",
+              "statement": "Exact vacuum with Q = beta H V into vacuum, Q-mu parallel to the CDM four-velocity, and zero comoving vacuum perturbation.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02237, 0.02237]",
+              "introduced_by": "interacting_vacuum_h_rho_vac_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.14237, 0.14237]",
+              "introduced_by": "interacting_vacuum_h_rho_vac_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.beta": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.beta",
+              "kind": "mathematical_premise",
+              "statement": "beta in [0.2, 0.2]",
+              "introduced_by": "interacting_vacuum_h_rho_vac_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6732, 0.6732]",
+              "introduced_by": "interacting_vacuum_h_rho_vac_at_claim_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "exchange_geometry.bao_ratios",
+        "measures": {
+          "at.b.fixed": "2237/100000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "14237/100000",
+          "at.bc.unit": "Dimensionless",
+          "at.beta.fixed": "1/5",
+          "at.beta.unit": "Dimensionless",
+          "at.little_h.fixed": "1683/2500",
+          "at.little_h.unit": "Dimensionless",
+          "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
+        }
+      },
+      "std.cosmology.expansion.dovekie::dovekie_sn": {
+        "obligation_id": "std.cosmology.expansion.dovekie::dovekie_sn",
+        "observed": [
+          {
+            "name": "des_dovekie_split_sn",
+            "symbol": "std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split)",
+              "observation_sha256": "ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7",
+              "prediction_sha256": "bridge:interacting_vacuum_h_rho_vac_at_claim_dovekie.split",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b",
+              "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
+              "value": "[863145576709969/35184372088832, 3452582306840837/140737488355328]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac_at_claim_dovekie.split"
+            },
+            "calibration.pantheon_disjoint": {
+              "id": "calibration.pantheon_disjoint",
+              "kind": "calibration_and_instrument",
+              "statement": "Use the Pantheon+ STAT+SYS marginal of 1,298 SH0ES-excised rows with zHD > 0.01. Approximate residuals from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 20 redshift bins.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "ontology.cand.geodesic_vacuum": {
+              "id": "ontology.cand.geodesic_vacuum",
+              "kind": "physical_ontology",
+              "statement": "Exact vacuum with Q = beta H V into vacuum, Q-mu parallel to the CDM four-velocity, and zero comoving vacuum perturbation.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "regime.gl8_quadrature": {
+              "id": "regime.gl8_quadrature",
+              "kind": "regime_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac_at_claim_dovekie.split"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_dovekie_split_sn"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.bc": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.14237, 0.14237]",
+              "introduced_by": "interacting_vacuum_h_rho_vac_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.beta": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.beta",
+              "kind": "mathematical_premise",
+              "statement": "beta in [0.2, 0.2]",
+              "introduced_by": "interacting_vacuum_h_rho_vac_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
+              "kind": "mathematical_premise",
+              "statement": "des_offset in [-1, 1] mag",
+              "introduced_by": "interacting_vacuum_h_rho_vac_at_claim_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6732, 0.6732]",
+              "introduced_by": "interacting_vacuum_h_rho_vac_at_claim_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "des_dovekie_split_sn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "interacting_vacuum_h_rho_vac_at_claim_dovekie.split",
+        "measures": {
+          "at.bc.fixed": "14237/100000",
+          "at.bc.unit": "Dimensionless",
+          "at.beta.fixed": "1/5",
+          "at.beta.unit": "Dimensionless",
+          "at.des_offset.hi": "1",
+          "at.des_offset.lo": "-1",
+          "at.des_offset.unit": "mag",
+          "at.little_h.fixed": "1683/2500",
+          "at.little_h.unit": "Dimensionless",
+          "chi2.hi": "3452582306840837/140737488355328",
+          "chi2.lo": "863145576709969/35184372088832",
+          "witness.bc": "14237/100000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.beta": "1/5",
+          "witness.beta.unit": "Dimensionless",
+          "witness.des_offset": "-87020161284349/1125899906842624",
+          "witness.des_offset.unit": "mag",
+          "witness.little_h": "1683/2500",
+          "witness.little_h.unit": "Dimensionless"
+        }
+      },
+      "std.cosmology.expansion.dovekie::shoes_mb": {
+        "obligation_id": "std.cosmology.expansion.dovekie::shoes_mb",
+        "observed": [
+          {
+            "name": "shoes_2022_mb_marginal",
+            "symbol": "std.astronomy.supernovae.shoes_2022.shoes_2022_mb_marginal",
+            "lineage": {
+              "origins": [
+                "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
+                "std.astronomy.ladder.parallax.lmc_deb",
+                "std.astronomy.ladder.parallax.ngc4258_maser",
+                "std.astronomy.ladder.same_host.r22_ceph_host_overlap",
+                "std.astronomy.supernovae.shoes_2022.r22_anand_common_events",
+                "std.astronomy.supernovae.shoes_2022.riess18_mw_spatial_scan_inputs",
+                "std.astronomy.supernovae.shoes_2022.shoes_2022_joint_fit",
+                "std.astronomy.supernovae.shoes_2022.sn2013aa_event",
+                "std.astronomy.supernovae.shoes_2022.sn2017cbv_event"
+              ],
+              "tags": [
+                "benchmark.pantheon_plus_magnitude_covariance",
+                "benchmark.sn1981b_event",
+                "benchmark.sn1999dq_event",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2001el_event",
+                "benchmark.sn2007sr_event",
+                "benchmark.sn2011fe_event",
+                "benchmark.sn2012cg_event",
+                "benchmark.sn2012fr_event"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.r22_kinematic_q0j0",
+          "detail": "`shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "calibration.lmc_deb_sb": {
+              "id": "calibration.lmc_deb_sb",
+              "kind": "calibration_and_instrument",
+              "statement": "LMC eclipsing binary surface brightness",
+              "introduced_by": "lmc_deb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
+              "introduced_by": "ngc4258_maser"
+            },
+            "calibration.pantheon_cepheid_distances": {
+              "id": "calibration.pantheon_cepheid_distances",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+ standardized calibrator magnitudes and released Cepheid host moduli, including host covariance",
+              "introduced_by": "candidate exchange_geometry.sn.m_b_pantheon_plus"
+            },
+            "calibration.pantheon_disjoint": {
+              "id": "calibration.pantheon_disjoint",
+              "kind": "calibration_and_instrument",
+              "statement": "Use the Pantheon+ STAT+SYS marginal of 1,298 SH0ES-excised rows with zHD > 0.01. Approximate residuals from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 20 redshift bins.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "calibration.shoes_2022_baseline": {
+              "id": "calibration.shoes_2022_baseline",
+              "kind": "calibration_and_instrument",
+              "statement": "SH0ES three-anchor Cepheid and supernova ladder",
+              "introduced_by": "candidate exchange_geometry.sn.m_b_pantheon_plus"
+            },
+            "calibration.sn_standardization": {
+              "id": "calibration.sn_standardization",
+              "kind": "calibration_and_instrument",
+              "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
+              "introduced_by": "candidate exchange_geometry.sn.m_b_pantheon_plus"
+            },
+            "ontology.cand.geodesic_vacuum": {
+              "id": "ontology.cand.geodesic_vacuum",
+              "kind": "physical_ontology",
+              "statement": "Exact vacuum with Q = beta H V into vacuum, Q-mu parallel to the CDM four-velocity, and zero comoving vacuum perturbation.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "regime.r22_kinematic_q0j0": {
+              "id": "regime.r22_kinematic_q0j0",
+              "kind": "regime_approximation",
+              "statement": "Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows.",
+              "introduced_by": "shoes_2022_mb_marginal"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate interacting_vacuum_h_rho_vac"
+            },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "maser_disk_sys"
+            },
+            "stat.gaussian_geometric": {
+              "id": "stat.gaussian_geometric",
+              "kind": "statistical_model",
+              "statement": "Gaussian statistical uncertainty on geometric distance anchor.",
+              "introduced_by": "ngc4258_maser"
+            },
+            "stat.r22_gls_projection": {
+              "id": "stat.r22_gls_projection",
+              "kind": "statistical_model",
+              "statement": "Linear Gaussian projection of published R22 covariance",
+              "introduced_by": "shoes_2022_mb_marginal"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.M_B": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.M_B",
+              "kind": "mathematical_premise",
+              "statement": "M_B in [-19.6, -19.1] mag",
+              "introduced_by": "interacting_vacuum_h_rho_vac_at_claim_dovekie"
+            }
+          }
+        },
+        "active_biases": [
+          "shoes_2022_mb_marginal.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "exchange_geometry.sn.m_b_pantheon_plus",
+        "measures": {
+          "at.M_B.hi": "-191/10",
+          "at.M_B.lo": "-98/5",
+          "at.M_B.unit": "mag",
+          "conditioning.missing.shoes_2022_mb_marginal": "regime.r22_kinematic_q0j0"
+        }
+      }
+    }
+  }
+}
