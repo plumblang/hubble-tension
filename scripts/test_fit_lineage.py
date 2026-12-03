@@ -121,6 +121,19 @@ class FitLineageTest(unittest.TestCase):
             "sign_switching_vacuum": {"planck", "act", "spt", "desi", "pantheon"},
             "cepheid_crowding": {"r22", "riess24_jwst_ceph"},
             "sn_host_mass_step": {"h0dn", "pantheon", "r22", "f25_trgb"},
+            "jedamzik_pmf_shoes_medians": {"planck", "desi", "pantheon", "r22"},
+            "worldcup_ide_a": {"planck", "act", "spt", "desi", "pantheon"},
+            "worldcup_ide_ab": {"planck", "act", "spt", "desi", "pantheon", "r22"},
+            "camarena_p3": {
+                "planck", "pantheon_2017", "shoes_r19", "6df_bao",
+                "sdss_mgs_bao", "boss_dr12_bao_rsd", "moresco", "firas", "spt_ksz",
+            },
+            "act_sidr": {"planck", "act", "desi"},
+            "world_cup_emg_a": {"planck", "act", "spt", "desi", "pantheon"},
+            "aloni_wzdr_d_plus": {
+                "planck", "boss_dr12_bao_rsd", "6df_bao", "sdss_mgs_bao", "pantheon_2017", "r22",
+            },
+            "lane_timescape": {"pantheon"},
         }
         self.assertEqual({key: families for key, (_, families) in FITS.items()}, expected)
 
@@ -180,6 +193,21 @@ class FitLineageTest(unittest.TestCase):
         self.assertEqual(point_fit("sn_host_mass_step", "h0dn_at_claim"), "sn_host_mass_step")
         self.assertIsNone(point_fit("cepheid_crowding", "primary_witness"))
         self.assertIsNone(point_fit("cepheid_crowding", "fixed_pantheon_template"))
+        self.assertEqual(point_fit("pmf_baryon_clumping", "primary_witness"), "jedamzik_pmf_shoes_medians")
+        self.assertEqual(point_fit("pmf_baryon_clumping", "parthenope_at_claim"), "jedamzik_pmf_shoes_medians")
+        self.assertIsNone(point_fit("interacting_vacuum_h_rho_vac", "primary_witness"))
+        self.assertIsNone(point_fit("interacting_vacuum_h_rho_vac", "zero_coupling"))
+        self.assertEqual(point_fit("interacting_vacuum_h_rho_vac", "fluid_uncalibrated"), "worldcup_ide_a")
+        self.assertEqual(point_fit("interacting_vacuum_h_rho_vac", "fluid_calibrated"), "worldcup_ide_ab")
+        self.assertEqual(point_fit("compensated_lambda_ltb", "primary_witness"), "camarena_p3")
+        self.assertEqual(point_fit("self_interacting_dark_radiation", "bbn_at_claim"), "act_sidr")
+        self.assertEqual(point_fit("quartic_early_modified_gravity", "bbn_at_claim"), "world_cup_emg_a")
+        self.assertEqual(point_fit("wess_zumino_dark_radiation", "bbn_at_claim"), "aloni_wzdr_d_plus")
+        self.assertEqual(point_fit("timescape", "dovekie_at_claim"), "lane_timescape")
+        self.assertIsNone(point_fit("ide_h_rho_dm", "primary_witness"))
+        self.assertIsNone(point_fit("late_g_transition", "primary_witness"))
+        self.assertIsNone(point_fit("local_void_kbc", "primary_witness"))
+        self.assertIsNone(point_fit("pmf_phenomenological_clumping", "primary_witness"))
 
 
 if __name__ == "__main__":

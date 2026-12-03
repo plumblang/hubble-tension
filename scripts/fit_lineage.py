@@ -29,6 +29,42 @@ FITS = {
     # Roy Choudhury Table 1 magnitude-only row: H0DN V00, Hoyt-corrected
     # Pantheon+ flow magnitudes and the unchanged multi-indicator calibration.
     "sn_host_mass_step": ("https://arxiv.org/abs/2607.24443v2", {"h0dn", "pantheon", "r22", "f25_trgb"}),
+    # Jedamzik et al. Table 6 PL+DESI+PP+M_b one-dimensional marginal medians
+    # (reconstructed vector, not a published joint optimizer).
+    "jedamzik_pmf_shoes_medians": (
+        "https://arxiv.org/html/2503.09599v2", {"planck", "desi", "pantheon", "r22"},
+    ),
+    # World Cup II interacting-fluid A (uncalibrated) and A+B (SH0ES-calibrated)
+    # optimizers. The Kaeonikhom Fig. 6 geodesic benchmark and β=0 control are
+    # controlled predictions and intentionally omit a published fit ID.
+    "worldcup_ide_a": (
+        "https://arxiv.org/html/2607.13283v1", {"planck", "act", "spt", "desi", "pantheon"},
+    ),
+    "worldcup_ide_ab": (
+        "https://arxiv.org/html/2607.13283v1", {"planck", "act", "spt", "desi", "pantheon", "r22"},
+    ),
+    # Camarena et al. Eq. (21) fixed-P3 full-data fit (Planck 2018, original
+    # Pantheon, Reid-era R19 M_B, 6dF/MGS/BOSS BAO, chronometers, FIRAS, SPT kSZ).
+    "camarena_p3": (
+        "https://arxiv.org/abs/2205.05422v2",
+        {"planck", "pantheon_2017", "shoes_r19", "6df_bao", "sdss_mgs_bao",
+         "boss_dr12_bao_rsd", "moresco", "firas", "spt_ksz"},
+    ),
+    # ACT DR6 P-ACT-LB archived minimum for constant self-interacting dark radiation.
+    "act_sidr": ("https://arxiv.org/html/2503.14454v2", {"planck", "act", "desi"}),
+    # World Cup II uncalibrated A optimizer for quartic early modified gravity.
+    "world_cup_emg_a": (
+        "https://arxiv.org/html/2607.13283v1", {"planck", "act", "spt", "desi", "pantheon"},
+    ),
+    # Aloni et al. Table VIII D+ optimizer (Planck 2018, BOSS/6dF/MGS BAO,
+    # original Pantheon, and SH0ES calibration sharing the r22 ladder lineage).
+    "aloni_wzdr_d_plus": (
+        "https://arxiv.org/abs/2111.00014v2",
+        {"planck", "boss_dr12_bao_rsd", "6df_bao", "sdss_mgs_bao", "pantheon_2017", "r22"},
+    ),
+    # Lane et al. §4.5 and Figs. 1 and 8 frequentist profile-likelihood maximum
+    # for Pantheon+ (P+1690 at z_CMB >= 0.033).
+    "lane_timescape": ("https://arxiv.org/abs/2311.01438v2", {"pantheon"}),
 }
 
 PRIMARY_FITS = {
@@ -39,6 +75,12 @@ PRIMARY_FITS = {
     "cold_nede": "cold_nede",
     "sign_switching_vacuum": "sign_switching_vacuum",
     "sn_host_mass_step": "sn_host_mass_step",
+    "pmf_baryon_clumping": "jedamzik_pmf_shoes_medians",
+    "compensated_lambda_ltb": "camarena_p3",
+    "self_interacting_dark_radiation": "act_sidr",
+    "quartic_early_modified_gravity": "world_cup_emg_a",
+    "wess_zumino_dark_radiation": "aloni_wzdr_d_plus",
+    "timescape": "lane_timescape",
 }
 
 
@@ -47,10 +89,21 @@ def point_fit(idea, case):
         return "poulin"
     if case in {"primary_dovekie_witness", "dovekie_witness"} and idea == "late_w0wa":
         return "popovic"
-    if case == "parthenope_at_claim" and idea in {"early_dark_energy", "varying_electron_mass", "cold_nede"}:
+    if idea == "interacting_vacuum_h_rho_vac":
+        if case == "fluid_uncalibrated":
+            return "worldcup_ide_a"
+        if case == "fluid_calibrated":
+            return "worldcup_ide_ab"
+        return None
+    if case == "parthenope_at_claim" and idea in {
+        "early_dark_energy", "varying_electron_mass", "cold_nede", "pmf_baryon_clumping",
+    }:
         return PRIMARY_FITS[idea]
-    if case == "bbn_at_claim" and idea == "cold_nede":
-        return "cold_nede"
+    if case == "bbn_at_claim" and idea in {
+        "cold_nede", "self_interacting_dark_radiation",
+        "quartic_early_modified_gravity", "wess_zumino_dark_radiation",
+    }:
+        return PRIMARY_FITS[idea]
     if case in {
         "primary_witness", "growth_at_claim", "dovekie_at_claim",
         "h0dn_at_claim", "same_host_at_claim", "duality_at_claim",

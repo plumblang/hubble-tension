@@ -57,6 +57,14 @@ EXTRA_CASES = {
     "cold_nede": [
         ("parthenope_at_claim", PRIMARY, "cold_nede_parthenope", "witness.json"),
     ],
+    "pmf_baryon_clumping": [
+        ("parthenope_at_claim", PRIMARY, "pmf_baryon_clumping_parthenope", "witness.json"),
+    ],
+    "interacting_vacuum_h_rho_vac": [
+        ("zero_coupling", PRIMARY, "interacting_vacuum_h_rho_vac_zero_coupling", None),
+        ("fluid_uncalibrated", PRIMARY, "interacting_fluid_uncalibrated", None),
+        ("fluid_calibrated", PRIMARY, "interacting_fluid_calibrated", None),
+    ],
 }
 
 
@@ -201,7 +209,12 @@ def audit_cases(folder):
         cases.append((name, scope, model, None))
         if pinned != theory:
             cases.append((f"{name}_at_claim", scope, pinned + suffix, None))
-    if theory == "cold_nede":
+    if theory in {
+        "cold_nede",
+        "self_interacting_dark_radiation",
+        "quartic_early_modified_gravity",
+        "wess_zumino_dark_radiation",
+    }:
         cases.extend([
             ("bbn", "std.cosmology.bbn", box, None),
             ("bbn_at_claim", "std.cosmology.bbn", pinned, None),

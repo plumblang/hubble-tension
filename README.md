@@ -2,7 +2,7 @@
 
 Each directory in `analyses/` represents one proposed mechanism. Its README identifies the source papers, equations, test point and limits. Its candidate predicts observables under stated assumptions. The [triage report](triage_report.md) links each verdict to the receipt. [Flat ΛCDM](baseline/README.md) is the reference control.
 
-The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **11410f9a5d8b45465670a1e230941b9d3e39c6ef**, with embedded standard-library lock SHA-256 **ed506163a1556a0cb33954b4feab833e2c559d1cbe20e70501066d56c4e64b19**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
+The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **d3a04e3b376248cff873d470277dece209c884c9**, with embedded standard-library lock SHA-256 **b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
 
 ## Literature analyses
 
@@ -23,9 +23,27 @@ Each row identifies the source point or correction used for a ranked proposal.
 | Mechanism | Corpus ID | Point or correction tested |
 |---|---|---|
 | [Cold NEDE](analyses/cold_nede/README.md) | `ede-cold-nede` | Niedermann–Sloth joint optimizer including the SH0ES likelihood. |
+| [PMF baryon clumping](analyses/pmf_baryon_clumping/README.md) | `recombination-pmf-mhd` | Reconstructed Table VI marginal medians from the Jedamzik–Pogosian–Abel MHD ionization fit. |
 | [Sign-switching vacuum](analyses/sign_switching_vacuum/README.md) | `late-de-vacuum-sign-switch` | World Cup optimizer with CMB, BAO and relative Pantheon+ distances. |
+| [Interacting vacuum ($H\rho_{\rm vac}$)](analyses/interacting_vacuum_h_rho_vac/README.md) | `ide-vacuum-h-rho-de` | Kaeonikhom Fig. 6 geodesic benchmark and $\beta=0$ control, plus World Cup II fluid A and A+B fits. |
 | [Distance-dependent Cepheid crowding](analyses/cepheid_crowding/README.md) | `cepheid-unrecognized-crowding` | Linear magnitude bias normalized to bridge the full reported distance-scale difference. |
 | [SN Ia host-mass step](analyses/sn_host_mass_step/README.md) | `sn-host-mass-step` | Published color-dependent reassignment of Pantheon+ rows propagated through the H0DN fit. |
+| [Compensated $\Lambda$LTB void](analyses/compensated_lambda_ltb/README.md) | `local-void-gr-compensated-ltb` | Reconstructed Camarena et al. Eq. (21) fixed-$P_3$ full-data geometry. |
+| [Self-interacting dark radiation](analyses/self_interacting_dark_radiation/README.md) | `radiation-constant-fluid` | ACT DR6 P-ACT-LB archived minimum for a constant self-interacting fluid. |
+| [Quartic early modified gravity](analyses/quartic_early_modified_gravity/README.md) | `emg-quartic-positive-xi` | World Cup II uncalibrated A optimizer with reconstructed Pantheon+ shape magnitude. |
+| [Wess–Zumino stepped dark radiation](analyses/wess_zumino_dark_radiation/README.md) | `radiation-wzdr-step` | Aloni et al. Table VIII D+ optimizer for the post-BBN entropy-step model. |
+
+## Additional editorial analyses
+
+Outside the first-ten editorial benchmark set and confirmatory hash draw, the repository also audits Timescape cosmology and four further distinct mechanisms across interacting dark energy, modified gravity, local voids, and phenomenological magnetic clumping.
+
+| Mechanism | Corpus ID | Point or benchmark tested |
+|---|---|---|
+| [Timescape](analyses/timescape/README.md) | `inhomogeneous-timescape` | Lane et al. frequentist Pantheon+ profile maximum ($f_{v0}=0.675$, $z_{\rm CMB}\ge 0.033$). |
+| [Interacting vacuum ($H\rho_c$)](analyses/ide_h_rho_dm/README.md) | `ide-vacuum-h-rho-c` | Reconstructed Pan et al. Table II CMB+DESI+Pantheon+ marginal centers. |
+| [Late gravitational-strength step](analyses/late_g_transition/README.md) | `local-gstep-sn-only` | Marra & Perivolaropoulos Fig. 2 benchmark ($G_{\rm earlier}/G_N=0.88$, $z_t=0.01$). |
+| [KBC void with MOND outflow](analyses/local_void_kbc/README.md) | `local-void-hbk-mond` | Haslbauer, Banik & Kroupa Table 4 Maxwell–Boltzmann fiducial seed. |
+| [Three-zone baryon clumping (M1)](analyses/pmf_phenomenological_clumping/README.md) | `recombination-clumping-pdf` | Reconstructed Jedamzik & Pogosian Table I Planck+H3 M1 marginal means. |
 
 ## Shared conventions
 
