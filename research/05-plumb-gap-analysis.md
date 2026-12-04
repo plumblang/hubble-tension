@@ -213,9 +213,9 @@ unit "1". The receipt keeps them separate.
 
 | # | Requirement | Status | Evidence and the gap |
 | --- | --- | --- | --- |
-| R1 | Multi-file workspace (plumb-hubble imports std plus local `ladder.*` modules) | **partial** | `loader::load_program(entry, workspace_root, std_root)` resolves `import a.b` → `<ws>/a/b.plumb` and `std.x` → `<std>/x.plumb`, verified by `<std>/lock.json`. But the runner doesn't call it, `resolve.rs:56-70` still rejects non-listed imports, and all modules merge into **one flat namespace** (a duplicate `M_B` in two modules gives P0121). Selective/aliased imports are in flight |
+| R1 | Multi-file workspace (hubble-tension imports std plus local `ladder.*` modules) | **partial** | `loader::load_program(entry, workspace_root, std_root)` resolves `import a.b` → `<ws>/a/b.plumb` and `std.x` → `<std>/x.plumb`, verified by `<std>/lock.json`. But the runner doesn't call it, `resolve.rs:56-70` still rejects non-listed imports, and all modules merge into **one flat namespace** (a duplicate `M_B` in two modules gives P0121). Selective/aliased imports are in flight |
 | R2 | Lockfile pinning across repos | **partial** | `plumb.lock/v1` with per-module `revision/supersedes` and artifact `path/sha256/byte_length` exists, and it refuses duplicate/unknown keys, traversal, and symlink escape. Only the std lock feeds the artifact store, and there's no workspace lock or `plumb lock` CLI. The receipt `std_lock_sha256` is a placeholder |
-| R3 | Data artifacts referenced from another repo | **partial** | Today any file in the nearby `data/` dirs is hashed and served by sha. That works for plumb-hubble's `data/` if the module sits one or two levels below it, but it's implicit: there's no declared path, cwd `examples/data` leaks in, and only JSON schemas parse |
+| R3 | Data artifacts referenced from another repo | **partial** | Today any file in the nearby `data/` dirs is hashed and served by sha. That works for hubble-tension's `data/` if the module sits one or two levels below it, but it's implicit: there's no declared path, cwd `examples/data` leaks in, and only JSON schemas parse |
 | R4 | Stacked results (an M_B or H0 posterior with covariance and ledger consumed downstream) | **missing** | There's no "output" of a compare (`measures` are strings). `emitted_artifacts` is unused, and `derived from` is unchecked. Only the ledger propagates, via `scope … after` |
 | R5 | SH0ES GLS y = Lq, 3492×47, C 3492² (solve for q, not just evaluate χ²) | **missing (solve)** / **partial (evaluate, small n)** | You can evaluate χ² at a supplied q̂ (expt C). There's no solver, no optimality certificate, no Σ_q. Scale fails three ways: exact LDLᵀ cost, the step budget, and dense-JSON matrix size |
 | R6 | Fitting/profiling vs fixed-point compare | **missing** (interval boxes in flight) | Every compare takes a point. In-flight `at H0 in [a, b]` gives a box *input*, but nothing yet minimises over it |
@@ -336,10 +336,10 @@ a strong golden claim.
 
 ---
 
-## 4. Recommended layout for `plumb-hubble`
+## 4. Recommended layout for `hubble-tension`
 
 ```text
-plumb-hubble/
+hubble-tension/
   plumb.lock                    # plumb.lock/v1: workspace modules + every data artifact (path, sha256, byte_length)
   vendor/plumb/                 # git submodule pinned to a Plumb commit; provides std/ and std/lock.json
   ladder/                       # workspace modules -> `import ladder.<...>`
@@ -378,7 +378,7 @@ Conventions:
 - Until A2/B1 land, M0 can rely on today's implicit discovery: JSON artifacts in `ladder/../data/` (the module's
   parent or grandparent `data/` dir) are found by sha256 automatically.
 - Promotion: once a module's receipt is golden and reviewed, copy it into `plumb/std/cosmology/ladder/...` as a new
-  locked revision (`revision`, `supersedes`). Never edit a pinned revision in place (rule 7). plumb-hubble then
+  locked revision (`revision`, `supersedes`). Never edit a pinned revision in place (rule 7). hubble-tension then
   switches its import to the `std.` path and keeps the receipt diff as evidence.
 
 ---
