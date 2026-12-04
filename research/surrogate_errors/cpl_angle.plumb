@@ -17,7 +17,9 @@ claim historical_distance_floor: integral(x in range(0.032, 1), 2 / sqrt(histori
   expect conditional_result
   by certified_quadrature
 
--- Conditional on the 34 Mpc distance-error certificate on the historical box.
+assumption regime.historical_cpl_distance_bound: RegimeApproximation "The two-panel CPL early-distance rule is within 34 Mpc of the continuous integral on the historical rectangle, as certified by certify_gl8.py."
+
 claim historical_angle_propagation: 149 * 34 / (6075 * (6075 - 34)) < 0.00014
+  assuming regime.historical_cpl_distance_bound
   expect conditional_result
   by exact_rational
