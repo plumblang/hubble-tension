@@ -1,4 +1,3 @@
-# TODO(plumb-native): populate `"includes"` on folded covariances (e.g. cc_moresco15_cov.json) so Plumb's double-count guard executes on real flagship data (see plumb-notes/TODO.md E2).
 """Convert the pinned Union3 and BC03 releases. Requires astropy and numpy."""
 import argparse
 import csv
@@ -34,7 +33,7 @@ def write(directory, name, schema, **fields):
     return digest
 
 
-def block(directory, name, role, unit, redshifts, means, covariances, **responses):
+def block(directory, name, role, unit, redshifts, means, covariances, includes=None, **responses):
     labels = [f"{name}_{i:02}" for i in range(1, len(means) + 1)]
     axes = [dict(id=k, role=role, unit=unit, coordinate=f"z={z}")
             for k, z in zip(labels, redshifts, strict=True)]
@@ -44,10 +43,12 @@ def block(directory, name, role, unit, redshifts, means, covariances, **response
             for i, k in enumerate(labels)]
     write(directory, name + "_means", "table", axis_manifest_sha256=axis_hash,
           columns=list(columns), rows=rows)
+    included = includes or {}
     for suffix, cov in covariances.items():
         np.linalg.cholesky(np.asarray(cov, dtype=float))
         write(directory, name + "_" + suffix, "matrix", axis_manifest_sha256=axis_hash,
-              labels=labels, includes=[], entries=[[str(x) for x in row] for row in cov])
+              labels=labels, includes=included.get(suffix, []),
+              entries=[[str(x) for x in row] for row in cov])
 
 
 def inverse_spd(matrix):
@@ -109,7 +110,8 @@ def chronometers(raw, dest):
         raise ValueError(f"BC03 extraction mismatch: {checks}")
     print("BC03 reference entries", *checks)
     block(dest, "cc_moresco15", "cc.bc03_rate", "km/s/Mpc", z, h,
-          {"cov": cov, "diag_cov": diag}, imf=imf, sps=sps)
+          {"cov": cov, "diag_cov": diag}, includes={"cov": ["cc_imf", "cc_sps"]},
+          imf=imf, sps=sps)
 
 
 if __name__ == "__main__":
