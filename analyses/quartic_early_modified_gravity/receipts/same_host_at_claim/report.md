@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-af81898372ce7ee6887932b9fe49ea670e8c92f3a4357b9211c20f7fa720ce2f`
+- Attempt: `attempt-745fa79b5a8a860de0000c947d0ce04003475c4e537662efb66c2cace8b4da3f`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `5f8095a727df5d748cdca1600c2797bf3bfb2b703d7bd24baf3ee033ae9e60a5`
-- Inputs SHA-256: `833f9a1d3898dac0a5728b0091a592f294f56d8e616033842fd2827b33af278d`
-- Body SHA-256: `e2f3ff8f97e1c1ae0c40d584b44b3ae3f009ee6569233ad0bda0ffbbc1587f6d`
+- IR SHA-256: `02d97f114de35e9a8d367d1a436396f0a2a0ada96ef51d7700a9b506e6aac640`
+- Inputs SHA-256: `67db1e03da58ad909ed58d334487f0f2c0d029687babec811dae482ccf0afc7d`
+- Body SHA-256: `f0562d76bc6023d54e03f4fa514c30afca4a92c24b5d02057341cd253feec1e9`
 
 ## Audit Summary
 
@@ -24,4 +24,4 @@
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `quartic_early_modified_gravity_at_claim` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=4, ontology=1]
+  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `quartic_early_modified_gravity_at_claim` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=7, ontology=1]

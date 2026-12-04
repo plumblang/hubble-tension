@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "8299ca174e40bcdf9ed4296225fc69d5fe73ffc7fef98504210afb0af5eb32bc",
-      "8cd25bd985ef5f60b0283add1eb692c083c82953bc63ab3e65407666bf58e61e"
+      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
+      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
     ],
-    "attempt_id": "attempt-30ea871ab8e5efeb1823caadd008ce5643a8587307c458914b5411c7166baba9",
-    "timestamp_utc": "unix:1796334376",
+    "attempt_id": "attempt-0ba6e67b0e435079fce1dd108cb1f0868cc552600d05d0f1bf06f021ce797b8e",
+    "timestamp_utc": "unix:1796354587",
     "plumb_version": "0.0.1",
     "target": "baseline/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "efc2379596adff125ffd3ff3aee56b019fcea4a7bdd2273a712973e9bec76260",
-    "ir_sha256": "8e1656ef33be66f9fc651d335e2bda5c3a6f4446b6b06559a7f2c50feff27a6f",
-    "body_sha256": "6d21333d0da53f1ef3d5c4d1cad6b9ab9687d044788f223f6060cc09b0e3098e",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "18a438edec063aa911b89fd0c9fd66d551e800b378275bb0efe169c792f8f98a",
+    "ir_sha256": "8e11bf8a580ef4819162523e4d5a59bdd9e2c318f7fe199fc68d34c52340b8f3",
+    "body_sha256": "52515d5819e253c85731aaa4ef9a764bdc0fd892465aea68a62ba9064c25c6b7",
     "execution": {
       "state": "completed"
     }
@@ -30,7 +30,7 @@
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "8e1656ef33be66f9fc651d335e2bda5c3a6f4446b6b06559a7f2c50feff27a6f",
+    "ir_sha256": "8e11bf8a580ef4819162523e4d5a59bdd9e2c318f7fe199fc68d34c52340b8f3",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -171,7 +171,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -192,7 +196,7 @@
               "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
               "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
               "prediction_sha256": "bridge:flat_lcdm_background.bao_ratios",
-              "covariance_sha256": "13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685",
+              "covariance_sha256": "591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
               "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
               "value": "32346764336771207539406928108090300069/1329227995784915872903807060280344576",
               "unit": "dimensionless"
@@ -248,6 +252,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -341,7 +351,7 @@
               "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
               "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
               "prediction_sha256": "bridge:flat_lcdm_background.cc.bc03_rate",
-              "covariance_sha256": "1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
               "value": "2256527180071238748721494321138408837088011/348449143727040986586495598010130648530944",
               "unit": "dimensionless"
@@ -361,6 +371,12 @@
               "kind": "regime_approximation",
               "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
               "introduced_by": "moresco_2020_cc15"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -535,7 +551,7 @@
             "record": {
               "metric": "chi2",
               "conditioning": "early_lcdm(regime.early_cmb_compression,ontology.standard_bbn_recombination)",
-              "observation_sha256": "bb72824b923a214542c5f30a5ce0f8c0bf6aee7add8684e6d868d286099ccc97",
+              "observation_sha256": "2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1",
               "prediction_sha256": "bridge:flat_lcdm_background.acoustic",
               "covariance_sha256": "7ecd2222545ed32fa8244c1f9d6b957130bc971b25ea550058b27f534a1ed860",
               "axis_sha256": "b06d926109f99500f6883daef43c98519a9fbc4df3773e4d689268fd0cf2ffd9",
@@ -579,7 +595,7 @@
             "regime.linearized_theta_star": {
               "id": "regime.linearized_theta_star",
               "kind": "regime_approximation",
-              "statement": "First-order acoustic-angle response at the DESI early-CMB mean baryon and baryon-plus-CDM densities. The residual across the parameter box is unbounded by the two reference checks.",
+              "statement": "First-order response at the DESI early-CMB mean densities. The 0.00002161 rad triangle bound combines the 0.0000215 rad flat T1 certificate in scripts/certify_theta.py at plumb-hubble 79c9fb92e0b4b2a791eb3288c64f59e5f10cbc46 with the affine coefficient change. It covers h in [0.6, 0.8], omega_b in [0.0214, 0.0234], omega_bc in [0.13, 0.15], and N_eff = 3.046 with the same background and recombination prescriptions. A uniform bound relative to a Boltzmann and recombination calculation remains open.",
               "introduced_by": "flat_lcdm_background.acoustic"
             },
             "regime.radiation_matter_drag": {
@@ -712,7 +728,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -913,7 +933,7 @@
             "regime.linearized_theta_star": {
               "id": "regime.linearized_theta_star",
               "kind": "regime_approximation",
-              "statement": "First-order acoustic-angle response at the DESI early-CMB mean baryon and baryon-plus-CDM densities. The residual across the parameter box is unbounded by the two reference checks.",
+              "statement": "First-order response at the DESI early-CMB mean densities. The 0.00002161 rad triangle bound combines the 0.0000215 rad flat T1 certificate in scripts/certify_theta.py at plumb-hubble 79c9fb92e0b4b2a791eb3288c64f59e5f10cbc46 with the affine coefficient change. It covers h in [0.6, 0.8], omega_b in [0.0214, 0.0234], omega_bc in [0.13, 0.15], and N_eff = 3.046 with the same background and recombination prescriptions. A uniform bound relative to a Boltzmann and recombination calculation remains open.",
               "introduced_by": "flat_lcdm_background.acoustic"
             },
             "regime.radiation_matter_drag": {
@@ -957,6 +977,18 @@
               "kind": "statistical_model",
               "statement": "Assumed hard envelope for sensitivity studies",
               "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",

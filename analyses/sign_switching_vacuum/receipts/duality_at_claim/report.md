@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-e63464bf5b580b578f2909b5c91997010e55fba628c05418285ebc62f8b082d6`
+- Attempt: `attempt-186fe06a23757d7be1f2388a1cd80e1e3f5271cd0e2a9cdef021cce6da7666ae`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `a57345d30736f8f192eb9d7ca8085b91f550133280735eeef4ce9424da2c2141`
-- Inputs SHA-256: `6d55510ac9f774a4695e79215095ee54ae74e2716c37518e27ea9cd68f904899`
-- Body SHA-256: `c9703b173963a9c07e06180e0969b1b9a0d212d3ee1886fd1a6dec918c743c21`
+- IR SHA-256: `cb6ed6922bccf013dd02ece3bd53c538311ff0c3902b308931ee13ecfde5de9f`
+- Inputs SHA-256: `c0a02760853bf3b9d71d57adfcb1b377a8580a431209afe9e037a4c5fb0cb9b9`
+- Body SHA-256: `5b4eb1105642a9bc8c2447dbfe5e8467294f063b7c4a929765272059567c00c5`
 
 ## Audit Summary
 
@@ -25,4 +25,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=6, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=7, ontology=2]

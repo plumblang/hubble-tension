@@ -62,17 +62,3 @@ theory self_interacting_dark_radiation_dovekie extends self_interacting_dark_rad
 }
 
 -- Released P-ACT-LB SIDR .minimum, uncalibrated by local supernovae.
-theory self_interacting_dark_radiation_at_claim extends self_interacting_dark_radiation {
-  little_h in [0.684357927, 0.684357927]
-  b in [0.02259426168, 0.02259426168]
-  cdm in [0.1181630366, 0.1181630366]
-  fluid_neff in [0.02281103436, 0.02281103436]
-}
-
-theory self_interacting_dark_radiation_at_claim_dovekie extends self_interacting_dark_radiation_at_claim {
-  des_offset in [-1, 1] mag
-  predict split assuming regime.cand.late_geometry, regime.gl8_quadrature, calibration.dovekie_split {
-    sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
-    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
-  }
-}

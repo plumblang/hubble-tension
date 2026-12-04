@@ -24,12 +24,6 @@ theory sn_host_mass_step extends flat_lcdm_background {
     assuming regime.flat_lcdm_background, ontology.cold_dark_matter, regime.template_near_fiducial
 }
 
--- Table 1's magnitude-only H0. The paper fits a local network, leaving the
--- matter densities unmeasured. They remain free within the study domain.
-theory sn_host_mass_step_at_claim extends sn_host_mass_step {
-  little_h in [0.73264, 0.73264]
-}
-
 -- reference.py refits the complete network before and after the row changes.
 -- To compare to the frozen original means, subtract (corrected minus original)
 -- from the physical prediction on BOTH axes of its original joint covariance.
@@ -40,18 +34,10 @@ theory sn_host_mass_step_h0dn extends sn_host_mass_step {
   }
 }
 
-theory sn_host_mass_step_at_claim_h0dn extends sn_host_mass_step_h0dn {
-  little_h in [0.73264, 0.73264]
-}
-
 -- The correction changes supernova standardization only. Velocity growth and
 -- weak lensing use the standard library's GR response and fluctuation amplitude.
 theory sn_host_mass_step_growth extends flat_lcdm_growth {
   assume calibration.cand.host_mass_reassignment
-}
-
-theory sn_host_mass_step_at_claim_growth extends sn_host_mass_step_growth {
-  little_h in [0.73264, 0.73264]
 }
 
 -- The Dovekie-only Hubble diagram uses its published modulus convention.
@@ -63,8 +49,4 @@ theory sn_host_mass_step_dovekie extends sn_host_mass_step {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
-}
-
-theory sn_host_mass_step_at_claim_dovekie extends sn_host_mass_step_dovekie {
-  little_h in [0.73264, 0.73264]
 }

@@ -31,13 +31,7 @@ theory cepheid_crowding extends flat_lcdm_growth {
     assuming regime.flat_lcdm_background, ontology.cold_dark_matter, regime.template_near_fiducial
 }
 
--- The benchmark fixes the crowding amplitude. Riess et al. did not supply
--- a joint best fit to this study's expansion data or nuisance parameters.
-theory cepheid_crowding_at_claim extends cepheid_crowding {
-  fraction in [1, 1]
-}
-
-theory cepheid_crowding_at_claim_fixed_pantheon_template extends cepheid_crowding_at_claim {
+theory cepheid_crowding_fixed_pantheon_template extends cepheid_crowding {
   predict sn.m_b_pantheon_plus = M_B + beta * pantheon_crowding_mb_response
     assuming regime.cand.fixed_pantheon_crowding_template, calibration.pantheon_cepheid_distances, calibration.sn_standardization
 }
@@ -50,8 +44,4 @@ theory cepheid_crowding_dovekie extends cepheid_crowding {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
-}
-
-theory cepheid_crowding_at_claim_dovekie extends cepheid_crowding_dovekie {
-  fraction in [1, 1]
 }

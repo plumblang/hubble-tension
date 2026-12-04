@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-41450de620c63b5eb20fe2364f402797f92c667ac17fdc57683ad1e5904a204e",
-    "timestamp_utc": "unix:1796333821",
+    "attempt_id": "attempt-9e8e5bb5fcdd94c360f6d70993a5e6b2e50171419bb4e7b7cd53cd91b74563da",
+    "timestamp_utc": "unix:1796354587",
     "plumb_version": "0.0.1",
     "target": "analyses/cold_nede/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "d6604416c07960c1e36ab746040e7b3150b31bdf6c0b27ce0cdaf6e3cd32101c",
-    "ir_sha256": "3810d3aa348b1920a8198903de707943019f72016a436d8310b0a249be1f3747",
-    "body_sha256": "107eccd1ad5aa1ce8086b64d431aee1a6d7a4534e497a50117c6f2fe582913b2",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "7c4869ef037fdc0470bef7ffae4d7a230eb2dd6947069d6fe834d922b6959d2d",
+    "ir_sha256": "ad25d6b84527975ff536a252635d44401c99d6f9d6346235657a97fea6307de4",
+    "body_sha256": "d8905c1331d1bdc53d239529803006cd1bd76f47adfa54c47a7da3753ea2a845",
     "execution": {
       "state": "completed"
     }
@@ -18,18 +18,25 @@
       "status": "vacuous",
       "next_action": "reduce_freedom",
       "complexity": {
-        "free_parameters": 0,
-        "numeric_literals": 20,
+        "free_parameters": 2,
+        "numeric_literals": 15,
         "candidate_assumptions": 3,
         "dropped_assumptions": 1,
-        "price": 21
+        "price": 18
       },
       "exceeded_limits": [
         "limit price <= 12"
-      ]
+      ],
+      "fixed_parameters": {
+        "b": "0.02296635",
+        "bc": "0.15353455",
+        "f_nede": "0.1296225",
+        "little_h": "0.7146053",
+        "log_mass": "2.574423"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "3810d3aa348b1920a8198903de707943019f72016a436d8310b0a249be1f3747",
+    "ir_sha256": "ad25d6b84527975ff536a252635d44401c99d6f9d6346235657a97fea6307de4",
     "scope_id": "std.cosmology.bbn",
     "coverage": {
       "total_obligations": 3,
@@ -105,7 +112,31 @@
               "id": "std.cosmology.bbn::deuterium::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02296635, 0.02296635]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.bc": {
+              "id": "std.cosmology.bbn::deuterium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.f_nede": {
+              "id": "std.cosmology.bbn::deuterium::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.little_h": {
+              "id": "std.cosmology.bbn::deuterium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.log_mass": {
+              "id": "std.cosmology.bbn::deuterium::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
             }
           }
         },
@@ -117,11 +148,27 @@
         "measures": {
           "at.b.fixed": "459327/20000000",
           "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
           "chi2.hi": "96114166529986381212396901303137215245966777189729/17616243149583471749733117581098079301701118928900",
           "chi2_min.hi": "96114166529986381212396901303137215245966777189729/17616243149583471749733117581098079301701118928900",
           "chi2_min.lo": "62296470933769093418907040140473512664794921875/11417981541647679048466287755595961091061972992",
           "witness.b": "459327/20000000",
-          "witness.b.unit": "Dimensionless"
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "3070691/20000000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.f_nede": "51849/400000",
+          "witness.f_nede.unit": "Dimensionless",
+          "witness.little_h": "7146053/10000000",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.log_mass": "2574423/1000000",
+          "witness.log_mass.unit": "Dimensionless"
         }
       },
       "std.cosmology.bbn::global_joint": {
@@ -213,19 +260,91 @@
               "id": "std.cosmology.bbn::deuterium::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02296635, 0.02296635]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.bc": {
+              "id": "std.cosmology.bbn::deuterium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.f_nede": {
+              "id": "std.cosmology.bbn::deuterium::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.little_h": {
+              "id": "std.cosmology.bbn::deuterium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.log_mass": {
+              "id": "std.cosmology.bbn::deuterium::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
             },
             "std.cosmology.bbn::global_joint::box.b": {
               "id": "std.cosmology.bbn::global_joint::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02296635, 0.02296635]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.bbn::global_joint"
+            },
+            "std.cosmology.bbn::global_joint::box.bc": {
+              "id": "std.cosmology.bbn::global_joint::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.bbn::global_joint"
+            },
+            "std.cosmology.bbn::global_joint::box.f_nede": {
+              "id": "std.cosmology.bbn::global_joint::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.bbn::global_joint"
+            },
+            "std.cosmology.bbn::global_joint::box.little_h": {
+              "id": "std.cosmology.bbn::global_joint::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.bbn::global_joint"
+            },
+            "std.cosmology.bbn::global_joint::box.log_mass": {
+              "id": "std.cosmology.bbn::global_joint::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.bbn::global_joint"
             },
             "std.cosmology.bbn::helium::box.b": {
               "id": "std.cosmology.bbn::helium::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02296635, 0.02296635]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.bc": {
+              "id": "std.cosmology.bbn::helium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.f_nede": {
+              "id": "std.cosmology.bbn::helium::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.little_h": {
+              "id": "std.cosmology.bbn::helium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.log_mass": {
+              "id": "std.cosmology.bbn::helium::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.bbn::helium"
             }
           }
         },
@@ -238,6 +357,14 @@
         "measures": {
           "at.b.fixed": "459327/20000000",
           "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
           "aver_2021_yp.chi2.hi": "33170363326843916749394410486697633430933416433289/105593493297157735840216229163751448170141126230016",
           "chi2.hi": "245434163786949640075288986483194553647/42535295865117307932921825928971026432",
           "chi2_min.hi": "245434163786949640075288986483194553647/42535295865117307932921825928971026432",
@@ -247,7 +374,15 @@
           "q_dmap.hi": "28739363005228335/42535295865117307932921825928971026432",
           "q_dmap.lo": "-55700392581697814512219036613/82494916638404481125168929034180818882922754867200",
           "witness.b": "459327/20000000",
-          "witness.b.unit": "Dimensionless"
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "3070691/20000000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.f_nede": "51849/400000",
+          "witness.f_nede.unit": "Dimensionless",
+          "witness.little_h": "7146053/10000000",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.log_mass": "2574423/1000000",
+          "witness.log_mass.unit": "Dimensionless"
         }
       },
       "std.cosmology.bbn::helium": {
@@ -323,7 +458,31 @@
               "id": "std.cosmology.bbn::helium::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02296635, 0.02296635]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.bc": {
+              "id": "std.cosmology.bbn::helium::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.f_nede": {
+              "id": "std.cosmology.bbn::helium::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.little_h": {
+              "id": "std.cosmology.bbn::helium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7146053, 0.7146053]",
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.log_mass": {
+              "id": "std.cosmology.bbn::helium::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.bbn::helium"
             }
           }
         },
@@ -335,11 +494,27 @@
         "measures": {
           "at.b.fixed": "459327/20000000",
           "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
+          "at.little_h.fixed": "7146053/10000000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
           "chi2.hi": "33170363326843916749394410486697633430933416433289/105593493297157735840216229163751448170141126230016",
           "chi2_min.hi": "33170363326843916749394410486697633430933416433289/105593493297157735840216229163751448170141126230016",
           "chi2_min.lo": "202455830852318827816084587490361570410377074329/644491536237535008790382258079537647522834022400",
           "witness.b": "459327/20000000",
-          "witness.b.unit": "Dimensionless"
+          "witness.b.unit": "Dimensionless",
+          "witness.bc": "3070691/20000000",
+          "witness.bc.unit": "Dimensionless",
+          "witness.f_nede": "51849/400000",
+          "witness.f_nede.unit": "Dimensionless",
+          "witness.little_h": "7146053/10000000",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.log_mass": "2574423/1000000",
+          "witness.log_mass.unit": "Dimensionless"
         }
       }
     }

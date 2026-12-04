@@ -26,7 +26,7 @@ The cosmology stays fixed in the at-claim column. The unreported absolute magnit
 | growth | [uncovered](receipts/growth/report.md) | [uncovered](receipts/growth_at_claim/report.md) | Velocity and shear compression need perturbation and transfer responses. |
 | dovekie | [uncovered](receipts/dovekie/report.md) | [contradicted](receipts/dovekie_at_claim/report.md) | The DR2 template is open. The fixed cosmology fails the Dovekie SN-only budget even with a free offset. |
 | h0dn | [uncovered](receipts/h0dn/report.md) | [uncovered](receipts/h0dn_at_claim/report.md) | V00 flow cosmography, CMB compression and BAO transfer. |
-| same_host | [not_contradicted](receipts/same_host/report.md) | [vacuous](receipts/same_host_at_claim/report.md) | The electron mass has returned to today's value. The pinned theory exceeds the price limit. |
+| same_host | [not_contradicted](receipts/same_host/report.md) | [not_contradicted](receipts/same_host_at_claim/report.md) | The electron mass has returned to today's value. The theory’s complexity price meets the cap of 12. |
 | duality | [uncovered](receipts/duality/report.md) | [uncovered](receipts/duality_at_claim/report.md) | The published tilt fit uses a flat ΛCDM BAO reduction. |
 
 At the post-BBN mass point, the PArthENoPE D-only likelihood gives χ² = 1.042 with nuclear-rate uncertainty. The independent calculation using PRIMAT’s 2024 grid gives 11.747 against the same budget of 9. Both reuse Cooke's absorbers. [Nuclear-rate comparisons and receipts](../../research/bbn_rates/README.md)

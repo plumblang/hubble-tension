@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "d5800f13d245e50cb61d6dd73a4c4d9f8f873f1d23b53ca460cb016092a12e50"
+      "6624fa246ce2868aad440169d065430fd32e6157eb7f8b08ae84decd8c03f578"
     ],
-    "attempt_id": "attempt-3f6da89e033c3abbf07bff315d3c3556b1da77e298dede8a0c0ba6e10e2ffbe6",
-    "timestamp_utc": "unix:1796334379",
+    "attempt_id": "attempt-7b2c3f3ba125957d370fece1460936210ff99bbbcedc6615261b8bd66f024640",
+    "timestamp_utc": "unix:1796354571",
     "plumb_version": "0.0.1",
     "target": "analyses/cepheid_crowding/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "4582b73e899c0f3e53959c86eeab6f5f854b19f935fdee508e8ab0c1e3bb2911",
-    "ir_sha256": "a6fcdadd53b8d566bc10d4304c86585302fa75eae4f7bcb1eaacf82dc5507a48",
-    "body_sha256": "529c78d2171c7a6fb1fc30b1b26fc112df7ad766178f6bf634cb65ebe437fc34",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "2a29b69704d236e9cbfbd9c96f731829773f4d0e01e5fde5ef8b9f60f8be4f94",
+    "ir_sha256": "a1e093b3c3de38f25ad048953a4789eb5939cafcb790517a99debb353ab8797a",
+    "body_sha256": "dad41846ffe3b4f0b6ef100e4752fd362dd5f09f8b8c38293cb4602e3443be21",
     "execution": {
       "state": "completed"
     }
@@ -21,18 +21,21 @@
       "status": "uncovered",
       "next_action": "escalate_tier",
       "complexity": {
-        "free_parameters": 2,
+        "free_parameters": 3,
         "numeric_literals": 3,
         "candidate_assumptions": 5,
         "dropped_assumptions": 1,
-        "price": 6
+        "price": 7
       },
       "unsatisfied_conditioning": [
         "regime.r22_kinematic_q0j0"
-      ]
+      ],
+      "fixed_parameters": {
+        "fraction": "1"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "a6fcdadd53b8d566bc10d4304c86585302fa75eae4f7bcb1eaacf82dc5507a48",
+    "ir_sha256": "a1e093b3c3de38f25ad048953a4789eb5939cafcb790517a99debb353ab8797a",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 4,
@@ -54,7 +57,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -75,7 +82,7 @@
               "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
               "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
               "prediction_sha256": "bridge:flat_lcdm_background.bao_ratios",
-              "covariance_sha256": "13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685",
+              "covariance_sha256": "591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
               "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
               "value": "32346764336771207539406928108090300069/1329227995784915872903807060280344576",
               "unit": "dimensionless"
@@ -132,6 +139,12 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
@@ -142,19 +155,25 @@
               "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.0214, 0.0234]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             },
             "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc": {
               "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.fraction": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [1, 1]",
+              "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
             },
             "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h": {
               "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             }
           }
         },
@@ -170,6 +189,8 @@
           "at.bc.hi": "3/20",
           "at.bc.lo": "13/100",
           "at.bc.unit": "Dimensionless",
+          "at.fraction.fixed": "1",
+          "at.fraction.unit": "Dimensionless",
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
@@ -189,6 +210,8 @@
           "witness.b.unit": "Dimensionless",
           "witness.bc": "7/50",
           "witness.bc.unit": "Dimensionless",
+          "witness.fraction": "1",
+          "witness.fraction.unit": "Dimensionless",
           "witness.little_h": "7/10",
           "witness.little_h.unit": "Dimensionless"
         }
@@ -259,19 +282,25 @@
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
               "kind": "mathematical_premise",
               "statement": "des_offset in [-1, 1] mag",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.fraction": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [1, 1]",
+              "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             }
           }
         },
@@ -287,6 +316,8 @@
           "at.des_offset.hi": "1",
           "at.des_offset.lo": "-1",
           "at.des_offset.unit": "mag",
+          "at.fraction.fixed": "1",
+          "at.fraction.unit": "Dimensionless",
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
@@ -296,6 +327,8 @@
           "witness.bc.unit": "Dimensionless",
           "witness.des_offset": "-17665490618197/9007199254740992",
           "witness.des_offset.unit": "mag",
+          "witness.fraction": "1",
+          "witness.fraction.unit": "Dimensionless",
           "witness.little_h": "7901449434629539/11258999068426240",
           "witness.little_h.unit": "Dimensionless"
         }
@@ -326,7 +359,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -347,7 +384,7 @@
               "conditioning": "dovekie_22bin_compression(calibration.dovekie_split);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
               "observation_sha256": "ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7;fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
               "prediction_sha256": "bridge:cepheid_crowding_dovekie.split,flat_lcdm_background.bao_ratios",
-              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b;13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685",
+              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b;591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
               "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106;8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
               "value": "[346038557579289067899/9223372036854775808, 86509639394837454943/2305843009213693952]",
               "unit": "1"
@@ -410,6 +447,12 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
@@ -420,61 +463,79 @@
               "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.0214, 0.0234]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             },
             "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc": {
               "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.fraction": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [1, 1]",
+              "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
             },
             "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h": {
               "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.bc": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
               "kind": "mathematical_premise",
               "statement": "des_offset in [-1, 1] mag",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.fraction": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [1, 1]",
+              "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             },
             "std.cosmology.expansion.dovekie::global_joint::box.b": {
               "id": "std.cosmology.expansion.dovekie::global_joint::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.0214, 0.0234]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             },
             "std.cosmology.expansion.dovekie::global_joint::box.bc": {
               "id": "std.cosmology.expansion.dovekie::global_joint::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             },
             "std.cosmology.expansion.dovekie::global_joint::box.des_offset": {
               "id": "std.cosmology.expansion.dovekie::global_joint::box.des_offset",
               "kind": "mathematical_premise",
               "statement": "des_offset in [-1, 1] mag",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
+            },
+            "std.cosmology.expansion.dovekie::global_joint::box.fraction": {
+              "id": "std.cosmology.expansion.dovekie::global_joint::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [1, 1]",
+              "introduced_by": "std.cosmology.expansion.dovekie::global_joint"
             },
             "std.cosmology.expansion.dovekie::global_joint::box.little_h": {
               "id": "std.cosmology.expansion.dovekie::global_joint::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             }
           }
         },
@@ -494,6 +555,8 @@
           "at.des_offset.hi": "1",
           "at.des_offset.lo": "-1",
           "at.des_offset.unit": "mag",
+          "at.fraction.fixed": "1",
+          "at.fraction.unit": "Dimensionless",
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
@@ -508,6 +571,8 @@
           "witness.bc.unit": "Dimensionless",
           "witness.des_offset": "-77476950445055/9007199254740992",
           "witness.des_offset.unit": "mag",
+          "witness.fraction": "1",
+          "witness.fraction.unit": "Dimensionless",
           "witness.little_h": "62980362118239581/90071992547409920",
           "witness.little_h.unit": "Dimensionless"
         }
@@ -618,13 +683,13 @@
               "id": "std.cosmology.expansion.dovekie::shoes_mb::box.M_B",
               "kind": "mathematical_premise",
               "statement": "M_B in [-19.6, -19.1] mag",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "cepheid_crowding_dovekie"
             },
             "std.cosmology.expansion.dovekie::shoes_mb::box.fraction": {
               "id": "std.cosmology.expansion.dovekie::shoes_mb::box.fraction",
               "kind": "mathematical_premise",
               "statement": "fraction in [1, 1]",
-              "introduced_by": "cepheid_crowding_at_claim_dovekie"
+              "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
             }
           }
         },

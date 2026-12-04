@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-8aac813709fad040bc0c2e62b2678d561ddfb790edd4480e1cc348336a270ec6`
+- Attempt: `attempt-9a37a63f8cf1718beb4fa55b1babd7f36cb1bb4940711d24aa1bfd9ffada0084`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
-- IR SHA-256: `157770c08efd688cc3944c5503c369222cf6b6e91f8be5b6158f5386feef2ff5`
-- Inputs SHA-256: `8c0bc244ec85a2ea49ac63c2794fcd66195e10f652e8f29be282f80a383eeda7`
-- Body SHA-256: `3f983844740c140bbfb2bfaa2d85fcb23e984a35a3d3e6b034d36683618c0574`
+- IR SHA-256: `518001608067564a0f792831e7e8c9912c1a555ad27a1792ac25ca0414aadd98`
+- Inputs SHA-256: `8227568da4aba587d91102ed60126f9494d02c41ecb58f0077b874db5e61a028`
+- Body SHA-256: `168aa0f33c59ab06c07b07eba321d349d2cb8f3a048ff1a930eedc743d32815b`
 
 ## Audit Summary
 
@@ -25,6 +25,6 @@
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=4, ontology=2]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
   - std.cosmology.expansion.h0dn::early_cmb BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=4, ontology=2]
-  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  [assumptions=8, ontology=1]
+  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  [assumptions=9, ontology=1]

@@ -1,10 +1,10 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-d7745847d3283228ae9fc1e20a47276d492aa68faf88bafa7915cc05535eff80`
+- Attempt: `attempt-a25f27b18bc552801e97e78c3cd1b242de657aea918f4488a42950f31be0c332`
 - Target: `baseline/candidate.plumb`
-- IR SHA-256: `e5b35fde9562076753dbe6abd2d46126180c5a976db83ca5ee90c6f6962be1ef`
-- Inputs SHA-256: `a394b9242fa58fdbfd203247a2984acf9fdc24b8e1b316665736bfd0cf3fa3c9`
-- Body SHA-256: `b11b0c30e7b10608cd66ddb383d6cd4025d969baced99a3befcfc00c5b6a7a90`
+- IR SHA-256: `a6b68516110d926554ca2e1490bb2dcfe8f4e1177e0f58ba049dfb14e979ed80`
+- Inputs SHA-256: `b36deb47b131484d89df241abf863c44880ab5093023a38c56e6ceb3bf93abd0`
+- Body SHA-256: `4bca102e0e95c6d80b76a8fd3fea22893c702ff51bcb8d615a45d0cc96ecc9a8`
 
 ## Audit Summary
 
@@ -21,4 +21,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt COMPARED(chi2=841/225 dimensionless)  [assumptions=4, ontology=1]
+  - std.cosmology.duality::duality_tilt COMPARED(chi2=841/225 dimensionless)  [assumptions=5, ontology=1]

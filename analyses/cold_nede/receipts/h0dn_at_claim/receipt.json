@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-950e591372ac9f206ae8dbb8dfee85cdfcba26868b7a180bba1a8d038f55b7e9",
-    "timestamp_utc": "unix:1796333827",
+    "attempt_id": "attempt-805c4e82974a0492d8eb0b238f59c88e783cf71f18f036787a1ad0c3a095e0ad",
+    "timestamp_utc": "unix:1796354582",
     "plumb_version": "0.0.1",
     "target": "analyses/cold_nede/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "c59ec88be60bcc55977d0273e8dc12b88c1e2a396aab75bb23c6a8f7f4b54483",
-    "ir_sha256": "daea3e2dc9130aa263427b7963ae82a1a70bb8fffcf4fa0cb40dd7fd9c87076b",
-    "body_sha256": "4d3c26f92fd58f8c7dc6f02939ccab54c18d2e1ec4368f8de325614015db7bac",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "a440a08083ba92b48d11d860bfcf0fb7e95bdfca40fb646b4d0da9a4fdd4dccb",
+    "ir_sha256": "76c50629010739dc6fe5901ef608dab1b0fa6bedb72290993b999dfb72109c1b",
+    "body_sha256": "4ef9d9f3c124fc5b7f883336fcd035a1b0f7383dfcb13b8a971db47c2eb32743",
     "execution": {
       "state": "completed"
     }
@@ -21,11 +21,11 @@
       ],
       "next_action": "escalate_tier",
       "complexity": {
-        "free_parameters": 0,
-        "numeric_literals": 20,
+        "free_parameters": 2,
+        "numeric_literals": 15,
         "candidate_assumptions": 6,
         "dropped_assumptions": 10,
-        "price": 30
+        "price": 27
       },
       "exceeded_limits": [
         "limit price <= 12"
@@ -34,10 +34,17 @@
         "regime.early_cmb_compression",
         "regime.h0dn_flow_cosmography",
         "regime.template_near_fiducial"
-      ]
+      ],
+      "fixed_parameters": {
+        "b": "0.02296635",
+        "bc": "0.15353455",
+        "f_nede": "0.1296225",
+        "little_h": "0.7146053",
+        "log_mass": "2.574423"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "daea3e2dc9130aa263427b7963ae82a1a70bb8fffcf4fa0cb40dd7fd9c87076b",
+    "ir_sha256": "76c50629010739dc6fe5901ef608dab1b0fa6bedb72290993b999dfb72109c1b",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
@@ -58,7 +65,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -108,6 +119,12 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
@@ -118,31 +135,31 @@
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02296635, 0.02296635]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.bc": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.15353455, 0.15353455]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.f_nede": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.f_nede",
               "kind": "mathematical_premise",
               "statement": "f_nede in [0.1296225, 0.1296225]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.7146053, 0.7146053]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.log_mass": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.log_mass",
               "kind": "mathematical_premise",
               "statement": "log_mass in [2.574423, 2.574423]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             }
           }
         },
@@ -232,31 +249,31 @@
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02296635, 0.02296635]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.bc": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.15353455, 0.15353455]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.f_nede": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.f_nede",
               "kind": "mathematical_premise",
               "statement": "f_nede in [0.1296225, 0.1296225]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.7146053, 0.7146053]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.log_mass": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.log_mass",
               "kind": "mathematical_premise",
               "statement": "log_mass in [2.574423, 2.574423]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             }
           }
         },
@@ -298,6 +315,11 @@
               "tags": [
                 "benchmark.carrick2015_ngc4993_flow",
                 "benchmark.h0dn_hubble_flow_masers",
+                "benchmark.mcp2020_cgcg074064",
+                "benchmark.mcp2020_ngc5765b",
+                "benchmark.mcp2020_ngc6264",
+                "benchmark.mcp2020_ngc6323",
+                "benchmark.mcp2020_ugc3789",
                 "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn2001ah_event"
               ],
@@ -324,13 +346,13 @@
               "id": "calibration.lmc_deb_sb",
               "kind": "calibration_and_instrument",
               "statement": "LMC eclipsing binary surface brightness",
-              "introduced_by": "lmc_deb"
+              "introduced_by": "lmc_deb_sys"
             },
             "calibration.ngc4258_maser_disk": {
               "id": "calibration.ngc4258_maser_disk",
               "kind": "calibration_and_instrument",
               "statement": "Keplerian water-maser disk in NGC 4258",
-              "introduced_by": "ngc4258_maser"
+              "introduced_by": "ngc4258_geom"
             },
             "calibration.pantheon_cepheid_distances": {
               "id": "calibration.pantheon_cepheid_distances",
@@ -366,7 +388,7 @@
               "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
               "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
-              "introduced_by": "lmc_deb_sys"
+              "introduced_by": "ngc4258_geom"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -386,17 +408,47 @@
               "statement": "Project 255 rows onto 183 coordinates using the integer basis orthogonal to 72 host-anchor rectangles. This treats the rounded covariance as numerically rank 183 and discards the rectangle contrasts.",
               "introduced_by": "candidate cold_nede.h0dn.five_log10_h0"
             },
+            "stat.n4258_anchor_photometry_gaussian": {
+              "id": "stat.n4258_anchor_photometry_gaussian",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to the reported NGC 4258 indicator zero-point uncertainties",
+              "introduced_by": "n4258_ceph_intercept"
+            },
             "std.cosmology.expansion.h0dn::h0dn_local::box.M_B": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.M_B",
               "kind": "mathematical_premise",
               "statement": "M_B in [-19.6, -19.1] mag",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "cold_nede"
+            },
+            "std.cosmology.expansion.h0dn::h0dn_local::box.b": {
+              "id": "std.cosmology.expansion.h0dn::h0dn_local::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02296635, 0.02296635]",
+              "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
+            },
+            "std.cosmology.expansion.h0dn::h0dn_local::box.bc": {
+              "id": "std.cosmology.expansion.h0dn::h0dn_local::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.15353455, 0.15353455]",
+              "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
+            },
+            "std.cosmology.expansion.h0dn::h0dn_local::box.f_nede": {
+              "id": "std.cosmology.expansion.h0dn::h0dn_local::box.f_nede",
+              "kind": "mathematical_premise",
+              "statement": "f_nede in [0.1296225, 0.1296225]",
+              "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.7146053, 0.7146053]",
-              "introduced_by": "cold_nede_at_claim"
+              "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
+            },
+            "std.cosmology.expansion.h0dn::h0dn_local::box.log_mass": {
+              "id": "std.cosmology.expansion.h0dn::h0dn_local::box.log_mass",
+              "kind": "mathematical_premise",
+              "statement": "log_mass in [2.574423, 2.574423]",
+              "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
             }
           }
         },
@@ -409,8 +461,16 @@
           "at.M_B.hi": "-191/10",
           "at.M_B.lo": "-98/5",
           "at.M_B.unit": "mag",
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "3070691/20000000",
+          "at.bc.unit": "Dimensionless",
+          "at.f_nede.fixed": "51849/400000",
+          "at.f_nede.unit": "Dimensionless",
           "at.little_h.fixed": "7146053/10000000",
           "at.little_h.unit": "Dimensionless",
+          "at.log_mass.fixed": "2574423/1000000",
+          "at.log_mass.unit": "Dimensionless",
           "conditioning.missing.h0dn_v00_h0_mb": "regime.h0dn_flow_cosmography"
         }
       }

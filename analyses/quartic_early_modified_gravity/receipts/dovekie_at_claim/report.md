@@ -1,17 +1,17 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-fe91ea7c25671ba6209d3e9054add067a28d19ee7e726a28b5fdbeba480555dd`
+- Attempt: `attempt-8aa8a35af2c94f0fe6bab6660dd39741a77dab80d8dfcbd275032170ae640dd4`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `8ef0e29956362a0c40154e60dd988413c6f7de1c8c6c9ae2af8b8d2a80905f22`
-- Inputs SHA-256: `4b5f37495fbd99504b43bfdc096e26d9d9c6e447aaebb56adcf0efc0a64e0f2f`
-- Body SHA-256: `ea4e3c29f2be24161e3a94f2f7b867ca64a6ed807f2a4519da5707ff08aa1f57`
+- IR SHA-256: `465b7d656328b049d36a9d6d890b615a421d30ad8a4cb100511953acbd7ac644`
+- Inputs SHA-256: `cf937c98a6e7e00ee5f41e1726e2a5ca2de4cad5df0728be673e2d3a55ce6f70`
+- Body SHA-256: `e12a322e4caf3293a372ddb4e390824b938d532b00734ace89443e716c583bd3`
 
 ## Audit Summary
 
-- Status: `contradicted`
-- Next Action: `retire`
+- Status: `uncovered`
+- Next Action: `escalate_tier`
 - Complexity: free_parameters=3, numeric_literals=27, dropped_assumptions=7, candidate_assumptions=10, price=37
-- Also: `uncovered`, `vacuous`
+- Also: `vacuous`, `unresolved`
 - Limits Exceeded: limit price <= 12
 - Unused Parameters: delay
 - Unsatisfied Conditioning: regime.r22_kinematic_q0j0, regime.template_near_fiducial
@@ -22,10 +22,10 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `blocked` | 2 |
-| `conflict` | 1 |
+| `unresolved` | 1 |
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=7, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  [assumptions=8, ontology=1]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=8, ontology=2]
+  - std.cosmology.expansion.dovekie::dovekie_sn UNRESOLVED(BoundTooLoose): consistency search reached max_validated_boxes (progress 64, limit 64)  [assumptions=8, ontology=1]
   - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=12, ontology=1]

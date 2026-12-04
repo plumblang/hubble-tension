@@ -1,35 +1,38 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-25c22c21e986f582ef32c278f8471b63a211c195b92a92d165c5aea48f067b78",
-    "timestamp_utc": "unix:1796334460",
+    "attempt_id": "attempt-54ff971b9744fbf6a526a5f32717af8063a58598908d6bd1a64985bb0e39d7a1",
+    "timestamp_utc": "unix:1796355890",
     "plumb_version": "0.0.1",
     "target": "analyses/self_interacting_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "0c3c6470432d3a74a5d1911bd935353c29e0bf36baa6e6c136a7617201af0d7f",
-    "ir_sha256": "81d497254d35ccd9881e9cadb816586eeaa610264e2919ef6f33fd5a741c1a84",
-    "body_sha256": "aa3485452b0d5e9ef306b07d93d56cef0fb37eada70406ec6a9790447c34da93",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "04536580a98b9fe819535c08bf360acf5dd5f4c9bf51bd3fceed96a9b2a8e1a4",
+    "ir_sha256": "8b1668fa59f59cb9a5155bdedd3130ce97e1c6d6e2aaec4ef77a1232bb27f7d8",
+    "body_sha256": "4a787ff8360daf47e2e79fa6e6c4cac00e00c87fc34daedfc1beb81810c8b671",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "vacuous",
-      "next_action": "reduce_freedom",
+      "status": "not_contradicted",
+      "next_action": "hold_for_promotion",
       "complexity": {
-        "free_parameters": 0,
-        "numeric_literals": 11,
+        "free_parameters": 2,
+        "numeric_literals": 7,
         "candidate_assumptions": 4,
         "dropped_assumptions": 2,
-        "price": 13
+        "price": 11
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ]
+      "fixed_parameters": {
+        "b": "0.02259426168",
+        "cdm": "0.1181630366",
+        "fluid_neff": "0.02281103436",
+        "little_h": "0.6843579270"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "81d497254d35ccd9881e9cadb816586eeaa610264e2919ef6f33fd5a741c1a84",
+    "ir_sha256": "8b1668fa59f59cb9a5155bdedd3130ce97e1c6d6e2aaec4ef77a1232bb27f7d8",
     "scope_id": "std.cosmology.bbn",
     "coverage": {
       "total_obligations": 3,
@@ -105,13 +108,25 @@
               "id": "std.cosmology.bbn::deuterium::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02259426168, 0.02259426168]",
-              "introduced_by": "self_interacting_dark_radiation_at_claim"
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.cdm": {
+              "id": "std.cosmology.bbn::deuterium::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1181630366, 0.1181630366]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
             },
             "std.cosmology.bbn::deuterium::box.fluid_neff": {
               "id": "std.cosmology.bbn::deuterium::box.fluid_neff",
               "kind": "mathematical_premise",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
-              "introduced_by": "self_interacting_dark_radiation_at_claim"
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.little_h": {
+              "id": "std.cosmology.bbn::deuterium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.684357927, 0.684357927]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
             }
           }
         },
@@ -123,15 +138,23 @@
         "measures": {
           "at.b.fixed": "282428271/12500000000",
           "at.b.unit": "Dimensionless",
+          "at.cdm.fixed": "590815183/5000000000",
+          "at.cdm.unit": "Dimensionless",
           "at.fluid_neff.fixed": "570275859/25000000000",
           "at.fluid_neff.unit": "Dimensionless",
+          "at.little_h.fixed": "684357927/1000000000",
+          "at.little_h.unit": "Dimensionless",
           "chi2.hi": "1971651918364068855891639087892092712502548121929/338596178912743096988731548734082534551104688304900",
           "chi2_min.hi": "1971651918364068855891639087892092712502548121929/338596178912743096988731548734082534551104688304900",
           "chi2_min.lo": "1971651918364068855877400953829462658233780167609/338596178912743096988733204822561207480912112488225",
           "witness.b": "282428271/12500000000",
           "witness.b.unit": "Dimensionless",
+          "witness.cdm": "590815183/5000000000",
+          "witness.cdm.unit": "Dimensionless",
           "witness.fluid_neff": "570275859/25000000000",
-          "witness.fluid_neff.unit": "Dimensionless"
+          "witness.fluid_neff.unit": "Dimensionless",
+          "witness.little_h": "684357927/1000000000",
+          "witness.little_h.unit": "Dimensionless"
         }
       },
       "std.cosmology.bbn::global_joint": {
@@ -217,37 +240,73 @@
               "id": "std.cosmology.bbn::deuterium::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02259426168, 0.02259426168]",
-              "introduced_by": "self_interacting_dark_radiation_at_claim"
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.cdm": {
+              "id": "std.cosmology.bbn::deuterium::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1181630366, 0.1181630366]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
             },
             "std.cosmology.bbn::deuterium::box.fluid_neff": {
               "id": "std.cosmology.bbn::deuterium::box.fluid_neff",
               "kind": "mathematical_premise",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
-              "introduced_by": "self_interacting_dark_radiation_at_claim"
+              "introduced_by": "std.cosmology.bbn::deuterium"
+            },
+            "std.cosmology.bbn::deuterium::box.little_h": {
+              "id": "std.cosmology.bbn::deuterium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.684357927, 0.684357927]",
+              "introduced_by": "std.cosmology.bbn::deuterium"
             },
             "std.cosmology.bbn::global_joint::box.b": {
               "id": "std.cosmology.bbn::global_joint::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02259426168, 0.02259426168]",
-              "introduced_by": "self_interacting_dark_radiation_at_claim"
+              "introduced_by": "std.cosmology.bbn::global_joint"
+            },
+            "std.cosmology.bbn::global_joint::box.cdm": {
+              "id": "std.cosmology.bbn::global_joint::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1181630366, 0.1181630366]",
+              "introduced_by": "std.cosmology.bbn::global_joint"
             },
             "std.cosmology.bbn::global_joint::box.fluid_neff": {
               "id": "std.cosmology.bbn::global_joint::box.fluid_neff",
               "kind": "mathematical_premise",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
-              "introduced_by": "self_interacting_dark_radiation_at_claim"
+              "introduced_by": "std.cosmology.bbn::global_joint"
+            },
+            "std.cosmology.bbn::global_joint::box.little_h": {
+              "id": "std.cosmology.bbn::global_joint::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.684357927, 0.684357927]",
+              "introduced_by": "std.cosmology.bbn::global_joint"
             },
             "std.cosmology.bbn::helium::box.b": {
               "id": "std.cosmology.bbn::helium::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02259426168, 0.02259426168]",
-              "introduced_by": "self_interacting_dark_radiation_at_claim"
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.cdm": {
+              "id": "std.cosmology.bbn::helium::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1181630366, 0.1181630366]",
+              "introduced_by": "std.cosmology.bbn::helium"
             },
             "std.cosmology.bbn::helium::box.fluid_neff": {
               "id": "std.cosmology.bbn::helium::box.fluid_neff",
               "kind": "mathematical_premise",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
-              "introduced_by": "self_interacting_dark_radiation_at_claim"
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.little_h": {
+              "id": "std.cosmology.bbn::helium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.684357927, 0.684357927]",
+              "introduced_by": "std.cosmology.bbn::helium"
             }
           }
         },
@@ -260,8 +319,12 @@
         "measures": {
           "at.b.fixed": "282428271/12500000000",
           "at.b.unit": "Dimensionless",
+          "at.cdm.fixed": "590815183/5000000000",
+          "at.cdm.unit": "Dimensionless",
           "at.fluid_neff.fixed": "570275859/25000000000",
           "at.fluid_neff.unit": "Dimensionless",
+          "at.little_h.fixed": "684357927/1000000000",
+          "at.little_h.unit": "Dimensionless",
           "aver_2021_yp.chi2.hi": "146106987439802821156959287184618501523046875/402807210148459380493988911299711029701771264",
           "chi2.hi": "501637318206567364695194554042848209169/1361129467683753853853498429727072845824",
           "chi2_min.hi": "501637318206567364695194554042848209169/1361129467683753853853498429727072845824",
@@ -272,8 +335,12 @@
           "q_dmap.lo": "-127261025665269979/680564733841876926926749214863536422912",
           "witness.b": "282428271/12500000000",
           "witness.b.unit": "Dimensionless",
+          "witness.cdm": "590815183/5000000000",
+          "witness.cdm.unit": "Dimensionless",
           "witness.fluid_neff": "570275859/25000000000",
-          "witness.fluid_neff.unit": "Dimensionless"
+          "witness.fluid_neff.unit": "Dimensionless",
+          "witness.little_h": "684357927/1000000000",
+          "witness.little_h.unit": "Dimensionless"
         }
       },
       "std.cosmology.bbn::helium": {
@@ -343,13 +410,25 @@
               "id": "std.cosmology.bbn::helium::box.b",
               "kind": "mathematical_premise",
               "statement": "b in [0.02259426168, 0.02259426168]",
-              "introduced_by": "self_interacting_dark_radiation_at_claim"
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.cdm": {
+              "id": "std.cosmology.bbn::helium::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1181630366, 0.1181630366]",
+              "introduced_by": "std.cosmology.bbn::helium"
             },
             "std.cosmology.bbn::helium::box.fluid_neff": {
               "id": "std.cosmology.bbn::helium::box.fluid_neff",
               "kind": "mathematical_premise",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
-              "introduced_by": "self_interacting_dark_radiation_at_claim"
+              "introduced_by": "std.cosmology.bbn::helium"
+            },
+            "std.cosmology.bbn::helium::box.little_h": {
+              "id": "std.cosmology.bbn::helium::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.684357927, 0.684357927]",
+              "introduced_by": "std.cosmology.bbn::helium"
             }
           }
         },
@@ -361,15 +440,23 @@
         "measures": {
           "at.b.fixed": "282428271/12500000000",
           "at.b.unit": "Dimensionless",
+          "at.cdm.fixed": "590815183/5000000000",
+          "at.cdm.unit": "Dimensionless",
           "at.fluid_neff.fixed": "570275859/25000000000",
           "at.fluid_neff.unit": "Dimensionless",
+          "at.little_h.fixed": "684357927/1000000000",
+          "at.little_h.unit": "Dimensionless",
           "chi2.hi": "146106987439802821156959287184618501523046875/402807210148459380493988911299711029701771264",
           "chi2_min.hi": "146106987439802821156959287184618501523046875/402807210148459380493988911299711029701771264",
           "chi2_min.lo": "146106987439802821156900938265424854485546875/402807210148459380493988911299711029701771264",
           "witness.b": "282428271/12500000000",
           "witness.b.unit": "Dimensionless",
+          "witness.cdm": "590815183/5000000000",
+          "witness.cdm.unit": "Dimensionless",
           "witness.fluid_neff": "570275859/25000000000",
-          "witness.fluid_neff.unit": "Dimensionless"
+          "witness.fluid_neff.unit": "Dimensionless",
+          "witness.little_h": "684357927/1000000000",
+          "witness.little_h.unit": "Dimensionless"
         }
       }
     }

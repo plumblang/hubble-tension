@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-51d60f202b5d7e262ae52ec748f10283bd4c7d9193e0755b4eb1bd0c3f2f9845`
+- Attempt: `attempt-80b64c02701c1de04e9ac7cc2d4c93590fe03ce90c671a502c51e6368e01ff17`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `38cd9a62e24b5b321ae42401caac25c3d1ee26bc174db4faa8ed48111bf813e8`
-- Inputs SHA-256: `8bae4be4219f133b98f0baa329e9ca100f0c8b0c6648b9969dbf0bcf4f4a796b`
-- Body SHA-256: `ec0b4cec9b760b5680df56666d1cd979b201f8b876a42158c376d6cb46a5cf32`
+- IR SHA-256: `66eadb3eea7c63eccdb24d00ad8a928e9646deea41974ca12a03301322cbd975`
+- Inputs SHA-256: `3f3f247b8d4d2baf3d8a47a14af29c3b9a09261bf8dbc80f5323b2fe23bd73df`
+- Body SHA-256: `4d06144383f3b5babb255859948c11a54ea2644f227d71455ca8d098cafdc820`
 
 ## Audit Summary
 

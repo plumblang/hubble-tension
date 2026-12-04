@@ -21,7 +21,7 @@ Audits against a frozen, lockfile-pinned scope return a deterministic receipt (`
 - **`SystematicsLimited` (`systematics_limited`):** Conflict disappears only inside declared deterministic `bounded` systematic intervals.
 - **`Unconstrained` (`vacuous`):** Exceeds declared scope complexity limits (`price` / `free_parameters`) or contains unused/non-identifiable parameters.
 - **`Unresolved` (`unresolved`):** Search or numerical precision ran out—never treated as a pass (`next_action: supply_witness`).
-- *(Static refusals `P0341`/`P0342`/`P0343` and type/unit/lock errors exit with code 2 before audit receipt emission; machine-readable refusal output is tracked in `GAPS_FOR_PLUMB.md`.)*
+- Static refusals exit with code 2 before audit receipt emission. The campaign uses `plumb audit --json` to report the diagnostic code, message and source position when available.
 
 **Explicitly deferred (not needed for literature triage):**
 - **`Explains` / campaign-multiplicity scoring:** Requiring prequential held-out log-score gain $\ge \ln(N_q/\alpha)$ across a sequential search campaign plus sealed future predictions. Paper II claims no "explains"—it reports `NotContradicted` survivors alongside their full assumption ledger, auxiliary-scope columns, and open checks.

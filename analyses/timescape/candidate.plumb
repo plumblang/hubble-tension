@@ -57,20 +57,10 @@ theory timescape extends timescape_calibration {
   predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
 }
 
--- Lane et al. (2025), arXiv:2311.01438v2, Sec. 4.5 and Figs. 1, 8.
--- The P+1690 profile at z_CMB >= 0.033 fixes the shape and leaves the absolute scale degenerate.
-theory timescape_at_claim extends timescape {
-  F in [0.675, 0.675]
-}
-
 theory timescape_dovekie extends timescape_calibration {
   des_offset in [-1, 1] mag
   predict split assuming calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(tracker_d_l(z, F, 50 km/s/Mpc), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
-}
-
-theory timescape_at_claim_dovekie extends timescape_dovekie {
-  F in [0.675, 0.675]
 }

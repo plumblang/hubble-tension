@@ -4,7 +4,7 @@ Corpus entry [ide-vacuum-h-rho-c](../../research/corpus/classes/interacting-dark
 
 **Point tested (editorial/exploratory selection, outside the confirmatory hash draw).** The CMB+DESI+PantheonPlus Table II column gives separate marginalized summaries $H_0=68.56\pm0.37$, $\omega_b=0.02236\pm0.00016$, $\omega_c=0.11722\pm0.00066$, and $\delta_0=-0.00050^{+0.00033}_{-0.00034}$ at 68% CL. The tested point reconstructs a single coordinate vector from those separate marginal centers—it is **not** a published joint best-fit (MAP) point. The box uses the four printed 95% marginal intervals as a rectangle. The values $M_B=-19.25$ mag and a 0.3 Gyr formation delay in the [witness](witness.json) are study choices. The companion profiles a separate Dovekie normalization.
 
-The `primary_witness` conflict core (`pantheon_plus_calibrator_mb` + `pantheon_plus_disjoint_sn`, shape χ² ≥ 284.248 vs 40) is the flat ΛCDM control's own local-scale tension: $H_0=68.56$ km s⁻¹ Mpc⁻¹ does not resolve it. Likewise, the `dovekie_at_claim` contradiction (χ² ≥ 27.136 vs 27) refutes only this reconstructed marginal-center point; the mechanism box clears the Dovekie SN block (χ² ≤ 25.840).
+The `primary_witness` conflict core (`pantheon_plus_calibrator_mb` + `pantheon_plus_disjoint_sn`, shape χ² ≥ 284.248 vs 40) is the flat ΛCDM control's own local-scale tension: $H_0=68.56$ km s⁻¹ Mpc⁻¹ does not resolve it. The mechanism box clears the Dovekie SN block (χ² ≤ 25.840). At the reconstructed marginal-center point, the search reaches its 64-box limit with the Dovekie SN result unresolved.
 
 The late expansion predicts distances, differential stellar ages and cosmic age. The model leaves stellar luminosities unchanged, so it uses the released stellar calibration and the standard same-host differential. Propagating the modified CDM dilution and geodesic-vacuum perturbations to CMB, BAO and growth requires model-specific transfer. The audit also withholds the standard abundance response, H0DN's fixed cosmographic extraction and the compressed duality inference. [Independent background and calibration check](reference.py)
 
@@ -21,7 +21,7 @@ Each row has its own shared-parameter test. Marginal bounds may use different pa
 | [growth](receipts/growth/report.md) | uncovered (vacuous) | growth_desi, shear_s8 | — | — |
 | [growth_at_claim](receipts/growth_at_claim/report.md) | uncovered (vacuous) | growth_desi, shear_s8 | — | — |
 | [dovekie](receipts/dovekie/report.md) | uncovered (vacuous) | bao_desi_dr2, shoes_mb | dovekie_sn ≤ 25.840 | — |
-| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | contradicted (uncovered, vacuous) | bao_desi_dr2, shoes_mb | dovekie_sn ≥ 27.136 | des_dovekie_split_sn |
+| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | uncovered (vacuous, unresolved) | bao_desi_dr2, shoes_mb | dovekie_sn unresolved | — |
 | [h0dn](receipts/h0dn/report.md) | uncovered (vacuous) | bao_desi_dr2, early_cmb, h0dn_local | — | — |
 | [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | uncovered (vacuous) | bao_desi_dr2, early_cmb, h0dn_local | — | — |
 | [same_host](receipts/same_host/report.md) | vacuous | — | paired_hosts ≤ 5.060 | — |

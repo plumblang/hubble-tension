@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-c43aee210b74150862908efb9167914a8c029342e12b50c6aa1331dcbdb61a0e",
-    "timestamp_utc": "unix:1796334485",
+    "attempt_id": "attempt-cb1dc1c90ac2499d6570a009022358cdf972003d738b68fa9bb51a6933cd730c",
+    "timestamp_utc": "unix:1796358358",
     "plumb_version": "0.0.1",
     "target": "analyses/varying_electron_mass/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "0d518f0d883f390437fcd872257b61a52358ff6fca6e31aceb724883d511360e",
-    "ir_sha256": "8de79fb91008d8e949d4de11082d927ca74d899742a6949ec3fe596c92bc72a1",
-    "body_sha256": "aa13f157e980e9d97c9515a74505e8468bc59034ca4eb392467d677da07ea719",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "b7f73ce2167300ff5ad593a10c5d7643c4bcfac868f4de218b97a60db70db418",
+    "ir_sha256": "aed89e9c1d7cf729ccfc1858a6005084cbaf47f627e33c9ddfc0861146ecf16c",
+    "body_sha256": "69985aef0caba400e233410902c08a5bf81b770471a46315b4868057721da62a",
     "execution": {
       "state": "completed"
     }
@@ -21,11 +21,11 @@
       ],
       "next_action": "escalate_tier",
       "complexity": {
-        "free_parameters": 0,
-        "numeric_literals": 14,
+        "free_parameters": 2,
+        "numeric_literals": 10,
         "candidate_assumptions": 1,
         "dropped_assumptions": 3,
-        "price": 17
+        "price": 15
       },
       "exceeded_limits": [
         "limit price <= 12"
@@ -33,10 +33,16 @@
       "unsatisfied_conditioning": [
         "regime.s8_reduction",
         "regime.velocity_index"
-      ]
+      ],
+      "fixed_parameters": {
+        "b": "0.02269756303",
+        "cdm": "0.1199036898",
+        "little_h": "0.6949951035",
+        "mass_ratio": "1.007901667"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "8de79fb91008d8e949d4de11082d927ca74d899742a6949ec3fe596c92bc72a1",
+    "ir_sha256": "aed89e9c1d7cf729ccfc1858a6005084cbaf47f627e33c9ddfc0861146ecf16c",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,
@@ -103,6 +109,30 @@
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
               "introduced_by": "desi_dr1_lrg2_fsigma8"
+            },
+            "std.cosmology.growth::growth_desi::box.b": {
+              "id": "std.cosmology.growth::growth_desi::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02269756303, 0.02269756303]",
+              "introduced_by": "std.cosmology.growth::growth_desi"
+            },
+            "std.cosmology.growth::growth_desi::box.cdm": {
+              "id": "std.cosmology.growth::growth_desi::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1199036898, 0.1199036898]",
+              "introduced_by": "std.cosmology.growth::growth_desi"
+            },
+            "std.cosmology.growth::growth_desi::box.little_h": {
+              "id": "std.cosmology.growth::growth_desi::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6949951035, 0.6949951035]",
+              "introduced_by": "std.cosmology.growth::growth_desi"
+            },
+            "std.cosmology.growth::growth_desi::box.mass_ratio": {
+              "id": "std.cosmology.growth::growth_desi::box.mass_ratio",
+              "kind": "mathematical_premise",
+              "statement": "mass_ratio in [1.007901667, 1.007901667]",
+              "introduced_by": "std.cosmology.growth::growth_desi"
             }
           }
         },
@@ -123,7 +153,8 @@
             "lineage": {
               "origins": [],
               "tags": [
-                "benchmark.des_y3_shear_correlations"
+                "benchmark.des_y3_shear_correlations",
+                "benchmark.des_y6_gold_galaxy_catalog"
               ],
               "releases": {},
               "objects": {}
@@ -161,6 +192,30 @@
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
               "introduced_by": "des_y6_s8"
+            },
+            "std.cosmology.growth::shear_s8::box.b": {
+              "id": "std.cosmology.growth::shear_s8::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02269756303, 0.02269756303]",
+              "introduced_by": "std.cosmology.growth::shear_s8"
+            },
+            "std.cosmology.growth::shear_s8::box.cdm": {
+              "id": "std.cosmology.growth::shear_s8::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1199036898, 0.1199036898]",
+              "introduced_by": "std.cosmology.growth::shear_s8"
+            },
+            "std.cosmology.growth::shear_s8::box.little_h": {
+              "id": "std.cosmology.growth::shear_s8::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6949951035, 0.6949951035]",
+              "introduced_by": "std.cosmology.growth::shear_s8"
+            },
+            "std.cosmology.growth::shear_s8::box.mass_ratio": {
+              "id": "std.cosmology.growth::shear_s8::box.mass_ratio",
+              "kind": "mathematical_premise",
+              "statement": "mass_ratio in [1.007901667, 1.007901667]",
+              "introduced_by": "std.cosmology.growth::shear_s8"
             }
           }
         },

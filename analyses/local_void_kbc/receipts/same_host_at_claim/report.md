@@ -1,16 +1,18 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-78f0feca6f643a9f7300b19c1617c3e5ebe132fe6ab545a9728f9ec8b93558e5`
+- Attempt: `attempt-a3876a95c5ea5fd26d89836df5e08a743413f90c8d1a4c2d6bd64130578cd226`
 - Target: `analyses/local_void_kbc/candidate.plumb`
-- IR SHA-256: `e65e8c600b085d5a0ccb0fe40240cd3965e936342cf370f3d1993351bbfee5ae`
-- Inputs SHA-256: `571199e029dab79c194b19b777ce9afac8898f960c91ccdd38b4cd44a2ac6be2`
-- Body SHA-256: `30040fe4df42190242dad37c083b25fc5949a678ffd1082187d673cf69a1a280`
+- IR SHA-256: `3042f41a50e54e207a1cfb09a783f7306dd303e0d886b15f45ef6673ff11dd78`
+- Inputs SHA-256: `2b1c5b6236434f880e8aa42d427ed23f71818fe067f57e21ee1b009fe476ae6c`
+- Body SHA-256: `a58f3a2dc577efcd0c9daac9d9c1fdc02864bff80c64014b21bc597d0a122df4`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `provide_bridge`
-- Complexity: free_parameters=0, numeric_literals=9, dropped_assumptions=0, candidate_assumptions=1, price=9
+- Complexity: free_parameters=3, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=1, price=9
+- Unused Parameters: external, radius, strength
+- Fixed Parameters: `external = 0.055`, `radius = 228.2 Mpc`, `strength = 0.0000376`
 
 ## Coverage
 
@@ -21,4 +23,4 @@
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `local_void_kbc_at_claim` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=4, ontology=1]
+  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `local_void_kbc` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=10, ontology=1]

@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-f00d6ff56add6012443a7d9461369edbc91fc48d600db33bdaf845916af3d9f8",
-    "timestamp_utc": "unix:1796244430",
+    "attempt_id": "attempt-d64d9247aa1e0b2c0ea7d6265a657abe0bdaee7f5e82330c36fa4c559ef7d67a",
+    "timestamp_utc": "unix:1796354542",
     "plumb_version": "0.0.1",
     "target": "research/bbn_rates/extra_radiation.plumb",
-    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
-    "inputs_sha256": "ca7656a41e255e62ee2a8ba9a3733d7451b0dde2440edc0452cc628bb6312155",
-    "ir_sha256": "0f8a287d3dc76af6ffa3a00bae895a102d45ad08da8f03b635a7cf0096ba0dd3",
-    "body_sha256": "3e99a8360ea14e93daf5c6d030400fa06e7aa908d7bdae4a29ee2bac9f3a10af",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "113f7babbc95815a695b36d254ee5ee9746c96029bface435a0498b418db3a7d",
+    "ir_sha256": "f20289aa7987d08a88288205f897f3563fd3821a7e4dac1c3e8a2595a76c9414",
+    "body_sha256": "4aa0a3ade9194ea73a29feedaa51bc4f5b271d551e974563af984a1666fc4a87",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "0f8a287d3dc76af6ffa3a00bae895a102d45ad08da8f03b635a7cf0096ba0dd3",
+    "ir_sha256": "f20289aa7987d08a88288205f897f3563fd3821a7e4dac1c3e8a2595a76c9414",
     "coverage": {
       "total_obligations": 4,
       "counts": {
@@ -54,12 +54,6 @@
               "statement": "Signed change in massless thermal radiation present through BBN, unchanged nuclear rates, and no change to electron-neutrino weak spectra.",
               "introduced_by": "act_signed_radiation"
             },
-            "parthenope_signed_radiation::box.b": {
-              "id": "parthenope_signed_radiation::box.b",
-              "kind": "mathematical_premise",
-              "statement": "b in [0.02235638308, 0.02235638308]",
-              "introduced_by": "act_signed_radiation"
-            },
             "regime.conserved_baryon_photon_ratio": {
               "id": "regime.conserved_baryon_photon_ratio",
               "kind": "regime_approximation",
@@ -93,7 +87,9 @@
         "bridge_id": "act_signed_radiation.cosmo.omega_b",
         "measures": {
           "at.b.fixed": "558909577/25000000000",
-          "at.b.unit": "Dimensionless"
+          "at.b.unit": "Dimensionless",
+          "at.neff.fixed": "2833508707/1000000000",
+          "at.neff.unit": "Dimensionless"
         }
       },
       "primat_changed_weak_history": {
@@ -250,17 +246,17 @@
               "statement": "Signed change in massless thermal radiation present through BBN, unchanged nuclear rates, and no change to electron-neutrino weak spectra.",
               "introduced_by": "act_signed_radiation"
             },
-            "primat_signed_radiation::box.b": {
-              "id": "primat_signed_radiation::box.b",
+            "primat_signed_radiation::fixed.b": {
+              "id": "primat_signed_radiation::fixed.b",
               "kind": "mathematical_premise",
-              "statement": "b in [0.02235638308, 0.02235638308]",
-              "introduced_by": "act_signed_radiation"
+              "statement": "b = omega_signed_radiation",
+              "introduced_by": "primat_signed_radiation"
             },
-            "primat_signed_radiation::box.neff": {
-              "id": "primat_signed_radiation::box.neff",
+            "primat_signed_radiation::fixed.neff": {
+              "id": "primat_signed_radiation::fixed.neff",
               "kind": "mathematical_premise",
-              "statement": "neff in [2.833508707, 2.833508707]",
-              "introduced_by": "act_signed_radiation"
+              "statement": "neff = neff_act",
+              "introduced_by": "primat_signed_radiation"
             },
             "regime.primat_bbn_history": {
               "id": "regime.primat_bbn_history",
@@ -302,7 +298,7 @@
           "chi2_min.hi": "21350719485050761811111803485962554508450625/1585184556652908159747582205200676240822084",
           "chi2_min.lo": "21350719485050761811111803485962554508450625/1585184556652908159747582205200676240822084",
           "conflict_core": "cooke_minus_signed_radiation",
-          "conflict_core.assumptions": "calibration.primordial_deuterium_fit,ontology.cand.thermal_relic,primat_signed_radiation::box.b,primat_signed_radiation::box.neff,regime.primat_bbn_history,regime.primat_grid,stat.abundance_marginal,stat.primat_rate_mc",
+          "conflict_core.assumptions": "calibration.primordial_deuterium_fit,ontology.cand.thermal_relic,primat_signed_radiation::fixed.b,primat_signed_radiation::fixed.neff,regime.primat_bbn_history,regime.primat_grid,stat.abundance_marginal,stat.primat_rate_mc",
           "conflict_core.minimal": "proved",
           "conflict_core.size": "1",
           "conflict_cores": "cooke_minus_signed_radiation",

@@ -37,22 +37,7 @@ theory pmf_phenomenological_clumping {
   predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
 }
 
-theory pmf_phenomenological_clumping_at_claim extends pmf_phenomenological_clumping {
-  little_h in [0.7103, 0.7103]
-  b in [0.02270, 0.02270]
-  cdm in [0.1216, 0.1216]
-  clumping in [0.61, 0.61]
-}
-
 theory pmf_phenomenological_clumping_dovekie extends pmf_phenomenological_clumping {
-  des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
-    sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset)
-    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
-  }
-}
-
-theory pmf_phenomenological_clumping_at_claim_dovekie extends pmf_phenomenological_clumping_at_claim {
   des_offset in [-1, 1] mag
   predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset)

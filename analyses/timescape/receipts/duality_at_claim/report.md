@@ -1,20 +1,21 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-6fd46e084b4153087f5e9e5a6ae014f96af620bb4b76aba78d428962d0d826b1`
+- Attempt: `attempt-e9bfdbb539cca300260dbe06797e3eaa037dd8eebd91b3176b21118323522fcc`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `60bb31a5fbdcc5ad81842c722e81973fe1372c50730cf27719a9e51f7bf6fc41`
-- Inputs SHA-256: `c03159d57ac8564380e327de365884647a6f444658c3ea4394c78392caed2899`
-- Body SHA-256: `f1e8771ad0fcee8aa95a6240f4f070d7846ae77447c93be88a04218188d510b0`
+- IR SHA-256: `dc492464899cc54f78db28ba9b16e962e5aacdd2ba41c304dd14eda6609393fe`
+- Inputs SHA-256: `2c9eace68eec8a7db61f59267f176510de179694fda5e46288b3fbbeff40f036`
+- Body SHA-256: `aba9b5430627da60f2da7b8db9927e2496bb7756fc0b7842d82712a158f349c6`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=3, numeric_literals=23, dropped_assumptions=0, candidate_assumptions=1, price=26
+- Complexity: free_parameters=4, numeric_literals=22, dropped_assumptions=0, candidate_assumptions=1, price=26
 - Also: `vacuous`
 - Limits Exceeded: limit price <= 12
-- Unused Parameters: H_bare, M_B, delay
+- Unused Parameters: F, H_bare, M_B, delay
 - Unsatisfied Conditioning: ontology.cold_dark_matter
+- Fixed Parameters: `F = 0.675`
 
 ## Coverage
 
@@ -25,4 +26,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=7, ontology=2]

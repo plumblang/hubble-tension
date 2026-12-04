@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "8299ca174e40bcdf9ed4296225fc69d5fe73ffc7fef98504210afb0af5eb32bc",
-      "8cd25bd985ef5f60b0283add1eb692c083c82953bc63ab3e65407666bf58e61e"
+      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
+      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
     ],
-    "attempt_id": "attempt-68fa5a3f04179687083cd33411bc8669b6b65512e05e28a5fee79402f497c2a6",
-    "timestamp_utc": "unix:1796334428",
+    "attempt_id": "attempt-af6e7fac52ca62504e38651f2467c0a0c411c90e22b40b0360548cdf7c18fc82",
+    "timestamp_utc": "unix:1796354664",
     "plumb_version": "0.0.1",
     "target": "analyses/extra_radiation/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "f9f9e663eb519bf9532746e5ec72637ef9d70911ab04e8298296f3e01bf62b41",
-    "ir_sha256": "f8dcbb09a608068a587ca52fee024d9298d1af25ca21b5a73ef9b8283813ddf1",
-    "body_sha256": "a8db37817f228d4307b3b402e0aa1548a3c6f21b95127795ce1b8f4960351c4c",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "11aabc447c19d0a612904c7fa2fbe635deef8da86272c3a6710e55ee511a534b",
+    "ir_sha256": "0e087da6c8741da8aaf13d73164e419a906146d9d217847a419e4d67abd2885d",
+    "body_sha256": "2f5299e6f367da380c8c41506adbd24f0fc30e0e59bd3dee5c63d8d6a5831f15",
     "execution": {
       "state": "completed"
     }
@@ -26,11 +26,11 @@
       ],
       "next_action": "retire",
       "complexity": {
-        "free_parameters": 0,
-        "numeric_literals": 9,
+        "free_parameters": 2,
+        "numeric_literals": 5,
         "candidate_assumptions": 11,
         "dropped_assumptions": 10,
-        "price": 19
+        "price": 17
       },
       "exceeded_limits": [
         "limit price <= 12"
@@ -38,10 +38,16 @@
       "unsatisfied_conditioning": [
         "regime.early_cmb_compression",
         "regime.template_near_fiducial"
-      ]
+      ],
+      "fixed_parameters": {
+        "b": "0.02235638308",
+        "cdm": "0.1146573917",
+        "little_h": "0.6686827166",
+        "neff": "2.833508707"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "f8dcbb09a608068a587ca52fee024d9298d1af25ca21b5a73ef9b8283813ddf1",
+    "ir_sha256": "0e087da6c8741da8aaf13d73164e419a906146d9d217847a419e4d67abd2885d",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -215,7 +221,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -258,6 +268,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -357,7 +373,7 @@
               "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
               "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
               "prediction_sha256": "bridge:extra_radiation.cc.bc03_rate",
-              "covariance_sha256": "1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
               "value": "35352767585356524120101915291010862685444483/5575186299632655785383929568162090376495104",
               "unit": "dimensionless"
@@ -383,6 +399,12 @@
               "kind": "regime_approximation",
               "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
               "introduced_by": "candidate extra_radiation.cc.bc03_rate"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -952,6 +974,12 @@
               "kind": "statistical_model",
               "statement": "Assumed hard envelope for sensitivity studies",
               "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",

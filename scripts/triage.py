@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-# TODO(plumb-native): adopt `plumb audit --fix` (eliminating coincident-bound child theories), `--json` static error reports, and parallel execution (`PF4`) once plumb-hubble bumps its Plumb pin (see plumb-notes/TODO.md E5, PF4).
 """Audit each idea on the same primary and companion scopes and replay its receipts."""
 import argparse
 import json
-from decimal import Decimal
-from fractions import Fraction
-from math import ceil, floor
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
+from fractions import Fraction
+from math import ceil, floor
 from pathlib import Path
+from typing import NamedTuple
 
 from fit_lineage import FITS, classify, conflict_sets, point_fit
 
@@ -32,38 +34,62 @@ EXPLORATORY = {
     "early_dark_energy", "extra_radiation", "varying_electron_mass", "late_w0wa", "screened_fifth_force",
 }
 
-# Additional comparisons keep their own model and point. A missing witness
-# file here means the theory itself fixes the published coordinates.
+# These point theories add responses that are only supported at the source point.
+SPECIALIZED_POINTS = {
+    "compensated_lambda_ltb", "late_w0wa", "quartic_early_modified_gravity", "sign_switching_vacuum",
+}
+BBN_CASES = {
+    "cold_nede", "quartic_early_modified_gravity", "self_interacting_dark_radiation",
+    "wess_zumino_dark_radiation",
+}
+EARLY_JOBS = [
+    ("baseline", "primary_box"),
+    ("sn_host_mass_step", "primary_witness"),
+    ("sn_host_mass_step", "h0dn_at_claim"),
+    ("sn_host_mass_step", "dovekie_at_claim"),
+]
+
+
+class AuditCase(NamedTuple):
+    name: str
+    scope: str
+    theory: str
+    fix: str | None = None
+    witness: str | None = None
+
+
 EXTRA_CASES = {
     "early_dark_energy": [
-        ("parthenope_at_claim", PRIMARY, "early_dark_energy_parthenope", "witness.json"),
-        ("shoes_at_claim", PRIMARY, "early_dark_energy_shoes", None),
-        ("shoes_parthenope_at_claim", PRIMARY, "early_dark_energy_shoes_parthenope", None),
+        AuditCase("parthenope_at_claim", PRIMARY, "early_dark_energy_parthenope", "claim.json", "witness.json"),
+        AuditCase("shoes_at_claim", PRIMARY, "early_dark_energy_shoes"),
+        AuditCase("shoes_parthenope_at_claim", PRIMARY, "early_dark_energy_shoes_parthenope"),
     ],
     "varying_electron_mass": [
-        ("parthenope_at_claim", PRIMARY, "varying_electron_mass_parthenope", "witness.json"),
+        AuditCase("parthenope_at_claim", PRIMARY, "varying_electron_mass_parthenope", "claim.json", "witness.json"),
     ],
     "extra_radiation": [
-        ("positive_box", PRIMARY, "additional_radiation", None),
+        AuditCase("positive_box", PRIMARY, "additional_radiation"),
     ],
     "late_w0wa": [
-        ("historical_box", PRIMARY, "late_w0wa", None),
-        ("primary_dovekie_witness", PRIMARY, "late_w0wa_dovekie_at_claim", "dovekie_witness.json"),
-        ("dovekie_witness", COMPANIONS["dovekie"], "late_w0wa_dovekie_at_claim", "dovekie_witness.json"),
+        AuditCase("historical_box", PRIMARY, "late_w0wa"),
+        AuditCase("primary_dovekie_witness", PRIMARY, "late_w0wa_dovekie_at_claim",
+                  witness="dovekie_witness.json"),
+        AuditCase("dovekie_witness", COMPANIONS["dovekie"], "late_w0wa_dovekie_at_claim",
+                  witness="dovekie_witness.json"),
     ],
     "cepheid_crowding": [
-        ("fixed_pantheon_template", PRIMARY, "cepheid_crowding_at_claim_fixed_pantheon_template", "witness.json"),
+        AuditCase("fixed_pantheon_template", PRIMARY, "cepheid_crowding_fixed_pantheon_template", "claim.json", "witness.json"),
     ],
     "cold_nede": [
-        ("parthenope_at_claim", PRIMARY, "cold_nede_parthenope", "witness.json"),
+        AuditCase("parthenope_at_claim", PRIMARY, "cold_nede_parthenope", "claim.json", "witness.json"),
     ],
     "pmf_baryon_clumping": [
-        ("parthenope_at_claim", PRIMARY, "pmf_baryon_clumping_parthenope", "witness.json"),
+        AuditCase("parthenope_at_claim", PRIMARY, "pmf_baryon_clumping_parthenope", "claim.json", "witness.json"),
     ],
     "interacting_vacuum_h_rho_vac": [
-        ("zero_coupling", PRIMARY, "interacting_vacuum_h_rho_vac_zero_coupling", None),
-        ("fluid_uncalibrated", PRIMARY, "interacting_fluid_uncalibrated", None),
-        ("fluid_calibrated", PRIMARY, "interacting_fluid_calibrated", None),
+        AuditCase("zero_coupling", PRIMARY, "interacting_vacuum_h_rho_vac", "zero_coupling_claim.json"),
+        AuditCase("fluid_uncalibrated", PRIMARY, "interacting_fluid_uncalibrated"),
+        AuditCase("fluid_calibrated", PRIMARY, "interacting_fluid_calibrated"),
     ],
 }
 
@@ -98,6 +124,35 @@ def record_receipt(out, stored, receipt, check):
             shutil.copyfile(out / filename, stored / filename)
 
 
+def run_audit(command, out, label):
+    result = subprocess.run([*command, "--json", "--out", str(out)], cwd=ROOT,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if result.returncode == 0:
+        return read_json(out / "receipt.json")
+
+    path = out / "diagnostics.json"
+    if path.is_file():
+        report = read_json(path)
+        details = []
+        raw_diagnostics = report.get("diagnostics") if isinstance(report, dict) else None
+        if isinstance(raw_diagnostics, list):
+            for diagnostic in raw_diagnostics:
+                if not isinstance(diagnostic, dict):
+                    continue
+                location = ":".join(str(diagnostic[key]) for key in ("file", "line", "column")
+                                    if key in diagnostic)
+                prefix = " ".join(part for part in (location, diagnostic.get("code")) if part)
+                message = diagnostic.get("message")
+                if message is None:
+                    continue
+                details.append(f"{prefix}: {message}" if prefix else str(message))
+        fallback = report.get("message") if isinstance(report, dict) else None
+        reason = "\n".join(details) or (str(fallback) if fallback else result.stderr.strip() or "malformed diagnostics.json")
+    else:
+        reason = result.stderr.strip() or "Plumb emitted no diagnostic"
+    raise ValueError(f"{label}: Plumb audit exited {result.returncode}\n{reason}")
+
+
 def boltzmann_points(binary, class_exe, ede_exe, tmp, check):
     scope = "baseline.conditional_desi"
     cases = [
@@ -110,9 +165,8 @@ def boltzmann_points(binary, class_exe, ede_exe, tmp, check):
         target = Path("analyses") / entry
         out = tmp / "boltzmann" / theory
         cmd = [binary, "audit", str(target), "--scope", scope, "--theory", theory,
-               "--class", str(executable.resolve()), "--class-sha256", pin, "--out", str(out)]
-        subprocess.run(cmd, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
-        receipt = read_json(out / "receipt.json")
+               "--class", str(executable.resolve()), "--class-sha256", pin]
+        receipt = run_audit(cmd, out, target)
         body = receipt["body"]
         point = body["backend_point"]
         finding = body["findings"][f"{scope}::bao_desi_dr2"]
@@ -196,93 +250,138 @@ def audit_cases(folder):
     control = folder.name == "baseline"
     theory = "baseline_lcdm" if control else folder.name
     box = "late_w0wa_prior" if theory == "late_w0wa" else theory
-    pinned = theory if control or theory == "screened_fifth_force" else f"{theory}_at_claim"
-    cases = [("primary_box", PRIMARY, box, None)]
+    has_claim = not control and theory != "screened_fifth_force"
+    specialized = theory in SPECIALIZED_POINTS
+    claim = f"{theory}_at_claim" if specialized else theory
+    fix = "claim.json" if has_claim and not specialized else None
+    cases = [AuditCase("primary_box", PRIMARY, box)]
     if (folder / "witness.json").is_file():
-        cases.append(("primary_witness", PRIMARY, pinned, "witness.json"))
+        cases.append(AuditCase("primary_witness", PRIMARY, claim, fix, "witness.json"))
     cases.extend(EXTRA_CASES.get(theory, []))
     for name, scope in COMPANIONS.items():
         suffix = ""
         if name == "dovekie" or (theory == "sn_host_mass_step" and name in {"growth", "h0dn"}):
             suffix = f"_{name}"
         model = "baseline_growth" if control and name == "growth" else box + suffix
-        cases.append((name, scope, model, None))
-        if pinned != theory:
-            cases.append((f"{name}_at_claim", scope, pinned + suffix, None))
-    if theory in {
-        "cold_nede",
-        "self_interacting_dark_radiation",
-        "quartic_early_modified_gravity",
-        "wess_zumino_dark_radiation",
-    }:
+        cases.append(AuditCase(name, scope, model))
+        if has_claim:
+            claim_model = claim + suffix
+            if theory == "late_w0wa" and name == "dovekie":
+                claim_model = "late_w0wa_dovekie"
+            cases.append(AuditCase(f"{name}_at_claim", scope, claim_model, fix))
+    if theory in BBN_CASES:
         cases.extend([
-            ("bbn", "std.cosmology.bbn", box, None),
-            ("bbn_at_claim", "std.cosmology.bbn", pinned, None),
+            AuditCase("bbn", "std.cosmology.bbn", box),
+            AuditCase("bbn_at_claim", "std.cosmology.bbn", claim, fix),
         ])
     return cases
 
 
-def audit(binary, folder, temporary, check, reference_cores):
-    control = folder.name == "baseline"
+def audit(binary, folder, temporary, check, case):
+    name, scope, model, fix, witness = case
     target = folder.relative_to(ROOT) / "candidate.plumb"
-    cases = audit_cases(folder)
+    out = temporary / target.parent / name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    label = f"{target.parent} {name}"
+    command = [binary, "audit", str(target), "--theory", model, "--scope", scope]
+    fixed = {}
+    if fix is not None:
+        path = target.with_name(fix)
+        fixed = read_json(ROOT / path)
+        command.extend(["--fix", str(path)])
+    if witness is not None:
+        path = target.with_name(witness)
+        if fixed:
+            # The full witness is also used by point calculations outside triage.
+            seed = read_json(ROOT / path)
+            for key in sorted(fixed.keys() & seed.keys()):
+                if seed.pop(key) != fixed[key]:
+                    raise ValueError(f"{label}: {key} differs between {fix} and {witness}")
+            path = out.with_suffix(".witness.json")
+            path.write_text(json.dumps(seed, sort_keys=True) + "\n")
+        command.extend(["--witness", str(path)])
+    start = time.monotonic()
+    receipt = run_audit(command, out, label)
+    seconds = time.monotonic() - start
+    body = receipt["body"]
+    if receipt["envelope"]["execution"]["state"] != "completed" or body["scope_id"] != scope:
+        raise ValueError(f"incomplete or mismatched audit: {label}")
+    if body["audit_summary"].get("fixed_parameters", {}) != fixed:
+        raise ValueError(f"fixed parameters differ from claim: {label}")
+    stored = folder / "receipts" / name
+    record_receipt(out, stored, receipt, check)
+    row = summarize(receipt, stored, name, scope, model)
+    print(f"{label}: {row['status']} ({seconds:.3f} s)", flush=True)
+    return row, body["findings"]
+
+
+def audit_campaign(binary, analyses, tmp, check, jobs):
+    folders = [ROOT / "baseline", *sorted(analyses)]
+    cases_by_folder = {folder: audit_cases(folder) for folder in folders}
     if check:
-        expected = {name for name, _, _, _ in cases}
-        actual = {p.name for p in (folder / "receipts").iterdir()}
-        if expected != actual:
-            raise ValueError(f"{target}: receipt folders differ: {expected ^ actual}")
-    rows = []
-    for name, scope, model, witness in cases:
-        out = temporary / target.parent / name
-        out.parent.mkdir(parents=True, exist_ok=True)
-        command = [binary, "audit", str(target), "--theory", model, "--scope", scope, "--out", str(out)]
-        if witness is not None:
-            command.extend(["--witness", str(target.with_name(witness))])
-        start = time.monotonic()
-        subprocess.run(command, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
-        seconds = time.monotonic() - start
-        receipt = read_json(out / "receipt.json")
-        body = receipt["body"]
-        if receipt["envelope"]["execution"]["state"] != "completed" or body["scope_id"] != scope:
-            raise ValueError(f"incomplete or mismatched audit: {target} {name}")
-        stored = folder / "receipts" / name
-        record_receipt(out, stored, receipt, check)
-        row = summarize(receipt, stored, name, scope, model)
-        if control and name == "primary_box" and row["status"] == "contradicted":
-            reference_cores.extend(conflict_sets(body["findings"]).values())
-        fit = point_fit(folder.name, name)
-        row["fit_source"] = FITS[fit][0] if fit else None
-        row["fit_id"] = fit
-        row["conflict_lineage"] = classify(body["findings"], row["status"], fit, reference_cores)
-        rows.append(row)
-        print(f"{target.parent} {name}: {row['status']} ({seconds:.3f} s)", flush=True)
-    return rows
+        for folder, cases in cases_by_folder.items():
+            expected = {case.name for case in cases}
+            actual = {p.name for p in (folder / "receipts").iterdir()}
+            if expected != actual:
+                raise ValueError(f"{folder}: receipt folders differ: {sorted(expected ^ actual)}")
+    queue = [(folder, case) for folder, cases in cases_by_folder.items() for case in cases]
+    priority = {key: index for index, key in enumerate(EARLY_JOBS)}
+    queue.sort(key=lambda item: priority.get((item[0].name, item[1].name), len(priority)))
+    executor = ThreadPoolExecutor(max_workers=jobs)
+    try:
+        pending = {
+            (folder, case.name): executor.submit(audit, binary, folder, tmp, check, case)
+            for folder, case in queue
+        }
+        baseline_row, baseline_findings = pending[ROOT / "baseline", "primary_box"].result()
+        reference_cores = []
+        if baseline_row["status"] == "contradicted":
+            reference_cores = list(conflict_sets(baseline_findings).values())
+        rows = {}
+        for folder, cases in cases_by_folder.items():
+            idea = folder.name
+            rows[idea] = []
+            for case in cases:
+                row, findings = pending[folder, case.name].result()
+                fit = point_fit(idea, row["case"])
+                row["fit_source"] = FITS[fit][0] if fit else None
+                row["fit_id"] = fit
+                row["conflict_lineage"] = classify(findings, row["status"], fit, reference_cores)
+                rows[idea].append(row)
+    except BaseException:
+        executor.shutdown(wait=False, cancel_futures=True)
+        raise
+    else:
+        executor.shutdown(wait=True)
+    return {"baseline": rows.pop("baseline"), "analyses": rows}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plumb", default="plumb")
+    parser.add_argument("-j", "--jobs", type=int, default=min(os.cpu_count() or 1, 8),
+                        help="number of parallel audits (default: up to 8 available CPUs)")
     parser.add_argument("--check", action="store_true", help="replay every receipt and compare the generated index")
     parser.add_argument("--class", dest="class_exe", type=Path, help="include the pinned CLASS point replay")
     parser.add_argument("--class-ede", type=Path, help="include the pinned CLASS_EDE point replay")
     parser.add_argument("--backend-only", action="store_true", help="run just the two external point comparisons")
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be at least 1")
     if bool(args.class_exe) != bool(args.class_ede) or (args.backend_only and not args.class_exe):
         parser.error("the external point replay needs both --class and --class-ede")
     command = shutil.which(args.plumb)
     if command is None:
         parser.error(f"Plumb executable not found: {args.plumb}")
     binary = str(Path(command).resolve())
-    analyses = sorted(p for p in (ROOT / "analyses").glob("*") if p.is_dir())
+    analyses = [p for p in (ROOT / "analyses").glob("*") if p.is_dir()]
     with tempfile.TemporaryDirectory() as workspace:
         tmp = Path(workspace)
         if args.class_exe:
             boltzmann_points(binary, args.class_exe, args.class_ede, tmp, args.check)
         if args.backend_only:
             return
-        reference_cores = []
-        report = {"baseline": audit(binary, ROOT / "baseline", tmp, args.check, reference_cores),
-                  "analyses": {p.name: audit(binary, p, tmp, args.check, reference_cores) for p in analyses}}
+        report = audit_campaign(binary, analyses, tmp, args.check, args.jobs)
     write_index(report, args.check)
 
 
@@ -327,5 +426,5 @@ def write_index(report, check):
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError) as error:
         sys.exit(str(error))

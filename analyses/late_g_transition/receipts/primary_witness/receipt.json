@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "8299ca174e40bcdf9ed4296225fc69d5fe73ffc7fef98504210afb0af5eb32bc"
+      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
     ],
-    "attempt_id": "attempt-afa6aaac98a102b49e01a137f1229ae196ef154de60443ee0e97ddf912a1baf3",
-    "timestamp_utc": "unix:1796334423",
+    "attempt_id": "attempt-8ea1a9552955b20d5221deb7d405bff17b5e14c3ea6096c57e0482872679054c",
+    "timestamp_utc": "unix:1796355518",
     "plumb_version": "0.0.1",
     "target": "analyses/late_g_transition/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "cce2a922ce597bce64f970b82d93b66ba4587d98078e40eec8f5978fba96cd52",
-    "ir_sha256": "0aa2e882267fa5c5605e77a594bfd642c6633382c9014f6cc3f96dbb3362e6e1",
-    "body_sha256": "2b2fda3b264c6b0fe7b08c9f37145088a516cf052a4f2b8cee6d1e55d9e9bae9",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "addd1d21f53c771cca70109a91f7e7ed0e4b28c7fbeb0cbfd738fef5ae42ea15",
+    "ir_sha256": "739620f306e8a2502ba91fb575e44db32dc38205b124441df5e2752a5286885b",
+    "body_sha256": "c6ced778096340fc697632b1e6eea50eb1d7b7d77cab140405ced70728c2e2d5",
     "execution": {
       "state": "completed"
     }
@@ -24,8 +24,8 @@
       ],
       "next_action": "escalate_tier",
       "complexity": {
-        "free_parameters": 1,
-        "numeric_literals": 5,
+        "free_parameters": 4,
+        "numeric_literals": 2,
         "candidate_assumptions": 4,
         "dropped_assumptions": 20,
         "price": 26
@@ -41,10 +41,15 @@
         "calibration.primordial_helium_fit",
         "ontology.cold_dark_matter",
         "regime.early_cmb_compression"
-      ]
+      ],
+      "fixed_parameters": {
+        "little_h": "0.6736",
+        "om": "0.3153",
+        "prior_g": "0.88"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "0aa2e882267fa5c5605e77a594bfd642c6633382c9014f6cc3f96dbb3362e6e1",
+    "ir_sha256": "739620f306e8a2502ba91fb575e44db32dc38205b124441df5e2752a5286885b",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 8,
@@ -161,7 +166,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -204,6 +213,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -298,6 +313,12 @@
               "kind": "regime_approximation",
               "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
               "introduced_by": "moresco_2020_cc15"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",

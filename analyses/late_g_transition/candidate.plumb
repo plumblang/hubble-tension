@@ -21,21 +21,7 @@ theory late_g_transition {
     assuming regime.gl8_quadrature, calibration.pantheon_disjoint
 }
 
-theory late_g_transition_at_claim extends late_g_transition {
-  little_h in [0.6736, 0.6736]
-  om in [0.3153, 0.3153]
-  prior_g in [0.88, 0.88]
-}
-
 theory late_g_transition_dovekie extends late_g_transition {
-  des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
-    sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset + gstep_magnitude(prior_g))
-    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
-  }
-}
-
-theory late_g_transition_at_claim_dovekie extends late_g_transition_at_claim {
   des_offset in [-1, 1] mag
   predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset + gstep_magnitude(prior_g))

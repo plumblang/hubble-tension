@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "8299ca174e40bcdf9ed4296225fc69d5fe73ffc7fef98504210afb0af5eb32bc",
-      "8cd25bd985ef5f60b0283add1eb692c083c82953bc63ab3e65407666bf58e61e"
+      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
+      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
     ],
-    "attempt_id": "attempt-19d48df015efe20986cd522b625bb3354819fa2130739d8ef42962452d4aca2f",
-    "timestamp_utc": "unix:1796333710",
+    "attempt_id": "attempt-ee1193676482350be97267b22fa5aa3c33eaf2e4ad8b6681a64abeb9860dc2f5",
+    "timestamp_utc": "unix:1796355567",
     "plumb_version": "0.0.1",
     "target": "analyses/late_w0wa/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "44e75fd510bf3129730302dc334f2a37d2048a79cc938691563e08cad4d9e3a0",
-    "ir_sha256": "ec1ee2bb798988979ec882cdaddce474cfb6571ccf7d0e5aa2d5601b594b08ee",
-    "body_sha256": "5ee599d21d9874766f5656b0a6e70c2f25d1a30aea8ad79c7e2f91fa929491b0",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "a51be61a468dad14f2fe68c2cf2a316752e47f995b41a8d8c7d0605a012c40c1",
+    "ir_sha256": "a32726b5c042a58c79ff6fc6e11e58f6fd0bbaeae49f0e84a239a13b00c61709",
+    "body_sha256": "0f5867fd91e4fcb0c3c896968f91d9b72542a3eb93d6509afe784c6172ef5820",
     "execution": {
       "state": "completed"
     }
@@ -36,7 +36,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "ec1ee2bb798988979ec882cdaddce474cfb6571ccf7d0e5aa2d5601b594b08ee",
+    "ir_sha256": "a32726b5c042a58c79ff6fc6e11e58f6fd0bbaeae49f0e84a239a13b00c61709",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -237,7 +237,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -258,7 +262,7 @@
               "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
               "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
               "prediction_sha256": "bridge:late_w0wa_at_claim.bao_ratios",
-              "covariance_sha256": "13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685",
+              "covariance_sha256": "591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
               "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
               "value": "216505089373010450626570036746715902619/21267647932558653966460912964485513216",
               "unit": "dimensionless"
@@ -332,6 +336,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "candidate late_w0wa_at_claim.bao_ratios"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -461,7 +471,7 @@
               "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
               "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
               "prediction_sha256": "bridge:late_w0wa.cc.bc03_rate",
-              "covariance_sha256": "1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
               "value": "72877599876115930611651802024511531903630637/11150372599265311570767859136324180752990208",
               "unit": "dimensionless"
@@ -505,6 +515,12 @@
               "kind": "regime_approximation",
               "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
               "introduced_by": "candidate late_w0wa.cc.bc03_rate"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -580,7 +596,7 @@
           "at.wa.unit": "Dimensionless",
           "chi2.hi": "72877599876115930611651802024511531903630637/11150372599265311570767859136324180752990208",
           "chi2_min.hi": "72877599876115930611651802024511531903630637/11150372599265311570767859136324180752990208",
-          "chi2_min.lo": "72877599876115930611639293088565562359911843/11150372599265311570767859136324180752990208",
+          "chi2_min.lo": "72877599876115930611639304737319269631068579/11150372599265311570767859136324180752990208",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
           "param.M_B.unit": "mag",
@@ -799,11 +815,11 @@
             "record": {
               "metric": "chi2.hi",
               "conditioning": "early_lcdm(regime.early_cmb_compression,ontology.standard_bbn_recombination)",
-              "observation_sha256": "bb72824b923a214542c5f30a5ce0f8c0bf6aee7add8684e6d868d286099ccc97",
+              "observation_sha256": "2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1",
               "prediction_sha256": "bridge:late_w0wa_at_claim.acoustic",
               "covariance_sha256": "7ecd2222545ed32fa8244c1f9d6b957130bc971b25ea550058b27f534a1ed860",
               "axis_sha256": "b06d926109f99500f6883daef43c98519a9fbc4df3773e4d689268fd0cf2ffd9",
-              "value": "54859517497196409898988881012003074823518517186902269/94497986953695426779196012656664844909183743775735808",
+              "value": "54859517497196409898243166724032743956852236741853607/94497986953695426779196012656664844909183743775735808",
               "unit": "dimensionless"
             }
           }
@@ -954,9 +970,9 @@
           "at.w0.unit": "Dimensionless",
           "at.wa.fixed": "-3019140307/5000000000",
           "at.wa.unit": "Dimensionless",
-          "chi2.hi": "54859517497196409898988881012003074823518517186902269/94497986953695426779196012656664844909183743775735808",
-          "chi2_min.hi": "54859517497196409898988881012003074823518517186902269/94497986953695426779196012656664844909183743775735808",
-          "chi2_min.lo": "27429758748598204943382285761141291005279450917415443/47248993476847713389598006328332422454591871887867904",
+          "chi2.hi": "54859517497196409898243166724032743956852236741853607/94497986953695426779196012656664844909183743775735808",
+          "chi2_min.hi": "54859517497196409898243166724032743956852236741853607/94497986953695426779196012656664844909183743775735808",
+          "chi2_min.lo": "27429758748598204943667186256199967609524776732931255/47248993476847713389598006328332422454591871887867904",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
           "param.M_B.unit": "mag",
@@ -1036,7 +1052,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -1275,6 +1295,18 @@
               "kind": "statistical_model",
               "statement": "Assumed hard envelope for sensitivity studies",
               "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",

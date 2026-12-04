@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "8299ca174e40bcdf9ed4296225fc69d5fe73ffc7fef98504210afb0af5eb32bc",
-      "8cd25bd985ef5f60b0283add1eb692c083c82953bc63ab3e65407666bf58e61e"
+      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
+      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
     ],
-    "attempt_id": "attempt-f1246c8f93fc842c180e0d4ddaad827b57b7412bcb60ffcff73f7ea4369776b9",
-    "timestamp_utc": "unix:1796334408",
+    "attempt_id": "attempt-4624b04b73590b1897eb699f45daf2e9edee91e3e9c5c4c8014dd02edbd8b996",
+    "timestamp_utc": "unix:1796354631",
     "plumb_version": "0.0.1",
     "target": "analyses/extra_radiation/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "2534a412593a424331e4da72d988c86372f82f99d988f95744bd58bea5d6bc42",
-    "ir_sha256": "62c08de5e563d46eed95618f1256bd3ee6acf9494a0ced44813f6797001ac22a",
-    "body_sha256": "76a5d0ce195ccf5f7ff2c71b1ee67964766eef55cde76761f0473cbdbeb4389a",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "16fd50949a3da49cf2bcb99ab3523ee102f3fb28e5e08eb7466b40380b6b1093",
+    "ir_sha256": "1321e61efa0868f08c495b15d385c22c454c1636b6df1a731c4cc60178d2ba60",
+    "body_sha256": "b385f02b432d5074a32e4eec2e1361bd9a395793806b9af22b7f3c409e624ab8",
     "execution": {
       "state": "completed"
     }
@@ -40,7 +40,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "62c08de5e563d46eed95618f1256bd3ee6acf9494a0ced44813f6797001ac22a",
+    "ir_sha256": "1321e61efa0868f08c495b15d385c22c454c1636b6df1a731c4cc60178d2ba60",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -202,7 +202,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -245,6 +249,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -330,7 +340,7 @@
               "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
               "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
               "prediction_sha256": "bridge:extra_radiation.cc.bc03_rate",
-              "covariance_sha256": "1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
               "value": "242112506954977223222544235441908474682313/21778071482940061661655974875633165533184",
               "unit": "dimensionless"
@@ -356,6 +366,12 @@
               "kind": "regime_approximation",
               "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
               "introduced_by": "candidate extra_radiation.cc.bc03_rate"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -842,6 +858,12 @@
               "statement": "Assumed hard envelope for sensitivity studies",
               "introduced_by": "valcin_stellar_scale"
             },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
+            },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
@@ -1065,7 +1087,7 @@
               "observation_sha256": "inline:aver_2021_yp",
               "prediction_sha256": "bridge:extra_radiation.bbn.helium_mass_fraction",
               "axis_sha256": "",
-              "value": "57092208651657006547312851310701661656640625/805614420296918760987977822599422059403542528",
+              "value": "114184417303314013094187449014044452528515625/1611228840593837521975955645198844118807085056",
               "unit": "dimensionless"
             }
           }
@@ -1122,7 +1144,7 @@
           "at.neff.hi": "5",
           "at.neff.lo": "1",
           "at.neff.unit": "Dimensionless",
-          "chi2.hi": "57092208651657006547312851310701661656640625/805614420296918760987977822599422059403542528",
+          "chi2.hi": "114184417303314013094187449014044452528515625/1611228840593837521975955645198844118807085056",
           "chi2_min.hi": "139952750941323747359103006800129277599609375/25779661449501400351615290323181505900913360896",
           "chi2_min.lo": "0",
           "param.b.hi": "27/1000",

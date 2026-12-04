@@ -1,19 +1,20 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-166611c8b6aa2d98db5e50db9b94c762eea1fcbe05efea4f3925625ebcf56b44`
+- Attempt: `attempt-f50a26adb03718cc5914e431c6c5edab453232fbc0df9a8a4d049416b106aaac`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `b45a5cee04b3ffd5257207d01c6b09d5d08d12a12dbf7337f60a1ac6e4e8746d`
-- Inputs SHA-256: `8f493b101767265f5c5bd1721f396c8b8669c0d61821c4baa6a701efcd26bc44`
-- Body SHA-256: `9f50535c133944f9a5ff6b9251fe05c698d76a2810551783b1553da03b68c83b`
+- IR SHA-256: `a20758ad47c31ec733ffce6f61e3a533fd21c5a215dadc9760b967137c599f28`
+- Inputs SHA-256: `9a76e6847e62f5df3e3a4152854160989cf1cdba5d5517fe0d7ed3fdf0a3135d`
+- Body SHA-256: `6e61401b43e9d2efde1d7153a2db6fd78e8eabcf34a1efacc2c740a778e4cb5c`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=0, numeric_literals=20, dropped_assumptions=3, candidate_assumptions=1, price=23
+- Complexity: free_parameters=2, numeric_literals=15, dropped_assumptions=3, candidate_assumptions=1, price=20
 - Also: `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index
+- Fixed Parameters: `b = 0.02296635`, `bc = 0.15353455`, `f_nede = 0.1296225`, `little_h = 0.7146053`, `log_mass = 2.574423`
 
 ## Coverage
 
@@ -24,5 +25,5 @@
 
 ## Findings
 
-  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  [assumptions=4, ontology=1]
-  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  [assumptions=3, ontology=1]
+  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  [assumptions=9, ontology=1]
+  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  [assumptions=8, ontology=1]

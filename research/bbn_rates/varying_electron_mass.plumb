@@ -4,9 +4,9 @@ import std.cosmology.flrw (cosmo.omega_b)
 import std.cosmology.bbn.deuterium (bbn.dh_residual, mossa_2020_bbn_baryon_density, regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio)
 import std.cosmology.bbn.primordial (bbn.deuterium_ratio, cooke_2018_dh, calibration.primordial_deuterium_fit)
 import research.bbn_rates.primat (standard_dh, standard_sigma, regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid)
-import analyses.varying_electron_mass.candidate (varying_electron_mass_at_claim)
+import analyses.varying_electron_mass.candidate (varying_electron_mass)
 
-theory act_post_bbn_mass extends varying_electron_mass_at_claim {
+theory act_post_bbn_mass extends varying_electron_mass {
   predict cosmo.omega_b = b
     assuming regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio, calibration.primordial_deuterium_fit
   predict bbn.dh_residual = if b == omega_post_bbn_mass and dne == 0 then 0 else 1 / 0
@@ -14,6 +14,7 @@ theory act_post_bbn_mass extends varying_electron_mass_at_claim {
 }
 
 compare parthenope_post_bbn_mass: mossa_2020_bbn_baryon_density ~ act_post_bbn_mass
+  at b = omega_post_bbn_mass
   accept chi2 <= 9
   expect compared
   by consistency_graph
@@ -30,6 +31,7 @@ inference cooke_minus_post_bbn_mass: bbn.dh_residual {
 }
 
 compare primat_post_bbn_mass: cooke_minus_post_bbn_mass ~ act_post_bbn_mass
+  at b = omega_post_bbn_mass
   accept chi2 <= 9
   expect conflict certified_enclosure
   by consistency_graph

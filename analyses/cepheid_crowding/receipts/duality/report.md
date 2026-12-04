@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-9c19b485b348cc29fc208f8d94204b5c0332f34ff14011875adb5f82542bf6f1`
+- Attempt: `attempt-0dac6e30b881dfaa1555fe067369d87515552b03a143cf20806c926d3ed2a074`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `10ea3591dc662da840ba62b9c9beafc3fde75da01b0b9b7daf641059cda51c0e`
-- Inputs SHA-256: `ec0b3e612912454f9d0926054a534d418130fea2d548a5e02f2828a0156b885f`
-- Body SHA-256: `303425d78a6e86d33a4937a64e239ba58904bbaea0f26ff9724fc71b2a3f63c1`
+- IR SHA-256: `42de8900e87bc079f0dd3ff942f6527a0aa3e77920e0a29dc822a934b1f0974d`
+- Inputs SHA-256: `c3cafef57badedd370ec2a76b0432c841bc94a2300da066694f9d301340b8f94`
+- Body SHA-256: `be2e0f8687da4c73debf82e577dcde9162e3b24c8ede826c0622723e0d2482a1`
 
 ## Audit Summary
 
@@ -21,4 +21,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt COMPARED(chi2=841/225 dimensionless)  [assumptions=4, ontology=1]
+  - std.cosmology.duality::duality_tilt COMPARED(chi2=841/225 dimensionless)  [assumptions=5, ontology=1]

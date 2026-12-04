@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "d5800f13d245e50cb61d6dd73a4c4d9f8f873f1d23b53ca460cb016092a12e50"
+      "6624fa246ce2868aad440169d065430fd32e6157eb7f8b08ae84decd8c03f578"
     ],
-    "attempt_id": "attempt-3ed8ee63a0e97c4c5405a15057cbdc605c87e41b14f47085702b015c7d2a4fcd",
-    "timestamp_utc": "unix:1796334419",
+    "attempt_id": "attempt-8bfcc2724ce8d1e7d1a41dc47a0db11f0e07d10022d8042296c0b91d9873d9f6",
+    "timestamp_utc": "unix:1796355522",
     "plumb_version": "0.0.1",
     "target": "analyses/late_g_transition/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "506f45749fa729586c0c664366146ddc9014ccd7426008f1469ad96dadfecc3d",
-    "ir_sha256": "12a838b96bb927d02448578e3edd0d5b994ad2120c5e6d4be1bc09e67539eabd",
-    "body_sha256": "b08e407e9fa9b82d87264c16989a3eaa65b03b88f1c736b23cb07a30e74a3ce9",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "faaf18147947db14bb6ff4f0b9cf40f6df253791cf302d8ae7808dec1751a431",
+    "ir_sha256": "8aa546107ca9f5e205bd9b719592c6943d2944077ee681a362ebe684adefdfb1",
+    "body_sha256": "c195a06e88cc7477cccb38d10ab2afdd29ea228a656eb7fd818f4522682bdcdf",
     "execution": {
       "state": "completed"
     }
@@ -24,14 +24,15 @@
       ],
       "next_action": "escalate_tier",
       "complexity": {
-        "free_parameters": 2,
-        "numeric_literals": 5,
+        "free_parameters": 5,
+        "numeric_literals": 2,
         "candidate_assumptions": 4,
         "dropped_assumptions": 10,
         "price": 17
       },
       "exceeded_limits": [
-        "limit price <= 12"
+        "limit price <= 12",
+        "limit free_parameters <= 4"
       ],
       "unused_parameters": [
         "M_B"
@@ -39,10 +40,15 @@
       "unsatisfied_conditioning": [
         "calibration.shoes_2022_baseline",
         "ontology.cold_dark_matter"
-      ]
+      ],
+      "fixed_parameters": {
+        "little_h": "0.6736",
+        "om": "0.3153",
+        "prior_g": "0.88"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "12a838b96bb927d02448578e3edd0d5b994ad2120c5e6d4be1bc09e67539eabd",
+    "ir_sha256": "8aa546107ca9f5e205bd9b719592c6943d2944077ee681a362ebe684adefdfb1",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -64,7 +70,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -108,11 +118,35 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6736, 0.6736]",
+              "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.om": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.om",
+              "kind": "mathematical_premise",
+              "statement": "om in [0.3153, 0.3153]",
+              "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.prior_g": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.prior_g",
+              "kind": "mathematical_premise",
+              "statement": "prior_g in [0.88, 0.88]",
+              "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
             }
           }
         },
@@ -158,7 +192,7 @@
               "metric": "chi2",
               "conditioning": "dovekie_22bin_compression(calibration.dovekie_split)",
               "observation_sha256": "ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7",
-              "prediction_sha256": "bridge:late_g_transition_at_claim_dovekie.split",
+              "prediction_sha256": "bridge:late_g_transition_dovekie.split",
               "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b",
               "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
               "value": "[6807085701088949/281474976710656, 850885712636345/35184372088832]",
@@ -172,7 +206,7 @@
               "id": "calibration.dovekie_split",
               "kind": "calibration_and_instrument",
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
-              "introduced_by": "candidate late_g_transition_at_claim_dovekie.split"
+              "introduced_by": "candidate late_g_transition_dovekie.split"
             },
             "ontology.cand.late_g_transition": {
               "id": "ontology.cand.late_g_transition",
@@ -190,7 +224,7 @@
               "id": "regime.gl8_quadrature",
               "kind": "regime_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate late_g_transition_at_claim_dovekie.split"
+              "introduced_by": "candidate late_g_transition_dovekie.split"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -202,25 +236,25 @@
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
               "kind": "mathematical_premise",
               "statement": "des_offset in [-1, 1] mag",
-              "introduced_by": "late_g_transition_at_claim_dovekie"
+              "introduced_by": "late_g_transition_dovekie"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6736, 0.6736]",
-              "introduced_by": "late_g_transition_at_claim_dovekie"
+              "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.om": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.om",
               "kind": "mathematical_premise",
               "statement": "om in [0.3153, 0.3153]",
-              "introduced_by": "late_g_transition_at_claim_dovekie"
+              "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.prior_g": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.prior_g",
               "kind": "mathematical_premise",
               "statement": "prior_g in [0.88, 0.88]",
-              "introduced_by": "late_g_transition_at_claim_dovekie"
+              "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
             }
           }
         },
@@ -228,7 +262,7 @@
           "des_dovekie_split_sn.noise"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "late_g_transition_at_claim_dovekie.split",
+        "bridge_id": "late_g_transition_dovekie.split",
         "measures": {
           "at.des_offset.hi": "1",
           "at.des_offset.lo": "-1",
@@ -358,6 +392,24 @@
               "kind": "statistical_model",
               "statement": "Linear Gaussian projection of published R22 covariance",
               "introduced_by": "shoes_2022_mb_marginal"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.little_h": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.6736, 0.6736]",
+              "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.om": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.om",
+              "kind": "mathematical_premise",
+              "statement": "om in [0.3153, 0.3153]",
+              "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.prior_g": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.prior_g",
+              "kind": "mathematical_premise",
+              "statement": "prior_g in [0.88, 0.88]",
+              "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
             }
           }
         },

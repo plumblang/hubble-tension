@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-a93818be1e8223bcd6a99a95655ac8702741d08e16c2ea717428f90264022eac`
+- Attempt: `attempt-8369ec6c0ad5e32c37f83dd27d60d1f0fdd8a56336b3ad90e530d64effebf641`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `057b44ef2fc0adb3319dc98611021a6dfd683e28ab0439ae17daa19fd7097b4b`
-- Inputs SHA-256: `d857ef3ab4929b4d9ac47b794b3c914453e00aeeab233c15d5cca4addc898118`
-- Body SHA-256: `a5b484eb8b25ffc58d253decf7d6744761a0cd59cdcf80aae34e4efb7ef5917a`
+- IR SHA-256: `070e25dfb4e2f6212b651353d87c8bfda884fb3223e58ca659e53bb0a8016db7`
+- Inputs SHA-256: `d954c3cd40264bd28499345056a11c6f59623764c6ee25f9099d17c9ea391fa0`
+- Body SHA-256: `4b1efa83cb96ff1c58dc70acc3381e4763dc5009edf4405aea2660422f8e6b53`
 
 ## Audit Summary
 
 - Status: `not_contradicted`
 - Next Action: `hold_for_promotion`
-- Complexity: free_parameters=1, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=3, price=4
+- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=3, price=5
+- Fixed Parameters: `fraction = 1`
 
 ## Coverage
 
@@ -21,4 +22,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt COMPARED(chi2=841/225 dimensionless)  [assumptions=4, ontology=1]
+  - std.cosmology.duality::duality_tilt COMPARED(chi2=841/225 dimensionless)  [assumptions=6, ontology=1]

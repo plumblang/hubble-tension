@@ -76,18 +76,3 @@ theory wess_zumino_dark_radiation_dovekie extends wess_zumino_dark_radiation {
 }
 
 -- Aloni Table VIII, same WZDR D+ optimizer column, omega_bc = .022718 + .12880.
-theory wess_zumino_dark_radiation_at_claim extends wess_zumino_dark_radiation {
-  little_h in [0.714, 0.714]
-  b in [0.022718, 0.022718]
-  bc in [0.151518, 0.151518]
-  n_ir in [0.59, 0.59]
-  log_zt in [4.27, 4.27]
-}
-
-theory wess_zumino_dark_radiation_at_claim_dovekie extends wess_zumino_dark_radiation_at_claim {
-  des_offset in [-1, 1] mag
-  predict split assuming regime.cand.wz_late, regime.gl8_quadrature, calibration.dovekie_split {
-    sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
-    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
-  }
-}

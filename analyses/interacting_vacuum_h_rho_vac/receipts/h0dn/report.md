@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-ebfcdcec59036d1f525931576ee46894755b85b4ce4ffa75aaf24eafcac84b40`
+- Attempt: `attempt-cd1a8afc9e2424227f2b3d62e64dff1e0de4f0f05864205a7ac22a2fc36ebd39`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
-- IR SHA-256: `b66ff1786538e8ef0ba131f89ddfc124895ac47317a0c9dd0f155ff6e603dd71`
-- Inputs SHA-256: `e3fa52c70ab2557d0aff22a7c4c18803d114b8ac35bf3795f38a6ef610eb93a6`
-- Body SHA-256: `353c625a1584baab0d84b097bcf9b8e6038c13cc9481223038d1cf164e7fbdda`
+- IR SHA-256: `c6e9737b144f892d06eba37f61e892165013c98bf123e93a02dd5c9d9849b069`
+- Inputs SHA-256: `77af68bda3179547829d6636a4ef1a62c7f1fcf1d23ff9cac5cc3808b386dddd`
+- Body SHA-256: `79a6e6ca01a7a053fd1d51ac3fa799e95121ae4492c7910e90dc6a2360bb95d3`
 
 ## Audit Summary
 
@@ -25,6 +25,6 @@
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=12, ontology=2]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=13, ontology=2]
   - std.cosmology.expansion.h0dn::early_cmb BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=9, ontology=3]
-  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=18, ontology=2]
+  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=19, ontology=2]

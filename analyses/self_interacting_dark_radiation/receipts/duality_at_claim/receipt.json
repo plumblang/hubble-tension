@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-0c5329b698202786895413347d089aec39a193d3087103c015ab59a721dc5fb8",
-    "timestamp_utc": "unix:1796334462",
+    "attempt_id": "attempt-d5ae95ee942f6b74d38e0157b9c98aae5748318af1b92959f5c3f23df3e3854e",
+    "timestamp_utc": "unix:1796355880",
     "plumb_version": "0.0.1",
     "target": "analyses/self_interacting_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "b44dffaaee67446000c8b7b2c459acba246e53bfd4883dbd6abd3cb443e0401b",
-    "ir_sha256": "f11485e267603893ae5e8c340b6a5b3a80550c87852dc8eab2aaba976f4e64c8",
-    "body_sha256": "c86ce055df9d4640ac72e2097e53a4e5e3dee3fb61c4390f5187837105c3e486",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "bcaa735ec4a7ce6b9e48fed9256ed3e9faf59eeb5fe0ce443b2d871fa43635fc",
+    "ir_sha256": "b07fa355a4ccd17f0a9474a20b1e57bc1cc2207b9461ec0a8fb77c775425132b",
+    "body_sha256": "53730003a6889af9e9d659951f87ef43cfd43e1a0fc4792f3451e83df71d90cc",
     "execution": {
       "state": "completed"
     }
@@ -18,18 +18,24 @@
       "status": "uncovered",
       "next_action": "escalate_tier",
       "complexity": {
-        "free_parameters": 0,
-        "numeric_literals": 11,
+        "free_parameters": 2,
+        "numeric_literals": 7,
         "candidate_assumptions": 1,
         "dropped_assumptions": 0,
-        "price": 11
+        "price": 9
       },
       "unsatisfied_conditioning": [
         "ontology.cold_dark_matter"
-      ]
+      ],
+      "fixed_parameters": {
+        "b": "0.02259426168",
+        "cdm": "0.1181630366",
+        "fluid_neff": "0.02281103436",
+        "little_h": "0.6843579270"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "f11485e267603893ae5e8c340b6a5b3a80550c87852dc8eab2aaba976f4e64c8",
+    "ir_sha256": "b07fa355a4ccd17f0a9474a20b1e57bc1cc2207b9461ec0a8fb77c775425132b",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -54,6 +60,9 @@
               ],
               "tags": [
                 "benchmark.des_cid1248677",
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume",
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
@@ -100,11 +109,41 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
               "introduced_by": "artola_2026_duality_tilt"
+            },
+            "std.cosmology.duality::duality_tilt::box.b": {
+              "id": "std.cosmology.duality::duality_tilt::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.02259426168, 0.02259426168]",
+              "introduced_by": "std.cosmology.duality::duality_tilt"
+            },
+            "std.cosmology.duality::duality_tilt::box.cdm": {
+              "id": "std.cosmology.duality::duality_tilt::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1181630366, 0.1181630366]",
+              "introduced_by": "std.cosmology.duality::duality_tilt"
+            },
+            "std.cosmology.duality::duality_tilt::box.fluid_neff": {
+              "id": "std.cosmology.duality::duality_tilt::box.fluid_neff",
+              "kind": "mathematical_premise",
+              "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
+              "introduced_by": "std.cosmology.duality::duality_tilt"
+            },
+            "std.cosmology.duality::duality_tilt::box.little_h": {
+              "id": "std.cosmology.duality::duality_tilt::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.684357927, 0.684357927]",
+              "introduced_by": "std.cosmology.duality::duality_tilt"
             }
           }
         },
@@ -112,7 +151,17 @@
           "artola_2026_duality_tilt.noise"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "self_interacting_dark_radiation.propagation.tilt"
+        "bridge_id": "self_interacting_dark_radiation.propagation.tilt",
+        "measures": {
+          "at.b.fixed": "282428271/12500000000",
+          "at.b.unit": "Dimensionless",
+          "at.cdm.fixed": "590815183/5000000000",
+          "at.cdm.unit": "Dimensionless",
+          "at.fluid_neff.fixed": "570275859/25000000000",
+          "at.fluid_neff.unit": "Dimensionless",
+          "at.little_h.fixed": "684357927/1000000000",
+          "at.little_h.unit": "Dimensionless"
+        }
       }
     }
   }

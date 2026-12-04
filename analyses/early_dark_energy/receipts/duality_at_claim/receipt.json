@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-72f39ee381d71139492ca2402e9c66d0433d9b0e1f8e9bb49cd3762f03d4a9fc",
-    "timestamp_utc": "unix:1796333747",
+    "attempt_id": "attempt-5f8e87e0bb6d61e882db69a0c6a943f2ed04c58da2001b430f60ae7f36884e30",
+    "timestamp_utc": "unix:1796354604",
     "plumb_version": "0.0.1",
     "target": "analyses/early_dark_energy/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "7464fe55e3096cb0ed5192bb484b302dad244af4e9ffa03a919160fd44cc2b3a",
-    "ir_sha256": "64fdcb7bce479db84e1f6027371745a43dd0be8d9e05dbf6e655eecb494efee8",
-    "body_sha256": "701e13aa18a0f7e8f468d33182a3d879c8eed9cccbbff92ffd7091a85602f166",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "da800d7f59758c926878baf546e482ba882a1ce8ed7f460a9412d66c8525dbe6",
+    "ir_sha256": "cb06199578a1c03c2804bc1efb6fe9e3f04d67422562266fcbc056e9ae2fd2fc",
+    "body_sha256": "6e6d4832ab97ea31ac6b56bceda125e23a9407153fbd8b04a947b003fcb20da0",
     "execution": {
       "state": "completed"
     }
@@ -21,21 +21,32 @@
       ],
       "next_action": "escalate_tier",
       "complexity": {
-        "free_parameters": 0,
-        "numeric_literals": 16,
+        "free_parameters": 3,
+        "numeric_literals": 10,
         "candidate_assumptions": 1,
         "dropped_assumptions": 0,
-        "price": 16
+        "price": 13
       },
       "exceeded_limits": [
         "limit price <= 12"
       ],
+      "unused_parameters": [
+        "theta_i"
+      ],
       "unsatisfied_conditioning": [
         "ontology.cold_dark_matter"
-      ]
+      ],
+      "fixed_parameters": {
+        "b": "0.022606",
+        "bc": "0.149966",
+        "f_c": "0.09",
+        "little_h": "0.7087",
+        "log_zc": "3.54",
+        "theta_i": "2.76"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "64fdcb7bce479db84e1f6027371745a43dd0be8d9e05dbf6e655eecb494efee8",
+    "ir_sha256": "cb06199578a1c03c2804bc1efb6fe9e3f04d67422562266fcbc056e9ae2fd2fc",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -60,6 +71,9 @@
               ],
               "tags": [
                 "benchmark.des_cid1248677",
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume",
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
@@ -106,11 +120,53 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
               "introduced_by": "artola_2026_duality_tilt"
+            },
+            "std.cosmology.duality::duality_tilt::box.b": {
+              "id": "std.cosmology.duality::duality_tilt::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.022606, 0.022606]",
+              "introduced_by": "std.cosmology.duality::duality_tilt"
+            },
+            "std.cosmology.duality::duality_tilt::box.bc": {
+              "id": "std.cosmology.duality::duality_tilt::box.bc",
+              "kind": "mathematical_premise",
+              "statement": "bc in [0.149966, 0.149966]",
+              "introduced_by": "std.cosmology.duality::duality_tilt"
+            },
+            "std.cosmology.duality::duality_tilt::box.f_c": {
+              "id": "std.cosmology.duality::duality_tilt::box.f_c",
+              "kind": "mathematical_premise",
+              "statement": "f_c in [0.09, 0.09]",
+              "introduced_by": "std.cosmology.duality::duality_tilt"
+            },
+            "std.cosmology.duality::duality_tilt::box.little_h": {
+              "id": "std.cosmology.duality::duality_tilt::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7087, 0.7087]",
+              "introduced_by": "std.cosmology.duality::duality_tilt"
+            },
+            "std.cosmology.duality::duality_tilt::box.log_zc": {
+              "id": "std.cosmology.duality::duality_tilt::box.log_zc",
+              "kind": "mathematical_premise",
+              "statement": "log_zc in [3.54, 3.54]",
+              "introduced_by": "std.cosmology.duality::duality_tilt"
+            },
+            "std.cosmology.duality::duality_tilt::box.theta_i": {
+              "id": "std.cosmology.duality::duality_tilt::box.theta_i",
+              "kind": "mathematical_premise",
+              "statement": "theta_i in [2.76, 2.76]",
+              "introduced_by": "std.cosmology.duality::duality_tilt"
             }
           }
         },
@@ -118,7 +174,21 @@
           "artola_2026_duality_tilt.noise"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "early_dark_energy.propagation.tilt"
+        "bridge_id": "early_dark_energy.propagation.tilt",
+        "measures": {
+          "at.b.fixed": "11303/500000",
+          "at.b.unit": "Dimensionless",
+          "at.bc.fixed": "74983/500000",
+          "at.bc.unit": "Dimensionless",
+          "at.f_c.fixed": "9/100",
+          "at.f_c.unit": "Dimensionless",
+          "at.little_h.fixed": "7087/10000",
+          "at.little_h.unit": "Dimensionless",
+          "at.log_zc.fixed": "177/50",
+          "at.log_zc.unit": "Dimensionless",
+          "at.theta_i.fixed": "69/25",
+          "at.theta_i.unit": "Dimensionless"
+        }
       }
     }
   }

@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-259d67a1165a39a0e64b4e9824018b81c5a59f89444f287db311c7a91c00c517",
-    "timestamp_utc": "unix:1796334424",
+    "attempt_id": "attempt-a6308eb558cfd2ee1edffa477defb7bb1cb24cb6dc1b6c14cc8bbe76cffdc8e9",
+    "timestamp_utc": "unix:1796355559",
     "plumb_version": "0.0.1",
     "target": "analyses/local_void_kbc/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "ab45416e8af02821eef37d6e6ea1be84a95db3086b5b8352d1a0f3bb21179260",
-    "ir_sha256": "d0b45f16b5f312913fec50493423117a891a022960a9c5439e59b931182fdb61",
-    "body_sha256": "f32c1d03cb022b63bad373997d45a1692d90de4dbdf3dcf4cbe18452975fb3b5",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "eb748816b83293341d23e61e0c8e631f9a89722fc1d3ad1304a2ccf3122d2765",
+    "ir_sha256": "52203d6834469f9874ffd792bca17cbc4aac8bf28638578e289baba078d4debc",
+    "body_sha256": "3ce513eea4541a0f3ce17245676c0724b21cf73607c870125ded9acec9409b4a",
     "execution": {
       "state": "completed"
     }
@@ -21,8 +21,8 @@
       ],
       "next_action": "escalate_tier",
       "complexity": {
-        "free_parameters": 0,
-        "numeric_literals": 9,
+        "free_parameters": 3,
+        "numeric_literals": 6,
         "candidate_assumptions": 1,
         "dropped_assumptions": 11,
         "price": 20
@@ -30,14 +30,24 @@
       "exceeded_limits": [
         "limit price <= 12"
       ],
+      "unused_parameters": [
+        "external",
+        "radius",
+        "strength"
+      ],
       "unsatisfied_conditioning": [
         "ontology.cold_dark_matter",
         "regime.early_cmb_compression",
         "stat.h0dn_gls"
-      ]
+      ],
+      "fixed_parameters": {
+        "external": "0.055",
+        "radius": "228.2 Mpc",
+        "strength": "0.0000376"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "d0b45f16b5f312913fec50493423117a891a022960a9c5439e59b931182fdb61",
+    "ir_sha256": "52203d6834469f9874ffd792bca17cbc4aac8bf28638578e289baba078d4debc",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
@@ -58,7 +68,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -96,11 +110,35 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "std.cosmology.expansion.h0dn::bao_desi_dr2::box.external": {
+              "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.external",
+              "kind": "mathematical_premise",
+              "statement": "external in [0.055, 0.055]",
+              "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
+            },
+            "std.cosmology.expansion.h0dn::bao_desi_dr2::box.radius": {
+              "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.radius",
+              "kind": "mathematical_premise",
+              "statement": "radius in [228.2, 228.2] Mpc",
+              "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
+            },
+            "std.cosmology.expansion.h0dn::bao_desi_dr2::box.strength": {
+              "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.strength",
+              "kind": "mathematical_premise",
+              "statement": "strength in [0.0000376, 0.0000376]",
+              "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             }
           }
         },
@@ -168,6 +206,24 @@
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
               "introduced_by": "planck_pr4_camspec_compressed"
+            },
+            "std.cosmology.expansion.h0dn::early_cmb::box.external": {
+              "id": "std.cosmology.expansion.h0dn::early_cmb::box.external",
+              "kind": "mathematical_premise",
+              "statement": "external in [0.055, 0.055]",
+              "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
+            },
+            "std.cosmology.expansion.h0dn::early_cmb::box.radius": {
+              "id": "std.cosmology.expansion.h0dn::early_cmb::box.radius",
+              "kind": "mathematical_premise",
+              "statement": "radius in [228.2, 228.2] Mpc",
+              "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
+            },
+            "std.cosmology.expansion.h0dn::early_cmb::box.strength": {
+              "id": "std.cosmology.expansion.h0dn::early_cmb::box.strength",
+              "kind": "mathematical_premise",
+              "statement": "strength in [0.0000376, 0.0000376]",
+              "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             }
           }
         },
@@ -198,6 +254,11 @@
               "tags": [
                 "benchmark.carrick2015_ngc4993_flow",
                 "benchmark.h0dn_hubble_flow_masers",
+                "benchmark.mcp2020_cgcg074064",
+                "benchmark.mcp2020_ngc5765b",
+                "benchmark.mcp2020_ngc6264",
+                "benchmark.mcp2020_ngc6323",
+                "benchmark.mcp2020_ugc3789",
                 "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn2001ah_event"
               ],
@@ -224,13 +285,13 @@
               "id": "calibration.lmc_deb_sb",
               "kind": "calibration_and_instrument",
               "statement": "LMC eclipsing binary surface brightness",
-              "introduced_by": "lmc_deb"
+              "introduced_by": "lmc_deb_sys"
             },
             "calibration.ngc4258_maser_disk": {
               "id": "calibration.ngc4258_maser_disk",
               "kind": "calibration_and_instrument",
               "statement": "Keplerian water-maser disk in NGC 4258",
-              "introduced_by": "ngc4258_maser"
+              "introduced_by": "ngc4258_geom"
             },
             "ontology.cand.hbk_mond_void": {
               "id": "ontology.cand.hbk_mond_void",
@@ -248,7 +309,7 @@
               "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
               "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
-              "introduced_by": "lmc_deb_sys"
+              "introduced_by": "ngc4258_geom"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -267,6 +328,30 @@
               "kind": "statistical_model",
               "statement": "Project 255 rows onto 183 coordinates using the integer basis orthogonal to 72 host-anchor rectangles. This treats the rounded covariance as numerically rank 183 and discards the rectangle contrasts.",
               "introduced_by": "h0dn_v00_h0_mb"
+            },
+            "stat.n4258_anchor_photometry_gaussian": {
+              "id": "stat.n4258_anchor_photometry_gaussian",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to the reported NGC 4258 indicator zero-point uncertainties",
+              "introduced_by": "n4258_ceph_intercept"
+            },
+            "std.cosmology.expansion.h0dn::h0dn_local::box.external": {
+              "id": "std.cosmology.expansion.h0dn::h0dn_local::box.external",
+              "kind": "mathematical_premise",
+              "statement": "external in [0.055, 0.055]",
+              "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
+            },
+            "std.cosmology.expansion.h0dn::h0dn_local::box.radius": {
+              "id": "std.cosmology.expansion.h0dn::h0dn_local::box.radius",
+              "kind": "mathematical_premise",
+              "statement": "radius in [228.2, 228.2] Mpc",
+              "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
+            },
+            "std.cosmology.expansion.h0dn::h0dn_local::box.strength": {
+              "id": "std.cosmology.expansion.h0dn::h0dn_local::box.strength",
+              "kind": "mathematical_premise",
+              "statement": "strength in [0.0000376, 0.0000376]",
+              "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
             }
           }
         },

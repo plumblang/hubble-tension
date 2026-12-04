@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-da912de96ef8794859d7d592390b539b0180ef6c294a01abf3986b7480c05132`
+- Attempt: `attempt-fc8ce75ac10fe01ee85c72b38c446892c8e8d2708dae5cfd3cfa0f903012c0e0`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `6bef106565d53af8680eb51e0b8f3c124fe5a1e86568d8733da4dfcda27567c9`
-- Inputs SHA-256: `ef21fb6ca3c42c591918a94ea58b6a23ef7c2ab215076e83b8109219120f18c9`
-- Body SHA-256: `104043114145903c47e1fb2811dff01d8521dd1abdc0d66ffd305f656603ecc4`
+- IR SHA-256: `bcb3a84f86621f16ed133264b945802dab6af617872c1a90c7dc464810d13931`
+- Inputs SHA-256: `e20b7a7e0effbb1d8e93e46ccded26e270924b617ceeddd202a9632209a9275d`
+- Body SHA-256: `3eb43a8543e243b25a428073bfaebd2b08fe162c638370b91394947a26723223`
 
 ## Audit Summary
 
@@ -26,6 +26,6 @@
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=11, ontology=2]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=12, ontology=2]
   - std.cosmology.expansion.dovekie::dovekie_sn UNASSESSED(NoApplicableChecker)  [assumptions=13, ontology=2]
   - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=14, ontology=2]

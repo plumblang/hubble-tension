@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-742c7ccb0d46817ff0bd4bc19172b188d79bb5126194d1b5329f479f5c028ffe",
-    "timestamp_utc": "unix:1796334074",
+    "attempt_id": "attempt-58416edf707d34ee796a071a5213e5e0af180752d24f83b9591d8fa98b964996",
+    "timestamp_utc": "unix:1796355582",
     "plumb_version": "0.0.1",
     "target": "analyses/pmf_baryon_clumping/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "f137a7e104b4ca74b3c618aed528d5cf537031e185557812f22785ad21a046a2",
-    "ir_sha256": "d5d3ea0b556532d5362e3790989bd7d8cf3a93482b9f138163e120fc2c1ba49f",
-    "body_sha256": "036e5c63280cf9ecb52dc7758c6e1ffc056d1c4a33f504b21a5bca720877a3d5",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "707edd01c34995fc867813d2131c3e497da71f39feef16d983e2e6aef642fdb3",
+    "ir_sha256": "f83ceac82d61c87d09099120a40c4df015d3b368d8794bb7559609d28d1a0f36",
+    "body_sha256": "e3d16f627dc7031115405039be2c67eeedfa529d9e903ef85871d109f52a3431",
     "execution": {
       "state": "completed"
     }
@@ -37,7 +37,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "d5d3ea0b556532d5362e3790989bd7d8cf3a93482b9f138163e120fc2c1ba49f",
+    "ir_sha256": "f83ceac82d61c87d09099120a40c4df015d3b368d8794bb7559609d28d1a0f36",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
@@ -58,7 +58,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -101,6 +105,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -284,6 +294,11 @@
               "tags": [
                 "benchmark.carrick2015_ngc4993_flow",
                 "benchmark.h0dn_hubble_flow_masers",
+                "benchmark.mcp2020_cgcg074064",
+                "benchmark.mcp2020_ngc5765b",
+                "benchmark.mcp2020_ngc6264",
+                "benchmark.mcp2020_ngc6323",
+                "benchmark.mcp2020_ugc3789",
                 "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn2001ah_event"
               ],
@@ -310,13 +325,13 @@
               "id": "calibration.lmc_deb_sb",
               "kind": "calibration_and_instrument",
               "statement": "LMC eclipsing binary surface brightness",
-              "introduced_by": "lmc_deb"
+              "introduced_by": "lmc_deb_sys"
             },
             "calibration.ngc4258_maser_disk": {
               "id": "calibration.ngc4258_maser_disk",
               "kind": "calibration_and_instrument",
               "statement": "Keplerian water-maser disk in NGC 4258",
-              "introduced_by": "ngc4258_maser"
+              "introduced_by": "ngc4258_geom"
             },
             "calibration.pantheon_cepheid_distances": {
               "id": "calibration.pantheon_cepheid_distances",
@@ -352,7 +367,7 @@
               "id": "stat.anchor_systematic_gaussian",
               "kind": "statistical_model",
               "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
-              "introduced_by": "lmc_deb_sys"
+              "introduced_by": "ngc4258_geom"
             },
             "stat.gaussian_geometric": {
               "id": "stat.gaussian_geometric",
@@ -371,6 +386,12 @@
               "kind": "statistical_model",
               "statement": "Project 255 rows onto 183 coordinates using the integer basis orthogonal to 72 host-anchor rectangles. This treats the rounded covariance as numerically rank 183 and discards the rectangle contrasts.",
               "introduced_by": "candidate pmf_baryon_clumping.h0dn.five_log10_h0"
+            },
+            "stat.n4258_anchor_photometry_gaussian": {
+              "id": "stat.n4258_anchor_photometry_gaussian",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to the reported NGC 4258 indicator zero-point uncertainties",
+              "introduced_by": "n4258_ceph_intercept"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.M_B": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.M_B",

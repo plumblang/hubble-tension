@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-17961b5e4ebc1644443d38d5aa73530558e0aa427a43f4d228166c472b681674`
+- Attempt: `attempt-f2348a2f66a8251cb79173827ecd2f7433e2b90e375bfb4eac736ed1d213fe84`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
-- IR SHA-256: `8ccf78333cae8d314eb2724a1f462ccbb48b13df7aec703362bbc965b1011fbd`
-- Inputs SHA-256: `451dbf7a22ded09de4d3200422f828f691dff76ff6ca1b4853febbcd0b13e68e`
-- Body SHA-256: `1b6d567f306fff278cfffc59e9a7fd7b33ac934eed8a02a694806c7674c91215`
+- IR SHA-256: `fc5563d087ce5f0eaa0dcb975951a9bfbde4351d35861d8548af0dcc57c9e87c`
+- Inputs SHA-256: `65795e91a2ebe74b78aeb9ffac21da6df65e98e2af41e96557ecc51488d6b940`
+- Body SHA-256: `bdeb22949a0e9c17f0eb9460acdc48cf50ce326f35a98babd5ef82f55221ce2a`
 
 ## Audit Summary
 
@@ -25,6 +25,6 @@
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=4, ontology=2]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
   - std.cosmology.expansion.h0dn::early_cmb BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=4, ontology=2]
-  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  [assumptions=8, ontology=1]
+  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  [assumptions=9, ontology=1]

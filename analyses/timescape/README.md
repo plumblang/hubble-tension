@@ -37,13 +37,13 @@ Without a witness, the broad box's individual blocks compare at χ² ≈ 2.88275
 
 ## Replay
 
-Use a release build of Plumb at `8302c58` and its embedded standard library. Refresh the workspace lock before auditing the candidate. The main study command uses `timescape_at_claim` with the witness. The receipt directory names follow `scripts/triage.py`.
+Use the release build and embedded standard library pinned in the [study README](../../README.md). Refresh the workspace lock before auditing the candidate. The campaign fixes Lane’s shape and proposes the remaining coordinates from the witness. Use `scripts/triage.py --check` to replay the tracked receipt with those inputs together. The command below profiles the nuisance parameters with Lane’s shape fixed.
 
 ```sh
 plumb lock .
 plumb validate .
 plumb audit analyses/timescape/candidate.plumb --scope std.cosmology.expansion \
-  --theory timescape_at_claim --witness analyses/timescape/witness.json
+  --theory timescape --fix analyses/timescape/claim.json
 plumb audit analyses/timescape/candidate.plumb --scope std.cosmology.expansion \
   --theory timescape --witness analyses/timescape/broad_witness.json
 python analyses/timescape/reference.py ../plumb/std --check-receipts

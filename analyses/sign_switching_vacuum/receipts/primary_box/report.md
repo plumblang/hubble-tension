@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-64fc113825239c76d25a2cb8f22d86a2c5e7fe33b00dc261c4088ca3b08856ae`
+- Attempt: `attempt-1f6b21e56f87c1a2daf05826a9de01a19777b73881030619565b211fbf473590`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `ee55842e896cb2c56f5f1174d5114edc75bbc2553b31f55fac2c61f1c5b7dee3`
-- Inputs SHA-256: `2a0a74ca812952c5f3b0af2ad2156de50cdaab789cdd5b20f17e5368e396907f`
-- Body SHA-256: `a0a297db79c01537a932b5ffd66297124911704568a5907658d4e9abcd0c59c2`
+- IR SHA-256: `feb3613a79df47f9e3af69bf5e7aa628b11f39a1cdbe8282f89d2cb3f80d19e9`
+- Inputs SHA-256: `ae1cf14217ed318bf749aff66141da19596a91b7b34f4726fae99a4e18c3b09b`
+- Body SHA-256: `dadbcb7059d1a3a5f7a08a3292ebd685caaefec7970c26711c54e9909bd8d2a6`
 
 ## Audit Summary
 
@@ -27,8 +27,8 @@
 ## Findings
 
   - std.cosmology.expansion::age     COMPARED(chi2.hi=168946274768600690716788142582801713941/85070591730234615865843651857942052864 dimensionless (~1.985954))  [assumptions=13, ontology=2]
-  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  [assumptions=11, ontology=2]
+  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=11, ontology=2]
+  - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  [assumptions=12, ontology=2]
   - std.cosmology.expansion::deuterium BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  [assumptions=5, ontology=2]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=11, ontology=3]
   - std.cosmology.expansion::global_joint UNASSESSED(NoApplicableChecker)  [assumptions=29, ontology=2]

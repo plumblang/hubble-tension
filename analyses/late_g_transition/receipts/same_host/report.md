@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-0ed7bda85c47876fa5bab259ff51c411a8ee796074ea0d131cde721d9db208c5`
+- Attempt: `attempt-7ae2bac8987f0613998c68a106f04b9bdd7cf99e7d67531694bbcb70df797a55`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `21ecc9fd0f947710cb5f943d1a8d08c69a88fad1826c566cff645a7e44d3fda1`
-- Inputs SHA-256: `aa3cc95301fecda3198ae8a03e6433500169dff784932f9401ca24acf815b1cb`
-- Body SHA-256: `5ee80fce592ec40d580d6f2e1897aed55636e59d344a7c868d89ad7deecbc69b`
+- IR SHA-256: `a510a822f15b30887df5e23edf74da72d9dc26327ec158b382cc94b1278fefab`
+- Inputs SHA-256: `c74b0304dc592fbc2b93e7d158546ac14ba70f853678d1e39d34640cf67f89ec`
+- Body SHA-256: `7a6a60ddeefc50f1551fbf25db59aa2e1ae843af61b07ebaa3c5226475e4fbb9`
 
 ## Audit Summary
 
@@ -22,4 +22,4 @@
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `late_g_transition` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=1]
+  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `late_g_transition` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=8, ontology=1]

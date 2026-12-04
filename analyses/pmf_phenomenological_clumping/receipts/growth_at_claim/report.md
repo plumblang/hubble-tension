@@ -1,20 +1,21 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-86bbc06d68338eb4411a417e762f71338878861eb0bba036d4df757e6b86d321`
+- Attempt: `attempt-10134f89e620fc500743dd0340d43de09436ee3d9e1961fd52b0dabf7c875507`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
-- IR SHA-256: `9fad88743fbbd09aaa836ca82f149372e005de6dd27790fb81e946b222684efb`
-- Inputs SHA-256: `e9756cf3e8dc17fdb79dd1bc1ea235c390b8761ff8054b5d5e5682037a21604b`
-- Body SHA-256: `e7e3b16b12611339f914cadf7d5d655fbebee46c076f828a624aef222a5a2744`
+- IR SHA-256: `d93249f538e78d2a41c82a29ce7d1990ea86096aa9c15468324043cf17f32b87`
+- Inputs SHA-256: `8802bcfe29808a7cfa2aada58f4ac81b08f2cd53c90e2c8dfbf9687ea3d51fa2`
+- Body SHA-256: `a52ada4d6923aa5b7aba6a09cf2e4af4e2e840355c491a87e73dab3d4726ac64`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=15, dropped_assumptions=3, candidate_assumptions=1, price=20
+- Complexity: free_parameters=6, numeric_literals=11, dropped_assumptions=3, candidate_assumptions=1, price=20
 - Also: `vacuous`
-- Limits Exceeded: limit price <= 12
-- Unused Parameters: M_B, delay
+- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
+- Unused Parameters: M_B, b, cdm, clumping, delay, little_h
 - Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index
+- Fixed Parameters: `b = 0.02270`, `cdm = 0.1216`, `clumping = 0.61`, `little_h = 0.7103`
 
 ## Coverage
 
@@ -25,5 +26,5 @@
 
 ## Findings
 
-  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  [assumptions=4, ontology=1]
-  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  [assumptions=3, ontology=1]
+  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  [assumptions=8, ontology=1]
+  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  [assumptions=7, ontology=1]

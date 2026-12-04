@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-96e9854252758fbb552a28773ee42f09343c064b446ef239ca8ee82fc509ba8e`
+- Attempt: `attempt-abbed481e5ce800d7c262d4279ab5ca894140ac6c9aff2fa08d9dc1d0de14c4f`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `0b1d3b351a36523c2fb6afa7e6212e082a50cb7721e2466195a28cb8b29f66fd`
-- Inputs SHA-256: `9e2a3ab1a02228c2633690cffd2638e906261d186c53b084efa3236e9f380e17`
-- Body SHA-256: `634010df32f5de8f6d713fd2caa249de450985907a9e0521e2aa6f6f517129f3`
+- IR SHA-256: `cae8aac70860f7694a6785d1bf6cfee9e1dfcc0cff066c42a83210cb711873dc`
+- Inputs SHA-256: `7f05fd919dccdc8f285081c13d4e2fcd28bc543c1fe2accb47d1b904de87f6ac`
+- Body SHA-256: `b2af510c015232b0386da6c173bd63de7dd7b04f89dbef8f6ecb8fa4f8244d16`
 
 ## Audit Summary
 
@@ -26,8 +26,8 @@
 ## Findings
 
   - std.cosmology.expansion::age     BLOCKED(IncompatibleConditioning): `valcin_2026_gc_age` is conditioned on `stellar_age` requiring `calibration.cluster_clock`, which the model does not grant  [assumptions=5, ontology=1]
-  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
-  - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  [assumptions=5, ontology=1]
+  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=6, ontology=2]
+  - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  [assumptions=6, ontology=1]
   - std.cosmology.expansion::deuterium BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  [assumptions=4, ontology=1]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=5, ontology=2]
   - std.cosmology.expansion::helium  BLOCKED(IncompatibleConditioning): `aver_2021_yp` is conditioned on `nebular_helium_fit` requiring `calibration.primordial_helium_fit`, which the model does not grant  [assumptions=4, ontology=1]

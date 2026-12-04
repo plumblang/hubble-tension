@@ -23,9 +23,9 @@ For each certified conflict, the last column compares its observations with the 
 | Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Joint excluded | Conflicting blocks | Conflict core | Conflict lineage |
 |---|---|---|---|---|---|---|---|---|
 | early_dark_energy | primary_box | [uncovered](analyses/early_dark_energy/receipts/primary_box/receipt.json) | unresolved | bao, early | — | — | — | — |
-| early_dark_energy | primary_witness | [uncovered](analyses/early_dark_energy/receipts/primary_witness/receipt.json) | [48.230, 55.782] | bao, early | — | — | — | — |
-| early_dark_energy | parthenope_at_claim | [uncovered](analyses/early_dark_energy/receipts/parthenope_at_claim/receipt.json) | [50.986, 58.538] | bao, early | — | — | — | — |
-| early_dark_energy | shoes_at_claim | [uncovered](analyses/early_dark_energy/receipts/shoes_at_claim/receipt.json) | unresolved | bao, early | — | — | — | — |
+| early_dark_energy | primary_witness | [uncovered](analyses/early_dark_energy/receipts/primary_witness/receipt.json) | [52.843, 52.844] | bao, early | — | — | — | — |
+| early_dark_energy | parthenope_at_claim | [uncovered](analyses/early_dark_energy/receipts/parthenope_at_claim/receipt.json) | [55.598, 55.599] | bao, early | — | — | — | — |
+| early_dark_energy | shoes_at_claim | [uncovered](analyses/early_dark_energy/receipts/shoes_at_claim/receipt.json) | [50.002, 50.003] | bao, early | — | — | — | — |
 | early_dark_energy | shoes_parthenope_at_claim | [contradicted](analyses/early_dark_energy/receipts/shoes_parthenope_at_claim/receipt.json) | conflict | bao, early | — | deuterium, global_joint | cooke_2018_dh | outside control, outside fit |
 | early_dark_energy | growth | [uncovered](analyses/early_dark_energy/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | early_dark_energy | growth_at_claim | [uncovered](analyses/early_dark_energy/receipts/growth_at_claim/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
@@ -66,7 +66,7 @@ For each certified conflict, the last column compares its observations with the 
 | late_w0wa | duality | [uncovered](analyses/late_w0wa/receipts/duality/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | late_w0wa | duality_at_claim | [uncovered](analyses/late_w0wa/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | screened_fifth_force | primary_box | [unresolved](analyses/screened_fifth_force/receipts/primary_box/receipt.json) | unresolved | — | — | — | — | — |
-| screened_fifth_force | primary_witness | [unresolved](analyses/screened_fifth_force/receipts/primary_witness/receipt.json) | [56.902, 58.392] | — | — | — | — | — |
+| screened_fifth_force | primary_witness | [unresolved](analyses/screened_fifth_force/receipts/primary_witness/receipt.json) | [56.992, 56.993] | — | — | — | — | — |
 | screened_fifth_force | growth | [uncovered](analyses/screened_fifth_force/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | screened_fifth_force | dovekie | [uncovered](analyses/screened_fifth_force/receipts/dovekie/receipt.json) | [37.517, 37.518] | shoes_mb | — | — | — | — |
 | screened_fifth_force | h0dn | [uncovered](analyses/screened_fifth_force/receipts/h0dn/receipt.json) | ≤ 15.176 | h0dn_local | — | — | — | — |
@@ -82,7 +82,7 @@ For each certified conflict, the last column compares its observations with the 
 | varying_electron_mass | h0dn | [uncovered](analyses/varying_electron_mass/receipts/h0dn/receipt.json) | unavailable | bao_desi_dr2, early_cmb, h0dn_local | — | — | — | — |
 | varying_electron_mass | h0dn_at_claim | [uncovered](analyses/varying_electron_mass/receipts/h0dn_at_claim/receipt.json) | unavailable | bao_desi_dr2, early_cmb, h0dn_local | — | — | — | — |
 | varying_electron_mass | same_host | [not_contradicted](analyses/varying_electron_mass/receipts/same_host/receipt.json) | ≤ 5.060 | — | — | — | — | — |
-| varying_electron_mass | same_host_at_claim | [vacuous](analyses/varying_electron_mass/receipts/same_host_at_claim/receipt.json) | ≤ 5.060 | — | — | — | — | — |
+| varying_electron_mass | same_host_at_claim | [not_contradicted](analyses/varying_electron_mass/receipts/same_host_at_claim/receipt.json) | ≤ 5.060 | — | — | — | — | — |
 | varying_electron_mass | duality | [uncovered](analyses/varying_electron_mass/receipts/duality/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | varying_electron_mass | duality_at_claim | [uncovered](analyses/varying_electron_mass/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — | — | — |
 
@@ -90,9 +90,9 @@ For each certified conflict, the last column compares its observations with the 
 
 | Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Joint excluded | Conflicting blocks | Conflict core | Conflict lineage |
 |---|---|---|---|---|---|---|---|---|
-| cepheid_crowding | primary_box | [uncovered](analyses/cepheid_crowding/receipts/primary_box/receipt.json) | [59.195, 60.288] | ladder | — | — | — | — |
-| cepheid_crowding | primary_witness | [uncovered](analyses/cepheid_crowding/receipts/primary_witness/receipt.json) | [56.727, 58.225] | ladder | — | — | — | — |
-| cepheid_crowding | fixed_pantheon_template | [not_contradicted](analyses/cepheid_crowding/receipts/fixed_pantheon_template/receipt.json) | [58.617, 60.114] | — | — | — | — | — |
+| cepheid_crowding | primary_box | [uncovered](analyses/cepheid_crowding/receipts/primary_box/receipt.json) | [59.211, 59.212] | ladder | — | — | — | — |
+| cepheid_crowding | primary_witness | [uncovered](analyses/cepheid_crowding/receipts/primary_witness/receipt.json) | [56.819, 56.820] | ladder | — | — | — | — |
+| cepheid_crowding | fixed_pantheon_template | [unresolved](analyses/cepheid_crowding/receipts/fixed_pantheon_template/receipt.json) | [58.709, 58.710] | — | — | — | — | — |
 | cepheid_crowding | growth | [not_contradicted](analyses/cepheid_crowding/receipts/growth/receipt.json) | ≤ 2.374 | — | — | — | — | — |
 | cepheid_crowding | growth_at_claim | [not_contradicted](analyses/cepheid_crowding/receipts/growth_at_claim/receipt.json) | ≤ 2.374 | — | — | — | — | — |
 | cepheid_crowding | dovekie | [uncovered](analyses/cepheid_crowding/receipts/dovekie/receipt.json) | [37.517, 37.518] | shoes_mb | — | — | — | — |
@@ -104,7 +104,7 @@ For each certified conflict, the last column compares its observations with the 
 | cepheid_crowding | duality | [not_contradicted](analyses/cepheid_crowding/receipts/duality/receipt.json) | ≈ 3.738 | — | — | — | — | — |
 | cepheid_crowding | duality_at_claim | [not_contradicted](analyses/cepheid_crowding/receipts/duality_at_claim/receipt.json) | ≈ 3.738 | — | — | — | — | — |
 | cold_nede | primary_box | [uncovered](analyses/cold_nede/receipts/primary_box/receipt.json) | unresolved | bao, early | — | — | — | — |
-| cold_nede | primary_witness | [uncovered](analyses/cold_nede/receipts/primary_witness/receipt.json) | unresolved | bao, early | — | — | — | — |
+| cold_nede | primary_witness | [uncovered](analyses/cold_nede/receipts/primary_witness/receipt.json) | [55.837, 55.838] | bao, early | — | — | — | — |
 | cold_nede | parthenope_at_claim | [contradicted](analyses/cold_nede/receipts/parthenope_at_claim/receipt.json) | conflict | bao, early | — | deuterium, global_joint | cooke_2018_dh | outside control, outside fit |
 | cold_nede | growth | [uncovered](analyses/cold_nede/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | cold_nede | growth_at_claim | [uncovered](analyses/cold_nede/receipts/growth_at_claim/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
@@ -118,8 +118,8 @@ For each certified conflict, the last column compares its observations with the 
 | cold_nede | duality_at_claim | [uncovered](analyses/cold_nede/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | cold_nede | bbn | [vacuous](analyses/cold_nede/receipts/bbn/receipt.json) | ≤ 1.233 | — | — | — | — | — |
 | cold_nede | bbn_at_claim | [vacuous](analyses/cold_nede/receipts/bbn_at_claim/receipt.json) | ≤ 5.771 | — | — | — | — | — |
-| compensated_lambda_ltb | primary_box | [uncovered](analyses/compensated_lambda_ltb/receipts/primary_box/receipt.json) | [0.501, 1.393] | bao, clocks, early, sn_shape | — | — | — | — |
-| compensated_lambda_ltb | primary_witness | [uncovered](analyses/compensated_lambda_ltb/receipts/primary_witness/receipt.json) | [6.526, 7.814] | bao, early, sn_shape | — | — | — | — |
+| compensated_lambda_ltb | primary_box | [uncovered](analyses/compensated_lambda_ltb/receipts/primary_box/receipt.json) | [0.502, 0.503] | bao, clocks, early, sn_shape | — | — | — | — |
+| compensated_lambda_ltb | primary_witness | [uncovered](analyses/compensated_lambda_ltb/receipts/primary_witness/receipt.json) | [6.572, 6.573] | bao, early, sn_shape | — | — | — | — |
 | compensated_lambda_ltb | growth | [uncovered](analyses/compensated_lambda_ltb/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | compensated_lambda_ltb | growth_at_claim | [uncovered](analyses/compensated_lambda_ltb/receipts/growth_at_claim/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | compensated_lambda_ltb | dovekie | [uncovered](analyses/compensated_lambda_ltb/receipts/dovekie/receipt.json) | unavailable | bao_desi_dr2, dovekie_sn, shoes_mb | — | — | — | — |
@@ -135,7 +135,7 @@ For each certified conflict, the last column compares its observations with the 
 | ide_h_rho_dm | growth | [uncovered](analyses/ide_h_rho_dm/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | ide_h_rho_dm | growth_at_claim | [uncovered](analyses/ide_h_rho_dm/receipts/growth_at_claim/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | ide_h_rho_dm | dovekie | [uncovered](analyses/ide_h_rho_dm/receipts/dovekie/receipt.json) | unavailable | bao_desi_dr2, shoes_mb | — | — | — | — |
-| ide_h_rho_dm | dovekie_at_claim | [contradicted](analyses/ide_h_rho_dm/receipts/dovekie_at_claim/receipt.json) | unavailable | bao_desi_dr2, shoes_mb | — | dovekie_sn | — | shares control data |
+| ide_h_rho_dm | dovekie_at_claim | [uncovered](analyses/ide_h_rho_dm/receipts/dovekie_at_claim/receipt.json) | unavailable | bao_desi_dr2, shoes_mb | — | — | — | — |
 | ide_h_rho_dm | h0dn | [uncovered](analyses/ide_h_rho_dm/receipts/h0dn/receipt.json) | unavailable | bao_desi_dr2, early_cmb, h0dn_local | — | — | — | — |
 | ide_h_rho_dm | h0dn_at_claim | [uncovered](analyses/ide_h_rho_dm/receipts/h0dn_at_claim/receipt.json) | unavailable | bao_desi_dr2, early_cmb, h0dn_local | — | — | — | — |
 | ide_h_rho_dm | same_host | [vacuous](analyses/ide_h_rho_dm/receipts/same_host/receipt.json) | ≤ 5.060 | — | — | — | — | — |
@@ -195,7 +195,7 @@ For each certified conflict, the last column compares its observations with the 
 | pmf_baryon_clumping | duality | [uncovered](analyses/pmf_baryon_clumping/receipts/duality/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | pmf_baryon_clumping | duality_at_claim | [uncovered](analyses/pmf_baryon_clumping/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | pmf_phenomenological_clumping | primary_box | [uncovered](analyses/pmf_phenomenological_clumping/receipts/primary_box/receipt.json) | unresolved | bao, early | — | — | — | — |
-| pmf_phenomenological_clumping | primary_witness | [uncovered](analyses/pmf_phenomenological_clumping/receipts/primary_witness/receipt.json) | [51.284, 58.309] | bao, early | — | — | — | — |
+| pmf_phenomenological_clumping | primary_witness | [uncovered](analyses/pmf_phenomenological_clumping/receipts/primary_witness/receipt.json) | [53.949, 53.950] | bao, early | — | — | — | — |
 | pmf_phenomenological_clumping | growth | [uncovered](analyses/pmf_phenomenological_clumping/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | pmf_phenomenological_clumping | growth_at_claim | [uncovered](analyses/pmf_phenomenological_clumping/receipts/growth_at_claim/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | pmf_phenomenological_clumping | dovekie | [uncovered](analyses/pmf_phenomenological_clumping/receipts/dovekie/receipt.json) | unavailable | bao_desi_dr2, shoes_mb | — | — | — | — |
@@ -211,7 +211,7 @@ For each certified conflict, the last column compares its observations with the 
 | quartic_early_modified_gravity | growth | [uncovered](analyses/quartic_early_modified_gravity/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | quartic_early_modified_gravity | growth_at_claim | [uncovered](analyses/quartic_early_modified_gravity/receipts/growth_at_claim/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | quartic_early_modified_gravity | dovekie | [uncovered](analyses/quartic_early_modified_gravity/receipts/dovekie/receipt.json) | unavailable | bao_desi_dr2, dovekie_sn, shoes_mb | — | — | — | — |
-| quartic_early_modified_gravity | dovekie_at_claim | [contradicted](analyses/quartic_early_modified_gravity/receipts/dovekie_at_claim/receipt.json) | unavailable | bao_desi_dr2, shoes_mb | — | dovekie_sn | — | shares control data, shares fit inputs |
+| quartic_early_modified_gravity | dovekie_at_claim | [uncovered](analyses/quartic_early_modified_gravity/receipts/dovekie_at_claim/receipt.json) | unavailable | bao_desi_dr2, shoes_mb | — | — | — | — |
 | quartic_early_modified_gravity | h0dn | [uncovered](analyses/quartic_early_modified_gravity/receipts/h0dn/receipt.json) | unavailable | bao_desi_dr2, early_cmb, h0dn_local | — | — | — | — |
 | quartic_early_modified_gravity | h0dn_at_claim | [uncovered](analyses/quartic_early_modified_gravity/receipts/h0dn_at_claim/receipt.json) | unavailable | bao_desi_dr2, early_cmb, h0dn_local | — | — | — | — |
 | quartic_early_modified_gravity | same_host | [uncovered](analyses/quartic_early_modified_gravity/receipts/same_host/receipt.json) | blocked | paired_hosts | — | — | — | — |
@@ -233,7 +233,7 @@ For each certified conflict, the last column compares its observations with the 
 | self_interacting_dark_radiation | duality | [uncovered](analyses/self_interacting_dark_radiation/receipts/duality/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | self_interacting_dark_radiation | duality_at_claim | [uncovered](analyses/self_interacting_dark_radiation/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | self_interacting_dark_radiation | bbn | [not_contradicted](analyses/self_interacting_dark_radiation/receipts/bbn/receipt.json) | ≤ 6.634 | — | — | — | — | — |
-| self_interacting_dark_radiation | bbn_at_claim | [vacuous](analyses/self_interacting_dark_radiation/receipts/bbn_at_claim/receipt.json) | ≤ 0.369 | — | — | — | — | — |
+| self_interacting_dark_radiation | bbn_at_claim | [not_contradicted](analyses/self_interacting_dark_radiation/receipts/bbn_at_claim/receipt.json) | ≤ 0.369 | — | — | — | — | — |
 | sign_switching_vacuum | primary_box | [uncovered](analyses/sign_switching_vacuum/receipts/primary_box/receipt.json) | unassessed | bao, clocks, deuterium, early, helium, sn_shape | — | — | — | — |
 | sign_switching_vacuum | primary_witness | [contradicted](analyses/sign_switching_vacuum/receipts/primary_witness/receipt.json) | pantheon_plus_disjoint_sn ≥ 223.689 (given the other core budgets) | bao | — | global_joint | pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn | control tension, shares fit inputs |
 | sign_switching_vacuum | growth | [uncovered](analyses/sign_switching_vacuum/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
@@ -246,7 +246,7 @@ For each certified conflict, the last column compares its observations with the 
 | sign_switching_vacuum | same_host_at_claim | [vacuous](analyses/sign_switching_vacuum/receipts/same_host_at_claim/receipt.json) | ≤ 5.060 | — | — | — | — | — |
 | sign_switching_vacuum | duality | [uncovered](analyses/sign_switching_vacuum/receipts/duality/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | sign_switching_vacuum | duality_at_claim | [uncovered](analyses/sign_switching_vacuum/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — | — | — |
-| sn_host_mass_step | primary_box | [uncovered](analyses/sn_host_mass_step/receipts/primary_box/receipt.json) | [22.553, 23.620] | sn_shape | — | — | — | — |
+| sn_host_mass_step | primary_box | [uncovered](analyses/sn_host_mass_step/receipts/primary_box/receipt.json) | [22.565, 22.566] | sn_shape | — | — | — | — |
 | sn_host_mass_step | primary_witness | [contradicted](analyses/sn_host_mass_step/receipts/primary_witness/receipt.json) | planck_pr4_camspec_compressed ≥ 9.507 (given the other core budgets) | sn_shape | — | early, global_joint | pantheon_plus_calibrator_mb,planck_pr4_camspec_compressed, planck_pr4_camspec_compressed | control tension, shares fit inputs / control tension, outside fit |
 | sn_host_mass_step | growth | [not_contradicted](analyses/sn_host_mass_step/receipts/growth/receipt.json) | ≤ 2.374 | — | — | — | — | — |
 | sn_host_mass_step | growth_at_claim | [not_contradicted](analyses/sn_host_mass_step/receipts/growth_at_claim/receipt.json) | ≤ 0.229 | — | — | — | — | — |
@@ -271,11 +271,11 @@ For each certified conflict, the last column compares its observations with the 
 | timescape | duality | [uncovered](analyses/timescape/receipts/duality/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | timescape | duality_at_claim | [uncovered](analyses/timescape/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | wess_zumino_dark_radiation | primary_box | [uncovered](analyses/wess_zumino_dark_radiation/receipts/primary_box/receipt.json) | unresolved | bao, early | — | — | — | — |
-| wess_zumino_dark_radiation | primary_witness | [uncovered](analyses/wess_zumino_dark_radiation/receipts/primary_witness/receipt.json) | unresolved | bao, early | — | — | — | — |
+| wess_zumino_dark_radiation | primary_witness | [uncovered](analyses/wess_zumino_dark_radiation/receipts/primary_witness/receipt.json) | [53.180, 53.181] | bao, early | — | — | — | — |
 | wess_zumino_dark_radiation | growth | [uncovered](analyses/wess_zumino_dark_radiation/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | wess_zumino_dark_radiation | growth_at_claim | [uncovered](analyses/wess_zumino_dark_radiation/receipts/growth_at_claim/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | wess_zumino_dark_radiation | dovekie | [uncovered](analyses/wess_zumino_dark_radiation/receipts/dovekie/receipt.json) | unavailable | bao_desi_dr2, shoes_mb | — | — | — | — |
-| wess_zumino_dark_radiation | dovekie_at_claim | [contradicted](analyses/wess_zumino_dark_radiation/receipts/dovekie_at_claim/receipt.json) | unavailable | bao_desi_dr2, shoes_mb | — | dovekie_sn | — | shares control data, shares fit inputs |
+| wess_zumino_dark_radiation | dovekie_at_claim | [uncovered](analyses/wess_zumino_dark_radiation/receipts/dovekie_at_claim/receipt.json) | unavailable | bao_desi_dr2, shoes_mb | — | — | — | — |
 | wess_zumino_dark_radiation | h0dn | [uncovered](analyses/wess_zumino_dark_radiation/receipts/h0dn/receipt.json) | unavailable | bao_desi_dr2, early_cmb, h0dn_local | — | — | — | — |
 | wess_zumino_dark_radiation | h0dn_at_claim | [uncovered](analyses/wess_zumino_dark_radiation/receipts/h0dn_at_claim/receipt.json) | unavailable | bao_desi_dr2, early_cmb, h0dn_local | — | — | — | — |
 | wess_zumino_dark_radiation | same_host | [vacuous](analyses/wess_zumino_dark_radiation/receipts/same_host/receipt.json) | ≤ 5.060 | — | — | — | — | — |

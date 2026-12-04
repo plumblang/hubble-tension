@@ -1,19 +1,20 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-950e591372ac9f206ae8dbb8dfee85cdfcba26868b7a180bba1a8d038f55b7e9`
+- Attempt: `attempt-805c4e82974a0492d8eb0b238f59c88e783cf71f18f036787a1ad0c3a095e0ad`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `daea3e2dc9130aa263427b7963ae82a1a70bb8fffcf4fa0cb40dd7fd9c87076b`
-- Inputs SHA-256: `c59ec88be60bcc55977d0273e8dc12b88c1e2a396aab75bb23c6a8f7f4b54483`
-- Body SHA-256: `4d3c26f92fd58f8c7dc6f02939ccab54c18d2e1ec4368f8de325614015db7bac`
+- IR SHA-256: `76c50629010739dc6fe5901ef608dab1b0fa6bedb72290993b999dfb72109c1b`
+- Inputs SHA-256: `a440a08083ba92b48d11d860bfcf0fb7e95bdfca40fb646b4d0da9a4fdd4dccb`
+- Body SHA-256: `4ef9d9f3c124fc5b7f883336fcd035a1b0f7383dfcb13b8a971db47c2eb32743`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=0, numeric_literals=20, dropped_assumptions=10, candidate_assumptions=6, price=30
+- Complexity: free_parameters=2, numeric_literals=15, dropped_assumptions=10, candidate_assumptions=6, price=27
 - Also: `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.h0dn_flow_cosmography, regime.template_near_fiducial
+- Fixed Parameters: `b = 0.02296635`, `bc = 0.15353455`, `f_nede = 0.1296225`, `little_h = 0.7146053`, `log_mass = 2.574423`
 
 ## Coverage
 
@@ -24,6 +25,6 @@
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=11, ontology=2]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=12, ontology=2]
   - std.cosmology.expansion.h0dn::early_cmb BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=13, ontology=1]
+  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=18, ontology=1]

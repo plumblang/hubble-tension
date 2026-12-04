@@ -73,26 +73,8 @@ theory interacting_vacuum_h_rho_vac extends exchange_geometry {
 
 -- Figure 6 (fixed present-day parameters): Table 1 reference cosmology,
 -- positive beta curve. This point is a published benchmark of the background.
-theory interacting_vacuum_h_rho_vac_at_claim extends interacting_vacuum_h_rho_vac {
-  little_h in [0.6732, 0.6732]
-  b in [0.02237, 0.02237]
-  bc in [0.14237, 0.14237]
-  beta in [0.2, 0.2]
-}
-
-theory interacting_vacuum_h_rho_vac_zero_coupling extends interacting_vacuum_h_rho_vac_at_claim {
-  beta in [0, 0]
-}
 
 theory interacting_vacuum_h_rho_vac_dovekie extends interacting_vacuum_h_rho_vac {
-  des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
-    sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
-    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
-  }
-}
-
-theory interacting_vacuum_h_rho_vac_at_claim_dovekie extends interacting_vacuum_h_rho_vac_at_claim {
   des_offset in [-1, 1] mag
   predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)

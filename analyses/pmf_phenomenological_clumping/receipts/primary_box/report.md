@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-0cf93199ea85db99bd33a6e564d91fef298ea6d3b2cfb47d7071241065801743`
+- Attempt: `attempt-584049621ccb30c7cc1357c726fe52531da317b508f4779e2e6dac66b7a41977`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
-- IR SHA-256: `76498219ccdca85193e65da20355957060dc2daed7d7bd3cf2eb2c4eb8873088`
-- Inputs SHA-256: `2fbd45e80277dafb0013d7be072ca9289554add7e2f3d44ef601e01496ddf9a4`
-- Body SHA-256: `9720579a60f0d2b1fb7ca1ead968c161c9f0b9a3f7431ebde94275f500911975`
+- IR SHA-256: `35c8b69fdcf6fe5c742df2c989e37509ffe4af2b4824018ac93ef0767d38241f`
+- Inputs SHA-256: `33d2346ab584a976f9d043afa6bc05c039388fc0000d3a3334661b4b83a750de`
+- Body SHA-256: `0716c54fd5d8b14c0dc487b427a4423cd30dc70a50a500d6f436a58a32c2bb14`
 
 ## Audit Summary
 
@@ -28,11 +28,11 @@
 ## Findings
 
   - std.cosmology.expansion::age     COMPARED(chi2.hi=182766009713622754010149304070716176575/85070591730234615865843651857942052864 dimensionless (~2.148404))  [assumptions=9, ontology=1]
-  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=4, ontology=2]
-  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=2240137806898573724359224075509310496614079/348449143727040986586495598010130648530944 dimensionless (~6.42888))  [assumptions=7, ontology=1]
+  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
+  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=2240137806898573724359224075509310496614079/348449143727040986586495598010130648530944 dimensionless (~6.42888))  [assumptions=8, ontology=1]
   - std.cosmology.expansion::deuterium COMPARED(chi2.hi=326840836101631903285989896379625656910705059779281/329382357030488398802011053890592230356333908456900 dimensionless (~0.992284))  [assumptions=5, ontology=1]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=4, ontology=2]
-  - std.cosmology.expansion::global_joint UNRESOLVED(BoundTooLoose): validated enclosures straddle a block budget after 64 boxes (search limit 64)  [assumptions=39, ontology=1]
+  - std.cosmology.expansion::global_joint UNRESOLVED(BoundTooLoose): consistency search reached max_validated_boxes (progress 64, limit 64)  [assumptions=40, ontology=1]
   - std.cosmology.expansion::helium  COMPARED(chi2.hi=633055868094488899750261273472032780665605137588441/2639837332428943396005405729093786204253528155750400 dimensionless (~0.239809))  [assumptions=5, ontology=1]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=9, ontology=1]
   - std.cosmology.expansion::sn_shape COMPARED(chi2=[8360828390216541/281474976710656, 4180414195109155/140737488355328] (~[29.703629, 29.703629]))  [assumptions=8, ontology=1]

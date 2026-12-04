@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "8299ca174e40bcdf9ed4296225fc69d5fe73ffc7fef98504210afb0af5eb32bc",
-      "8cd25bd985ef5f60b0283add1eb692c083c82953bc63ab3e65407666bf58e61e"
+      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
+      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
     ],
-    "attempt_id": "attempt-051f53a62bf1f7547d49f699ee28f3a2a42e930f488449250df457236044d1b5",
-    "timestamp_utc": "unix:1796333825",
+    "attempt_id": "attempt-7fe2ae0a8d803041e7c99d75779203b9746bfa90f3c607d4a6a9297ee8401027",
+    "timestamp_utc": "unix:1796358849",
     "plumb_version": "0.0.1",
     "target": "analyses/sign_switching_vacuum/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "b1a383fc5ad29150ce56694f63803dda70c12001e52503787920a0022e8ae008",
-    "ir_sha256": "ff0ba8535dd603b4a97760b5464ea59ba32eb1c254ae0159c0d1f3f6a9eb0209",
-    "body_sha256": "d5e3d6989b48898f4a908a07715cd2d2a8603b9818c0ae5248d8d9cd431861b5",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "2cc2e494afa5e32431a313ce56244a2205ad5c59528c3bc81099e18862175d41",
+    "ir_sha256": "5820e7e8e531fe35fffc48ee509c7bde20c3ab00c677565f3e2e38a271d03f12",
+    "body_sha256": "d6d8b828761e17fc9ee42ef358c552b9408d4f6eb5df5b610473adf3dcba8d2d",
     "execution": {
       "state": "completed"
     }
@@ -40,7 +40,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "ff0ba8535dd603b4a97760b5464ea59ba32eb1c254ae0159c0d1f3f6a9eb0209",
+    "ir_sha256": "5820e7e8e531fe35fffc48ee509c7bde20c3ab00c677565f3e2e38a271d03f12",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -236,7 +236,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -279,6 +283,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -386,9 +396,9 @@
               "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
               "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
               "prediction_sha256": "bridge:sign_switching_vacuum_at_claim.cc.bc03_rate",
-              "covariance_sha256": "1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
-              "value": "1096848716892322444700683389984739779103181/174224571863520493293247799005065324265472",
+              "value": "1096848716892322444700683125854018335886691/174224571863520493293247799005065324265472",
               "unit": "dimensionless"
             }
           }
@@ -424,6 +434,12 @@
               "kind": "regime_approximation",
               "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
               "introduced_by": "candidate sign_switching_vacuum_at_claim.cc.bc03_rate"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -497,9 +513,9 @@
           "at.mass_coordinate.unit": "eV",
           "at.zt.fixed": "1723511/500000",
           "at.zt.unit": "Dimensionless",
-          "chi2.hi": "1096848716892322444700683389984739779103181/174224571863520493293247799005065324265472",
-          "chi2_min.hi": "1096848716892322444700683389984739779103181/174224571863520493293247799005065324265472",
-          "chi2_min.lo": "1096848716892322444700524734891300344556519/174224571863520493293247799005065324265472",
+          "chi2.hi": "1096848716892322444700683125854018335886691/174224571863520493293247799005065324265472",
+          "chi2_min.hi": "1096848716892322444700683125854018335886691/174224571863520493293247799005065324265472",
+          "chi2_min.lo": "548424358446161222350263000351449939854561/87112285931760246646623899502532662132736",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
           "param.M_B.unit": "mag",
@@ -718,7 +734,7 @@
             "record": {
               "metric": "chi2.hi",
               "conditioning": "early_lcdm(regime.early_cmb_compression,ontology.standard_bbn_recombination)",
-              "observation_sha256": "bb72824b923a214542c5f30a5ce0f8c0bf6aee7add8684e6d868d286099ccc97",
+              "observation_sha256": "2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1",
               "prediction_sha256": "bridge:sign_switching_vacuum_at_claim.acoustic",
               "covariance_sha256": "7ecd2222545ed32fa8244c1f9d6b957130bc971b25ea550058b27f534a1ed860",
               "axis_sha256": "b06d926109f99500f6883daef43c98519a9fbc4df3773e4d689268fd0cf2ffd9",
@@ -1176,6 +1192,12 @@
               "kind": "statistical_model",
               "statement": "Assumed hard envelope for sensitivity studies",
               "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",

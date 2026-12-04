@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-6f4debd8c3ee9f83c3721586e788293cfcbc235c3499c2dedf122a33ad64efc4",
-    "timestamp_utc": "unix:1796334423",
+    "attempt_id": "attempt-f054df6d7677a37fe1414ccebd9e130848501316c812193239d01aa4b94286d0",
+    "timestamp_utc": "unix:1796355558",
     "plumb_version": "0.0.1",
     "target": "analyses/local_void_kbc/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "bbfde94fb85e9e8e2e614bea405278bd3cd572a7fbba8a35f515ca00a48848f0",
-    "ir_sha256": "8d5fd1f6f3977f8ca7e679b8637232b8e3f92e0dfdb93a76bfa86f6cf31c8711",
-    "body_sha256": "3a0df8ac77e3e05918f5eb825aff7eb482e60629b60b9215f9b9ef3679fcd63f",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "04900003160b83a479485034a98960766cd7488898fabf56fa685e83c8aae35d",
+    "ir_sha256": "14b8661ccb800a710561a5a847271827343bb91ca7b5fae9cfcdfb7f6d198376",
+    "body_sha256": "0d6ff35fda3e96032a234cfb69aced229ac16f904e608530f61811a97c68323b",
     "execution": {
       "state": "completed"
     }
@@ -21,8 +21,8 @@
       ],
       "next_action": "escalate_tier",
       "complexity": {
-        "free_parameters": 0,
-        "numeric_literals": 9,
+        "free_parameters": 3,
+        "numeric_literals": 6,
         "candidate_assumptions": 1,
         "dropped_assumptions": 11,
         "price": 20
@@ -30,14 +30,24 @@
       "exceeded_limits": [
         "limit price <= 12"
       ],
+      "unused_parameters": [
+        "external",
+        "radius",
+        "strength"
+      ],
       "unsatisfied_conditioning": [
         "calibration.dovekie_split",
         "calibration.shoes_2022_baseline",
         "ontology.cold_dark_matter"
-      ]
+      ],
+      "fixed_parameters": {
+        "external": "0.055",
+        "radius": "228.2 Mpc",
+        "strength": "0.0000376"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "8d5fd1f6f3977f8ca7e679b8637232b8e3f92e0dfdb93a76bfa86f6cf31c8711",
+    "ir_sha256": "14b8661ccb800a710561a5a847271827343bb91ca7b5fae9cfcdfb7f6d198376",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -58,7 +68,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -96,11 +110,35 @@
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
             },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.external": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.external",
+              "kind": "mathematical_premise",
+              "statement": "external in [0.055, 0.055]",
+              "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.radius": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.radius",
+              "kind": "mathematical_premise",
+              "statement": "radius in [228.2, 228.2] Mpc",
+              "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
+            },
+            "std.cosmology.expansion.dovekie::bao_desi_dr2::box.strength": {
+              "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.strength",
+              "kind": "mathematical_premise",
+              "statement": "strength in [0.0000376, 0.0000376]",
+              "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
             }
           }
         },
@@ -163,6 +201,24 @@
               "kind": "statistical_model",
               "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
               "introduced_by": "des_dovekie_split_sn"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.external": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.external",
+              "kind": "mathematical_premise",
+              "statement": "external in [0.055, 0.055]",
+              "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.radius": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.radius",
+              "kind": "mathematical_premise",
+              "statement": "radius in [228.2, 228.2] Mpc",
+              "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
+            },
+            "std.cosmology.expansion.dovekie::dovekie_sn::box.strength": {
+              "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.strength",
+              "kind": "mathematical_premise",
+              "statement": "strength in [0.0000376, 0.0000376]",
+              "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
             }
           }
         },
@@ -275,6 +331,24 @@
               "kind": "statistical_model",
               "statement": "Linear Gaussian projection of published R22 covariance",
               "introduced_by": "shoes_2022_mb_marginal"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.external": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.external",
+              "kind": "mathematical_premise",
+              "statement": "external in [0.055, 0.055]",
+              "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.radius": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.radius",
+              "kind": "mathematical_premise",
+              "statement": "radius in [228.2, 228.2] Mpc",
+              "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
+            },
+            "std.cosmology.expansion.dovekie::shoes_mb::box.strength": {
+              "id": "std.cosmology.expansion.dovekie::shoes_mb::box.strength",
+              "kind": "mathematical_premise",
+              "statement": "strength in [0.0000376, 0.0000376]",
+              "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
             }
           }
         },

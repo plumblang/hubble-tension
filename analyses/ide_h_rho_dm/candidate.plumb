@@ -42,22 +42,7 @@ theory ide_h_rho_dm {
   predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
 }
 
-theory ide_h_rho_dm_at_claim extends ide_h_rho_dm {
-  little_h in [0.6856, 0.6856]
-  b in [0.02236, 0.02236]
-  cdm in [0.11722, 0.11722]
-  delta0 in [-0.00050, -0.00050]
-}
-
 theory ide_h_rho_dm_dovekie extends ide_h_rho_dm {
-  des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
-    sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset)
-    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
-  }
-}
-
-theory ide_h_rho_dm_at_claim_dovekie extends ide_h_rho_dm_at_claim {
   des_offset in [-1, 1] mag
   predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset)

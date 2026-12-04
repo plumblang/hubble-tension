@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-b1ae047f784f2b6ec42a2303e8a3e76e713e3db3fc95699e5341d65c4c8d5da4`
+- Attempt: `attempt-a1157b257343b23363c7c12df1921e913d8dc71d4ec436007fb1e38e30b9f07c`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `40a4f1a91f8224051d5c6373fc6c4b67fa00fdaf7ef5556259a8769a2ff8cdad`
-- Inputs SHA-256: `072a6335cbbd20f8b49b88b65eef3d628ae8e5e90393aaf0e63716ed6cb7c47d`
-- Body SHA-256: `cf0e4418d196d790b03a57154f49920dda2ce27d98e731a898839fca7ca12f45`
+- IR SHA-256: `c16af9ab119fec9b794eeef5989cec4ae4618da857e2406c4c72aeb0bc5c1a84`
+- Inputs SHA-256: `b6512a3b7a53551f1402c5c8d15fa936601e1bda767092d8cc90ab9d47086bc9`
+- Body SHA-256: `f11aaa472a55d6b964ce4cc675c2b5ca24512e4dc1039f8abdd2e932dba3c845`
 
 ## Audit Summary
 
@@ -21,4 +21,4 @@
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `cepheid_crowding` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=3, ontology=0]
+  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `cepheid_crowding` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=6, ontology=0]

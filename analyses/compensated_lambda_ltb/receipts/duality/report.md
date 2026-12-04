@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-6b9b826897e7fe99aeffaaaa147a90a7243ddc26774c3dc7fe4d7d524c96882f`
+- Attempt: `attempt-a542e1cdff06f515d440acf87ab0d7866ab348c526062919519736f8fe436deb`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
-- IR SHA-256: `3cf36e801048c71e536f2ae91de92925e56117f8846d1e3e98b7bba9e75ce059`
-- Inputs SHA-256: `913ba279a3a5015fc1da35854e22106c35fd69f4bf4178984eba849eb09f8a1a`
-- Body SHA-256: `15e7275554e7867a2bb21e0f69c56f25bd32d962cbed490acd2c7079c2c8af05`
+- IR SHA-256: `2758744890f5e53549a7f9dd247fd0d66e0b879645134fc29cc80d52aa33635e`
+- Inputs SHA-256: `ba4b69cfb4b7db6497eaa8a70fc8d32bd77421d99eb34a47050790840d9b39bb`
+- Body SHA-256: `8ebe91ffc725f1e9d9bb21f02ac514d265d1362beea62ca827e13e2fcef52692`
 
 ## Audit Summary
 
@@ -25,4 +25,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=6, ontology=2]

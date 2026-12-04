@@ -1,19 +1,18 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-f8125e37da7d56fa9acaf568a8e0892ed7eb7366ff4791509057b4fb666c6d40`
+- Attempt: `attempt-9de90ff4c5a9a3c17f4d647b96eea89da65b36e3a6064ccf938a49d81c40f4d9`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `c278d226128d198366297f9f882f2a75b1c95cd29692db8ecb152c5409585d19`
-- Inputs SHA-256: `95bfe617a99a825df0692f59518d531216c0b8430df76b425f8186169c7e9bce`
-- Body SHA-256: `e1fd311b273b5530623232a2da6f4083942d1e7083f60c4f47c19403e8d47228`
+- IR SHA-256: `00fe155d6a029fd7a7dddce98acb4e882f6234f9722f6f3063acbd208cb7ff1a`
+- Inputs SHA-256: `d19820453b82611479335bb9b72c5f7fabd1ac6ab4c09530fdaeb68c2144027d`
+- Body SHA-256: `4995e922ecc3dbae3b57ccf0e925461ba30d085b7b95ee76a7617e74fdab6d97`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=0, numeric_literals=14, dropped_assumptions=0, candidate_assumptions=1, price=14
-- Also: `vacuous`
-- Limits Exceeded: limit price <= 12
+- Complexity: free_parameters=2, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=1, price=12
 - Unsatisfied Conditioning: ontology.cold_dark_matter
+- Fixed Parameters: `b = 0.02269756303`, `cdm = 0.1199036898`, `little_h = 0.6949951035`, `mass_ratio = 1.007901667`
 
 ## Coverage
 
@@ -24,4 +23,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=10, ontology=2]

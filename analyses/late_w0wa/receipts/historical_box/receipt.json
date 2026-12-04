@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "8299ca174e40bcdf9ed4296225fc69d5fe73ffc7fef98504210afb0af5eb32bc",
-      "8cd25bd985ef5f60b0283add1eb692c083c82953bc63ab3e65407666bf58e61e"
+      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
+      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
     ],
-    "attempt_id": "attempt-3484ce26afbe796f105aec4585a1f998949c5bb0950fe9d515de7b9d91286ffa",
-    "timestamp_utc": "unix:1796334094",
+    "attempt_id": "attempt-850a25c56d0ee8753b9a636b25bd88de04d575f066e6a183d0f5b5df5ec481ae",
+    "timestamp_utc": "unix:1796356546",
     "plumb_version": "0.0.1",
     "target": "analyses/late_w0wa/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "1093c3d3bce5a787e556b70c73c21f2ec3314578d0bd0171f2899fa426f28f77",
-    "ir_sha256": "0a80d153f01109c56c8b924f37f555d45a713d4405290ef63c136d8cc80148da",
-    "body_sha256": "b1daf5a430d0a13f7919b14ec59a1e0bd6e57b4464d653a549e27338c255a0ab",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "068d8999c9ad7dae80a76a9e9a688918bf6428f0285728fe2e172525bad5bd32",
+    "ir_sha256": "1989b2659fbbdf5fe9cccaabd6626319fc5537926fe3bdc40e9acd1ed287b06b",
+    "body_sha256": "2251c6727ae316b3cfbdb7930af63d7197774bc188bb0e4000036b4388ec83e2",
     "execution": {
       "state": "completed"
     }
@@ -42,7 +42,7 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "0a80d153f01109c56c8b924f37f555d45a713d4405290ef63c136d8cc80148da",
+    "ir_sha256": "1989b2659fbbdf5fe9cccaabd6626319fc5537926fe3bdc40e9acd1ed287b06b",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -236,7 +236,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -291,6 +295,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -385,7 +395,7 @@
               "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
               "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
               "prediction_sha256": "bridge:late_w0wa.cc.bc03_rate",
-              "covariance_sha256": "1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
               "value": "1190423129194977211402113342956793275241211/174224571863520493293247799005065324265472",
               "unit": "dimensionless"
@@ -429,6 +439,12 @@
               "kind": "regime_approximation",
               "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
               "introduced_by": "candidate late_w0wa.cc.bc03_rate"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -792,7 +808,7 @@
           "outcome": {
             "outcome": "unresolved",
             "reason": "bound_too_loose",
-            "detail": "validated enclosures straddle a block budget after 64 boxes (search limit 64)"
+            "detail": "consistency search reached max_validated_boxes (progress 64, limit 64)"
           }
         },
         "assumptions": {
@@ -892,6 +908,12 @@
               "kind": "statistical_model",
               "statement": "Assumed hard envelope for sensitivity studies",
               "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -1073,9 +1095,15 @@
           "at.wa.hi": "1",
           "at.wa.lo": "-2",
           "at.wa.unit": "Dimensionless",
-          "chi2.hi": "7306590200870792818131105/18446744073709551616",
+          "chi2.hi": "3653295100435396409065551/9223372036854775808",
           "chi2.lo": "0",
-          "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::clocks,std.cosmology.expansion::age"
+          "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::clocks,std.cosmology.expansion::age",
+          "search.exhausted_cap": "max_validated_boxes",
+          "search.exhausted_limit": "64",
+          "search.exhausted_progress": "64",
+          "search.shared_box.exhausted_cap": "max_shared_box_nodes",
+          "search.shared_box.exhausted_limit": "128",
+          "search.shared_box.exhausted_progress": "128"
         }
       },
       "std.cosmology.expansion::helium": {

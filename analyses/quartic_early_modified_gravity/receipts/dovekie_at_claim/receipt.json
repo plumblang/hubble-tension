@@ -2,28 +2,28 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "d5800f13d245e50cb61d6dd73a4c4d9f8f873f1d23b53ca460cb016092a12e50"
+      "6624fa246ce2868aad440169d065430fd32e6157eb7f8b08ae84decd8c03f578"
     ],
-    "attempt_id": "attempt-fe91ea7c25671ba6209d3e9054add067a28d19ee7e726a28b5fdbeba480555dd",
-    "timestamp_utc": "unix:1796334484",
+    "attempt_id": "attempt-8aa8a35af2c94f0fe6bab6660dd39741a77dab80d8dfcbd275032170ae640dd4",
+    "timestamp_utc": "unix:1796355733",
     "plumb_version": "0.0.1",
     "target": "analyses/quartic_early_modified_gravity/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "4b5f37495fbd99504b43bfdc096e26d9d9c6e447aaebb56adcf0efc0a64e0f2f",
-    "ir_sha256": "8ef0e29956362a0c40154e60dd988413c6f7de1c8c6c9ae2af8b8d2a80905f22",
-    "body_sha256": "ea4e3c29f2be24161e3a94f2f7b867ca64a6ed807f2a4519da5707ff08aa1f57",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "cf937c98a6e7e00ee5f41e1726e2a5ca2de4cad5df0728be673e2d3a55ce6f70",
+    "ir_sha256": "465b7d656328b049d36a9d6d890b615a421d30ad8a4cb100511953acbd7ac644",
+    "body_sha256": "e12a322e4caf3293a372ddb4e390824b938d532b00734ace89443e716c583bd3",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "contradicted",
+      "status": "uncovered",
       "secondary_statuses": [
-        "uncovered",
-        "vacuous"
+        "vacuous",
+        "unresolved"
       ],
-      "next_action": "retire",
+      "next_action": "escalate_tier",
       "complexity": {
         "free_parameters": 3,
         "numeric_literals": 27,
@@ -43,14 +43,14 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "8ef0e29956362a0c40154e60dd988413c6f7de1c8c6c9ae2af8b8d2a80905f22",
+    "ir_sha256": "465b7d656328b049d36a9d6d890b615a421d30ad8a4cb100511953acbd7ac644",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
       "uncovered": 2,
       "counts": {
         "blocked": 2,
-        "conflict": 1
+        "unresolved": 1
       },
       "first_blocked": "std.cosmology.expansion.dovekie::bao_desi_dr2"
     },
@@ -65,7 +65,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -114,6 +118,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -169,10 +179,9 @@
         "disposition": {
           "disposition": "evaluated",
           "outcome": {
-            "outcome": "conflict",
-            "kind": "certified_enclosure",
-            "method": "statistical_comparison",
-            "witness": "a certified block lower bound exceeds its budget throughout the parameter domain"
+            "outcome": "unresolved",
+            "reason": "bound_too_loose",
+            "detail": "consistency search reached max_validated_boxes (progress 64, limit 64)"
           }
         },
         "assumptions": {
@@ -238,8 +247,11 @@
           "at.des_offset.unit": "mag",
           "at.little_h.fixed": "6963271/10000000",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "25029145704606356",
-          "chi2.lo": "3824737945622911/140737488355328"
+          "chi2.hi": "400466331272721152",
+          "chi2.lo": "0",
+          "search.exhausted_cap": "max_validated_boxes",
+          "search.exhausted_limit": "64",
+          "search.exhausted_progress": "64"
         }
       },
       "std.cosmology.expansion.dovekie::shoes_mb": {

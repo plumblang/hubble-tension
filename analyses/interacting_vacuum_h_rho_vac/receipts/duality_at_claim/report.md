@@ -1,20 +1,21 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-c4f36645b140018a5989fcebb641ce2cf11ef4ce295faed81a0e8adb1e172e26`
+- Attempt: `attempt-b592440312d3aaaac083511c5d51dbac3bfbb93b1aad49d437209f5ff37491ab`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
-- IR SHA-256: `443d0b7d197365e4b3170d9788467222dbbc22ebcc03bd9643768b68153bbede`
-- Inputs SHA-256: `8460a57d9eb6855bef737b1053567cf4180841b40aa163653eaf0670e854bccf`
-- Body SHA-256: `dc4ed0ff18881d6dde4886e525ac0a9d6aa3151ea1220fdb5c59dc19419d66cb`
+- IR SHA-256: `6a296558a3f67eeec6b3c0f43d9e652b026313eea34cf01192fd3bc428e9e69e`
+- Inputs SHA-256: `8e45ec12f6963f9e66167aeb4b3c81f0681d175721e0ecf7ec1976da422b704d`
+- Body SHA-256: `480256770367a06f89b079c1fafaff195c2fe4864491a67b95928bff3adc0a54`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=197, dropped_assumptions=0, candidate_assumptions=6, price=199
+- Complexity: free_parameters=6, numeric_literals=193, dropped_assumptions=0, candidate_assumptions=6, price=199
 - Also: `vacuous`
-- Limits Exceeded: limit price <= 12
-- Unused Parameters: M_B, delay
+- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
+- Unused Parameters: M_B, b, bc, beta, delay, little_h
 - Unsatisfied Conditioning: regime.template_near_fiducial
+- Fixed Parameters: `b = 0.02237`, `bc = 0.14237`, `beta = 0.2`, `little_h = 0.6732`
 
 ## Coverage
 
@@ -25,4 +26,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=9, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=14, ontology=2]

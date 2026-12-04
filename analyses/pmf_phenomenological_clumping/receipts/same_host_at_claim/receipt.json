@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-1d0b64d85f477836b2609d92a8df2002dba310c6dedea488f3480b5cd2cdcf18",
-    "timestamp_utc": "unix:1796334440",
+    "attempt_id": "attempt-ac0fb5b3561d7ddfae50f07cb97d41bce8a0a2fedccad08645b2bd98cc0565d0",
+    "timestamp_utc": "unix:1796355627",
     "plumb_version": "0.0.1",
     "target": "analyses/pmf_phenomenological_clumping/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "bceb043717f4607fb3c7780528f77f5a560e67335127e24576c8ccd597e3e261",
-    "ir_sha256": "59270949d9b61a75167a6ae0eace36cb7849b3693e3fe3ea6487f224940ced3a",
-    "body_sha256": "b568fcaad62939159d333e756012576fb8dac04f17f5909163417c2afb428119",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "57c3b8423c51746fd0c97e7321d40913872d733b80103bb7815f682e59490a33",
+    "ir_sha256": "10d820f812925f0ba4393a075968dc982809a9a2a7f287c9bd3506c54ee1c885",
+    "body_sha256": "6268b13404a1528a9f8eeb57f948c5164a22a84cd2970495ec2396e82abb88cd",
     "execution": {
       "state": "completed"
     }
@@ -18,22 +18,33 @@
       "status": "vacuous",
       "next_action": "reduce_freedom",
       "complexity": {
-        "free_parameters": 2,
-        "numeric_literals": 15,
+        "free_parameters": 6,
+        "numeric_literals": 11,
         "candidate_assumptions": 1,
         "dropped_assumptions": 0,
         "price": 17
       },
       "exceeded_limits": [
-        "limit price <= 12"
+        "limit price <= 12",
+        "limit free_parameters <= 4"
       ],
       "unused_parameters": [
         "M_B",
-        "delay"
-      ]
+        "b",
+        "cdm",
+        "clumping",
+        "delay",
+        "little_h"
+      ],
+      "fixed_parameters": {
+        "b": "0.02270",
+        "cdm": "0.1216",
+        "clumping": "0.61",
+        "little_h": "0.7103"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "59270949d9b61a75167a6ae0eace36cb7849b3693e3fe3ea6487f224940ced3a",
+    "ir_sha256": "10d820f812925f0ba4393a075968dc982809a9a2a7f287c9bd3506c54ee1c885",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
@@ -88,6 +99,12 @@
               "id": "calibration.n4258_only",
               "kind": "calibration_and_instrument",
               "statement": "",
+              "introduced_by": "cchp_r24_ceph_minus_trgb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
               "introduced_by": "ngc4258_geom"
             },
             "ontology.cand.three_zone_clumping": {
@@ -102,11 +119,47 @@
               "statement": "",
               "introduced_by": "cchp_r24_ceph_minus_trgb"
             },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "ngc4258_geom"
+            },
             "stat.host_moduli_gaussian": {
               "id": "stat.host_moduli_gaussian",
               "kind": "statistical_model",
               "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
               "introduced_by": "cchp_r24_ceph_minus_trgb"
+            },
+            "stat.n4258_anchor_photometry_gaussian": {
+              "id": "stat.n4258_anchor_photometry_gaussian",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to the reported NGC 4258 indicator zero-point uncertainties",
+              "introduced_by": "n4258_ceph_intercept"
+            },
+            "std.cosmology.same_host::paired_hosts::box.b": {
+              "id": "std.cosmology.same_host::paired_hosts::box.b",
+              "kind": "mathematical_premise",
+              "statement": "b in [0.0227, 0.0227]",
+              "introduced_by": "std.cosmology.same_host::paired_hosts"
+            },
+            "std.cosmology.same_host::paired_hosts::box.cdm": {
+              "id": "std.cosmology.same_host::paired_hosts::box.cdm",
+              "kind": "mathematical_premise",
+              "statement": "cdm in [0.1216, 0.1216]",
+              "introduced_by": "std.cosmology.same_host::paired_hosts"
+            },
+            "std.cosmology.same_host::paired_hosts::box.clumping": {
+              "id": "std.cosmology.same_host::paired_hosts::box.clumping",
+              "kind": "mathematical_premise",
+              "statement": "clumping in [0.61, 0.61]",
+              "introduced_by": "std.cosmology.same_host::paired_hosts"
+            },
+            "std.cosmology.same_host::paired_hosts::box.little_h": {
+              "id": "std.cosmology.same_host::paired_hosts::box.little_h",
+              "kind": "mathematical_premise",
+              "statement": "little_h in [0.7103, 0.7103]",
+              "introduced_by": "std.cosmology.same_host::paired_hosts"
             }
           }
         },
@@ -119,9 +172,25 @@
         "checker_id": "consistency_graph",
         "bridge_id": "n4258_stellar_contrast(pmf_phenomenological_clumping.local_ladder.ceph_host_true_minus_gr,pmf_phenomenological_clumping.local_ladder.ceph_n4258_true_minus_gr,pmf_phenomenological_clumping.local_ladder.trgb_host_minus_n4258_correction)",
         "measures": {
+          "at.b.fixed": "227/10000",
+          "at.b.unit": "Dimensionless",
+          "at.cdm.fixed": "76/625",
+          "at.cdm.unit": "Dimensionless",
+          "at.clumping.fixed": "61/100",
+          "at.clumping.unit": "Dimensionless",
+          "at.little_h.fixed": "7103/10000",
+          "at.little_h.unit": "Dimensionless",
           "chi2.hi": "2653804389830670098012701855081890573375244098997250151206140144475095095846965536369898696215095735708900025076505492466121967429355749480202251461749465625740646945217674579545832519986292122039908486136328705626544493823067137955387387963420191064890062890656561347633746766962535714121089609439563407449548444546635935342477659853912652908344971106341399661396676252608791280020954535084527451919498302057876580197564941818249205429690000019560860351031421153735926163177472/524497346180632289515004451781393486389546795447733108499663414104761978007030278657256293430896665065852435376399905048780935756234976408384704004877592274481452497376700297955149848247046265535233117195047448143006197560655305726547692999058747948250304474457063039720697531023338021398992939486328068786285769275859499761807385604727595591218217931072018072612146646758408813929447519474709221984797762820817354750489148814688745141893331596579310246435628624475157654015625",
           "chi2_min.hi": "2653804389830670098012701855081890573375244098997250151206140144475095095846965536369898696215095735708900025076505492466121967429355749480202251461749465625740646945217674579545832519986292122039908486136328705626544493823067137955387387963420191064890062890656561347633746766962535714121089609439563407449548444546635935342477659853912652908344971106341399661396676252608791280020954535084527451919498302057876580197564941818249205429690000019560860351031421153735926163177472/524497346180632289515004451781393486389546795447733108499663414104761978007030278657256293430896665065852435376399905048780935756234976408384704004877592274481452497376700297955149848247046265535233117195047448143006197560655305726547692999058747948250304474457063039720697531023338021398992939486328068786285769275859499761807385604727595591218217931072018072612146646758408813929447519474709221984797762820817354750489148814688745141893331596579310246435628624475157654015625",
-          "chi2_min.lo": "536789273123280233158527160837424000410348889109907960393558754961390558224826881169437739464143403875455744667340890816964966646472582914121717497357889930735683561947404475289356506900744847128880010028190897055765581322316462231089888137258532169018399144555758178758955716058289347923574737503930623395096058927182091386598945735352268653381412931041224526074965667332461119424014234350432660178881038899501841372644512685211358638955155817484413986716996865159669481472/106090919997820733721160054594153752677466941337864024353034113201491535982893269706362493968995970626759515777870711044698972599913819706757144916649883197821923639482080893842482595790933801537891341641188577343758446961310980439313319228168117746500167105961099722995274701655036973278469783554992276106964320235936144718897422287045367044735037189869134498640554345926309192544553115617214533558680821586478777108388095190485075450908654423216018489626577887883919140625"
+          "chi2_min.lo": "536789273123280233158527160837424000410348889109907960393558754961390558224826881169437739464143403875455744667340890816964966646472582914121717497357889930735683561947404475289356506900744847128880010028190897055765581322316462231089888137258532169018399144555758178758955716058289347923574737503930623395096058927182091386598945735352268653381412931041224526074965667332461119424014234350432660178881038899501841372644512685211358638955155817484413986716996865159669481472/106090919997820733721160054594153752677466941337864024353034113201491535982893269706362493968995970626759515777870711044698972599913819706757144916649883197821923639482080893842482595790933801537891341641188577343758446961310980439313319228168117746500167105961099722995274701655036973278469783554992276106964320235936144718897422287045367044735037189869134498640554345926309192544553115617214533558680821586478777108388095190485075450908654423216018489626577887883919140625",
+          "witness.b": "227/10000",
+          "witness.b.unit": "Dimensionless",
+          "witness.cdm": "76/625",
+          "witness.cdm.unit": "Dimensionless",
+          "witness.clumping": "61/100",
+          "witness.clumping.unit": "Dimensionless",
+          "witness.little_h": "7103/10000",
+          "witness.little_h.unit": "Dimensionless"
         }
       }
     }

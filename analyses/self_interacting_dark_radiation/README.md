@@ -34,7 +34,7 @@ To reproduce the table, run `OMP_NUM_THREADS=1 python reference.py /path/to/clas
 | Scope | Box | At ACT point | Interpretation |
 |---|---|---|---|
 | Expansion | [Uncovered](receipts/primary_box/report.md) | [Contradicted](receipts/primary_witness/report.md) | The Pantheon+ calibrator and retained shape form the certified conflict core. Early CMB and BAO remain blocked. |
-| BBN | [Not contradicted](receipts/bbn/report.md) | [Vacuous](receipts/bbn_at_claim/report.md) | At the fixed point, D/H and helium χ² are 0.00582 and 0.36272, both below 9. The fixed inputs bring the scope complexity price to 13 against its cap of 12. |
+| BBN | [Not contradicted](receipts/bbn/report.md) | [Not contradicted](receipts/bbn_at_claim/report.md) | At the fixed point, D/H and helium χ² are 0.00582 and 0.36272, both below 9. The theory’s complexity price is 11 against the cap of 12. |
 | Growth | [Uncovered](receipts/growth/report.md) | [Uncovered](receipts/growth_at_claim/report.md) | The velocity and shear reductions need a validated matter transfer and growth prediction. |
 | Dovekie | [Uncovered](receipts/dovekie/report.md) | [Uncovered](receipts/dovekie_at_claim/report.md) | The SN shape alone gives χ² = 26.817 against 27 at the point. The BAO template and the R22 marginal’s flow cosmography remain unqualified. Dovekie and R22 also share SN 2001ah. |
 | H0DN | [Uncovered](receipts/h0dn/report.md) | [Uncovered](receipts/h0dn_at_claim/report.md) | The V00 flow cosmography, CMB compression and BAO template transfer remain unqualified. |

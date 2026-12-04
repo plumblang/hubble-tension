@@ -35,7 +35,7 @@ To reproduce, build the linked TriggerCLASS revision (`make CC=gcc OPTFLAG='-O2 
 
 ## Expansion audit
 
-The pinned cosmology is **uncovered**. The CMB and DESI comparisons each lack their required transfer premise. At the witness, the 77-light-curve Pantheon+ calibration gives χ² = 4.91329 against 9, and Pantheon+ shape gives 32.30344 against 40. These are marginal block values. The joint search includes their cross-covariance and remains unresolved after 64 subdivisions. The other individual blocks give χ² = 5.46 for deuterium with Fields central rates, 0.31 for helium, 6.82 for chronometers and 6.59 for cluster age. The separate PArthENoPE deuterium check crosses its budget at the same pinned cosmology. The audit therefore provides no common-witness certificate. [Study protocol](../../ROADMAP.md)
+The pinned cosmology is **uncovered**. The CMB and DESI comparisons each lack their required transfer premise. At the witness, the 77-light-curve Pantheon+ calibration gives χ² = 4.91329 against 9, and Pantheon+ shape gives 32.30344 against 40. These are marginal block values. The joint check includes their cross-covariance and certifies a common witness on the covered observations at χ² ≈ 55.83746. The other individual blocks give χ² = 5.46 for deuterium with Fields central rates, 0.31 for helium, 6.82 for chronometers and 6.59 for cluster age. The separate PArthENoPE deuterium check crosses its budget at the same pinned cosmology. The full audit remains uncovered because the two transfer premises are open. [Study protocol](../../ROADMAP.md)
 
 ## Final scope receipts
 

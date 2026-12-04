@@ -2,7 +2,7 @@
 
 Each directory in `analyses/` represents one proposed mechanism. Its README identifies the source papers, equations, test point and limits. Its candidate predicts observables under stated assumptions. The [triage report](triage_report.md) links each verdict to the receipt. [Flat ΛCDM](baseline/README.md) is the reference control.
 
-The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **d3a04e3b376248cff873d470277dece209c884c9**, with embedded standard-library lock SHA-256 **b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
+The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **3a060178cac5f31bcfd41bc583d1dd96ee7ac7f7**, with embedded standard-library lock SHA-256 **800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt.
 
 ## Literature analyses
 
@@ -62,11 +62,11 @@ plumb validate .
 scripts/triage.py --check
 ```
 
-For one result, run `plumb audit baseline/candidate.plumb --theory baseline_lcdm --scope std.cosmology.expansion`. Add `--witness baseline/witness.json` to propose a common point. A failed point can still lead to a box search. Run `scripts/triage.py` to generate the receipts and indexes, or supply `--plumb /path/to/plumb` to choose an executable.
+For one result, run `plumb audit baseline/candidate.plumb --theory baseline_lcdm --scope std.cosmology.expansion`. Add `--witness baseline/witness.json` to propose a common point. A failed point can still lead to a box search. Use `--fix analyses/<idea>/claim.json` to hold the listed coordinates fixed while searching over the remaining parameters. When combining `--fix` and `--witness`, put each coordinate in only one input. Run `scripts/triage.py` to generate the receipts and indexes. Use `--jobs` to set the number of concurrent audits or `--plumb /path/to/plumb` to choose an executable.
 
 Flat ΛCDM cannot meet the early CMB, Pantheon+ Cepheid-calibrated magnitude and retained supernova shape budgets simultaneously. Each pair admits a point inside the original parameter ranges. The screened proposal meets those budgets by shifting the inferred ladder magnitude. Its accommodation classification remains unresolved because the baseline receipt leaves core minimality unproved. Both CPL search boxes lack qualified early CMB, BAO and abundance responses across their full domains. See the [baseline omission controls](baseline/core_controls.plumb) and the [study protocol](ROADMAP.md).
 
-Read each companion separately because some reuse primary observations. Dovekie profiles one common survey normalization. Its joint fit excludes the R22 magnitude marginal because both reductions use SN 2001ah and their cross-covariance is unavailable. The H0DN flow intercept and the duality reduction retain their background assumptions. The growth reference contains velocity and shear responses that the background-only proposals would need to supply. The [open gaps](GAPS_FOR_PLUMB.md) identify outstanding calibration, numerical and publication requirements.
+Read each companion separately because some reuse primary observations. Dovekie profiles one common survey normalization. A joint fit with the R22 magnitude marginal requires a cross-covariance because both reductions use SN 2001ah. The H0DN flow intercept and the duality reduction retain their background assumptions. The growth reference contains velocity and shear responses that the background-only proposals would need to supply. The [open gaps](GAPS_FOR_PLUMB.md) identify outstanding calibration, numerical and publication requirements.
 
 Independent background checks use CAMB 1.6.5, CLASS commit `3ad9caf3f9425cc7d6e17298e82c5b7b61f7bee3` and CLASS_EDE commit `5a131c91d657dd9a7c6364cc45b038710f8d0d97`. Run the applicable backends with NumPy available.
 

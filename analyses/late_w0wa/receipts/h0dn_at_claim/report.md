@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-e618350874b977653b4ab8494de6c68d23dc7a4e05520d594e7e9c707fd58f72`
+- Attempt: `attempt-4ac62410b173b260dd3abe60b5a5f01b813153102d75bb24d7e3fa9bba6e7c7a`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `13a19279f971f21302b747e034333af160e8979d1223d9fcd3feabac93efce70`
-- Inputs SHA-256: `b4ac0f2b2b20417c4e7fcabb844b7b123dba2a1754ea01fbb3823929a2703feb`
-- Body SHA-256: `696600ab454f3be255090d42b32593647fc9938267c0ef35324f8d2470170b54`
+- IR SHA-256: `c6bd9338a29fcb86125e940d59d9d62646cd9a7921d6f10a1df7396dd77b230a`
+- Inputs SHA-256: `a4d88c18bbf98dbd4b5abba1b28aca36fd8d38230d79034431947d10e63618ae`
+- Body SHA-256: `65a5cb540766c69507a03d843ccd25825e8b09a53b77802d7a1a4026024fd11e`
 
 ## Audit Summary
 
@@ -26,7 +26,7 @@
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=216505089373010450626570036746715902619/21267647932558653966460912964485513216 dimensionless (~10.18002))  [assumptions=17, ontology=2]
-  - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2.hi=54859517497196409898988881012003074823518517186902269/94497986953695426779196012656664844909183743775735808 dimensionless (~0.580536))  [assumptions=18, ontology=3]
-  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=114425866158697646523714541616279645603/10633823966279326983230456482242756608 dimensionless (~10.760557))  [assumptions=29, ontology=3]
-  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=16, ontology=2]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=216505089373010450626570036746715902619/21267647932558653966460912964485513216 dimensionless (~10.18002))  [assumptions=18, ontology=2]
+  - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2.hi=54859517497196409898243166724032743956852236741853607/94497986953695426779196012656664844909183743775735808 dimensionless (~0.580536))  [assumptions=18, ontology=3]
+  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=28606466539674411630907656664937347989/2658455991569831745807614120560689152 dimensionless (~10.760557))  [assumptions=30, ontology=3]
+  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=17, ontology=2]

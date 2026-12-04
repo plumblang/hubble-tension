@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "8299ca174e40bcdf9ed4296225fc69d5fe73ffc7fef98504210afb0af5eb32bc",
-      "8cd25bd985ef5f60b0283add1eb692c083c82953bc63ab3e65407666bf58e61e"
+      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
+      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
     ],
-    "attempt_id": "attempt-1c6592e580cdb10f9406aa7bf15a08f4622ff6ce7ac821bb2b1bf6513802b10e",
-    "timestamp_utc": "unix:1796334465",
+    "attempt_id": "attempt-fe9baa0fc62bcc61f0c3e64651eef4fd804af82bef4c6302c19bd1bd340f584e",
+    "timestamp_utc": "unix:1796355644",
     "plumb_version": "0.0.1",
     "target": "analyses/pmf_phenomenological_clumping/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "ae823238779612589297ca672618001f3c6541c0fb27a81bcde8bb664d44464f",
-    "ir_sha256": "7501743e2d8ac245173bcfc86e18551054067f32ba8f2930f164c2e8e00890bc",
-    "body_sha256": "101c7af4b371467c6add797882ce77dcf60311cff64183c80a2f871632a2a19c",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "024b361af4ed19ba1460adecc6203117c29644274758d017cd14332864abd40a",
+    "ir_sha256": "577d61dec2f84b17adc181ed7e1ef48648190fb6c7d998ac93fa4dc6709a5f2f",
+    "body_sha256": "b64782faef191edb2b1ce98ea32d1a44d0bc73e7f7c7bb64e74cc5482c0464b1",
     "execution": {
       "state": "completed"
     }
@@ -25,22 +25,32 @@
       ],
       "next_action": "escalate_tier",
       "complexity": {
-        "free_parameters": 2,
-        "numeric_literals": 15,
+        "free_parameters": 6,
+        "numeric_literals": 11,
         "candidate_assumptions": 11,
         "dropped_assumptions": 12,
         "price": 29
       },
       "exceeded_limits": [
-        "limit price <= 12"
+        "limit price <= 12",
+        "limit free_parameters <= 4"
+      ],
+      "unused_parameters": [
+        "clumping"
       ],
       "unsatisfied_conditioning": [
         "ontology.cold_dark_matter",
         "regime.early_cmb_compression"
-      ]
+      ],
+      "fixed_parameters": {
+        "b": "0.02270",
+        "cdm": "0.1216",
+        "clumping": "0.61",
+        "little_h": "0.7103"
+      }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "7501743e2d8ac245173bcfc86e18551054067f32ba8f2930f164c2e8e00890bc",
+    "ir_sha256": "577d61dec2f84b17adc181ed7e1ef48648190fb6c7d998ac93fa4dc6709a5f2f",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -213,7 +223,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -250,6 +264,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "desi_dr2_bao"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -334,7 +354,7 @@
               "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
               "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
               "prediction_sha256": "bridge:pmf_phenomenological_clumping.cc.bc03_rate",
-              "covariance_sha256": "1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
               "value": "74164582878915729117487302652125890238870323/11150372599265311570767859136324180752990208",
               "unit": "dimensionless"
@@ -360,6 +380,12 @@
               "kind": "regime_approximation",
               "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
               "introduced_by": "candidate pmf_phenomenological_clumping.cc.bc03_rate"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -805,9 +831,9 @@
               "conditioning": "pantheon_cepheid_calibration(calibration.pantheon_cepheid_distances,calibration.sn_standardization);pp_disjoint_20bin(calibration.pantheon_disjoint);absorber_deuterium_fit(calibration.primordial_deuterium_fit);nebular_helium_fit(calibration.primordial_helium_fit);differential_clock(calibration.cc_bc03,regime.stellar_clock);stellar_age(calibration.cluster_clock)",
               "observation_sha256": "4080c9fbcdd2ec927fc3d936ff706f72a40ae5a2ba74bd86716eaa30a20093be;15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e;inline:cooke_2018_dh;inline:aver_2021_yp;cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61;inline:valcin_2026_gc_age",
               "prediction_sha256": "bridge:pmf_phenomenological_clumping.sn.m_b_pantheon_plus,pmf_phenomenological_clumping.sn.pantheon_disjoint_mb,pmf_phenomenological_clumping.bbn.deuterium_ratio,pmf_phenomenological_clumping.bbn.helium_mass_fraction,pmf_phenomenological_clumping.cc.bc03_rate,pmf_phenomenological_clumping.age.globular_cluster",
-              "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974;bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27;1329004709768578a99ac8bec929e3c4aede041d072f36b570d985548ed70e2e",
+              "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974;bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27;32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df;a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704;;;fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa;",
-              "value": "[473012260816973888643/9223372036854775808, 67224985203724708005/1152921504606846976]",
+              "value": "[497599409131391894097/9223372036854775808, 248799704565695947049/4611686018427387904]",
               "unit": "1"
             }
           }
@@ -909,6 +935,12 @@
               "kind": "statistical_model",
               "statement": "Assumed hard envelope for sensitivity studies",
               "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -1215,14 +1247,14 @@
           "at.little_h.fixed": "7103/10000",
           "at.little_h.unit": "Dimensionless",
           "aver_2021_yp.chi2.hi": "1345069443466477894967983/4835703278458516698824704",
-          "chi2.hi": "67224985203724708005/1152921504606846976",
-          "chi2.lo": "473012260816973888643/9223372036854775808",
+          "chi2.hi": "248799704565695947049/4611686018427387904",
+          "chi2.lo": "497599409131391894097/9223372036854775808",
           "cooke_2018_dh.chi2.hi": "765433283731554314053087/1208925819614629174706176",
           "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::deuterium,std.cosmology.expansion::helium,std.cosmology.expansion::clocks,std.cosmology.expansion::age",
           "moresco_2020_cc15.chi2.hi": "8040940187880168034817019/1208925819614629174706176",
           "pantheon_plus_calibrator_mb.chi2.hi": "103933078279321543/12947895305000000",
           "pantheon_plus_disjoint_sn.chi2.hi": "1346763375113168978051369/37778931862957161709568",
-          "valcin_2026_gc_age.chi2.hi": "6046111342052267567576275229/755578637259143234191360000",
+          "valcin_2026_gc_age.chi2.hi": "4404621815972587030281995/1208925819614629174706176",
           "witness.M_B": "-966709/50000",
           "witness.M_B.unit": "mag",
           "witness.b": "227/10000",
@@ -1234,7 +1266,8 @@
           "witness.delay": "3/10",
           "witness.delay.unit": "Gyr",
           "witness.little_h": "7103/10000",
-          "witness.little_h.unit": "Dimensionless"
+          "witness.little_h.unit": "Dimensionless",
+          "witness.systematic_fraction.std.cosmology.age::valcin_stellar_scale": "0"
         }
       },
       "std.cosmology.expansion::helium": {

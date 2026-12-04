@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-78f0feca6f643a9f7300b19c1617c3e5ebe132fe6ab545a9728f9ec8b93558e5",
-    "timestamp_utc": "unix:1796334426",
+    "attempt_id": "attempt-a3876a95c5ea5fd26d89836df5e08a743413f90c8d1a4c2d6bd64130578cd226",
+    "timestamp_utc": "unix:1796355559",
     "plumb_version": "0.0.1",
     "target": "analyses/local_void_kbc/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "571199e029dab79c194b19b777ce9afac8898f960c91ccdd38b4cd44a2ac6be2",
-    "ir_sha256": "e65e8c600b085d5a0ccb0fe40240cd3965e936342cf370f3d1993351bbfee5ae",
-    "body_sha256": "30040fe4df42190242dad37c083b25fc5949a678ffd1082187d673cf69a1a280",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "2b1c5b6236434f880e8aa42d427ed23f71818fe067f57e21ee1b009fe476ae6c",
+    "ir_sha256": "3042f41a50e54e207a1cfb09a783f7306dd303e0d886b15f45ef6673ff11dd78",
+    "body_sha256": "a58f3a2dc577efcd0c9daac9d9c1fdc02864bff80c64014b21bc597d0a122df4",
     "execution": {
       "state": "completed"
     }
@@ -18,15 +18,25 @@
       "status": "uncovered",
       "next_action": "provide_bridge",
       "complexity": {
-        "free_parameters": 0,
-        "numeric_literals": 9,
+        "free_parameters": 3,
+        "numeric_literals": 6,
         "candidate_assumptions": 1,
         "dropped_assumptions": 0,
         "price": 9
+      },
+      "unused_parameters": [
+        "external",
+        "radius",
+        "strength"
+      ],
+      "fixed_parameters": {
+        "external": "0.055",
+        "radius": "228.2 Mpc",
+        "strength": "0.0000376"
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "e65e8c600b085d5a0ccb0fe40240cd3965e936342cf370f3d1993351bbfee5ae",
+    "ir_sha256": "3042f41a50e54e207a1cfb09a783f7306dd303e0d886b15f45ef6673ff11dd78",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
@@ -63,7 +73,7 @@
         "disposition": {
           "disposition": "blocked",
           "reason": "missing_bridge",
-          "detail": "no prediction maps theory `local_void_kbc_at_claim` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it"
+          "detail": "no prediction maps theory `local_void_kbc` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it"
         },
         "assumptions": {
           "assumptions": {
@@ -71,6 +81,12 @@
               "id": "calibration.n4258_only",
               "kind": "calibration_and_instrument",
               "statement": "",
+              "introduced_by": "cchp_r24_ceph_minus_trgb"
+            },
+            "calibration.ngc4258_maser_disk": {
+              "id": "calibration.ngc4258_maser_disk",
+              "kind": "calibration_and_instrument",
+              "statement": "Keplerian water-maser disk in NGC 4258",
               "introduced_by": "ngc4258_geom"
             },
             "ontology.cand.hbk_mond_void": {
@@ -85,11 +101,41 @@
               "statement": "",
               "introduced_by": "cchp_r24_ceph_minus_trgb"
             },
+            "stat.anchor_systematic_gaussian": {
+              "id": "stat.anchor_systematic_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian approximation to each anchor's quoted systematic error scale",
+              "introduced_by": "ngc4258_geom"
+            },
             "stat.host_moduli_gaussian": {
               "id": "stat.host_moduli_gaussian",
               "kind": "statistical_model",
               "statement": "Independent Gaussian host errors and independent indicator-specific anchor photometry",
               "introduced_by": "cchp_r24_ceph_minus_trgb"
+            },
+            "stat.n4258_anchor_photometry_gaussian": {
+              "id": "stat.n4258_anchor_photometry_gaussian",
+              "kind": "statistical_model",
+              "statement": "Gaussian approximation to the reported NGC 4258 indicator zero-point uncertainties",
+              "introduced_by": "n4258_ceph_intercept"
+            },
+            "std.cosmology.same_host::paired_hosts::box.external": {
+              "id": "std.cosmology.same_host::paired_hosts::box.external",
+              "kind": "mathematical_premise",
+              "statement": "external in [0.055, 0.055]",
+              "introduced_by": "std.cosmology.same_host::paired_hosts"
+            },
+            "std.cosmology.same_host::paired_hosts::box.radius": {
+              "id": "std.cosmology.same_host::paired_hosts::box.radius",
+              "kind": "mathematical_premise",
+              "statement": "radius in [228.2, 228.2] Mpc",
+              "introduced_by": "std.cosmology.same_host::paired_hosts"
+            },
+            "std.cosmology.same_host::paired_hosts::box.strength": {
+              "id": "std.cosmology.same_host::paired_hosts::box.strength",
+              "kind": "mathematical_premise",
+              "statement": "strength in [0.0000376, 0.0000376]",
+              "introduced_by": "std.cosmology.same_host::paired_hosts"
             }
           }
         },

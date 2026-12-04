@@ -1,17 +1,19 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-fa25f1081fc51a5d4d66128be37ef5bbccae94d2071c19d7dd865a055e81e7c7`
+- Attempt: `attempt-cf0d0669ea7972fca8e90124a35481afba0e9ac10faede0f7ff0389bae45e4c7`
 - Target: `analyses/local_void_kbc/candidate.plumb`
-- IR SHA-256: `ed43c90cb8b6c531a93130055828a0ddcdb7b89956e52eed508028901c6b62f3`
-- Inputs SHA-256: `7e4e8ec9b6cf8a96f39d53071fc44d9bb71775b5a654730e14435ff2cbd2663a`
-- Body SHA-256: `ee751271e339acea54841ca970e09c1d4c86a9bbd2bcd56b5e1160fa3c3186ef`
+- IR SHA-256: `d5b2649e88236ab400a7c873b9388cb99b7cfe94f812a3e46c8acf88ec28b161`
+- Inputs SHA-256: `f006c47ee29126d8e6ac6a33b18c858cde5ff9d593963c94b51a8c710269546e`
+- Body SHA-256: `075952f746fdb57bfdac2878e05bdc3a115960daa0f887bd33679443308610f5`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=0, numeric_literals=9, dropped_assumptions=0, candidate_assumptions=1, price=9
+- Complexity: free_parameters=3, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=1, price=9
+- Unused Parameters: external, radius, strength
 - Unsatisfied Conditioning: ontology.cold_dark_matter
+- Fixed Parameters: `external = 0.055`, `radius = 228.2 Mpc`, `strength = 0.0000376`
 
 ## Coverage
 
@@ -22,4 +24,4 @@
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=9, ontology=2]

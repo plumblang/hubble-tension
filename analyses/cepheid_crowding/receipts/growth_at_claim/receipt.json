@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-fabaf337cd585fac0a584d8425783768a29e79ec15dd18365e9f739a493680bf",
-    "timestamp_utc": "unix:1796334381",
+    "attempt_id": "attempt-f45051ac939d9791d97277c15540449d9d724b064c8aec2338ad75447e6ee880",
+    "timestamp_utc": "unix:1796354571",
     "plumb_version": "0.0.1",
     "target": "analyses/cepheid_crowding/candidate.plumb",
-    "std_lock_sha256": "b2668fd1850a8f21e2a6cb4cc76382b75d4176437bf083f7af2e7f87e0b0b6f7",
-    "inputs_sha256": "bea9e8e7e67fb62d2c083ffad424f1fdda91f69aa31a2cd095acbdfc64dee4fc",
-    "ir_sha256": "2b1c1b6a7f6009f9e3d3d31c461e399ade83062064eb48ad14de8984c12db13d",
-    "body_sha256": "931e497f5b169fd795de4906a6fca883b417625e4a0872b29eccb1b87deb3f02",
+    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
+    "inputs_sha256": "f7e97eaf9261c6222364f9a4cb71812e137fc91bf7add322b8a8081508ff56b1",
+    "ir_sha256": "a6b39305ff7dff0beb4669d1d837e6c1d6224c3568041715e4b511a8a5201c0c",
+    "body_sha256": "55cdc51dac594102ddb8e94492775a617133659d1335e3adc2220eb1683b16e1",
     "execution": {
       "state": "completed"
     }
@@ -18,15 +18,18 @@
       "status": "not_contradicted",
       "next_action": "hold_for_promotion",
       "complexity": {
-        "free_parameters": 0,
+        "free_parameters": 1,
         "numeric_literals": 3,
         "candidate_assumptions": 0,
         "dropped_assumptions": 0,
-        "price": 3
+        "price": 4
+      },
+      "fixed_parameters": {
+        "fraction": "1"
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "2b1c1b6a7f6009f9e3d3d31c461e399ade83062064eb48ad14de8984c12db13d",
+    "ir_sha256": "a6b39305ff7dff0beb4669d1d837e6c1d6224c3568041715e4b511a8a5201c0c",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 3,
@@ -61,7 +64,8 @@
             "lineage": {
               "origins": [],
               "tags": [
-                "benchmark.des_y3_shear_correlations"
+                "benchmark.des_y3_shear_correlations",
+                "benchmark.des_y6_gold_galaxy_catalog"
               ],
               "releases": {},
               "objects": {}
@@ -119,55 +123,73 @@
               "id": "std.cosmology.growth::global_joint::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
+            },
+            "std.cosmology.growth::global_joint::box.fraction": {
+              "id": "std.cosmology.growth::global_joint::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [1, 1]",
+              "introduced_by": "std.cosmology.growth::global_joint"
             },
             "std.cosmology.growth::global_joint::box.little_h": {
               "id": "std.cosmology.growth::global_joint::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
             },
             "std.cosmology.growth::global_joint::box.sigma8": {
               "id": "std.cosmology.growth::global_joint::box.sigma8",
               "kind": "mathematical_premise",
               "statement": "sigma8 in [0.7, 0.88]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
             },
             "std.cosmology.growth::growth_desi::box.bc": {
               "id": "std.cosmology.growth::growth_desi::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
+            },
+            "std.cosmology.growth::growth_desi::box.fraction": {
+              "id": "std.cosmology.growth::growth_desi::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [1, 1]",
+              "introduced_by": "std.cosmology.growth::growth_desi"
             },
             "std.cosmology.growth::growth_desi::box.little_h": {
               "id": "std.cosmology.growth::growth_desi::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
             },
             "std.cosmology.growth::growth_desi::box.sigma8": {
               "id": "std.cosmology.growth::growth_desi::box.sigma8",
               "kind": "mathematical_premise",
               "statement": "sigma8 in [0.7, 0.88]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
             },
             "std.cosmology.growth::shear_s8::box.bc": {
               "id": "std.cosmology.growth::shear_s8::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
+            },
+            "std.cosmology.growth::shear_s8::box.fraction": {
+              "id": "std.cosmology.growth::shear_s8::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [1, 1]",
+              "introduced_by": "std.cosmology.growth::shear_s8"
             },
             "std.cosmology.growth::shear_s8::box.little_h": {
               "id": "std.cosmology.growth::shear_s8::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
             },
             "std.cosmology.growth::shear_s8::box.sigma8": {
               "id": "std.cosmology.growth::shear_s8::box.sigma8",
               "kind": "mathematical_premise",
               "statement": "sigma8 in [0.7, 0.88]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
             }
           }
         },
@@ -181,6 +203,8 @@
           "at.bc.hi": "3/20",
           "at.bc.lo": "13/100",
           "at.bc.unit": "Dimensionless",
+          "at.fraction.fixed": "1",
+          "at.fraction.unit": "Dimensionless",
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
@@ -206,6 +230,8 @@
           "q_dmap.lo": "-163601768156623899457313/75557863725914323419136",
           "witness.bc": "7/50",
           "witness.bc.unit": "Dimensionless",
+          "witness.fraction": "1",
+          "witness.fraction.unit": "Dimensionless",
           "witness.little_h": "7/10",
           "witness.little_h.unit": "Dimensionless",
           "witness.sigma8": "79/100",
@@ -276,19 +302,25 @@
               "id": "std.cosmology.growth::growth_desi::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
+            },
+            "std.cosmology.growth::growth_desi::box.fraction": {
+              "id": "std.cosmology.growth::growth_desi::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [1, 1]",
+              "introduced_by": "std.cosmology.growth::growth_desi"
             },
             "std.cosmology.growth::growth_desi::box.little_h": {
               "id": "std.cosmology.growth::growth_desi::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
             },
             "std.cosmology.growth::growth_desi::box.sigma8": {
               "id": "std.cosmology.growth::growth_desi::box.sigma8",
               "kind": "mathematical_premise",
               "statement": "sigma8 in [0.7, 0.88]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
             }
           }
         },
@@ -301,6 +333,8 @@
           "at.bc.hi": "3/20",
           "at.bc.lo": "13/100",
           "at.bc.unit": "Dimensionless",
+          "at.fraction.fixed": "1",
+          "at.fraction.unit": "Dimensionless",
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
@@ -321,6 +355,8 @@
           "param.sigma8.unit": "Dimensionless",
           "witness.bc": "7/50",
           "witness.bc.unit": "Dimensionless",
+          "witness.fraction": "1",
+          "witness.fraction.unit": "Dimensionless",
           "witness.little_h": "7/10",
           "witness.little_h.unit": "Dimensionless",
           "witness.sigma8": "79/100",
@@ -336,7 +372,8 @@
             "lineage": {
               "origins": [],
               "tags": [
-                "benchmark.des_y3_shear_correlations"
+                "benchmark.des_y3_shear_correlations",
+                "benchmark.des_y6_gold_galaxy_catalog"
               ],
               "releases": {},
               "objects": {}
@@ -382,19 +419,25 @@
               "id": "std.cosmology.growth::shear_s8::box.bc",
               "kind": "mathematical_premise",
               "statement": "bc in [0.13, 0.15]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
+            },
+            "std.cosmology.growth::shear_s8::box.fraction": {
+              "id": "std.cosmology.growth::shear_s8::box.fraction",
+              "kind": "mathematical_premise",
+              "statement": "fraction in [1, 1]",
+              "introduced_by": "std.cosmology.growth::shear_s8"
             },
             "std.cosmology.growth::shear_s8::box.little_h": {
               "id": "std.cosmology.growth::shear_s8::box.little_h",
               "kind": "mathematical_premise",
               "statement": "little_h in [0.6, 0.8]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
             },
             "std.cosmology.growth::shear_s8::box.sigma8": {
               "id": "std.cosmology.growth::shear_s8::box.sigma8",
               "kind": "mathematical_premise",
               "statement": "sigma8 in [0.7, 0.88]",
-              "introduced_by": "cepheid_crowding_at_claim"
+              "introduced_by": "cepheid_crowding"
             }
           }
         },
@@ -407,6 +450,8 @@
           "at.bc.hi": "3/20",
           "at.bc.lo": "13/100",
           "at.bc.unit": "Dimensionless",
+          "at.fraction.fixed": "1",
+          "at.fraction.unit": "Dimensionless",
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
@@ -427,6 +472,8 @@
           "param.sigma8.unit": "Dimensionless",
           "witness.bc": "7/50",
           "witness.bc.unit": "Dimensionless",
+          "witness.fraction": "1",
+          "witness.fraction.unit": "Dimensionless",
           "witness.little_h": "7/10",
           "witness.little_h.unit": "Dimensionless",
           "witness.sigma8": "79/100",
