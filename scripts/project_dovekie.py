@@ -1,10 +1,12 @@
-# TODO(plumb-native): move this 22-bin survey-split projection onto native `fit ... emit` -> `pin` when std/ conversion work begins (see plumb-notes/TODO.md E1).
 """Fetch and project the byte-pinned DES-Dovekie SN Ia release into a verified 22-bin DES+legacy split.
 
 Inputs (SHA-256 pinned):
 - DES-Dovekie_HD.csv  (commit c9a4fcafc4cbd19bd750dee47fc76194a45c181f)
 - STAT+SYS.npz        (upper-triangular float32 precision matrix, 1820 x 1820)
 - STATONLY.npz        (upper-triangular float32 statistical precision matrix, 1820 x 1820)
+
+Native replay stages (Wy, WX, W) from the released precision W for the
+covariance GLS. Direct `noise gaussian(precision = ...)` support remains open.
 
 Method:
 - Preserves exact survey membership: 6 legacy bins (IDSURVEY != 10, 197 SNe across
@@ -28,6 +30,7 @@ from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
 from fetch_upstream import fetch
+from native_reduction import add_replay_options, replay_reduction
 
 DOVEKIE_BASE = (
     "https://raw.githubusercontent.com/des-science/DES-SN5YR/"
@@ -303,8 +306,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=root / ".cache/dovekie")
     parser.add_argument("--output", type=Path, default=root / "data")
+    add_replay_options(parser)
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
+    if args.plumb:
+        for name, pin in DOVEKIE_FILES[:2]:
+            fetch(args.cache, DOVEKIE_BASE, name, pin)
+        replay_reduction("des_dovekie", args.cache, args.plumb, args.plumb_repo)
+        return
     args.output.mkdir(parents=True, exist_ok=True)
 
     idsurvey, z_hd, z_hel, mu, muerr, w_full = load_dovekie(args.cache)

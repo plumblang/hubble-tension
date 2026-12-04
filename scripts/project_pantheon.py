@@ -1,4 +1,3 @@
-# TODO(plumb-native): move this 20-bin SH0ES-disjoint GLS compression onto native `fit ... emit` -> `pin` when std/ conversion work begins (see plumb-notes/TODO.md E1).
 """Project byte-pinned Pantheon+ (standard and Hoyt low-z bias fix) into verified SH0ES-disjoint shape factors.
 
 Inputs (SHA-256 pinned):
@@ -29,6 +28,7 @@ from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
 
 from fetch_upstream import fetch
+from native_reduction import add_replay_options, replay_reduction
 
 SHOES_RAW = "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/"
 HOYT_RAW = "https://raw.githubusercontent.com/tjhoyt/panplus_CorrectedLowZ/59ccc4bbee7764094840477f5fee7b00d44ed645/"
@@ -274,12 +274,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=root / ".cache/upstream")
     parser.add_argument("--output", type=Path, default=root / "data")
+    add_replay_options(parser)
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
-    args.output.mkdir(parents=True, exist_ok=True)
 
     for base, name, pin in SOURCES:
         fetch(args.cache, base, name, pin)
+    if args.plumb:
+        replay_reduction("pantheon_plus", args.cache, args.plumb, args.plumb_repo)
+        return
+    args.output.mkdir(parents=True, exist_ok=True)
 
     rows_std = load_table(args.cache / "Pantheon+SH0ES.dat")
     rows_hoyt = load_table(args.cache / "Pantheon+SH0ES_HoytFixLowZbiasCorr.dat")

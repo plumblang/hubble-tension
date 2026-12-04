@@ -68,6 +68,15 @@ Flat ΛCDM cannot meet the early CMB, Pantheon+ Cepheid-calibrated magnitude and
 
 Read each companion separately because some reuse primary observations. Dovekie profiles one common survey normalization. A joint fit with the R22 magnitude marginal requires a cross-covariance because both reductions use SN 2001ah. The H0DN flow intercept and the duality reduction retain their background assumptions. The growth reference contains velocity and shear responses that the background-only proposals would need to supply. The [open gaps](GAPS_FOR_PLUMB.md) identify outstanding calibration, numerical and publication requirements.
 
+The reduction scripts can replay Plumb’s native fits against the pinned upstream releases and verify the published standard-library summaries. They use the sibling Plumb source checkout by default. Pass `--plumb-repo /path/to/plumb-source` to select another checkout.
+
+```sh
+python scripts/project_r22.py .cache/upstream --plumb /path/to/plumb
+python scripts/project_pantheon.py --plumb /path/to/plumb
+python scripts/project_dovekie.py --plumb /path/to/plumb
+python scripts/project_h0dn.py --plumb /path/to/plumb
+```
+
 Independent background checks use CAMB 1.6.5, CLASS commit `3ad9caf3f9425cc7d6e17298e82c5b7b61f7bee3` and CLASS_EDE commit `5a131c91d657dd9a7c6364cc45b038710f8d0d97`. Run the applicable backends with NumPy available.
 
 ```sh

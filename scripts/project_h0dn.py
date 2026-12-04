@@ -1,4 +1,3 @@
-# TODO(plumb-native): replace this external 255x255 range projection with native `fit ... projected by B emit` once rounding-aware covariance projection lands (see plumb-notes/TODO.md K4, E1).
 """Fetch, verify, and range-project the H0DN 255x255 network (A&A 708, A166, 2026).
 
 Pinned public release:
@@ -42,6 +41,8 @@ from pathlib import Path
 import numpy as np
 import scipy.linalg
 from scipy.linalg import cho_factor, cho_solve
+
+from native_reduction import add_replay_options, replay_reduction
 
 H0DN_COMMIT = "cc0a4b9f36e65470d514f254a3c5cffa463fbd94"
 H0DN_ZIP_URL = f"https://github.com/StefCas789/H0DN/archive/{H0DN_COMMIT}.zip"
@@ -415,10 +416,15 @@ def main():
     parser.add_argument("--cache", type=Path, default=root / ".cache/h0dn")
     parser.add_argument("--output", type=Path, default=root / "data")
     parser.add_argument("--variants", action="store_true", help="Replay all V00-V99 + O1/O2 variants")
+    add_replay_options(parser)
     args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=True)
-
+    if args.plumb and args.variants:
+        parser.error("--variants requires the numerical projection")
     h0dn_dir = ensure_h0dn(args.cache)
+    if args.plumb:
+        replay_reduction("h0dn", args.cache, args.plumb, args.plumb_repo)
+        return
+    args.output.mkdir(parents=True, exist_ok=True)
     details = run_v00_details(h0dn_dir, args.cache)
     b_labels, res_p, c_p, params_p, invsol_p, ihub, iabs, null_catalog = build_rational_projection(details)
 

@@ -1,8 +1,7 @@
-# TODO(plumb-native): replace this external NumPy/SciPy projection with a native `fit ... projected by ... emit` -> `pin` reduction in `std/` once cross-release R22/Pantheon+ work resumes (see plumb-notes/TODO.md P1, E1).
 """Reproduce the R22 two-coordinate GLS summary (NumPy, SciPy, Astropy).
 
 Inputs: arXiv:2112.04510 Eq. 6, 2021-11-22 y, L and C. Downstream
-Plumb checks the pinned summaries. This numerical reduction is external.
+Plumb can replay the native fit and verify the published summary with --plumb.
 """
 
 import argparse
@@ -15,14 +14,18 @@ from astropy.io import fits
 from scipy.linalg import cholesky, solve_triangular
 
 from fetch_upstream import FILES, fetch
+from native_reduction import add_replay_options, replay_reduction
+
+
+def r22_sources():
+    return (entry for entry in FILES if entry[1].endswith(".fits"))
 
 
 def projection(directory):
     inputs = []
-    for host, path, digest in FILES:
-        if path.endswith(".fits"):
-            fetch(directory, host, path, digest)
-            inputs.append(fits.getdata(directory / Path(path).name).astype(float))
+    for host, path, digest in r22_sources():
+        fetch(directory, host, path, digest)
+        inputs.append(fits.getdata(directory / Path(path).name).astype(float))
     y, design, cov = inputs
     assert (y.shape, design.shape, cov.shape) == ((3492,), (47, 3492), (3492, 3492))
     np.testing.assert_array_equal(cov, cov.T)
@@ -57,9 +60,17 @@ def write_json(directory, filename, body):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", nargs="?", type=Path)
+    add_replay_options(parser)
     args = parser.parse_args()
+    if not args.plumb and args.output is None:
+        parser.error("output is required for the numerical projection")
     args.inputs.mkdir(parents=True, exist_ok=True)
+    if args.plumb:
+        for host, path, digest in r22_sources():
+            fetch(args.inputs, host, path, digest)
+        replay_reduction("shoes_r22", args.inputs, args.plumb, args.plumb_repo, verify_cache=False)
+        return
     args.output.mkdir(parents=True, exist_ok=True)
     mean, cov = projection(args.inputs)
     for index, tag in enumerate(("mb", "flow")):
