@@ -2,16 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4"
+      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
+      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
     ],
-    "attempt_id": "attempt-1f6b21e56f87c1a2daf05826a9de01a19777b73881030619565b211fbf473590",
-    "timestamp_utc": "unix:1796356822",
+    "attempt_id": "attempt-f6e0f72b3eca327f2b7cf14a88dd85b8bd09dd790d826b635fea669c429f562d",
+    "timestamp_utc": "unix:1796406326",
     "plumb_version": "0.0.1",
     "target": "analyses/sign_switching_vacuum/candidate.plumb",
-    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
-    "inputs_sha256": "ae1cf14217ed318bf749aff66141da19596a91b7b34f4726fae99a4e18c3b09b",
-    "ir_sha256": "feb3613a79df47f9e3af69bf5e7aa628b11f39a1cdbe8282f89d2cb3f80d19e9",
-    "body_sha256": "dadbcb7059d1a3a5f7a08a3292ebd685caaefec7970c26711c54e9909bd8d2a6",
+    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
+    "inputs_sha256": "0f4ab50f03a517da0de1986ad23fd9b777ab8880d06afa2f1c48eb0e94493130",
+    "ir_sha256": "a022f3f79587febdd50ccd62ad145075538d94bd0052495aafac9c7a43735dae",
+    "body_sha256": "4122fe13e82252c318ca9a6f8c41cf469ab4e2478596a1d3ed058dcd8f55c1f2",
     "execution": {
       "state": "completed"
     }
@@ -25,10 +26,10 @@
       "next_action": "escalate_tier",
       "complexity": {
         "free_parameters": 7,
-        "numeric_literals": 97,
-        "candidate_assumptions": 9,
+        "numeric_literals": 98,
+        "candidate_assumptions": 11,
         "dropped_assumptions": 15,
-        "price": 119
+        "price": 120
       },
       "exceeded_limits": [
         "limit price <= 12",
@@ -44,15 +45,14 @@
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "feb3613a79df47f9e3af69bf5e7aa628b11f39a1cdbe8282f89d2cb3f80d19e9",
+    "ir_sha256": "a022f3f79587febdd50ccd62ad145075538d94bd0052495aafac9c7a43735dae",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
       "uncovered": 6,
       "counts": {
         "blocked": 6,
-        "compared": 2,
-        "unassessed": 1
+        "compared": 3
       },
       "first_blocked": "std.cosmology.expansion::bao"
     },
@@ -67,7 +67,9 @@
               "origins": [
                 "std.cosmology.age.valcin_clusters"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.cluster_ngc6397"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -722,22 +724,35 @@
               "origins": [
                 "std.cosmology.age.valcin_clusters"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.cluster_ngc6397"
+              ],
               "releases": {},
               "objects": {}
             }
           }
         ],
         "execution": {
-          "state": "failed",
-          "error": "prediction `sign_switching_vacuum.age.globular_cluster`: operation outside its domain in this evaluation"
+          "state": "completed"
         },
         "premise_admissibility": {
           "status": "unchecked"
         },
         "disposition": {
-          "disposition": "unassessed",
-          "reason": "no_applicable_checker"
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "pantheon_cepheid_calibration(calibration.pantheon_cepheid_distances,calibration.sn_standardization);stellar_age(calibration.cluster_clock)",
+              "observation_sha256": "4080c9fbcdd2ec927fc3d936ff706f72a40ae5a2ba74bd86716eaa30a20093be;inline:valcin_2026_gc_age",
+              "prediction_sha256": "bridge:sign_switching_vacuum.sn.m_b_pantheon_plus,sign_switching_vacuum.age.globular_cluster",
+              "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974",
+              "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df;",
+              "value": "[98093325212003214305/18446744073709551616, 49046662606001607153/9223372036854775808]",
+              "unit": "1"
+            }
+          }
         },
         "assumptions": {
           "assumptions": {
@@ -946,7 +961,26 @@
           "at.zt.hi": "10",
           "at.zt.lo": "1",
           "at.zt.unit": "Dimensionless",
-          "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::age"
+          "chi2.hi": "49046662606001607153/9223372036854775808",
+          "chi2.lo": "98093325212003214305/18446744073709551616",
+          "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::age",
+          "pantheon_plus_calibrator_mb.chi2.hi": "2689030503159825/151115727451828646838272",
+          "valcin_2026_gc_age.chi2.hi": "803580517447699828434067/151115727451828646838272",
+          "witness.M_B": "-1733785023114437697/90071992547409920",
+          "witness.M_B.unit": "mag",
+          "witness.b": "121594180246824917/4503599627370496000",
+          "witness.b.unit": "Dimensionless",
+          "witness.cdm": "178412979462150603/1801439850948198400",
+          "witness.cdm.unit": "Dimensionless",
+          "witness.delay": "4614247868409703867/23058430092136939520",
+          "witness.delay.unit": "Gyr",
+          "witness.little_h": "36028195080528273/45035996273704960",
+          "witness.little_h.unit": "Dimensionless",
+          "witness.mass_coordinate": "6163849581512095/9223372036854775808",
+          "witness.mass_coordinate.unit": "eV",
+          "witness.systematic_fraction.std.cosmology.age::valcin_stellar_scale": "0",
+          "witness.zt": "9012616700662247/9007199254740992",
+          "witness.zt.unit": "Dimensionless"
         }
       },
       "std.cosmology.expansion::helium": {

@@ -1,17 +1,18 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-c148517aef35475f22eab9a4771cf52e62ea99280bc286134d512837cc1ef9fe`
+- Attempt: `attempt-e3e2068a5a6f7f4c5bebddf2e4320f2308c3d94100124599be14d5b8f7ea4ca8`
 - Target: `analyses/local_void_kbc/candidate.plumb`
-- IR SHA-256: `8521cda4c29750ba8fbb7765dbb970f35b772a091636a0ce4866c3188b67d084`
-- Inputs SHA-256: `7549dfd57911b4925faf349c9bc10ab18ea14e94eeca0b5474b3ca8f7fe78401`
-- Body SHA-256: `36bacbdddb63fd1ba69f23b67b0706a4642f7eb5e4147e8b62f3976c468c8c7f`
+- IR SHA-256: `4e6a81ba0be295ad107623d15bdf7bc592d99e57cb8f74e023c36a6eb856d235`
+- Inputs SHA-256: `e3101537d6f6031d2600bbd4e3c87e3a80aa549a506a9be1f1e5b23f92d507c0`
+- Body SHA-256: `f0fe514fb8162fd4e23496af01d1ce040893b248a2b3c18c125fe4ca9da3fb50`
 
 ## Audit Summary
 
 - Status: `uncovered`
-- Next Action: `provide_bridge`
+- Next Action: `escalate_tier`
 - Complexity: free_parameters=3, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=1, price=9
 - Unused Parameters: external, radius, strength
+- Unsatisfied Conditioning: calibration.n4258_only
 
 ## Coverage
 
@@ -22,4 +23,4 @@
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `local_void_kbc` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=7, ontology=1]
+  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  [assumptions=7, ontology=1]

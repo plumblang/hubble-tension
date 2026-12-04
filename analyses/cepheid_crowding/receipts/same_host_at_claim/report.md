@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-695900b13efe97fc1177be7daffa4427302e93b977db6b4b6b44d522804cdf28`
+- Attempt: `attempt-a705808d263415dae3b74f2d07b61adeeceae0f9f6fd0335c4358b9dc5e99a4e`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `c616281135f491f5161b7a7c81af049559949df0f6a1b452e2c25306f6c5d1b5`
-- Inputs SHA-256: `acac57471dba7550121e72d295d81867122d2084dce3560658122e132ff2f07c`
-- Body SHA-256: `faba454e28a12d84457e326043f5913785f3248e471e5953f896ea783ea327bb`
+- IR SHA-256: `48157973e6e26ac16e4612cdc8ea2b76b105fc5716812727118798baad43bdb0`
+- Inputs SHA-256: `0e3b047a7c1f687f8810ee16000ca9a90d40b8ef8a5630248ecb389659a5a192`
+- Body SHA-256: `7b159522d9257cd4b064ff3ffba78d8e8fcdc2b789488acc1387d1fa7fb24445`
 
 ## Audit Summary
 
 - Status: `uncovered`
-- Next Action: `provide_bridge`
-- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=0, price=5
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=5, price=5
+- Unsatisfied Conditioning: calibration.n4258_only
 - Fixed Parameters: `fraction = 1`
 
 ## Coverage
@@ -22,4 +23,4 @@
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `cepheid_crowding` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=7, ontology=0]
+  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  [assumptions=7, ontology=0]

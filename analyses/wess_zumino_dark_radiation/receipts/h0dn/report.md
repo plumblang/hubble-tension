@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-c736c410c0445b0afbc90b4b3a804f2ac6f49819f10a1988c670fcb35f995fae`
+- Attempt: `attempt-17284a710b5b682ecd8a7f2c394ebfcc11faf52abc978ad42d4a7418422b8fbc`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
-- IR SHA-256: `3bfa2f8b77c971cc06a3e0edbb587b2586e6cacb4b3b39543b4438d2227d9d2f`
-- Inputs SHA-256: `0353961c7bd6931cf22748b2e6a487e238a603215112aaf3f6a54b194c3281bd`
-- Body SHA-256: `fb59334cd8c73b3d773ccf04318ed46e05353576590818bfb00ef6d6eb7f16d8`
+- IR SHA-256: `28165b85e8ee381124b0012b211e67d0a96361d06e98f0d2cd003dc1abf5bf0e`
+- Inputs SHA-256: `8c5b211181a19b5c5e4d3997654d370287dd0114246ce5b0959fc894645ca3f0`
+- Body SHA-256: `b618afcf3ca24acbf620e52e1fa4bec854e3040f24fb7c209270a7da3aa6575f`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=23, dropped_assumptions=10, candidate_assumptions=7, price=35
+- Complexity: free_parameters=3, numeric_literals=23, dropped_assumptions=10, candidate_assumptions=15, price=36
 - Also: `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.h0dn_flow_cosmography, regime.template_near_fiducial

@@ -176,6 +176,7 @@ IDENTITIES = {
     "benchmark.hebcd_sbs0940_544_2": {"aver"},
     "std.cosmology.chronometers.cc15_sample": {"moresco"},
     "std.cosmology.age.valcin_clusters": {"valcin"},
+    "benchmark.cluster_ngc6397": {"valcin"},
     "std.cosmology.lss.growth.desi_growth_sample": {"desi"},
     "benchmark.des_y3_shear_correlations": {"des_y3_shear"},
     "benchmark.des_y6_gold_galaxy_catalog": {"des_y6_gold"},

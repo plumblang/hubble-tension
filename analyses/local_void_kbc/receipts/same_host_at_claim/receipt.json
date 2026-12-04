@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-a3876a95c5ea5fd26d89836df5e08a743413f90c8d1a4c2d6bd64130578cd226",
-    "timestamp_utc": "unix:1796355559",
+    "attempt_id": "attempt-954505d7672f7e5aa147fa70f1fc16b59fa0a188c73c665b08dedc86f9ec420c",
+    "timestamp_utc": "unix:1796406235",
     "plumb_version": "0.0.1",
     "target": "analyses/local_void_kbc/candidate.plumb",
-    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
-    "inputs_sha256": "2b1c5b6236434f880e8aa42d427ed23f71818fe067f57e21ee1b009fe476ae6c",
-    "ir_sha256": "3042f41a50e54e207a1cfb09a783f7306dd303e0d886b15f45ef6673ff11dd78",
-    "body_sha256": "a58f3a2dc577efcd0c9daac9d9c1fdc02864bff80c64014b21bc597d0a122df4",
+    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
+    "inputs_sha256": "45904a98908eb480f834e0434add452cba677239122abf519877f19f8c39331a",
+    "ir_sha256": "9349f8733e31dd71924086e61da8b5e9fc83c09b444fd955c2367a446dc7dde2",
+    "body_sha256": "2364b4b5e0d264a162801b46e603ac3ce5167c4771a26e7135e2a63c72d994b4",
     "execution": {
       "state": "completed"
     }
@@ -16,7 +16,7 @@
   "body": {
     "audit_summary": {
       "status": "uncovered",
-      "next_action": "provide_bridge",
+      "next_action": "escalate_tier",
       "complexity": {
         "free_parameters": 3,
         "numeric_literals": 6,
@@ -29,6 +29,9 @@
         "radius",
         "strength"
       ],
+      "unsatisfied_conditioning": [
+        "calibration.n4258_only"
+      ],
       "fixed_parameters": {
         "external": "0.055",
         "radius": "228.2 Mpc",
@@ -36,7 +39,7 @@
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "3042f41a50e54e207a1cfb09a783f7306dd303e0d886b15f45ef6673ff11dd78",
+    "ir_sha256": "9349f8733e31dd71924086e61da8b5e9fc83c09b444fd955c2367a446dc7dde2",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
@@ -72,8 +75,9 @@
         },
         "disposition": {
           "disposition": "blocked",
-          "reason": "missing_bridge",
-          "detail": "no prediction maps theory `local_void_kbc` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it"
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.n4258_only",
+          "detail": "`cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant"
         },
         "assumptions": {
           "assumptions": {
@@ -145,7 +149,10 @@
           "cchp_r24_ceph_minus_trgb.shared.n4258_trgb_tip",
           "cchp_r24_ceph_minus_trgb.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.cchp_r24_ceph_minus_trgb": "calibration.n4258_only,regime.paired_stellar_reduction"
+        }
       }
     }
   }

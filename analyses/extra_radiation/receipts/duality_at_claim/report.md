@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-a025743b4e1d835ac5d1003d4ca34bedf1efc1f4a113ffb23d86600e00400566`
+- Attempt: `attempt-ff05aa6798937ed7bf78fc15c0c738ae1b10f0f908db66901d962c19425e59a7`
 - Target: `analyses/extra_radiation/candidate.plumb`
-- IR SHA-256: `dbf1e32f4a1cfbf19c1354a20d6ece0ef5a7f7bfc8b936ce6eb266122d65e1c7`
-- Inputs SHA-256: `d230b483ddc8ac43ba5ec2e7779ad53da408af7c9944ecde0a59cc350bc42ee4`
-- Body SHA-256: `2ba7ddb6950a364b8d6035efa623fea01ad2a5704dc1475284d6ab107763f9ed`
+- IR SHA-256: `1652aa5a5cbe718dfaad2210c522aa6b776f988b81ff2e6c252085c35d390de7`
+- Inputs SHA-256: `16d3e760c3f2d2dd53efc08b55e295cbe8d92b72b1fd5a3802441843b4d41e54`
+- Body SHA-256: `e0a7a990485c49deae2c3a3afa7c1040e73c43e3af8df1190bf6ca37ccb130a0`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=5, dropped_assumptions=0, candidate_assumptions=1, price=7
+- Complexity: free_parameters=4, numeric_literals=6, dropped_assumptions=2, candidate_assumptions=13, price=12
 - Unsatisfied Conditioning: ontology.cold_dark_matter
 - Fixed Parameters: `b = 0.02235638308`, `cdm = 0.1146573917`, `little_h = 0.6686827166`, `neff = 2.833508707`
 

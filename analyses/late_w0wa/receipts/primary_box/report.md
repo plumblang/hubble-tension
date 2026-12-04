@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-7f96412f8a40addc1cedf1d6cb688d99d68d996d9c71e0095170a7350ce0a56e`
+- Attempt: `attempt-eae26e0583321a52d6ab87f1284dee600e750b1ddcec0fc46592e70cc699ed36`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `cbe4b46c7bfbc0e85120097bdd10632ed5d16fc9e7ced1b009883c92f55c5713`
-- Inputs SHA-256: `d1a3c3d4d8166ce2892fd7d81dc58ddd42dc48ffa8c77ca0c84b298c895ae038`
-- Body SHA-256: `88ab81372a118adac146771a235a1c880e873f2dc86918e6bd72b6ec3284f3e9`
+- IR SHA-256: `4cd36f5c56c0af0b3cc8994e9c2387c4a6e16031e0e558b72ae850dbafe6dc0f`
+- Inputs SHA-256: `8dedc3f934974648276c27e033c6e9aff7115b6e297c695fd863d071631df8a1`
+- Body SHA-256: `de3dcc7aa71cbf9642fadd6003bc41f7a2b96e6dcd797a8ca76cc7055a7f534c`
 
 ## Audit Summary
 
@@ -21,8 +21,7 @@
 | --- | ---: |
 | total_obligations | 9 |
 | `blocked` | 4 |
-| `compared` | 3 |
-| `unassessed` | 2 |
+| `compared` | 5 |
 
 ## Findings
 
@@ -31,7 +30,7 @@
   - std.cosmology.expansion::clocks  COMPARED(chi2.hi=5167318989486211117916995339363176515483291/348449143727040986586495598010130648530944 dimensionless (~14.829478))  [assumptions=13, ontology=2]
   - std.cosmology.expansion::deuterium BLOCKED(MissingBridge): no prediction maps theory `late_w0wa_prior` onto role `bbn.deuterium_ratio`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=2]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=12, ontology=3]
-  - std.cosmology.expansion::global_joint UNASSESSED(NoApplicableChecker)  [assumptions=38, ontology=2]
+  - std.cosmology.expansion::global_joint COMPARED(chi2=[132720231985831079783/2305843009213693952, 1061761855886648638267/18446744073709551616] (~[57.558226, 57.558226]))  [assumptions=46, ontology=2]
   - std.cosmology.expansion::helium  BLOCKED(MissingBridge): no prediction maps theory `late_w0wa_prior` onto role `bbn.helium_mass_fraction`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=2]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=13, ontology=2]
-  - std.cosmology.expansion::sn_shape UNASSESSED(NoApplicableChecker)  [assumptions=13, ontology=2]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[283188124960461/8796093022208, 4531009999368407/140737488355328] (~[32.194762, 32.194762]))  [assumptions=13, ontology=2]

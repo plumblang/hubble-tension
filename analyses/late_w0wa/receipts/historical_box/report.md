@@ -1,17 +1,17 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-850a25c56d0ee8753b9a636b25bd88de04d575f066e6a183d0f5b5df5ec481ae`
+- Attempt: `attempt-5b8e8d6c4f8fea11b550c93e3842973934ffcad9674abde15a732917b218c52d`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `1989b2659fbbdf5fe9cccaabd6626319fc5537926fe3bdc40e9acd1ed287b06b`
-- Inputs SHA-256: `068d8999c9ad7dae80a76a9e9a688918bf6428f0285728fe2e172525bad5bd32`
-- Body SHA-256: `2251c6727ae316b3cfbdb7930af63d7197774bc188bb0e4000036b4388ec83e2`
+- IR SHA-256: `f5ff13964ef3895faee6cddc972b8843cf06ec672fa16b48610db83ea8e44b56`
+- Inputs SHA-256: `248891dda34a40f063d470cb6009b5e74d7d731e24c8ce348427c6cb7bb6810e`
+- Body SHA-256: `e2ee229fda7cc826d8c2d060ea2e7ba3d17bc68f25e4df6510c1d9687a344a15`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `provide_bridge`
-- Complexity: free_parameters=7, numeric_literals=8, dropped_assumptions=11, candidate_assumptions=13, price=26
-- Also: `vacuous`, `unresolved`
+- Complexity: free_parameters=7, numeric_literals=8, dropped_assumptions=11, candidate_assumptions=15, price=26
+- Also: `vacuous`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
 
@@ -21,8 +21,7 @@
 | --- | ---: |
 | total_obligations | 9 |
 | `blocked` | 4 |
-| `compared` | 4 |
-| `unresolved` | 1 |
+| `compared` | 5 |
 
 ## Findings
 
@@ -31,7 +30,7 @@
   - std.cosmology.expansion::clocks  COMPARED(chi2.hi=1190423129194977211402113342956793275241211/174224571863520493293247799005065324265472 dimensionless (~6.832694))  [assumptions=12, ontology=2]
   - std.cosmology.expansion::deuterium BLOCKED(MissingBridge): no prediction maps theory `late_w0wa` onto role `bbn.deuterium_ratio`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=2]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=13, ontology=3]
-  - std.cosmology.expansion::global_joint UNRESOLVED(BoundTooLoose): consistency search reached max_validated_boxes (progress 64, limit 64)  [assumptions=42, ontology=2]
+  - std.cosmology.expansion::global_joint COMPARED(chi2=[850008449518938662389/18446744073709551616, 106251056189867332799/2305843009213693952] (~[46.07905, 46.07905]))  [assumptions=42, ontology=2]
   - std.cosmology.expansion::helium  BLOCKED(MissingBridge): no prediction maps theory `late_w0wa` onto role `bbn.helium_mass_fraction`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=2]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=13, ontology=2]
   - std.cosmology.expansion::sn_shape COMPARED(chi2=[1011098850735789/35184372088832, 4044395402944043/140737488355328] (~[28.737158, 28.737158]))  [assumptions=12, ontology=2]

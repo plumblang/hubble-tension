@@ -5,14 +5,14 @@
       "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
       "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
     ],
-    "attempt_id": "attempt-203eb753d956fd3fab04b1c0834d35f0fe2f83d757da0a04822354665cca8262",
-    "timestamp_utc": "unix:1796355600",
+    "attempt_id": "attempt-548dfebad6a7d2a42bb8bfb1170603a03f58f824687ec43d02b149c6bcaa8c71",
+    "timestamp_utc": "unix:1796406243",
     "plumb_version": "0.0.1",
     "target": "analyses/pmf_baryon_clumping/candidate.plumb",
-    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
-    "inputs_sha256": "d577551d36f5cd770560354a9b92fff2ad6a478b3062d1d887b5dee61a6e280e",
-    "ir_sha256": "fbed00688d567a7191eeca6ab2f25f62091970a6955504985628d4ea0874abf5",
-    "body_sha256": "10d85756c000c9722b9cc4de6f4bed8ffe7cedf026c59217b98788d1bbef32f2",
+    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
+    "inputs_sha256": "0c8f49c9c970fb60127c9bc30f147a96daf839f649720052dbdaf85fb438a8eb",
+    "ir_sha256": "086ccfc3d0febdffa85b8ca148bf66bfafd604caf04d72aceb20ccf4b2dedeb4",
+    "body_sha256": "3bec43b48f181bb971b6b603272a15fad59854a5f2ca89fb351dce5791af6239",
     "execution": {
       "state": "completed"
     }
@@ -27,10 +27,10 @@
       "next_action": "retire",
       "complexity": {
         "free_parameters": 1,
-        "numeric_literals": 31,
-        "candidate_assumptions": 6,
+        "numeric_literals": 32,
+        "candidate_assumptions": 8,
         "dropped_assumptions": 10,
-        "price": 42
+        "price": 43
       },
       "exceeded_limits": [
         "limit price <= 12"
@@ -47,7 +47,7 @@
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "fbed00688d567a7191eeca6ab2f25f62091970a6955504985628d4ea0874abf5",
+    "ir_sha256": "086ccfc3d0febdffa85b8ca148bf66bfafd604caf04d72aceb20ccf4b2dedeb4",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -70,7 +70,9 @@
               "origins": [
                 "std.cosmology.age.valcin_clusters"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.cluster_ngc6397"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -850,7 +852,9 @@
               "origins": [
                 "std.cosmology.age.valcin_clusters"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.cluster_ngc6397"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -868,7 +872,7 @@
             "outcome": "conflict",
             "kind": "certified_enclosure",
             "method": "statistical_comparison",
-            "witness": "the affine budget projections in [pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn] force pantheon_plus_disjoint_sn above its budget"
+            "witness": "core [pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn]: pantheon_plus_disjoint_sn exceeds its budget over the remaining parameter domain"
           }
         },
         "assumptions": {
@@ -1288,9 +1292,62 @@
           "conditional.chi2.lo": "40999443175895491520691185249547781101681489785396653394719299293192702757511543235479907613398960423/586306084125044911023477666039895663953624998187371188605752655182388517447083991372922880000000000",
           "conditional.observed": "pantheon_plus_disjoint_sn",
           "conflict_core": "pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn",
-          "conflict_core.minimal": "unproved",
-          "conflict_cores.complete": "false",
+          "conflict_core.assumptions": "calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,calibration.pantheon_cepheid_distances,calibration.pantheon_disjoint,calibration.shoes_2022_baseline,calibration.sn_standardization,ontology.cand.batchelor_pmf,regime.gl8_quadrature,stat.anchor_systematic_gaussian,stat.gaussian_compressed,stat.gaussian_geometric,stat.pantheon_calibrator_shape,std.cosmology.expansion::global_joint::box.M_B,std.cosmology.expansion::global_joint::box.bc,std.cosmology.expansion::global_joint::box.little_h",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "2",
+          "conflict_cores": "pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn",
+          "conflict_cores.complete": "true",
           "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::deuterium,std.cosmology.expansion::helium,std.cosmology.expansion::clocks,std.cosmology.expansion::age"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "calibration.lmc_deb_sb"
+            ],
+            [
+              "calibration.ngc4258_maser_disk"
+            ],
+            [
+              "calibration.pantheon_cepheid_distances"
+            ],
+            [
+              "calibration.pantheon_disjoint"
+            ],
+            [
+              "calibration.shoes_2022_baseline"
+            ],
+            [
+              "calibration.sn_standardization"
+            ],
+            [
+              "ontology.cand.batchelor_pmf"
+            ],
+            [
+              "regime.gl8_quadrature"
+            ],
+            [
+              "stat.anchor_systematic_gaussian"
+            ],
+            [
+              "stat.gaussian_compressed"
+            ],
+            [
+              "stat.gaussian_geometric"
+            ],
+            [
+              "stat.pantheon_calibrator_shape"
+            ],
+            [
+              "std.cosmology.expansion::global_joint::box.M_B"
+            ],
+            [
+              "std.cosmology.expansion::global_joint::box.bc"
+            ],
+            [
+              "std.cosmology.expansion::global_joint::box.little_h"
+            ]
+          ],
+          "complete": true
         }
       },
       "std.cosmology.expansion::helium": {

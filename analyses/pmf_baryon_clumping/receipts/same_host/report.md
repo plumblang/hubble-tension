@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-75020bfc70dcbe2cd63dfdb1f55c9515a07ee7f7f6379eddb59556d1b7778fc2`
+- Attempt: `attempt-092b0e5ca8179ffcd9a7f7fe7fce485b54a3245110a3d5cd08aaacc1ee1cd1e5`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
-- IR SHA-256: `629aa0a600ba74af3d325d5685397e7376a85ab89718169227062ff12ed66c28`
-- Inputs SHA-256: `2d86553253508b40d8b147aafb217c3260aa0dc073aa464f02a05b97d1050982`
-- Body SHA-256: `47ba078ce5519df961ff8adcc65032558db6e7853890a6ebd89174a019e14796`
+- IR SHA-256: `0d4b994b1c522c403e5548da282166bb5880eac8c03ad4910862263c525d3bf6`
+- Inputs SHA-256: `6a6be4629c7bdce76457c83b4baac616556978a66c7d664d68057243a0daab04`
+- Body SHA-256: `78b78c5df25740fd2e30fd5b9036588beb807741ade9397766d09e86c6d9ff3e`
 
 ## Audit Summary
 
 - Status: `vacuous`
 - Next Action: `reduce_freedom`
-- Complexity: free_parameters=1, numeric_literals=31, dropped_assumptions=0, candidate_assumptions=1, price=32
+- Complexity: free_parameters=1, numeric_literals=32, dropped_assumptions=0, candidate_assumptions=8, price=33
 - Limits Exceeded: limit price <= 12
 
 ## Coverage

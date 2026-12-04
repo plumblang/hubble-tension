@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-7e41c6826091ddcc9e5c5101d291541535beae7ea0adcf493c017a5ec56fa5b1`
+- Attempt: `attempt-c1340eea4a46cef28f8ff2ef8ff439f5d8ea0a6bd0fe774ef9a45a4e3fc8e24a`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `b4a77f8bfc0bfd8e1424465bf49878ee2228cf88f9e24514db2d2715993a4885`
-- Inputs SHA-256: `b4ec6c96a6cf74799ddeda8856f03b6cb3c9854ac52d8e507cacb7908b1c0380`
-- Body SHA-256: `fbcfdc3aee6ec76b7603a5ff63d0de0a7399f5525051afb17df1cfaec1192261`
+- IR SHA-256: `05fa92ccc45d4411510263fad381bbb98e26e31aa01818258f840835b016a807`
+- Inputs SHA-256: `361906d3c169940f3bf934b885f21fe8afca772cbfce89b340b84fb86ea08577`
+- Body SHA-256: `ede652256fae1ecf22e353aa814e2e981d0947804b1d1844751ea6516bdd5d0e`
 
 ## Audit Summary
 
 - Status: `vacuous`
 - Next Action: `reduce_freedom`
-- Complexity: free_parameters=2, numeric_literals=15, dropped_assumptions=0, candidate_assumptions=1, price=17
+- Complexity: free_parameters=3, numeric_literals=15, dropped_assumptions=0, candidate_assumptions=13, price=18
 - Limits Exceeded: limit price <= 12
 - Fixed Parameters: `b = 0.02296635`, `bc = 0.15353455`, `f_nede = 0.1296225`, `little_h = 0.7146053`, `log_mass = 2.574423`
 

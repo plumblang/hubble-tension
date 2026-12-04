@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-69edd80c11173def71b125e9fd31898564e430636d9d035d5dfeef0814f15b1f",
-    "timestamp_utc": "unix:1796355551",
+    "attempt_id": "attempt-4df44143a4e4150271ae3937c2a7013c6c4d575972544a0db41a6d861fcc29ad",
+    "timestamp_utc": "unix:1796406231",
     "plumb_version": "0.0.1",
     "target": "analyses/late_w0wa/candidate.plumb",
-    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
-    "inputs_sha256": "0e0e9e59c3935c753a3c6641a87bfe69ea52abcfd867f78aa65e6ccbb93c386b",
-    "ir_sha256": "63d3843c713e5960d83696116060ba581dbd46c7f35d46d2ea76d05aca28393c",
-    "body_sha256": "f2de6f688336520fbb62032d6ca752471f9aaf3baf20e53bb6a58ca173f8d8f9",
+    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
+    "inputs_sha256": "b429770ab6e7e88b03af16d2b28428ac4946e1f4801be76153969f1ce8a598a5",
+    "ir_sha256": "8679b7ae6d62fe791e9050251c8aabe9d9a3c68cc946a2b6c6429ffbe92bba15",
+    "body_sha256": "3fe22b155a2fe76d9555cae58fe195894b0b31c249d42569b9d2a35fcfafa2ee",
     "execution": {
       "state": "completed"
     }
@@ -23,9 +23,9 @@
       "complexity": {
         "free_parameters": 7,
         "numeric_literals": 10,
-        "candidate_assumptions": 9,
-        "dropped_assumptions": 10,
-        "price": 27
+        "candidate_assumptions": 12,
+        "dropped_assumptions": 13,
+        "price": 30
       },
       "exceeded_limits": [
         "limit price <= 12",
@@ -36,12 +36,12 @@
       ],
       "unsatisfied_conditioning": [
         "regime.early_cmb_compression",
-        "regime.h0dn_flow_cosmography",
-        "regime.template_near_fiducial"
+        "regime.template_near_fiducial",
+        "stat.h0dn_gls"
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "63d3843c713e5960d83696116060ba581dbd46c7f35d46d2ea76d05aca28393c",
+    "ir_sha256": "8679b7ae6d62fe791e9050251c8aabe9d9a3c68cc946a2b6c6429ffbe92bba15",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
@@ -356,8 +356,8 @@
         "disposition": {
           "disposition": "blocked",
           "reason": "incompatible_conditioning",
-          "blocked_by": "regime.h0dn_flow_cosmography",
-          "detail": "`h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant"
+          "blocked_by": "stat.h0dn_gls",
+          "detail": "`h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant"
         },
         "assumptions": {
           "assumptions": {
@@ -437,13 +437,13 @@
               "id": "stat.h0dn_gls",
               "kind": "statistical_model",
               "statement": "Distance network covariance weighted magnitude fit",
-              "introduced_by": "candidate late_w0wa.h0dn.five_log10_h0"
+              "introduced_by": "h0dn_v00_h0_mb"
             },
             "stat.h0dn_range_projection": {
               "id": "stat.h0dn_range_projection",
               "kind": "statistical_model",
               "statement": "Project 255 rows onto 183 coordinates using the integer basis orthogonal to 72 host-anchor rectangles. This treats the rounded covariance as numerically rank 183 and discards the rectangle contrasts.",
-              "introduced_by": "candidate late_w0wa.h0dn.five_log10_h0"
+              "introduced_by": "h0dn_v00_h0_mb"
             },
             "stat.n4258_anchor_photometry_gaussian": {
               "id": "stat.n4258_anchor_photometry_gaussian",
@@ -477,7 +477,7 @@
           "at.little_h.hi": "1",
           "at.little_h.lo": "1/5",
           "at.little_h.unit": "Dimensionless",
-          "conditioning.missing.h0dn_v00_h0_mb": "regime.h0dn_flow_cosmography"
+          "conditioning.missing.h0dn_v00_h0_mb": "regime.h0dn_flow_cosmography,stat.h0dn_gls,stat.h0dn_range_projection"
         }
       }
     }

@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-0dac6e30b881dfaa1555fe067369d87515552b03a143cf20806c926d3ed2a074`
+- Attempt: `attempt-412f77512f8eea4a312bff324054b41c04abd5efcc3be0f985aaf9b49dad5200`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `42de8900e87bc079f0dd3ff942f6527a0aa3e77920e0a29dc822a934b1f0974d`
-- Inputs SHA-256: `c3cafef57badedd370ec2a76b0432c841bc94a2300da066694f9d301340b8f94`
-- Body SHA-256: `be2e0f8687da4c73debf82e577dcde9162e3b24c8ede826c0622723e0d2482a1`
+- IR SHA-256: `0186312f82c8224b125cb8ba2a85423c081743571092a1bae7334bd08db48531`
+- Inputs SHA-256: `beea8a14f4353752b11a8cbb6f78e575b3f51d76f061c1743d2ee29960de5b95`
+- Body SHA-256: `4b42b00fe90ad97255dd80dd8eb144476a4d6118eaa6d3a45329a2c34b93e3ca`
 
 ## Audit Summary
 
 - Status: `not_contradicted`
 - Next Action: `hold_for_promotion`
-- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=3, price=5
+- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=5, price=5
 
 ## Coverage
 

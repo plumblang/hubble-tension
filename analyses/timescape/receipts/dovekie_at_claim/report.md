@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-1dddecc364226d5053e58041ec575a892582ead00c729db9b1c6ebb9ecf3f24c`
+- Attempt: `attempt-291174de7918f18229a1e6d52e363db9c803023d08ba7b51b062ba493a84fa7b`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `b170c711b22b157bef252d47e48e19784eb3ba9338d4c2bf078babbc4ff56cbf`
-- Inputs SHA-256: `70fc2689a7fc1d253eb0e672b326fbf04d11857333cbf177fd9aef954ed58d26`
-- Body SHA-256: `ecfcdd833ed8e92fafa40eadda8b25d8a3eaca808f8e91ae873b0df6d36b34d2`
+- IR SHA-256: `5da32026eebbd87aaa0b59fd4e2c425a9487a254ece129bb389fe9fcea1cd4df`
+- Inputs SHA-256: `078c6e1eb8e387371683ecfd41316c9f91fc127563bfc63c5bd6b1e661180beb`
+- Body SHA-256: `912e736286f93e3fd07003a41683b0239b53061a5c47fe7735448bbc8f8332da`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
-- Complexity: free_parameters=3, numeric_literals=14, dropped_assumptions=9, candidate_assumptions=5, price=26
+- Complexity: free_parameters=3, numeric_literals=14, dropped_assumptions=10, candidate_assumptions=5, price=27
 - Also: `uncovered`, `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: ontology.cold_dark_matter, regime.r22_kinematic_q0j0

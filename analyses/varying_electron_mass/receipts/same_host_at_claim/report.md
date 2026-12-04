@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-b8e0c542769c61fdf3d4539017abfcb7e51962ad2aa9e1eecb0963c8170b4b92`
+- Attempt: `attempt-154a2f65eead266fd1c119a397947bb304cc62650d93a4182893ef1d34160fb8`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `efb205eaeb295ac88c2f800de0d3328810c8fa3e704acfd9ff27092c2a522128`
-- Inputs SHA-256: `f03843a6d122c16fc91c03ba37518b3f0fd5aeeb1ed968aafdfc4ac89154baec`
-- Body SHA-256: `60a47f054a48f83fb91d62db92f06c0e4fa22560bd8cffc589f8a3f83bce4d0a`
+- IR SHA-256: `52458ba6d1c225279a38d1effd39c7f25616f6515d7d7165bf248088899cef48`
+- Inputs SHA-256: `803367bd82b63e2c9cb0fa2b599742169bea508920ed44f37c373e1661189343`
+- Body SHA-256: `8c310c57c3d1d75f82e3ca8095952c2a3785037c580d16e3b9ee781ee7a13020`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
-- Next Action: `hold_for_promotion`
-- Complexity: free_parameters=2, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=1, price=12
+- Status: `vacuous`
+- Next Action: `reduce_freedom`
+- Complexity: free_parameters=3, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=13, price=13
+- Limits Exceeded: limit price <= 12
 - Fixed Parameters: `b = 0.02269756303`, `cdm = 0.1199036898`, `little_h = 0.6949951035`, `mass_ratio = 1.007901667`
 
 ## Coverage

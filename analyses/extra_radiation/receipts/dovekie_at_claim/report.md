@@ -1,18 +1,18 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-bde5f24da58bf8e741b6af988347813a75b2b8c12eb6d0cf868b6452b40d9892`
+- Attempt: `attempt-46bcf89a573e18ca49009050df868e8d08d18c2c306abb5f10ef7145c8902839`
 - Target: `analyses/extra_radiation/candidate.plumb`
-- IR SHA-256: `0c230ab1ae24da3a67b8d400f897bb012232190c71474d3749498acb9603a567`
-- Inputs SHA-256: `7ab352faa51c0519d5c73b5c591d6cae7cf064faf6a30873b3e6928637750757`
-- Body SHA-256: `cb3c07e9ef0436b5bb631f8fe5fa916f786d69cd21d3d92cddd4127d09b56cd6`
+- IR SHA-256: `30f4a80f8d1190eda7cdfe75c288b24f77a72cb83b07ad861b0ec6f434e3970e`
+- Inputs SHA-256: `8bbff7080fa7675cda0d406d4f432bae757ec09a3f611a5dd59eef42376e5d03`
+- Body SHA-256: `2db9089bc8c15b962c272559420cff49f9f61b2343e21f718992cc4e7f581806`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=3, numeric_literals=5, dropped_assumptions=6, candidate_assumptions=5, price=14
+- Complexity: free_parameters=5, numeric_literals=6, dropped_assumptions=7, candidate_assumptions=14, price=18
 - Also: `vacuous`
-- Limits Exceeded: limit price <= 12
+- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unsatisfied Conditioning: regime.r22_kinematic_q0j0, regime.template_near_fiducial
 - Fixed Parameters: `b = 0.02235638308`, `cdm = 0.1146573917`, `little_h = 0.6686827166`, `neff = 2.833508707`
 

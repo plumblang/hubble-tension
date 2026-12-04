@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-a07d7f2651b0238a85df243593c22339a18384eaf3babefbd86bb85c61f776a3`
+- Attempt: `attempt-a5412f2b457562222a33535c2ce1350eab93ee8faf2b38fc17f92e322b6f29e2`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
-- IR SHA-256: `8d553728975ec87177b4c40218c53ae98884d1129b446304c10df0a968225de9`
-- Inputs SHA-256: `b61f640ff2b415fb5c065b321bdbb998c5923809387a097deb57eef6683d038a`
-- Body SHA-256: `d60e72e68d08d0b92caf1ebe68379323d4cda9b26e48c82650351cf47fd33754`
+- IR SHA-256: `e9a7f2556ac1f92f590e893eeab6f322ee3cb09f7f1acb2614ea4d8931b3d3bd`
+- Inputs SHA-256: `1eb74887faa7d423fa5810ddaf216a0eb308b258e27fc56499348c758471e5e7`
+- Body SHA-256: `2cd9dbb8af6e4271680b8dca0a1194c472904c7975835ee376af9459672f59fb`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
-- Complexity: free_parameters=1, numeric_literals=31, dropped_assumptions=10, candidate_assumptions=7, price=42
+- Complexity: free_parameters=1, numeric_literals=32, dropped_assumptions=10, candidate_assumptions=9, price=43
 - Also: `uncovered`, `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
@@ -32,7 +32,40 @@
   - std.cosmology.expansion::clocks  COMPARED(chi2.hi=560347062961164647719015395556423901628315/87112285931760246646623899502532662132736 dimensionless (~6.432469))  [assumptions=11, ontology=1]
   - std.cosmology.expansion::deuterium COMPARED(chi2=68903681829848564266189090263049352586479673123539836609/9000000000000000000000000000000000000000000000000000000 dimensionless (~7.655965))  [assumptions=10, ontology=1]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=11, ontology=2]
-  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): the affine budget projections in [pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn] force pantheon_plus_disjoint_sn above its budget  [assumptions=65, ontology=1]
+  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn]: pantheon_plus_disjoint_sn exceeds its budget over the remaining parameter domain  [assumptions=65, ontology=1]
+
+Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
+
+- calibration.lmc_deb_sb
+
+- calibration.ngc4258_maser_disk
+
+- calibration.pantheon_cepheid_distances
+
+- calibration.pantheon_disjoint
+
+- calibration.shoes_2022_baseline
+
+- calibration.sn_standardization
+
+- ontology.cand.batchelor_pmf
+
+- regime.gl8_quadrature
+
+- stat.anchor_systematic_gaussian
+
+- stat.gaussian_compressed
+
+- stat.gaussian_geometric
+
+- stat.pantheon_calibrator_shape
+
+- std.cosmology.expansion::global_joint::box.M_B
+
+- std.cosmology.expansion::global_joint::box.bc
+
+- std.cosmology.expansion::global_joint::box.little_h
+
   - std.cosmology.expansion::helium  COMPARED(chi2.hi=11966347453778754598671398530263395935822595529769/41247458319202240562584464517090409441461377433600 dimensionless (~0.290111))  [assumptions=10, ontology=1]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=15, ontology=1]
   - std.cosmology.expansion::sn_shape COMPARED(chi2=[4903394846687443/140737488355328, 2451697423344185/70368744177664] (~[34.840716, 34.840716]))  [assumptions=10, ontology=1]

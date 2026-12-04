@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-bb08b00f11dce7550935d21516365a675e3d5493f10403fa7a7031f47ed4ff9c`
+- Attempt: `attempt-0610880dc7d57bb906d39fd203a3aaefd2a499be2944ebcc573f35c960ed905f`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
-- IR SHA-256: `c225df4fd5616ea5f222910b5bad1cf61babdbb15931e9264dc29a2c5160e055`
-- Inputs SHA-256: `f56d96bbea095b48793a9eb685022573e91ae9b21c40ae5623f8d243e72e811a`
-- Body SHA-256: `1248a8d81f24c204340bddf5f07c102c49630a7ff479bc8d29c42ea5216213e5`
+- IR SHA-256: `35a0ef3fe64b1be9722793033c6680cd0d9bab2e0b9b591deef6e0a1f7db67f4`
+- Inputs SHA-256: `5c3f276cf18a6c12d1f953c41782ceb41ad77118098bb06bfa7d9ec4d3163ef6`
+- Body SHA-256: `6be7b3e876851b2211c3ce7e5638bd85115cb246d39e5099d2f3955b83fd8c95`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=1, numeric_literals=31, dropped_assumptions=3, candidate_assumptions=1, price=35
+- Complexity: free_parameters=1, numeric_literals=32, dropped_assumptions=3, candidate_assumptions=8, price=36
 - Also: `vacuous`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index

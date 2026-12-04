@@ -1,17 +1,18 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-efc456ede713877a2a6c590e9437ffdd474a7a1f8671fb5c4f6b9e3001fd8f6e`
+- Attempt: `attempt-31af00bf7096031c73936e22d464b1c6037cadd54f430104507b4bbdd2b96446`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `f5cbc6e54dc094a0b355f0d572bda53ff8b7e8b4dda56cebfb01cf1054eea749`
-- Inputs SHA-256: `c018f86e921fddff561b8cd59757a190b9f5b660fb8e8f5e7b91c74fa5ba7199`
-- Body SHA-256: `dc328366bdda29276bbd71c0617313bc23b295d9ba949da479eb7bb114443424`
+- IR SHA-256: `e0668fe311376e3e00f2b1cfbf636d8ee4c089d804ee5d12bfd1580abc7b302f`
+- Inputs SHA-256: `4986a116982bb7c413602b4e66b77ef77093dcf4d67ca9179503d1a650d8e90b`
+- Body SHA-256: `8786cb9355b3d0a89bd0f8cd60890e1c289485acd08535dec8f5ad5ee35f6843`
 
 ## Audit Summary
 
 - Status: `uncovered`
-- Next Action: `provide_bridge`
-- Complexity: free_parameters=4, numeric_literals=2, dropped_assumptions=0, candidate_assumptions=2, price=6
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=4, numeric_literals=2, dropped_assumptions=0, candidate_assumptions=4, price=6
 - Unused Parameters: M_B, little_h, om, prior_g
+- Unsatisfied Conditioning: calibration.n4258_only
 - Fixed Parameters: `little_h = 0.6736`, `om = 0.3153`, `prior_g = 0.88`
 
 ## Coverage
@@ -23,4 +24,4 @@
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(MissingBridge): no prediction maps theory `late_g_transition` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it  [assumptions=11, ontology=1]
+  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  [assumptions=11, ontology=1]

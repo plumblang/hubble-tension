@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-902449cf78ddb6026e7ef1675b41c6dbc48633f53275749a89f558d888bf0275`
+- Attempt: `attempt-d5ff32e37573181031f655a8eb0ab56e16446c66a6d6dc1a4eb82717b6f052f4`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `d9969dcd2ec58f6de35b2e115453201b2e9f03618470102f21c6317207ce6f77`
-- Inputs SHA-256: `a120e12be378c410f65def9c12522e26b580ffcac359fc0c46af066c0489c2e4`
-- Body SHA-256: `c645e43fcc538fe40cdda752652354c5a4b207c4475e8ec7c9a3073b279c7a2a`
+- IR SHA-256: `cec6d9409160b990306d126c07e8e7559c1ad40ca2d06cf3c4a3460dbcbcb368`
+- Inputs SHA-256: `736a320b81885320663d16ad91459f60ce3f26a075b88a671bd3146b8e02b131`
+- Body SHA-256: `de5c7c7e2bd63b8bbc774c2ab130871b2597c7479cc1b86dfe24889177a51649`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=7, numeric_literals=97, dropped_assumptions=10, candidate_assumptions=8, price=114
+- Complexity: free_parameters=7, numeric_literals=98, dropped_assumptions=13, candidate_assumptions=11, price=118
 - Also: `vacuous`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: delay

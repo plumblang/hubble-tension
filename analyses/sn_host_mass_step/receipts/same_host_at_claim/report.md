@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-cea0ddec649e28e5726f64c385d7210473f46a4d73e0979c53360b115af1f4a9`
+- Attempt: `attempt-3a2d1f88e81ae8645c35caa20debdfc1fe4b69e61719a2dfbcb133921630e196`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `68174c197464321418e5709049e66e68bcbb0b5332df57bd84876c342ac9aa45`
-- Inputs SHA-256: `d97ae2792233afc3d0a1e153a198e6a451a9338597616482ace29b03ad6840f9`
-- Body SHA-256: `167626c27eb740201812d7cc10cfeec88ee0348690fc0d74f8e91c1509e27a44`
+- IR SHA-256: `f2dbe19f707fc538245dd76b6e33851e5dcbc1474af575ef992593fc836058e8`
+- Inputs SHA-256: `36a1a51b2fd18a86e9528a30bc4e7c47bdd0e5931bf554bea03db980a27c241a`
+- Body SHA-256: `a55aa73b4a8c1bd264079867fb87904223b3d53c00fc4e9f0a8d05aeb7726596`
 
 ## Audit Summary
 
 - Status: `not_contradicted`
 - Next Action: `hold_for_promotion`
-- Complexity: free_parameters=0, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=1, price=3
+- Complexity: free_parameters=0, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=9, price=3
 - Fixed Parameters: `little_h = 0.73264`
 
 ## Coverage

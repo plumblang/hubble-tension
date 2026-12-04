@@ -1,16 +1,16 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-a25f27b18bc552801e97e78c3cd1b242de657aea918f4488a42950f31be0c332`
+- Attempt: `attempt-6e6c41460660ff2c54c8f1a1b8a57a74d409349619b67f54760607551d6f5e00`
 - Target: `baseline/candidate.plumb`
-- IR SHA-256: `a6b68516110d926554ca2e1490bb2dcfe8f4e1177e0f58ba049dfb14e979ed80`
-- Inputs SHA-256: `b36deb47b131484d89df241abf863c44880ab5093023a38c56e6ceb3bf93abd0`
-- Body SHA-256: `4bca102e0e95c6d80b76a8fd3fea22893c702ff51bcb8d615a45d0cc96ecc9a8`
+- IR SHA-256: `943e86fde28655a556eb3b10fff64a2210cf96836444db138b16416803d9d3fc`
+- Inputs SHA-256: `215c7eee563b4f29f548461f3c1d47ab02e4797146be23de9783e72043a700c2`
+- Body SHA-256: `cd26e2f5c005f11fafd666bdbcec82f37e267ec1d5e24c6d3981ff641cffeada`
 
 ## Audit Summary
 
 - Status: `not_contradicted`
 - Next Action: `hold_for_promotion`
-- Complexity: free_parameters=0, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=3, price=3
+- Complexity: free_parameters=0, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=6, price=3
 
 ## Coverage
 

@@ -1,16 +1,17 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-50babcf492fcc8ac3286534b58401ee8ed05f3ff1ed9735f7705ff454593405d`
+- Attempt: `attempt-09ba21bfaa504d7eb754a3042cd8261360c4e3226fc5dfb5df60ead34a430a46`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
-- IR SHA-256: `96d30418501d65bead371273de046c594f0786e27c4deb1459dfd238428e560f`
-- Inputs SHA-256: `bdc0baddebc57cea93eca9f4720424e597900cc1702475d17925ce33022a92c2`
-- Body SHA-256: `02e81bd952291eca685929baa85e265d138e4b8cef36540e2cf9f76fd1296940`
+- IR SHA-256: `6b090ec08c1bd06898e764b4df51951a187b4bbd52c9b5a536d7dd3dd291371f`
+- Inputs SHA-256: `394f097c7debc0be5239277f8037f4b544faf887261d7b49ead5169b169ca634`
+- Body SHA-256: `fcf6e98061fdc04de589e3ef3d6f5bb46555ceeb882a3d7acb06fb92746d2ecc`
 
 ## Audit Summary
 
-- Status: `unresolved`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=4, price=7
+- Status: `accommodation`
+- Next Action: `reduce_freedom`
+- Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=7, price=7
+- Accommodation: x only fit conflict core [pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn, planck_pr4_camspec_compressed] relabeling [calibration.lmc_deb_sb, calibration.ngc4258_maser_disk, calibration.pantheon_cepheid_distances, calibration.shoes_2022_baseline, calibration.sn_standardization, stat.anchor_systematic_gaussian, stat.gaussian_compressed, stat.gaussian_geometric]
 
 ## Coverage
 

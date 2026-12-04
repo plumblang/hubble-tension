@@ -4,32 +4,32 @@
     "certificate_memo_hits": [
       "6624fa246ce2868aad440169d065430fd32e6157eb7f8b08ae84decd8c03f578"
     ],
-    "attempt_id": "attempt-67dedf784fa10c8f414e5b49449feec7996feac960709fd3ab389a3d8123b10b",
-    "timestamp_utc": "unix:1796354921",
+    "attempt_id": "attempt-a3de44f8942b45f85cdd06bd3bca1b6be00b5b21a5fe193c8c7963423713ecca",
+    "timestamp_utc": "unix:1796406155",
     "plumb_version": "0.0.1",
     "target": "analyses/ide_h_rho_dm/candidate.plumb",
-    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
-    "inputs_sha256": "ee104ae1c9a45fd5f1fc08115d80e0d5c9c9d95e20310974eaf46fa1136c7856",
-    "ir_sha256": "144e976ca1ec6c9457505a751f06ed929850e3e344372168975e0ec02861e242",
-    "body_sha256": "7902b599609150c081926259a734c3446d6e3e31ae0d1b9d384bafd801316e21",
+    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
+    "inputs_sha256": "84d883e499cb215f5d209cc38d184bfebbab01e6547a110b9d6fa27ef9b9a120",
+    "ir_sha256": "789882137be66a715acc62f147332c96e9d9dd6fbb7fabfebaa7294211aba6b2",
+    "body_sha256": "514d38b654d9539a21d0026649502753c32760d358870ae321a20cc9c9092d2a",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "contradicted",
       "secondary_statuses": [
-        "vacuous",
-        "unresolved"
+        "uncovered",
+        "vacuous"
       ],
-      "next_action": "escalate_tier",
+      "next_action": "retire",
       "complexity": {
         "free_parameters": 7,
         "numeric_literals": 82,
-        "candidate_assumptions": 6,
-        "dropped_assumptions": 9,
-        "price": 98
+        "candidate_assumptions": 10,
+        "dropped_assumptions": 10,
+        "price": 99
       },
       "exceeded_limits": [
         "limit price <= 12",
@@ -50,14 +50,14 @@
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "144e976ca1ec6c9457505a751f06ed929850e3e344372168975e0ec02861e242",
+    "ir_sha256": "789882137be66a715acc62f147332c96e9d9dd6fbb7fabfebaa7294211aba6b2",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
       "uncovered": 2,
       "counts": {
         "blocked": 2,
-        "unresolved": 1
+        "conflict": 1
       },
       "first_blocked": "std.cosmology.expansion.dovekie::bao_desi_dr2"
     },
@@ -195,9 +195,10 @@
         "disposition": {
           "disposition": "evaluated",
           "outcome": {
-            "outcome": "unresolved",
-            "reason": "bound_too_loose",
-            "detail": "consistency search reached max_validated_boxes (progress 64, limit 64)"
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "a certified block lower bound exceeds its budget throughout the parameter domain"
           }
         },
         "assumptions": {
@@ -281,11 +282,10 @@
           "at.des_offset.unit": "mag",
           "at.little_h.fixed": "857/1250",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "400466331272726528",
-          "chi2.lo": "0",
-          "search.exhausted_cap": "max_validated_boxes",
-          "search.exhausted_limit": "64",
-          "search.exhausted_progress": "64"
+          "chi2.hi": "25029145704610280",
+          "chi2.lo": "7638221138819265/281474976710656",
+          "conflict_core.minimal": "unproved",
+          "conflict_cores.complete": "false"
         }
       },
       "std.cosmology.expansion.dovekie::shoes_mb": {

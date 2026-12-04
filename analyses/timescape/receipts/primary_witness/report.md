@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-5243dcf4db59e1839caaf2fe29a7e1ec25d15dde7255638a25420c2cb6054677`
+- Attempt: `attempt-71fff4aaaea64e58e02135081329d35e149c458c78c207877ff4140255f55da0`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `d658def212dfdc6e65a5f1a27e31ddc48e01c9bf8a2474a4ae5ea333ea164bc9`
-- Inputs SHA-256: `f269b17eccfa40230929950ff096e55f493edc1517e4b9cd38daa13974368108`
-- Body SHA-256: `cd8ce49069bb035b071fc9986d11fdc0522e249f104ba195b71ef06d1942caad`
+- IR SHA-256: `1eb98310bc4e0ad986a4f0933cb1e031c6cfbef3e73f58fb006635b1c7cb2c96`
+- Inputs SHA-256: `21ddceb59b6be1fe8ad968be4509327b96647a9c1817e324c328883148bd090c`
+- Body SHA-256: `9ce48fd0edf7ca2169926ec8c2b02007f44feca72d60ed6ab1bf41d1be2702f8`
 
 ## Audit Summary
 
@@ -32,7 +32,7 @@
   - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  [assumptions=9, ontology=1]
   - std.cosmology.expansion::deuterium BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  [assumptions=7, ontology=1]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=8, ontology=2]
-  - std.cosmology.expansion::global_joint UNRESOLVED(BoundTooLoose): consistency search reached max_validated_boxes (progress 64, limit 64)  [assumptions=30, ontology=1]
+  - std.cosmology.expansion::global_joint UNRESOLVED(BoundTooLoose): consistency search reached max_validated_boxes (progress 65, limit 64)  [assumptions=30, ontology=1]
   - std.cosmology.expansion::helium  BLOCKED(IncompatibleConditioning): `aver_2021_yp` is conditioned on `nebular_helium_fit` requiring `calibration.primordial_helium_fit`, which the model does not grant  [assumptions=7, ontology=1]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[8592916934932619/144115188075855872, 8592916934933369/144115188075855872] (~[0.059625, 0.059625]))  [assumptions=13, ontology=1]
   - std.cosmology.expansion::sn_shape UNRESOLVED(BoundTooLoose): consistency search reached max_validated_boxes (progress 64, limit 64)  [assumptions=7, ontology=1]

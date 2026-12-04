@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-8f578e3cd5b0ec35505f357cab0fff8a8e47afe1739a31c3519fee61d5aa81d2",
-    "timestamp_utc": "unix:1796357827",
+    "attempt_id": "attempt-dc29a164fe437417888d146cf99a3d6eadc449601a6c8b08dd7b688fd59139b6",
+    "timestamp_utc": "unix:1796406406",
     "plumb_version": "0.0.1",
     "target": "analyses/sn_host_mass_step/candidate.plumb",
-    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
-    "inputs_sha256": "f03a73d706ebc22ba555cf47c51ec019b20f2fab26d593aa2cd7b2384514cb34",
-    "ir_sha256": "e43f424b7253784abcf1f3a95d6ce8906f50276dc933d53eb857010c61340195",
-    "body_sha256": "c53b061e186bde5cf53cc73d880ace396b75fa56c4f41147fd384b812a9e38f5",
+    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
+    "inputs_sha256": "c2fd591230ef00bee6e6297d585ced1c0fbc475302867dd55251d9d76ef17568",
+    "ir_sha256": "8f4b938fc022b5bc718983ee2508609d70be33117dfa6441ae52836d5efcf53f",
+    "body_sha256": "ead7fa336c97642e752aabd18296353d54c503a768bf318a23cfac79b085c5e3",
     "execution": {
       "state": "completed"
     }
@@ -20,13 +20,13 @@
       "complexity": {
         "free_parameters": 0,
         "numeric_literals": 6,
-        "candidate_assumptions": 4,
-        "dropped_assumptions": 0,
-        "price": 6
+        "candidate_assumptions": 10,
+        "dropped_assumptions": 3,
+        "price": 9
       }
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "e43f424b7253784abcf1f3a95d6ce8906f50276dc933d53eb857010c61340195",
+    "ir_sha256": "8f4b938fc022b5bc718983ee2508609d70be33117dfa6441ae52836d5efcf53f",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 4,
@@ -436,7 +436,7 @@
             "outcome": "conflict",
             "kind": "certified_enclosure",
             "method": "statistical_comparison",
-            "witness": "the affine budget projections in [h0dn_v00_h0_mb,planck_pr4_camspec_compressed] force h0dn_v00_h0_mb above its budget"
+            "witness": "core [h0dn_v00_h0_mb,planck_pr4_camspec_compressed]: h0dn_v00_h0_mb exceeds its budget over the remaining parameter domain"
           }
         },
         "assumptions": {
@@ -670,9 +670,83 @@
           "conditional.chi2.lo": "2552111443253825757702988197985480052399880527601346564063773847323/86149936217715894403305256003654914264873658902118400000000000000",
           "conditional.observed": "h0dn_v00_h0_mb",
           "conflict_core": "h0dn_v00_h0_mb,planck_pr4_camspec_compressed",
-          "conflict_core.minimal": "unproved",
-          "conflict_cores.complete": "false",
+          "conflict_core.assumptions": "calibration.cand.host_mass_reassignment,calibration.codata_2022,calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,ontology.standard_bbn_recombination,regime.blackbody_photon_gas,regime.early_cmb_compression,regime.h0dn_flow_cosmography,regime.hyrec_camb_epochs,regime.linearized_theta_star,regime.radiation_matter_drag,regime.single_momentum_neutrino,stat.anchor_systematic_gaussian,stat.gaussian_compressed,stat.gaussian_geometric,stat.h0dn_gls,stat.h0dn_range_projection,stat.n4258_anchor_photometry_gaussian,std.cosmology.expansion.h0dn::global_joint::box.M_B,std.cosmology.expansion.h0dn::global_joint::box.b,std.cosmology.expansion.h0dn::global_joint::box.bc,std.cosmology.expansion.h0dn::global_joint::box.little_h",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "2",
+          "conflict_cores": "h0dn_v00_h0_mb,planck_pr4_camspec_compressed",
+          "conflict_cores.complete": "true",
           "joint.blocks": "std.cosmology.expansion.h0dn::h0dn_local,std.cosmology.expansion.h0dn::early_cmb,std.cosmology.expansion.h0dn::bao_desi_dr2"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "calibration.cand.host_mass_reassignment"
+            ],
+            [
+              "calibration.codata_2022"
+            ],
+            [
+              "calibration.lmc_deb_sb"
+            ],
+            [
+              "calibration.ngc4258_maser_disk"
+            ],
+            [
+              "ontology.standard_bbn_recombination"
+            ],
+            [
+              "regime.blackbody_photon_gas"
+            ],
+            [
+              "regime.early_cmb_compression"
+            ],
+            [
+              "regime.h0dn_flow_cosmography"
+            ],
+            [
+              "regime.hyrec_camb_epochs"
+            ],
+            [
+              "regime.linearized_theta_star"
+            ],
+            [
+              "regime.radiation_matter_drag"
+            ],
+            [
+              "regime.single_momentum_neutrino"
+            ],
+            [
+              "stat.anchor_systematic_gaussian"
+            ],
+            [
+              "stat.gaussian_compressed"
+            ],
+            [
+              "stat.gaussian_geometric"
+            ],
+            [
+              "stat.h0dn_gls"
+            ],
+            [
+              "stat.h0dn_range_projection"
+            ],
+            [
+              "stat.n4258_anchor_photometry_gaussian"
+            ],
+            [
+              "std.cosmology.expansion.h0dn::global_joint::box.M_B"
+            ],
+            [
+              "std.cosmology.expansion.h0dn::global_joint::box.b"
+            ],
+            [
+              "std.cosmology.expansion.h0dn::global_joint::box.bc"
+            ],
+            [
+              "std.cosmology.expansion.h0dn::global_joint::box.little_h"
+            ]
+          ],
+          "complete": true
         }
       },
       "std.cosmology.expansion.h0dn::h0dn_local": {

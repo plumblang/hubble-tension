@@ -1,16 +1,16 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-43bf1605ef89c5d72f6ab5b4905140e0908f0cf9490696232449befd679b3357`
+- Attempt: `attempt-e5b0e020081e2a12221b803babf0b39732d76ea7c12bf1b1ddc4577fd0096814`
 - Target: `baseline/candidate.plumb`
-- IR SHA-256: `938d244c21869ebf55d3c52d32a432cf97e603c254c264e5b8a14ce5d1e62b53`
-- Inputs SHA-256: `7c17968d2ca168977fa8747ea7977365504344972e86850cb4221c9e639bc6b7`
-- Body SHA-256: `f11f2a9e1dd4a51fa7f8eb9f2bac4f5a7ad16410df57f5306fd51384e03e7db4`
+- IR SHA-256: `2205892a6890ddbbd24f16ba9e41b99f7f28e320df49a3f50675c3edde8bce53`
+- Inputs SHA-256: `2abf8ccd0273629f61953d2177ea727b82d2c8d9476d8c8ec837084d213c82e3`
+- Body SHA-256: `b5ec35422e503e38aa5f686d100340e72ca9de2e85c68fab6a4dde33fc1d46ff`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=1, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=2, price=4
+- Complexity: free_parameters=1, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=8, price=4
 - Unsatisfied Conditioning: regime.r22_kinematic_q0j0
 
 ## Coverage

@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-7b595ddddfe93c649834a30dcc07c28781d7cab3b942c53192fb8094ef8b7214`
+- Attempt: `attempt-dde6008d798a1cba37b5df6fc6d93400e1cd96ece466a58298b43e9e4ee80ccf`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `378f1a6d64afe90d24518d5700ae0e9e0e1cdabeb58d64f57711220db5a69fa7`
-- Inputs SHA-256: `4ae3a547a0272b6b61111ca0e6a715c18c50939d56d25131dcd84be973ae4532`
-- Body SHA-256: `cb29e9cd187ed66e7b3fc721cb40b096f879aea1ae00c969bff802cb1a2bde66`
+- IR SHA-256: `2e797a4b1afc93d3c6c808c45ba57a8a47e87d22ccb4405ca6e1af763447b4c1`
+- Inputs SHA-256: `cadd7a526f1877feff2b7e0cda9055a7b8a5a8040bed2563920895eec08a5866`
+- Body SHA-256: `cfc04a09f39521746356461106a205224fa744e0b805e94ba9efd90a1f119c46`
 
 ## Audit Summary
 
 - Status: `uncovered`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=1, numeric_literals=3, dropped_assumptions=3, candidate_assumptions=3, price=7
+- Complexity: free_parameters=1, numeric_literals=3, dropped_assumptions=4, candidate_assumptions=8, price=8
 - Unsatisfied Conditioning: calibration.shoes_2022_baseline
 
 ## Coverage

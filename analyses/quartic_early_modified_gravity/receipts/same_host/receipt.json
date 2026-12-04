@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-7df26cf48b0520b8a2ff98f26cd4891f580fc3beba23d6b1520cd2eca047356f",
-    "timestamp_utc": "unix:1796355650",
+    "attempt_id": "attempt-060936938211dcebc782c8c2efa98cc9593592e858222f0345db2a78940ecafe",
+    "timestamp_utc": "unix:1796406253",
     "plumb_version": "0.0.1",
     "target": "analyses/quartic_early_modified_gravity/candidate.plumb",
-    "std_lock_sha256": "800358562dcdff603dd9f5d37acaeaeba75546869e320318a4fe6abdf6ecf9fd",
-    "inputs_sha256": "8b5028cb56fe1282ab38795b39e7ad4d73ac4a880cc3ee7ab338be8c1d8b7340",
-    "ir_sha256": "45a2b8b415ee98e84cfdc52f1376eaef5ceeb040e2c4dca3ce8310604177b5b3",
-    "body_sha256": "f98cf8b17ab8c0b62be33af30695497a44b62eba880e2fba4ae2f86bdda0c087",
+    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
+    "inputs_sha256": "8e3af03c8cd018066faf9f0dbe397fc10368bd3bde1c8450ea10d06093357df3",
+    "ir_sha256": "43dbf0f53476cd43e8a778b2514ca85d52d1d9bc4cb3812dee7a290451ef678e",
+    "body_sha256": "b9e3a62b53f382bbffb72fef00304e7b3f26c431dfc9fbe69a8bb8e5efcfcfda",
     "execution": {
       "state": "completed"
     }
@@ -19,11 +19,11 @@
       "secondary_statuses": [
         "vacuous"
       ],
-      "next_action": "provide_bridge",
+      "next_action": "escalate_tier",
       "complexity": {
         "free_parameters": 7,
         "numeric_literals": 13,
-        "candidate_assumptions": 1,
+        "candidate_assumptions": 2,
         "dropped_assumptions": 0,
         "price": 20
       },
@@ -39,10 +39,13 @@
         "little_h",
         "log_potential_scale",
         "neutrino_mass"
+      ],
+      "unsatisfied_conditioning": [
+        "calibration.n4258_only"
       ]
     },
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "45a2b8b415ee98e84cfdc52f1376eaef5ceeb040e2c4dca3ce8310604177b5b3",
+    "ir_sha256": "43dbf0f53476cd43e8a778b2514ca85d52d1d9bc4cb3812dee7a290451ef678e",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
@@ -78,8 +81,9 @@
         },
         "disposition": {
           "disposition": "blocked",
-          "reason": "missing_bridge",
-          "detail": "no prediction maps theory `quartic_early_modified_gravity` onto role `local_ladder.ceph_minus_trgb`, and no chain of at most 6 rules reaches it"
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.n4258_only",
+          "detail": "`cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant"
         },
         "assumptions": {
           "assumptions": {
@@ -133,7 +137,10 @@
           "cchp_r24_ceph_minus_trgb.shared.n4258_trgb_tip",
           "cchp_r24_ceph_minus_trgb.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.cchp_r24_ceph_minus_trgb": "calibration.n4258_only,regime.paired_stellar_reduction"
+        }
       }
     }
   }

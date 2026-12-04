@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-44e7da6989137cb9e34b834b561865e5bdb1426de846e8363bd4dd7c8c00ae01`
+- Attempt: `attempt-647d88ec7a7d5b38126b266e88bc8f766c4453088c03c62f06b237590da444c3`
 - Target: `analyses/early_dark_energy/candidate.plumb`
-- IR SHA-256: `81661342401cf89464e45e86e5d566893bc8ceff08737ecd22fc163ebfe99bfe`
-- Inputs SHA-256: `67400753f4e2bae458e588072608b835428583450205c43075c149e5cb6bab91`
-- Body SHA-256: `ed4d64d34231a80841daa6056c7feabc700798434b3a65fbbdd3521ef49cb04c`
+- IR SHA-256: `089d128a8aaec6a70c00cbbc3e965649b62e42bd0af183cbb1c5c4bb6ff05df6`
+- Inputs SHA-256: `4b047414b8596d93e827bd88ee1b1c88eebacd9fd79b7ea8dac2523d321c61b2`
+- Body SHA-256: `26da81c75df7886a6d999db3fc729beba2b55181500c3ad8dd855d8cdefcd2b6`
 
 ## Audit Summary
 
 - Status: `vacuous`
 - Next Action: `reduce_freedom`
-- Complexity: free_parameters=3, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=1, price=13
+- Complexity: free_parameters=3, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=12, price=13
 - Limits Exceeded: limit price <= 12
 - Unused Parameters: theta_i
 

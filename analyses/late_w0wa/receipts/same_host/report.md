@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-bd4a986775be226f9ecc7934abadc20979257d146d2073d6c3e40642b464d346`
+- Attempt: `attempt-8abedde2a37b8dc9dd5e9b420458e89b66203fe2c395eb498dab0c6d88cb6ace`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `a646daa881658c4c36322be0bb2f49ad48dbcdc0500d26eb0a6db75c63d52843`
-- Inputs SHA-256: `420a060c4137ca36b129b231a6ffb36b2a6ac2e14b5046b06389360fe6187384`
-- Body SHA-256: `3a31a2699fcff2bbe0daabe5bd44650440b9acc1d2242342d2b48aed87048762`
+- IR SHA-256: `81b314e720d2afa8b39f797283295631064c129ed0e358281d2e5d6eb0e43284`
+- Inputs SHA-256: `4aabacaff7f76fb85f13fa0751c261a3c26b036a2c1bde588e4d6aa2f988dc2e`
+- Body SHA-256: `fde8a14663ab22683c6acfd626a3455958a32b55ff90da9364f13dbf5a812fa8`
 
 ## Audit Summary
 
 - Status: `vacuous`
 - Next Action: `reduce_freedom`
-- Complexity: free_parameters=7, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=4, price=17
+- Complexity: free_parameters=7, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=12, price=17
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: M_B, b, cdm, delay, little_h, w0, wa_fraction
 

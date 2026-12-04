@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-08b7366539ead04380639443453558f12630db0d8b7d196ed8970121dc9d91fc`
+- Attempt: `attempt-d8275889edec7e7b5354bb204be9d46bf324f665345abc10197ebb2a9b595ecb`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
-- IR SHA-256: `86b35f79c582969949e84ab82f7dc4c35b81fce8e306811d87b9d6e7e6c12e90`
-- Inputs SHA-256: `ac85f5ed1bb83c4e5710b232c278cf3ec323a822fa85dba67fbd20f91e2901c8`
-- Body SHA-256: `60ab89064a120fd63abe9e54c666f9596da06d6c4f68b512f67785431d6dfcc2`
+- IR SHA-256: `094307348de06065b0b0141ebc0790f7603ee76df58996b9c3b63cb31bc1bf31`
+- Inputs SHA-256: `26879a1ff92e54482912db702bb6701ea3de349b61b9782d76cfa28a57f0d705`
+- Body SHA-256: `a84befc96a4e4129693e7486acb5dc3ab3512085e1680eb7642392e1cf9a98b8`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
-- Next Action: `hold_for_promotion`
-- Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=1, price=7
+- Status: `unresolved`
+- Next Action: `escalate_tier`
+- Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=7, price=7
 
 ## Coverage
 
