@@ -1,0 +1,23 @@
+import std.cosmology.cpl
+
+-- The epoch and fitted radiation ranges are those of the historical rectangle.
+def minimum_epoch = 391.672 * 0.15^-0.3530009 * 0.0214^0.93681 + 937.422 * 0.13^0.0192951 * 0.0234^-0.04285 + 0.15^-0.731631 + 1.14
+
+claim earliest_sound_horizon: rd_at_drag(minimum_epoch, 0.0214, 0.13, 3.044, 2.7255 K) < 149 Mpc
+  expect conditional_result
+  by interval_enclosure
+
+-- For 0<x<=1, the dark-density log is increasing in both w0 and wa.
+-- Its partial derivatives are -6*ln(x) and 3*(x^2-1-2*ln(x)).
+-- The upper endpoints are w0=-0.5 and wa=1. Dropping x<0.032 only
+-- lowers the positive integral since the actual x0 is below 0.032.
+def historical_distance_density_upper(x) = 0.15 + 0.000038 / x^2 + sqrt(0.000644^2 + (flrw_one_rel / x^2)^2) + 0.51 * x^-3 * exp(3 * (x^2 - 1))
+
+claim historical_distance_floor: integral(x in range(0.032, 1), 2 / sqrt(historical_distance_density_upper(x))) > 6075 Mpc / (c / H100)
+  expect conditional_result
+  by certified_quadrature
+
+-- Conditional on the 34 Mpc distance-error certificate on the historical box.
+claim historical_angle_propagation: 149 * 34 / (6075 * (6075 - 34)) < 0.00014
+  expect conditional_result
+  by exact_rational

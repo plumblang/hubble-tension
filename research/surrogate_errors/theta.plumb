@@ -1,0 +1,80 @@
+import std.cosmology.lcdm
+
+def original_tangent(h, b, bc) = 0.01041037 + 0.00299418 * (h - 0.672512) - 0.03771543 * (b - 0.02223208) + 0.01060092 * (bc - 0.14207901)
+def tangent_change(h, b, bc) = -0.0000001006239 - 0.000000029087 * (h - 0.672512) + 0.000002327490 * (b - 0.02223208) + 0.000000273032 * (bc - 0.14207901)
+def flat_t1(h, b, bc) = flrw_acoustic_angle(camb_star(b, bc), b, bc, 3.046, h, 0)
+
+claim affine_change: forall h in [0.6, 0.8], forall b in [0.0214, 0.0234], forall bc in [0.13, 0.15], early_lcdm_theta_linear(h, b, bc) - original_tangent(h, b, bc) == tangent_change(h, b, bc)
+  expect conditional_result
+  by exact_symbolic
+
+claim affine_change_extrema: forall h in [0.6, 0.8], forall b in [0.0214, 0.0234], forall bc in [0.13, 0.15], -0.00000010956675759352 <= tangent_change(h, b, bc) <= -0.00000009363373759352
+  expect conditional_result
+  by interval_enclosure
+
+claim corrected_limit_from_original: forall h in [0.6, 0.8], forall b in [0.0214, 0.0234], forall bc in [0.13, 0.15], 0.0000215 + abs(tangent_change(h, b, bc)) < flat_theta_star_t1_error_limit
+  expect conditional_result
+  by interval_enclosure
+
+claim original_corner: original_tangent(0.8, 0.0234, 0.13) - flat_t1(0.8, 0.0234, 0.13) > 0.000021447
+  expect conditional_result
+  by certified_quadrature
+
+claim corrected_corner: 0.00002134 < early_lcdm_theta_linear(0.8, 0.0234, 0.13) - flat_t1(0.8, 0.0234, 0.13) < flat_theta_star_t1_error_limit
+  expect conditional_result
+  by certified_quadrature
+
+theory cmb_boundary {
+  h
+  predict coordinates assuming regime.early_cmb_compression, ontology.standard_bbn_recombination {
+    early.theta_star = original_tangent(h, 0.02223208, 0.14207901)
+    cosmo.omega_b = 0.02223208
+    early.omega_bc = 0.14207901
+  }
+}
+
+theory corrected_boundary extends cmb_boundary {
+  predict early.theta_star = early_lcdm_theta_linear(h, 0.02223208, 0.14207901)
+    assuming regime.early_cmb_compression, ontology.standard_bbn_recombination
+}
+
+theory t1_boundary extends cmb_boundary {
+  predict early.theta_star = flat_t1(h, 0.02223208, 0.14207901)
+    assuming regime.early_cmb_compression, ontology.standard_bbn_recombination
+}
+
+compare original_low: planck_pr4_camspec_compressed ~ cmb_boundary
+  at h = 0.67013
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare original_high: planck_pr4_camspec_compressed ~ cmb_boundary
+  at h = 0.67484
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare corrected_low: planck_pr4_camspec_compressed ~ corrected_boundary
+  at h = 0.67013
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare corrected_high: planck_pr4_camspec_compressed ~ corrected_boundary
+  at h = 0.67484
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare t1_low: planck_pr4_camspec_compressed ~ t1_boundary
+  at h = 0.67013
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare t1_high: planck_pr4_camspec_compressed ~ t1_boundary
+  at h = 0.67484
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph

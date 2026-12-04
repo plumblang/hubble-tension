@@ -1,5 +1,13 @@
 # Acoustic-angle and quadrature errors
 
+Run the native certificates from the study root with a Plumb build that supports adaptive interval precision.
+
+```sh
+for certificate in research/surrogate_errors/*.plumb; do
+    plumb check "$certificate" || exit
+done
+```
+
 ## Flat acoustic-angle response at the original and corrected tangents
 
 For the original tangent at `a3e6d45`, on the full baseline and screened-gravity box, the absolute error of the linear acoustic-angle response relative to Plumb’s flat T1 integral is **below 0.0000215 radians**. At an allowed corner the linear response exceeds T1 by **more than 0.000021447 radians**. The standard deviation of the archived angle marginal is 0.000002573 radians. An error of one marginal standard deviation cannot bound this linearization over the box. The reference uses the same epoch fit, sound horizon, single-momentum neutrino approximation and adopted constants as the surrogate. The comparison with a Boltzmann and recombination calculation remains open. [Pinned baseline](https://github.com/sprajs/plumb/blob/a3e6d458fa9d0ccf829a5613f8427fb8573c56da/std/cosmology/hubble_backbone.plumb) · [T1 definitions](https://github.com/sprajs/plumb/blob/a3e6d458fa9d0ccf829a5613f8427fb8573c56da/std/cosmology/recombination.plumb)
@@ -13,7 +21,9 @@ The original tangent changed the early CMB decision in both directions at the tw
 
 Plumb commit `478e4f1` corrects the tangent at the same pivot. The difference between the two affine functions attains its extrema at corners. Over the stated box, the corrected minus original angle ranges from −1.0956675759352 × 10⁻⁷ to −9.363373759352 × 10⁻⁸ radians. Adding the maximum absolute change to the original uniform bound gives a conservative bound of 0.00002161 radians. The signed corner discrepancy still exceeds 0.00002134 radians. [Corrected response](https://github.com/sprajs/plumb/commit/478e4f1)
 
-**Proof of the original bound.** Run `uv run scripts/certify_theta.py`. It covers $h\in[0.6,0.8]$, $b=\omega_b\in[0.0214,0.0234]$ and $m=\omega_{bc}\in[0.13,0.15]$ by bisecting closed boxes at rational midpoints. The sound horizon and distance below are both in units of $c/H_{100}$. Each accepted box encloses the difference at every parameter point it contains. [Executable certificate](../scripts/certify_theta.py)
+Plumb verifies the coefficient change, both corner bounds, and the six CMB decisions. The corrected continuous-box bound also uses the original continuous-box result. The released kernel refuses `forall` with `certified_quadrature`, and a direct full-box `interval_enclosure` did not close. The original uniform proof still uses Arb. [Native tangent checks](surrogate_errors/theta.plumb) · [Uniform certificate](../scripts/certify_theta.py)
+
+**Proof of the original bound.** The Arb certificate covers $h\in[0.6,0.8]$, $b=\omega_b\in[0.0214,0.0234]$ and $m=\omega_{bc}\in[0.13,0.15]$ by bisecting closed boxes at rational midpoints. The sound horizon and distance below are both in units of $c/H_{100}$. Each accepted box encloses the difference at every parameter point it contains. [Executable certificate](../scripts/certify_theta.py)
 
 1. Integrate both reference expressions on $u\in[0,1]$, with $a=a_* u$ for the sound horizon and $x=\sqrt{a_*}+(1-\sqrt{a_*})u$ for the distance. Both Jacobians depend on the epoch. Over 16 initial parameter boxes, evaluate the first three Taylor coefficients in each of $h,b,m$ separately using ball arithmetic on 64 closed $u$ subintervals. Positive radicands on the domain allow differentiation under the integral. Multiplying each coefficient enclosure by its subinterval width and summing encloses the derivatives of each integral. The two equal widths cancel in the quotient. Its quadratic coefficient encloses one half of the corresponding pure second derivative of the angle. The affine response has zero second derivatives.
 2. At the vertices of each test box evaluate the affine response minus the ratio of the analytic sound horizon to the validated distance integral. Multilinear interpolation is a convex combination of these vertex residuals. On a box with side lengths $d_i$, its uniform error is at most $\sum_i d_i^2\sup|\partial_i^2\theta|/8$. This follows by applying the one-dimensional linear-interpolation remainder in each coordinate in turn. Interpolation in the other coordinates has supremum norm one. Mixed derivatives are unnecessary.
@@ -23,7 +33,7 @@ These are deterministic errors in a model prediction. The current receipts use t
 
 ## Rounded eight-node quadrature
 
-Run `uv run scripts/certify_gl8.py`. The bounds cover the actual decimal nodes and weights over the baseline box and the historical CPL rectangle $w_0\in[-1.5,-0.5]$, $w_a\in[-2,1]$ with the same $h,b,m$. Late distances cover every redshift from zero through the DESI Lyα row at 2.33. The early distance uses the candidate’s two panels and fitted $z_*(b,m)$. Errors are relative to the continuous integrals of the same expansion histories. [Executable certificate](../scripts/certify_gl8.py) · [Pinned CPL rules](https://github.com/sprajs/plumb/blob/a3e6d458fa9d0ccf829a5613f8427fb8573c56da/std/cosmology/cpl.plumb) · [Candidate domains](https://github.com/sprajs/plumb-hubble/blob/f7a324e0ffa88f21254197afb7c0fc280fd326e3/analyses/late_w0wa/candidate.plumb)
+The bounds cover the actual decimal nodes and weights over the baseline box and the historical CPL rectangle $w_0\in[-1.5,-0.5]$, $w_a\in[-2,1]$ with the same $h,b,m$. Late distances cover every redshift from zero through the DESI Lyα row at 2.33. The early distance uses the candidate’s two panels and fitted $z_*(b,m)$. Errors are relative to the continuous integrals of the same expansion histories. [Native domain and fixed-point checks](surrogate_errors/gl8.plumb) · [Pinned CPL rules](https://github.com/sprajs/plumb/blob/a3e6d458fa9d0ccf829a5613f8427fb8573c56da/std/cosmology/cpl.plumb) · [Candidate domains](https://github.com/sprajs/plumb-hubble/blob/f7a324e0ffa88f21254197afb7c0fc280fd326e3/analyses/late_w0wa/candidate.plumb)
 
 | Quantity | Flat ΛCDM absolute error bound | Historical CPL absolute error bound |
 |---|---:|---:|
@@ -33,6 +43,10 @@ Run `uv run scripts/certify_gl8.py`. The bounds cover the actual decimal nodes a
 | $r_s(z_*)/D_M(z_*)$ from that rule | — | 0.00014 rad |
 
 The flat late-distance bound implies less than 0.00233 Mpc at $z=2.33$ and $H_0\ge60$ km/s/Mpc. In the historical rectangle the corresponding limit is 4.9 Mpc. The historical early-angle bound is too large to settle the compressed CMB cut. Early dark energy can also invalidate the assumed epoch and sound horizon there, independently of distance quadrature.
+
+The flat bounds are checked by Plumb. For the flat distance, the native proof factors the cubic denominator and bounds its distance to the three roots over the filled ellipse. It uses exact even Chebyshev moments through degree 20 and bounds the remaining even tail geometrically. The flat age proof uses the exact primitive and the rounded rule's derivatives at both ends of each Taylor cell. [Flat distance](surrogate_errors/flat_distance.plumb) · [Flat age](surrogate_errors/flat_age.plumb)
+
+The historical CPL late-distance, age and early-distance enclosures still use Arb to cover the complex ellipses. The Plumb claim checker has no complex arithmetic or adaptive real parameter-box cover for these quantified integrals. The propagation of the 34 Mpc early-distance limit to the early-angle limit is checked natively using the same sound-horizon and distance inequalities. [Complex-ellipse certificate](../scripts/certify_gl8.py) · [Native angle propagation](surrogate_errors/cpl_angle.plumb)
 
 **Proof.** Write $L(f)$ for the continuous integral minus the rounded rule on the unit interval. For an analytic integrand bounded in modulus by $M$ inside a Bernstein ellipse of radius $\rho>1$, the Chebyshev coefficients satisfy $|a_k|\le 2M\rho^{-k}$. The program applies $L$ to the first 96 mapped Chebyshev polynomials, including low-degree errors from the rounded nodes and weights. For the higher modes $|L(T_k)|\le2$ because both positive measures have mass at most one. Summing the first 96 bounds and the geometric tail gives the error. [Trefethen, *Approximation Theory and Approximation Practice*, Theorem 8.1](https://people.maths.ox.ac.uk/trefethen/trefethen_sample.pdf#page=21)
 
@@ -54,7 +68,7 @@ For the historical angle, the program bounds $r_s<149$ Mpc and $D_M>6075$ Mpc. I
 
 | Cosmology | Age difference (Gyr) | Early distance difference (Mpc) | Angle difference (rad) |
 |---|---:|---:|---:|
-| DESI + Pantheon+ MAP | $-0.000080964$ | $+0.004842$ | $-3.625\times10^{-9}$ |
+| DESI + Pantheon+ MAP | $-0.000080964$ | $+0.004842$ | $-3.624\times10^{-9}$ |
 | DES-Dovekie highest-posterior chain row | $-0.000125036$ | $+0.008002$ | $-6.004\times10^{-9}$ |
 
 **Wide CPL prior.** A real-valued uniform error bound for its late-distance and age rules is impossible on the supplied domain. Take $h=0.25$, $b=0.05$, $\omega_c=0.75$, $w_0=0.9$ and `wa_fraction` $=20/21$, giving $w_a=-1$ strictly inside the source cut $w_0+w_a<0$. At the observed redshift $z=0.51$, the candidate’s $E^2$ is below $-54.87$. The age denominator squared has the same sign at $x=(1+z)^{-1/2}$. A certificate on a restricted region would need to state its physical domain explicitly.
@@ -65,17 +79,15 @@ A coarser bound covers the inherited flat rules throughout those wider boxes. Fo
 
 ## Flat control with the joint Pantheon+ calibration
 
-The early CMB, Pantheon+ Cepheid calibration and retained SN distances cannot satisfy their three marginal budgets at one flat-baseline cosmology, even allowing the full angle and distance errors above. The retained SN χ² is greater than **48.0485** against 40. This bound uses the two marginals of the same 21-coordinate Gaussian. Its calibrated magnitude and shape coordinates have nonzero cross-covariance. [Covariance projection](../scripts/r22_dependence.py) · [Executable bound](../scripts/certify_local_conflict.py)
+The early CMB, Pantheon+ Cepheid calibration and retained SN distances cannot satisfy their three marginal budgets at one flat-baseline cosmology, even allowing the full angle and distance errors above. The retained SN χ² is greater than **48.0485** against 40 with the original tangent and its 0.0000215 rad error. The corrected tangent with its full 0.00002161 rad error also gives χ² greater than 40. This bound uses the two marginals of the same 21-coordinate Gaussian. Its calibrated magnitude and shape coordinates have nonzero cross-covariance. [Covariance projection](../scripts/r22_dependence.py) · [Native bound](surrogate_errors/local_conflict.plumb)
 
 Write the affine acoustic angle as $s h$ plus the terms in baryon and total physical density, with $s=0.00299418$. In the CMB ellipsoid of radius 3, the largest increase in the inferred $h$ is $3\sqrt{u^TCu}$, with $u=(1,0.03771543,-0.01060092)/s$. The reference angle may differ from the linear response by another 0.0000215 radians anywhere in the baseline box. These bounds together give $h<0.697417$. The same ellipsoid bounds the physical matter density by its marginal upper endpoint. Raising either $h$ or physical matter density lowers the flat luminosity distance at fixed redshift.
 
-Take the smallest magnitude allowed by the calibrator budget and these upper bounds on the expansion rate. At every SN redshift the script bounds the distance below by a right-endpoint sum and also deducts the flat GL8 error. For the 20-bin shape covariance $S$, the vector $w=S^{-1}\mathbf1$ has positive components, so the resulting model-minus-data residual bounds $w^Tr$ below. Cauchy–Schwarz gives $\chi^2_{\rm SN}\ge(w^Tr)^2/(w^TSw)$. The script verifies positive definiteness of the joint calibration and SN covariance with its released cross terms. This calculation concerns the compressed early CMB and flat T1 expansion history.
-
-Run `uv run scripts/certify_local_conflict.py /path/to/plumb/std/data` using the data for the joint Pantheon+ calibration.
+Take the smallest magnitude allowed by the calibrator budget and these upper bounds on the expansion rate. At every SN redshift the distance at the upper expansion corner is bounded below by a GL8 evaluation less its certified error. A second error allowance covers the candidate's GL8 distance. Positive rounded GLS weights $w$ give a lower bound on the model-minus-data contrast $w^Tr$. For the 20-bin shape covariance $S$, Cauchy–Schwarz gives $\chi^2_{\rm SN}\ge(w^Tr)^2/(w^TSw)$. The native comparison checks the joint covariance including the released cross terms. A test checks the contrast inputs against the standard-library rows, redshifts and covariance.
 
 ## Calibrator and shape budgets at the reported cosmologies
 
-The ACT radiation and electron-mass points exceed the retained SN budget at every magnitude allowed by the Pantheon+ Cepheid calibration. Both CPL points have the same local-scale conflict. The two EDE points and the screened-gravity control admit a common magnitude. These conclusions concern the two marginal budgets within the source-matched 21-coordinate factor. [Point calculation](../scripts/certify_local_conflict.py)
+The ACT radiation and electron-mass points exceed the retained SN budget at every magnitude allowed by the Pantheon+ Cepheid calibration. Both CPL points have the same local-scale conflict. The two EDE points and the screened-gravity control admit a common magnitude. These conclusions concern the two marginal budgets within the source-matched 21-coordinate factor. [Native point comparisons](surrogate_errors/local_profiles.plumb)
 
 | Fixed cosmology | Minimum retained SN χ² within the calibrator cut | Shape budget |
 |---|---:|---:|
@@ -87,4 +99,4 @@ The ACT radiation and electron-mass points exceed the retained SN budget at ever
 | Popovic CPL | 358.285 | 40 |
 | Screened-gravity control | 32.532 | 40 |
 
-At each cosmology, the observed bin magnitudes minus the predicted distance moduli give 20 estimates of one absolute magnitude. The program minimizes the shape quadratic exactly in that magnitude, restricting it to the intersection of the study range and the calibrator’s three-standard-deviation interval. For screened gravity the Cepheid shift enters the calibrator relation. The distance enclosure includes both the encoded eight-node rule and a separately validated continuous integral. The table rounds to three decimals. [Distance rules and uniform bounds](../scripts/certify_gl8.py)
+The table gives the original constrained GLS minima rounded to three decimals. Plumb checks the two published marginal budgets with both the encoded rule and the continuous distance integral. For the three passing cosmologies it verifies a common magnitude that meets both cuts. For the four conflicts it verifies exclusion over the full study magnitude range. The screened prediction includes the Cepheid shift in the calibrator magnitude.

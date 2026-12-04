@@ -1,0 +1,100 @@
+import std.cosmology.lcdm
+import research.surrogate_errors.flat_distance
+
+-- The CMB ellipsoid bounds h via its support function in the tangent direction.
+-- The constants are the released means and covariance in std/data/early_cmb.*.
+def cmb_variance(b, m) = 6.6209942e-12 + b^2 * 2.13441666e-08 + m^2 * 1.48841714e-06 - 2 * b * 1.24442058e-10 - 2 * m * (-1.19287532e-09) + 2 * b * m * (-9.40008323e-08)
+def cmb_h_upper(pivot, slope, b, m, angle_error) = 0.672512 + (0.01041027 - pivot + 3 * sqrt(cmb_variance(b, m)) + angle_error) / slope
+
+assumption regime.original_t1_angle_bound: RegimeApproximation "The continuous-box original tangent residual is bounded by 0.0000215 relative to flat T1, as certified by certify_theta.py."
+
+claim original_h_ceiling: cmb_h_upper(0.01041037, 0.00299418, -0.03771543, 0.01060092, 0.0000215) < 0.697417
+  assuming regime.original_t1_angle_bound
+  expect conditional_result
+  by interval_enclosure
+
+claim corrected_h_ceiling: cmb_h_upper(0.0104102693761, 0.002994150913, -0.037713102510, 0.010601193032, flat_theta_star_t1_error_limit) < 0.697488
+  assuming regime.linearized_theta_star
+  expect conditional_result
+  by interval_enclosure
+
+claim matter_ceiling: 0.14207901 + 3 * sqrt(1.48841714e-06) + flrw_massive_nu(1) < 0.146384
+  expect conditional_result
+  by interval_enclosure
+
+claim magnitude_floor: -19.2488845401 mag - 3 * sqrt(9.0635267135e-04 mag^2) > -19.339202 mag
+  expect conditional_result
+  by interval_enclosure
+
+artifact contrast_rows: Table[Dimensionless, Dimensionless, mag, Dimensionless, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2, mag^2]
+  from "research/surrogate_errors/data/pantheon_contrast.table.json"
+  axes pantheon_disjoint_axes
+  rows 20
+
+-- Rounded GLS weights only choose a contrast. Cauchy-Schwarz applies to
+-- any fixed weights, and positivity lets us use the rowwise magnitude floors.
+claim positive_contrast_weights: sum(row in contrast_rows, if row["weight"] > 0 and 0 < row["z"] and row["z"] <= 2.33 then 1 else 0) == 20
+  expect conditional_result
+  by exact_rational
+
+-- For z >= 0, H(z)^2/H100^2 = h^2 + m*((1+z)^3-1) increases in h and m.
+-- The normalized integral is bounded below at their joint upper corner.
+-- Both the corner GL8 evaluation and the candidate's GL8 can err adversely.
+def corner_matter_fraction(h) = 0.146384 / h^2
+def distance_floor(z, h): Mpc = c / H100 * (1 + z) * (gl8_flat_chi(z, corner_matter_fraction(h)) / h - 2e-7 * z * (1/h + 1/0.6))
+def sn_magnitude_floor(z, h): mag = obs_mu(distance_floor(z, h), -19.339202 mag)
+
+claim ceiling_corner_in_distance_domain: forall h in [0.697417, 0.697488], 0.2 < corner_matter_fraction(h) < 0.42
+  expect conditional_result
+  by interval_enclosure
+
+claim original_positive_residual_contrast: sum(row in contrast_rows, row["weight"] * (sn_magnitude_floor(row["z"], 0.697417) - row["magnitude"])) > 1635 mag
+  expect conditional_result
+  by interval_enclosure
+
+claim corrected_positive_residual_contrast: sum(row in contrast_rows, row["weight"] * (sn_magnitude_floor(row["z"], 0.697488) - row["magnitude"])) > 1624 mag
+  expect conditional_result
+  by interval_enclosure
+
+-- A joint comparison validates the released covariance including its cross row.
+compare released_joint_covariance: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ flat_lcdm_background
+  at little_h = 0.72, bc = 0.149, M_B = -19.30421 mag
+  accept chi2 <= 100
+  expect compared
+  by consistency_graph
+
+-- Evaluate w^T S w on the released covariance cells.
+def covariance_cell(j, c1: mag^2, c2: mag^2, c3: mag^2, c4: mag^2, c5: mag^2, c6: mag^2, c7: mag^2, c8: mag^2, c9: mag^2, c10: mag^2, c11: mag^2, c12: mag^2, c13: mag^2, c14: mag^2, c15: mag^2, c16: mag^2, c17: mag^2, c18: mag^2, c19: mag^2, c20: mag^2): mag^2 =
+  if j == 1 then c1 else
+  if j == 2 then c2 else
+  if j == 3 then c3 else
+  if j == 4 then c4 else
+  if j == 5 then c5 else
+  if j == 6 then c6 else
+  if j == 7 then c7 else
+  if j == 8 then c8 else
+  if j == 9 then c9 else
+  if j == 10 then c10 else
+  if j == 11 then c11 else
+  if j == 12 then c12 else
+  if j == 13 then c13 else
+  if j == 14 then c14 else
+  if j == 15 then c15 else
+  if j == 16 then c16 else
+  if j == 17 then c17 else
+  if j == 18 then c18 else
+  if j == 19 then c19 else
+  if j == 20 then c20 else
+  1 mag^2 / 0
+
+claim contrast_variance: sum(row in contrast_rows, row["weight"] * sum(col in contrast_rows, col["weight"] * covariance_cell(col["index"], row["c1"], row["c2"], row["c3"], row["c4"], row["c5"], row["c6"], row["c7"], row["c8"], row["c9"], row["c10"], row["c11"], row["c12"], row["c13"], row["c14"], row["c15"], row["c16"], row["c17"], row["c18"], row["c19"], row["c20"]))) < 55195 mag^2
+  expect conditional_result
+  by exact_rational
+
+claim original_shape_floor: 1635^2 / 55195 > 48.0485
+  expect conditional_result
+  by exact_rational
+
+claim corrected_shape_floor: 1624^2 / 55195 > 40
+  expect conditional_result
+  by exact_rational

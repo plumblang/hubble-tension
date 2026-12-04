@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["python-flint==0.9.0"]
 # ///
-# TODO(plumb-native): retire this python-flint escape back into native Plumb interval claims once adaptive interval precision (>80 bits) and bisection depth (>12) land (see plumb-notes/TODO.md K1, E4).
+# The historical CPL ellipse cover still uses Arb. Native domain, flat, and fixed-point checks live in research/surrogate_errors/.
 """Uniform and fixed-cosmology bounds for the flagship's rounded GL8 rules."""
 
 from certify_theta import GAMMA, H100, MASS, MASS_TODAY, ONE, epoch, sound
