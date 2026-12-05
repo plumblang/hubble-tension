@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-548dfebad6a7d2a42bb8bfb1170603a03f58f824687ec43d02b149c6bcaa8c71`
+- Attempt: `attempt-ec3edc4ffa4a32fcef43ca70b4502419bb28d9d858100e7c840e782f88eac459`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
 - IR SHA-256: `086ccfc3d0febdffa85b8ca148bf66bfafd604caf04d72aceb20ccf4b2dedeb4`
 - Inputs SHA-256: `0c8f49c9c970fb60127c9bc30f147a96daf839f649720052dbdaf85fb438a8eb`
-- Body SHA-256: `3bec43b48f181bb971b6b603272a15fad59854a5f2ca89fb351dce5791af6239`
+- Body SHA-256: `e65e2c39732cd8112ab786f76399c0701a111019ee49e56d66e33606eb29eff9`
 
 ## Audit Summary
 
@@ -27,9 +27,9 @@
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=284455441271017780711262943165392416127/170141183460469231731687303715884105728 dimensionless (~1.671879))  [assumptions=11, ontology=1]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=142227720635508890355631471582696208111/85070591730234615865843651857942052864 dimensionless (~1.671879))  [assumptions=11, ontology=1]
   - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=12, ontology=2]
-  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=560347062961164647719015395556423901628315/87112285931760246646623899502532662132736 dimensionless (~6.432469))  [assumptions=11, ontology=1]
+  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=2241388251844658590876061582225695606687999/348449143727040986586495598010130648530944 dimensionless (~6.432469))  [assumptions=11, ontology=1]
   - std.cosmology.expansion::deuterium COMPARED(chi2.hi=717664589096706488273313313137702866192626953125/411047335499316445744786359201454599278231027712 dimensionless (~1.745941))  [assumptions=10, ontology=1]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=11, ontology=2]
   - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn]: pantheon_plus_disjoint_sn exceeds its budget over the remaining parameter domain  [assumptions=64, ontology=1]

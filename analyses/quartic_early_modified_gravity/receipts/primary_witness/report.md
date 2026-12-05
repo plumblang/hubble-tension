@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-d6140f45b5bd105eaa3fc1b3d3f8ea3f4ff5ced0c64e4978b97ef59f86c22bc3`
+- Attempt: `attempt-4b2a59c719ac49d056dcc8fc58babc71b291abe5a160e6badc20915e02fcfc30`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
 - IR SHA-256: `fe7f1219a38f8179e45c9ad078705d2a47c40f441b2ad5fc2071bc8a2f71c7e2`
 - Inputs SHA-256: `5e24555e0cdfaacce048b4ad58f8896b222fc8b9a26ab6a542f570dc9a053338`
-- Body SHA-256: `d02944573d28155a22f2d2836334dd59d0e52d8acf532988750588d597bdeed3`
+- Body SHA-256: `419c4c383aeca8e114d08622d37b35d3520e821caef3fe36e47a47b4a863093d`
 
 ## Audit Summary
 
@@ -28,7 +28,7 @@
 
   - std.cosmology.expansion::age     COMPARED(chi2=1237562041/625000000 dimensionless (~1.980099))  [assumptions=15, ontology=1]
   - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=16, ontology=2]
-  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=8859401116963307516116399405536100784829613/1393796574908163946345982392040522594123776 dimensionless (~6.356309))  [assumptions=16, ontology=1]
+  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=1107425139620413439514549925692012598217165/174224571863520493293247799005065324265472 dimensionless (~6.356309))  [assumptions=16, ontology=1]
   - std.cosmology.expansion::deuterium BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  [assumptions=12, ontology=1]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=14, ontology=2]
   - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn]: pantheon_plus_disjoint_sn exceeds its budget over the remaining parameter domain  [assumptions=66, ontology=1]

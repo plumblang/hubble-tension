@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-f6e0f72b3eca327f2b7cf14a88dd85b8bd09dd790d826b635fea669c429f562d`
+- Attempt: `attempt-cc1b6b1a52164d5db84c89e877e29446bf24c9f6bc9c8c3ec4a8802b92c9adda`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
 - IR SHA-256: `a022f3f79587febdd50ccd62ad145075538d94bd0052495aafac9c7a43735dae`
 - Inputs SHA-256: `0f4ab50f03a517da0de1986ad23fd9b777ab8880d06afa2f1c48eb0e94493130`
-- Body SHA-256: `4122fe13e82252c318ca9a6f8c41cf469ab4e2478596a1d3ed058dcd8f55c1f2`
+- Body SHA-256: `92b06861488f62c0bfd34d6f157d4b6d8665df4d60aa438bbf1c23340f6f59b0`
 
 ## Audit Summary
 
@@ -25,7 +25,7 @@
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=168946274768600690716788142582801713941/85070591730234615865843651857942052864 dimensionless (~1.985954))  [assumptions=13, ontology=2]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=337892549537201381433572303423103373751/170141183460469231731687303715884105728 dimensionless (~1.985954))  [assumptions=13, ontology=2]
   - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=11, ontology=2]
   - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  [assumptions=12, ontology=2]
   - std.cosmology.expansion::deuterium BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  [assumptions=5, ontology=2]

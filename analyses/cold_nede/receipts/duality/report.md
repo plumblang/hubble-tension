@@ -1,6 +1,6 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-4b075f53d34c53cf6e4fba540cdd48541449b05f4dfa08449a74e5de2081e305`
+- Attempt: `attempt-3b22c743178fe966665e8d3a9b56a75ca9ac98397e962430c52e3e1001409267`
 - Target: `analyses/cold_nede/candidate.plumb`
 - IR SHA-256: `0bb2aa3393ba1d1364f1d6104ae7e5966c5e74c7419572fea9c582193d8fc8e1`
 - Inputs SHA-256: `7cedcd88a9b3fdb649d6cd1e53c6aeb5602e13260087ddfb9d464e8385e26ea2`

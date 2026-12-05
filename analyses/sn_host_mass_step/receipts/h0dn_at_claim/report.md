@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-d53e2ee20a77fcd73f755fc809f66c879ff2a9cde4eda0922ee090f9c7d56e16`
+- Attempt: `attempt-5c6be8ce5b3c757bd4b5af13b288a0c7953fe8b0181566f5f911a1ba6f8c5113`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
 - IR SHA-256: `775be40bd35627bcb9943fca81da064ab99960d4825fcd19d157ffb4829615c4`
 - Inputs SHA-256: `12b3c17a341e0945f42ff79a9a6611eb3cdb9aaccf4bd422b02c0d28a36832df`
-- Body SHA-256: `6eb7d400d28688d02b5b3f1df5abf91b6dceb83d31cb7a6e86a7de8a3bebdc72`
+- Body SHA-256: `31c98ebaf558a6f1c2eeb9a0c20c7ef271fd4cb6b60d661cd098c148262c55eb`
 
 ## Audit Summary
 
@@ -23,7 +23,7 @@
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 266590790974525329952912107535649041823/10633823966279326983230456482242756608  [assumptions=14, ontology=1]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 538544656668459098463300771058034844913/21267647932558653966460912964485513216  [assumptions=14, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -85,7 +85,7 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - std.cosmology.expansion.h0dn::early_cmb::box.little_h
 
-  - std.cosmology.expansion.h0dn::global_joint CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [planck_pr4_camspec_compressed]; joint chi2 >= 67683656021466029000528103792118395283097346307724921772465938104554356156469968289/655916841683280156681209354199305563258234240005492931821568000000000000000000000  [assumptions=34, ontology=2]
+  - std.cosmology.expansion.h0dn::global_joint CONFLICT(CertifiedEnclosure): core [desi_dr2_bao]: the declared budgets have no common witness (joint chi2 >= 538544656668459098463300771058034844913/21267647932558653966460912964485513216)  [assumptions=34, ontology=2]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -93,15 +93,9 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - calibration.codata_2022
 
-- ontology.standard_bbn_recombination
-
 - regime.blackbody_photon_gas
 
-- regime.early_cmb_compression
-
 - regime.hyrec_camb_epochs
-
-- regime.linearized_theta_star
 
 - regime.radiation_matter_drag
 
@@ -115,6 +109,28 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - std.cosmology.expansion.h0dn::global_joint::box.little_h
 
-Conflict core enumeration is incomplete.
+- ontology.cold_dark_matter, ontology.standard_bbn_recombination
 
-  - std.cosmology.expansion.h0dn::h0dn_local COMPARED(chi2.hi=366497435084483884088893489993889768093/42535295865117307932921825928971026432 dimensionless (~8.616313))  [assumptions=11, ontology=0]
+- ontology.cold_dark_matter, regime.early_cmb_compression
+
+- ontology.cold_dark_matter, regime.linearized_theta_star
+
+- ontology.standard_bbn_recombination, regime.gl8_quadrature
+
+- ontology.standard_bbn_recombination, regime.template_near_fiducial
+
+- ontology.standard_bbn_recombination, stat.desi_dr2_lya_bao_shift
+
+- regime.early_cmb_compression, regime.gl8_quadrature
+
+- regime.early_cmb_compression, regime.template_near_fiducial
+
+- regime.early_cmb_compression, stat.desi_dr2_lya_bao_shift
+
+- regime.gl8_quadrature, regime.linearized_theta_star
+
+- regime.linearized_theta_star, regime.template_near_fiducial
+
+- regime.linearized_theta_star, stat.desi_dr2_lya_bao_shift
+
+  - std.cosmology.expansion.h0dn::h0dn_local COMPARED(chi2.hi=183248717542241942044446744996944884047/21267647932558653966460912964485513216 dimensionless (~8.616313))  [assumptions=11, ontology=0]

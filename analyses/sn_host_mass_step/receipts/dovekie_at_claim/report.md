@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-aae205108995a787d2d4cfab6c5c892b2a290ed5515e42b7d3515353df51c132`
+- Attempt: `attempt-e685748fbd81b7b1d84e3ed72dde8a4126025c8aa00c1f81bfb25fc283562ce5`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
 - IR SHA-256: `d059be887a76621bfdb3404a553db32e19c85d56964d8090222308ea29e7c250`
 - Inputs SHA-256: `7f1b2c283f775db94bc707a791d7519a5c3264dcac0af200c58110a81c0e8006`
-- Body SHA-256: `fb5becbbfcca6641205dcdf48c09cc7658dbd53af8bf82c1e9d6dbbee369c68d`
+- Body SHA-256: `4e1cb3c1089a8c2e2537576f9ef30c8a0a54fe92b2092d3f8195e04ef5556586`
 
 ## Audit Summary
 
@@ -26,7 +26,7 @@
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 266590790974525329952912107535649041823/10633823966279326983230456482242756608  [assumptions=14, ontology=1]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 538544656668459098463300771058034844913/21267647932558653966460912964485513216  [assumptions=14, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -59,5 +59,5 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 - std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h
 
   - std.cosmology.expansion.dovekie::dovekie_sn UNRESOLVED(BoundTooLoose): consistency search reached max_validated_boxes (progress 64, limit 64)  [assumptions=7, ontology=0]
-  - std.cosmology.expansion.dovekie::global_joint UNRESOLVED(BoundTooLoose): consistency search reached max_validated_boxes (progress 64, limit 64)  [assumptions=22, ontology=1]
+  - std.cosmology.expansion.dovekie::global_joint UNRESOLVED(BoundTooLoose): consistency search reached max_validated_boxes (progress 65, limit 64)  [assumptions=22, ontology=1]
   - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `calibration.shoes_2022_baseline`, which the model does not grant  [assumptions=11, ontology=0]

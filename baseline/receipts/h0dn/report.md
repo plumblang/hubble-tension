@@ -1,10 +1,10 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-866b7a771ebe5545748e925738c292f13a0c0a64e6652dc37fe50c2b81fccc83`
+- Attempt: `attempt-7d5ae19443d9ba7677fd9adfa414e7570a24fbb183dc3673b933ca7bec5b453f`
 - Target: `baseline/candidate.plumb`
 - IR SHA-256: `0c8be4ee0fcfe250f4b7f6a6d978a4bac1cccec1071d753060597b232ea7b73b`
 - Inputs SHA-256: `4a271cf8e76961864b160f4baf47e68e9cfca984d06b04ac8e75c74517b579bc`
-- Body SHA-256: `da2116bb3e118cc0e857944374d0c2498dacfe78e68705e44fd7959091fa918b`
+- Body SHA-256: `d87d4338068954932b89066d0aad96066eb3d678bf2730d24f55f481d4fbf5ea`
 
 ## Audit Summary
 
@@ -22,9 +22,9 @@
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=32346764336771207539406928108090300069/1329227995784915872903807060280344576 dimensionless (~24.335001))  [assumptions=13, ontology=1]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=129387057347084830157627424440867552165/5316911983139663491615228241121378304 dimensionless (~24.335001))  [assumptions=13, ontology=1]
   - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  [assumptions=12, ontology=1]
-  - std.cosmology.expansion.h0dn::global_joint CONFLICT(CertifiedEnclosure): core [h0dn_v00_h0_mb,planck_pr4_camspec_compressed]: h0dn_v00_h0_mb exceeds its budget over the remaining parameter domain  [assumptions=36, ontology=2]
+  - std.cosmology.expansion.h0dn::global_joint CONFLICT(CertifiedEnclosure): core [h0dn_v00_h0_mb,planck_pr4_camspec_compressed]: the budget projections on little_h are disjoint  [assumptions=36, ontology=2]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -78,4 +78,4 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 Conflict core enumeration is incomplete.
 
-  - std.cosmology.expansion.h0dn::h0dn_local COMPARED(chi2.hi=10755345824577750481564880509741189510868186791555/153745743992709786577396415195543117853121992196096 dimensionless (~0.069955))  [assumptions=13, ontology=0]
+  - std.cosmology.expansion.h0dn::h0dn_local COMPARED(chi2.hi=95218363492756979092226533324433676173/1361129467683753853853498429727072845824 dimensionless (~0.069955))  [assumptions=13, ontology=0]

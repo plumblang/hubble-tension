@@ -1,30 +1,26 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "certificate_memo_hits": [
-      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
-      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
-    ],
-    "attempt_id": "attempt-e2013528a7e7791897c0d2733b5514b2dba204e1fe011ab53fd6a173d252ae78",
-    "timestamp_utc": "unix:1796406195",
-    "plumb_version": "0.0.1",
+    "attempt_id": "attempt-4565a9f25f9e664d70598ca6274bebd1a3f5666a84e2b1bfb4396d6c080a180c",
+    "timestamp_utc": "unix:1796433365",
+    "plumb_version": "0.1.0",
     "target": "analyses/ide_h_rho_dm/candidate.plumb",
     "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
     "inputs_sha256": "6235111e5a69d8522997eb4801db052b27ac8052a0c5ae9865aabd68004120fd",
     "ir_sha256": "40b70f9377688d2164b341c2f48da2fba71496661516fdc11d4c38ff3d958839",
-    "body_sha256": "cf19b33aec3125c96477d8ce9d1ff376a3941b931e09bb0b2071081d185064a1",
+    "body_sha256": "93917756638ef9dda264439ba5a81612774c3273f09d5f82f12e7ef4c3ee5c50",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "contradicted",
       "secondary_statuses": [
-        "vacuous",
-        "unresolved"
+        "uncovered",
+        "vacuous"
       ],
-      "next_action": "escalate_tier",
+      "next_action": "retire",
       "complexity": {
         "free_parameters": 6,
         "numeric_literals": 82,
@@ -52,7 +48,7 @@
       "counts": {
         "blocked": 4,
         "compared": 4,
-        "unresolved": 1
+        "conflict": 1
       },
       "first_blocked": "std.cosmology.expansion::bao"
     },
@@ -91,7 +87,7 @@
               "observation_sha256": "inline:valcin_2026_gc_age",
               "prediction_sha256": "bridge:ide_h_rho_dm.age.globular_cluster",
               "axis_sha256": "",
-              "value": "106653489556135255213843329155720439515/340282366920938463463374607431768211456",
+              "value": "426613958224541020855373316622881758387/1361129467683753853853498429727072845824",
               "unit": "dimensionless"
             }
           }
@@ -188,8 +184,8 @@
           "at.little_h.hi": "693/1000",
           "at.little_h.lo": "6783/10000",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "106653489556135255213843329155720439515/340282366920938463463374607431768211456",
-          "chi2_min.hi": "57641079070568003214574600148937714815/340282366920938463463374607431768211456",
+          "chi2.hi": "426613958224541020855373316622881758387/1361129467683753853853498429727072845824",
+          "chi2_min.hi": "57641079070568003214574600148937714875/340282366920938463463374607431768211456",
           "chi2_min.lo": "0",
           "param.b.hi": "567/25000",
           "param.b.lo": "551/25000",
@@ -331,7 +327,7 @@
               "prediction_sha256": "bridge:ide_h_rho_dm.cc.bc03_rate",
               "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
-              "value": "2195128416900502624906453690117750962208899/348449143727040986586495598010130648530944",
+              "value": "2195128416900502624906453690117750962376401/348449143727040986586495598010130648530944",
               "unit": "dimensionless"
             }
           }
@@ -418,9 +414,9 @@
           "at.little_h.hi": "693/1000",
           "at.little_h.lo": "6783/10000",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "2195128416900502624906453690117750962208899/348449143727040986586495598010130648530944",
-          "chi2_min.hi": "2186637289838247568503180241944284139772545/348449143727040986586495598010130648530944",
-          "chi2_min.lo": "2807011854333227086743857795581315260938713/696898287454081973172991196020261297061888",
+          "chi2.hi": "2195128416900502624906453690117750962376401/348449143727040986586495598010130648530944",
+          "chi2_min.hi": "1093318644919123784251590120972142069951997/174224571863520493293247799005065324265472",
+          "chi2_min.lo": "44741107213016790067795316292338160782561/10889035741470030830827987437816582766592",
           "param.b.hi": "567/25000",
           "param.b.lo": "551/25000",
           "param.b.unit": "Dimensionless",
@@ -664,9 +660,10 @@
         "disposition": {
           "disposition": "evaluated",
           "outcome": {
-            "outcome": "unresolved",
-            "reason": "bound_too_loose",
-            "detail": "consistency search reached max_validated_boxes (progress 64, limit 64)"
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "a certified block lower bound exceeds its budget throughout the parameter domain"
           }
         },
         "assumptions": {
@@ -935,15 +932,9 @@
           "at.little_h.hi": "693/1000",
           "at.little_h.lo": "6783/10000",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "171256453667140239590701/9223372036854775808",
-          "chi2.lo": "0",
-          "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::clocks,std.cosmology.expansion::age",
-          "search.exhausted_cap": "max_validated_boxes",
-          "search.exhausted_limit": "64",
-          "search.exhausted_progress": "64",
-          "search.shared_box.exhausted_cap": "max_shared_box_nodes",
-          "search.shared_box.exhausted_limit": "128",
-          "search.shared_box.exhausted_progress": "128"
+          "conflict_core.minimal": "unproved",
+          "conflict_cores.complete": "false",
+          "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::clocks,std.cosmology.expansion::age"
         }
       },
       "std.cosmology.expansion::helium": {

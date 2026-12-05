@@ -1,6 +1,6 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-4c1ca9fa601d541e1b81575ba96baf4f67453152ae2095571a7e9ed816d052dd`
+- Attempt: `attempt-ac0f869cb259bf86155efe01c421f7d256510915ff72f2d25322a4e9ba02528a`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
 - IR SHA-256: `444b751d9cb23be5a90fa1b8095e01c1c3349de767d19d1c00406533c6d96155`
 - Inputs SHA-256: `39943c424fed79f34a217841058b8d51fa971d66000fd4a015799ba238257b44`

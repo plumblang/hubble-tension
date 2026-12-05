@@ -1,18 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "certificate_memo_hits": [
-      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
-      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
-    ],
-    "attempt_id": "attempt-716abfc76f58b2ba4a2494206c216ba058f4bd8b8d6c0abc99c74591f1234b2b",
-    "timestamp_utc": "unix:1796406983",
-    "plumb_version": "0.0.1",
+    "attempt_id": "attempt-533fdc77da37e919aed98dd229753d411442b4d315b35738c290e04ab73ee250",
+    "timestamp_utc": "unix:1796433363",
+    "plumb_version": "0.1.0",
     "target": "analyses/sn_host_mass_step/candidate.plumb",
     "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
     "inputs_sha256": "fb80e4fc30ec7a0409d55ec3f3473c7b39565dd84ed196155dadccbdb83dacbc",
     "ir_sha256": "25ac8f3e8e133a4e891cf86111228df51334735edc6aa0f01afad465caee6fb2",
-    "body_sha256": "30f28f0ace0fdbb7620f7b00f6c027e40caec4d5b4cf6f88f18d2290e6a4d432",
+    "body_sha256": "c1c80d252a19568f4ed6f98bc7a350bd642c5afca8cafd7f9fa1234dc4ff74f1",
     "execution": {
       "state": "completed"
     }
@@ -21,8 +17,7 @@
     "audit_summary": {
       "status": "contradicted",
       "secondary_statuses": [
-        "uncovered",
-        "unresolved"
+        "uncovered"
       ],
       "next_action": "retire",
       "complexity": {
@@ -48,8 +43,7 @@
       "counts": {
         "blocked": 1,
         "compared": 5,
-        "conflict": 2,
-        "unresolved": 1
+        "conflict": 3
       },
       "first_blocked": "std.cosmology.expansion::sn_shape"
     },
@@ -88,7 +82,7 @@
               "observation_sha256": "inline:valcin_2026_gc_age",
               "prediction_sha256": "bridge:flat_lcdm_background.age.globular_cluster",
               "axis_sha256": "",
-              "value": "84249649113639636194996787173780007919/21267647932558653966460912964485513216",
+              "value": "336998596454558544779987148695120031749/85070591730234615865843651857942052864",
               "unit": "dimensionless"
             }
           }
@@ -178,8 +172,8 @@
           "at.delay.unit": "Gyr",
           "at.little_h.fixed": "4579/6250",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "84249649113639636194996787173780007919/21267647932558653966460912964485513216",
-          "chi2_min.hi": "84249649113639636194996787173780007919/21267647932558653966460912964485513216",
+          "chi2.hi": "336998596454558544779987148695120031749/85070591730234615865843651857942052864",
+          "chi2_min.hi": "185695004168339631188868171838561898339/85070591730234615865843651857942052864",
           "chi2_min.lo": "0",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
@@ -234,9 +228,10 @@
         "disposition": {
           "disposition": "evaluated",
           "outcome": {
-            "outcome": "unresolved",
-            "reason": "optimizer_inconclusive",
-            "detail": "consistency search reached max_bb_nodes (progress 4096, limit 4096)"
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 538544656668459098463300771058034844913/21267647932558653966460912964485513216"
           }
         },
         "assumptions": {
@@ -359,9 +354,62 @@
           "at.delay.unit": "Gyr",
           "at.little_h.fixed": "4579/6250",
           "at.little_h.unit": "Dimensionless",
-          "search.exhausted_cap": "max_bb_nodes",
-          "search.exhausted_limit": "4096",
-          "search.exhausted_progress": "4096"
+          "chi2_min.hi": "241510493786625674258182156157124761801/1329227995784915872903807060280344576",
+          "chi2_min.lo": "538544656668459098463300771058034844913/21267647932558653966460912964485513216",
+          "conflict_core": "desi_dr2_bao",
+          "conflict_core.assumptions": "calibration.cand.host_mass_reassignment,calibration.codata_2022,ontology.cold_dark_matter,regime.blackbody_photon_gas,regime.gl8_quadrature,regime.hyrec_camb_epochs,regime.radiation_matter_drag,regime.single_momentum_neutrino,regime.template_near_fiducial,stat.desi_dr2_lya_bao_shift,stat.gaussian_compressed,std.cosmology.expansion::bao::box.b,std.cosmology.expansion::bao::box.bc,std.cosmology.expansion::bao::box.little_h",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "desi_dr2_bao",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "538544656668459098463300771058034844913/21267647932558653966460912964485513216"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "calibration.cand.host_mass_reassignment"
+            ],
+            [
+              "calibration.codata_2022"
+            ],
+            [
+              "ontology.cold_dark_matter"
+            ],
+            [
+              "regime.blackbody_photon_gas"
+            ],
+            [
+              "regime.gl8_quadrature"
+            ],
+            [
+              "regime.hyrec_camb_epochs"
+            ],
+            [
+              "regime.radiation_matter_drag"
+            ],
+            [
+              "regime.single_momentum_neutrino"
+            ],
+            [
+              "regime.template_near_fiducial"
+            ],
+            [
+              "stat.desi_dr2_lya_bao_shift"
+            ],
+            [
+              "stat.gaussian_compressed"
+            ],
+            [
+              "std.cosmology.expansion::bao::box.b"
+            ],
+            [
+              "std.cosmology.expansion::bao::box.bc"
+            ],
+            [
+              "std.cosmology.expansion::bao::box.little_h"
+            ]
+          ],
+          "complete": true
         }
       },
       "std.cosmology.expansion::clocks": {
@@ -397,7 +445,7 @@
               "prediction_sha256": "bridge:flat_lcdm_background.cc.bc03_rate",
               "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
-              "value": "5174631408400141283350328833939156953894809/696898287454081973172991196020261297061888",
+              "value": "5174631408400141283350328833939156954341575/696898287454081973172991196020261297061888",
               "unit": "dimensionless"
             }
           }
@@ -486,9 +534,9 @@
           "at.delay.unit": "Gyr",
           "at.little_h.fixed": "4579/6250",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "5174631408400141283350328833939156953894809/696898287454081973172991196020261297061888",
-          "chi2_min.hi": "41387591246658921474913193735547393299081703/5575186299632655785383929568162090376495104",
-          "chi2_min.lo": "6193553933799028230507653765514433312964657/1393796574908163946345982392040522594123776",
+          "chi2.hi": "5174631408400141283350328833939156954341575/696898287454081973172991196020261297061888",
+          "chi2_min.hi": "1289799429682516454665328409652254705965835/174224571863520493293247799005065324265472",
+          "chi2_min.lo": "254425936596021193447037497725971758654471/43556142965880123323311949751266331066368",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
           "param.M_B.unit": "mag",
@@ -543,7 +591,7 @@
               "observation_sha256": "inline:cooke_2018_dh",
               "prediction_sha256": "bridge:flat_lcdm_background.bbn.deuterium_ratio",
               "axis_sha256": "",
-              "value": "14864955176238123739596600207472481914499897892481/13154638780217017480898342267759387724789756877956",
+              "value": "384524593647604221505693963306815358681/340282366920938463463374607431768211456",
               "unit": "dimensionless"
             }
           }
@@ -638,14 +686,14 @@
           "at.delay.unit": "Gyr",
           "at.little_h.fixed": "4579/6250",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "14864955176238123739596600207472481914499897892481/13154638780217017480898342267759387724789756877956",
-          "chi2_min.hi": "326840836101631903285989896379625656910705059779281/329382357030488398802011053890592230356333908456900",
+          "chi2.hi": "384524593647604221505693963306815358681/340282366920938463463374607431768211456",
+          "chi2_min.hi": "342114630290986934101810635042128012147/1361129467683753853853498429727072845824",
           "chi2_min.lo": "0",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
           "param.M_B.unit": "mag",
           "param.b.hi": "117/5000",
-          "param.b.lo": "107/5000",
+          "param.b.lo": "219/10000",
           "param.b.unit": "Dimensionless",
           "param.bc.hi": "3/20",
           "param.bc.lo": "13/100",
@@ -992,7 +1040,7 @@
             "outcome": "conflict",
             "kind": "certified_enclosure",
             "method": "statistical_comparison",
-            "witness": "core [pantheon_plus_calibrator_mb,planck_pr4_camspec_compressed]: planck_pr4_camspec_compressed exceeds its budget over the remaining parameter domain"
+            "witness": "core [planck_pr4_camspec_compressed]: the budget projections on b are disjoint"
           }
         },
         "assumptions": {
@@ -1452,15 +1500,57 @@
           "at.delay.unit": "Gyr",
           "at.little_h.fixed": "4579/6250",
           "at.little_h.unit": "Dimensionless",
-          "conditional.chi2.lo": "4384374616801015178960338323633655211129/461168601842738790400000000000000000000",
-          "conditional.observed": "planck_pr4_camspec_compressed",
-          "conflict_core": "pantheon_plus_calibrator_mb,planck_pr4_camspec_compressed",
-          "conflict_core.assumptions": "calibration.cand.host_mass_reassignment,calibration.codata_2022,calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,calibration.pantheon_cepheid_distances,calibration.sn_standardization,ontology.standard_bbn_recombination,regime.blackbody_photon_gas,regime.early_cmb_compression,regime.hyrec_camb_epochs,regime.linearized_theta_star,regime.radiation_matter_drag,regime.single_momentum_neutrino,stat.anchor_systematic_gaussian,stat.gaussian_compressed,stat.gaussian_geometric,std.cosmology.expansion::global_joint::box.M_B,std.cosmology.expansion::global_joint::box.b,std.cosmology.expansion::global_joint::box.bc,std.cosmology.expansion::global_joint::box.little_h",
-          "conflict_core.minimal": "unproved",
-          "conflict_core.size": "2",
-          "conflict_cores": "",
+          "conflict_core": "planck_pr4_camspec_compressed",
+          "conflict_core.assumptions": "calibration.cand.host_mass_reassignment,calibration.codata_2022,ontology.standard_bbn_recombination,regime.blackbody_photon_gas,regime.early_cmb_compression,regime.hyrec_camb_epochs,regime.linearized_theta_star,regime.radiation_matter_drag,regime.single_momentum_neutrino,stat.gaussian_compressed,std.cosmology.expansion::global_joint::box.b,std.cosmology.expansion::global_joint::box.bc,std.cosmology.expansion::global_joint::box.little_h",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "planck_pr4_camspec_compressed",
           "conflict_cores.complete": "false",
           "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::bao,std.cosmology.expansion::early,std.cosmology.expansion::deuterium,std.cosmology.expansion::helium,std.cosmology.expansion::clocks,std.cosmology.expansion::age"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "calibration.cand.host_mass_reassignment"
+            ],
+            [
+              "calibration.codata_2022"
+            ],
+            [
+              "ontology.standard_bbn_recombination"
+            ],
+            [
+              "regime.blackbody_photon_gas"
+            ],
+            [
+              "regime.early_cmb_compression"
+            ],
+            [
+              "regime.hyrec_camb_epochs"
+            ],
+            [
+              "regime.linearized_theta_star"
+            ],
+            [
+              "regime.radiation_matter_drag"
+            ],
+            [
+              "regime.single_momentum_neutrino"
+            ],
+            [
+              "stat.gaussian_compressed"
+            ],
+            [
+              "std.cosmology.expansion::global_joint::box.b"
+            ],
+            [
+              "std.cosmology.expansion::global_joint::box.bc"
+            ],
+            [
+              "std.cosmology.expansion::global_joint::box.little_h"
+            ]
+          ],
+          "complete": true
         }
       },
       "std.cosmology.expansion::helium": {
@@ -1495,7 +1585,7 @@
               "observation_sha256": "inline:aver_2021_yp",
               "prediction_sha256": "bridge:flat_lcdm_background.bbn.helium_mass_fraction",
               "axis_sha256": "",
-              "value": "629463174488907944940261176032847394687543621473641/2639837332428943396005405729093786204253528155750400",
+              "value": "324558208603815608030919166601677354793/1361129467683753853853498429727072845824",
               "unit": "dimensionless"
             }
           }
@@ -1584,8 +1674,8 @@
           "at.delay.unit": "Gyr",
           "at.little_h.fixed": "4579/6250",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "629463174488907944940261176032847394687543621473641/2639837332428943396005405729093786204253528155750400",
-          "chi2_min.hi": "7670239568087560008173550424252688812898094390502009/42310129970086980758090309402440216489988479082292100",
+          "chi2.hi": "324558208603815608030919166601677354793/1361129467683753853853498429727072845824",
+          "chi2_min.hi": "421063361602815346142673075888843791279/2722258935367507707706996859454145691648",
           "chi2_min.lo": "28094448940928575298046725268283894680543428461249/216257266087640617797213546018499967547591419822500",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",

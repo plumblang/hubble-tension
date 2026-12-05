@@ -1,30 +1,27 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "certificate_memo_hits": [
-      "36593751d12bff29acd29b11552a47947def8e7f5b200da314e99d265b9d0fd4",
-      "4bbed611fefd8f07b3caeee8683d8ccdb386b6b227cb9186b61b0f6e63b27a9c"
-    ],
-    "attempt_id": "attempt-71fff4aaaea64e58e02135081329d35e149c458c78c207877ff4140255f55da0",
-    "timestamp_utc": "unix:1796406471",
-    "plumb_version": "0.0.1",
+    "attempt_id": "attempt-810eb288f74f7676fcedbb3f4a8cee24d4a93f610a9f703e109ba2272c0f057c",
+    "timestamp_utc": "unix:1796433368",
+    "plumb_version": "0.1.0",
     "target": "analyses/timescape/candidate.plumb",
     "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
     "inputs_sha256": "21ddceb59b6be1fe8ad968be4509327b96647a9c1817e324c328883148bd090c",
     "ir_sha256": "1eb98310bc4e0ad986a4f0933cb1e031c6cfbef3e73f58fb006635b1c7cb2c96",
-    "body_sha256": "9ce48fd0edf7ca2169926ec8c2b02007f44feca72d60ed6ab1bf41d1be2702f8",
+    "body_sha256": "9c16c92e2f9cc2f507384d2b0662512d8341b7f2b1382ad5d1193d504f46fda0",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "contradicted",
       "secondary_statuses": [
+        "uncovered",
         "vacuous",
         "unresolved"
       ],
-      "next_action": "escalate_tier",
+      "next_action": "retire",
       "complexity": {
         "free_parameters": 4,
         "numeric_literals": 22,
@@ -55,7 +52,8 @@
       "counts": {
         "blocked": 5,
         "compared": 2,
-        "unresolved": 2
+        "conflict": 1,
+        "unresolved": 1
       },
       "first_blocked": "std.cosmology.expansion::bao"
     },
@@ -94,7 +92,7 @@
               "observation_sha256": "inline:valcin_2026_gc_age",
               "prediction_sha256": "bridge:timescape.age.globular_cluster",
               "axis_sha256": "",
-              "value": "71840136152017854615791132828529493779/42535295865117307932921825928971026432",
+              "value": "287360544608071418463164531314117975057/170141183460469231731687303715884105728",
               "unit": "dimensionless"
             }
           }
@@ -169,8 +167,8 @@
           "at.delay.hi": "2/5",
           "at.delay.lo": "1/5",
           "at.delay.unit": "Gyr",
-          "chi2.hi": "71840136152017854615791132828529493779/42535295865117307932921825928971026432",
-          "chi2_min.hi": "71840136152017854615791132828529493779/42535295865117307932921825928971026432",
+          "chi2.hi": "287360544608071418463164531314117975057/170141183460469231731687303715884105728",
+          "chi2_min.hi": "287360544608071418463164531314117975057/170141183460469231731687303715884105728",
           "chi2_min.lo": "0",
           "param.H_bare.hi": "65",
           "param.H_bare.lo": "40",
@@ -628,9 +626,10 @@
         "disposition": {
           "disposition": "evaluated",
           "outcome": {
-            "outcome": "unresolved",
-            "reason": "bound_too_loose",
-            "detail": "consistency search reached max_validated_boxes (progress 65, limit 64)"
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "a certified block lower bound exceeds its budget throughout the parameter domain"
           }
         },
         "assumptions": {
@@ -837,15 +836,9 @@
           "at.delay.hi": "2/5",
           "at.delay.lo": "1/5",
           "at.delay.unit": "Gyr",
-          "chi2.hi": "3663061846179585879621429/18446744073709551616",
-          "chi2.lo": "0",
-          "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::age",
-          "search.exhausted_cap": "max_validated_boxes",
-          "search.exhausted_limit": "64",
-          "search.exhausted_progress": "65",
-          "search.shared_box.exhausted_cap": "max_shared_box_nodes",
-          "search.shared_box.exhausted_limit": "128",
-          "search.shared_box.exhausted_progress": "128"
+          "conflict_core.minimal": "unproved",
+          "conflict_cores.complete": "false",
+          "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::age"
         }
       },
       "std.cosmology.expansion::helium": {

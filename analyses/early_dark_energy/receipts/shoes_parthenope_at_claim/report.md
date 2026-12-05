@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-91b35ee0344d443cefa07847fba0cfd22d1317ff22c681f250c1652bf5d6c80a`
+- Attempt: `attempt-4c6b1a4786f28eb19d32d618e4b619fbc76dada262a6ff0607060a9093c72158`
 - Target: `analyses/early_dark_energy/candidate.plumb`
 - IR SHA-256: `1883a54c7daac2027ae162e72224f855d037981dc5ccd64f17224a1b9e1acdbf`
 - Inputs SHA-256: `f7cca42caea8529fbe6964c486092b082c6bb175700ddc94fedc049e325fb5e7`
-- Body SHA-256: `e213cd504756a50637890d443935415b5889654c70d69646dd5940fb0193167b`
+- Body SHA-256: `170ab310490d872e484666935378cff07b57ec77b6b726bab289d955f2698ef3`
 
 ## Audit Summary
 
@@ -44,7 +44,20 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 - std.cosmology.expansion::deuterium::box.b
 
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=9, ontology=2]
-  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  [assumptions=20, ontology=1]
-  - std.cosmology.expansion::helium  COMPARED(chi2.hi=787190720827102633380613856839375285683387979220569/2639837332428943396005405729093786204253528155750400 dimensionless (~0.298197))  [assumptions=6, ontology=1]
+  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [cooke_2018_dh]: cooke_2018_dh exceeds its budget over the remaining parameter domain  [assumptions=20, ontology=1]
+
+Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
+
+- calibration.primordial_deuterium_fit
+
+- ontology.cand.axion_fluid
+
+- regime.pisanti_2021_standard_fit
+
+- stat.abundance_marginal
+
+- std.cosmology.expansion::global_joint::box.b
+
+  - std.cosmology.expansion::helium  COMPARED(chi2.hi=202942142237816362588415368834420287301/680564733841876926926749214863536422912 dimensionless (~0.298197))  [assumptions=6, ontology=1]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=10, ontology=1]
   - std.cosmology.expansion::sn_shape BLOCKED(IncompatibleConditioning): `pantheon_plus_disjoint_sn` is conditioned on `pp_disjoint_20bin` requiring `calibration.pantheon_disjoint`, which the model does not grant  [assumptions=6, ontology=1]
