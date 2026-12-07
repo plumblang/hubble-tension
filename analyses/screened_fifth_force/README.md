@@ -6,7 +6,7 @@ The common enhancement ranges over [0, 0.35]. The coefficient 3.85 selects one s
 
 ## Primary verdict and omission controls
 
-The [primary box](receipts/primary_box/report.md) returns `unresolved` with `next_action = supply_witness`. Its joint search reaches the 64-box limit with a budget still straddled. The [submitted witness](receipts/primary_witness/report.md) also returns `unresolved`, with `next_action = escalate_tier`. The submitted point at $x=0.032$ clears all eight budgets with one set of coordinates. The witness check includes the released calibrator-to-shape covariance. The two supernova scores and the six other scores below are the certified upper bounds for their respective budgets, rounded up. [Executable controls](controls.plumb)
+The [primary box](receipts/primary_box/report.md) and the [submitted witness](receipts/primary_witness/report.md) both return `accommodation` with `next_action = reduce_freedom`. The only added parameter, $x$, is read only by observations in the baseline conflict core. The submitted point at $x=0.032$ clears all eight budgets with one set of coordinates. The witness check includes the released calibrator-to-shape covariance. The two supernova scores and the six other scores below are the certified upper bounds for their respective budgets, rounded up. [Executable controls](controls.plumb)
 
 | Primary block | Upper χ² at the witness | Budget |
 |---|---:|---:|
@@ -29,7 +29,7 @@ In the flat ΛCDM baseline box, imposing both the early CMB and calibrator limit
 
 The primary calibrator is the only primary prediction that reads $x$. The other seven comparisons omit the enhancement from their search coordinates, including the retained diagram with its unchanged magnitude prediction. The [same-host companion](receipts/same_host/report.md) also reads $x$ through the Cepheid and TRGB responses and has its own passing witness. The controls check that changing $x$ changes the budget outcome for each of these two observations. Growth and H0DN still require their own physical transfers.
 
-The omission and parameter-read checks show that $x$ has no predictive surplus in the primary scope. After the witness passes the joint budgets, the classifier recomputes the baseline joint check to determine core membership; its affine-projection certificate records `conflict_core.minimal = unproved` and `conflict_cores.complete = false` with no proven `conflict_cores` entries (matching the [baseline joint receipt](../../baseline/receipts/primary_box/receipt.json)). The separate omission witnesses supply a minimality proof outside that audit. The witness verdict remains `unresolved` until the automated classifier can prove conflict-core minimality. The box run stops at the joint search before this classification step.
+The omission and parameter-read checks show that $x$ has no predictive surplus in the primary scope. After the witness passes the joint budgets, the classifier recomputes the baseline joint check to determine core membership. The [baseline joint receipt](../../baseline/receipts/primary_box/receipt.json) proves the three-observation core minimal and complete, and the separate omission witnesses check the same minimality outside the audit.
 
 Run from the study root with the controls included in its Plumb lockfile. The receipt check verifies the certified bounds and the parameter coordinates recorded by each comparison.
 

@@ -87,7 +87,7 @@ python analyses/cepheid_crowding/reference.py --ladder-cache .cache/upstream --p
 |---|---|
 | [primary_box](receipts/primary_box/report.md) | `incomplete` |
 | [primary_witness](receipts/primary_witness/report.md) | `incomplete` |
-| [fixed_pantheon_template](receipts/fixed_pantheon_template/report.md) | `unresolved` |
+| [fixed_pantheon_template](receipts/fixed_pantheon_template/report.md) | `accommodation` |
 | [growth](receipts/growth/report.md) | `consistent` |
 | [growth_at_claim](receipts/growth_at_claim/report.md) | `consistent` |
 | [dovekie](receipts/dovekie/report.md) | `incomplete` |
@@ -99,4 +99,4 @@ python analyses/cepheid_crowding/reference.py --ladder-cache .cache/upstream --p
 | [duality](receipts/duality/report.md) | `consistent` |
 | [duality_at_claim](receipts/duality_at_claim/report.md) | `consistent` |
 
-In `fixed_pantheon_template`, all nine blocks remain `compared` with matching block verdicts. Under strict `--fix`, the fixed crowding `fraction` stays counted in the theory's declared complexity and is read only by the ladder block inside the baseline's unproven conflict core, so Plumb's accommodation check returns `unresolved`.
+In `fixed_pantheon_template`, all nine blocks remain `compared` with matching block verdicts. Under strict `--fix`, the fixed crowding `fraction` stays counted in the theory's declared complexity and is read only by the ladder block inside the baseline's proven conflict core, so Plumb's accommodation check returns `accommodation`.

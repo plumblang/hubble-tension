@@ -14,8 +14,8 @@ Each row has its own shared-parameter test. Marginal bounds may use different pa
 
 | Case | Verdict | Blocked observations | χ² | Certified conflict cores |
 |---|---|---|---|---|
-| [primary_box](receipts/primary_box/report.md) | incomplete (unaffected, unresolved) | bao, early | age ∈ [0.000, 2.149], clocks ∈ [0.000, 6.429], deuterium ∈ [0.000, 0.993], global_joint ∈ [0.000, 56890.313], helium ∈ [0.129, 0.240], ladder ≤ 0.001, sn_shape ≤ 29.704 | — |
-| [primary_witness](receipts/primary_witness/report.md) | incomplete (unaffected) | bao, early | age ∈ [0.346, 3.644], clocks ≤ 6.652, deuterium ≤ 0.634, global_joint ∈ [51.284, 58.309], helium ≤ 0.279, ladder ≤ 8.028, sn_shape ≤ 35.649 | — |
+| [primary_box](receipts/primary_box/report.md) | incomplete (unaffected) | bao, early | age ∈ [0.000, 2.149], clocks ∈ [0.000, 6.429], deuterium ∈ [0.000, 0.993], global_joint ≈ 54.345, helium ∈ [0.129, 0.240], ladder ≤ 0.001, sn_shape ≤ 29.704 | — |
+| [primary_witness](receipts/primary_witness/report.md) | incomplete (unaffected) | bao, early | age ∈ [0.346, 3.644], clocks ≤ 6.652, deuterium ≤ 0.634, global_joint ∈ [53.949, 53.950], helium ≤ 0.279, ladder ≤ 8.028, sn_shape ≤ 35.649 | — |
 | [growth](receipts/growth/report.md) | incomplete (unaffected) | growth_desi, shear_s8 | — | — |
 | [growth_at_claim](receipts/growth_at_claim/report.md) | incomplete (unaffected) | growth_desi, shear_s8 | — | — |
 | [dovekie](receipts/dovekie/report.md) | incomplete (unaffected) | bao_desi_dr2, shoes_mb | dovekie_sn ≤ 23.520 | — |

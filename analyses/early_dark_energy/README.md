@@ -36,7 +36,7 @@ The cosmology stays fixed in the at-claim column. The unreported absolute magnit
 |---|---|---|---|
 | primary | [incomplete](receipts/primary_box/report.md) | [incomplete](receipts/primary_witness/report.md) | Both central-rate prescriptions admit the Jhaveri D/H value. Early CMB and BAO transfer remain open. |
 | growth | [incomplete](receipts/growth/report.md) | [incomplete](receipts/growth_at_claim/report.md) | DESI velocity and DES shear require perturbations. |
-| dovekie | [incomplete](receipts/dovekie/report.md) | [incomplete](receipts/dovekie_at_claim/report.md) | DR2 template transfer. At the claim, an independent additive-offset fit gives SN χ² = 27.373 against 27. The Plumb SN block is unresolved after subdivision. |
+| dovekie | [incomplete](receipts/dovekie/report.md) | [contradicted](receipts/dovekie_at_claim/report.md) | DR2 template transfer. At the claim, Plumb certifies SN χ² ≥ 27.373 against 27 across the offset range with a Taylor-model enclosure, matching the independent additive-offset fit (27.373). |
 | h0dn | [incomplete](receipts/h0dn/report.md) | [incomplete](receipts/h0dn_at_claim/report.md) | V00 flow cosmography, CMB compression and BAO transfer. |
 | same_host | [unaffected](receipts/same_host/report.md) | [unaffected](receipts/same_host_at_claim/report.md) | Zero host correction gives χ² = 5.060. The initial angle is unused in this scope. The theory exceeds the price limit of 12. |
 | duality | [incomplete](receipts/duality/report.md) | [incomplete](receipts/duality_at_claim/report.md) | The flat-ΛCDM reduction requires a verified transfer to this early history. |

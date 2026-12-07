@@ -41,7 +41,7 @@ Run `python reference.py --sn-cache /path/to/study/.cache` to reproduce the two 
 
 The field box runs from zero to the last simulation anchor, 36.6 pG. The paper's uniform prior extends to 37 pG. For h, ωb and ωbc the study uses [0.6, 0.8], [0.0214, 0.0234] and [0.13, 0.15]. The paper sampled an angular-scale coordinate and wider density ranges. Testing this smaller box leaves its full posterior and the model outside the simulation calibration open. The other study nuisances span [−19.6, −19.1] mag for M_B and [0.2, 0.4] Gyr for delay. [Fit priors, §IV.4](https://arxiv.org/html/2503.09599v2) · [Study protocol](../../ROADMAP.md)
 
-The box audit remains incomplete. Its joint enclosure for the comparable blocks still straddles a budget after the verifier's 64-box search. The fixed median point supplies the certified conflict. [Box receipt](receipts/primary_box/report.md)
+The box audit remains incomplete. Its comparable blocks share a passing point at joint χ² ≈ 54.429, and the blocked observations remain open. The fixed median point supplies the certified conflict. [Box receipt](receipts/primary_box/report.md)
 
 | Scope | Restricted box | Reconstructed medians | Interpretation |
 |---|---|---|---|

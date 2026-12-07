@@ -54,7 +54,7 @@ An independent fixed-background calculation solves the two marginal budget inequ
 
 Each fixed-background shape interval lies below the calibrator interval. The matched β = 0 control shows that this separation also occurs with zero coupling at the same present-day densities. These point calculations leave the full mechanism box open. The calibrated World Cup fit already included a SH0ES magnitude prior. The primary scope withholds the early CMB compression and DESI template comparisons. A full CMB or BAO/RSD interpretation needs model-specific perturbations, templates and reconstruction. [Figure benchmark](receipts/primary_witness/report.md) · [Zero-coupling control](receipts/zero_coupling/report.md) · [Primary box](receipts/primary_box/report.md) · [Fluid A](receipts/fluid_uncalibrated/report.md) · [Fluid A+B](receipts/fluid_calibrated/report.md)
 
-The geodesic box remains incomplete. Its joint enclosure for the comparable blocks still straddles a budget after the verifier's 64-box search. [Box receipt](receipts/primary_box/report.md)
+The geodesic box remains incomplete. Its comparable blocks share a passing point at joint χ² ≈ 52.366, and the blocked observations remain open. [Box receipt](receipts/primary_box/report.md)
 
 Plumb certifies the same two-observation core at all four fixed backgrounds. Enforcing the Pantheon+ calibrator budget gives a lower bound on the retained-shape χ², whose budget is 40.
 
