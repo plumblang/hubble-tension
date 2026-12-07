@@ -35,24 +35,24 @@ To reproduce, build the linked TriggerCLASS revision (`make CC=gcc OPTFLAG='-O2 
 
 ## Expansion audit
 
-The pinned cosmology is **uncovered**. The CMB and DESI comparisons each lack their required transfer premise. At the witness, the 77-light-curve Pantheon+ calibration gives χ² = 4.91329 against 9, and Pantheon+ shape gives 32.30344 against 40. These are marginal block values. The joint check includes their cross-covariance and certifies a common witness on the covered observations at χ² ≈ 55.83746. The other individual blocks give χ² = 5.46 for deuterium with Fields central rates, 0.31 for helium, 6.82 for chronometers and 6.59 for cluster age. The separate PArthENoPE deuterium check crosses its budget at the same pinned cosmology. The full audit remains uncovered because the two transfer premises are open. [Study protocol](../../ROADMAP.md)
+The pinned cosmology is **incomplete**. The CMB and DESI comparisons each lack their required transfer premise. At the witness, the 77-light-curve Pantheon+ calibration gives χ² = 4.91329 against 9, and Pantheon+ shape gives 32.30344 against 40. These are marginal block values. The joint check includes their cross-covariance and certifies a common witness on the covered observations at χ² ≈ 55.83746. The other individual blocks give χ² = 5.46 for deuterium with Fields central rates, 0.31 for helium, 6.82 for chronometers and 6.59 for cluster age. The separate PArthENoPE deuterium check crosses its budget at the same pinned cosmology. The full audit remains incomplete because the two transfer premises are open. [Study protocol](../../ROADMAP.md)
 
 ## Final scope receipts
 
 | Scope run | Verdict |
 |---|---|
-| [primary_box](receipts/primary_box/report.md) | `uncovered` |
-| [primary_witness](receipts/primary_witness/report.md) | `uncovered` |
+| [primary_box](receipts/primary_box/report.md) | `incomplete` |
+| [primary_witness](receipts/primary_witness/report.md) | `incomplete` |
 | [parthenope_at_claim](receipts/parthenope_at_claim/report.md) | `contradicted` |
-| [growth](receipts/growth/report.md) | `uncovered` |
-| [growth_at_claim](receipts/growth_at_claim/report.md) | `uncovered` |
-| [dovekie](receipts/dovekie/report.md) | `uncovered` |
-| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `uncovered` |
-| [h0dn](receipts/h0dn/report.md) | `uncovered` |
-| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `uncovered` |
-| [same_host](receipts/same_host/report.md) | `vacuous` |
-| [same_host_at_claim](receipts/same_host_at_claim/report.md) | `vacuous` |
-| [duality](receipts/duality/report.md) | `uncovered` |
-| [duality_at_claim](receipts/duality_at_claim/report.md) | `uncovered` |
-| [bbn](receipts/bbn/report.md) | `vacuous` |
-| [bbn_at_claim](receipts/bbn_at_claim/report.md) | `vacuous` |
+| [growth](receipts/growth/report.md) | `incomplete` |
+| [growth_at_claim](receipts/growth_at_claim/report.md) | `incomplete` |
+| [dovekie](receipts/dovekie/report.md) | `incomplete` |
+| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `incomplete` |
+| [h0dn](receipts/h0dn/report.md) | `incomplete` |
+| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `incomplete` |
+| [same_host](receipts/same_host/report.md) | `unaffected` |
+| [same_host_at_claim](receipts/same_host_at_claim/report.md) | `unaffected` |
+| [duality](receipts/duality/report.md) | `incomplete` |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | `incomplete` |
+| [bbn](receipts/bbn/report.md) | `unaffected` |
+| [bbn_at_claim](receipts/bbn_at_claim/report.md) | `unaffected` |

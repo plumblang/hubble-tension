@@ -18,7 +18,7 @@ The primary uses 77 Pantheon+ calibrator light curves and 20 bins formed from 1,
 
 At H₀ = 73.264 km/s/Mpc, M_B = −19.250644038628 mag and Ωₘ = 0.3, the nominal and corrected calibrator χ² both equal 0.00342 (budget 9). The SN shape χ² changes from 40.04824 to 40.31187 (budget 40). Including the cross-covariance gives joint χ² of 40.06139 and 40.32796 respectively. The corrected control uses the same rows, compression and nominal STAT+SYS covariance, including its calibrator–shape block. Its calibrator meets its budget and the shape exceeds its budget at the specified point. The joint χ² reports the correlated residual size. The two marginal budgets determine the decision. [Fixed-point comparison](hoyt_control.plumb) · [Plumb receipt](controls/hoyt/report.md) · [Source covariance replay](reference.py)
 
-The primary prior box returns `uncovered`. The published-point audit at h = 0.73264 returns `contradicted`. Its early CMB finding gives χ² ≥ 103.189 against 9. Conditional on the calibrator budget, the joint receipt also certifies early CMB χ² ≥ 9.507 against 9. [Published-point receipt](receipts/primary_witness/report.md)
+The primary prior box returns `incomplete`. The published-point audit at h = 0.73264 returns `contradicted`. Its early CMB finding gives χ² ≥ 103.189 against 9. Conditional on the calibrator budget, the joint receipt also certifies early CMB χ² ≥ 9.507 against 9. [Published-point receipt](receipts/primary_witness/report.md)
 
 The candidate predicts ordinary luminosity distances for the Hoyt-corrected vector. The fixed-point comparison explicitly selects the Hoyt vector. The primary selects the nominal vector, so its shape comparison remains uncovered. Reading the difference between the two measured magnitude columns in a prediction triggers the circular-calibration refusal because the prediction then reads the observed supernovae. The Dovekie companion retains the separate November R22 magnitude marginal. Transferring this Pantheon+ correction into the R22 fit requires matching its own source rows. [Primary definitions](../../README.md#shared-conventions) · [R22 projection](../../scripts/project_r22.py)
 
@@ -39,15 +39,15 @@ OPENBLAS_NUM_THREADS=1 python analyses/sn_host_mass_step/reference.py --complete
 
 | Scope run | Verdict |
 |---|---|
-| [primary_box](receipts/primary_box/report.md) | `uncovered` |
+| [primary_box](receipts/primary_box/report.md) | `incomplete` |
 | [primary_witness](receipts/primary_witness/report.md) | `contradicted` |
-| [growth](receipts/growth/report.md) | `not_contradicted` |
-| [growth_at_claim](receipts/growth_at_claim/report.md) | `not_contradicted` |
-| [dovekie](receipts/dovekie/report.md) | `uncovered` |
+| [growth](receipts/growth/report.md) | `consistent` |
+| [growth_at_claim](receipts/growth_at_claim/report.md) | `consistent` |
+| [dovekie](receipts/dovekie/report.md) | `incomplete` |
 | [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `contradicted` |
 | [h0dn](receipts/h0dn/report.md) | `contradicted` |
 | [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `contradicted` |
-| [same_host](receipts/same_host/report.md) | `not_contradicted` |
-| [same_host_at_claim](receipts/same_host_at_claim/report.md) | `not_contradicted` |
-| [duality](receipts/duality/report.md) | `not_contradicted` |
-| [duality_at_claim](receipts/duality_at_claim/report.md) | `not_contradicted` |
+| [same_host](receipts/same_host/report.md) | `consistent` |
+| [same_host_at_claim](receipts/same_host_at_claim/report.md) | `consistent` |
+| [duality](receipts/duality/report.md) | `consistent` |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | `consistent` |

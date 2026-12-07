@@ -14,15 +14,15 @@ Each row has its own shared-parameter test. Marginal bounds may use different pa
 
 | Case | Verdict | Blocked observations | χ² | Certified conflict cores |
 |---|---|---|---|---|
-| [primary_box](receipts/primary_box/report.md) | uncovered (vacuous, unresolved) | bao, early | age ∈ [0.000, 2.149], clocks ∈ [0.000, 6.429], deuterium ∈ [0.000, 0.993], global_joint ∈ [0.000, 56890.313], helium ∈ [0.129, 0.240], ladder ≤ 0.001, sn_shape ≤ 29.704 | — |
-| [primary_witness](receipts/primary_witness/report.md) | uncovered (vacuous) | bao, early | age ∈ [0.346, 3.644], clocks ≤ 6.652, deuterium ≤ 0.634, global_joint ∈ [51.284, 58.309], helium ≤ 0.279, ladder ≤ 8.028, sn_shape ≤ 35.649 | — |
-| [growth](receipts/growth/report.md) | uncovered (vacuous) | growth_desi, shear_s8 | — | — |
-| [growth_at_claim](receipts/growth_at_claim/report.md) | uncovered (vacuous) | growth_desi, shear_s8 | — | — |
-| [dovekie](receipts/dovekie/report.md) | uncovered (vacuous) | bao_desi_dr2, shoes_mb | dovekie_sn ≤ 23.520 | — |
-| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | contradicted (uncovered, vacuous) | bao_desi_dr2, shoes_mb | dovekie_sn ≥ 27.882 | des_dovekie_split_sn |
-| [h0dn](receipts/h0dn/report.md) | uncovered (vacuous) | bao_desi_dr2, early_cmb, h0dn_local | — | — |
-| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | uncovered (vacuous) | bao_desi_dr2, early_cmb, h0dn_local | — | — |
-| [same_host](receipts/same_host/report.md) | vacuous | — | paired_hosts ≤ 5.060 | — |
-| [same_host_at_claim](receipts/same_host_at_claim/report.md) | vacuous | — | paired_hosts ≤ 5.060 | — |
-| [duality](receipts/duality/report.md) | uncovered (vacuous) | duality_tilt | — | — |
-| [duality_at_claim](receipts/duality_at_claim/report.md) | uncovered (vacuous) | duality_tilt | — | — |
+| [primary_box](receipts/primary_box/report.md) | incomplete (unaffected, unresolved) | bao, early | age ∈ [0.000, 2.149], clocks ∈ [0.000, 6.429], deuterium ∈ [0.000, 0.993], global_joint ∈ [0.000, 56890.313], helium ∈ [0.129, 0.240], ladder ≤ 0.001, sn_shape ≤ 29.704 | — |
+| [primary_witness](receipts/primary_witness/report.md) | incomplete (unaffected) | bao, early | age ∈ [0.346, 3.644], clocks ≤ 6.652, deuterium ≤ 0.634, global_joint ∈ [51.284, 58.309], helium ≤ 0.279, ladder ≤ 8.028, sn_shape ≤ 35.649 | — |
+| [growth](receipts/growth/report.md) | incomplete (unaffected) | growth_desi, shear_s8 | — | — |
+| [growth_at_claim](receipts/growth_at_claim/report.md) | incomplete (unaffected) | growth_desi, shear_s8 | — | — |
+| [dovekie](receipts/dovekie/report.md) | incomplete (unaffected) | bao_desi_dr2, shoes_mb | dovekie_sn ≤ 23.520 | — |
+| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | contradicted (incomplete, unaffected) | bao_desi_dr2, shoes_mb | dovekie_sn ≥ 27.882 | des_dovekie_split_sn |
+| [h0dn](receipts/h0dn/report.md) | incomplete (unaffected) | bao_desi_dr2, early_cmb, h0dn_local | — | — |
+| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | incomplete (unaffected) | bao_desi_dr2, early_cmb, h0dn_local | — | — |
+| [same_host](receipts/same_host/report.md) | unaffected | — | paired_hosts ≤ 5.060 | — |
+| [same_host_at_claim](receipts/same_host_at_claim/report.md) | unaffected | — | paired_hosts ≤ 5.060 | — |
+| [duality](receipts/duality/report.md) | incomplete (unaffected) | duality_tilt | — | — |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | incomplete (unaffected) | duality_tilt | — | — |

@@ -41,13 +41,13 @@ Run `python reference.py --sn-cache /path/to/study/.cache` to reproduce the two 
 
 The field box runs from zero to the last simulation anchor, 36.6 pG. The paper's uniform prior extends to 37 pG. For h, ωb and ωbc the study uses [0.6, 0.8], [0.0214, 0.0234] and [0.13, 0.15]. The paper sampled an angular-scale coordinate and wider density ranges. Testing this smaller box leaves its full posterior and the model outside the simulation calibration open. The other study nuisances span [−19.6, −19.1] mag for M_B and [0.2, 0.4] Gyr for delay. [Fit priors, §IV.4](https://arxiv.org/html/2503.09599v2) · [Study protocol](../../ROADMAP.md)
 
-The box audit remains uncovered. Its joint enclosure for the comparable blocks still straddles a budget after the verifier's 64-box search. The fixed median point supplies the certified conflict. [Box receipt](receipts/primary_box/report.md)
+The box audit remains incomplete. Its joint enclosure for the comparable blocks still straddles a budget after the verifier's 64-box search. The fixed median point supplies the certified conflict. [Box receipt](receipts/primary_box/report.md)
 
 | Scope | Restricted box | Reconstructed medians | Interpretation |
 |---|---|---|---|
 | Expansion | [Box receipt](receipts/primary_box/report.md) | [Point receipt](receipts/primary_witness/report.md) | CMB and BAO transfer remain open. The two Pantheon+ marginal budgets admit disjoint magnitudes at the reconstructed late background (independent of field strength). |
-| Growth | [uncovered](receipts/growth/report.md) | [uncovered](receipts/growth_at_claim/report.md) | The velocity and shear reductions require perturbation responses. |
-| Dovekie | [uncovered](receipts/dovekie/report.md) | [contradicted](receipts/dovekie_at_claim/report.md) | The box clears the SN shape budget (χ² ≈ 25.865 ≤ 27); only the fixed median late background exceeds it (χ² ≥ 27.287, field-independent). |
-| H0DN | [uncovered](receipts/h0dn/report.md) | [uncovered](receipts/h0dn_at_claim/report.md) | H0DN flow cosmography and the acoustic comparisons require transfer checks. |
-| Same host | [vacuous](receipts/same_host/report.md) | [vacuous](receipts/same_host_at_claim/report.md) | The zero local indicator shifts pass the paired-host test. The endpoint parameterization exceeds the scope's complexity limit. |
-| Distance duality | [uncovered](receipts/duality/report.md) | [uncovered](receipts/duality_at_claim/report.md) | The tilt reduction uses the flat ΛCDM SN–BAO fit. Its transfer through the changed ruler remains open. |
+| Growth | [incomplete](receipts/growth/report.md) | [incomplete](receipts/growth_at_claim/report.md) | The velocity and shear reductions require perturbation responses. |
+| Dovekie | [incomplete](receipts/dovekie/report.md) | [contradicted](receipts/dovekie_at_claim/report.md) | The box clears the SN shape budget (χ² ≈ 25.865 ≤ 27); only the fixed median late background exceeds it (χ² ≥ 27.287, field-independent). |
+| H0DN | [incomplete](receipts/h0dn/report.md) | [incomplete](receipts/h0dn_at_claim/report.md) | H0DN flow cosmography and the acoustic comparisons require transfer checks. |
+| Same host | [unaffected](receipts/same_host/report.md) | [unaffected](receipts/same_host_at_claim/report.md) | The zero local indicator shifts pass the paired-host test. The endpoint parameterization exceeds the scope's complexity limit. |
+| Distance duality | [incomplete](receipts/duality/report.md) | [incomplete](receipts/duality_at_claim/report.md) | The tilt reduction uses the flat ΛCDM SN–BAO fit. Its transfer through the changed ruler remains open. |

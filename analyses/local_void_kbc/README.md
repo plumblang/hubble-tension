@@ -14,15 +14,15 @@ Each row has its own shared-parameter test. Marginal bounds may use different pa
 
 | Case | Verdict | Blocked observations | χ² | Certified conflict cores |
 |---|---|---|---|---|
-| [primary_box](receipts/primary_box/report.md) | uncovered (vacuous) | age, bao, clocks, deuterium, early, helium, ladder, sn_shape | — | — |
-| [primary_witness](receipts/primary_witness/report.md) | uncovered (vacuous) | age, bao, clocks, deuterium, early, helium, ladder, sn_shape | — | — |
-| [growth](receipts/growth/report.md) | uncovered | growth_desi, shear_s8 | — | — |
-| [growth_at_claim](receipts/growth_at_claim/report.md) | uncovered | growth_desi, shear_s8 | — | — |
-| [dovekie](receipts/dovekie/report.md) | uncovered (vacuous) | bao_desi_dr2, dovekie_sn, shoes_mb | — | — |
-| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | uncovered (vacuous) | bao_desi_dr2, dovekie_sn, shoes_mb | — | — |
-| [h0dn](receipts/h0dn/report.md) | uncovered (vacuous) | bao_desi_dr2, early_cmb, h0dn_local | — | — |
-| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | uncovered (vacuous) | bao_desi_dr2, early_cmb, h0dn_local | — | — |
-| [same_host](receipts/same_host/report.md) | uncovered | paired_hosts | — | — |
-| [same_host_at_claim](receipts/same_host_at_claim/report.md) | uncovered | paired_hosts | — | — |
-| [duality](receipts/duality/report.md) | uncovered | duality_tilt | — | — |
-| [duality_at_claim](receipts/duality_at_claim/report.md) | uncovered | duality_tilt | — | — |
+| [primary_box](receipts/primary_box/report.md) | incomplete (unaffected) | age, bao, clocks, deuterium, early, helium, ladder, sn_shape | — | — |
+| [primary_witness](receipts/primary_witness/report.md) | incomplete (unaffected) | age, bao, clocks, deuterium, early, helium, ladder, sn_shape | — | — |
+| [growth](receipts/growth/report.md) | incomplete | growth_desi, shear_s8 | — | — |
+| [growth_at_claim](receipts/growth_at_claim/report.md) | incomplete | growth_desi, shear_s8 | — | — |
+| [dovekie](receipts/dovekie/report.md) | incomplete (unaffected) | bao_desi_dr2, dovekie_sn, shoes_mb | — | — |
+| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | incomplete (unaffected) | bao_desi_dr2, dovekie_sn, shoes_mb | — | — |
+| [h0dn](receipts/h0dn/report.md) | incomplete (unaffected) | bao_desi_dr2, early_cmb, h0dn_local | — | — |
+| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | incomplete (unaffected) | bao_desi_dr2, early_cmb, h0dn_local | — | — |
+| [same_host](receipts/same_host/report.md) | incomplete | paired_hosts | — | — |
+| [same_host_at_claim](receipts/same_host_at_claim/report.md) | incomplete | paired_hosts | — | — |
+| [duality](receipts/duality/report.md) | incomplete | duality_tilt | — | — |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | incomplete | duality_tilt | — | — |

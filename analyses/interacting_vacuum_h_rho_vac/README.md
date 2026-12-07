@@ -54,7 +54,7 @@ An independent fixed-background calculation solves the two marginal budget inequ
 
 Each fixed-background shape interval lies below the calibrator interval. The matched β = 0 control shows that this separation also occurs with zero coupling at the same present-day densities. These point calculations leave the full mechanism box open. The calibrated World Cup fit already included a SH0ES magnitude prior. The primary scope withholds the early CMB compression and DESI template comparisons. A full CMB or BAO/RSD interpretation needs model-specific perturbations, templates and reconstruction. [Figure benchmark](receipts/primary_witness/report.md) · [Zero-coupling control](receipts/zero_coupling/report.md) · [Primary box](receipts/primary_box/report.md) · [Fluid A](receipts/fluid_uncalibrated/report.md) · [Fluid A+B](receipts/fluid_calibrated/report.md)
 
-The geodesic box remains uncovered. Its joint enclosure for the comparable blocks still straddles a budget after the verifier's 64-box search. [Box receipt](receipts/primary_box/report.md)
+The geodesic box remains incomplete. Its joint enclosure for the comparable blocks still straddles a budget after the verifier's 64-box search. [Box receipt](receipts/primary_box/report.md)
 
 Plumb certifies the same two-observation core at all four fixed backgrounds. Enforcing the Pantheon+ calibrator budget gives a lower bound on the retained-shape χ², whose budget is 40.
 
@@ -69,8 +69,8 @@ The model preserves photon reciprocity and stellar physics. The same-host correc
 
 | Companion scope | Box | Figure 6 benchmark |
 |---|---|---|
-| Growth | [uncovered](receipts/growth/report.md) | [uncovered](receipts/growth_at_claim/report.md) |
-| Dovekie | [uncovered](receipts/dovekie/report.md) | [uncovered](receipts/dovekie_at_claim/report.md) |
-| H0DN | [uncovered](receipts/h0dn/report.md) | [uncovered](receipts/h0dn_at_claim/report.md) |
-| Same host | [vacuous](receipts/same_host/report.md) | [vacuous](receipts/same_host_at_claim/report.md) |
-| Distance duality | [uncovered](receipts/duality/report.md) | [uncovered](receipts/duality_at_claim/report.md) |
+| Growth | [incomplete](receipts/growth/report.md) | [incomplete](receipts/growth_at_claim/report.md) |
+| Dovekie | [incomplete](receipts/dovekie/report.md) | [incomplete](receipts/dovekie_at_claim/report.md) |
+| H0DN | [incomplete](receipts/h0dn/report.md) | [incomplete](receipts/h0dn_at_claim/report.md) |
+| Same host | [unaffected](receipts/same_host/report.md) | [unaffected](receipts/same_host_at_claim/report.md) |
+| Distance duality | [incomplete](receipts/duality/report.md) | [incomplete](receipts/duality_at_claim/report.md) |

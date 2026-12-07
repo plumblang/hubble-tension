@@ -40,7 +40,7 @@ The same-release STAT+SYS covariance supplies the 1 × 20 cross-block between th
 | H0DN, same-host distances and duality | The study's V00 extraction fixes q₀ = −0.55 and j₀ = 1. Its cosmography lacks a transfer check for this candidate. The same-host correction is zero for each local stellar indicator. Photon conservation gives zero propagation tilt, while the published duality reduction conditions on flat ΛCDM. |
 | Growth and shear | A background step alone does not fix the perturbations, their matching or the growth normalization needed for ShapeFit and DES shear. |
 
-Each sector can choose its own shared point. The numerical results above use the same-release calibrator and shape covariance. The prior box is uncovered. At the published point, the bounds on the common absolute magnitude are incompatible. Conditional on the calibrator cut, the retained-shape χ² is at least 223.689 against a budget of 40. [Prior box](receipts/primary_box/report.md) · [Paper point](receipts/primary_witness/report.md). The sector receipts give the [Dovekie](receipts/dovekie_at_claim/report.md), [H0DN](receipts/h0dn_at_claim/report.md), [same-host](receipts/same_host_at_claim/report.md), [duality](receipts/duality_at_claim/report.md) and [growth](receipts/growth_at_claim/report.md) results at the published cosmology. [DESI Lyα wavelength selection, §II.4](https://arxiv.org/html/2503.14739v1#S2.SS4) · [DESI DR2 covariance and early CMB reduction](https://arxiv.org/abs/2503.14738v3) · [DES-Dovekie](https://arxiv.org/abs/2511.07517v3) · [Study receipt index](../../triage_report.md)
+Each sector can choose its own shared point. The numerical results above use the same-release calibrator and shape covariance. The prior box is incomplete. At the published point, the bounds on the common absolute magnitude are incompatible. Conditional on the calibrator cut, the retained-shape χ² is at least 223.689 against a budget of 40. [Prior box](receipts/primary_box/report.md) · [Paper point](receipts/primary_witness/report.md). The sector receipts give the [Dovekie](receipts/dovekie_at_claim/report.md), [H0DN](receipts/h0dn_at_claim/report.md), [same-host](receipts/same_host_at_claim/report.md), [duality](receipts/duality_at_claim/report.md) and [growth](receipts/growth_at_claim/report.md) results at the published cosmology. [DESI Lyα wavelength selection, §II.4](https://arxiv.org/html/2503.14739v1#S2.SS4) · [DESI DR2 covariance and early CMB reduction](https://arxiv.org/abs/2503.14738v3) · [DES-Dovekie](https://arxiv.org/abs/2511.07517v3) · [Study receipt index](../../triage_report.md)
 
 To reproduce the reference checks, extract the chosen best-fit member from the archive and run the following with NumPy, SciPy, CAMB 1.6.5 and the indicated CLASS build.
 
@@ -52,15 +52,15 @@ python reference.py /path/to/class /path/to/baseline_BS_switch.bestfit --camb --
 
 | Scope run | Verdict |
 |---|---|
-| [primary_box](receipts/primary_box/report.md) | `uncovered` |
+| [primary_box](receipts/primary_box/report.md) | `incomplete` |
 | [primary_witness](receipts/primary_witness/report.md) | `contradicted` |
-| [growth](receipts/growth/report.md) | `uncovered` |
-| [growth_at_claim](receipts/growth_at_claim/report.md) | `uncovered` |
-| [dovekie](receipts/dovekie/report.md) | `uncovered` |
-| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `uncovered` |
-| [h0dn](receipts/h0dn/report.md) | `uncovered` |
-| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `uncovered` |
-| [same_host](receipts/same_host/report.md) | `vacuous` |
-| [same_host_at_claim](receipts/same_host_at_claim/report.md) | `vacuous` |
-| [duality](receipts/duality/report.md) | `uncovered` |
-| [duality_at_claim](receipts/duality_at_claim/report.md) | `uncovered` |
+| [growth](receipts/growth/report.md) | `incomplete` |
+| [growth_at_claim](receipts/growth_at_claim/report.md) | `incomplete` |
+| [dovekie](receipts/dovekie/report.md) | `incomplete` |
+| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `incomplete` |
+| [h0dn](receipts/h0dn/report.md) | `incomplete` |
+| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `incomplete` |
+| [same_host](receipts/same_host/report.md) | `unaffected` |
+| [same_host_at_claim](receipts/same_host_at_claim/report.md) | `unaffected` |
+| [duality](receipts/duality/report.md) | `incomplete` |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | `incomplete` |

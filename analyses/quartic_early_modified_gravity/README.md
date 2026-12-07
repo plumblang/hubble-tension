@@ -62,7 +62,7 @@ python reference.py --hiclass "$work/hi_class/class" --std-data "$PLUMB_STD_DATA
 
 ## What the frozen observations establish
 
-**The common primary contradicts the uncalibrated optimizer.** Its 21-coordinate Pantheon+ reduction combines 77 Cepheid-calibrated light curves and 20 bins of 1,298 retained light curves, with their 1 × 20 cross-covariance. When the calibrator satisfies χ² ≤ 9, Plumb certifies retained-shape χ² ≥ 91.271 against 40 throughout the profiled magnitude range. The certificate identifies the two Pantheon+ observations and leaves formal core minimality unproved. Early CMB, BAO, deuterium and helium are blocked. The box is uncovered, with all eight primary observations blocked. The source optimizer used uncalibrated Pantheon+ and DESI DR2. The core probes the added local absolute scale and shares Pantheon+ with the source fit. [Fixed-point receipt](receipts/primary_witness/report.md) · [Box receipt](receipts/primary_box/report.md) · [Study budgets](../../ROADMAP.md)
+**The common primary contradicts the uncalibrated optimizer.** Its 21-coordinate Pantheon+ reduction combines 77 Cepheid-calibrated light curves and 20 bins of 1,298 retained light curves, with their 1 × 20 cross-covariance. When the calibrator satisfies χ² ≤ 9, Plumb certifies retained-shape χ² ≥ 91.271 against 40 throughout the profiled magnitude range. The certificate identifies the two Pantheon+ observations and leaves formal core minimality unproved. Early CMB, BAO, deuterium and helium are blocked. The box is incomplete, with all eight primary observations blocked. The source optimizer used uncalibrated Pantheon+ and DESI DR2. The core probes the added local absolute scale and shares Pantheon+ with the source fit. [Fixed-point receipt](receipts/primary_witness/report.md) · [Box receipt](receipts/primary_box/report.md) · [Study budgets](../../ROADMAP.md)
 
 The separate magnitude intervals show the size of the discrepancy. The calibrator projection gives −19.2488845401 mag with variance 0.00090635267135 mag². Its χ² budget of 9 permits **[−19.3392016151, −19.1585674651] mag**. At the fixed cosmology, the shape budget of 40 permits **[−19.38434, −19.36162] mag** using the late flat matter-plus-Λ approximation, or **[−19.38443, −19.36185] mag** using hi_class distances. These disjoint one-dimensional intervals come from the marginal covariances. The reference script computes the SN-shape and Dovekie intervals and minima only. The formal primary verdict comes from the correlated audit. [Pantheon+ source release](https://github.com/PantheonPlusSH0ES/DataRelease/tree/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR) · [Shape calculation](reference.py)
 
@@ -74,9 +74,9 @@ The CMB recombination input Y_He = 0.24430 uses the authors’ equivalent-expans
 
 | Companion | Box | At optimizer | Blocked observations |
 |---|---|---|---|
-| Growth | [Uncovered](receipts/growth/report.md) | [Uncovered](receipts/growth_at_claim/report.md) | DESI velocity growth and DES shear. |
-| Dovekie | [Uncovered](receipts/dovekie/report.md) | [Uncovered](receipts/dovekie_at_claim/report.md) | BAO and the R22 marginal in both cases. SN shape remains unresolved at the point. |
-| H0DN | [Uncovered](receipts/h0dn/report.md) | [Uncovered](receipts/h0dn_at_claim/report.md) | V00 local flow, early CMB and BAO. |
-| Same host | [Uncovered](receipts/same_host/report.md) | [Uncovered](receipts/same_host_at_claim/report.md) | Paired Cepheid and TRGB indicators. |
-| Distance duality | [Uncovered](receipts/duality/report.md) | [Uncovered](receipts/duality_at_claim/report.md) | Tilt conditioned on the fiducial background and BAO. |
-| BBN | [Uncovered](receipts/bbn/report.md) | [Uncovered](receipts/bbn_at_claim/report.md) | Primordial deuterium and helium. |
+| Growth | [Incomplete](receipts/growth/report.md) | [Incomplete](receipts/growth_at_claim/report.md) | DESI velocity growth and DES shear. |
+| Dovekie | [Incomplete](receipts/dovekie/report.md) | [Incomplete](receipts/dovekie_at_claim/report.md) | BAO and the R22 marginal in both cases. SN shape remains unresolved at the point. |
+| H0DN | [Incomplete](receipts/h0dn/report.md) | [Incomplete](receipts/h0dn_at_claim/report.md) | V00 local flow, early CMB and BAO. |
+| Same host | [Incomplete](receipts/same_host/report.md) | [Incomplete](receipts/same_host_at_claim/report.md) | Paired Cepheid and TRGB indicators. |
+| Distance duality | [Incomplete](receipts/duality/report.md) | [Incomplete](receipts/duality_at_claim/report.md) | Tilt conditioned on the fiducial background and BAO. |
+| BBN | [Incomplete](receipts/bbn/report.md) | [Incomplete](receipts/bbn_at_claim/report.md) | Primordial deuterium and helium. |

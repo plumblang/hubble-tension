@@ -15,16 +15,16 @@ Plumb owns the observational backbone and its uncertainty model. This repository
 Audits against a frozen, lockfile-pinned scope return a deterministic receipt (`plumb.receipt/v1` + `plumb.audit_body/v1`).
 
 - **`Contradicted` (`contradicted`):** Certified universal lower bound $\inf_{\theta,\delta}\chi^2 > B$ over the declared parameter and systematic box (or a violated per-block budget), with bounded MARCO minimal conflict core(s) and assumption ledger. Final for that box; widening the box registers a new candidate.
-- **`Uncovered` (`uncovered`):** At least one required scope observation is blocked (`IncompatibleConditioning` → `escalate_tier` with `unsatisfied_conditioning`, or `MissingBridge` → `provide_bridge`), unassessed, or excluded from `global_joint` due to overlap (`joint.excluded`). Never a survivor.
-- **`NotContradicted` (`not_contradicted`):** Full coverage of the executable scope with **one shared witness** $\theta^*$ in the declared boxes satisfying **every pre-registered per-block $\chi^2$ budget** (and declared partition-tension $Q_{\mathrm{DMAP}}$ where applicable). A single global $\chi^2$ budget is disallowed because well-fit rows dilute a real single-probe pull.
-- **`Accommodation` (`accommodation`):** Passes `NotContradicted`, but fails **predictive surplus**: at least one candidate-added parameter is read only by observations inside the baseline's conflict core(s). Reported via `audit_summary.accommodation` (`parameters`, `conflict_core`, `relabeled_assumptions`) with `next_action: reduce_freedom`—preventing single-knob ladder-to-CMB fudges from looking like genuine survivors.
+- **`Incomplete` (`incomplete`):** At least one required scope observation is blocked (`IncompatibleConditioning` → `escalate_tier` with `unsatisfied_conditioning`, or `MissingBridge` → `provide_bridge`), unassessed, or excluded from `global_joint` due to overlap (`joint.excluded`). Never a survivor.
+- **`Consistent` (`consistent`):** Full coverage of the executable scope with **one shared witness** $\theta^*$ in the declared boxes satisfying **every pre-registered per-block $\chi^2$ budget** (and declared partition-tension $Q_{\mathrm{DMAP}}$ where applicable). A single global $\chi^2$ budget is disallowed because well-fit rows dilute a real single-probe pull.
+- **`Accommodation` (`accommodation`):** Passes `Consistent`, but fails **predictive surplus**: at least one candidate-added parameter is read only by observations inside the baseline's conflict core(s). Reported via `audit_summary.accommodation` (`parameters`, `conflict_core`, `relabeled_assumptions`) with `next_action: reduce_freedom`—preventing single-knob ladder-to-CMB fudges from looking like genuine survivors.
 - **`SystematicsLimited` (`systematics_limited`):** Conflict disappears only inside declared deterministic `bounded` systematic intervals.
-- **`Unconstrained` (`vacuous`):** Exceeds declared scope complexity limits (`price` / `free_parameters`) or contains unused/non-identifiable parameters.
+- **`Unaffected` (`unaffected`):** Exceeds declared scope complexity limits (`price` / `free_parameters`) or contains unused/non-identifiable parameters.
 - **`Unresolved` (`unresolved`):** Search or numerical precision ran out—never treated as a pass (`next_action: supply_witness`).
 - Static refusals exit with code 2 before audit receipt emission. The campaign uses `plumb audit --json` to report the diagnostic code, message and source position when available.
 
 **Explicitly deferred (not needed for literature triage):**
-- **`Explains` / campaign-multiplicity scoring:** Requiring prequential held-out log-score gain $\ge \ln(N_q/\alpha)$ across a sequential search campaign plus sealed future predictions. Paper II claims no "explains"—it reports `NotContradicted` survivors alongside their full assumption ledger, auxiliary-scope columns, and open checks.
+- **`Explains` / campaign-multiplicity scoring:** Requiring prequential held-out log-score gain $\ge \ln(N_q/\alpha)$ across a sequential search campaign plus sealed future predictions. Paper II claims no "explains"—it reports `Consistent` survivors alongside their full assumption ledger, auxiliary-scope columns, and open checks.
 
 ---
 
@@ -39,7 +39,7 @@ Audits against a frozen, lockfile-pinned scope return a deterministic receipt (`
 
 Photometry, crowding simulations, SALT2/SALT3 fits, and BBC pipelines are **out of scope** and enter only as named upstream assumptions.
 
-**Conditioning-driven promotion:** A candidate blocked on an observation's `conditioned on ... requires` clause is never excused. If the primary backbone already uses the deepest available T1/T2 block directly (e.g., a native drag ruler + early CMB 3×3 rather than Planck's published $r_d$), a proposal modifying pre-recombination physics cleanly returns `Uncovered → escalate_tier` naming the exact deeper tier (full CMB damping tail at T3) required to decide it. Explicit `supersedes_for` substitution rules are useful when T0 and T1 summaries coexist in the same scope, and remain an optional refinement.
+**Conditioning-driven promotion:** A candidate blocked on an observation's `conditioned on ... requires` clause is never excused. If the primary backbone already uses the deepest available T1/T2 block directly (e.g., a native drag ruler + early CMB 3×3 rather than Planck's published $r_d$), a proposal modifying pre-recombination physics cleanly returns `Incomplete → escalate_tier` naming the exact deeper tier (full CMB damping tail at T3) required to decide it. Explicit `supersedes_for` substitution rules are useful when T0 and T1 summaries coexist in the same scope, and remain an optional refinement.
 
 ---
 
@@ -88,7 +88,7 @@ The primary and companions keep their explicit limits of 12 price units and four
 | **T0** | $\le 50\text{ ms}$ | Structural checks + scalar comparisons. |
 | **T1** | $\le 1\text{ s}$ witness check; $\le 10\text{ s}$ box certify (p50) | Measured end-to-end below, including fallback search when a submitted point fails. |
 | **T2** | $\le 60\text{ s}$ on cached SPD certificate | Cold SPD proof $\le 120\text{ s}$ (8 cores, $\le 2\text{ GiB}$ RSS). |
-| **T3** | External backend time (optional) | $\le 1\text{ s}$ in kernel to emit `Uncovered` / `escalate_tier`. |
+| **T3** | External backend time (optional) | $\le 1\text{ s}$ in kernel to emit `Incomplete` / `escalate_tier`. |
 
 Strategy: accelerate witness-first evaluation (`--witness`), dependency-aware quadrature/prefix memoization, and cached SPD certificates—never weaken certification tolerances or drop box verification.
 

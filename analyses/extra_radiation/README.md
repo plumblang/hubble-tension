@@ -22,11 +22,11 @@ The cosmology stays fixed in the at-claim column. The unreported absolute magnit
 
 | Scope | Box | At claim | Interpretation |
 |---|---|---|---|
-| primary | [uncovered](receipts/primary_box/report.md) | [contradicted](receipts/primary_witness/report.md) | Both signed and additional-only boxes lack early CMB and BAO coverage. At the signed point the Cepheid calibration and retained shape conflict. |
-| growth | [uncovered](receipts/growth/report.md) | [uncovered](receipts/growth_at_claim/report.md) | Velocity growth and shear need radiation perturbations. |
-| dovekie | [uncovered](receipts/dovekie/report.md) | [uncovered](receipts/dovekie_at_claim/report.md) | The SN shape admits a normalization (minimum χ² = 25.436). BAO template transfer is open. |
-| h0dn | [uncovered](receipts/h0dn/report.md) | [uncovered](receipts/h0dn_at_claim/report.md) | V00 flow cosmography, CMB compression and BAO transfer. |
-| same_host | [not_contradicted](receipts/same_host/report.md) | [not_contradicted](receipts/same_host_at_claim/report.md) | The predicted host correction is zero. The test is insensitive to N_eff. |
-| duality | [uncovered](receipts/duality/report.md) | [uncovered](receipts/duality_at_claim/report.md) | The published tilt fit assumes flat ΛCDM and uses BAO. |
+| primary | [incomplete](receipts/primary_box/report.md) | [contradicted](receipts/primary_witness/report.md) | Both signed and additional-only boxes lack early CMB and BAO coverage. At the signed point the Cepheid calibration and retained shape conflict. |
+| growth | [incomplete](receipts/growth/report.md) | [incomplete](receipts/growth_at_claim/report.md) | Velocity growth and shear need radiation perturbations. |
+| dovekie | [incomplete](receipts/dovekie/report.md) | [incomplete](receipts/dovekie_at_claim/report.md) | The SN shape admits a normalization (minimum χ² = 25.436). BAO template transfer is open. |
+| h0dn | [incomplete](receipts/h0dn/report.md) | [incomplete](receipts/h0dn_at_claim/report.md) | V00 flow cosmography, CMB compression and BAO transfer. |
+| same_host | [consistent](receipts/same_host/report.md) | [consistent](receipts/same_host_at_claim/report.md) | The predicted host correction is zero. The test is insensitive to N_eff. |
+| duality | [incomplete](receipts/duality/report.md) | [incomplete](receipts/duality_at_claim/report.md) | The published tilt fit assumes flat ΛCDM and uses BAO. |
 
 With the signed radiation deficit already present during BBN and standard weak spectra, the PRIMAT rate-and-lifetime marginal gives D/H χ² = 13.469 against 9. The three-neutrino PArthENoPE baryon-density reduction refuses this history. [Nuclear-rate comparisons and receipts](../../research/bbn_rates/README.md)

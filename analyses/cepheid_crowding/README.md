@@ -63,7 +63,7 @@ For a conditional sensitivity test, take the no-SN R22 host–anchor covariance 
 | 0.03692910 | 0.0009336357 | 0.0009334950 | $6.99821\times10^{-8}$ |
 | 0.07385820 | 0.0009650374 | 0.0009644178 | $1.43163\times10^{-7}$ |
 
-With the nominal calibrator weights $w$ and the proxy for $S$, write $s^2=w^\mathsf{T}S w=0.0005884446\ {\rm mag}^2$. The affected-host–anchor cross term enters this variance as $-2(w^\mathsf{T}P\mathbf1)\operatorname{Cov}(w^\mathsf{T}PH\mu,\mu_a)$. In the proxy, that covariance is 0.0002037397 mag² before the multiplier, and the positive anchor variance term is 0.0004468787 mag². With arbitrary signed correlations, the standard deviation of $w^\mathsf{T}u_\beta$ lies between $\max(0,\sigma_0-ts)$ and $\sigma_0+ts$, where $\sigma_0=0.03010569$ mag. This gives a benchmark fixed-weight variance envelope of $[0.00079361,0.00102658]\ {\rm mag}^2$. For a retained bin $z_j$, the possible direct cross shift at the nominal weights satisfies $|\Delta\operatorname{Cov}(w^\mathsf{T}u,z_j)|\le ts\sqrt{\operatorname{Var}(z_j)}$. The largest such bound is $1.98734\times10^{-4}\ {\rm mag}^2$ across the 20 bins. The corresponding maximum bound across the uncompressed 77 × 1,298 cross entries is 0.01044207 mag². These bounds scale with the assumed ramp uncertainty. They are sensitivity bounds conditional on the R22 proxy, with no observed sign or amplitude for the physical cross shift. The default primary box and point remain uncovered while the release-specific terms needed for the physical fit are undetermined. [Reference calculation](reference.py)
+With the nominal calibrator weights $w$ and the proxy for $S$, write $s^2=w^\mathsf{T}S w=0.0005884446\ {\rm mag}^2$. The affected-host–anchor cross term enters this variance as $-2(w^\mathsf{T}P\mathbf1)\operatorname{Cov}(w^\mathsf{T}PH\mu,\mu_a)$. In the proxy, that covariance is 0.0002037397 mag² before the multiplier, and the positive anchor variance term is 0.0004468787 mag². With arbitrary signed correlations, the standard deviation of $w^\mathsf{T}u_\beta$ lies between $\max(0,\sigma_0-ts)$ and $\sigma_0+ts$, where $\sigma_0=0.03010569$ mag. This gives a benchmark fixed-weight variance envelope of $[0.00079361,0.00102658]\ {\rm mag}^2$. For a retained bin $z_j$, the possible direct cross shift at the nominal weights satisfies $|\Delta\operatorname{Cov}(w^\mathsf{T}u,z_j)|\le ts\sqrt{\operatorname{Var}(z_j)}$. The largest such bound is $1.98734\times10^{-4}\ {\rm mag}^2$ across the 20 bins. The corresponding maximum bound across the uncompressed 77 × 1,298 cross entries is 0.01044207 mag². These bounds scale with the assumed ramp uncertainty. They are sensitivity bounds conditional on the R22 proxy, with no observed sign or amplitude for the physical cross shift. The default primary box and point remain incomplete while the release-specific terms needed for the physical fit are undetermined. [Reference calculation](reference.py)
 
 **JWST test.** Riess et al. compare the HST and JWST period–luminosity intercepts in NGC 5584, 5643, 1559, 5468 and 1448 relative to the same measurements in NGC 4258. Their Table 4 baseline is $-0.011\pm0.032$ mag. Weighting the five printed differences by their individual published inverse variances reproduces the central value, −0.01143 mag. The geometric anchor distance cancels. The HST and JWST anchor intercept errors of 0.017 mag each propagate coherently across hosts. Our independent-intercept model gives 0.02912 mag for the error on this weighted mean. The baseline shares HST optical colors, period selections and some Cepheids across instruments. Restricting Table 4 to the 611 Cepheids also in the SH0ES F160W sample gives +0.014 ± 0.035 mag. The published tables do not specify the full cross-instrument covariance. [Riess et al. 2024, Tables 3–4](https://arxiv.org/pdf/2401.04773v1)
 
@@ -85,18 +85,18 @@ python analyses/cepheid_crowding/reference.py --ladder-cache .cache/upstream --p
 
 | Scope run | Verdict |
 |---|---|
-| [primary_box](receipts/primary_box/report.md) | `uncovered` |
-| [primary_witness](receipts/primary_witness/report.md) | `uncovered` |
+| [primary_box](receipts/primary_box/report.md) | `incomplete` |
+| [primary_witness](receipts/primary_witness/report.md) | `incomplete` |
 | [fixed_pantheon_template](receipts/fixed_pantheon_template/report.md) | `unresolved` |
-| [growth](receipts/growth/report.md) | `not_contradicted` |
-| [growth_at_claim](receipts/growth_at_claim/report.md) | `not_contradicted` |
-| [dovekie](receipts/dovekie/report.md) | `uncovered` |
-| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `uncovered` |
-| [h0dn](receipts/h0dn/report.md) | `uncovered` |
-| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `uncovered` |
-| [same_host](receipts/same_host/report.md) | `uncovered` |
-| [same_host_at_claim](receipts/same_host_at_claim/report.md) | `uncovered` |
-| [duality](receipts/duality/report.md) | `not_contradicted` |
-| [duality_at_claim](receipts/duality_at_claim/report.md) | `not_contradicted` |
+| [growth](receipts/growth/report.md) | `consistent` |
+| [growth_at_claim](receipts/growth_at_claim/report.md) | `consistent` |
+| [dovekie](receipts/dovekie/report.md) | `incomplete` |
+| [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `incomplete` |
+| [h0dn](receipts/h0dn/report.md) | `incomplete` |
+| [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `incomplete` |
+| [same_host](receipts/same_host/report.md) | `incomplete` |
+| [same_host_at_claim](receipts/same_host_at_claim/report.md) | `incomplete` |
+| [duality](receipts/duality/report.md) | `consistent` |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | `consistent` |
 
 In `fixed_pantheon_template`, all nine blocks remain `compared` with matching block verdicts. Under strict `--fix`, the fixed crowding `fraction` stays counted in the theory's declared complexity and is read only by the ladder block inside the baseline's unproven conflict core, so Plumb's accommodation check returns `unresolved`.
