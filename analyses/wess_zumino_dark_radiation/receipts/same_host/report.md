@@ -1,17 +1,25 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-196c31d28836e768cf978a3a64c6b88dce6a4091cea2459373872c7c9ab2b2b1`
+- Attempt: `attempt-96d9e23b63e49889e81aedcbcad908e9f8b582273ef1f37016e889919ef44434`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
-- IR SHA-256: `830fa1fee7336481faadec77b880ec3ddcf74523e7a5efa52a97f2dfc448ae0b`
-- Inputs SHA-256: `aa68776902c845f9e7175a6bdc9d6d5b17b695fb0cdfb7b0ab3f7ec23bb7383a`
-- Body SHA-256: `5a3b42215cc039a05db9472f4c743e43ce19813d5d9563544e122f933cd118a6`
+- IR SHA-256: `942bb2a7d75ce2a62d31f52cba72f4047e1d4851f7fb9034649b2727b18c5a38`
+- Inputs SHA-256: `37f57f3277b9d610cfaedef611b887e550119f7341713ee3650c99c23334822e`
+- Body SHA-256: `3f2010b62a8831a4266ae4fc3c1e57a4942a4f53651297388e75056dc0d3c584`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=3, numeric_literals=23, dropped_assumptions=0, candidate_assumptions=15, price=26
 - Limits Exceeded: limit price <= 12
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -19,6 +27,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 2 postulates, 5 calibration floor, 1 burn-down targets, 0 tested domain
 
 ## Findings
 

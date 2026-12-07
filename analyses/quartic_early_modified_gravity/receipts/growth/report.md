@@ -1,20 +1,32 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-022ad0aa985129d20fb8fa9dd7039b0b07d35c9951c08476d00779a83820ee1c`
+- Attempt: `attempt-0e59f725bb142e3a91f36e0d5cc192b339feb921e9db0e6634c8d73340824822`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `133bbd041556a7c53b5fa4c3f44b9150aa03e03da93d52467a49c48d09d148a7`
-- Inputs SHA-256: `1a6c74867a41f74f3f4388d414105f1bfd79d735ca3a012b772772077fa5771e`
-- Body SHA-256: `c40561daec02a5da36e34e9f3b2b7bebe05fa9aca573bd37534f95c6a135dc27`
+- IR SHA-256: `bb66ebd44be1806647701937a1ae3698a6371f1bc5a64f7f11c6cf47491c7cf5`
+- Inputs SHA-256: `e50cc778e3d24d064309a878d29a586aa59d16767f52d0e5ddcdc955424dd899`
+- Body SHA-256: `153b46b505810599d524982d5f3510195d57b5bf00da75c66b3acfd672636020`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=7, numeric_literals=13, dropped_assumptions=3, candidate_assumptions=2, price=23
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: b, cdm, initial_coupling, initial_field, little_h, log_potential_scale, neutrino_mass
 - Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index
+
+## Open Goals
+
+5 open: broken_premise=2  unproved_assumption=3
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.growth::growth_desi / desi_dr1_lrg2_fsigma8` | `regime.shapefit_response`, `regime.velocity_index` | supply a reviewed bridge granting `regime.shapefit_response`, `regime.velocity_index` for `desi_dr1_lrg2_fsigma8` |
+| `broken_premise` | `std.cosmology.growth::shear_s8 / des_y6_s8` | `regime.s8_reduction` | supply a reviewed bridge granting `regime.s8_reduction` for `des_y6_s8` |
+| `unproved_assumption` | `regime.s8_reduction` |  | `regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response |
+| `unproved_assumption` | `regime.shapefit_response` |  | `regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10 |
+| `unproved_assumption` | `regime.velocity_index` |  | `regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity |
 
 ## Coverage
 
@@ -22,6 +34,8 @@
 | --- | ---: |
 | total_obligations | 2 |
 | `blocked` | 2 |
+
+- Assumptions: 0 discharged, 1 postulates, 1 calibration floor, 3 burn-down targets, 0 tested domain
 
 ## Findings
 

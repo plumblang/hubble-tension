@@ -1,23 +1,27 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-dad5ec5d023c860f664c935d4ae18dd8ca8ca04ed250a722c6fce360fc7dd015",
-    "timestamp_utc": "unix:1796433368",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
+      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+    ],
+    "attempt_id": "attempt-3063cd8cf7b94d198b61c4bf32a6eb03368472c48bab6b3ddf637a93b8c0a0a9",
+    "timestamp_utc": "unix:1796631868",
+    "plumb_version": "0.2.0",
     "target": "analyses/timescape/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "44a120f1ba0511428e0cc25b7a87e2d565e87fd0bf7cbe75c0a7c8057923785e",
-    "ir_sha256": "8ee5d73021396f63ef51c3e0aacb2a58ddacdf4aa1a611d18d78eaaa650449da",
-    "body_sha256": "30d9dc81c9202f191fd9269a1946015003708c6accb45da27bc68be0a2dbd611",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "6235a3b3bc7445c57b66b3747828f7d4f92df5512cc1a0adff84bb1364e3ea74",
+    "ir_sha256": "f2cc5c3777248a11393fe445d399c11f238d74a73997e58fe880820e62d8b95d",
+    "body_sha256": "f6904abbf5a4731da6d8652e3c9dd1490110735c49124c416d2552c949ebeb66",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -38,12 +42,146 @@
         "regime.early_cmb_compression"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 19,
+      "burn_down_targets": [
+        "regime.early_cmb_compression",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 11
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion::bao:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::bao",
+        "observation": "desi_dr2_bao",
+        "theory": "timescape",
+        "missing_or_revoked_premises": [
+          "ontology.cold_dark_matter",
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "ontology.cold_dark_matter",
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::clocks:broken_premise:moresco_2020_cc15",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::clocks",
+        "observation": "moresco_2020_cc15",
+        "theory": "timescape",
+        "missing_or_revoked_premises": [
+          "calibration.cc_bc03",
+          "regime.stellar_clock"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "moresco_2020_cc15",
+            "revoked_premises": [
+              "calibration.cc_bc03",
+              "regime.stellar_clock"
+            ]
+          }
+        ],
+        "summary": "`moresco_2020_cc15` requires `calibration.cc_bc03`, `regime.stellar_clock`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::deuterium:broken_premise:cooke_2018_dh",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::deuterium",
+        "observation": "cooke_2018_dh",
+        "theory": "timescape",
+        "missing_or_revoked_premises": [
+          "calibration.primordial_deuterium_fit"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "cooke_2018_dh",
+            "revoked_premises": [
+              "calibration.primordial_deuterium_fit"
+            ]
+          }
+        ],
+        "summary": "`cooke_2018_dh` requires `calibration.primordial_deuterium_fit`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::early:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::early",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "timescape",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::helium:broken_premise:aver_2021_yp",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::helium",
+        "observation": "aver_2021_yp",
+        "theory": "timescape",
+        "missing_or_revoked_premises": [
+          "calibration.primordial_helium_fit"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "aver_2021_yp",
+            "revoked_premises": [
+              "calibration.primordial_helium_fit"
+            ]
+          }
+        ],
+        "summary": "`aver_2021_yp` requires `calibration.primordial_helium_fit`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "8ee5d73021396f63ef51c3e0aacb2a58ddacdf4aa1a611d18d78eaaa650449da",
+    "ir_sha256": "f2cc5c3777248a11393fe445d399c11f238d74a73997e58fe880820e62d8b95d",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
-      "uncovered": 5,
+      "incomplete": 5,
       "counts": {
         "blocked": 5,
         "compared": 4
@@ -118,19 +256,19 @@
             },
             "std.cosmology.expansion::age::box.F": {
               "id": "std.cosmology.expansion::age::box.F",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "F in [0.5, 0.799]",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::age::box.H_bare": {
               "id": "std.cosmology.expansion::age::box.H_bare",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "H_bare in [40, 65] km/s/Mpc",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "timescape"
             }
@@ -614,67 +752,67 @@
             },
             "std.cosmology.expansion::age::box.F": {
               "id": "std.cosmology.expansion::age::box.F",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "F in [0.5, 0.799]",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::age::box.H_bare": {
               "id": "std.cosmology.expansion::age::box.H_bare",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "H_bare in [40, 65] km/s/Mpc",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::global_joint::box.F": {
               "id": "std.cosmology.expansion::global_joint::box.F",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "F in [0.5, 0.799]",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::global_joint::box.H_bare": {
               "id": "std.cosmology.expansion::global_joint::box.H_bare",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "H_bare in [40, 65] km/s/Mpc",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::global_joint::box.M_B": {
               "id": "std.cosmology.expansion::global_joint::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.8, -18.8] mag",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::global_joint::box.delay": {
               "id": "std.cosmology.expansion::global_joint::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.8, -18.8] mag",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::sn_shape::box.F": {
               "id": "std.cosmology.expansion::sn_shape::box.F",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "F in [0.5, 0.799]",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::sn_shape::box.H_bare": {
               "id": "std.cosmology.expansion::sn_shape::box.H_bare",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "H_bare in [40, 65] km/s/Mpc",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.8, -18.8] mag",
               "introduced_by": "timescape"
             }
@@ -889,7 +1027,7 @@
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.8, -18.8] mag",
               "introduced_by": "timescape"
             }
@@ -976,19 +1114,19 @@
             },
             "std.cosmology.expansion::sn_shape::box.F": {
               "id": "std.cosmology.expansion::sn_shape::box.F",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "F in [0.5, 0.799]",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::sn_shape::box.H_bare": {
               "id": "std.cosmology.expansion::sn_shape::box.H_bare",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "H_bare in [40, 65] km/s/Mpc",
               "introduced_by": "timescape"
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.8, -18.8] mag",
               "introduced_by": "timescape"
             }

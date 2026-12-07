@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-5c6be8ce5b3c757bd4b5af13b288a0c7953fe8b0181566f5f911a1ba6f8c5113`
+- Attempt: `attempt-866be42e848efc2881f77c6078fe978973c998bf4870486d28e033f8d0903c4c`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `775be40bd35627bcb9943fca81da064ab99960d4825fcd19d157ffb4829615c4`
-- Inputs SHA-256: `12b3c17a341e0945f42ff79a9a6611eb3cdb9aaccf4bd422b02c0d28a36832df`
-- Body SHA-256: `31c98ebaf558a6f1c2eeb9a0c20c7ef271fd4cb6b60d661cd098c148262c55eb`
+- IR SHA-256: `8f53505b28aadcaaabab28305369bddb0eba59b92c8f007556677d0ac97d2347`
+- Inputs SHA-256: `57cca5412dc03d7f97a349873506e0cb63f1bcfe5ac936c61c118ac54836f389`
+- Body SHA-256: `abc6204a9e8853acf4215bb3b36cb9ab0f03b301d6097672c19359514dbc2ad6`
 
 ## Audit Summary
 
@@ -13,6 +13,22 @@
 - Complexity: free_parameters=0, numeric_literals=6, dropped_assumptions=3, candidate_assumptions=10, price=9
 - Fixed Parameters: `little_h = 0.73264`
 
+## Open Goals
+
+9 open: unproved_assumption=9
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.blackbody_photon_gas` |  | `regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4. |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` |  | `regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1. |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` |  | `regime.hyrec_camb_epochs` (regime_approximation) is not discharged: Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets |
+| `unproved_assumption` | `regime.linearized_theta_star` |  | `regime.linearized_theta_star` (regime_approximation) is not discharged: First-order response at the DESI early-CMB mean densities. The 0.00002161 rad triangle bound combines the 0.0000215 rad flat T1 certificate in scripts/certify_theta.py at plumb-hubble 79c9fb92e0b4b2a791eb3288c64f59e5f10cbc46 with the affine coefficient change. It covers h in [0.6, 0.8], omega_b in [0.0214, 0.0234], omega_bc in [0.13, 0.15], and N_eff = 3.046 with the same background and recombination prescriptions. A uniform bound relative to a Boltzmann and recombination calculation remains open. |
+| `unproved_assumption` | `regime.radiation_matter_drag` |  | `regime.radiation_matter_drag` (regime_approximation) is not discharged: Relativistic neutrinos and negligible early dark energy |
+| `unproved_assumption` | `regime.single_momentum_neutrino` |  | `regime.single_momentum_neutrino` (regime_approximation) is not discharged: Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+
 ## Coverage
 
 | Class | Count |
@@ -20,6 +36,8 @@
 | total_obligations | 4 |
 | `compared` | 1 |
 | `conflict` | 3 |
+
+- Assumptions: 0 discharged, 2 postulates, 11 calibration floor, 9 burn-down targets, 12 tested domain
 
 ## Findings
 

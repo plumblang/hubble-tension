@@ -1,20 +1,32 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-1d69b835aa5a3d4797b0e1204334caa3d9f75ea93743302899c27edc96349ced`
+- Attempt: `attempt-8048ed3809c996e7651560dc6cef6ffd4aa0d4819f598dd2a6b47c5b0bf0ff4a`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `c195fcf1188a358061fc4c1073cf4aadc03a1934048d9fbd04bf42bf47671e20`
-- Inputs SHA-256: `cb8c13b3c93cf32ef68c474bfd02c9616b5c45d4edcec25ef5ec0f31a61a0e58`
-- Body SHA-256: `78741c8fbe093a6698c3d6725baa1c87e206693fdc8e1762bf2cd0d4e0d8206b`
+- IR SHA-256: `57e1c3084e91c92bd9ded73569137e010822fa2747a93402f67a631b195c0484`
+- Inputs SHA-256: `895fcc511a3ccc994b299768d0dbda1b6727e0f698e2245ef47c2b35350140db`
+- Body SHA-256: `1864b0f53b3cab204853a51c1feb50128603f2d332c403720208a4cfb1d5760a`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=3, numeric_literals=15, dropped_assumptions=3, candidate_assumptions=13, price=21
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index
 - Fixed Parameters: `b = 0.02296635`, `bc = 0.15353455`, `f_nede = 0.1296225`, `little_h = 0.7146053`, `log_mass = 2.574423`
+
+## Open Goals
+
+5 open: broken_premise=2  unproved_assumption=3
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.growth::growth_desi / desi_dr1_lrg2_fsigma8` | `regime.shapefit_response`, `regime.velocity_index` | supply a reviewed bridge granting `regime.shapefit_response`, `regime.velocity_index` for `desi_dr1_lrg2_fsigma8` |
+| `broken_premise` | `std.cosmology.growth::shear_s8 / des_y6_s8` | `regime.s8_reduction` | supply a reviewed bridge granting `regime.s8_reduction` for `des_y6_s8` |
+| `unproved_assumption` | `regime.s8_reduction` |  | `regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response |
+| `unproved_assumption` | `regime.shapefit_response` |  | `regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10 |
+| `unproved_assumption` | `regime.velocity_index` |  | `regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity |
 
 ## Coverage
 
@@ -22,6 +34,8 @@
 | --- | ---: |
 | total_obligations | 2 |
 | `blocked` | 2 |
+
+- Assumptions: 0 discharged, 1 postulates, 1 calibration floor, 3 burn-down targets, 10 tested domain
 
 ## Findings
 

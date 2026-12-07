@@ -1,23 +1,27 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-1f26d1c12cd5fdb7429ef051a7b40130ba956789615d1e140d7ecca80f36b716",
-    "timestamp_utc": "unix:1796433365",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
+      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+    ],
+    "attempt_id": "attempt-c05d8680ed9d7cc575b20ca5a6f5f69220f72e9bca08401b45dd44cdb83037bc",
+    "timestamp_utc": "unix:1796631828",
+    "plumb_version": "0.2.0",
     "target": "analyses/late_g_transition/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "1552080ac77fe1e964de481ece49c8a26ef75c3c2164b747e2b595d1bc320d14",
-    "ir_sha256": "c0d1ffd5ee4badd46b33b3130bb7760a5fd66609551e120ee3e6baae38948a62",
-    "body_sha256": "28a522676b9da8494cc6720a3c6321f99e0d183a5eadde39941b57241751cb25",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "cc1674b437845e2906b03ff6fd72f965ce8e2684eb5263942538708ea378a274",
+    "ir_sha256": "6e2cb935b5f4fd54c02cd7f45728a7ae51701383b3f52dbeb78ea1b1b804cb37",
+    "body_sha256": "c2193d08382bd69d6343fd834e98797be3f39fc32b3c2dfbf990377e4b2b2b1b",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -40,12 +44,200 @@
         "regime.early_cmb_compression"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 17,
+      "burn_down_targets": [
+        "regime.cand.chandrasekhar_luminosity",
+        "regime.early_cmb_compression",
+        "regime.gl8_quadrature",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 4
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion::age:broken_premise:valcin_2026_gc_age",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::age",
+        "observation": "valcin_2026_gc_age",
+        "theory": "late_g_transition",
+        "missing_or_revoked_premises": [
+          "calibration.cluster_clock"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "valcin_2026_gc_age",
+            "revoked_premises": [
+              "calibration.cluster_clock"
+            ]
+          }
+        ],
+        "summary": "`valcin_2026_gc_age` requires `calibration.cluster_clock`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::bao:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::bao",
+        "observation": "desi_dr2_bao",
+        "theory": "late_g_transition",
+        "missing_or_revoked_premises": [
+          "ontology.cold_dark_matter",
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "ontology.cold_dark_matter",
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::clocks:broken_premise:moresco_2020_cc15",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::clocks",
+        "observation": "moresco_2020_cc15",
+        "theory": "late_g_transition",
+        "missing_or_revoked_premises": [
+          "calibration.cc_bc03",
+          "regime.stellar_clock"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "moresco_2020_cc15",
+            "revoked_premises": [
+              "calibration.cc_bc03",
+              "regime.stellar_clock"
+            ]
+          }
+        ],
+        "summary": "`moresco_2020_cc15` requires `calibration.cc_bc03`, `regime.stellar_clock`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::deuterium:broken_premise:cooke_2018_dh",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::deuterium",
+        "observation": "cooke_2018_dh",
+        "theory": "late_g_transition",
+        "missing_or_revoked_premises": [
+          "calibration.primordial_deuterium_fit"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "cooke_2018_dh",
+            "revoked_premises": [
+              "calibration.primordial_deuterium_fit"
+            ]
+          }
+        ],
+        "summary": "`cooke_2018_dh` requires `calibration.primordial_deuterium_fit`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::early:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::early",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "late_g_transition",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::helium:broken_premise:aver_2021_yp",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::helium",
+        "observation": "aver_2021_yp",
+        "theory": "late_g_transition",
+        "missing_or_revoked_premises": [
+          "calibration.primordial_helium_fit"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "aver_2021_yp",
+            "revoked_premises": [
+              "calibration.primordial_helium_fit"
+            ]
+          }
+        ],
+        "summary": "`aver_2021_yp` requires `calibration.primordial_helium_fit`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::ladder:broken_premise:pantheon_plus_calibrator_mb",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::ladder",
+        "observation": "pantheon_plus_calibrator_mb",
+        "theory": "late_g_transition",
+        "missing_or_revoked_premises": [
+          "calibration.pantheon_cepheid_distances",
+          "calibration.sn_standardization"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "pantheon_plus_calibrator_mb",
+            "revoked_premises": [
+              "calibration.pantheon_cepheid_distances",
+              "calibration.sn_standardization"
+            ]
+          }
+        ],
+        "summary": "`pantheon_plus_calibrator_mb` requires `calibration.pantheon_cepheid_distances`, `calibration.sn_standardization`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.chandrasekhar_luminosity",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.chandrasekhar_luminosity` (regime_approximation) is not discharged: Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2)."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "c0d1ffd5ee4badd46b33b3130bb7760a5fd66609551e120ee3e6baae38948a62",
+    "ir_sha256": "6e2cb935b5f4fd54c02cd7f45728a7ae51701383b3f52dbeb78ea1b1b804cb37",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 8,
-      "uncovered": 7,
+      "incomplete": 7,
       "counts": {
         "blocked": 7,
         "compared": 1
@@ -658,7 +850,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate late_g_transition.sn.pantheon_disjoint_mb"
             },
@@ -670,25 +862,25 @@
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "late_g_transition"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6682, 0.679]",
               "introduced_by": "late_g_transition"
             },
             "std.cosmology.expansion::sn_shape::box.om": {
               "id": "std.cosmology.expansion::sn_shape::box.om",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "om in [0.308, 0.3226]",
               "introduced_by": "late_g_transition"
             },
             "std.cosmology.expansion::sn_shape::box.prior_g": {
               "id": "std.cosmology.expansion::sn_shape::box.prior_g",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "prior_g in [0.8, 1]",
               "introduced_by": "late_g_transition"
             }

@@ -1,23 +1,23 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-b8996c0961d587dcbda7b12cc64e15653d01cbde6369bea6c5f37ddbf6d12337",
-    "timestamp_utc": "unix:1796433366",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-a52371830bbf58aaec4b4da97c8ce6627c473a6beba574e815bfd29d20ec3ed5",
+    "timestamp_utc": "unix:1796631830",
+    "plumb_version": "0.2.0",
     "target": "analyses/late_w0wa/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "76fc8d64c513456dbc4c2f00f549c7b7fa998050a704eb5767b0d586028b611e",
-    "ir_sha256": "6fcd08c5b32ef3756ae088c6edc6cc0af5dc7ad7991d0f97b82501479fba3fd4",
-    "body_sha256": "aee7c67457bbc4a00df648e7ae3305814eab7ce4a19ee4405601fbc4d8161a8b",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "6080faeae58cc2974e8337955b300d6862c893218b8c15ce5ef82801bc188ff8",
+    "ir_sha256": "adb0ad4ba1a99bdcb9950ce7f0c324c4a4d6e7142e1ea646e48d4cd33f00b00d",
+    "body_sha256": "e2d5b4db16c3c70abd05c3a9f834062f562ebc911e430fe8b3b100e8f29cd87d",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -37,12 +37,90 @@
         "regime.h0dn_flow_cosmography"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 15,
+      "burn_down_targets": [
+        "regime.blackbody_photon_gas",
+        "regime.early_cmb_compression",
+        "regime.gl8_quadrature",
+        "regime.h0dn_flow_cosmography",
+        "regime.hyrec_camb_epochs",
+        "regime.radiation_matter_drag",
+        "regime.single_momentum_neutrino",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 17
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion.h0dn::h0dn_local:broken_premise:h0dn_v00_h0_mb",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion.h0dn::h0dn_local",
+        "observation": "h0dn_v00_h0_mb",
+        "theory": "late_w0wa_at_claim",
+        "missing_or_revoked_premises": [
+          "regime.h0dn_flow_cosmography"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "h0dn_v00_h0_mb",
+            "revoked_premises": [
+              "regime.h0dn_flow_cosmography"
+            ]
+          }
+        ],
+        "summary": "`h0dn_v00_h0_mb` requires `regime.h0dn_flow_cosmography`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.blackbody_photon_gas",
+        "kind": "unproved_assumption",
+        "summary": "`regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.h0dn_flow_cosmography",
+        "kind": "unproved_assumption",
+        "summary": "`regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.hyrec_camb_epochs",
+        "kind": "unproved_assumption",
+        "summary": "`regime.hyrec_camb_epochs` (regime_approximation) is not discharged: Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.radiation_matter_drag",
+        "kind": "unproved_assumption",
+        "summary": "`regime.radiation_matter_drag` (regime_approximation) is not discharged: Relativistic neutrinos and negligible early dark energy"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.single_momentum_neutrino",
+        "kind": "unproved_assumption",
+        "summary": "`regime.single_momentum_neutrino` (regime_approximation) is not discharged: Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "6fcd08c5b32ef3756ae088c6edc6cc0af5dc7ad7991d0f97b82501479fba3fd4",
+    "ir_sha256": "adb0ad4ba1a99bdcb9950ce7f0c324c4a4d6e7142e1ea646e48d4cd33f00b00d",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 4,
-      "uncovered": 1,
+      "incomplete": 1,
       "counts": {
         "blocked": 1,
         "compared": 3
@@ -132,7 +210,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate late_w0wa_at_claim.bao_ratios"
             },
@@ -174,31 +252,31 @@
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.b": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02223616255, 0.02223616255]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.bc": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14127932985, 0.14127932985]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6751241299, 0.6751241299]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.w0": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.w0",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "w0 in [-0.841069645, -0.841069645]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.wa": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.wa",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "wa in [-0.6038280614, -0.6038280614]",
               "introduced_by": "late_w0wa_at_claim"
             }
@@ -328,7 +406,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate late_w0wa_at_claim.acoustic"
             },
@@ -358,31 +436,31 @@
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.b": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02223616255, 0.02223616255]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.bc": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14127932985, 0.14127932985]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6751241299, 0.6751241299]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.w0": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.w0",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "w0 in [-0.841069645, -0.841069645]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.wa": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.wa",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "wa in [-0.6038280614, -0.6038280614]",
               "introduced_by": "late_w0wa_at_claim"
             }
@@ -528,7 +606,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate late_w0wa_at_claim.acoustic, candidate late_w0wa_at_claim.bao_ratios"
             },
@@ -570,91 +648,91 @@
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.b": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02223616255, 0.02223616255]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.bc": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14127932985, 0.14127932985]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6751241299, 0.6751241299]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.w0": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.w0",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "w0 in [-0.841069645, -0.841069645]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.wa": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.wa",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "wa in [-0.6038280614, -0.6038280614]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.b": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02223616255, 0.02223616255]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.bc": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14127932985, 0.14127932985]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6751241299, 0.6751241299]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.w0": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.w0",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "w0 in [-0.841069645, -0.841069645]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.wa": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.wa",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "wa in [-0.6038280614, -0.6038280614]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::global_joint::box.b": {
               "id": "std.cosmology.expansion.h0dn::global_joint::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02223616255, 0.02223616255]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::global_joint::box.bc": {
               "id": "std.cosmology.expansion.h0dn::global_joint::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14127932985, 0.14127932985]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::global_joint::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::global_joint::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6751241299, 0.6751241299]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::global_joint::box.w0": {
               "id": "std.cosmology.expansion.h0dn::global_joint::box.w0",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "w0 in [-0.841069645, -0.841069645]",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::global_joint::box.wa": {
               "id": "std.cosmology.expansion.h0dn::global_joint::box.wa",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "wa in [-0.6038280614, -0.6038280614]",
               "introduced_by": "late_w0wa_at_claim"
             }
@@ -835,13 +913,13 @@
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.M_B": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "late_w0wa_at_claim"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6751241299, 0.6751241299]",
               "introduced_by": "late_w0wa_at_claim"
             }

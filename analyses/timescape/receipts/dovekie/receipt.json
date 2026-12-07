@@ -1,23 +1,26 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-87ac0292f518f6d2b51aca5d417a34cb3a9c259a13bb7330bd80147e42112631",
-    "timestamp_utc": "unix:1796433368",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
+    ],
+    "attempt_id": "attempt-0e65c23078d1f0ed8a9047945870d42a49a8087542aaf14cfc434453ed9da540",
+    "timestamp_utc": "unix:1796631868",
+    "plumb_version": "0.2.0",
     "target": "analyses/timescape/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "62ad1cee7af6e464be9598ad323f9a569d77b56c500814b50a9e8b84f8c05f0d",
-    "ir_sha256": "9c1172179142f9b8a60d5200d479310f1ca6c85a17d7c7465383f88336ac7c7d",
-    "body_sha256": "961494ea9227e28054c6d80e6dd811326342ffe7a5019029490c8fa32240ff00",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "4a518f1094b1238398242f47d99d3615beb1486d0c28c061fbf451477bc57db5",
+    "ir_sha256": "2e10f262699a27310b633425c2d7fbdac242a35f17e4e1752b29752f1f1bcd90",
+    "body_sha256": "2e256db0f524cd41183ff6e1773fa04870bbc59f73c5e509e35ffabd1f98f72d",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -35,12 +38,76 @@
         "regime.r22_kinematic_q0j0"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 2,
+      "calibration_floor": 11,
+      "burn_down_targets": [
+        "regime.r22_kinematic_q0j0",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 3
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion.dovekie::bao_desi_dr2:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
+        "observation": "desi_dr2_bao",
+        "theory": "timescape_dovekie",
+        "missing_or_revoked_premises": [
+          "ontology.cold_dark_matter",
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "ontology.cold_dark_matter",
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion.dovekie::shoes_mb:broken_premise:shoes_2022_mb_marginal",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion.dovekie::shoes_mb",
+        "observation": "shoes_2022_mb_marginal",
+        "theory": "timescape_dovekie",
+        "missing_or_revoked_premises": [
+          "regime.r22_kinematic_q0j0"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "shoes_2022_mb_marginal",
+            "revoked_premises": [
+              "regime.r22_kinematic_q0j0"
+            ]
+          }
+        ],
+        "summary": "`shoes_2022_mb_marginal` requires `regime.r22_kinematic_q0j0`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
+        "kind": "unproved_assumption",
+        "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "9c1172179142f9b8a60d5200d479310f1ca6c85a17d7c7465383f88336ac7c7d",
+    "ir_sha256": "2e10f262699a27310b633425c2d7fbdac242a35f17e4e1752b29752f1f1bcd90",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2,
         "compared": 1
@@ -186,13 +253,13 @@
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.F": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.F",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "F in [0.5, 0.799]",
               "introduced_by": "timescape_dovekie"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "des_offset in [-1, 1] mag",
               "introduced_by": "timescape_dovekie"
             }
@@ -328,7 +395,7 @@
             },
             "std.cosmology.expansion.dovekie::shoes_mb::box.M_B": {
               "id": "std.cosmology.expansion.dovekie::shoes_mb::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.8, -18.8] mag",
               "introduced_by": "timescape_dovekie"
             }

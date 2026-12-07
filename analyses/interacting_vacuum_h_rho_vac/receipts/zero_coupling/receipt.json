@@ -1,14 +1,18 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-464afb27efd458ab9a9148549f262ca73f13627dd2fe985cd0955a3f3dc99335",
-    "timestamp_utc": "unix:1796433365",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
+      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+    ],
+    "attempt_id": "attempt-e964dba94b447c153411624e4d6dbacb73b220464441b6411e1b94bc2f7f52cf",
+    "timestamp_utc": "unix:1796631826",
+    "plumb_version": "0.2.0",
     "target": "analyses/interacting_vacuum_h_rho_vac/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "02cd90773714029f6f08f65f6846b4e06d71d083295c469b23e3df09dbb7b7b7",
-    "ir_sha256": "c710ed5e0ef7ac2c47d93789b8eaf357cc58911f63cd68f7c627a860d41de710",
-    "body_sha256": "36c1f5633f431d84cf916d8c63c891e1eb01bb33e2a5994ba75060579884f417",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "daaa334c69bacce49046ffd8acc6ec73f2ff7f84436f5bf4202e70d4895255a5",
+    "ir_sha256": "ca8f54e32dab564860317638057ba32f411e002d6b290bcd6479084ed0b064d9",
+    "body_sha256": "de07b029f186173e372c88299c27559fd1b2203c8a4fca2946b3c0d6f770fc59",
     "execution": {
       "state": "completed"
     }
@@ -17,8 +21,8 @@
     "audit_summary": {
       "status": "contradicted",
       "secondary_statuses": [
-        "uncovered",
-        "vacuous"
+        "incomplete",
+        "unaffected"
       ],
       "next_action": "retire",
       "complexity": {
@@ -43,12 +47,88 @@
         "little_h": "0.6732"
       }
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 19,
+      "burn_down_targets": [
+        "regime.early_cmb_compression",
+        "regime.fields_central_rates",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 41
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion::bao:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::bao",
+        "observation": "desi_dr2_bao",
+        "theory": "interacting_vacuum_h_rho_vac",
+        "missing_or_revoked_premises": [
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::early:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::early",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "interacting_vacuum_h_rho_vac",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.fields_central_rates",
+        "kind": "unproved_assumption",
+        "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "c710ed5e0ef7ac2c47d93789b8eaf357cc58911f63cd68f7c627a860d41de710",
+    "ir_sha256": "ca8f54e32dab564860317638057ba32f411e002d6b290bcd6479084ed0b064d9",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2,
         "compared": 6,
@@ -148,31 +228,31 @@
             },
             "std.cosmology.expansion::age::box.b": {
               "id": "std.cosmology.expansion::age::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.bc": {
               "id": "std.cosmology.expansion::age::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.beta": {
               "id": "std.cosmology.expansion::age::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "interacting_vacuum_h_rho_vac"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::age"
             }
@@ -304,25 +384,25 @@
             },
             "std.cosmology.expansion::bao::box.b": {
               "id": "std.cosmology.expansion::bao::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.bc": {
               "id": "std.cosmology.expansion::bao::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.beta": {
               "id": "std.cosmology.expansion::bao::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.little_h": {
               "id": "std.cosmology.expansion::bao::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::bao"
             }
@@ -435,25 +515,25 @@
             },
             "std.cosmology.expansion::clocks::box.b": {
               "id": "std.cosmology.expansion::clocks::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.bc": {
               "id": "std.cosmology.expansion::clocks::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.beta": {
               "id": "std.cosmology.expansion::clocks::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::clocks"
             }
@@ -579,25 +659,25 @@
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.bc": {
               "id": "std.cosmology.expansion::deuterium::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.beta": {
               "id": "std.cosmology.expansion::deuterium::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.little_h": {
               "id": "std.cosmology.expansion::deuterium::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             }
@@ -719,25 +799,25 @@
             },
             "std.cosmology.expansion::early::box.b": {
               "id": "std.cosmology.expansion::early::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.bc": {
               "id": "std.cosmology.expansion::early::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.beta": {
               "id": "std.cosmology.expansion::early::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.little_h": {
               "id": "std.cosmology.expansion::early::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::early"
             }
@@ -1001,199 +1081,199 @@
             },
             "std.cosmology.expansion::age::box.b": {
               "id": "std.cosmology.expansion::age::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.bc": {
               "id": "std.cosmology.expansion::age::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.beta": {
               "id": "std.cosmology.expansion::age::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "interacting_vacuum_h_rho_vac"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::clocks::box.b": {
               "id": "std.cosmology.expansion::clocks::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.bc": {
               "id": "std.cosmology.expansion::clocks::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.beta": {
               "id": "std.cosmology.expansion::clocks::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.bc": {
               "id": "std.cosmology.expansion::deuterium::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.beta": {
               "id": "std.cosmology.expansion::deuterium::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.little_h": {
               "id": "std.cosmology.expansion::deuterium::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::global_joint::box.M_B": {
               "id": "std.cosmology.expansion::global_joint::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "interacting_vacuum_h_rho_vac"
             },
             "std.cosmology.expansion::global_joint::box.b": {
               "id": "std.cosmology.expansion::global_joint::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.bc": {
               "id": "std.cosmology.expansion::global_joint::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.beta": {
               "id": "std.cosmology.expansion::global_joint::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.delay": {
               "id": "std.cosmology.expansion::global_joint::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "interacting_vacuum_h_rho_vac"
             },
             "std.cosmology.expansion::global_joint::box.little_h": {
               "id": "std.cosmology.expansion::global_joint::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.bc": {
               "id": "std.cosmology.expansion::helium::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.beta": {
               "id": "std.cosmology.expansion::helium::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.little_h": {
               "id": "std.cosmology.expansion::helium::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "interacting_vacuum_h_rho_vac"
             },
             "std.cosmology.expansion::ladder::box.b": {
               "id": "std.cosmology.expansion::ladder::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.bc": {
               "id": "std.cosmology.expansion::ladder::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.beta": {
               "id": "std.cosmology.expansion::ladder::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.little_h": {
               "id": "std.cosmology.expansion::ladder::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "interacting_vacuum_h_rho_vac"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
               "id": "std.cosmology.expansion::sn_shape::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.bc": {
               "id": "std.cosmology.expansion::sn_shape::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.beta": {
               "id": "std.cosmology.expansion::sn_shape::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             }
@@ -1393,25 +1473,25 @@
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.bc": {
               "id": "std.cosmology.expansion::helium::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.beta": {
               "id": "std.cosmology.expansion::helium::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.little_h": {
               "id": "std.cosmology.expansion::helium::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::helium"
             }
@@ -1587,31 +1667,31 @@
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "interacting_vacuum_h_rho_vac"
             },
             "std.cosmology.expansion::ladder::box.b": {
               "id": "std.cosmology.expansion::ladder::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.bc": {
               "id": "std.cosmology.expansion::ladder::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.beta": {
               "id": "std.cosmology.expansion::ladder::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.little_h": {
               "id": "std.cosmology.expansion::ladder::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::ladder"
             }
@@ -1738,31 +1818,31 @@
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "interacting_vacuum_h_rho_vac"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
               "id": "std.cosmology.expansion::sn_shape::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02237, 0.02237]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.bc": {
               "id": "std.cosmology.expansion::sn_shape::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.14237, 0.14237]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.beta": {
               "id": "std.cosmology.expansion::sn_shape::box.beta",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "beta in [0, 0]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6732, 0.6732]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             }

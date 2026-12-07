@@ -1,23 +1,27 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-8a9dd042973244943bc8d987e444658ecb10bed02ddef9b541d7841a9759f543",
-    "timestamp_utc": "unix:1796433368",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
+      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+    ],
+    "attempt_id": "attempt-0c65430b40439dab1a427fe6aacbc1849f8d8b9118f3d7c36fb147d1b60bd22b",
+    "timestamp_utc": "unix:1796631870",
+    "plumb_version": "0.2.0",
     "target": "analyses/varying_electron_mass/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "ce502f9949ce6634d2c6ae015158a847b42524ba76a2cd1be3819d14313ca25c",
-    "ir_sha256": "764a1ea2d0b0139887ce0659466f66c3685f0d5668ee624a901ef83ef7b5b161",
-    "body_sha256": "986dc9cba624864fe0b093f3860783aecb6f9d73085e77c8723a8f376f8f7aa3",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "5aac6ce6bb2676865a8d1ba01d454782bdf8a0a1bcfb71b2b3945e20fc8936c2",
+    "ir_sha256": "18361de4894eaeb04ab5bcbebc2bc9c8cc13b205cb42eec306e87886c9cf9023",
+    "body_sha256": "ae418e271e8fadbd7d8b16543e1e433120cf6b49fdb380087d79ca42091fe978",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -35,12 +39,100 @@
         "regime.template_near_fiducial"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 19,
+      "burn_down_targets": [
+        "regime.cand.endpoint_proxy",
+        "regime.early_cmb_compression",
+        "regime.fields_central_rates",
+        "regime.gl8_quadrature",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 27
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion::bao:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::bao",
+        "observation": "desi_dr2_bao",
+        "theory": "varying_electron_mass",
+        "missing_or_revoked_premises": [
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::early:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::early",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "varying_electron_mass",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.endpoint_proxy",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Leading mass-scaled epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.fields_central_rates",
+        "kind": "unproved_assumption",
+        "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "764a1ea2d0b0139887ce0659466f66c3685f0d5668ee624a901ef83ef7b5b161",
+    "ir_sha256": "18361de4894eaeb04ab5bcbebc2bc9c8cc13b205cb42eec306e87886c9cf9023",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2,
         "compared": 7
@@ -103,7 +195,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate varying_electron_mass.age.globular_cluster"
             },
@@ -121,25 +213,25 @@
             },
             "std.cosmology.expansion::age::box.b": {
               "id": "std.cosmology.expansion::age::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::age::box.cdm": {
               "id": "std.cosmology.expansion::age::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.04, 0.2]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "varying_electron_mass"
             }
@@ -261,25 +353,25 @@
             },
             "std.cosmology.expansion::bao::box.b": {
               "id": "std.cosmology.expansion::bao::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::bao::box.cdm": {
               "id": "std.cosmology.expansion::bao::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.04, 0.2]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::bao::box.little_h": {
               "id": "std.cosmology.expansion::bao::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::bao::box.mass_ratio": {
               "id": "std.cosmology.expansion::bao::box.mass_ratio",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "mass_ratio in [0.4, 1.6]",
               "introduced_by": "varying_electron_mass"
             }
@@ -378,19 +470,19 @@
             },
             "std.cosmology.expansion::clocks::box.b": {
               "id": "std.cosmology.expansion::clocks::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::clocks::box.cdm": {
               "id": "std.cosmology.expansion::clocks::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.04, 0.2]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "varying_electron_mass"
             }
@@ -494,7 +586,7 @@
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             }
@@ -584,25 +676,25 @@
             },
             "std.cosmology.expansion::early::box.b": {
               "id": "std.cosmology.expansion::early::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::early::box.cdm": {
               "id": "std.cosmology.expansion::early::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.04, 0.2]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::early::box.little_h": {
               "id": "std.cosmology.expansion::early::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::early::box.mass_ratio": {
               "id": "std.cosmology.expansion::early::box.mass_ratio",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "mass_ratio in [0.4, 1.6]",
               "introduced_by": "varying_electron_mass"
             }
@@ -826,7 +918,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate varying_electron_mass.age.globular_cluster, candidate varying_electron_mass.sn.pantheon_disjoint_mb"
             },
@@ -886,115 +978,115 @@
             },
             "std.cosmology.expansion::age::box.b": {
               "id": "std.cosmology.expansion::age::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::age::box.cdm": {
               "id": "std.cosmology.expansion::age::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.04, 0.2]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::clocks::box.b": {
               "id": "std.cosmology.expansion::clocks::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::clocks::box.cdm": {
               "id": "std.cosmology.expansion::clocks::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.04, 0.2]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::global_joint::box.M_B": {
               "id": "std.cosmology.expansion::global_joint::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::global_joint::box.b": {
               "id": "std.cosmology.expansion::global_joint::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::global_joint::box.cdm": {
               "id": "std.cosmology.expansion::global_joint::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.04, 0.2]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::global_joint::box.delay": {
               "id": "std.cosmology.expansion::global_joint::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::global_joint::box.little_h": {
               "id": "std.cosmology.expansion::global_joint::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
               "id": "std.cosmology.expansion::sn_shape::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::sn_shape::box.cdm": {
               "id": "std.cosmology.expansion::sn_shape::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.04, 0.2]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "varying_electron_mass"
             }
@@ -1114,7 +1206,7 @@
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             }
@@ -1252,7 +1344,7 @@
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "varying_electron_mass"
             }
@@ -1333,7 +1425,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate varying_electron_mass.sn.pantheon_disjoint_mb"
             },
@@ -1345,25 +1437,25 @@
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
               "id": "std.cosmology.expansion::sn_shape::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.01, 0.034]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::sn_shape::box.cdm": {
               "id": "std.cosmology.expansion::sn_shape::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.04, 0.2]",
               "introduced_by": "varying_electron_mass"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "varying_electron_mass"
             }

@@ -49,7 +49,7 @@ class JointExclusionTest(unittest.TestCase):
 
     def test_receipt_without_joint_exclusions(self):
         row, cells = self.build_index(
-            {"uncovered": 0}, "not_contradicted", {"global_joint": self.compared},
+            {"incomplete": 0}, "consistent", {"global_joint": self.compared},
         )
 
         self.assertEqual(row["joint_excluded"], [])
@@ -57,15 +57,15 @@ class JointExclusionTest(unittest.TestCase):
 
     def test_joint_exclusion_without_blocked_blocks(self):
         row, cells = self.build_index(
-            {"uncovered": 0, "joint_excluded": [f"{triage.PRIMARY}::sn_shape"]},
-            "uncovered",
+            {"incomplete": 0, "joint_excluded": [f"{triage.PRIMARY}::sn_shape"]},
+            "incomplete",
             {
                 "sn_shape": self.compared,
                 "global_joint": {**self.compared, "measures": {"joint.excluded": "overlap"}},
             },
         )
 
-        self.assertEqual(row["status"], "uncovered")
+        self.assertEqual(row["status"], "incomplete")
         self.assertEqual(row["joint_excluded"], ["sn_shape"])
         self.assertEqual(row["blocked_blocks"], [])
         self.assertEqual(cells["Joint excluded"], "sn_shape")
@@ -73,7 +73,7 @@ class JointExclusionTest(unittest.TestCase):
 
     def test_blocked_excluded_and_conflicting_blocks(self):
         row, cells = self.build_index(
-            {"uncovered": 1, "joint_excluded": [
+            {"incomplete": 1, "joint_excluded": [
                 f"{triage.PRIMARY}::sn_shape", f"{triage.PRIMARY}::bao_desi_dr2",
             ]},
             "contradicted",

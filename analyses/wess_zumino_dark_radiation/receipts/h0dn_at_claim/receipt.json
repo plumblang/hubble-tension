@@ -1,23 +1,23 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-b7699b7efbfe6b644ee49e16472511ceda9a12148ee36bd664b3a825946b2e24",
-    "timestamp_utc": "unix:1796433368",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-1ad2564336cc47ad5d9f79f3b9e89c2389d532ab2c0a2ef22c59b1a47f79b2af",
+    "timestamp_utc": "unix:1796631873",
+    "plumb_version": "0.2.0",
     "target": "analyses/wess_zumino_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "f75332c0fe5fd91c8763a7890b6da968cccb37d0736765e794382cb8fc6916ec",
-    "ir_sha256": "7ae260c4408f196202ee72b0bec547ffac91f8702b741f619c6088179dc6d23c",
-    "body_sha256": "783cdfcbd9c011b2bad725b6e1189c717dfab9c3b778ef0fc3c57b2f06c21bdc",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "f3ba7b3e58eb7e514b2e13c8d63c49ee070d0c40c02d782a9312583b969e5a4a",
+    "ir_sha256": "1425940e12730b17914f26d1b41a1dbca0c3cdc29ae595b57a2f959961e86c95",
+    "body_sha256": "b15f8d27ab3028e3672c9e7fdf7346420682fcda9c0ef17a09f0082ee0477664",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -43,12 +43,114 @@
         "n_ir": "0.59"
       }
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 4,
+      "calibration_floor": 12,
+      "burn_down_targets": [
+        "regime.cand.wz_acoustic",
+        "regime.cand.wz_late",
+        "regime.early_cmb_compression",
+        "regime.h0dn_flow_cosmography",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 16
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion.h0dn::bao_desi_dr2:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion.h0dn::bao_desi_dr2",
+        "observation": "desi_dr2_bao",
+        "theory": "wess_zumino_dark_radiation",
+        "missing_or_revoked_premises": [
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion.h0dn::early_cmb:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion.h0dn::early_cmb",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "wess_zumino_dark_radiation",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion.h0dn::h0dn_local:broken_premise:h0dn_v00_h0_mb",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion.h0dn::h0dn_local",
+        "observation": "h0dn_v00_h0_mb",
+        "theory": "wess_zumino_dark_radiation",
+        "missing_or_revoked_premises": [
+          "regime.h0dn_flow_cosmography"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "h0dn_v00_h0_mb",
+            "revoked_premises": [
+              "regime.h0dn_flow_cosmography"
+            ]
+          }
+        ],
+        "summary": "`h0dn_v00_h0_mb` requires `regime.h0dn_flow_cosmography`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.wz_acoustic",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.wz_acoustic` (regime_approximation) is not discharged: Geometric acoustic diagnostic with the paper's Maxwell-Boltzmann moments, the post-production background extrapolated to the sound-integral origin, and standard fitted epochs. CMB phase, damping and BAO template transfer require separate likelihoods."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.wz_late",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.wz_late` (regime_approximation) is not discharged: Distances, clocks and age use the flat matter-plus-Lambda late expansion. The small residual radiation contribution is omitted."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.h0dn_flow_cosmography",
+        "kind": "unproved_assumption",
+        "summary": "`regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "7ae260c4408f196202ee72b0bec547ffac91f8702b741f619c6088179dc6d23c",
+    "ir_sha256": "1425940e12730b17914f26d1b41a1dbca0c3cdc29ae595b57a2f959961e86c95",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
-      "uncovered": 3,
+      "incomplete": 3,
       "counts": {
         "blocked": 3
       },
@@ -139,31 +241,31 @@
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.b": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.022718, 0.022718]",
               "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.bc": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.151518, 0.151518]",
               "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.714, 0.714]",
               "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.log_zt": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.log_zt",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "log_zt in [4.27, 4.27]",
               "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.n_ir": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.n_ir",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "n_ir in [0.59, 0.59]",
               "introduced_by": "std.cosmology.expansion.h0dn::bao_desi_dr2"
             }
@@ -259,31 +361,31 @@
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.b": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.022718, 0.022718]",
               "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.bc": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.151518, 0.151518]",
               "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.714, 0.714]",
               "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.log_zt": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.log_zt",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "log_zt in [4.27, 4.27]",
               "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.n_ir": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.n_ir",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "n_ir in [0.59, 0.59]",
               "introduced_by": "std.cosmology.expansion.h0dn::early_cmb"
             }
@@ -434,37 +536,37 @@
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.M_B": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "wess_zumino_dark_radiation"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.b": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.022718, 0.022718]",
               "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.bc": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.151518, 0.151518]",
               "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.714, 0.714]",
               "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.log_zt": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.log_zt",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "log_zt in [4.27, 4.27]",
               "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.n_ir": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.n_ir",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "n_ir in [0.59, 0.59]",
               "introduced_by": "std.cosmology.expansion.h0dn::h0dn_local"
             }

@@ -1,23 +1,27 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-d57ab2fc2f4558b90986eb31c06ff39f4235c1b6cb38eb8c57bb81f8e19d959e",
-    "timestamp_utc": "unix:1796433366",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
+      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+    ],
+    "attempt_id": "attempt-98052a75c06ea3f0a1af6d55df1f2489399a1adb3061a8bd335940ed9c46db9d",
+    "timestamp_utc": "unix:1796631834",
+    "plumb_version": "0.2.0",
     "target": "analyses/pmf_phenomenological_clumping/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "212b187eefcf16c4274829246962764fe009815f5583f585ff21a8febcd95821",
-    "ir_sha256": "5a3a8d393ae678a3bcf2f2951ff596b980391612c978430b060defe24ce0174d",
-    "body_sha256": "01b17ab4d31c32cfd9ff6f9628430d1c8ac73457793ceb77e257af6be3f02858",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "673df116130e2061e56ba4bc1f0baeb5b2bb81d82ce29a4f19226cec6fdb140f",
+    "ir_sha256": "9dceb388411b2fcfc48412acf04011fd3b97d453da4ce3455e721faf79747bc8",
+    "body_sha256": "8cbd9b19bdd542cff4e6a4842915534f40846ddf3de9dbd0998cf58d182d0939",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -39,12 +43,96 @@
         "regime.early_cmb_compression"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 18,
+      "burn_down_targets": [
+        "regime.early_cmb_compression",
+        "regime.fields_central_rates",
+        "regime.gl8_quadrature",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 19
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion::bao:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::bao",
+        "observation": "desi_dr2_bao",
+        "theory": "pmf_phenomenological_clumping",
+        "missing_or_revoked_premises": [
+          "ontology.cold_dark_matter",
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "ontology.cold_dark_matter",
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::early:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::early",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "pmf_phenomenological_clumping",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.fields_central_rates",
+        "kind": "unproved_assumption",
+        "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "5a3a8d393ae678a3bcf2f2951ff596b980391612c978430b060defe24ce0174d",
+    "ir_sha256": "9dceb388411b2fcfc48412acf04011fd3b97d453da4ce3455e721faf79747bc8",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2,
         "compared": 7
@@ -107,7 +195,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate pmf_phenomenological_clumping.age.globular_cluster"
             },
@@ -125,25 +213,25 @@
             },
             "std.cosmology.expansion::age::box.b": {
               "id": "std.cosmology.expansion::age::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::age::box.cdm": {
               "id": "std.cosmology.expansion::age::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.107, 0.135]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "pmf_phenomenological_clumping"
             }
@@ -339,19 +427,19 @@
             },
             "std.cosmology.expansion::clocks::box.b": {
               "id": "std.cosmology.expansion::clocks::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::clocks::box.cdm": {
               "id": "std.cosmology.expansion::clocks::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.107, 0.135]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "pmf_phenomenological_clumping"
             }
@@ -455,7 +543,7 @@
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             }
@@ -738,7 +826,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate pmf_phenomenological_clumping.age.globular_cluster, candidate pmf_phenomenological_clumping.sn.pantheon_disjoint_mb"
             },
@@ -798,115 +886,115 @@
             },
             "std.cosmology.expansion::age::box.b": {
               "id": "std.cosmology.expansion::age::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::age::box.cdm": {
               "id": "std.cosmology.expansion::age::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.107, 0.135]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::clocks::box.b": {
               "id": "std.cosmology.expansion::clocks::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::clocks::box.cdm": {
               "id": "std.cosmology.expansion::clocks::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.107, 0.135]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::global_joint::box.M_B": {
               "id": "std.cosmology.expansion::global_joint::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::global_joint::box.b": {
               "id": "std.cosmology.expansion::global_joint::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::global_joint::box.cdm": {
               "id": "std.cosmology.expansion::global_joint::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.107, 0.135]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::global_joint::box.delay": {
               "id": "std.cosmology.expansion::global_joint::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::global_joint::box.little_h": {
               "id": "std.cosmology.expansion::global_joint::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
               "id": "std.cosmology.expansion::sn_shape::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::sn_shape::box.cdm": {
               "id": "std.cosmology.expansion::sn_shape::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.107, 0.135]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "pmf_phenomenological_clumping"
             }
@@ -1026,7 +1114,7 @@
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             }
@@ -1158,7 +1246,7 @@
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "pmf_phenomenological_clumping"
             }
@@ -1239,7 +1327,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate pmf_phenomenological_clumping.sn.pantheon_disjoint_mb"
             },
@@ -1251,25 +1339,25 @@
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
               "id": "std.cosmology.expansion::sn_shape::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::sn_shape::box.cdm": {
               "id": "std.cosmology.expansion::sn_shape::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.107, 0.135]",
               "introduced_by": "pmf_phenomenological_clumping"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "pmf_phenomenological_clumping"
             }

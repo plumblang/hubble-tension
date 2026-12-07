@@ -1,18 +1,27 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-7ab134f5c05cdeee2d16f6b3ce0a2df38d3bbb33ef6ac1f618032941bbf6c96c`
+- Attempt: `attempt-dc8b3f26b28b3875b2a5e108fc8d487a5b58e0aefb81721fc3c2224c1c2f2bb9`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `6277e659f686ac40fd1c061317f4a892f5a3eb0018028b2fcbab112648fd0160`
-- Inputs SHA-256: `55a5c35434c8fa2144798c399f2a122884f6deeac649286ee493a928ea36e15f`
-- Body SHA-256: `0f8a52a125b9244d2eb0be32f7b0bf169c0fb2f7d93518cc0993d47a4c7f6457`
+- IR SHA-256: `2d795ca71d5d21e868487d6962b0b4b38c43829f37ea883812b70f53997278f0`
+- Inputs SHA-256: `657e62ace94c90bd0aabc4cb15f7e3c76bcfbd692b26e9d9d8c316e40cfdccf1`
+- Body SHA-256: `f2af6bcc2cecc1aceeba39c75d3afd6d38286a9e18eaac8f5faf9e9d54062e36`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=2, numeric_literals=100, dropped_assumptions=0, candidate_assumptions=23, price=102
 - Limits Exceeded: limit price <= 12
 - Unused Parameters: M_B, delay
+
+## Open Goals
+
+2 open: unproved_assumption=2
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.cand.thermal_neutrinos` |  | `regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits. |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -20,6 +29,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 2 postulates, 5 calibration floor, 2 burn-down targets, 0 tested domain
 
 ## Findings
 

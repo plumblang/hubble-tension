@@ -1,16 +1,24 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-83a04818799ee3bc23293adee9c9007e93c16cacb8077d6c8985fe6cd9beef84`
+- Attempt: `attempt-b62af48a92a28c2273ade61378993e924af990cf318bc72b01d80f7e4ddfa667`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
-- IR SHA-256: `35c98fc08d91de1ba7875af3396d5557fa4787b00dae0d6c4c6bb991e4664bc3`
-- Inputs SHA-256: `4ab22b476088eeafd37bb8992a2d5b9fba762f54a7c6bf0d27a490e2773bf1ce`
-- Body SHA-256: `42fb9d43102914225f6c195c026655dc6fe58f1e510fd76d67e903bebc975fcc`
+- IR SHA-256: `130d8179ecbcd6d6eec630843acdba610cb5b52416737fc6f032a5e517744e2e`
+- Inputs SHA-256: `032373218966c5bab2fa57a3532f2021035f40b4f0abfe7d7157819babef965b`
+- Body SHA-256: `a737766b9c23037fee503da54beec833d1a52ab1cef8df32dcc0da23d31f16ca`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
+- Status: `consistent`
 - Next Action: `hold_for_promotion`
 - Complexity: free_parameters=3, numeric_literals=8, dropped_assumptions=0, candidate_assumptions=14, price=11
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -18,6 +26,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 0 tested domain
 
 ## Findings
 

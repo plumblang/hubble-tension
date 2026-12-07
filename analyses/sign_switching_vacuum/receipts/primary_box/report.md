@@ -1,19 +1,37 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-cc1b6b1a52164d5db84c89e877e29446bf24c9f6bc9c8c3ec4a8802b92c9adda`
+- Attempt: `attempt-7501b966b4986724e81210ae840220a9ff63d7bb3833ed3e1d8f4f8922dd47f1`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `a022f3f79587febdd50ccd62ad145075538d94bd0052495aafac9c7a43735dae`
-- Inputs SHA-256: `0f4ab50f03a517da0de1986ad23fd9b777ab8880d06afa2f1c48eb0e94493130`
-- Body SHA-256: `92b06861488f62c0bfd34d6f157d4b6d8665df4d60aa438bbf1c23340f6f59b0`
+- IR SHA-256: `c34b551ee777616cb5b2a5b706e9996ee9018cbc31f794df167c238d84d8afed`
+- Inputs SHA-256: `eee19142f1926342bc3a8e288dab5876a0663efe1f40f8de94fed02056960b49`
+- Body SHA-256: `231f4846fea1f10ea3f1cb05364027d4222433bbea5c0ca7a05c46272907b2a5`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=7, numeric_literals=98, dropped_assumptions=15, candidate_assumptions=11, price=120
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unsatisfied Conditioning: calibration.cc_bc03, calibration.pantheon_disjoint, calibration.primordial_deuterium_fit, calibration.primordial_helium_fit, regime.early_cmb_compression, regime.template_near_fiducial
+
+## Open Goals
+
+11 open: broken_premise=6  unproved_assumption=5
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion::clocks / moresco_2020_cc15` | `calibration.cc_bc03` | supply a reviewed bridge granting `calibration.cc_bc03` for `moresco_2020_cc15` |
+| `broken_premise` | `std.cosmology.expansion::deuterium / cooke_2018_dh` | `calibration.primordial_deuterium_fit` | supply a reviewed bridge granting `calibration.primordial_deuterium_fit` for `cooke_2018_dh` |
+| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
+| `broken_premise` | `std.cosmology.expansion::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | supply a reviewed bridge granting `calibration.primordial_helium_fit` for `aver_2021_yp` |
+| `broken_premise` | `std.cosmology.expansion::sn_shape / pantheon_plus_disjoint_sn` | `calibration.pantheon_disjoint` | supply a reviewed bridge granting `calibration.pantheon_disjoint` for `pantheon_plus_disjoint_sn` |
+| `unproved_assumption` | `regime.cand.thermal_neutrinos` |  | `regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits. |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
+| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -22,6 +40,8 @@
 | total_obligations | 9 |
 | `blocked` | 6 |
 | `compared` | 3 |
+
+- Assumptions: 0 discharged, 3 postulates, 18 calibration floor, 5 burn-down targets, 35 tested domain
 
 ## Findings
 

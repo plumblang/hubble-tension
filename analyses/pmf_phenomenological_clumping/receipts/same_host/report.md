@@ -1,18 +1,26 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-ab581828c86de4f2511d9f831c68d43096188658ca513c7a2a49a97a0de29bde`
+- Attempt: `attempt-b264f1aeb85574c4d098bee985017c951dae54326eb71d1c57671f7f2a6cca08`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
-- IR SHA-256: `0a24f905ca1cdb5088d5a27cfd507eaacacd6e7d71ae63a6fe9c7f3caf815153`
-- Inputs SHA-256: `61b687f82d6d60d48d0cc711106ae73db5fd8f865113472837ecd2baf0d4aa9b`
-- Body SHA-256: `b7f09da6794547825ea33491be96e39f8fbeab16e8707065623039e6ff78a649`
+- IR SHA-256: `75ce34daf27ad661a4a2c89d20343a6ccc2c266bb9d66dbb43a722f249070151`
+- Inputs SHA-256: `c0110e5bc482ca48a8706bbb4a116259c71ca68e03b821b9eb44c502720e26cd`
+- Body SHA-256: `3f67fa3a36dae872bb6ea46d466f4a43372d3ea779a6e7c6464af0192c5c63ac`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=6, numeric_literals=11, dropped_assumptions=0, candidate_assumptions=11, price=17
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: M_B, b, cdm, clumping, delay, little_h
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -20,6 +28,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 0 tested domain
 
 ## Findings
 

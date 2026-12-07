@@ -1,23 +1,23 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-0f20a7532a20906f9ead00e8aedc8ad73d481f3bd26f39af1e39f6d92a882d55",
-    "timestamp_utc": "unix:1796433367",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-14180c7d1cddc1944062bb506da2efd8c2fb2df100771a0c66ba5f11878f8b70",
+    "timestamp_utc": "unix:1796631874",
+    "plumb_version": "0.2.0",
     "target": "analyses/sign_switching_vacuum/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "2cdc4c12084abe8a3861a6ebb036a0153177211308412a97d4dd3a28a761cb2f",
-    "ir_sha256": "f4c25adffdfb36e141ef407e4d7e84baee78bda9c7dca5642b0f7c22b4176d26",
-    "body_sha256": "34e46c468d8a168b37ff94996bda3e5ea2fae5f2fcaff82454ed2b678602afaa",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "df552ad6d0a03acf0db07c23459c208eb8b21616b9d3e8a5bf758a19bdea7689",
+    "ir_sha256": "b29cfd967e152800ad9af67778739986ae9f2a59f20a420b9645066e2582901a",
+    "body_sha256": "630e09790285a0ec5527250b6094a0acbb908e6e97af3bbd9604835978714524",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -44,12 +44,60 @@
         "regime.template_near_fiducial"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 2,
+      "calibration_floor": 2,
+      "burn_down_targets": [
+        "regime.cand.thermal_neutrinos",
+        "regime.flat_lcdm_background",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 0
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.duality::duality_tilt:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.duality::duality_tilt",
+        "observation": "desi_dr2_bao",
+        "theory": "sign_switching_vacuum",
+        "missing_or_revoked_premises": [
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.thermal_neutrinos",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.flat_lcdm_background",
+        "kind": "unproved_assumption",
+        "summary": "`regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "f4c25adffdfb36e141ef407e4d7e84baee78bda9c7dca5642b0f7c22b4176d26",
+    "ir_sha256": "b29cfd967e152800ad9af67778739986ae9f2a59f20a420b9645066e2582901a",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
-      "uncovered": 1,
+      "incomplete": 1,
       "counts": {
         "blocked": 1
       },

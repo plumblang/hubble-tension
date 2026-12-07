@@ -1,17 +1,25 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-157acfb3642b24da2960d874e220408c32b21149b296bb2b456478b6f1f073af`
+- Attempt: `attempt-38da7ccf3123aca03d1f05adbe312fd10d1c1b40a6304e575ab2e6c63b3cc1bc`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `f2dbe19f707fc538245dd76b6e33851e5dcbc1474af575ef992593fc836058e8`
-- Inputs SHA-256: `36a1a51b2fd18a86e9528a30bc4e7c47bdd0e5931bf554bea03db980a27c241a`
-- Body SHA-256: `a55aa73b4a8c1bd264079867fb87904223b3d53c00fc4e9f0a8d05aeb7726596`
+- IR SHA-256: `258950e7fd115c8842c4c0884bd34ed5ff0fec7de3ae9478af9d0237f3fcc7d3`
+- Inputs SHA-256: `3abc17d873655a929b78f8acfa99af1af0b732dabe094b929709a25488c59b4d`
+- Body SHA-256: `a5d61c4bfefe27f724b870b562e2a7636a10a8efdb30c76e2deb5e443e7a4718`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
+- Status: `consistent`
 - Next Action: `hold_for_promotion`
 - Complexity: free_parameters=0, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=9, price=3
 - Fixed Parameters: `little_h = 0.73264`
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -19,6 +27,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 0 postulates, 6 calibration floor, 1 burn-down targets, 1 tested domain
 
 ## Findings
 

@@ -1,23 +1,27 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-740c8f67ab12511555745c5728babcc53949e657db8e8cc3852fdecdf7279327",
-    "timestamp_utc": "unix:1796433364",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
+      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+    ],
+    "attempt_id": "attempt-de03e18d2dcc1c06d135fa69872ff7ec7c317264fa52b696fc666011dd496df3",
+    "timestamp_utc": "unix:1796631815",
+    "plumb_version": "0.2.0",
     "target": "analyses/early_dark_energy/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "38ab8146e96ccb36c9d7bd41e92a50794a428d9895767e4bd6d5d6c636f58e8b",
-    "ir_sha256": "d7a5c0f1d6153dd0e619515ecd74c5b4300d2cb4535af149ce5409aacacc36dc",
-    "body_sha256": "73e4dcc9dbc9b3c26260aa27ff28f49f72b81bcec531a023f14780d2d572fa00",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "396408d055613f9753ed2d37fd0ce83f7745915f4a32c358aa8599139e60eccc",
+    "ir_sha256": "b07c28519f536f14b2c4dd10161b7c7cf8a0eb80e42d46f0219b5a37e5ce43c1",
+    "body_sha256": "890cc9b39251fd24f77583ee9f68dd8a77b458088dd57fb456218086b8f008c1",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -38,12 +42,158 @@
         "regime.early_cmb_compression"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 18,
+      "burn_down_targets": [
+        "regime.bbn_equivalent_radiation",
+        "regime.early_cmb_compression",
+        "regime.fields_central_rates",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 23
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion::age:broken_premise:valcin_2026_gc_age",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::age",
+        "observation": "valcin_2026_gc_age",
+        "theory": "early_dark_energy_shoes",
+        "missing_or_revoked_premises": [
+          "calibration.cluster_clock"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "valcin_2026_gc_age",
+            "revoked_premises": [
+              "calibration.cluster_clock"
+            ]
+          }
+        ],
+        "summary": "`valcin_2026_gc_age` requires `calibration.cluster_clock`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::bao:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::bao",
+        "observation": "desi_dr2_bao",
+        "theory": "early_dark_energy_shoes",
+        "missing_or_revoked_premises": [
+          "ontology.cold_dark_matter",
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "ontology.cold_dark_matter",
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::clocks:broken_premise:moresco_2020_cc15",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::clocks",
+        "observation": "moresco_2020_cc15",
+        "theory": "early_dark_energy_shoes",
+        "missing_or_revoked_premises": [
+          "calibration.cc_bc03",
+          "regime.stellar_clock"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "moresco_2020_cc15",
+            "revoked_premises": [
+              "calibration.cc_bc03",
+              "regime.stellar_clock"
+            ]
+          }
+        ],
+        "summary": "`moresco_2020_cc15` requires `calibration.cc_bc03`, `regime.stellar_clock`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::early:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::early",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "early_dark_energy_shoes",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::sn_shape:broken_premise:pantheon_plus_disjoint_sn",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::sn_shape",
+        "observation": "pantheon_plus_disjoint_sn",
+        "theory": "early_dark_energy_shoes",
+        "missing_or_revoked_premises": [
+          "calibration.pantheon_disjoint"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "pantheon_plus_disjoint_sn",
+            "revoked_premises": [
+              "calibration.pantheon_disjoint"
+            ]
+          }
+        ],
+        "summary": "`pantheon_plus_disjoint_sn` requires `calibration.pantheon_disjoint`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.bbn_equivalent_radiation",
+        "kind": "unproved_assumption",
+        "summary": "`regime.bbn_equivalent_radiation` (regime_approximation) is not discharged: Constant equivalent radiation at weak freezeout"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.fields_central_rates",
+        "kind": "unproved_assumption",
+        "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "d7a5c0f1d6153dd0e619515ecd74c5b4300d2cb4535af149ce5409aacacc36dc",
+    "ir_sha256": "b07c28519f536f14b2c4dd10161b7c7cf8a0eb80e42d46f0219b5a37e5ce43c1",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
-      "uncovered": 5,
+      "incomplete": 5,
       "counts": {
         "blocked": 5,
         "compared": 4
@@ -109,19 +259,19 @@
             },
             "std.cosmology.expansion::age::box.bc": {
               "id": "std.cosmology.expansion::age::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.15505, 0.15505]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.7249, 0.7249]",
               "introduced_by": "early_dark_energy_shoes"
             }
@@ -210,31 +360,31 @@
             },
             "std.cosmology.expansion::bao::box.b": {
               "id": "std.cosmology.expansion::bao::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02285, 0.02285]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::bao::box.bc": {
               "id": "std.cosmology.expansion::bao::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.15505, 0.15505]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::bao::box.f_c": {
               "id": "std.cosmology.expansion::bao::box.f_c",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "f_c in [0.133, 0.133]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::bao::box.little_h": {
               "id": "std.cosmology.expansion::bao::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.7249, 0.7249]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::bao::box.log_zc": {
               "id": "std.cosmology.expansion::bao::box.log_zc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "log_zc in [3.563, 3.563]",
               "introduced_by": "early_dark_energy_shoes"
             }
@@ -321,13 +471,13 @@
             },
             "std.cosmology.expansion::clocks::box.bc": {
               "id": "std.cosmology.expansion::clocks::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.15505, 0.15505]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.7249, 0.7249]",
               "introduced_by": "early_dark_energy_shoes"
             }
@@ -409,7 +559,7 @@
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02285, 0.02285]",
               "introduced_by": "early_dark_energy_shoes"
             }
@@ -489,31 +639,31 @@
             },
             "std.cosmology.expansion::early::box.b": {
               "id": "std.cosmology.expansion::early::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02285, 0.02285]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::early::box.bc": {
               "id": "std.cosmology.expansion::early::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.15505, 0.15505]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::early::box.f_c": {
               "id": "std.cosmology.expansion::early::box.f_c",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "f_c in [0.133, 0.133]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::early::box.little_h": {
               "id": "std.cosmology.expansion::early::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.7249, 0.7249]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::early::box.log_zc": {
               "id": "std.cosmology.expansion::early::box.log_zc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "log_zc in [3.563, 3.563]",
               "introduced_by": "early_dark_energy_shoes"
             }
@@ -703,31 +853,31 @@
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02285, 0.02285]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::global_joint::box.M_B": {
               "id": "std.cosmology.expansion::global_joint::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::global_joint::box.b": {
               "id": "std.cosmology.expansion::global_joint::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02285, 0.02285]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02285, 0.02285]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "early_dark_energy_shoes"
             }
@@ -829,7 +979,7 @@
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02285, 0.02285]",
               "introduced_by": "early_dark_energy_shoes"
             }
@@ -963,7 +1113,7 @@
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "early_dark_energy_shoes"
             }
@@ -1040,19 +1190,19 @@
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::sn_shape::box.bc": {
               "id": "std.cosmology.expansion::sn_shape::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.15505, 0.15505]",
               "introduced_by": "early_dark_energy_shoes"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.7249, 0.7249]",
               "introduced_by": "early_dark_energy_shoes"
             }

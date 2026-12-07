@@ -1,20 +1,33 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-25daea290fd3495d1627246be53864184ccc511a272186d42c958e32aaf40ecc`
+- Attempt: `attempt-4d70172c1b6921dba59f00c9a078c2db9c06dc98799aa6bf977ad0f24c95998d`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
-- IR SHA-256: `1692171b6b262ffc9b3e558c22f53b3227698860e0b8e52385ac73bdf21181a9`
-- Inputs SHA-256: `40e4c32cfb10bc9aaf79a178afc620986db7c547b4fc28c67918fd394f79688d`
-- Body SHA-256: `d780c71a9f5991f1b47a990ed44694cee2a0c8ebd9c0e33690118a2805a37c61`
+- IR SHA-256: `d9f935ece5edf4ef4ffc2c27c54795a641773d6acb0d43633e4573a22ddf7049`
+- Inputs SHA-256: `e05188649563565e1c628630e0bb7dbf99d98a85ee769ef5ba6c43e1eec9f86c`
+- Body SHA-256: `11794fe393f50e5741b5c549b0a69872cd4834d54b27a7523a2602da8597f3ed`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=7, numeric_literals=7, dropped_assumptions=14, candidate_assumptions=8, price=28
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: M_B, b, boundary_redshift, central_contrast, delay, little_h, matter_h2
 - Unsatisfied Conditioning: ontology.cold_dark_matter, regime.early_cmb_compression, stat.h0dn_gls
+
+## Open Goals
+
+6 open: broken_premise=3  unproved_assumption=3
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion.h0dn::bao_desi_dr2 / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | supply a reviewed bridge granting `ontology.cold_dark_matter`, `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion.h0dn::early_cmb / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
+| `broken_premise` | `std.cosmology.expansion.h0dn::h0dn_local / h0dn_v00_h0_mb` | `regime.h0dn_flow_cosmography`, `stat.h0dn_gls`, `stat.h0dn_range_projection` | supply a reviewed bridge granting `regime.h0dn_flow_cosmography`, `stat.h0dn_gls`, `stat.h0dn_range_projection` for `h0dn_v00_h0_mb` |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` |  | `regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1. |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -22,6 +35,8 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `blocked` | 3 |
+
+- Assumptions: 0 discharged, 3 postulates, 9 calibration floor, 3 burn-down targets, 0 tested domain
 
 ## Findings
 

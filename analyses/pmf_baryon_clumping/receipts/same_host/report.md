@@ -1,17 +1,25 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-cc6d81435cd2de9954957dd9f68ca43377f27395a47205b3c1351401e9bf83f1`
+- Attempt: `attempt-e8ecd441ba9618378172598e125611b4cf0fed4556ac94cfd4191682729f25d2`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
-- IR SHA-256: `0d4b994b1c522c403e5548da282166bb5880eac8c03ad4910862263c525d3bf6`
-- Inputs SHA-256: `6a6be4629c7bdce76457c83b4baac616556978a66c7d664d68057243a0daab04`
-- Body SHA-256: `78b78c5df25740fd2e30fd5b9036588beb807741ade9397766d09e86c6d9ff3e`
+- IR SHA-256: `0cd408f6f4b9bbf94fb8f0e3075d8dd807ad88a7b8e98dc93c7fd6c95e0481c5`
+- Inputs SHA-256: `4945dfc5f70039846b5b350f8e8fbd3d2b7d8c3bcb0cc4271c1e129b69c1895e`
+- Body SHA-256: `81efdf32e479a4a16d8f4dfedc97651ab8abf0f6c1afe8a5704b7a9b9efeaa15`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=1, numeric_literals=32, dropped_assumptions=0, candidate_assumptions=8, price=33
 - Limits Exceeded: limit price <= 12
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -19,6 +27,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 0 tested domain
 
 ## Findings
 

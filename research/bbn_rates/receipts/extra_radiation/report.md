@@ -1,10 +1,25 @@
 # Plumb Receipt: `research/bbn_rates/extra_radiation.plumb`
 
-- Attempt: `attempt-b34b699ca720046f91f100ecaaa348c007fd0032d6c0df9692508968ddba3a3d`
+- Attempt: `attempt-cfa916ae4e129841ed74e29d1b636919fb62515f45e7dac4fd735721f58a87cb`
 - Target: `research/bbn_rates/extra_radiation.plumb`
-- IR SHA-256: `ede1aa444949c07e6fde81cb3dc529a1b5b75da2b1af5da16d906fa726864acd`
-- Inputs SHA-256: `9efa4ac2e1320441a9204f82c469ab58feed97d41878c347a490535d294abcb2`
-- Body SHA-256: `774e8b7123965c24bf6c89f9e290f956e57bdbf2ab23238341262f7562aaf482`
+- IR SHA-256: `5bbe742e679544092c8e6709353067b9e50e357164e121c809a5dfe2e576b964`
+- Inputs SHA-256: `6f0000ba4c930226228b2f4b79c70ccc0521e6d49f3a6ccb1dc32308607c7077`
+- Body SHA-256: `5619fd11903591fe1a8654f7f322c07e19d988c86faa3d6aef280ed535e54acb`
+
+## Open Goals
+
+8 open: broken_premise=2  unproved_assumption=6
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `parthenope_signed_radiation / mossa_2020_bbn_baryon_density` | `regime.mossa_2020_rates` | face `cooke_2018_dh_for_bbn` in place of `mossa_2020_bbn_baryon_density` |
+| `broken_premise` | `primat_changed_weak_history / primat_signed_radiation_dh` | `regime.primat_bbn_history` | supply a reviewed bridge granting `regime.primat_bbn_history` for `primat_signed_radiation_dh` |
+| `unproved_assumption` | `primat_signed_radiation::fixed.b` |  | `primat_signed_radiation::fixed.b` (mathematical_premise) is not discharged: b = omega_signed_radiation |
+| `unproved_assumption` | `primat_signed_radiation::fixed.neff` |  | `primat_signed_radiation::fixed.neff` (mathematical_premise) is not discharged: neff = neff_act |
+| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` |  | `regime.conserved_baryon_photon_ratio` (regime_approximation) is not discharged: Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination. |
+| `unproved_assumption` | `regime.mossa_2020_rates` |  | `regime.mossa_2020_rates` (regime_approximation) is not discharged: Mossa et al. use second-release PArthENoPE with three active neutrinos (N_eff = 3.045), their LUNA proton-capture result and their updated deuteron-transfer rates. |
+| `unproved_assumption` | `regime.primat_bbn_history` |  | `regime.primat_bbn_history` (regime_approximation) is not discharged: Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044. |
+| `unproved_assumption` | `regime.primat_grid` |  | `regime.primat_grid` (regime_approximation) is not discharged: Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate. |
 
 ## Coverage
 
@@ -14,6 +29,8 @@
 | `blocked` | 2 |
 | `compared` | 1 |
 | `conflict` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 4 calibration floor, 6 burn-down targets, 0 tested domain
 
 ## Findings
 

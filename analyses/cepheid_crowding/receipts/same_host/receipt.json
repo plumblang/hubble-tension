@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-43795bb682167fc3be54f82e45aa5aa63aad39e87c223248bebd0f96295b6582",
-    "timestamp_utc": "unix:1796433364",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-14c2409d878fa72469cf2eebc17021d3c78bfe75ca3a138668445bb14d50c372",
+    "timestamp_utc": "unix:1796631811",
+    "plumb_version": "0.2.0",
     "target": "analyses/cepheid_crowding/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "eea28c4a971c411f10f4c3e6f25aa10dd2d481f958e69cd150c0a9e806bf6b5c",
-    "ir_sha256": "5d2f6b24fc6f7815ca714722fc48278a5a621c781ce217f195cabc11125c0dfa",
-    "body_sha256": "2475472490046f4f216a05ebe2ddc762ee1692f5fc4613d09aa845643ac8f709",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "79f617f3df8ab1252f7af1d537a58cdfdcc977ec45187cbe01c9833f7685bd07",
+    "ir_sha256": "df856b3c96a5a9c1967f54e9742e1924f72d0f3b130bba6bd14e92477906f3d7",
+    "body_sha256": "42fc119e6d4a6b207cfc281477744ad7d6a12ba5132f008272ae97fec2e62ebf",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "next_action": "escalate_tier",
       "complexity": {
         "free_parameters": 2,
@@ -28,12 +28,50 @@
         "calibration.n4258_only"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 0,
+      "calibration_floor": 5,
+      "burn_down_targets": [
+        "regime.paired_stellar_reduction"
+      ],
+      "tested_domain": 0
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.same_host::paired_hosts:broken_premise:cchp_r24_ceph_minus_trgb",
+        "kind": "broken_premise",
+        "block": "std.cosmology.same_host::paired_hosts",
+        "observation": "cchp_r24_ceph_minus_trgb",
+        "theory": "cepheid_crowding",
+        "missing_or_revoked_premises": [
+          "calibration.n4258_only",
+          "regime.paired_stellar_reduction"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "cchp_r24_ceph_minus_trgb",
+            "revoked_premises": [
+              "calibration.n4258_only",
+              "regime.paired_stellar_reduction"
+            ]
+          }
+        ],
+        "summary": "`cchp_r24_ceph_minus_trgb` requires `calibration.n4258_only`, `regime.paired_stellar_reduction`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.paired_stellar_reduction",
+        "kind": "unproved_assumption",
+        "summary": "`regime.paired_stellar_reduction` (regime_approximation) is not discharged: "
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "5d2f6b24fc6f7815ca714722fc48278a5a621c781ce217f195cabc11125c0dfa",
+    "ir_sha256": "df856b3c96a5a9c1967f54e9742e1924f72d0f3b130bba6bd14e92477906f3d7",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
-      "uncovered": 1,
+      "incomplete": 1,
       "counts": {
         "blocked": 1
       },

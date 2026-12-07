@@ -1,23 +1,27 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-ffe5d672c7e038bf8a027de3fbe6dc0b9dc04e865ad4b66e4b7283a82e054338",
-    "timestamp_utc": "unix:1796433364",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
+      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+    ],
+    "attempt_id": "attempt-f9d67f4b2b2496ca89a2664ab65eabde4ba038ac83d8f61db0cd40d9e28c91a5",
+    "timestamp_utc": "unix:1796631813",
+    "plumb_version": "0.2.0",
     "target": "analyses/compensated_lambda_ltb/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "c0b003095aba4a3a577b826e103bb976c3c91168248bd0a60b1b81cac60b2e33",
-    "ir_sha256": "50073b826e49444953be9979a3788bc757ead706ab665200f928538a47c974af",
-    "body_sha256": "a5ca28992a1db66414875728fba5cbf2174fc8dc0dc18fde6886cfa22d04c08f",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "b9d8432ca8c8364001e6344555c54b3130a2054053504c4886d6f83461c93903",
+    "ir_sha256": "1e74a4a230d9991453b765a77ec0313132763e4d119af1dc7724ac0b3497ef9f",
+    "body_sha256": "5b2fddcabb0a82671ec169948cc908ceb530695aff4d9e60de61fc8750c8bff2",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -42,12 +46,138 @@
         "regime.early_cmb_compression"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 17,
+      "burn_down_targets": [
+        "regime.early_cmb_compression",
+        "regime.fields_central_rates",
+        "regime.gl8_quadrature",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 11
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion::bao:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::bao",
+        "observation": "desi_dr2_bao",
+        "theory": "compensated_lambda_ltb",
+        "missing_or_revoked_premises": [
+          "ontology.cold_dark_matter",
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "ontology.cold_dark_matter",
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::clocks:broken_premise:moresco_2020_cc15",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::clocks",
+        "observation": "moresco_2020_cc15",
+        "theory": "compensated_lambda_ltb",
+        "missing_or_revoked_premises": [
+          "calibration.cc_bc03",
+          "regime.stellar_clock"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "moresco_2020_cc15",
+            "revoked_premises": [
+              "calibration.cc_bc03",
+              "regime.stellar_clock"
+            ]
+          }
+        ],
+        "summary": "`moresco_2020_cc15` requires `calibration.cc_bc03`, `regime.stellar_clock`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::early:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::early",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "compensated_lambda_ltb",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::sn_shape:broken_premise:pantheon_plus_disjoint_sn",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::sn_shape",
+        "observation": "pantheon_plus_disjoint_sn",
+        "theory": "compensated_lambda_ltb",
+        "missing_or_revoked_premises": [
+          "calibration.pantheon_disjoint"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "pantheon_plus_disjoint_sn",
+            "revoked_premises": [
+              "calibration.pantheon_disjoint"
+            ]
+          }
+        ],
+        "summary": "`pantheon_plus_disjoint_sn` requires `calibration.pantheon_disjoint`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.fields_central_rates",
+        "kind": "unproved_assumption",
+        "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "50073b826e49444953be9979a3788bc757ead706ab665200f928538a47c974af",
+    "ir_sha256": "1e74a4a230d9991453b765a77ec0313132763e4d119af1dc7724ac0b3497ef9f",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
-      "uncovered": 4,
+      "incomplete": 4,
       "counts": {
         "blocked": 4,
         "compared": 5
@@ -110,7 +240,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate compensated_lambda_ltb.age.globular_cluster"
             },
@@ -128,19 +258,19 @@
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::age::box.matter_h2": {
               "id": "std.cosmology.expansion::age::box.matter_h2",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "matter_h2 in [0.13, 0.15]",
               "introduced_by": "compensated_lambda_ltb"
             }
@@ -389,7 +519,7 @@
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "compensated_lambda_ltb"
             }
@@ -630,7 +760,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate compensated_lambda_ltb.age.globular_cluster"
             },
@@ -672,67 +802,67 @@
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::age::box.matter_h2": {
               "id": "std.cosmology.expansion::age::box.matter_h2",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "matter_h2 in [0.13, 0.15]",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::global_joint::box.M_B": {
               "id": "std.cosmology.expansion::global_joint::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::global_joint::box.b": {
               "id": "std.cosmology.expansion::global_joint::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::global_joint::box.delay": {
               "id": "std.cosmology.expansion::global_joint::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::global_joint::box.little_h": {
               "id": "std.cosmology.expansion::global_joint::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::global_joint::box.matter_h2": {
               "id": "std.cosmology.expansion::global_joint::box.matter_h2",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "matter_h2 in [0.13, 0.15]",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "compensated_lambda_ltb"
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "compensated_lambda_ltb"
             }
@@ -848,7 +978,7 @@
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "compensated_lambda_ltb"
             }
@@ -980,7 +1110,7 @@
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "compensated_lambda_ltb"
             }

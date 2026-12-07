@@ -1,19 +1,27 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-caebbd26aa6a48a2b2b0a9b8568ab0f1b4f08b6546a7bba06b9e0acc99583af4`
+- Attempt: `attempt-7adfc5455713232f9fe427586df9137b767678a110f0061d2328b21721de9464`
 - Target: `analyses/early_dark_energy/candidate.plumb`
-- IR SHA-256: `58ab312db90fc5a1c193bc280b19eecedb0963a9e79e0b7711628ec335412da6`
-- Inputs SHA-256: `c855b07313d05fc275e4f65a2c72c980a5452fb01b63dc11b7f58858e8e8145d`
-- Body SHA-256: `eb84f18cd9baf740a89853ff554471949d92fe1de21b5a3ea0519e661b1be25e`
+- IR SHA-256: `eaf353c8e281b8971c3b517ccf0502a4525c4b6697e0bf1e51945d95d8f8cb56`
+- Inputs SHA-256: `bd81ba559a37179bf7e12cefaaf2497da97283c96a16235e63d27e9ae16cce87`
+- Body SHA-256: `8251f27f417afb04efcd567e94383167e277de6e3051e36fab8f5d005ba2cab4`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=3, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=12, price=13
 - Limits Exceeded: limit price <= 12
 - Unused Parameters: theta_i
 - Fixed Parameters: `b = 0.022606`, `bc = 0.149966`, `f_c = 0.09`, `little_h = 0.7087`, `log_zc = 3.54`, `theta_i = 2.76`
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -21,6 +29,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 6 tested domain
 
 ## Findings
 

@@ -1,14 +1,18 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-20e83c7ea769e92f95b29d4a46a9cc3e145f327048d2ff935001ad0ae2ba558a",
-    "timestamp_utc": "unix:1796433367",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
+      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+    ],
+    "attempt_id": "attempt-35f702931a4f7c3fbf3ff33cee70c970c0277a7af9bb6bad51e08de83db0d14f",
+    "timestamp_utc": "unix:1796631837",
+    "plumb_version": "0.2.0",
     "target": "analyses/self_interacting_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "80296258308290c59c5e7dc5aaddb6302d0f5ae21371a6399a542e63bf0fdd6a",
-    "ir_sha256": "ab5d4862a384f632ae7a04d509806bdfe3cd329671c838c6d07610c15c7eca39",
-    "body_sha256": "ac041e764d432a6ddb34285e1858f25bd35b85d0c881f55721351e59ec6e6936",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "1e2bb95caab8a8ceed0b70f452a01252544d43116e823a4db49100f4c1ee8818",
+    "ir_sha256": "6d5217a2d02f9916bedd13926052b462362cb48ec4b2ee6d5116db0b9e924747",
+    "body_sha256": "e6748b7083c2037d4c95f76379b00ce6f29bf70a6984da17bc877dfac0029bc4",
     "execution": {
       "state": "completed"
     }
@@ -17,8 +21,8 @@
     "audit_summary": {
       "status": "contradicted",
       "secondary_statuses": [
-        "uncovered",
-        "vacuous"
+        "incomplete",
+        "unaffected"
       ],
       "next_action": "retire",
       "complexity": {
@@ -42,12 +46,106 @@
         "little_h": "0.6843579270"
       }
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 19,
+      "burn_down_targets": [
+        "regime.cand.endpoint_proxy",
+        "regime.cand.late_geometry",
+        "regime.early_cmb_compression",
+        "regime.fields_central_rates",
+        "regime.gl8_quadrature",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 54
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion::bao:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::bao",
+        "observation": "desi_dr2_bao",
+        "theory": "self_interacting_dark_radiation",
+        "missing_or_revoked_premises": [
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::early:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::early",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "self_interacting_dark_radiation",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.endpoint_proxy",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Acoustic diagnostics use standard fitted drag and recombination epochs. The CMB phase and DESI template transfer require independent calibration."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.late_geometry",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.late_geometry` (regime_approximation) is not discharged: At low redshift distances and ages use the flat matter–Lambda approximation, with the massive neutrino counted as matter and the radiation term omitted."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.fields_central_rates",
+        "kind": "unproved_assumption",
+        "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "ab5d4862a384f632ae7a04d509806bdfe3cd329671c838c6d07610c15c7eca39",
+    "ir_sha256": "6d5217a2d02f9916bedd13926052b462362cb48ec4b2ee6d5116db0b9e924747",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2,
         "compared": 6,
@@ -117,7 +215,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate self_interacting_dark_radiation.age.globular_cluster"
             },
@@ -135,37 +233,37 @@
             },
             "std.cosmology.expansion::age::box.M_B": {
               "id": "std.cosmology.expansion::age::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.b": {
               "id": "std.cosmology.expansion::age::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.cdm": {
               "id": "std.cosmology.expansion::age::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.fluid_neff": {
               "id": "std.cosmology.expansion::age::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::age"
             }
@@ -293,37 +391,37 @@
             },
             "std.cosmology.expansion::bao::box.M_B": {
               "id": "std.cosmology.expansion::bao::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.b": {
               "id": "std.cosmology.expansion::bao::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.cdm": {
               "id": "std.cosmology.expansion::bao::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.delay": {
               "id": "std.cosmology.expansion::bao::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.fluid_neff": {
               "id": "std.cosmology.expansion::bao::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::bao"
             },
             "std.cosmology.expansion::bao::box.little_h": {
               "id": "std.cosmology.expansion::bao::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::bao"
             }
@@ -430,37 +528,37 @@
             },
             "std.cosmology.expansion::clocks::box.M_B": {
               "id": "std.cosmology.expansion::clocks::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.b": {
               "id": "std.cosmology.expansion::clocks::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.cdm": {
               "id": "std.cosmology.expansion::clocks::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.delay": {
               "id": "std.cosmology.expansion::clocks::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.fluid_neff": {
               "id": "std.cosmology.expansion::clocks::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::clocks"
             }
@@ -572,37 +670,37 @@
             },
             "std.cosmology.expansion::deuterium::box.M_B": {
               "id": "std.cosmology.expansion::deuterium::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.cdm": {
               "id": "std.cosmology.expansion::deuterium::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.delay": {
               "id": "std.cosmology.expansion::deuterium::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.fluid_neff": {
               "id": "std.cosmology.expansion::deuterium::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.little_h": {
               "id": "std.cosmology.expansion::deuterium::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             }
@@ -716,37 +814,37 @@
             },
             "std.cosmology.expansion::early::box.M_B": {
               "id": "std.cosmology.expansion::early::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.b": {
               "id": "std.cosmology.expansion::early::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.cdm": {
               "id": "std.cosmology.expansion::early::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.delay": {
               "id": "std.cosmology.expansion::early::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.fluid_neff": {
               "id": "std.cosmology.expansion::early::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::early"
             },
             "std.cosmology.expansion::early::box.little_h": {
               "id": "std.cosmology.expansion::early::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::early"
             }
@@ -971,7 +1069,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate self_interacting_dark_radiation.age.globular_cluster, candidate self_interacting_dark_radiation.sn.pantheon_disjoint_mb"
             },
@@ -1031,253 +1129,253 @@
             },
             "std.cosmology.expansion::age::box.M_B": {
               "id": "std.cosmology.expansion::age::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.b": {
               "id": "std.cosmology.expansion::age::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.cdm": {
               "id": "std.cosmology.expansion::age::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.fluid_neff": {
               "id": "std.cosmology.expansion::age::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::age"
             },
             "std.cosmology.expansion::clocks::box.M_B": {
               "id": "std.cosmology.expansion::clocks::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.b": {
               "id": "std.cosmology.expansion::clocks::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.cdm": {
               "id": "std.cosmology.expansion::clocks::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.delay": {
               "id": "std.cosmology.expansion::clocks::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.fluid_neff": {
               "id": "std.cosmology.expansion::clocks::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::clocks"
             },
             "std.cosmology.expansion::deuterium::box.M_B": {
               "id": "std.cosmology.expansion::deuterium::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.cdm": {
               "id": "std.cosmology.expansion::deuterium::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.delay": {
               "id": "std.cosmology.expansion::deuterium::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.fluid_neff": {
               "id": "std.cosmology.expansion::deuterium::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::deuterium::box.little_h": {
               "id": "std.cosmology.expansion::deuterium::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::deuterium"
             },
             "std.cosmology.expansion::global_joint::box.M_B": {
               "id": "std.cosmology.expansion::global_joint::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.b": {
               "id": "std.cosmology.expansion::global_joint::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.cdm": {
               "id": "std.cosmology.expansion::global_joint::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.delay": {
               "id": "std.cosmology.expansion::global_joint::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.fluid_neff": {
               "id": "std.cosmology.expansion::global_joint::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::global_joint::box.little_h": {
               "id": "std.cosmology.expansion::global_joint::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::global_joint"
             },
             "std.cosmology.expansion::helium::box.M_B": {
               "id": "std.cosmology.expansion::helium::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.cdm": {
               "id": "std.cosmology.expansion::helium::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.delay": {
               "id": "std.cosmology.expansion::helium::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.fluid_neff": {
               "id": "std.cosmology.expansion::helium::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.little_h": {
               "id": "std.cosmology.expansion::helium::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.b": {
               "id": "std.cosmology.expansion::ladder::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.cdm": {
               "id": "std.cosmology.expansion::ladder::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.delay": {
               "id": "std.cosmology.expansion::ladder::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.fluid_neff": {
               "id": "std.cosmology.expansion::ladder::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.little_h": {
               "id": "std.cosmology.expansion::ladder::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
               "id": "std.cosmology.expansion::sn_shape::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.cdm": {
               "id": "std.cosmology.expansion::sn_shape::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.delay": {
               "id": "std.cosmology.expansion::sn_shape::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.fluid_neff": {
               "id": "std.cosmology.expansion::sn_shape::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             }
@@ -1441,37 +1539,37 @@
             },
             "std.cosmology.expansion::helium::box.M_B": {
               "id": "std.cosmology.expansion::helium::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.cdm": {
               "id": "std.cosmology.expansion::helium::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.delay": {
               "id": "std.cosmology.expansion::helium::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.fluid_neff": {
               "id": "std.cosmology.expansion::helium::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::helium"
             },
             "std.cosmology.expansion::helium::box.little_h": {
               "id": "std.cosmology.expansion::helium::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::helium"
             }
@@ -1633,37 +1731,37 @@
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.b": {
               "id": "std.cosmology.expansion::ladder::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.cdm": {
               "id": "std.cosmology.expansion::ladder::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.delay": {
               "id": "std.cosmology.expansion::ladder::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.fluid_neff": {
               "id": "std.cosmology.expansion::ladder::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::ladder"
             },
             "std.cosmology.expansion::ladder::box.little_h": {
               "id": "std.cosmology.expansion::ladder::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::ladder"
             }
@@ -1771,7 +1869,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate self_interacting_dark_radiation.sn.pantheon_disjoint_mb"
             },
@@ -1783,37 +1881,37 @@
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
               "id": "std.cosmology.expansion::sn_shape::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.cdm": {
               "id": "std.cosmology.expansion::sn_shape::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.delay": {
               "id": "std.cosmology.expansion::sn_shape::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.fluid_neff": {
               "id": "std.cosmology.expansion::sn_shape::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion::sn_shape"
             }

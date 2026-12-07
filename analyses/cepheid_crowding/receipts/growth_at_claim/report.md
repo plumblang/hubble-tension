@@ -1,17 +1,27 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-804cd15379dec3c6d4a9c4f1271281f9bebc390b535e33ef7ad1d9ef46fdc93a`
+- Attempt: `attempt-f4c4e2016bdda5f54268168d83c92a49fbee9dde7fc0c6fef37787c44f00acc4`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `25a1f99216010cec81708dc3637ac749d016600478ed30e558214fa06eb8a921`
-- Inputs SHA-256: `7f0cbfb837f88bc9b796ee7f5a9318e01d9c3f45bf1ab546db61950e02ab97d9`
-- Body SHA-256: `bb28767c70e2e25dcc552dc2ea7ca9ae8f8074d84919969f0743d5a6148eaa6a`
+- IR SHA-256: `327cfb2d4c358810c9ad973e20be684720bd668ddbacdae2c29591ca7005ed2b`
+- Inputs SHA-256: `de7d494b3afc1f6d2bc09d17e9b2d11bbd93b482dea9701c3cddf91fca3741cf`
+- Body SHA-256: `8c72fd8134c96ad6305f739dc92021e1236cc8d6d4284cb4be14e5832d275cd7`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
+- Status: `consistent`
 - Next Action: `hold_for_promotion`
 - Complexity: free_parameters=1, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=5, price=4
 - Fixed Parameters: `fraction = 1`
+
+## Open Goals
+
+3 open: unproved_assumption=3
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.s8_reduction` |  | `regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response |
+| `unproved_assumption` | `regime.shapefit_response` |  | `regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10 |
+| `unproved_assumption` | `regime.velocity_index` |  | `regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity |
 
 ## Coverage
 
@@ -19,6 +29,8 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `compared` | 3 |
+
+- Assumptions: 0 discharged, 0 postulates, 1 calibration floor, 3 burn-down targets, 12 tested domain
 
 ## Findings
 

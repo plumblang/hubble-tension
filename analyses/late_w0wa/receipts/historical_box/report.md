@@ -1,19 +1,35 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-d81af7f2e3a61259fc394958e9d3cd59c0cc33c07f2124779b3902c8701c10b3`
+- Attempt: `attempt-3ebaa101c1d98ef69e9318b99f0dd8923c5a9a65ec582fa19dd76a10e383884c`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `f5ff13964ef3895faee6cddc972b8843cf06ec672fa16b48610db83ea8e44b56`
-- Inputs SHA-256: `248891dda34a40f063d470cb6009b5e74d7d731e24c8ce348427c6cb7bb6810e`
-- Body SHA-256: `f0e700c0f058ceeca8501cee8ff7a19497100c2c3b6027ba6f2933aef08315a1`
+- IR SHA-256: `e90dae114c8762acf4eabb398feecccc494e951251d2939c74e9ad3806f488fc`
+- Inputs SHA-256: `4407e9d73f3447bdb61bfc6269d2119a7f526583aab8aa73f4e0fd81d17a54a2`
+- Body SHA-256: `f2dc8fe562fa818cb381d17ac779bc571eaafb0ab4299b124fab6de2fb40bc59`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `provide_bridge`
 - Complexity: free_parameters=7, numeric_literals=8, dropped_assumptions=11, candidate_assumptions=15, price=26
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
+
+## Open Goals
+
+9 open: missing_prediction=2  broken_premise=2  unproved_assumption=5
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `missing_prediction` | `std.cosmology.expansion::deuterium / bbn.deuterium_ratio` | `bbn.deuterium_ratio` | predict `bbn.deuterium_ratio` from `late_w0wa` |
+| `missing_prediction` | `std.cosmology.expansion::helium / bbn.helium_mass_fraction` | `bbn.helium_mass_fraction` | predict `bbn.helium_mass_fraction` from `late_w0wa` |
+| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
+| `unproved_assumption` | `regime.cand.endpoint_proxy` |  | `regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template. |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
+| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -22,6 +38,8 @@
 | total_obligations | 9 |
 | `blocked` | 4 |
 | `compared` | 5 |
+
+- Assumptions: 0 discharged, 3 postulates, 19 calibration floor, 5 burn-down targets, 31 tested domain
 
 ## Findings
 

@@ -1,18 +1,26 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-73eb94d8fb1482ef84b524f29a1de8a0a2d0a372a4e6ad968b22fda1723ea900`
+- Attempt: `attempt-9efbafdcded3ba7bd550d4ec50a6d84a87f2dd036eb3a92a5b093f10c6ba903e`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `05fa92ccc45d4411510263fad381bbb98e26e31aa01818258f840835b016a807`
-- Inputs SHA-256: `361906d3c169940f3bf934b885f21fe8afca772cbfce89b340b84fb86ea08577`
-- Body SHA-256: `ede652256fae1ecf22e353aa814e2e981d0947804b1d1844751ea6516bdd5d0e`
+- IR SHA-256: `8d4d05d0c7c275a6ac816199b5fbb9779bc85e94115c32e68df78954129811d2`
+- Inputs SHA-256: `744971f8c1b912cb85a8606966b6027827e2b3c7b8f6e8234858eed877fae47e`
+- Body SHA-256: `b5dfd5574be5e83364d8c9da29416c7737c6684ebf3db9c41694299c834f9ea3`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=3, numeric_literals=15, dropped_assumptions=0, candidate_assumptions=13, price=18
 - Limits Exceeded: limit price <= 12
 - Fixed Parameters: `b = 0.02296635`, `bc = 0.15353455`, `f_nede = 0.1296225`, `little_h = 0.7146053`, `log_mass = 2.574423`
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -20,6 +28,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 5 tested domain
 
 ## Findings
 

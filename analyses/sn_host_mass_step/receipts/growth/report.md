@@ -1,16 +1,26 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-5ba98a81cdc8e6fa93f89cca7ef8565001e7874b3d18bc114139eb9cf55b4528`
+- Attempt: `attempt-bb3600f3b69a7ee866e58fee3e2d96e95ff469793229603ebafe6f67cfc5042f`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `71cfb2c000249b3f2196c6e48dcda8c6dc279e9a414a0dd16a1c6638c3ffd3f3`
-- Inputs SHA-256: `64d18480e63e762ee6d7ea3c833e541590f6137d6ca1bd30798822ebf48b6670`
-- Body SHA-256: `cae57e77f55663597693265470f45be429ea35a5ffc837c71e2d0cd92b87a7e5`
+- IR SHA-256: `811bc79a5d62f520a2fc7cbc239e3472993c5360945e62ba5833b11190ce8cfb`
+- Inputs SHA-256: `a0c6bdf001bd152d1e83549f3f16db72c41e845d7a9fad7c33cf9cd2586fff30`
+- Body SHA-256: `9a8d4c7c6f9469e7a485d58f40b2f6c54de7ddc1c1f19e5d3417316b0acad109`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
+- Status: `consistent`
 - Next Action: `hold_for_promotion`
 - Complexity: free_parameters=0, numeric_literals=0, dropped_assumptions=0, candidate_assumptions=1, price=0
+
+## Open Goals
+
+3 open: unproved_assumption=3
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.s8_reduction` |  | `regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response |
+| `unproved_assumption` | `regime.shapefit_response` |  | `regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10 |
+| `unproved_assumption` | `regime.velocity_index` |  | `regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity |
 
 ## Coverage
 
@@ -18,6 +28,8 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `compared` | 3 |
+
+- Assumptions: 0 discharged, 0 postulates, 2 calibration floor, 3 burn-down targets, 9 tested domain
 
 ## Findings
 

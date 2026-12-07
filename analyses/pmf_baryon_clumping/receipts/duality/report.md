@@ -1,19 +1,29 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-f0105d7f6c51822b1d4ec24ff10fefdfc09c45f26f29093b2377554ba9463530`
+- Attempt: `attempt-cacf4d45196a061905d322dcbe216a053b1daca832a18f6c90f4a3d31fd4d392`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
-- IR SHA-256: `96700a8280b52bcfc7d76225ed53f0da70fd3acf09d943be487a5528489fb7cc`
-- Inputs SHA-256: `0e8066a14c0631cd45ed4179b9254e6699aac3bd98316612d622275071e068ff`
-- Body SHA-256: `7260ac7a58cd2b459873326cb5ab3358cba5a77edb46283e551a06000e904905`
+- IR SHA-256: `eca94ba98f742885f1fa7907b11bebc15b42f5fa6c5a4437e8ed4c01c6921ec7`
+- Inputs SHA-256: `517b7d5a31d1baabf1b7466743d535b0bd5dcf00a9672c338e45fdd331127fc5`
+- Body SHA-256: `f7843db2615b24ac22e30b8870689f1ef2fad585b3f15a7b47692c31d25ec3f7`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=1, numeric_literals=32, dropped_assumptions=1, candidate_assumptions=8, price=34
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: ontology.cold_dark_matter
+
+## Open Goals
+
+3 open: broken_premise=1  unproved_assumption=2
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `ontology.cold_dark_matter` | supply a reviewed bridge granting `ontology.cold_dark_matter` for `desi_dr2_bao` |
+| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -21,6 +31,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `blocked` | 1 |
+
+- Assumptions: 0 discharged, 2 postulates, 2 calibration floor, 2 burn-down targets, 0 tested domain
 
 ## Findings
 

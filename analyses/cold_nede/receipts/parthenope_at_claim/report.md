@@ -1,20 +1,38 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-4ea5c372b19acb1cc865d9b0e18f6f69c0c3c7029e5fbf09526fa15605421aa4`
+- Attempt: `attempt-83b69ae489625fa922539c858c409d392a10378208587d9850af645c376b68b4`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `86dd46ffa3310bf52076e5760c0ac63f56c4eb6f00f231d602f19f44af8a9309`
-- Inputs SHA-256: `670dc768b0fad5100d084f151e55723078fec3f3f213255c80cdfae63a75323e`
-- Body SHA-256: `28d7f7281f24d053416ddbf04ce51d78fb3bfdf777b40ad79e55158051200049`
+- IR SHA-256: `800e32bd5ec26665573b19d322095ac9b565fe9d9e0729563e952e251184cae0`
+- Inputs SHA-256: `5186105f97a44a02aece1a3e5178ca2fc35d31da66e0b7d62b563d809d2ae2c6`
+- Body SHA-256: `f2f838bfd179aec0d6cd7ddf8e9fec3c2e9966efd2f725e81211bd54a333ddf9`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
 - Complexity: free_parameters=3, numeric_literals=14, dropped_assumptions=9, candidate_assumptions=13, price=26
-- Also: `uncovered`, `vacuous`
+- Also: `incomplete`, `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
 - Fixed Parameters: `b = 0.02296635`, `bc = 0.15353455`, `f_nede = 0.1296225`, `little_h = 0.7146053`, `log_mass = 2.574423`
+
+## Open Goals
+
+11 open: broken_premise=2  unproved_assumption=9
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` |  | `regime.bbn_equivalent_radiation` (regime_approximation) is not discharged: Constant equivalent radiation at weak freezeout |
+| `unproved_assumption` | `regime.cand.nede_acoustics` |  | `regime.cand.nede_acoustics` (regime_approximation) is not discharged: Geometrical diagnostics use standard drag and last-scattering epoch fits. Matching the trigger perturbations, computing recombination and transferring the CMB and BAO likelihoods require separate checks. |
+| `unproved_assumption` | `regime.cand.nede_late` |  | `regime.cand.nede_late` (regime_approximation) is not discharged: Matter-plus-Lambda late distances, stellar age and local expansion omit the residual decayed fluid and radiation; comparison to TriggerCLASS is available at the source point. |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
+| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
+| `unproved_assumption` | `regime.pisanti_2021_standard_fit` |  | `regime.pisanti_2021_standard_fit` (regime_approximation) is not discharged: Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates. |
+| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -24,6 +42,8 @@
 | `blocked` | 2 |
 | `compared` | 5 |
 | `conflict` | 2 |
+
+- Assumptions: 0 discharged, 3 postulates, 19 calibration floor, 9 burn-down targets, 63 tested domain
 
 ## Findings
 

@@ -1,18 +1,26 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-3dd9aa270ee048b89527940fb27b50a7b2c3e2fc96e068f4d5ea0d34c9ffbd4e`
+- Attempt: `attempt-3cd5b9e8b2333320cc9954b68e48523949a817cb0196d3b0a2a68f18ab429c7a`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `52458ba6d1c225279a38d1effd39c7f25616f6515d7d7165bf248088899cef48`
-- Inputs SHA-256: `803367bd82b63e2c9cb0fa2b599742169bea508920ed44f37c373e1661189343`
-- Body SHA-256: `8c310c57c3d1d75f82e3ca8095952c2a3785037c580d16e3b9ee781ee7a13020`
+- IR SHA-256: `fc1d622fcefc468713d9d4b32c0dabf4b910dd7d240b686c822a6903f0bc3905`
+- Inputs SHA-256: `fbc86a08ba321d744e1c08a9f1e72eb84afa7a7ada4510a171554b9d65947a91`
+- Body SHA-256: `625eed4bf030ec61f8d532eb138d36016fc137ca98f1455e24bb4c484be7bdbc`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=3, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=13, price=13
 - Limits Exceeded: limit price <= 12
 - Fixed Parameters: `b = 0.02269756303`, `cdm = 0.1199036898`, `little_h = 0.6949951035`, `mass_ratio = 1.007901667`
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -20,6 +28,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 4 tested domain
 
 ## Findings
 

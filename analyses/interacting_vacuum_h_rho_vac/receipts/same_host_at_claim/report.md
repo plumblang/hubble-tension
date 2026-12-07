@@ -1,19 +1,28 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-6d8dd7829c6b9ca14a282347fdde7749cc7ab6ac0f9db3b1d39a2b613cf2de9e`
+- Attempt: `attempt-91ee6a46f8f6d8cf0ca8e89fbc9bb9fc2274f6104a4a0158fa165f0a7439e43c`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
-- IR SHA-256: `ee3052e53f22addc2ae7f5fed568d4eda46fd9fe73474da032d8ffa3b5bbd642`
-- Inputs SHA-256: `db3f25142fe4b4e2c95e4786b0045f9da4c4b349fe642a01e56f89e1160cd822`
-- Body SHA-256: `183ceab7a11413175b1214fba0345d97d3c0a6ed1294047b0c5773e5f33829a7`
+- IR SHA-256: `7fc337ab211cca7d288e4084bea47cf9ce9aa6ca3f9e32c85e53b744354db1a8`
+- Inputs SHA-256: `453f83fdbf72c5349d703fcbb21233c2aba4bc5da239f4f78c6cc3a4cc9a7740`
+- Body SHA-256: `84d25946a3f8c6d5b49ac5968cf07fb69690c94f1e1ed17f6d6e38c862b76d34`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=6, numeric_literals=194, dropped_assumptions=0, candidate_assumptions=14, price=200
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: M_B, b, bc, beta, delay, little_h
 - Fixed Parameters: `b = 0.02237`, `bc = 0.14237`, `beta = 0.2`, `little_h = 0.6732`
+
+## Open Goals
+
+2 open: unproved_assumption=2
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
+| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
 
 ## Coverage
 
@@ -21,6 +30,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 2 postulates, 8 calibration floor, 2 burn-down targets, 4 tested domain
 
 ## Findings
 

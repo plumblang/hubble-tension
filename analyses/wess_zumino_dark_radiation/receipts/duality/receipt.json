@@ -1,23 +1,23 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-e59e29c142179ec29c328d102cd350cedad10a5688dc31271f6441cf652405bd",
-    "timestamp_utc": "unix:1796433368",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-1e4f9e4060667fa87a3eec7e252f95015578eec28cca1f11932713816e5b87a7",
+    "timestamp_utc": "unix:1796631873",
+    "plumb_version": "0.2.0",
     "target": "analyses/wess_zumino_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "ea3d57d1b3c7a087bd99a91af8f92e4738ab27c77daccf512e6b300cc1400860",
-    "ir_sha256": "3cfb9743dd045a369cfd4053efc34bceb7dc5fd910d3f177ed9dcf64487f8d0a",
-    "body_sha256": "cd42b497d38c15854a471d88470618a29ac58ee980d920a7649bdf01da2d43fa",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "8eb3f529959276226c5595e7d208c92c976d6b93164d39bf840ed2a547732a6f",
+    "ir_sha256": "6529317b3cd3eebb1d2f043b6fdfacd89a57e8eb24004c5a8247c7e3a2a08b97",
+    "body_sha256": "93b9481276caa6f291553c85ad129df7c711438945d855d50f4afba5473eca17",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -34,12 +34,54 @@
         "ontology.cold_dark_matter"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 2,
+      "burn_down_targets": [
+        "regime.flat_lcdm_background",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 0
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.duality::duality_tilt:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.duality::duality_tilt",
+        "observation": "desi_dr2_bao",
+        "theory": "wess_zumino_dark_radiation",
+        "missing_or_revoked_premises": [
+          "ontology.cold_dark_matter"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "ontology.cold_dark_matter"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.flat_lcdm_background",
+        "kind": "unproved_assumption",
+        "summary": "`regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "3cfb9743dd045a369cfd4053efc34bceb7dc5fd910d3f177ed9dcf64487f8d0a",
+    "ir_sha256": "6529317b3cd3eebb1d2f043b6fdfacd89a57e8eb24004c5a8247c7e3a2a08b97",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
-      "uncovered": 1,
+      "incomplete": 1,
       "counts": {
         "blocked": 1
       },

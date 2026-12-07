@@ -1,23 +1,23 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-04de7646ed1137c03e6deb9504e3ef8601b608e2e921b9c63f0c6056229fa535",
-    "timestamp_utc": "unix:1796433367",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-7c283a7d367a7a47d18537a95da8d8496394908af563b5732762cf3c620707f9",
+    "timestamp_utc": "unix:1796631860",
+    "plumb_version": "0.2.0",
     "target": "analyses/sign_switching_vacuum/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "5e0aeca3de16c57f4f0fdf1cb022f0fa292723cb83827304ef6451f488a09b90",
-    "ir_sha256": "734dba2ea4e3f4caf4e982e2659125ce45f09bca838cfa21f0f566fa63f560df",
-    "body_sha256": "4a3748ae6555c171f85f41827747e05bcc8e603ccb4115bea8b7a3405b56e2d7",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "95e92ebfddbd5baef42e7ca7450f18d9e05f5a662d8d3d406a35930f14f52397",
+    "ir_sha256": "47f1499116c267f37dbc0a4209767f59790a05d7786520fb2748cbc906df2097",
+    "body_sha256": "f9bada3d6951c963c614e969b4c09aea8b715b45ec9e7483fb0d5ca5f67df58a",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -38,12 +38,116 @@
         "regime.template_near_fiducial"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 13,
+      "burn_down_targets": [
+        "regime.blackbody_photon_gas",
+        "regime.cand.thermal_neutrinos",
+        "regime.early_cmb_compression",
+        "regime.gl8_quadrature",
+        "regime.h0dn_flow_cosmography",
+        "regime.hyrec_camb_epochs",
+        "regime.radiation_matter_drag",
+        "regime.single_momentum_neutrino",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 12
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion.h0dn::bao_desi_dr2:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion.h0dn::bao_desi_dr2",
+        "observation": "desi_dr2_bao",
+        "theory": "sign_switching_vacuum_at_claim",
+        "missing_or_revoked_premises": [
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion.h0dn::h0dn_local:broken_premise:h0dn_v00_h0_mb",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion.h0dn::h0dn_local",
+        "observation": "h0dn_v00_h0_mb",
+        "theory": "sign_switching_vacuum_at_claim",
+        "missing_or_revoked_premises": [
+          "regime.h0dn_flow_cosmography"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "h0dn_v00_h0_mb",
+            "revoked_premises": [
+              "regime.h0dn_flow_cosmography"
+            ]
+          }
+        ],
+        "summary": "`h0dn_v00_h0_mb` requires `regime.h0dn_flow_cosmography`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.blackbody_photon_gas",
+        "kind": "unproved_assumption",
+        "summary": "`regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.thermal_neutrinos",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.h0dn_flow_cosmography",
+        "kind": "unproved_assumption",
+        "summary": "`regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.hyrec_camb_epochs",
+        "kind": "unproved_assumption",
+        "summary": "`regime.hyrec_camb_epochs` (regime_approximation) is not discharged: Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.radiation_matter_drag",
+        "kind": "unproved_assumption",
+        "summary": "`regime.radiation_matter_drag` (regime_approximation) is not discharged: Relativistic neutrinos and negligible early dark energy"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.single_momentum_neutrino",
+        "kind": "unproved_assumption",
+        "summary": "`regime.single_momentum_neutrino` (regime_approximation) is not discharged: Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "734dba2ea4e3f4caf4e982e2659125ce45f09bca838cfa21f0f566fa63f560df",
+    "ir_sha256": "47f1499116c267f37dbc0a4209767f59790a05d7786520fb2748cbc906df2097",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2,
         "compared": 1
@@ -123,31 +227,31 @@
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.b": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02238001, 0.02238001]",
               "introduced_by": "sign_switching_vacuum_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.cdm": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1190285, 0.1190285]",
               "introduced_by": "sign_switching_vacuum_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6882524, 0.6882524]",
               "introduced_by": "sign_switching_vacuum_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.mass_coordinate": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.mass_coordinate",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "sign_switching_vacuum_at_claim"
             },
             "std.cosmology.expansion.h0dn::bao_desi_dr2::box.zt": {
               "id": "std.cosmology.expansion.h0dn::bao_desi_dr2::box.zt",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "zt in [3.447022, 3.447022]",
               "introduced_by": "sign_switching_vacuum_at_claim"
             }
@@ -259,7 +363,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate sign_switching_vacuum_at_claim.acoustic"
             },
@@ -289,31 +393,31 @@
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.b": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02238001, 0.02238001]",
               "introduced_by": "sign_switching_vacuum_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.cdm": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1190285, 0.1190285]",
               "introduced_by": "sign_switching_vacuum_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6882524, 0.6882524]",
               "introduced_by": "sign_switching_vacuum_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.mass_coordinate": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.mass_coordinate",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "mass_coordinate in [0.003143434, 0.003143434] eV",
               "introduced_by": "sign_switching_vacuum_at_claim"
             },
             "std.cosmology.expansion.h0dn::early_cmb::box.zt": {
               "id": "std.cosmology.expansion.h0dn::early_cmb::box.zt",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "zt in [3.447022, 3.447022]",
               "introduced_by": "sign_switching_vacuum_at_claim"
             }
@@ -482,13 +586,13 @@
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.M_B": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "sign_switching_vacuum_at_claim"
             },
             "std.cosmology.expansion.h0dn::h0dn_local::box.little_h": {
               "id": "std.cosmology.expansion.h0dn::h0dn_local::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6882524, 0.6882524]",
               "introduced_by": "sign_switching_vacuum_at_claim"
             }

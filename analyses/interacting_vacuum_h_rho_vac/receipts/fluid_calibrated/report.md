@@ -1,19 +1,32 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-8f13073712b4bc537ccbcaa8d71e523e6b0e7a7fe2505a7c50619c79f91a7a09`
+- Attempt: `attempt-58a3dd7141b864f41626cfdcbbafca1733ebe33e13e63998e5698c63e79b5468`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
-- IR SHA-256: `eaccab1da61144d9a9fbce698ff3b9e4770c36a6d57fcc8dd19f2ebbca90e1bd`
-- Inputs SHA-256: `60631f71cf031b36effec45834c76d86c93c1806c4b9d481407c87033f49c25c`
-- Body SHA-256: `19d46ddd3433209f048ec4561bfb3b6d6c43567a213d265bbc35f22901060edb`
+- IR SHA-256: `54a8482d291edcd439e42fe0ebcf630eab86844f761187b9713c624daf681b9f`
+- Inputs SHA-256: `a4abec15f6adf036baf315b827c11a7a53294fdcfd15c81669131ca890bf3b5b`
+- Body SHA-256: `a167719f2c766c8ada216dc2219f933da514e2caf8e4af19dfb43f870a4815ea`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
 - Complexity: free_parameters=2, numeric_literals=258, dropped_assumptions=11, candidate_assumptions=14, price=271
-- Also: `uncovered`, `vacuous`
+- Also: `incomplete`, `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
+
+## Open Goals
+
+6 open: broken_premise=2  unproved_assumption=4
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
+| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -23,6 +36,8 @@
 | `blocked` | 2 |
 | `compared` | 6 |
 | `conflict` | 1 |
+
+- Assumptions: 0 discharged, 3 postulates, 19 calibration floor, 4 burn-down targets, 22 tested domain
 
 ## Findings
 

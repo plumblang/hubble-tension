@@ -1,17 +1,25 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-e06089864466f11a0a33bbedd689f0a4e915811f4541e642f1634c5d86d3b07b`
+- Attempt: `attempt-efb5e4717dea94434283c7cfa48d57fcf7e7e3be51e169df8129898486393aad`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
-- IR SHA-256: `e8edb87150b7dcd8a821756d0f6ba9145cefd651833e400b36b0bca815d8be98`
-- Inputs SHA-256: `fc02997fc58ec0f9d8ea2ec0b785c481632415ff0fbcd93082d2afc0deceb821`
-- Body SHA-256: `6813761213f9dd222360593926ba4595f16ed5622c765ab9564c9b64c25f96c1`
+- IR SHA-256: `fb549c45d554592834a5ea82cc2f14d80e5875940891930df32fd18e0d15515c`
+- Inputs SHA-256: `8cb9573dc8772978ecb5597d125f332a10cdb5f3eb9998768aedf99e76126a26`
+- Body SHA-256: `96cb339e40637f5ed4e1a4b1b94229d9783d77e4ca632401c7ccc7d43bdb0170`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=3, numeric_literals=23, dropped_assumptions=2, candidate_assumptions=15, price=28
 - Limits Exceeded: limit price <= 12
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
 
 ## Coverage
 
@@ -19,6 +27,8 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `compared` | 3 |
+
+- Assumptions: 0 discharged, 2 postulates, 3 calibration floor, 1 burn-down targets, 3 tested domain
 
 ## Findings
 

@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-7893a7ff088a1b9316aeba063c8ed1dcfd128444c344d956b7cec1f7ce8e976a",
-    "timestamp_utc": "unix:1796433366",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-ecd5ea54e94f0eb10b99ec3277766ad93e77305765bc2fb80946d82fed88aa18",
+    "timestamp_utc": "unix:1796631830",
+    "plumb_version": "0.2.0",
     "target": "analyses/local_void_kbc/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "45904a98908eb480f834e0434add452cba677239122abf519877f19f8c39331a",
-    "ir_sha256": "9349f8733e31dd71924086e61da8b5e9fc83c09b444fd955c2367a446dc7dde2",
-    "body_sha256": "2364b4b5e0d264a162801b46e603ac3ce5167c4771a26e7135e2a63c72d994b4",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "f4ccf3c2e49d4e503dc85c46a3740dcfd4ce9998da32e12abbc091fc58997cb6",
+    "ir_sha256": "6a2263b1ed796f13ea721f0c5826ece29d9c82ea17469816f279d9f4528da0f4",
+    "body_sha256": "9b940d6c63c6f469e16b678034daef61236551ef896a08b63140bbd591b290cb",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "next_action": "escalate_tier",
       "complexity": {
         "free_parameters": 3,
@@ -38,12 +38,50 @@
         "strength": "0.0000376"
       }
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 1,
+      "calibration_floor": 5,
+      "burn_down_targets": [
+        "regime.paired_stellar_reduction"
+      ],
+      "tested_domain": 3
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.same_host::paired_hosts:broken_premise:cchp_r24_ceph_minus_trgb",
+        "kind": "broken_premise",
+        "block": "std.cosmology.same_host::paired_hosts",
+        "observation": "cchp_r24_ceph_minus_trgb",
+        "theory": "local_void_kbc",
+        "missing_or_revoked_premises": [
+          "calibration.n4258_only",
+          "regime.paired_stellar_reduction"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "cchp_r24_ceph_minus_trgb",
+            "revoked_premises": [
+              "calibration.n4258_only",
+              "regime.paired_stellar_reduction"
+            ]
+          }
+        ],
+        "summary": "`cchp_r24_ceph_minus_trgb` requires `calibration.n4258_only`, `regime.paired_stellar_reduction`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.paired_stellar_reduction",
+        "kind": "unproved_assumption",
+        "summary": "`regime.paired_stellar_reduction` (regime_approximation) is not discharged: "
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "9349f8733e31dd71924086e61da8b5e9fc83c09b444fd955c2367a446dc7dde2",
+    "ir_sha256": "6a2263b1ed796f13ea721f0c5826ece29d9c82ea17469816f279d9f4528da0f4",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
-      "uncovered": 1,
+      "incomplete": 1,
       "counts": {
         "blocked": 1
       },
@@ -125,19 +163,19 @@
             },
             "std.cosmology.same_host::paired_hosts::box.external": {
               "id": "std.cosmology.same_host::paired_hosts::box.external",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "external in [0.055, 0.055]",
               "introduced_by": "std.cosmology.same_host::paired_hosts"
             },
             "std.cosmology.same_host::paired_hosts::box.radius": {
               "id": "std.cosmology.same_host::paired_hosts::box.radius",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "radius in [228.2, 228.2] Mpc",
               "introduced_by": "std.cosmology.same_host::paired_hosts"
             },
             "std.cosmology.same_host::paired_hosts::box.strength": {
               "id": "std.cosmology.same_host::paired_hosts::box.strength",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "strength in [0.0000376, 0.0000376]",
               "introduced_by": "std.cosmology.same_host::paired_hosts"
             }

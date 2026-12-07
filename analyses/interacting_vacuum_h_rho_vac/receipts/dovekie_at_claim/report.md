@@ -1,21 +1,34 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-388dd5ef19c397f8bc1f845bb975241c9d388871db6369b1b1d07f609db53d94`
+- Attempt: `attempt-37627878e1b236e5b5b92a6b9474c657d7b4544262f0a378bba2bc43f52b8224`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
-- IR SHA-256: `80a1e1db446507451a290b228e2bebd3ac64ecc07b706bbd0baf4cd3851f8dc6`
-- Inputs SHA-256: `1fdd039270ec49ae127ba7d60efd811cf348e0ef9dd44ebf4325bcd462521fe3`
-- Body SHA-256: `7fb6527efc6191b1cf8f9068a315f9c8ccea65da44e710abf0eddc9acf2ffce1`
+- IR SHA-256: `d1a036c7aa7831d9a94f5b4e7a5c1d54f32ac9e233bad9f4329ecdb2eff36df3`
+- Inputs SHA-256: `24709bacf32d734b569a2f6042302b73105b1d40dc20f93ac6409c73975ff6fe`
+- Body SHA-256: `13c16e9b5d6e303a849fa75d95b033d148310612449de2353c3f311913a357d2`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=7, numeric_literals=194, dropped_assumptions=8, candidate_assumptions=16, price=209
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: delay
 - Unsatisfied Conditioning: regime.r22_kinematic_q0j0, regime.template_near_fiducial
 - Fixed Parameters: `b = 0.02237`, `bc = 0.14237`, `beta = 0.2`, `little_h = 0.6732`
+
+## Open Goals
+
+6 open: broken_premise=2  unproved_assumption=4
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | supply a reviewed bridge granting `regime.r22_kinematic_q0j0` for `shoes_2022_mb_marginal` |
+| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` |  | `regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows. |
+| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -24,6 +37,8 @@
 | total_obligations | 3 |
 | `blocked` | 2 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 2 postulates, 14 calibration floor, 4 burn-down targets, 14 tested domain
 
 ## Findings
 

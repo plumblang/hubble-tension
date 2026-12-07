@@ -1,23 +1,27 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-7c7da029825e29b149042e950172ff7faa729d0e0d10dff79234e0f7715b768b",
-    "timestamp_utc": "unix:1796433366",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
+      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+    ],
+    "attempt_id": "attempt-73f1cdf475cf111651efdad4bb3505740807946f0e2d0d9b4ef676f88217cf9c",
+    "timestamp_utc": "unix:1796631834",
+    "plumb_version": "0.2.0",
     "target": "analyses/quartic_early_modified_gravity/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "3d7ee8dd16b5d4ebc05b7755f1ebb66da7f4bf404ba2b76d835601794b698778",
-    "ir_sha256": "72d40f0b19d8ffe5f812919c29d504fe9a8afc3543c98328c6fb085462707771",
-    "body_sha256": "39709d56c7328b8140d361fec718eed0a9d6e9efb582f244c11de99d5bf44784",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "b558bb44947c9ee7435d4efff8f71b7734ad0f1dde06dd72e0b1cc363b795eae",
+    "ir_sha256": "8a1e2061498f70ea711d745fb3d7db45fac0656206c2dc95b6b6a60ea4e282f4",
+    "body_sha256": "85282ef0c72d17ea63b8d1b4cf5035502a0d451fe02aa43270fcd6b73ba10c76",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -51,12 +55,208 @@
         "regime.early_cmb_compression"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 17,
+      "burn_down_targets": [
+        "regime.early_cmb_compression",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 0
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion::age:broken_premise:valcin_2026_gc_age",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::age",
+        "observation": "valcin_2026_gc_age",
+        "theory": "quartic_early_modified_gravity",
+        "missing_or_revoked_premises": [
+          "calibration.cluster_clock"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "valcin_2026_gc_age",
+            "revoked_premises": [
+              "calibration.cluster_clock"
+            ]
+          }
+        ],
+        "summary": "`valcin_2026_gc_age` requires `calibration.cluster_clock`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::bao:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::bao",
+        "observation": "desi_dr2_bao",
+        "theory": "quartic_early_modified_gravity",
+        "missing_or_revoked_premises": [
+          "ontology.cold_dark_matter",
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "ontology.cold_dark_matter",
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::clocks:broken_premise:moresco_2020_cc15",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::clocks",
+        "observation": "moresco_2020_cc15",
+        "theory": "quartic_early_modified_gravity",
+        "missing_or_revoked_premises": [
+          "calibration.cc_bc03",
+          "regime.stellar_clock"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "moresco_2020_cc15",
+            "revoked_premises": [
+              "calibration.cc_bc03",
+              "regime.stellar_clock"
+            ]
+          }
+        ],
+        "summary": "`moresco_2020_cc15` requires `calibration.cc_bc03`, `regime.stellar_clock`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::deuterium:broken_premise:cooke_2018_dh",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::deuterium",
+        "observation": "cooke_2018_dh",
+        "theory": "quartic_early_modified_gravity",
+        "missing_or_revoked_premises": [
+          "calibration.primordial_deuterium_fit"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "cooke_2018_dh",
+            "revoked_premises": [
+              "calibration.primordial_deuterium_fit"
+            ]
+          }
+        ],
+        "summary": "`cooke_2018_dh` requires `calibration.primordial_deuterium_fit`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::early:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::early",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "quartic_early_modified_gravity",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::helium:broken_premise:aver_2021_yp",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::helium",
+        "observation": "aver_2021_yp",
+        "theory": "quartic_early_modified_gravity",
+        "missing_or_revoked_premises": [
+          "calibration.primordial_helium_fit"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "aver_2021_yp",
+            "revoked_premises": [
+              "calibration.primordial_helium_fit"
+            ]
+          }
+        ],
+        "summary": "`aver_2021_yp` requires `calibration.primordial_helium_fit`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::ladder:broken_premise:pantheon_plus_calibrator_mb",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::ladder",
+        "observation": "pantheon_plus_calibrator_mb",
+        "theory": "quartic_early_modified_gravity",
+        "missing_or_revoked_premises": [
+          "calibration.pantheon_cepheid_distances",
+          "calibration.sn_standardization"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "pantheon_plus_calibrator_mb",
+            "revoked_premises": [
+              "calibration.pantheon_cepheid_distances",
+              "calibration.sn_standardization"
+            ]
+          }
+        ],
+        "summary": "`pantheon_plus_calibrator_mb` requires `calibration.pantheon_cepheid_distances`, `calibration.sn_standardization`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::sn_shape:broken_premise:pantheon_plus_disjoint_sn",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::sn_shape",
+        "observation": "pantheon_plus_disjoint_sn",
+        "theory": "quartic_early_modified_gravity",
+        "missing_or_revoked_premises": [
+          "calibration.pantheon_disjoint"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "pantheon_plus_disjoint_sn",
+            "revoked_premises": [
+              "calibration.pantheon_disjoint"
+            ]
+          }
+        ],
+        "summary": "`pantheon_plus_disjoint_sn` requires `calibration.pantheon_disjoint`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "72d40f0b19d8ffe5f812919c29d504fe9a8afc3543c98328c6fb085462707771",
+    "ir_sha256": "8a1e2061498f70ea711d745fb3d7db45fac0656206c2dc95b6b6a60ea4e282f4",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 8,
-      "uncovered": 8,
+      "incomplete": 8,
       "counts": {
         "blocked": 8
       },

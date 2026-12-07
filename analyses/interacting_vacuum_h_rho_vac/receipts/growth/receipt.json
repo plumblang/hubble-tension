@@ -1,23 +1,23 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-a2112e50041201bbf786dc27c8b06fb5b6aa819bbd8dbe54f99694b80c015765",
-    "timestamp_utc": "unix:1796433365",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-629c28358e1b79cb64d50780cb46c507187d96051a12fff66c85fdf9f4442d83",
+    "timestamp_utc": "unix:1796631822",
+    "plumb_version": "0.2.0",
     "target": "analyses/interacting_vacuum_h_rho_vac/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "64690834fc119439bf7648cd86a031dc047bb09a4269a8fe764990d77183e5f4",
-    "ir_sha256": "886000fc87c95a1338d54b023a9500ed798a141dd672ddc2d07c192379c61095",
-    "body_sha256": "657115ea4528adde3ea07481f533cb32c8c34c6e89eb100d8ec39d6af74d7c58",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "17735fb3fcf63a49e89b6650a4628bfc70bfb5c24a43d3387c1f6e206d2bba43",
+    "ir_sha256": "e7b44faa3e96dba391849c1ef652095c6662f640ade795a4f8956e588daee50f",
+    "body_sha256": "05bd37e0ce818b6fd10e5228014de3d29f91c2936a08c766af32f68c3b26d55a",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -44,12 +44,88 @@
         "regime.velocity_index"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 2,
+      "calibration_floor": 4,
+      "burn_down_targets": [
+        "regime.s8_reduction",
+        "regime.shapefit_response",
+        "regime.stellar_clock",
+        "regime.velocity_index"
+      ],
+      "tested_domain": 0
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.growth::growth_desi:broken_premise:desi_dr1_lrg2_fsigma8",
+        "kind": "broken_premise",
+        "block": "std.cosmology.growth::growth_desi",
+        "observation": "desi_dr1_lrg2_fsigma8",
+        "theory": "interacting_vacuum_h_rho_vac",
+        "missing_or_revoked_premises": [
+          "regime.shapefit_response",
+          "regime.velocity_index"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr1_lrg2_fsigma8",
+            "revoked_premises": [
+              "regime.shapefit_response",
+              "regime.velocity_index"
+            ]
+          }
+        ],
+        "summary": "`desi_dr1_lrg2_fsigma8` requires `regime.shapefit_response`, `regime.velocity_index`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.growth::shear_s8:broken_premise:des_y6_s8",
+        "kind": "broken_premise",
+        "block": "std.cosmology.growth::shear_s8",
+        "observation": "des_y6_s8",
+        "theory": "interacting_vacuum_h_rho_vac",
+        "missing_or_revoked_premises": [
+          "regime.s8_reduction"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "des_y6_s8",
+            "revoked_premises": [
+              "regime.s8_reduction"
+            ]
+          }
+        ],
+        "summary": "`des_y6_s8` requires `regime.s8_reduction`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.s8_reduction",
+        "kind": "unproved_assumption",
+        "summary": "`regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.shapefit_response",
+        "kind": "unproved_assumption",
+        "summary": "`regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.velocity_index",
+        "kind": "unproved_assumption",
+        "summary": "`regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity"
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "886000fc87c95a1338d54b023a9500ed798a141dd672ddc2d07c192379c61095",
+    "ir_sha256": "e7b44faa3e96dba391849c1ef652095c6662f640ade795a4f8956e588daee50f",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2
       },

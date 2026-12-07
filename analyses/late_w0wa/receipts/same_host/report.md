@@ -1,18 +1,26 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-c2eebd9f66544d0d499546a8e0b6b5d2d6dd8a8f0a2268a119d6f3c878fe1fa1`
+- Attempt: `attempt-67d7a0c196a257d8633cc4e47b0f620f9f6d3266ea4b69ffbe2c7b2908208d4e`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `81b314e720d2afa8b39f797283295631064c129ed0e358281d2e5d6eb0e43284`
-- Inputs SHA-256: `4aabacaff7f76fb85f13fa0751c261a3c26b036a2c1bde588e4d6aa2f988dc2e`
-- Body SHA-256: `fde8a14663ab22683c6acfd626a3455958a32b55ff90da9364f13dbf5a812fa8`
+- IR SHA-256: `4ee54f05a628078ff54378572039f16991d1630e06fa59c96f54656c8648907d`
+- Inputs SHA-256: `c34b67eddcfca8231395a68b3fac25796b8c6b1b96ecb99a45956ccead5de01b`
+- Body SHA-256: `e17ceb5988600bac06601dfa388953ac472831df3570120bcef7d5614b537558`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=7, numeric_literals=10, dropped_assumptions=0, candidate_assumptions=12, price=17
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: M_B, b, cdm, delay, little_h, w0, wa_fraction
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -20,6 +28,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 2 postulates, 7 calibration floor, 1 burn-down targets, 0 tested domain
 
 ## Findings
 

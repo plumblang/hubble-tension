@@ -1,20 +1,31 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-0f20a7532a20906f9ead00e8aedc8ad73d481f3bd26f39af1e39f6d92a882d55`
+- Attempt: `attempt-14180c7d1cddc1944062bb506da2efd8c2fb2df100771a0c66ba5f11878f8b70`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `f4c25adffdfb36e141ef407e4d7e84baee78bda9c7dca5642b0f7c22b4176d26`
-- Inputs SHA-256: `2cdc4c12084abe8a3861a6ebb036a0153177211308412a97d4dd3a28a761cb2f`
-- Body SHA-256: `34e46c468d8a168b37ff94996bda3e5ea2fae5f2fcaff82454ed2b678602afaa`
+- IR SHA-256: `b29cfd967e152800ad9af67778739986ae9f2a59f20a420b9645066e2582901a`
+- Inputs SHA-256: `df552ad6d0a03acf0db07c23459c208eb8b21616b9d3e8a5bf758a19bdea7689`
+- Body SHA-256: `630e09790285a0ec5527250b6094a0acbb908e6e97af3bbd9604835978714524`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=7, numeric_literals=98, dropped_assumptions=2, candidate_assumptions=11, price=107
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: M_B, b, cdm, delay, little_h, mass_coordinate, zt
 - Unsatisfied Conditioning: regime.template_near_fiducial
+
+## Open Goals
+
+4 open: broken_premise=1  unproved_assumption=3
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `unproved_assumption` | `regime.cand.thermal_neutrinos` |  | `regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits. |
+| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -22,6 +33,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `blocked` | 1 |
+
+- Assumptions: 0 discharged, 2 postulates, 2 calibration floor, 3 burn-down targets, 0 tested domain
 
 ## Findings
 

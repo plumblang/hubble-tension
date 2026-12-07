@@ -1,20 +1,30 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-ea1c22fa4621bb06c92c17aa8f62c0f8c7818d01a9ff3a1025e4c9f20a6faf11`
+- Attempt: `attempt-370a1cd25d4fbb41768f733019f2955cb8f2c268fd103cc839b74c4241de5143`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `d1d1e9b87909cae075baf31c8b22504eef7056cd3c842c06812ce8486255c4b3`
-- Inputs SHA-256: `37e7a4d4cbabb9465258a51927e07bd8bd41307eac167f2b67b4d229cd9022a5`
-- Body SHA-256: `9959c05a0dd27586d985a59fe392ffa86b9ea631c5a13b5740dc48a01fb86ace`
+- IR SHA-256: `8fbdb6e4fd85118ee113a286e0505023e964ba068b39e09a67c0be2cf1c777e7`
+- Inputs SHA-256: `e3a9352832dc749c27386dd66f8add3ec22611e99aa3b700dbddbaaffd4d7b6d`
+- Body SHA-256: `827ea66d09744d33fb8e32862617ab835fd4f9cfd8b400439ef48bb5e3178367`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=7, numeric_literals=10, dropped_assumptions=2, candidate_assumptions=12, price=19
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: M_B, b, cdm, delay, little_h, w0, wa_fraction
 - Unsatisfied Conditioning: regime.template_near_fiducial
+
+## Open Goals
+
+3 open: broken_premise=1  unproved_assumption=2
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -22,6 +32,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `blocked` | 1 |
+
+- Assumptions: 0 discharged, 2 postulates, 4 calibration floor, 2 burn-down targets, 0 tested domain
 
 ## Findings
 

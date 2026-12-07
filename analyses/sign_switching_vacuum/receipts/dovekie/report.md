@@ -1,20 +1,34 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-a9ecb616c91d70070f99b8c46f09054484e02a35e2e59f4a8e41d8b06d654ee1`
+- Attempt: `attempt-fed6a3b5d6a641488804e2b07613eff785974e7de55900e0e98a9b3947b35857`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `d6bc35d9556ee9238a9233e7d6f66318ea16995dc08a8ae9e17e08cacc722800`
-- Inputs SHA-256: `05ab2edd24b692dd0a6498fe464141985966f15c95f6824bf30406c0a5906447`
-- Body SHA-256: `b0971649e256de7c33891ce42e00d45fb35c875317829b05cea9cf63691f7949`
+- IR SHA-256: `026c15eb7797529d003d48f3def588c61a56334ec20394740dde000c8bd4603a`
+- Inputs SHA-256: `ca70cb4e31d3407fe385689235970c800f156330f9cab10a2f456d0ae4fe3fa0`
+- Body SHA-256: `eb3b56861311c87e0541bffeedaab5881e245159fe5c1fb99bfa345825823af3`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=8, numeric_literals=98, dropped_assumptions=8, candidate_assumptions=11, price=114
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: delay
 - Unsatisfied Conditioning: calibration.dovekie_split, regime.r22_kinematic_q0j0, regime.template_near_fiducial
+
+## Open Goals
+
+7 open: broken_premise=3  unproved_assumption=4
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion.dovekie::dovekie_sn / des_dovekie_split_sn` | `calibration.dovekie_split` | supply a reviewed bridge granting `calibration.dovekie_split` for `des_dovekie_split_sn` |
+| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | supply a reviewed bridge granting `regime.r22_kinematic_q0j0` for `shoes_2022_mb_marginal` |
+| `unproved_assumption` | `regime.cand.thermal_neutrinos` |  | `regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits. |
+| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` |  | `regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows. |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -22,6 +36,8 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `blocked` | 3 |
+
+- Assumptions: 0 discharged, 2 postulates, 11 calibration floor, 4 burn-down targets, 12 tested domain
 
 ## Findings
 

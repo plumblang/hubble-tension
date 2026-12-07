@@ -1,17 +1,26 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-97499bdefbd84e631edace466b14cc9bfeb255fc8dc898fff5a57467112b7c5a`
+- Attempt: `attempt-f4aa7fe93abdfe9e8a9ad03cb069992c2a46b8d0eaeb45fce7e3627cd7054b06`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `b37cfd5f54ae0ea24e47e89db44d5fca5e1076836d0c725f783535e4a9b77288`
-- Inputs SHA-256: `8e5175535be5ca6b990ad84687babeb51e2b541bc2ba87ee8dac9caadc78f302`
-- Body SHA-256: `e8d8f4d45aee3dd870a1a4df07bc34f47bca012ef27d505719c9c60efb05bb82`
+- IR SHA-256: `c2cd721f0065eddbaf2f46bbd0e515655cd751ba15a961b2e7575ea26738e83a`
+- Inputs SHA-256: `f094f42e24b70259b399f2597ea5ee9441ed1c71ab386aad986217436185dab7`
+- Body SHA-256: `b9a8a09dfd35260da106269314575813e16c9c02ee317df07e7141076f2f5c92`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=3, numeric_literals=15, dropped_assumptions=1, candidate_assumptions=13, price=19
 - Limits Exceeded: limit price <= 12
+
+## Open Goals
+
+2 open: unproved_assumption=2
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` |  | `regime.bbn_equivalent_radiation` (regime_approximation) is not discharged: Constant equivalent radiation at weak freezeout |
+| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
 
 ## Coverage
 
@@ -19,6 +28,8 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `compared` | 3 |
+
+- Assumptions: 0 discharged, 1 postulates, 3 calibration floor, 2 burn-down targets, 3 tested domain
 
 ## Findings
 

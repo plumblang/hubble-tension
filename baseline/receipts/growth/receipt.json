@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-22b7fe572ac5ba7939f43cf0488b6fc011fb496f81b713c783e565bcf1a614a7",
-    "timestamp_utc": "unix:1796433363",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-edf7affb431a7b7b2eeb8d8d0e4f1640ae48b0f66a790c02117950bda319437f",
+    "timestamp_utc": "unix:1796631809",
+    "plumb_version": "0.2.0",
     "target": "baseline/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "093eeb871fd9e32a125218a0b9a6108a4a407a9919ad6638a6e1ec782215b963",
-    "ir_sha256": "d362a8642dd23d4c7853acd5d875a4cf8e979dbb2ec3180ef65a5f9d8bf74ad5",
-    "body_sha256": "7204e34deb8d267a5cd8ba82447678bce6159c64ecd44b8e73740f233fb3fd7b",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "478f9df82b34cc755201bc527f984d9289d26b8e4128c5460835297f75eb3668",
+    "ir_sha256": "1209c9444ab383b858035624c1d120dad6932027b197767c7924c6d2deba7a85",
+    "body_sha256": "2ece64a807cdfc35696f90f109b59cdd6c5e26c5d26731f583625d8e80219722",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "not_contradicted",
+      "status": "consistent",
       "next_action": "hold_for_promotion",
       "complexity": {
         "free_parameters": 0,
@@ -25,12 +25,40 @@
         "price": 0
       }
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 0,
+      "calibration_floor": 1,
+      "burn_down_targets": [
+        "regime.s8_reduction",
+        "regime.shapefit_response",
+        "regime.velocity_index"
+      ],
+      "tested_domain": 9
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:regime.s8_reduction",
+        "kind": "unproved_assumption",
+        "summary": "`regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.shapefit_response",
+        "kind": "unproved_assumption",
+        "summary": "`regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.velocity_index",
+        "kind": "unproved_assumption",
+        "summary": "`regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity"
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "d362a8642dd23d4c7853acd5d875a4cf8e979dbb2ec3180ef65a5f9d8bf74ad5",
+    "ir_sha256": "1209c9444ab383b858035624c1d120dad6932027b197767c7924c6d2deba7a85",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 3,
-      "uncovered": 0,
+      "incomplete": 0,
       "counts": {
         "compared": 3
       },
@@ -118,55 +146,55 @@
             },
             "std.cosmology.growth::global_joint::box.bc": {
               "id": "std.cosmology.growth::global_joint::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.13, 0.15]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::global_joint::box.little_h": {
               "id": "std.cosmology.growth::global_joint::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::global_joint::box.sigma8": {
               "id": "std.cosmology.growth::global_joint::box.sigma8",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "sigma8 in [0.7, 0.88]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::growth_desi::box.bc": {
               "id": "std.cosmology.growth::growth_desi::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.13, 0.15]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::growth_desi::box.little_h": {
               "id": "std.cosmology.growth::growth_desi::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::growth_desi::box.sigma8": {
               "id": "std.cosmology.growth::growth_desi::box.sigma8",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "sigma8 in [0.7, 0.88]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::shear_s8::box.bc": {
               "id": "std.cosmology.growth::shear_s8::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.13, 0.15]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::shear_s8::box.little_h": {
               "id": "std.cosmology.growth::shear_s8::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::shear_s8::box.sigma8": {
               "id": "std.cosmology.growth::shear_s8::box.sigma8",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "sigma8 in [0.7, 0.88]",
               "introduced_by": "baseline_growth"
             }
@@ -275,19 +303,19 @@
             },
             "std.cosmology.growth::growth_desi::box.bc": {
               "id": "std.cosmology.growth::growth_desi::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.13, 0.15]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::growth_desi::box.little_h": {
               "id": "std.cosmology.growth::growth_desi::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::growth_desi::box.sigma8": {
               "id": "std.cosmology.growth::growth_desi::box.sigma8",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "sigma8 in [0.7, 0.88]",
               "introduced_by": "baseline_growth"
             }
@@ -382,19 +410,19 @@
             },
             "std.cosmology.growth::shear_s8::box.bc": {
               "id": "std.cosmology.growth::shear_s8::box.bc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "bc in [0.13, 0.15]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::shear_s8::box.little_h": {
               "id": "std.cosmology.growth::shear_s8::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6, 0.8]",
               "introduced_by": "baseline_growth"
             },
             "std.cosmology.growth::shear_s8::box.sigma8": {
               "id": "std.cosmology.growth::shear_s8::box.sigma8",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "sigma8 in [0.7, 0.88]",
               "introduced_by": "baseline_growth"
             }

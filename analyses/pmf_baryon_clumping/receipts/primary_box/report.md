@@ -1,19 +1,34 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-1bcb499d56cbc917437f03e9a750097df5f723714de3afb9b0a29ecb374c2666`
+- Attempt: `attempt-63371c20ff7752bf5541b115f874b5d4828af1a7a253f24cd05738fb1d97b5e9`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
-- IR SHA-256: `86f82f03e93d6d3ea1e7cd101535eec2248577158447346d855bbb26c05b124e`
-- Inputs SHA-256: `14f543b10875f70feda7dca4e7ce510706eee5f6a1fba093bfa6cb33d584050d`
-- Body SHA-256: `e0e2a7485450a57296ba19d94c468472e0d4a143ca4a2415d073cf7d24934216`
+- IR SHA-256: `8d57038de50062fbd1ad430267707e8a838bb8283c222cb2213e3b9517fc2706`
+- Inputs SHA-256: `c02a08c070a9df6bb59f63ece64523e5fc6573968a5e9c41e3b898d3bc25ee73`
+- Body SHA-256: `9936099b734dda2132c3678f8c8e82154915a447bd5e87261ea95ae5bd77ef17`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=1, numeric_literals=32, dropped_assumptions=10, candidate_assumptions=8, price=43
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
+
+## Open Goals
+
+8 open: broken_premise=2  unproved_assumption=6
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
+| `unproved_assumption` | `regime.cand.mhd_endpoints` |  | `regime.cand.mhd_endpoints` (regime_approximation) is not discharged: Interpolate drag and last-scattering redshift shifts from the mean MHD ionization histories at the simulation cosmology. Transfer to other densities and neglect of realization scatter lack uniform error bounds. |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
+| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
+| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -22,6 +37,8 @@
 | total_obligations | 9 |
 | `blocked` | 2 |
 | `compared` | 7 |
+
+- Assumptions: 0 discharged, 3 postulates, 19 calibration floor, 6 burn-down targets, 24 tested domain
 
 ## Findings
 

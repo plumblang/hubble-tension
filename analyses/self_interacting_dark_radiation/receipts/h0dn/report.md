@@ -1,19 +1,34 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-d37d9ee82e65e85802f5bea023b66da6e490a31f435a0d9d4d8c8dee45dd4f5b`
+- Attempt: `attempt-cdcafcd39ddece13c05dcb6d2b58568eb6d2e13ea26c7b1f42e4425d20f24ce4`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
-- IR SHA-256: `2e97d17e6824ff9545ad9b2c68c2426503c88886e502cc63a518bbd1653be539`
-- Inputs SHA-256: `e92f060dd2fad126bed19151c0fadf4e35b5e4ab22ae821c52c5efa50a6dd924`
-- Body SHA-256: `9a9660b0a141b5350f1dd3ad2d60107f6b0be517f2dfeb48b15b002634fd910a`
+- IR SHA-256: `44d6c63f47a2a81aa9df5f2d06a2dc09292e1a525ea5243d0c7154159bfefd35`
+- Inputs SHA-256: `ca263daee8621f539fa4ed5d5b71072871fdf44fdbd84c5aa6e04a61af016ccf`
+- Body SHA-256: `7417a7558db20eb23b9ad6fb80d2328cd66803f3181baba3958f05c52f2c7211`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=3, numeric_literals=8, dropped_assumptions=10, candidate_assumptions=14, price=21
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.h0dn_flow_cosmography, regime.template_near_fiducial
+
+## Open Goals
+
+8 open: broken_premise=3  unproved_assumption=5
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion.h0dn::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion.h0dn::early_cmb / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
+| `broken_premise` | `std.cosmology.expansion.h0dn::h0dn_local / h0dn_v00_h0_mb` | `regime.h0dn_flow_cosmography` | supply a reviewed bridge granting `regime.h0dn_flow_cosmography` for `h0dn_v00_h0_mb` |
+| `unproved_assumption` | `regime.cand.endpoint_proxy` |  | `regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Acoustic diagnostics use standard fitted drag and recombination epochs. The CMB phase and DESI template transfer require independent calibration. |
+| `unproved_assumption` | `regime.cand.late_geometry` |  | `regime.cand.late_geometry` (regime_approximation) is not discharged: At low redshift distances and ages use the flat matter–Lambda approximation, with the massive neutrino counted as matter and the radiation term omitted. |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` |  | `regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1. |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -21,6 +36,8 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `blocked` | 3 |
+
+- Assumptions: 0 discharged, 3 postulates, 12 calibration floor, 5 burn-down targets, 10 tested domain
 
 ## Findings
 

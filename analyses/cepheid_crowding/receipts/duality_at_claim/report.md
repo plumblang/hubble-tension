@@ -1,17 +1,26 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-47291ea53b2c6a091e8f22c0c8b2e0c51273ff4c9dba954d0c2262f02ec1b626`
+- Attempt: `attempt-09a2cb3535c56b22e62641255a66d203e86368227b52358f9d8f9e1ffb17adbc`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `9a7821bb37716ee784d3d0e7a967e4fa8e1aa2ae3fc5b208fa8fb93b71224020`
-- Inputs SHA-256: `bd9e0664b7558cd8bcd7f14f6e73e1f85752d50e789835ac1ad6f80439f416cc`
-- Body SHA-256: `3f923cb61a3c129f1b316a63a9859bfac589d7961cb8fb5c762752082e82667d`
+- IR SHA-256: `5b3eaa01c5e295ecb73c88d59de624168d5c378d04214684e0349f8b44a6d92f`
+- Inputs SHA-256: `a03a6a141feb279ba0ad9453fd441ce62b5e018680fe21d20374f15280cfa036`
+- Body SHA-256: `016a021aff046c9bcdf959f7a03341610b396f57f91fd1bb26828ebe1c7e2fbf`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
+- Status: `consistent`
 - Next Action: `hold_for_promotion`
 - Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=5, price=5
 - Fixed Parameters: `fraction = 1`
+
+## Open Goals
+
+2 open: unproved_assumption=2
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -19,6 +28,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 2 calibration floor, 2 burn-down targets, 1 tested domain
 
 ## Findings
 

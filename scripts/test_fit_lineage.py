@@ -106,7 +106,7 @@ class FitLineageTest(unittest.TestCase):
 
     def test_missing_conflict_core_is_not_attributed_to_all_joint_inputs(self):
         self.assertEqual(classify({"scope::global_joint": conflict(self.mb, self.sn)}, "contradicted", "desi_cpl", self.control), [])
-        self.assertEqual(classify({"scope::dh": conflict(self.dh)}, "uncovered", "poulin", self.control), [])
+        self.assertEqual(classify({"scope::dh": conflict(self.dh)}, "incomplete", "poulin", self.control), [])
 
     def test_published_fit_inventories(self):
         expected = {

@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-3e139b0f6821fe3fefb080ad9f0479dbc17e2dd5277032012ea7a613c3527318",
-    "timestamp_utc": "unix:1796433365",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-e069e36baa623871f5d5d26b3adc4a1225015da6f5eea7cd3aacf70202c47fa7",
+    "timestamp_utc": "unix:1796631828",
+    "plumb_version": "0.2.0",
     "target": "analyses/late_g_transition/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "4986a116982bb7c413602b4e66b77ef77093dcf4d67ca9179503d1a650d8e90b",
-    "ir_sha256": "e0668fe311376e3e00f2b1cfbf636d8ee4c089d804ee5d12bfd1580abc7b302f",
-    "body_sha256": "8786cb9355b3d0a89bd0f8cd60890e1c289485acd08535dec8f5ad5ee35f6843",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "834dd5d715d3c43ca26fb00fbfdfa10583402d85bc6443245bb8039ccdbed2b8",
+    "ir_sha256": "535f06a2ecf19f5cb6138cb40173316b1795295b6f61580c295c1c3fd9169f93",
+    "body_sha256": "49c6640cef5db41e4cbd336573ec0946071d8adba3823944927c279438d24ad1",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "next_action": "escalate_tier",
       "complexity": {
         "free_parameters": 4,
@@ -39,12 +39,56 @@
         "prior_g": "0.88"
       }
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 1,
+      "calibration_floor": 5,
+      "burn_down_targets": [
+        "regime.cand.chandrasekhar_luminosity",
+        "regime.paired_stellar_reduction"
+      ],
+      "tested_domain": 3
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.same_host::paired_hosts:broken_premise:cchp_r24_ceph_minus_trgb",
+        "kind": "broken_premise",
+        "block": "std.cosmology.same_host::paired_hosts",
+        "observation": "cchp_r24_ceph_minus_trgb",
+        "theory": "late_g_transition",
+        "missing_or_revoked_premises": [
+          "calibration.n4258_only",
+          "regime.paired_stellar_reduction"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "cchp_r24_ceph_minus_trgb",
+            "revoked_premises": [
+              "calibration.n4258_only",
+              "regime.paired_stellar_reduction"
+            ]
+          }
+        ],
+        "summary": "`cchp_r24_ceph_minus_trgb` requires `calibration.n4258_only`, `regime.paired_stellar_reduction`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.chandrasekhar_luminosity",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.chandrasekhar_luminosity` (regime_approximation) is not discharged: Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2)."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.paired_stellar_reduction",
+        "kind": "unproved_assumption",
+        "summary": "`regime.paired_stellar_reduction` (regime_approximation) is not discharged: "
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "e0668fe311376e3e00f2b1cfbf636d8ee4c089d804ee5d12bfd1580abc7b302f",
+    "ir_sha256": "535f06a2ecf19f5cb6138cb40173316b1795295b6f61580c295c1c3fd9169f93",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
-      "uncovered": 1,
+      "incomplete": 1,
       "counts": {
         "blocked": 1
       },
@@ -132,19 +176,19 @@
             },
             "std.cosmology.same_host::paired_hosts::box.little_h": {
               "id": "std.cosmology.same_host::paired_hosts::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6736, 0.6736]",
               "introduced_by": "std.cosmology.same_host::paired_hosts"
             },
             "std.cosmology.same_host::paired_hosts::box.om": {
               "id": "std.cosmology.same_host::paired_hosts::box.om",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "om in [0.3153, 0.3153]",
               "introduced_by": "std.cosmology.same_host::paired_hosts"
             },
             "std.cosmology.same_host::paired_hosts::box.prior_g": {
               "id": "std.cosmology.same_host::paired_hosts::box.prior_g",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "prior_g in [0.88, 0.88]",
               "introduced_by": "std.cosmology.same_host::paired_hosts"
             }

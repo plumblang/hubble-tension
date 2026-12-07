@@ -1,19 +1,27 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-0bffc8af4e1f72402f51803f15abb3dffca30849c3eec5f779224c7b80078649`
+- Attempt: `attempt-98631fad70f65b727d58f3e6f347ca46af1ca2cd7f826fbf5b62e2f328cd09f8`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `e875f57e78d9b63b27ca324fc7b56ede285e50ecbbcc118de534525bb75f0e68`
-- Inputs SHA-256: `0ec0a55567af9258a8a93493c9c103a38afd8de914f75a8e871fcdae5f8f9c94`
-- Body SHA-256: `9bc0e5d93713ac129bae68a483f4365100facdbad3ff7109c41d648b78d9b1e5`
+- IR SHA-256: `5ff26db607aa8d77bc4b69921934964eb7e20434fa22fc2c61c021077d84eb8c`
+- Inputs SHA-256: `e6e1be6ece5efad23da51b018acbb199b67399f4371ebb0bc2e401e63affa836`
+- Body SHA-256: `0bbb0e3714a20dd7d2d206e08b1e0b1927b43534f6cf9b25f0c405d087ea37fb`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=4, numeric_literals=22, dropped_assumptions=0, candidate_assumptions=6, price=26
 - Limits Exceeded: limit price <= 12
 - Unused Parameters: F, H_bare, M_B, delay
 - Fixed Parameters: `F = 0.675`
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -21,6 +29,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 1 tested domain
 
 ## Findings
 

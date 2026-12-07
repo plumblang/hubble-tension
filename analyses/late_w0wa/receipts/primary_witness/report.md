@@ -1,18 +1,34 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-4d99b48913d657dab88e02b0ac64da598ac4e604968187f992711e1c8e824650`
+- Attempt: `attempt-38c440298095f31a21bcf63778ce98537b6b0cf8129013a42b1a6222fca45239`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `fe8e2001ca35a813e3837e18018c1ca6c5a99c3fc8ad9b4ad5dafe6433c29e59`
-- Inputs SHA-256: `40b4ba5c6faca639c0ea6a7fd7f9ee19eb609596849e6bc1ca9d102c0e001f21`
-- Body SHA-256: `20eb6d485ef81f068eda01398ee8720956abd7a994c4acd97a6e6c2e01e462f5`
+- IR SHA-256: `00a9ba7b33fd837fc27bc554451892fe21d1cb081ff632404a154c1ab1394c1e`
+- Inputs SHA-256: `1aae50f47f8ac403088dc2c975ba256cfb7687e36913d86c64452832f7a3a383`
+- Body SHA-256: `a40b327df40d1e6b94baf246db95bf8f784c31d03ffd7ca43d4ab5684dc8c0fe`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
 - Complexity: free_parameters=2, numeric_literals=17, dropped_assumptions=2, candidate_assumptions=23, price=21
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12
+
+## Open Goals
+
+9 open: unproved_assumption=9
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.blackbody_photon_gas` |  | `regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4. |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
+| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` |  | `regime.hyrec_camb_epochs` (regime_approximation) is not discharged: Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets |
+| `unproved_assumption` | `regime.radiation_matter_drag` |  | `regime.radiation_matter_drag` (regime_approximation) is not discharged: Relativistic neutrinos and negligible early dark energy |
+| `unproved_assumption` | `regime.single_momentum_neutrino` |  | `regime.single_momentum_neutrino` (regime_approximation) is not discharged: Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance |
+| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -21,6 +37,8 @@
 | total_obligations | 9 |
 | `compared` | 8 |
 | `conflict` | 1 |
+
+- Assumptions: 0 discharged, 3 postulates, 20 calibration floor, 9 burn-down targets, 63 tested domain
 
 ## Findings
 

@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-97499bdefbd84e631edace466b14cc9bfeb255fc8dc898fff5a57467112b7c5a",
-    "timestamp_utc": "unix:1796433364",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-f4aa7fe93abdfe9e8a9ad03cb069992c2a46b8d0eaeb45fce7e3627cd7054b06",
+    "timestamp_utc": "unix:1796631813",
+    "plumb_version": "0.2.0",
     "target": "analyses/cold_nede/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "8e5175535be5ca6b990ad84687babeb51e2b541bc2ba87ee8dac9caadc78f302",
-    "ir_sha256": "b37cfd5f54ae0ea24e47e89db44d5fca5e1076836d0c725f783535e4a9b77288",
-    "body_sha256": "e8d8f4d45aee3dd870a1a4df07bc34f47bca012ef27d505719c9c60efb05bb82",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "f094f42e24b70259b399f2597ea5ee9441ed1c71ab386aad986217436185dab7",
+    "ir_sha256": "c2cd721f0065eddbaf2f46bbd0e515655cd751ba15a961b2e7575ea26738e83a",
+    "body_sha256": "b9a8a09dfd35260da106269314575813e16c9c02ee317df07e7141076f2f5c92",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "vacuous",
+      "status": "unaffected",
       "next_action": "reduce_freedom",
       "complexity": {
         "free_parameters": 3,
@@ -28,12 +28,34 @@
         "limit price <= 12"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 1,
+      "calibration_floor": 3,
+      "burn_down_targets": [
+        "regime.bbn_equivalent_radiation",
+        "regime.fields_central_rates"
+      ],
+      "tested_domain": 3
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:regime.bbn_equivalent_radiation",
+        "kind": "unproved_assumption",
+        "summary": "`regime.bbn_equivalent_radiation` (regime_approximation) is not discharged: Constant equivalent radiation at weak freezeout"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.fields_central_rates",
+        "kind": "unproved_assumption",
+        "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "b37cfd5f54ae0ea24e47e89db44d5fca5e1076836d0c725f783535e4a9b77288",
+    "ir_sha256": "c2cd721f0065eddbaf2f46bbd0e515655cd751ba15a961b2e7575ea26738e83a",
     "scope_id": "std.cosmology.bbn",
     "coverage": {
       "total_obligations": 3,
-      "uncovered": 0,
+      "incomplete": 0,
       "counts": {
         "compared": 3
       },
@@ -103,7 +125,7 @@
             },
             "std.cosmology.bbn::deuterium::box.b": {
               "id": "std.cosmology.bbn::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "cold_nede"
             }
@@ -215,19 +237,19 @@
             },
             "std.cosmology.bbn::deuterium::box.b": {
               "id": "std.cosmology.bbn::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "cold_nede"
             },
             "std.cosmology.bbn::global_joint::box.b": {
               "id": "std.cosmology.bbn::global_joint::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "cold_nede"
             },
             "std.cosmology.bbn::helium::box.b": {
               "id": "std.cosmology.bbn::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "cold_nede"
             }
@@ -329,7 +351,7 @@
             },
             "std.cosmology.bbn::helium::box.b": {
               "id": "std.cosmology.bbn::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0214, 0.0234]",
               "introduced_by": "cold_nede"
             }

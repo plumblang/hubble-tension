@@ -1,14 +1,18 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-8f13073712b4bc537ccbcaa8d71e523e6b0e7a7fe2505a7c50619c79f91a7a09",
-    "timestamp_utc": "unix:1796433365",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
+      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+    ],
+    "attempt_id": "attempt-58a3dd7141b864f41626cfdcbbafca1733ebe33e13e63998e5698c63e79b5468",
+    "timestamp_utc": "unix:1796631827",
+    "plumb_version": "0.2.0",
     "target": "analyses/interacting_vacuum_h_rho_vac/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "60631f71cf031b36effec45834c76d86c93c1806c4b9d481407c87033f49c25c",
-    "ir_sha256": "eaccab1da61144d9a9fbce698ff3b9e4770c36a6d57fcc8dd19f2ebbca90e1bd",
-    "body_sha256": "19d46ddd3433209f048ec4561bfb3b6d6c43567a213d265bbc35f22901060edb",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "a4abec15f6adf036baf315b827c11a7a53294fdcfd15c81669131ca890bf3b5b",
+    "ir_sha256": "54a8482d291edcd439e42fe0ebcf630eab86844f761187b9713c624daf681b9f",
+    "body_sha256": "a167719f2c766c8ada216dc2219f933da514e2caf8e4af19dfb43f870a4815ea",
     "execution": {
       "state": "completed"
     }
@@ -17,8 +21,8 @@
     "audit_summary": {
       "status": "contradicted",
       "secondary_statuses": [
-        "uncovered",
-        "vacuous"
+        "incomplete",
+        "unaffected"
       ],
       "next_action": "retire",
       "complexity": {
@@ -36,12 +40,88 @@
         "regime.template_near_fiducial"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 3,
+      "calibration_floor": 19,
+      "burn_down_targets": [
+        "regime.early_cmb_compression",
+        "regime.fields_central_rates",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 22
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion::bao:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::bao",
+        "observation": "desi_dr2_bao",
+        "theory": "interacting_fluid_calibrated",
+        "missing_or_revoked_premises": [
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion::early:broken_premise:planck_pr4_camspec_compressed",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion::early",
+        "observation": "planck_pr4_camspec_compressed",
+        "theory": "interacting_fluid_calibrated",
+        "missing_or_revoked_premises": [
+          "ontology.standard_bbn_recombination",
+          "regime.early_cmb_compression"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "planck_pr4_camspec_compressed",
+            "revoked_premises": [
+              "ontology.standard_bbn_recombination",
+              "regime.early_cmb_compression"
+            ]
+          }
+        ],
+        "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
+        "kind": "unproved_assumption",
+        "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.fields_central_rates",
+        "kind": "unproved_assumption",
+        "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "eaccab1da61144d9a9fbce698ff3b9e4770c36a6d57fcc8dd19f2ebbca90e1bd",
+    "ir_sha256": "54a8482d291edcd439e42fe0ebcf630eab86844f761187b9713c624daf681b9f",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2,
         "compared": 6,
@@ -141,25 +221,25 @@
             },
             "std.cosmology.expansion::age::box.b": {
               "id": "std.cosmology.expansion::age::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6932967, 0.6932967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::age::box.xi": {
               "id": "std.cosmology.expansion::age::box.xi",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "xi in [-0.07794967, -0.07794967]",
               "introduced_by": "interacting_fluid_calibrated"
             }
@@ -287,19 +367,19 @@
             },
             "std.cosmology.expansion::bao::box.b": {
               "id": "std.cosmology.expansion::bao::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::bao::box.little_h": {
               "id": "std.cosmology.expansion::bao::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6932967, 0.6932967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::bao::box.xi": {
               "id": "std.cosmology.expansion::bao::box.xi",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "xi in [-0.07794967, -0.07794967]",
               "introduced_by": "interacting_fluid_calibrated"
             }
@@ -410,19 +490,19 @@
             },
             "std.cosmology.expansion::clocks::box.b": {
               "id": "std.cosmology.expansion::clocks::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6932967, 0.6932967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::clocks::box.xi": {
               "id": "std.cosmology.expansion::clocks::box.xi",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "xi in [-0.07794967, -0.07794967]",
               "introduced_by": "interacting_fluid_calibrated"
             }
@@ -544,7 +624,7 @@
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             }
@@ -912,115 +992,115 @@
             },
             "std.cosmology.expansion::age::box.b": {
               "id": "std.cosmology.expansion::age::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::age::box.delay": {
               "id": "std.cosmology.expansion::age::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::age::box.little_h": {
               "id": "std.cosmology.expansion::age::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6932967, 0.6932967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::age::box.xi": {
               "id": "std.cosmology.expansion::age::box.xi",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "xi in [-0.07794967, -0.07794967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::clocks::box.b": {
               "id": "std.cosmology.expansion::clocks::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::clocks::box.little_h": {
               "id": "std.cosmology.expansion::clocks::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6932967, 0.6932967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::clocks::box.xi": {
               "id": "std.cosmology.expansion::clocks::box.xi",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "xi in [-0.07794967, -0.07794967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::deuterium::box.b": {
               "id": "std.cosmology.expansion::deuterium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::global_joint::box.M_B": {
               "id": "std.cosmology.expansion::global_joint::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::global_joint::box.b": {
               "id": "std.cosmology.expansion::global_joint::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::global_joint::box.delay": {
               "id": "std.cosmology.expansion::global_joint::box.delay",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "delay in [0.2, 0.4] Gyr",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::global_joint::box.little_h": {
               "id": "std.cosmology.expansion::global_joint::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6932967, 0.6932967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::global_joint::box.xi": {
               "id": "std.cosmology.expansion::global_joint::box.xi",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "xi in [-0.07794967, -0.07794967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
               "id": "std.cosmology.expansion::sn_shape::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6932967, 0.6932967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::sn_shape::box.xi": {
               "id": "std.cosmology.expansion::sn_shape::box.xi",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "xi in [-0.07794967, -0.07794967]",
               "introduced_by": "interacting_fluid_calibrated"
             }
@@ -1218,7 +1298,7 @@
             },
             "std.cosmology.expansion::helium::box.b": {
               "id": "std.cosmology.expansion::helium::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             }
@@ -1382,7 +1462,7 @@
             },
             "std.cosmology.expansion::ladder::box.M_B": {
               "id": "std.cosmology.expansion::ladder::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "interacting_fluid_calibrated"
             }
@@ -1493,25 +1573,25 @@
             },
             "std.cosmology.expansion::sn_shape::box.M_B": {
               "id": "std.cosmology.expansion::sn_shape::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::sn_shape::box.b": {
               "id": "std.cosmology.expansion::sn_shape::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0224221, 0.0224221]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::sn_shape::box.little_h": {
               "id": "std.cosmology.expansion::sn_shape::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.6932967, 0.6932967]",
               "introduced_by": "interacting_fluid_calibrated"
             },
             "std.cosmology.expansion::sn_shape::box.xi": {
               "id": "std.cosmology.expansion::sn_shape::box.xi",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "xi in [-0.07794967, -0.07794967]",
               "introduced_by": "interacting_fluid_calibrated"
             }

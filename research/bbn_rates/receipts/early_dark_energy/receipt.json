@@ -1,21 +1,74 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-75e2032cd49a9a73a7ee17e953c439d6b01435a16d2f84bd4425f368bdfdd685",
-    "timestamp_utc": "unix:1796406983",
-    "plumb_version": "0.0.1",
+    "attempt_id": "attempt-b9751a75f691ad7986f098050f84a6a1afbcbfe478248755750ef3c4f5d43ec4",
+    "timestamp_utc": "unix:1796631914",
+    "plumb_version": "0.2.0",
     "target": "research/bbn_rates/early_dark_energy.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "8284a48f9175039a1f2d79189abc043cc6fdb9567ab0651ad18cbb66780940a6",
-    "ir_sha256": "3a73a8d5e3de0856895c286dafaba5ac65fce912d2b83ecf9e9474553c5acf97",
-    "body_sha256": "989dfd79d8d0cdd75bd0b5e6b52cbd6d5cdb91a182e45ed5990aee2e0a1647ce",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "eeec772423bfe75fd19aeab8ad7b2c8141dc8933e98504fcf512b954cb548f1f",
+    "ir_sha256": "832e9e995f4eacad908e0941747de39845ed67ec14840ae7682426aa448b7d38",
+    "body_sha256": "88c5cf4c60006b84a1cffdcd4c76ed8d6523d4e7fe3410d19aeac6716f521d21",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 1,
+      "calibration_floor": 4,
+      "burn_down_targets": [
+        "primat_jhaveri::fixed.b",
+        "regime.conserved_baryon_photon_ratio",
+        "regime.mossa_2020_rates",
+        "regime.primat_bbn_history",
+        "regime.primat_grid"
+      ],
+      "tested_domain": 3
+    },
+    "open_goals": [
+      {
+        "id": "goal:release_tests_share_cooke:missing_data:release_tests_share_cooke",
+        "kind": "missing_data",
+        "block": "release_tests_share_cooke",
+        "resolution_paths": [
+          {
+            "action": "supply_empirical_input",
+            "target": "release_tests_share_cooke",
+            "reason": "unknown_dataset_dependence"
+          }
+        ],
+        "summary": "`mossa_2020_bbn_baryon_density` and `cooke_minus_poulin` both read the literal value of `cooke_2018_dh`, so the joint comparison would count it twice"
+      },
+      {
+        "id": "goal:module:unproved_assumption:primat_jhaveri::fixed.b",
+        "kind": "unproved_assumption",
+        "summary": "`primat_jhaveri::fixed.b` (mathematical_premise) is not discharged: b = omega_jhaveri"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.conserved_baryon_photon_ratio",
+        "kind": "unproved_assumption",
+        "summary": "`regime.conserved_baryon_photon_ratio` (regime_approximation) is not discharged: Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.mossa_2020_rates",
+        "kind": "unproved_assumption",
+        "summary": "`regime.mossa_2020_rates` (regime_approximation) is not discharged: Mossa et al. use second-release PArthENoPE with three active neutrinos (N_eff = 3.045), their LUNA proton-capture result and their updated deuteron-transfer rates."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.primat_bbn_history",
+        "kind": "unproved_assumption",
+        "summary": "`regime.primat_bbn_history` (regime_approximation) is not discharged: Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.primat_grid",
+        "kind": "unproved_assumption",
+        "summary": "`regime.primat_grid` (regime_approximation) is not discharged: Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "3a73a8d5e3de0856895c286dafaba5ac65fce912d2b83ecf9e9474553c5acf97",
+    "ir_sha256": "832e9e995f4eacad908e0941747de39845ed67ec14840ae7682426aa448b7d38",
     "coverage": {
       "total_obligations": 5,
       "counts": {
@@ -143,7 +196,7 @@
             },
             "parthenope_poulin::box.b": {
               "id": "parthenope_poulin::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02285, 0.02285]",
               "introduced_by": "poulin_standard_bbn"
             },
@@ -330,7 +383,7 @@
             },
             "primat_poulin::box.b": {
               "id": "primat_poulin::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02285, 0.02285]",
               "introduced_by": "poulin_standard_bbn"
             },
@@ -459,7 +512,7 @@
             },
             "release_tests_share_cooke::box.b": {
               "id": "release_tests_share_cooke::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02285, 0.02285]",
               "introduced_by": "poulin_standard_bbn"
             },

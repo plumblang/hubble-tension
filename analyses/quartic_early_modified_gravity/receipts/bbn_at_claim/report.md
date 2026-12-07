@@ -1,20 +1,29 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-ac0f869cb259bf86155efe01c421f7d256510915ff72f2d25322a4e9ba02528a`
+- Attempt: `attempt-32c2608bee56db83e5fbc2a23ac2a56ecb4975aca7b2e3622bc74a18ee90d559`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `444b751d9cb23be5a90fa1b8095e01c1c3349de767d19d1c00406533c6d96155`
-- Inputs SHA-256: `39943c424fed79f34a217841058b8d51fa971d66000fd4a015799ba238257b44`
-- Body SHA-256: `a56cd58e9aa54f3afcc6878ae1df3efba7864841418da098819e3f100ce85c70`
+- IR SHA-256: `d8205b4fb357f4e28851f8c01d3b76f64f4670d55e8075d637fe0049fbda54ab`
+- Inputs SHA-256: `0a8f77edfce9acdcfcf13b5b6d515d20a9310c0613f14635e9cf201f8d3d9eb4`
+- Body SHA-256: `b14c82ac82f0f5648f4e3e595d9ea360a2ad736ccd904fb1588c25a63eca58ec`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=2, numeric_literals=27, dropped_assumptions=5, candidate_assumptions=16, price=34
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unused Parameters: M_B, delay
 - Unsatisfied Conditioning: calibration.primordial_deuterium_fit, calibration.primordial_helium_fit
+
+## Open Goals
+
+2 open: broken_premise=2
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.bbn::deuterium / cooke_2018_dh` | `calibration.primordial_deuterium_fit` | supply a reviewed bridge granting `calibration.primordial_deuterium_fit` for `cooke_2018_dh` |
+| `broken_premise` | `std.cosmology.bbn::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | supply a reviewed bridge granting `calibration.primordial_helium_fit` for `aver_2021_yp` |
 
 ## Coverage
 
@@ -22,6 +31,8 @@
 | --- | ---: |
 | total_obligations | 2 |
 | `blocked` | 2 |
+
+- Assumptions: 0 discharged, 1 postulates, 3 calibration floor, 0 burn-down targets, 0 tested domain
 
 ## Findings
 

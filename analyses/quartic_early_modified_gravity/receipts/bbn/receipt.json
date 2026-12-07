@@ -1,23 +1,23 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-a6b8b73b4c681efafb5a457640b34ec9f10d6d4755de47000d7c30d4a30eb3d5",
-    "timestamp_utc": "unix:1796433367",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-6a22264a6d1788ae777a4fb07e1d32e095822ceffa67d85b844c7003e8916e97",
+    "timestamp_utc": "unix:1796631835",
+    "plumb_version": "0.2.0",
     "target": "analyses/quartic_early_modified_gravity/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "17132b2b5890bec65c1f86fec622f07ca90f845d742dc22c89b829e0a048449c",
-    "ir_sha256": "ada06e84343b461e766e45ec8cbd3178de19a68ac4c7c0682b53cb3e47667f92",
-    "body_sha256": "958e19718da7a0a33b5d199ce6e2a88c851d012ebe81e3fc05823548f1b4ebe8",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "273134239e7f779145027869138856f3186e9e56a2d882d42e3aab74033be3f6",
+    "ir_sha256": "9df52259647df13c17d0a630688a2d77276188ab289720b15a0418b8da35f891",
+    "body_sha256": "f6f403eac237fb25d5d548b91028a361ec86cfd223632b9f101d42a5b969e4e4",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -45,12 +45,61 @@
         "calibration.primordial_helium_fit"
       ]
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 1,
+      "calibration_floor": 3,
+      "burn_down_targets": [],
+      "tested_domain": 0
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.bbn::deuterium:broken_premise:cooke_2018_dh",
+        "kind": "broken_premise",
+        "block": "std.cosmology.bbn::deuterium",
+        "observation": "cooke_2018_dh",
+        "theory": "quartic_early_modified_gravity",
+        "missing_or_revoked_premises": [
+          "calibration.primordial_deuterium_fit"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "cooke_2018_dh",
+            "revoked_premises": [
+              "calibration.primordial_deuterium_fit"
+            ]
+          }
+        ],
+        "summary": "`cooke_2018_dh` requires `calibration.primordial_deuterium_fit`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.bbn::helium:broken_premise:aver_2021_yp",
+        "kind": "broken_premise",
+        "block": "std.cosmology.bbn::helium",
+        "observation": "aver_2021_yp",
+        "theory": "quartic_early_modified_gravity",
+        "missing_or_revoked_premises": [
+          "calibration.primordial_helium_fit"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "aver_2021_yp",
+            "revoked_premises": [
+              "calibration.primordial_helium_fit"
+            ]
+          }
+        ],
+        "summary": "`aver_2021_yp` requires `calibration.primordial_helium_fit`, which the model does not grant"
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "ada06e84343b461e766e45ec8cbd3178de19a68ac4c7c0682b53cb3e47667f92",
+    "ir_sha256": "9df52259647df13c17d0a630688a2d77276188ab289720b15a0418b8da35f891",
     "scope_id": "std.cosmology.bbn",
     "coverage": {
       "total_obligations": 2,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2
       },

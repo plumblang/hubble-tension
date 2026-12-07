@@ -1,19 +1,34 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-dad5ec5d023c860f664c935d4ae18dd8ca8ca04ed250a722c6fce360fc7dd015`
+- Attempt: `attempt-3063cd8cf7b94d198b61c4bf32a6eb03368472c48bab6b3ddf637a93b8c0a0a9`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `8ee5d73021396f63ef51c3e0aacb2a58ddacdf4aa1a611d18d78eaaa650449da`
-- Inputs SHA-256: `44a120f1ba0511428e0cc25b7a87e2d565e87fd0bf7cbe75c0a7c8057923785e`
-- Body SHA-256: `30d9dc81c9202f191fd9269a1946015003708c6accb45da27bc68be0a2dbd611`
+- IR SHA-256: `f2cc5c3777248a11393fe445d399c11f238d74a73997e58fe880820e62d8b95d`
+- Inputs SHA-256: `6235a3b3bc7445c57b66b3747828f7d4f92df5512cc1a0adff84bb1364e3ea74`
+- Body SHA-256: `f6904abbf5a4731da6d8652e3c9dd1490110735c49124c416d2552c949ebeb66`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=4, numeric_literals=22, dropped_assumptions=17, candidate_assumptions=6, price=43
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: calibration.cc_bc03, calibration.primordial_deuterium_fit, calibration.primordial_helium_fit, ontology.cold_dark_matter, regime.early_cmb_compression
+
+## Open Goals
+
+8 open: broken_premise=5  unproved_assumption=3
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | supply a reviewed bridge granting `ontology.cold_dark_matter`, `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion::clocks / moresco_2020_cc15` | `calibration.cc_bc03`, `regime.stellar_clock` | supply a reviewed bridge granting `calibration.cc_bc03`, `regime.stellar_clock` for `moresco_2020_cc15` |
+| `broken_premise` | `std.cosmology.expansion::deuterium / cooke_2018_dh` | `calibration.primordial_deuterium_fit` | supply a reviewed bridge granting `calibration.primordial_deuterium_fit` for `cooke_2018_dh` |
+| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
+| `broken_premise` | `std.cosmology.expansion::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | supply a reviewed bridge granting `calibration.primordial_helium_fit` for `aver_2021_yp` |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -22,6 +37,8 @@
 | total_obligations | 9 |
 | `blocked` | 5 |
 | `compared` | 4 |
+
+- Assumptions: 0 discharged, 3 postulates, 19 calibration floor, 3 burn-down targets, 11 tested domain
 
 ## Findings
 

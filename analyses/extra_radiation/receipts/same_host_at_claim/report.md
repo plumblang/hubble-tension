@@ -1,17 +1,25 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-7a58467e0f1bd45ba8315d7185104da80fb231aab7b793f71756539256e50f51`
+- Attempt: `attempt-358f432faeff2593e8ae0018e4909c62b7f1f1d06d285649766ad26af42e31b0`
 - Target: `analyses/extra_radiation/candidate.plumb`
-- IR SHA-256: `e92afdaba6b9f7875f372308af3c731e20ac47e6dd85f426f5ef8f93c5634eab`
-- Inputs SHA-256: `206161ad7257a58558662340f0815fb3b374a8e1474d2de3231e43dda9611311`
-- Body SHA-256: `96cdcd084145854ddb9aa492f9ba8f11f4edef5c5ab4a48bf9fd2644ac34f9a1`
+- IR SHA-256: `caf31afb8551b49284fe7890c199eeda7dc5d4f0048a7d1ef3207bb7ebb19bf3`
+- Inputs SHA-256: `18e563944e7349854f58fa5304e773eb7a5a000348b9d92f13cc421d5d0cbbc9`
+- Body SHA-256: `a3e7a541c3b1737c6490ceaeb607568114e6958443de18aaf6550cc6a2a4aa6d`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
+- Status: `consistent`
 - Next Action: `hold_for_promotion`
 - Complexity: free_parameters=4, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=13, price=10
 - Fixed Parameters: `b = 0.02235638308`, `cdm = 0.1146573917`, `little_h = 0.6686827166`, `neff = 2.833508707`
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -19,6 +27,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 4 tested domain
 
 ## Findings
 

@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-0bffc8af4e1f72402f51803f15abb3dffca30849c3eec5f779224c7b80078649",
-    "timestamp_utc": "unix:1796433368",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-98631fad70f65b727d58f3e6f347ca46af1ca2cd7f826fbf5b62e2f328cd09f8",
+    "timestamp_utc": "unix:1796631869",
+    "plumb_version": "0.2.0",
     "target": "analyses/timescape/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "0ec0a55567af9258a8a93493c9c103a38afd8de914f75a8e871fcdae5f8f9c94",
-    "ir_sha256": "e875f57e78d9b63b27ca324fc7b56ede285e50ecbbcc118de534525bb75f0e68",
-    "body_sha256": "9bc0e5d93713ac129bae68a483f4365100facdbad3ff7109c41d648b78d9b1e5",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "e6e1be6ece5efad23da51b018acbb199b67399f4371ebb0bc2e401e63affa836",
+    "ir_sha256": "5ff26db607aa8d77bc4b69921934964eb7e20434fa22fc2c61c021077d84eb8c",
+    "body_sha256": "0bbb0e3714a20dd7d2d206e08b1e0b1927b43534f6cf9b25f0c405d087ea37fb",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "vacuous",
+      "status": "unaffected",
       "next_action": "reduce_freedom",
       "complexity": {
         "free_parameters": 4,
@@ -37,12 +37,28 @@
         "F": "0.675"
       }
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 1,
+      "calibration_floor": 5,
+      "burn_down_targets": [
+        "regime.paired_stellar_reduction"
+      ],
+      "tested_domain": 1
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:regime.paired_stellar_reduction",
+        "kind": "unproved_assumption",
+        "summary": "`regime.paired_stellar_reduction` (regime_approximation) is not discharged: "
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "e875f57e78d9b63b27ca324fc7b56ede285e50ecbbcc118de534525bb75f0e68",
+    "ir_sha256": "5ff26db607aa8d77bc4b69921934964eb7e20434fa22fc2c61c021077d84eb8c",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
-      "uncovered": 0,
+      "incomplete": 0,
       "counts": {
         "compared": 1
       },
@@ -133,7 +149,7 @@
             },
             "std.cosmology.same_host::paired_hosts::box.F": {
               "id": "std.cosmology.same_host::paired_hosts::box.F",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "F in [0.675, 0.675]",
               "introduced_by": "std.cosmology.same_host::paired_hosts"
             }

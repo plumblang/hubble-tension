@@ -1,18 +1,27 @@
 # Plumb Receipt: `analyses/ide_h_rho_dm/candidate.plumb`
 
-- Attempt: `attempt-73f9c1da97c765397da149d73122faaa65b827e01047a77c714b2275b3092fd0`
+- Attempt: `attempt-740a41ef1243f8c801d94c9ec5816922dbf572211b84a9dac4026377f4113d4c`
 - Target: `analyses/ide_h_rho_dm/candidate.plumb`
-- IR SHA-256: `6f0c0be61ec32f6253b1eff5416f2c35d0f3db5f42761f36d7dbdc9b1f7a0704`
-- Inputs SHA-256: `599120939c3cb2f09327560bea42ec6508c0467855bfc6748aa04ea071a2c348`
-- Body SHA-256: `a00071b811f911c341db9258c778f66c48f207a083bc2b34995de09b6584d697`
+- IR SHA-256: `0458b9d7b6576c4d638a2ec963f4a333a611bf93f065cefe21679ada1f7ecd51`
+- Inputs SHA-256: `54ed1def9ee687815be3875577183ebe55d5063f24d0bd49472bdd418af4c74e`
+- Body SHA-256: `8b4fada0106c0ce4a89f7157a5263a9022a26da3b149c9cc055e5b6860c6582d`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=6, numeric_literals=82, dropped_assumptions=0, candidate_assumptions=9, price=88
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: M_B, b, cdm, delay, delta0, little_h
+
+## Open Goals
+
+2 open: unproved_assumption=2
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.cand.ide_late_dust` |  | `regime.cand.ide_late_dust` (regime_approximation) is not discharged: Late background drops radiation and treats the massive neutrino as nonrelativistic, including in the age integral. |
+| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
 
 ## Coverage
 
@@ -20,6 +29,8 @@
 | --- | ---: |
 | total_obligations | 1 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 2 burn-down targets, 0 tested domain
 
 ## Findings
 

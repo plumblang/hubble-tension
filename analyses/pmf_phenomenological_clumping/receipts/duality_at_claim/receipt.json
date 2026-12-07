@@ -1,23 +1,23 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-959c747e639e1b3bd3dc3c52ac09efc2ba8f724161b2dbf6f2f2c2f2b93723dc",
-    "timestamp_utc": "unix:1796433366",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-b2f9567538f6b55d4ee7fed0c2aba21ebb8d2558e9d860f9c5aedcc65877cd7f",
+    "timestamp_utc": "unix:1796631833",
+    "plumb_version": "0.2.0",
     "target": "analyses/pmf_phenomenological_clumping/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "38413e6e724db25a30a057df161ac2004ca9af3d641398c6d3954cf05efd4112",
-    "ir_sha256": "fcc31c679ab4df3dcc7c5030eb352ce442b5a9b7755763def259ebbd82256077",
-    "body_sha256": "2e8b9e042c006c137dfebe52279fcc45dbf8de19235bc3f156341b9071c82fe2",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "ff3db5829280f5ad3f81d597c6d0502078313ee32f4c6987f074ae92d8b3f043",
+    "ir_sha256": "ce7f1b9b38687d82b5f7588f924ae3128b5f52d7cc627697c36e80785cd75313",
+    "body_sha256": "280eb778d7f0aae8109e93eaf2390f9069d91b17e6c7789b8a0f14a5c20c602a",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -49,12 +49,54 @@
         "little_h": "0.7103"
       }
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 2,
+      "calibration_floor": 2,
+      "burn_down_targets": [
+        "regime.flat_lcdm_background",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 4
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.duality::duality_tilt:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.duality::duality_tilt",
+        "observation": "desi_dr2_bao",
+        "theory": "pmf_phenomenological_clumping",
+        "missing_or_revoked_premises": [
+          "ontology.cold_dark_matter"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "ontology.cold_dark_matter"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.flat_lcdm_background",
+        "kind": "unproved_assumption",
+        "summary": "`regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "fcc31c679ab4df3dcc7c5030eb352ce442b5a9b7755763def259ebbd82256077",
+    "ir_sha256": "ce7f1b9b38687d82b5f7588f924ae3128b5f52d7cc627697c36e80785cd75313",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
-      "uncovered": 1,
+      "incomplete": 1,
       "counts": {
         "blocked": 1
       },
@@ -138,25 +180,25 @@
             },
             "std.cosmology.duality::duality_tilt::box.b": {
               "id": "std.cosmology.duality::duality_tilt::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.0227, 0.0227]",
               "introduced_by": "std.cosmology.duality::duality_tilt"
             },
             "std.cosmology.duality::duality_tilt::box.cdm": {
               "id": "std.cosmology.duality::duality_tilt::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1216, 0.1216]",
               "introduced_by": "std.cosmology.duality::duality_tilt"
             },
             "std.cosmology.duality::duality_tilt::box.clumping": {
               "id": "std.cosmology.duality::duality_tilt::box.clumping",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "clumping in [0.61, 0.61]",
               "introduced_by": "std.cosmology.duality::duality_tilt"
             },
             "std.cosmology.duality::duality_tilt::box.little_h": {
               "id": "std.cosmology.duality::duality_tilt::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.7103, 0.7103]",
               "introduced_by": "std.cosmology.duality::duality_tilt"
             }

@@ -1,18 +1,27 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-fdcbf2e3de9a8b4ba9858eb1d22d424e573343de90d9412bd0f2e77a07893dc7`
+- Attempt: `attempt-6190f6ee6d81e95ce560f7e46cb694d507cc54ace9435bed26fc2d588a1b275f`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `566811a38c77c65300a72355675ccf4b7fae5dfc4c07d47d2be466a3f47cadf6`
-- Inputs SHA-256: `e6bb0981cd05c625be27d238013b81d2f5aaf4e2fd22022a0b6c87f3019edf24`
-- Body SHA-256: `8f2ee248b03ecf0e5d609bbc09240d52b7d21e5e8d66a66ac375cc3cd3a53dd4`
+- IR SHA-256: `67c56527aae2210fff998e9d34c155dae95e5bb51109f53dfb71967e0e0d5b1e`
+- Inputs SHA-256: `b1f12ba1f23ca08700d24e52bbda110f568253e8ce5be48bd6ea2c6d5924c730`
+- Body SHA-256: `842c37ca29879e7578a980c375e46e7e95d3cd57679acb48ab95362129c0d879`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=3, numeric_literals=15, dropped_assumptions=1, candidate_assumptions=13, price=19
 - Limits Exceeded: limit price <= 12
 - Fixed Parameters: `b = 0.02296635`, `bc = 0.15353455`, `f_nede = 0.1296225`, `little_h = 0.7146053`, `log_mass = 2.574423`
+
+## Open Goals
+
+2 open: unproved_assumption=2
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` |  | `regime.bbn_equivalent_radiation` (regime_approximation) is not discharged: Constant equivalent radiation at weak freezeout |
+| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
 
 ## Coverage
 
@@ -20,6 +29,8 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `compared` | 3 |
+
+- Assumptions: 0 discharged, 1 postulates, 3 calibration floor, 2 burn-down targets, 15 tested domain
 
 ## Findings
 

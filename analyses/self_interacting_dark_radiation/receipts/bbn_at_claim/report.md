@@ -1,18 +1,26 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-0036e5994236a7c54724af29e1440bdcd0bd29a73156fec53bfa091d16a3ccbf`
+- Attempt: `attempt-7bdd622bd52309dce52b5cc35030ac2e361af279660499a0030f08e5c6b98289`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
-- IR SHA-256: `37c83b39a28b64b9d93e5aa37a4c75ed8992917fa51523c9a502370aa26da555`
-- Inputs SHA-256: `d9998712bdc014c7c419be718a646207f0e9ffc24c3d5d0eb4ad5887741f5309`
-- Body SHA-256: `2d14fbd01c9841428ea80e35afd573b60dc0bfdf4223f6d8f9aeb9d4635e3887`
+- IR SHA-256: `2f62e23cf58e677841d3e6927688b7a6ae3e0e90c0e12cd98009b34151da4026`
+- Inputs SHA-256: `f0a9f049a89a007cb278cd507f9e525896a5dec7a2d7ae44d0cd22144d2af110`
+- Body SHA-256: `61f5f10eb63c518e5f9184f150f74cfaa28ecb1dd0d779a71046c3a228caabc2`
 
 ## Audit Summary
 
-- Status: `vacuous`
+- Status: `unaffected`
 - Next Action: `reduce_freedom`
 - Complexity: free_parameters=3, numeric_literals=8, dropped_assumptions=2, candidate_assumptions=14, price=13
 - Limits Exceeded: limit price <= 12
 - Fixed Parameters: `b = 0.02259426168`, `cdm = 0.1181630366`, `fluid_neff = 0.02281103436`, `little_h = 0.6843579270`
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
 
 ## Coverage
 
@@ -20,6 +28,8 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `compared` | 3 |
+
+- Assumptions: 0 discharged, 1 postulates, 3 calibration floor, 1 burn-down targets, 12 tested domain
 
 ## Findings
 

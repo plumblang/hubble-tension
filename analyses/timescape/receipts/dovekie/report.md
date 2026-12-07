@@ -1,19 +1,30 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-87ac0292f518f6d2b51aca5d417a34cb3a9c259a13bb7330bd80147e42112631`
+- Attempt: `attempt-0e65c23078d1f0ed8a9047945870d42a49a8087542aaf14cfc434453ed9da540`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `9c1172179142f9b8a60d5200d479310f1ca6c85a17d7c7465383f88336ac7c7d`
-- Inputs SHA-256: `62ad1cee7af6e464be9598ad323f9a569d77b56c500814b50a9e8b84f8c05f0d`
-- Body SHA-256: `961494ea9227e28054c6d80e6dd811326342ffe7a5019029490c8fa32240ff00`
+- IR SHA-256: `2e10f262699a27310b633425c2d7fbdac242a35f17e4e1752b29752f1f1bcd90`
+- Inputs SHA-256: `4a518f1094b1238398242f47d99d3615beb1486d0c28c061fbf451477bc57db5`
+- Body SHA-256: `2e256db0f524cd41183ff6e1773fa04870bbc59f73c5e509e35ffabd1f98f72d`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=3, numeric_literals=14, dropped_assumptions=10, candidate_assumptions=5, price=27
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: ontology.cold_dark_matter, regime.r22_kinematic_q0j0
+
+## Open Goals
+
+4 open: broken_premise=2  unproved_assumption=2
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | supply a reviewed bridge granting `ontology.cold_dark_matter`, `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | supply a reviewed bridge granting `regime.r22_kinematic_q0j0` for `shoes_2022_mb_marginal` |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` |  | `regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows. |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -22,6 +33,8 @@
 | total_obligations | 3 |
 | `blocked` | 2 |
 | `compared` | 1 |
+
+- Assumptions: 0 discharged, 2 postulates, 11 calibration floor, 2 burn-down targets, 3 tested domain
 
 ## Findings
 

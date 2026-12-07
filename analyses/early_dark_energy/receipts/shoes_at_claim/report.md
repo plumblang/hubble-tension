@@ -1,19 +1,36 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-740c8f67ab12511555745c5728babcc53949e657db8e8cc3852fdecdf7279327`
+- Attempt: `attempt-de03e18d2dcc1c06d135fa69872ff7ec7c317264fa52b696fc666011dd496df3`
 - Target: `analyses/early_dark_energy/candidate.plumb`
-- IR SHA-256: `d7a5c0f1d6153dd0e619515ecd74c5b4300d2cb4535af149ce5409aacacc36dc`
-- Inputs SHA-256: `38ab8146e96ccb36c9d7bd41e92a50794a428d9895767e4bd6d5d6c636f58e8b`
-- Body SHA-256: `73e4dcc9dbc9b3c26260aa27ff28f49f72b81bcec531a023f14780d2d572fa00`
+- IR SHA-256: `b07c28519f536f14b2c4dd10161b7c7cf8a0eb80e42d46f0219b5a37e5ce43c1`
+- Inputs SHA-256: `396408d055613f9753ed2d37fd0ce83f7745915f4a32c358aa8599139e60eccc`
+- Body SHA-256: `890cc9b39251fd24f77583ee9f68dd8a77b458088dd57fb456218086b8f008c1`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=1, numeric_literals=16, dropped_assumptions=15, candidate_assumptions=5, price=32
-- Also: `vacuous`
+- Also: `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: calibration.cc_bc03, calibration.cluster_clock, calibration.pantheon_disjoint, ontology.cold_dark_matter, regime.early_cmb_compression
+
+## Open Goals
+
+10 open: broken_premise=5  unproved_assumption=5
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion::age / valcin_2026_gc_age` | `calibration.cluster_clock` | supply a reviewed bridge granting `calibration.cluster_clock` for `valcin_2026_gc_age` |
+| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | supply a reviewed bridge granting `ontology.cold_dark_matter`, `regime.template_near_fiducial` for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion::clocks / moresco_2020_cc15` | `calibration.cc_bc03`, `regime.stellar_clock` | supply a reviewed bridge granting `calibration.cc_bc03`, `regime.stellar_clock` for `moresco_2020_cc15` |
+| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
+| `broken_premise` | `std.cosmology.expansion::sn_shape / pantheon_plus_disjoint_sn` | `calibration.pantheon_disjoint` | supply a reviewed bridge granting `calibration.pantheon_disjoint` for `pantheon_plus_disjoint_sn` |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` |  | `regime.bbn_equivalent_radiation` (regime_approximation) is not discharged: Constant equivalent radiation at weak freezeout |
+| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
+| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
+| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -22,6 +39,8 @@
 | total_obligations | 9 |
 | `blocked` | 5 |
 | `compared` | 4 |
+
+- Assumptions: 0 discharged, 3 postulates, 18 calibration floor, 5 burn-down targets, 23 tested domain
 
 ## Findings
 

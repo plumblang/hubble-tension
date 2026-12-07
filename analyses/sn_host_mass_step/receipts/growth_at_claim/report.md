@@ -1,17 +1,27 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-1844858fa78f5311d50788cb5fbc9a92d286f55d803759b114b64308aee8368f`
+- Attempt: `attempt-f4c4c6f12a779fa32cc92a4668910311f0216b19ef9fecbac5a2071f9a167396`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `a84e0dc61c888f5ff084a4901af801089c844d923863aa98e209bc697d644e1c`
-- Inputs SHA-256: `abc755a8d7def2635d2f0f5edd653badc50f5db752a5550b94e0f13a7c11e17b`
-- Body SHA-256: `96e3133a2c26967c4a3f8fde79a5bb66f0dfc7583e9e9c9a81c33212f21782d5`
+- IR SHA-256: `b3a8cfd6c0ae1179ed5cda434c640a8298d80d5b7b54a4b73127313e9afa855b`
+- Inputs SHA-256: `5ac57e120a861fe5c7d43f329782e114c1a76f22acf4654365d2747865b081ee`
+- Body SHA-256: `bd9bd9a7431d5e378c674d1514fc7944f4163461e2e8fe9ac4df78639a54ab49`
 
 ## Audit Summary
 
-- Status: `not_contradicted`
+- Status: `consistent`
 - Next Action: `hold_for_promotion`
 - Complexity: free_parameters=0, numeric_literals=0, dropped_assumptions=0, candidate_assumptions=1, price=0
 - Fixed Parameters: `little_h = 0.73264`
+
+## Open Goals
+
+3 open: unproved_assumption=3
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.s8_reduction` |  | `regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response |
+| `unproved_assumption` | `regime.shapefit_response` |  | `regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10 |
+| `unproved_assumption` | `regime.velocity_index` |  | `regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity |
 
 ## Coverage
 
@@ -19,6 +29,8 @@
 | --- | ---: |
 | total_obligations | 3 |
 | `compared` | 3 |
+
+- Assumptions: 0 discharged, 0 postulates, 2 calibration floor, 3 burn-down targets, 9 tested domain
 
 ## Findings
 

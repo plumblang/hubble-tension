@@ -1,23 +1,26 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-f847ad96fa9b6aa49fa5ab9b5c10fc79c1367c3f3e49920fc8a57a59cd31d6f2",
-    "timestamp_utc": "unix:1796433367",
-    "plumb_version": "0.1.0",
+    "certificate_memo_hits": [
+      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
+    ],
+    "attempt_id": "attempt-477cc1cf9a28774d4a2627dd8142bbfc4e820f67b3ebf7e1fb49feca6e7e855a",
+    "timestamp_utc": "unix:1796631837",
+    "plumb_version": "0.2.0",
     "target": "analyses/self_interacting_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "9f5c1121847e0de84060cf3665340b08de8e4ef9d8f6158973895ca90747d733",
-    "ir_sha256": "1c0b5af27c5115dad8d190cdb15293af7263c01d516d500e60f96fbc41e02ac9",
-    "body_sha256": "037d1b8368f58b3b14f1d485c85c1b1d5e3bd63a8b367a958293cbd43d8da70e",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "1f416480224e0bcdd96e4065be6fe53e7707eb49845c6aebc03a435eb5d69d36",
+    "ir_sha256": "5c5b2e273c1cf72f49a15e22e6f369d7126c11d1cf10f6b6c8ed7cba831051d9",
+    "body_sha256": "8a5cf36b97444f076b4a4ba38f4ec3d84120e727582cb6c6cc8c69fd25fc1942",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "secondary_statuses": [
-        "vacuous"
+        "unaffected"
       ],
       "next_action": "escalate_tier",
       "complexity": {
@@ -41,12 +44,92 @@
         "little_h": "0.6843579270"
       }
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 2,
+      "calibration_floor": 11,
+      "burn_down_targets": [
+        "regime.cand.endpoint_proxy",
+        "regime.cand.late_geometry",
+        "regime.gl8_quadrature",
+        "regime.r22_kinematic_q0j0",
+        "regime.template_near_fiducial"
+      ],
+      "tested_domain": 14
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.expansion.dovekie::bao_desi_dr2:broken_premise:desi_dr2_bao",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
+        "observation": "desi_dr2_bao",
+        "theory": "self_interacting_dark_radiation_dovekie",
+        "missing_or_revoked_premises": [
+          "regime.template_near_fiducial"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr2_bao",
+            "revoked_premises": [
+              "regime.template_near_fiducial"
+            ]
+          }
+        ],
+        "summary": "`desi_dr2_bao` requires `regime.template_near_fiducial`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.expansion.dovekie::shoes_mb:broken_premise:shoes_2022_mb_marginal",
+        "kind": "broken_premise",
+        "block": "std.cosmology.expansion.dovekie::shoes_mb",
+        "observation": "shoes_2022_mb_marginal",
+        "theory": "self_interacting_dark_radiation_dovekie",
+        "missing_or_revoked_premises": [
+          "regime.r22_kinematic_q0j0"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "shoes_2022_mb_marginal",
+            "revoked_premises": [
+              "regime.r22_kinematic_q0j0"
+            ]
+          }
+        ],
+        "summary": "`shoes_2022_mb_marginal` requires `regime.r22_kinematic_q0j0`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.endpoint_proxy",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Acoustic diagnostics use standard fitted drag and recombination epochs. The CMB phase and DESI template transfer require independent calibration."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.cand.late_geometry",
+        "kind": "unproved_assumption",
+        "summary": "`regime.cand.late_geometry` (regime_approximation) is not discharged: At low redshift distances and ages use the flat matter–Lambda approximation, with the massive neutrino counted as matter and the radiation term omitted."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
+        "kind": "unproved_assumption",
+        "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "1c0b5af27c5115dad8d190cdb15293af7263c01d516d500e60f96fbc41e02ac9",
+    "ir_sha256": "5c5b2e273c1cf72f49a15e22e6f369d7126c11d1cf10f6b6c8ed7cba831051d9",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2,
         "compared": 1
@@ -132,25 +215,25 @@
             },
             "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b": {
               "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
             },
             "std.cosmology.expansion.dovekie::bao_desi_dr2::box.cdm": {
               "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
             },
             "std.cosmology.expansion.dovekie::bao_desi_dr2::box.fluid_neff": {
               "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
             },
             "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h": {
               "id": "std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion.dovekie::bao_desi_dr2"
             }
@@ -237,7 +320,7 @@
             },
             "regime.gl8_quadrature": {
               "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate self_interacting_dark_radiation_dovekie.split"
             },
@@ -249,31 +332,31 @@
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.b": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.cdm": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.des_offset",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "des_offset in [-1, 1] mag",
               "introduced_by": "self_interacting_dark_radiation_dovekie"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.fluid_neff": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
             },
             "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h": {
               "id": "std.cosmology.expansion.dovekie::dovekie_sn::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion.dovekie::dovekie_sn"
             }
@@ -420,31 +503,31 @@
             },
             "std.cosmology.expansion.dovekie::shoes_mb::box.M_B": {
               "id": "std.cosmology.expansion.dovekie::shoes_mb::box.M_B",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "M_B in [-19.6, -19.1] mag",
               "introduced_by": "self_interacting_dark_radiation_dovekie"
             },
             "std.cosmology.expansion.dovekie::shoes_mb::box.b": {
               "id": "std.cosmology.expansion.dovekie::shoes_mb::box.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b in [0.02259426168, 0.02259426168]",
               "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
             },
             "std.cosmology.expansion.dovekie::shoes_mb::box.cdm": {
               "id": "std.cosmology.expansion.dovekie::shoes_mb::box.cdm",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "cdm in [0.1181630366, 0.1181630366]",
               "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
             },
             "std.cosmology.expansion.dovekie::shoes_mb::box.fluid_neff": {
               "id": "std.cosmology.expansion.dovekie::shoes_mb::box.fluid_neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "fluid_neff in [0.02281103436, 0.02281103436]",
               "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
             },
             "std.cosmology.expansion.dovekie::shoes_mb::box.little_h": {
               "id": "std.cosmology.expansion.dovekie::shoes_mb::box.little_h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "little_h in [0.684357927, 0.684357927]",
               "introduced_by": "std.cosmology.expansion.dovekie::shoes_mb"
             }

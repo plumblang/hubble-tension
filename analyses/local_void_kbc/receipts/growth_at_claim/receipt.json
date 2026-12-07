@@ -1,21 +1,21 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-3661b588ffe92ce516db2429f52db8cc395c9ccfdf60cefd2f3aebbdea3f17c1",
-    "timestamp_utc": "unix:1796433366",
-    "plumb_version": "0.1.0",
+    "attempt_id": "attempt-ef09b2526258fc3f65b87fc627ada5de63ba45bb5f710e7d270a89d4807ff363",
+    "timestamp_utc": "unix:1796631831",
+    "plumb_version": "0.2.0",
     "target": "analyses/local_void_kbc/candidate.plumb",
-    "std_lock_sha256": "7ea53a935e4e388f28f0419345778ffe9b15acf06303b302cbb4cfe68c287910",
-    "inputs_sha256": "0b396ebc067a12305fe9d201084f98746c28d6abe83e0051b97fb4d18f1bdeca",
-    "ir_sha256": "866d1bf5e89d27fa158f921bcd33efdfc84b13dd7db96315570a81df9a88c058",
-    "body_sha256": "d89edf73e013dece094224d845d8f70b99373e1177949395f06f0514070f25b0",
+    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
+    "inputs_sha256": "4e96b1a62b0622045bae31b48e9c69ee271feff617e7c4480018c46634138e9c",
+    "ir_sha256": "80280f2babf4e54b3aa322e19e9f30bec84081e0c8b28c3d2429500dceee71fb",
+    "body_sha256": "f7aef870eac82279188571ff58738b313d06f0599bedfb6dea0a5b00cbbe1dc4",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "uncovered",
+      "status": "incomplete",
       "next_action": "escalate_tier",
       "complexity": {
         "free_parameters": 3,
@@ -39,12 +39,82 @@
         "strength": "0.0000376"
       }
     },
+    "axiom_summary": {
+      "discharged": 0,
+      "postulates": 1,
+      "calibration_floor": 1,
+      "burn_down_targets": [
+        "regime.s8_reduction",
+        "regime.shapefit_response",
+        "regime.velocity_index"
+      ],
+      "tested_domain": 6
+    },
+    "open_goals": [
+      {
+        "id": "goal:std.cosmology.growth::growth_desi:broken_premise:desi_dr1_lrg2_fsigma8",
+        "kind": "broken_premise",
+        "block": "std.cosmology.growth::growth_desi",
+        "observation": "desi_dr1_lrg2_fsigma8",
+        "theory": "local_void_kbc",
+        "missing_or_revoked_premises": [
+          "regime.shapefit_response",
+          "regime.velocity_index"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "desi_dr1_lrg2_fsigma8",
+            "revoked_premises": [
+              "regime.shapefit_response",
+              "regime.velocity_index"
+            ]
+          }
+        ],
+        "summary": "`desi_dr1_lrg2_fsigma8` requires `regime.shapefit_response`, `regime.velocity_index`, which the model does not grant"
+      },
+      {
+        "id": "goal:std.cosmology.growth::shear_s8:broken_premise:des_y6_s8",
+        "kind": "broken_premise",
+        "block": "std.cosmology.growth::shear_s8",
+        "observation": "des_y6_s8",
+        "theory": "local_void_kbc",
+        "missing_or_revoked_premises": [
+          "regime.s8_reduction"
+        ],
+        "resolution_paths": [
+          {
+            "action": "supply_transfer_bridge",
+            "observation": "des_y6_s8",
+            "revoked_premises": [
+              "regime.s8_reduction"
+            ]
+          }
+        ],
+        "summary": "`des_y6_s8` requires `regime.s8_reduction`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.s8_reduction",
+        "kind": "unproved_assumption",
+        "summary": "`regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.shapefit_response",
+        "kind": "unproved_assumption",
+        "summary": "`regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.velocity_index",
+        "kind": "unproved_assumption",
+        "summary": "`regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity"
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "866d1bf5e89d27fa158f921bcd33efdfc84b13dd7db96315570a81df9a88c058",
+    "ir_sha256": "80280f2babf4e54b3aa322e19e9f30bec84081e0c8b28c3d2429500dceee71fb",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,
-      "uncovered": 2,
+      "incomplete": 2,
       "counts": {
         "blocked": 2
       },
@@ -110,19 +180,19 @@
             },
             "std.cosmology.growth::growth_desi::box.external": {
               "id": "std.cosmology.growth::growth_desi::box.external",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "external in [0.055, 0.055]",
               "introduced_by": "std.cosmology.growth::growth_desi"
             },
             "std.cosmology.growth::growth_desi::box.radius": {
               "id": "std.cosmology.growth::growth_desi::box.radius",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "radius in [228.2, 228.2] Mpc",
               "introduced_by": "std.cosmology.growth::growth_desi"
             },
             "std.cosmology.growth::growth_desi::box.strength": {
               "id": "std.cosmology.growth::growth_desi::box.strength",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "strength in [0.0000376, 0.0000376]",
               "introduced_by": "std.cosmology.growth::growth_desi"
             }
@@ -187,19 +257,19 @@
             },
             "std.cosmology.growth::shear_s8::box.external": {
               "id": "std.cosmology.growth::shear_s8::box.external",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "external in [0.055, 0.055]",
               "introduced_by": "std.cosmology.growth::shear_s8"
             },
             "std.cosmology.growth::shear_s8::box.radius": {
               "id": "std.cosmology.growth::shear_s8::box.radius",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "radius in [228.2, 228.2] Mpc",
               "introduced_by": "std.cosmology.growth::shear_s8"
             },
             "std.cosmology.growth::shear_s8::box.strength": {
               "id": "std.cosmology.growth::shear_s8::box.strength",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "strength in [0.0000376, 0.0000376]",
               "introduced_by": "std.cosmology.growth::shear_s8"
             }

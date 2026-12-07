@@ -1,17 +1,32 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-da3e05c2caaf18153860284f47541645385b827fca37bf03bd7ffb2cbdaab969`
+- Attempt: `attempt-48d32fdc9bd82204f3901eb2b744dcaf4cb447e3cce62c681d75902d6217cdb1`
 - Target: `baseline/candidate.plumb`
-- IR SHA-256: `2205892a6890ddbbd24f16ba9e41b99f7f28e320df49a3f50675c3edde8bce53`
-- Inputs SHA-256: `2abf8ccd0273629f61953d2177ea727b82d2c8d9476d8c8ec837084d213c82e3`
-- Body SHA-256: `50fd917d6dc013b1626715ca33233046e75f393cca5f566862218c8b33fb63e4`
+- IR SHA-256: `e8b83ddd569fe5e4131e91ea538392a415d8576006a30fd0346729dbf8c97898`
+- Inputs SHA-256: `a9dd2cc70bd178773e62bad9e809299db6074291bbb6d668b63657b68fc70060`
+- Body SHA-256: `2132c90ccd6b4d16f405f87d99801f6d27fc4a27f0270270e0925ca7cb981493`
 
 ## Audit Summary
 
-- Status: `uncovered`
+- Status: `incomplete`
 - Next Action: `escalate_tier`
 - Complexity: free_parameters=1, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=8, price=4
 - Unsatisfied Conditioning: regime.r22_kinematic_q0j0
+
+## Open Goals
+
+8 open: broken_premise=1  unproved_assumption=7
+
+| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| --- | --- | --- | --- |
+| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | supply a reviewed bridge granting `regime.r22_kinematic_q0j0` for `shoes_2022_mb_marginal` |
+| `unproved_assumption` | `regime.blackbody_photon_gas` |  | `regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4. |
+| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` |  | `regime.hyrec_camb_epochs` (regime_approximation) is not discharged: Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` |  | `regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows. |
+| `unproved_assumption` | `regime.radiation_matter_drag` |  | `regime.radiation_matter_drag` (regime_approximation) is not discharged: Relativistic neutrinos and negligible early dark energy |
+| `unproved_assumption` | `regime.single_momentum_neutrino` |  | `regime.single_momentum_neutrino` (regime_approximation) is not discharged: Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance |
+| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
 
 ## Coverage
 
@@ -20,6 +35,8 @@
 | total_obligations | 4 |
 | `blocked` | 1 |
 | `compared` | 3 |
+
+- Assumptions: 0 discharged, 1 postulates, 12 calibration floor, 7 burn-down targets, 11 tested domain
 
 ## Findings
 
