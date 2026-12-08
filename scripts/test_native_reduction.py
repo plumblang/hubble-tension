@@ -12,7 +12,7 @@ class NativeReductionTest(unittest.TestCase):
     def test_replay_stages_and_cleans_up(self):
         for verify_cache in (True, False):
             with self.subTest(verify_cache=verify_cache), TemporaryDirectory() as directory:
-                root = Path(directory)
+                root = Path(directory).resolve()
                 source = root / "plumb"
                 reduction = source / "reductions" / "release"
                 reduction.mkdir(parents=True)
