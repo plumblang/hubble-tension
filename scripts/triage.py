@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -13,6 +14,7 @@ from decimal import Decimal
 from fractions import Fraction
 from math import ceil, floor
 from pathlib import Path
+from statistics import median
 from typing import NamedTuple
 
 from fit_lineage import FITS, classify, conflict_sets, point_fit
@@ -50,12 +52,29 @@ EARLY_JOBS = [
 ]
 
 
+# Study latency targets: medians over supplied-point and box audits (ROADMAP §6).
+MEDIAN_TARGETS = {"point": 1.0, "box": 10.0}
+# A median above its target warns; above MEDIAN_SLACK times the target, or
+# MEDIAN_FACTOR times its recorded value, it fails.
+MEDIAN_SLACK = 1.5
+MEDIAN_FACTOR = 2
+# A case fails when it exceeds its recorded wall time by both margins.
+REGRESSION_FACTOR = 3
+REGRESSION_FLOOR = 3.0
+
+
 class AuditCase(NamedTuple):
     name: str
     scope: str
     theory: str
     fix: str | None = None
     witness: str | None = None
+
+    @property
+    def kind(self):
+        # Specialized `_at_claim` theories pin their coordinates in the theory itself.
+        point = self.fix is not None or self.witness is not None or self.name.endswith("_at_claim")
+        return "point" if point else "box"
 
 
 EXTRA_CASES = {
@@ -124,11 +143,21 @@ def record_receipt(out, stored, receipt, check):
             shutil.copyfile(out / filename, stored / filename)
 
 
-def run_audit(command, out, label):
-    result = subprocess.run([*command, "--json", "--out", str(out)], cwd=ROOT,
-                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-    if result.returncode == 0:
-        return read_json(out / "receipt.json")
+def run_process(command, env=None):
+    # os.wait4 attributes CPU time to this child even with concurrent audits.
+    process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.DEVNULL,
+                               stderr=subprocess.PIPE, text=True)
+    with process.stderr:
+        stderr = process.stderr.read()
+    _, status, usage = os.wait4(process.pid, 0)
+    process.returncode = os.waitstatus_to_exitcode(status)
+    return process.returncode, stderr, usage.ru_utime + usage.ru_stime
+
+
+def run_audit(command, out, label, env=None):
+    returncode, stderr, cpu = run_process([*command, "--json", "--out", str(out)], env)
+    if returncode == 0:
+        return read_json(out / "receipt.json"), cpu
 
     path = out / "diagnostics.json"
     if path.is_file():
@@ -147,10 +176,10 @@ def run_audit(command, out, label):
                     continue
                 details.append(f"{prefix}: {message}" if prefix else str(message))
         fallback = report.get("message") if isinstance(report, dict) else None
-        reason = "\n".join(details) or (str(fallback) if fallback else result.stderr.strip() or "malformed diagnostics.json")
+        reason = "\n".join(details) or (str(fallback) if fallback else stderr.strip() or "malformed diagnostics.json")
     else:
-        reason = result.stderr.strip() or "Plumb emitted no diagnostic"
-    raise ValueError(f"{label}: Plumb audit exited {result.returncode}\n{reason}")
+        reason = stderr.strip() or "Plumb emitted no diagnostic"
+    raise ValueError(f"{label}: Plumb audit exited {returncode}\n{reason}")
 
 
 def boltzmann_points(binary, class_exe, ede_exe, tmp, check):
@@ -166,7 +195,7 @@ def boltzmann_points(binary, class_exe, ede_exe, tmp, check):
         out = tmp / "boltzmann" / theory
         cmd = [binary, "audit", str(target), "--scope", scope, "--theory", theory,
                "--class", str(executable.resolve()), "--class-sha256", pin]
-        receipt = run_audit(cmd, out, target)
+        receipt, _ = run_audit(cmd, out, target)
         body = receipt["body"]
         point = body["backend_point"]
         finding = body["findings"][f"{scope}::bao_desi_dr2"]
@@ -277,7 +306,7 @@ def audit_cases(folder):
     return cases
 
 
-def audit(binary, folder, temporary, check, case):
+def audit(binary, folder, temporary, check, case, env=None):
     name, scope, model, fix, witness = case
     target = folder.relative_to(ROOT) / "candidate.plumb"
     out = temporary / target.parent / name
@@ -301,7 +330,7 @@ def audit(binary, folder, temporary, check, case):
             path.write_text(json.dumps(seed, sort_keys=True) + "\n")
         command.extend(["--witness", str(path)])
     start = time.monotonic()
-    receipt = run_audit(command, out, label)
+    receipt, cpu = run_audit(command, out, label, env)
     seconds = time.monotonic() - start
     body = receipt["body"]
     if receipt["envelope"]["execution"]["state"] != "completed" or body["scope_id"] != scope:
@@ -312,10 +341,11 @@ def audit(binary, folder, temporary, check, case):
     record_receipt(out, stored, receipt, check)
     row = summarize(receipt, stored, name, scope, model)
     print(f"{label}: {row['status']} ({seconds:.3f} s)", flush=True)
-    return row, body["findings"]
+    timing = {"kind": case.kind, "wall_seconds": round(seconds, 3), "cpu_seconds": round(cpu, 3)}
+    return row, body["findings"], timing
 
 
-def audit_campaign(binary, analyses, tmp, check, jobs):
+def audit_campaign(binary, analyses, tmp, check, jobs, env=None):
     folders = [ROOT / "baseline", *sorted(analyses)]
     cases_by_folder = {folder: audit_cases(folder) for folder in folders}
     if check:
@@ -330,19 +360,20 @@ def audit_campaign(binary, analyses, tmp, check, jobs):
     executor = ThreadPoolExecutor(max_workers=jobs)
     try:
         pending = {
-            (folder, case.name): executor.submit(audit, binary, folder, tmp, check, case)
+            (folder, case.name): executor.submit(audit, binary, folder, tmp, check, case, env)
             for folder, case in queue
         }
-        baseline_row, baseline_findings = pending[ROOT / "baseline", "primary_box"].result()
+        baseline_row, baseline_findings, _ = pending[ROOT / "baseline", "primary_box"].result()
         reference_cores = []
         if baseline_row["status"] == "contradicted":
             reference_cores = list(conflict_sets(baseline_findings).values())
         rows = {}
+        timings = {}
         for folder, cases in cases_by_folder.items():
             idea = folder.name
             rows[idea] = []
             for case in cases:
-                row, findings = pending[folder, case.name].result()
+                row, findings, timings[f"{idea}/{case.name}"] = pending[folder, case.name].result()
                 fit = point_fit(idea, row["case"])
                 row["fit_source"] = FITS[fit][0] if fit else None
                 row["fit_id"] = fit
@@ -353,7 +384,57 @@ def audit_campaign(binary, analyses, tmp, check, jobs):
         raise
     else:
         executor.shutdown(wait=True)
-    return {"baseline": rows.pop("baseline"), "analyses": rows}
+    latency = {
+        "platform": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs",
+        "jobs": jobs,
+        "median_wall_seconds": medians(timings),
+        "cases": timings,
+    }
+    return {"baseline": rows.pop("baseline"), "analyses": rows, "latency": latency}
+
+
+def medians(timings):
+    walls = {kind: [t["wall_seconds"] for t in timings.values() if t["kind"] == kind] for kind in MEDIAN_TARGETS}
+    return {kind: round(median(values), 3) for kind, values in walls.items() if values}
+
+
+def recorded_latency(path):
+    report = read_json(path)
+    latency = report.get("latency")
+    if not isinstance(latency, dict) or set(latency) != {"platform", "jobs", "median_wall_seconds", "cases"}:
+        raise ValueError(f"{path}: missing or malformed latency record")
+    for name, timing in latency["cases"].items():
+        if (set(timing) != {"kind", "wall_seconds", "cpu_seconds"} or timing["kind"] not in MEDIAN_TARGETS
+                or not all(isinstance(timing[k], (int, float)) and timing[k] >= 0
+                           for k in ("wall_seconds", "cpu_seconds"))):
+            raise ValueError(f"{path}: malformed latency record for {name}")
+    return latency
+
+
+def latency_failures(measured, recorded):
+    failures, warnings = [], []
+    if set(measured["cases"]) != set(recorded["cases"]):
+        failures.append(f"latency cases differ: {sorted(set(measured['cases']) ^ set(recorded['cases']))}")
+        return failures, warnings
+    for kind, value in measured["median_wall_seconds"].items():
+        target = MEDIAN_TARGETS[kind]
+        previous = recorded["median_wall_seconds"][kind]
+        if value > MEDIAN_SLACK * target:
+            failures.append(f"{kind} median {value:.3f} s exceeds {MEDIAN_SLACK:g} times the {target:g} s target")
+        elif value > target:
+            warnings.append(f"{kind} median {value:.3f} s exceeds the {target:g} s target")
+        if value > MEDIAN_FACTOR * previous:
+            failures.append(f"{kind} median {value:.3f} s exceeds {MEDIAN_FACTOR:g} times "
+                            f"the recorded {previous:.3f} s")
+    for name, timing in sorted(measured["cases"].items()):
+        budget = recorded["cases"][name]
+        if timing["kind"] != budget["kind"]:
+            failures.append(f"{name}: audit kind changed from {budget['kind']} to {timing['kind']}")
+        limit = max(REGRESSION_FACTOR * budget["wall_seconds"], budget["wall_seconds"] + REGRESSION_FLOOR)
+        if timing["wall_seconds"] > limit:
+            failures.append(f"{name}: {timing['wall_seconds']:.3f} s exceeds {limit:.3f} s "
+                            f"(recorded {budget['wall_seconds']:.3f} s)")
+    return failures, warnings
 
 
 def main():
@@ -362,12 +443,23 @@ def main():
     parser.add_argument("-j", "--jobs", type=int, default=min(os.cpu_count() or 1, 8),
                         help="number of parallel audits (default: up to 8 available CPUs)")
     parser.add_argument("--check", action="store_true", help="replay every receipt and compare the generated index")
+    parser.add_argument("--warm", action="store_true",
+                        help="with --check, reuse the Plumb audit cache and skip the latency budgets")
+    parser.add_argument("--latency-out", type=Path, help="also write the measured latencies to this file")
+    parser.add_argument("--rebudget", action="store_true",
+                        help="when regenerating, replace the committed latency budgets with this run")
     parser.add_argument("--class", dest="class_exe", type=Path, help="include the pinned CLASS point replay")
     parser.add_argument("--class-ede", type=Path, help="include the pinned CLASS_EDE point replay")
     parser.add_argument("--backend-only", action="store_true", help="run just the two external point comparisons")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be at least 1")
+    if args.warm and not args.check:
+        parser.error("--warm requires --check")
+    if args.warm and args.latency_out:
+        parser.error("--latency-out cannot be combined with --warm")
+    if args.rebudget and args.check:
+        parser.error("--rebudget cannot be combined with --check")
     if bool(args.class_exe) != bool(args.class_ede) or (args.backend_only and not args.class_exe):
         parser.error("the external point replay needs both --class and --class-ede")
     command = shutil.which(args.plumb)
@@ -375,14 +467,46 @@ def main():
         parser.error(f"Plumb executable not found: {args.plumb}")
     binary = str(Path(command).resolve())
     analyses = [p for p in (ROOT / "analyses").glob("*") if p.is_dir()]
+    recorded = None
+    if not (args.warm or args.rebudget or args.backend_only):
+        recorded = recorded_latency(ROOT / "triage_report.json")
+        expected = {f"{folder.name}/{case.name}" for folder in [ROOT / "baseline", *analyses]
+                    for case in audit_cases(folder)}
+        if expected != set(recorded["cases"]):
+            parser.error(f"recorded latencies cover other cases: {sorted(expected ^ set(recorded['cases']))}; "
+                         "regenerate with --rebudget")
     with tempfile.TemporaryDirectory() as workspace:
         tmp = Path(workspace)
         if args.class_exe:
             boltzmann_points(binary, args.class_exe, args.class_ede, tmp, args.check)
         if args.backend_only:
             return
-        report = audit_campaign(binary, analyses, tmp, args.check, args.jobs)
+        # Latencies are cold: one empty audit cache per campaign run.
+        env = None if args.warm else {**os.environ, "PLUMB_CACHE_DIR": str(tmp / "plumb-cache")}
+        report = audit_campaign(binary, analyses, tmp, args.check, args.jobs, env)
+    failures = []
+    if not args.warm:
+        report_latency(report["latency"])
+        if args.latency_out:
+            args.latency_out.write_text(json.dumps(report["latency"], indent=2) + "\n")
+    if recorded is not None:
+        failures, warnings = latency_failures(report["latency"], recorded)
+        if not args.check:
+            # Only a replay judges latency; regeneration keeps the committed budgets.
+            warnings, failures = warnings + failures, []
+            report["latency"] = recorded
+        for warning in warnings:
+            print(f"latency warning: {warning}", flush=True)
     write_index(report, args.check)
+    if failures:
+        raise ValueError("latency regression:\n" + "\n".join(failures))
+
+
+def report_latency(latency):
+    medians = ", ".join(f"{kind} {value:.3f} s" for kind, value in latency["median_wall_seconds"].items())
+    slowest = sorted(latency["cases"].items(), key=lambda item: -item[1]["wall_seconds"])[:5]
+    print(f"median wall: {medians}; slowest: "
+          + ", ".join(f"{name} {timing['wall_seconds']:.3f} s" for name, timing in slowest), flush=True)
 
 
 def write_index(report, check):
@@ -417,7 +541,15 @@ def write_index(report, check):
     for name, content in [("triage_report.json", json.dumps(report, indent=2) + "\n"), ("triage_report.md", "\n".join(md))]:
         path = ROOT / name
         if check:
-            if path.read_text() != content:
+            stored = path.read_text()
+            if name.endswith(".json"):
+                # Measured latencies vary between runs; latency_failures judges them.
+                committed = read_json(path)
+                stale = (stored != json.dumps(committed, indent=2) + "\n"
+                         or {**committed, "latency": None} != {**report, "latency": None})
+            else:
+                stale = stored != content
+            if stale:
                 raise ValueError(f"stale index: {path}")
         else:
             path.write_text(content)

@@ -1,0 +1,64 @@
+name: Campaign
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  PLUMB_REV: d982f6ac723caac600760af05c3f4b4e2c7ea26f
+
+jobs:
+  campaign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the documented Plumb pin
+        run: grep -q "Plumb commit \*\*$PLUMB_REV\*\*" README.md
+
+      - name: Fetch pinned Plumb
+        run: |
+          git init -q ../plumb
+          git -C ../plumb fetch -q --depth 1 https://github.com/plumblang/plumb "$PLUMB_REV"
+          git -C ../plumb checkout -q FETCH_HEAD
+
+      - name: Cache pinned Plumb build
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/plumb-bin
+          key: plumb-${{ runner.os }}-${{ env.PLUMB_REV }}
+
+      - name: Build pinned Plumb
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: ../plumb
+        run: |
+          rustup toolchain install
+          cargo build --release --locked --bin plumb
+          mkdir -p ~/plumb-bin
+          cp target/release/plumb ~/plumb-bin/
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lock and validate
+        run: |
+          echo "$HOME/plumb-bin" >> "$GITHUB_PATH"
+          ~/plumb-bin/plumb lock --check .
+          ~/plumb-bin/plumb validate .
+
+      - name: Script tests and native certificates
+        run: PLUMB_BIN="$HOME/plumb-bin/plumb" python -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: Replay campaign and check latency budgets
+        run: python scripts/triage.py --check --plumb ~/plumb-bin/plumb -j 4 --latency-out latency.json
+
+      - name: Upload measured latency
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: latency
+          path: latency.json
+          if-no-files-found: ignore
