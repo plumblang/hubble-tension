@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate or replay the three pointwise deuterium comparison receipts."""
+"""Generate or replay the three pointwise deuterium comparison receipts and check the PRIMAT spline bound."""
 import argparse
 import shutil
 import subprocess
@@ -23,6 +23,12 @@ def main():
         parser.error(f"Plumb executable not found: {args.plumb}")
     binary = str(Path(binary).resolve())
     with tempfile.TemporaryDirectory() as workspace:
+        source = (HERE / "primat_interpolation.plumb").relative_to(ROOT)
+        out = Path(workspace) / "primat_interpolation"
+        subprocess.run([binary, "check", source, "--out", out], cwd=ROOT, check=True)
+        expectations = read_json(out / "receipt.json")["body"]["expectations"]
+        if not expectations or not all(expectations.values()):
+            raise ValueError("PRIMAT spline expectation failed")
         for idea in ("early_dark_energy", "varying_electron_mass", "extra_radiation"):
             source = (HERE / f"{idea}.plumb").relative_to(ROOT)
             out = Path(workspace) / idea

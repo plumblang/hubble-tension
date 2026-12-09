@@ -1,0 +1,228 @@
+-- Continuous bound on research.bbn_rates.primat's linear and bilinear cells
+-- against a named reference: the real-arithmetic, tensor-product, not-a-knot
+-- cubic spline through the printed D/H and sig(D/H) of the same September 2024
+-- PRIMAT table (primat_tools f51331aad86fa62ccc912d331d9a44dde149db35, SHA-256
+-- 6e308488cebdc9850b597d969555aa3406ecbb835a06fcb9c00dac83325234a4), solved
+-- along Ombh2 and then DeltaN. CAMB's RectBivariateSpline uses this convention
+-- on that table. D/H and its width are unscaled number ratios.
+-- Certified here: corner equality with the released entries, C2 continuity at
+-- the shared 0.0228 knot, pure second-derivative bounds and the four fixed-point
+-- sign-of-budget checks. Premised: the coefficients' provenance
+-- (prepare_spline.py), the cited interpolation remainder and, left open, that
+-- the PRIMAT network itself follows the spline between nodes.
+import std.cosmology.bbn.deuterium (bbn.dh_residual)
+import std.cosmology.bbn.primordial (bbn.deuterium_ratio, cooke_2018_dh, calibration.primordial_deuterium_fit)
+import research.bbn_rates.primat (standard_dh, standard_sigma, deficit_dh, deficit_sigma, regime.primat_bbn_history, stat.primat_rate_mc)
+import research.bbn_rates.early_dark_energy (omega_jhaveri, omega_poulin)
+import research.bbn_rates.varying_electron_mass (omega_post_bbn_mass)
+import research.bbn_rates.extra_radiation (omega_signed_radiation, neff_act)
+
+assumption numeric.primat_spline_coefficients: NumericalApproximation "The generated pieces below are the tensor-product not-a-knot cubic spline through the printed D/H and sig(D/H) of the pinned table, solved exactly with the release's unequal spacings. prepare_spline.py checks every nodal, C2 and not-a-knot identity against the exact rational table and requires this block verbatim."
+assumption regime.primat_spline_reference: RegimeApproximation "Between tabulated nodes, the release-matched PRIMAT network's central D/H and Monte Carlo width follow the real-arithmetic tensor-product not-a-knot cubic spline through the printed table. Nothing bounds the network or MC-width error relative to this reference."
+assumption math.linear_interpolation_remainder: MathematicalPremise "NIST DLMF §3.3(i), https://dlmf.nist.gov/3.3.i, Lagrange remainder with two nodes: for f in C^2 on [x0, x0 + h], |f - L f| <= h^2 max|f''| / 8, where L interpolates linearly between the endpoints. The bilinear interpolant on a rectangle composes two such operators, each a supremum-norm contraction, so |f - L_b L_N f| <= h_b^2 M_b / 8 + h_N^2 M_N / 8 for pure second-derivative bounds M_b and M_N."
+
+def cubic(t, a0, a1, a2, a3) = a0 + t * (a1 + t * (a2 + t * a3))
+def slope(p: Function[Dimensionless, Dimensionless], t) = deriv(t, p(t))
+def bend(p: Function[Dimensionless, Dimensionless], t) = deriv(t, deriv(t, p(t)))
+
+-- Normalized coordinates: b = 0.0226 + omega_step * t on the low segment and
+-- 0.0228 + omega_step * t on the high one; on the deficit cell
+-- b = 0.0222 + omega_step * t and DeltaN = -0.25 + radiation_step * u.
+-- BEGIN prepare_spline.py output
+def standard_dh_low(t) = cubic(t, 601409 / 25000000000, -8035712204961885250502064040880649 / 22956224829385778203653826137500000000000, 21783584705828289662376356549403 / 5739056207346444550913456534375000000000, -466615014714521145362419235919 / 11478112414692889101826913068750000000000)
+def standard_dh_high(t) = cubic(t, 2371007 / 100000000000, -7864243217403546060075227703900939 / 22956224829385778203653826137500000000000, 42167324367513015888665455391049 / 11478112414692889101826913068750000000000, -874275003495636048531037925409 / 22956224829385778203653826137500000000000)
+def standard_sigma_low(t) = cubic(t, 2707579 / 10000000000000, -1551547677394793907785830639471051 / 688686744881573346109614784125000000000000, 1543005197390089547126386734509 / 57390562073464445509134565343750000000000, -18840174970293980122780466695639 / 1377373489763146692219229568250000000000000)
+def standard_sigma_high(t) = cubic(t, 1342591 / 5000000000000, -3085551630225745457677936115772587 / 1377373489763146692219229568250000000000000, -6496133391173263745769372819567 / 459124496587715564073076522750000000000000, 29502765107134999858926531285863 / 1377373489763146692219229568250000000000000)
+def deficit_dh_piece(t, u) =
+    cubic(
+        t,
+        cubic(u, 478693 / 20000000000, 1250446292548825087 / 1491566994820800000000000, -29588414191687 / 27621611015200000000000, 40526580981851 / 1491566994820800000000000),
+        cubic(u, -73257229037399000266374503925807971 / 206606023464472003832884435237500000000000, -9145374413521284991114330995246779504641060543 / 821777934748741857636828096433645588047840000000000000, -1308074715141717455247557556733322981882549 / 76090549513772394225632231151263480374800000000000000, 51863082733641220393030305905654190112209449 / 4108889673743709288184140482168227940239200000000000000),
+        cubic(u, 44430140543560730956379937846399 / 11478112414692889101826913068750000000000, 18507665538331336306030179106147647629141 / 133492192129425253027424966932041193640000000000000, 12843228001729946299686560416940344288861 / 333730480323563132568562417330102984100000000000000, -5349506863007170482188458237236786845043 / 667460960647126265137124834660205968200000000000000),
+        cubic(u, -3378041844714075109564081923211 / 206606023464472003832884435237500000000000, -2601430564403309727439262245922272838989403 / 821777934748741857636828096433645588047840000000000000, -1923146137003131683333533180013441261029009 / 76090549513772394225632231151263480374800000000000000, 10944345088791571302498286481190450085124509 / 4108889673743709288184140482168227940239200000000000000)
+    )
+def deficit_sigma_piece(t, u) =
+    cubic(
+        t,
+        cubic(u, 2698447 / 10000000000000, 110962427800880551 / 19887559930944000000000000, -87143971165101 / 5524322203040000000000000, 117863775120391 / 99437799654720000000000000),
+        cubic(u, -1059102126986718461898858838091769 / 459124496587715564073076522750000000000000, -2040742697176940708390362183670248662976054979 / 82177793474874185763682809643364558804784000000000000000, -13365294168598707565995202237078394745122323 / 913086594165268730707586773815161764497600000000000000, -1145643598457669416218110778917922505642340623 / 82177793474874185763682809643364558804784000000000000000),
+        cubic(u, 16509294768378745797577087512821 / 918248993175431128146153045500000000000000, -124059830299622995033594433507730616043954993 / 1521810990275447884512644623025269607496000000000000000, -24105290162017816943235422769058192212129 / 2029081320367263846016859497367026143328000000000000, 67593993113280116044795069138365871135868879 / 1521810990275447884512644623025269607496000000000000000),
+        cubic(u, 5240682886231369329658570489667 / 918248993175431128146153045500000000000000, 1823438031317791118010330223990427746438642301 / 82177793474874185763682809643364558804784000000000000000, 21366397261073877071807519268595152830552953 / 913086594165268730707586773815161764497600000000000000, -1840212797591744709812444019900684853220021543 / 82177793474874185763682809643364558804784000000000000000)
+    )
+-- END prepare_spline.py output
+
+
+def omega_step = 0.0002
+def radiation_step = 0.25
+
+def standard_spline_dh(b) when 0.0226 <= b and b <= 0.0230 =
+    if b <= 0.0228 then standard_dh_low((b - 0.0226) / omega_step) else standard_dh_high((b - 0.0228) / omega_step)
+def standard_spline_sigma(b) when 0.0226 <= b and b <= 0.0230 =
+    if b <= 0.0228 then standard_sigma_low((b - 0.0226) / omega_step) else standard_sigma_high((b - 0.0228) / omega_step)
+def deficit_spline_dh(b, dn) when 0.0222 <= b and b <= 0.0224 and -0.25 <= dn and dn <= 0 =
+    deficit_dh_piece((b - 0.0222) / omega_step, (dn + 0.25) / radiation_step)
+def deficit_spline_sigma(b, dn) when 0.0222 <= b and b <= 0.0224 and -0.25 <= dn and dn <= 0 =
+    deficit_sigma_piece((b - 0.0222) / omega_step, (dn + 0.25) / radiation_step)
+
+claim standard_corners_match_release: standard_dh_low(0) == standard_dh(0.0226)
+    and standard_dh_low(1) == standard_dh(0.0228)
+    and standard_dh_high(0) == standard_dh(0.0228)
+    and standard_dh_high(1) == standard_dh(0.0230)
+    and standard_sigma_low(0) == standard_sigma(0.0226)
+    and standard_sigma_low(1) == standard_sigma(0.0228)
+    and standard_sigma_high(0) == standard_sigma(0.0228)
+    and standard_sigma_high(1) == standard_sigma(0.0230)
+  expect conditional_result
+  by exact_rational
+
+claim deficit_corners_match_release: deficit_dh_piece(0, 0) == deficit_dh(0.0222, -0.25)
+    and deficit_dh_piece(1, 0) == deficit_dh(0.0224, -0.25)
+    and deficit_dh_piece(0, 1) == deficit_dh(0.0222, 0)
+    and deficit_dh_piece(1, 1) == deficit_dh(0.0224, 0)
+    and deficit_sigma_piece(0, 0) == deficit_sigma(0.0222, -0.25)
+    and deficit_sigma_piece(1, 0) == deficit_sigma(0.0224, -0.25)
+    and deficit_sigma_piece(0, 1) == deficit_sigma(0.0222, 0)
+    and deficit_sigma_piece(1, 1) == deficit_sigma(0.0224, 0)
+  expect conditional_result
+  by exact_rational
+
+-- Both segments have width omega_step, so C1 and C2 continuity at the shared
+-- knot compare normalized derivatives directly.
+claim shared_knot_is_c2: slope(standard_dh_low, 1) == slope(standard_dh_high, 0)
+    and bend(standard_dh_low, 1) == bend(standard_dh_high, 0)
+    and slope(standard_sigma_low, 1) == slope(standard_sigma_high, 0)
+    and bend(standard_sigma_low, 1) == bend(standard_sigma_high, 0)
+  expect conditional_result
+  by exact_rational
+
+-- Pure second-derivative bounds per unit Ombh2 squared and per unit DeltaN squared.
+def standard_dh_curvature = 0.189784
+def standard_sigma_curvature = 0.002506
+def deficit_dh_curvature_b = 0.201999
+def deficit_dh_curvature_n = 3.4462e-8
+def deficit_sigma_curvature_b = 0.002786
+def deficit_sigma_curvature_n = 9.9325e-10
+
+assumption math.primat_standard_curvature: MathematicalPremise "The DeltaN = 0 spline pieces on [0.0226, 0.0228] and [0.0228, 0.0230] have pure second derivatives in Ombh2 bounded by standard_dh_curvature and standard_sigma_curvature."
+  states forall t in [0, 1],
+      abs(deriv(t, deriv(t, standard_dh_low(t)))) <= standard_dh_curvature * omega_step^2
+          and abs(deriv(t, deriv(t, standard_dh_high(t)))) <= standard_dh_curvature * omega_step^2
+          and abs(deriv(t, deriv(t, standard_sigma_low(t)))) <= standard_sigma_curvature * omega_step^2
+          and abs(deriv(t, deriv(t, standard_sigma_high(t)))) <= standard_sigma_curvature * omega_step^2
+
+claim standard_curvature_bounds discharges math.primat_standard_curvature
+  expect conditional_result
+  by interval_enclosure
+
+assumption math.primat_deficit_curvature: MathematicalPremise "The spline piece on [0.0222, 0.0224] x [-0.25, 0] has pure second derivatives bounded by the deficit curvature constants in Ombh2 and DeltaN."
+  states forall t in [0, 1],
+      forall u in [0, 1],
+          abs(deriv(t, deriv(t, deficit_dh_piece(t, u)))) <= deficit_dh_curvature_b * omega_step^2
+              and abs(deriv(u, deriv(u, deficit_dh_piece(t, u)))) <= deficit_dh_curvature_n * radiation_step^2
+              and abs(deriv(t, deriv(t, deficit_sigma_piece(t, u)))) <= deficit_sigma_curvature_b * omega_step^2
+              and abs(deriv(u, deriv(u, deficit_sigma_piece(t, u)))) <= deficit_sigma_curvature_n * radiation_step^2
+
+claim deficit_curvature_bounds discharges math.primat_deficit_curvature
+  expect conditional_result
+  by interval_enclosure
+
+-- Largest difference between the spline and the released interpolant on each closed cell.
+def standard_dh_allowance = 1.0e-9
+def standard_sigma_allowance = 1.3e-11
+def deficit_dh_allowance = 1.3e-9
+def deficit_sigma_allowance = 2.2e-11
+
+claim standard_cells_within_allowance: omega_step^2 * standard_dh_curvature / 8 <= standard_dh_allowance
+    and omega_step^2 * standard_sigma_curvature / 8 <= standard_sigma_allowance
+  assuming numeric.primat_spline_coefficients, math.primat_standard_curvature, math.linear_interpolation_remainder
+  expect conditional_result
+  by exact_rational
+
+claim deficit_cell_within_allowance: omega_step^2 * deficit_dh_curvature_b / 8 + radiation_step^2 * deficit_dh_curvature_n / 8 <= deficit_dh_allowance
+    and omega_step^2 * deficit_sigma_curvature_b / 8 + radiation_step^2 * deficit_sigma_curvature_n / 8 <= deficit_sigma_allowance
+  assuming numeric.primat_spline_coefficients, math.primat_deficit_curvature, math.linear_interpolation_remainder
+  expect conditional_result
+  by exact_rational
+
+-- Cooke et al. (2018) Eq. (10), cooke_2018_dh in std.cosmology.bbn.primordial.
+def cooke_dh = 2.527e-5
+def cooke_sigma = 3e-7
+
+-- The central-abundance allowance shifts the residual. The width allowance
+-- stays in the denominator, outside the Gaussian variance of the shift.
+def shifted_chi2(dh, sigma, shift, widen) = (cooke_dh - dh - shift)^2 / (cooke_sigma^2 + (sigma + widen)^2)
+
+claim jhaveri_exceeds_budget_on_spline: forall shift in [-standard_dh_allowance, standard_dh_allowance],
+    forall widen in [-standard_sigma_allowance, standard_sigma_allowance],
+        shifted_chi2(standard_dh(omega_jhaveri), standard_sigma(omega_jhaveri), shift, widen) > 9
+  assuming regime.primat_spline_reference, numeric.primat_spline_coefficients, math.primat_standard_curvature, math.linear_interpolation_remainder
+  expect conditional_result
+  by interval_enclosure
+
+claim poulin_exceeds_budget_on_spline: forall shift in [-standard_dh_allowance, standard_dh_allowance],
+    forall widen in [-standard_sigma_allowance, standard_sigma_allowance],
+        shifted_chi2(standard_dh(omega_poulin), standard_sigma(omega_poulin), shift, widen) > 9
+  assuming regime.primat_spline_reference, numeric.primat_spline_coefficients, math.primat_standard_curvature, math.linear_interpolation_remainder
+  expect conditional_result
+  by interval_enclosure
+
+claim post_bbn_mass_exceeds_budget_on_spline: forall shift in [-standard_dh_allowance, standard_dh_allowance],
+    forall widen in [-standard_sigma_allowance, standard_sigma_allowance],
+        shifted_chi2(standard_dh(omega_post_bbn_mass), standard_sigma(omega_post_bbn_mass), shift, widen) > 9
+  assuming regime.primat_spline_reference, numeric.primat_spline_coefficients, math.primat_standard_curvature, math.linear_interpolation_remainder
+  expect conditional_result
+  by interval_enclosure
+
+claim signed_radiation_exceeds_budget_on_spline: forall shift in [-deficit_dh_allowance, deficit_dh_allowance],
+    forall widen in [-deficit_sigma_allowance, deficit_sigma_allowance],
+        shifted_chi2(deficit_dh(omega_signed_radiation, neff_act - 3.044), deficit_sigma(omega_signed_radiation, neff_act - 3.044), shift, widen) > 9
+  assuming regime.primat_spline_reference, numeric.primat_spline_coefficients, math.primat_deficit_curvature, math.linear_interpolation_remainder
+  expect conditional_result
+  by interval_enclosure
+
+-- At the (0.0224, 0) node of the deficit cell the spline reproduces the
+-- released entry, and the Cooke test clears 9 as in extra_radiation.plumb.
+prediction primat_spline_node_dh: bbn.deuterium_ratio = deficit_spline_dh(0.0224, 0) +- deficit_spline_sigma(0.0224, 0) {
+  derived from benchmark.primat_september_2024_grid, benchmark.luna_mossa_2020_deuterium_burning
+  conditioned on primat_spline_at_fixed_cosmology requires regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_spline_reference
+}
+
+compare primat_spline_node: cooke_2018_dh ~ primat_spline_node_dh
+  assuming calibration.primordial_deuterium_fit, regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_spline_reference
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+claim spline_node_is_release: deficit_spline_dh(0.0224, 0) == 2.441024e-5 and deficit_spline_sigma(0.0224, 0) == 2.730473e-7
+  expect conditional_result
+  by exact_rational
+
+-- At the midpoint of the first segment the spline sits about 9.34e-10 below
+-- the linear interpolant, so a 1e-10 allowance is false.
+claim midpoint_within_too_tight_allowance: abs(standard_spline_dh(0.0227) - standard_dh(0.0227)) <= 1e-10
+  expect conflict exact_witness
+  by exact_rational
+
+claim beyond_standard_segments: standard_spline_dh(0.0231) > 0
+  expect blocked domain_violation
+  by exact_rational
+
+claim beyond_deficit_cell: deficit_spline_dh(0.0223, 0.25) > 0
+  expect blocked domain_violation
+  by exact_rational
+
+inference cooke_minus_spline_node: bbn.dh_residual {
+  value cooke_2018_dh - primat_spline_node_dh
+}
+
+-- An electron mass that differs during BBN changes the weak rates and
+-- expansion history the table assumes, so the spline cannot transfer.
+theory bbn_active_electron_mass {
+  predict bbn.dh_residual = 0
+}
+
+compare spline_bbn_active_electron_mass: cooke_minus_spline_node ~ bbn_active_electron_mass
+  assuming calibration.primordial_deuterium_fit, stat.primat_rate_mc, regime.primat_spline_reference
+  accept chi2 <= 9
+  expect blocked incompatible_conditioning from regime.primat_bbn_history
+  by gaussian_ldlt
