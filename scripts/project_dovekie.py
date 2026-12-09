@@ -5,8 +5,9 @@ Inputs (SHA-256 pinned):
 - STAT+SYS.npz        (upper-triangular float32 precision matrix, 1820 x 1820)
 - STATONLY.npz        (upper-triangular float32 statistical precision matrix, 1820 x 1820)
 
-Native replay stages (Wy, WX, W) from the released precision W for the
-covariance GLS. Direct `noise gaussian(precision = ...)` support remains open.
+Native replay (--plumb) stages the unweighted response y, the 0/1 bin design X
+and the released precision W, and fits them directly with
+`noise gaussian(precision = ...)`.
 
 Method:
 - Preserves exact survey membership: 6 legacy bins (IDSURVEY != 10, 197 SNe across
