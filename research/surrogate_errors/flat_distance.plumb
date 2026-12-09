@@ -1,4 +1,5 @@
 import std.cosmology.lcdm
+import std.math.quadrature
 
 -- The rho=3 ellipse of [1,3.33] contains the shorter-panel ellipses,
 -- by homothety about 1 and convexity. The roots of 1+m*(u^3-1)
@@ -27,40 +28,12 @@ claim ellipse_inverse_expansion_bound: min(min(denominator_lower(0.2, 0.25), den
   expect conditional_result
   by interval_enclosure
 
--- e_k(x) = T_(2k)(x). The odd moments cancel by symmetry, and the
--- rounded rule's total weight is one. Past mode 20, |L(T_k)| <= 2.
-def e0(x) = 1
-def e1(x) = 2 * x^2 - 1
-def e2(x) = 2 * e1(x)^2 - 1
-def e3(x) = 2 * e1(x) * e2(x) - e1(x)
-def e4(x) = 2 * e2(x)^2 - 1
-def e5(x) = 2 * e2(x) * e3(x) - e1(x)
-def e6(x) = 2 * e3(x)^2 - 1
-def e7(x) = 2 * e3(x) * e4(x) - e1(x)
-def e8(x) = 2 * e4(x)^2 - 1
-def e9(x) = 2 * e4(x) * e5(x) - e1(x)
-def e10(x) = 2 * e5(x)^2 - 1
+-- With |1/E| <= 5 on the rho = 3 ellipse, sum the exact even Chebyshev moment
+-- defects of gauss_legendre_8 through degree 20. Odd moments cancel by
+-- symmetry, and past degree 20 |L(T_k)| <= 2.
+def flat_weighted_defects = sum(j in range(0, 11), gauss_legendre_8_moment_defect(2 * j) / 3^(2 * j))
 
-def rule_moment(a, b, c0, d) = 2 * (0.050614268145 * a + 0.111190517227 * b + 0.156853322939 * c0 + 0.181341891689 * d)
-def node1 = 1 - 2 * 0.019855071751
-def node2 = 1 - 2 * 0.101666761293
-def node3 = 1 - 2 * 0.237233795042
-def node4 = 1 - 2 * 0.408282678752
-
-def moment_error(k, a, b, c0, d) = abs(1 / (1 - (2*k)^2) - rule_moment(a, b, c0, d)) / 3^(2*k)
-
-def defect0 = moment_error(0, e0(node1), e0(node2), e0(node3), e0(node4))
-def defect1 = moment_error(1, e1(node1), e1(node2), e1(node3), e1(node4))
-def defect2 = moment_error(2, e2(node1), e2(node2), e2(node3), e2(node4))
-def defect3 = moment_error(3, e3(node1), e3(node2), e3(node3), e3(node4))
-def defect4 = moment_error(4, e4(node1), e4(node2), e4(node3), e4(node4))
-def defect5 = moment_error(5, e5(node1), e5(node2), e5(node3), e5(node4))
-def defect6 = moment_error(6, e6(node1), e6(node2), e6(node3), e6(node4))
-def defect7 = moment_error(7, e7(node1), e7(node2), e7(node3), e7(node4))
-def defect8 = moment_error(8, e8(node1), e8(node2), e8(node3), e8(node4))
-def defect9 = moment_error(9, e9(node1), e9(node2), e9(node3), e9(node4))
-def defect10 = moment_error(10, e10(node1), e10(node2), e10(node3), e10(node4))
-
-claim rounded_gl8_error_per_redshift: 10 * (defect0 + defect1 + defect2 + defect3 + defect4 + defect5 + defect6 + defect7 + defect8 + defect9 + defect10 + 2 * (1/3)^22 / (1 - 1/9)) < 2e-7
+claim gl8_error_per_redshift: bernstein_symmetric_mean_error(3, 5, flat_weighted_defects, 22) < 2e-7
+  assuming math.gauss_legendre_8_measure, math.bernstein_chebyshev_moments
   expect conditional_result
   by exact_rational

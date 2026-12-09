@@ -4,7 +4,7 @@
 # Plumb certifies the historical CPL late-distance, age and early-distance
 # rules natively (examples/cosmology/cpl_gl8_*.plumb in the Plumb source).
 # The Arb checks below cross-check native modules in research/surrogate_errors/.
-"""Uniform and fixed-cosmology bounds for the flagship's rounded GL8 rules."""
+"""Uniform and fixed-cosmology bounds for the flagship's GL8 rules."""
 
 import argparse
 import json
@@ -20,13 +20,20 @@ from flint import arb as A
 ROOT = Path(__file__).resolve().parents[1]
 # Plumb module, claim, quantity and limit of each native historical CPL certificate.
 NATIVE = [
-    ("cpl_gl8_bernstein", "rounded_cpl_gl8_error_per_redshift", "CPL |delta chi| / z", ".00042"),
+    ("cpl_gl8_bernstein", "cpl_gl8_error_per_redshift", "CPL |delta chi| / z", ".00042"),
     ("cpl_gl8_age", "historical_cpl_gl8_age_error", "CPL age [Gyr]", ".42"),
     ("cpl_gl8_early_distance", "historical_cpl_gl8_early_distance_error", "CPL early distance [Mpc]", "34"),
 ]
 
-NODES = list(map(A, (".019855071751", ".101666761293", ".237233795042", ".408282678752")))
-WEIGHTS = list(map(A, (".050614268145", ".111190517227", ".156853322939", ".181341891689")))
+# std.math.quadrature.gauss_legendre_8 (positive nodes on [-1, 1]) mapped to [0, 1].
+GL8 = [
+    (".960289856497536231683560868569", ".10122853629037625915253135431"),
+    (".796666477413626739591553936476", ".222381034453374470544355994426"),
+    (".525532409916328985817739049189", ".313706645877887287337962201987"),
+    (".18343464249564980493947614236", ".362683783378361982965150449277"),
+]
+NODES = [(1 - A(x)) / 2 for x, _ in GL8]
+WEIGHTS = [A(w) / 2 for _, w in GL8]
 RULE = list(zip(NODES, WEIGHTS)) + [(1 - t, w) for t, w in zip(NODES, WEIGHTS)]
 GYR = A("31557600000000000")
 HUBBLE_MPC = A("2997.92458")
@@ -78,8 +85,8 @@ def moment(k):
     return A(0) if k % 2 else A(1) / (1 - k * k)
 
 
-def rounded_error(rho, bound):
-    # Chebyshev moments of the rounded rule, including its low-degree defects.
+def quadrature_error(rho, bound):
+    # Chebyshev moments of the rule, including its low-degree defects.
     total = A(0)
     for k in range(96):
         quadrature = sum(w * (2 * t - 1).chebyshev_t(k) for t, w in RULE)
@@ -191,7 +198,7 @@ def main():
     left, right, rho, bound = map(A, ("1", "3.33", "3", "5"))
     certify_flat_ellipse(left, right, rho, bound)
     limits = [
-        ("flat |delta chi| / z", rounded_error(rho, bound), "2e-7"),
+        ("flat |delta chi| / z", quadrature_error(rho, bound), "2e-7"),
         ("flat age [Gyr]", flat_age_error(), ".000043"),
         ("CPL early angle", cpl_angle_error(A(34) / HUBBLE_MPC), ".00014"),
     ]

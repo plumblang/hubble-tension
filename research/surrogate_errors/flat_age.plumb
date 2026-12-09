@@ -1,4 +1,5 @@
 import std.cosmology.lcdm
+import std.math.quadrature
 
 -- The primitive and its matter derivatives are dimensionless (H0 times age).
 def primitive(m) = let s = sqrt(1 - m) in 2 * ln((1 + s) / sqrt(m)) / (3 * s)
@@ -7,8 +8,7 @@ def primitive_d2(m) = (3 * primitive_d1(m) + 2 / (3 * m^2)) / (2 * (1 - m))
 def primitive_d3(m) = (5 * primitive_d2(m) - 4 / (3 * m^3)) / (2 * (1 - m))
 
 def kernel_derivative(x, m, n) = let r = m + (1 - m) * x^6 in x^2 * (1 - x^6)^n / (r^n * sqrt(r))
-def derivative_pair(x, m, n) = kernel_derivative(x, m, n) + kernel_derivative(1 - x, m, n)
-def rule_derivative(m, n, factor) = factor * (0.050614268145 * derivative_pair(0.019855071751, m, n) + 0.111190517227 * derivative_pair(0.101666761293, m, n) + 0.156853322939 * derivative_pair(0.237233795042, m, n) + 0.181341891689 * derivative_pair(0.408282678752, m, n))
+def rule_derivative(m, n, factor) = factor * sum(r in gauss_legendre_8, r["weight"] * kernel_derivative((1 + r["node"]) / 2, m, n)) / 2
 
 -- The third derivatives of the rule and integral both increase with m:
 -- every term has the form -A/(m + (1-m)*x^6)^(7/2) with A >= 0.
