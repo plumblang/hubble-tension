@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-93fc3dd7efea781bac6cd640bfca33a3f5751cf8e9b6018405d9bc0a23d91e0a`
+- Attempt: `attempt-a76cebdd86671c9d03b4d3f18d53e2216c3f84cffea592236ea28dc17a16d72b`
 - Target: `analyses/extra_radiation/candidate.plumb`
-- IR SHA-256: `7c48c0b732d7965fd5170fd4e8ac1f8347f99ea96b9bc91efdf2bf4d9c5fb40a`
-- Inputs SHA-256: `97d5a3fdde66194e0f3f1610fcf8f8402a905a3a9a1986c3ba28bd36e6f73312`
-- Body SHA-256: `0ab3072ba4638b40ccec54a9a932859b0acc1f05bc3fb4d8e986e49276be1598`
+- IR SHA-256: `5b829dc27bee37e64cb0b0c46e218f117eb4e5d08c9361f2d8dba76d4e375478`
+- Inputs SHA-256: `cd38268a2e0988cc6f7c5a01cf0bd144aeefd9cd5b4507d985a293ff2ce19241`
+- Body SHA-256: `c20ddf407d1ffe2641b7dee72e3f35a23d7090ddc68c06f09d985d5efec1cb32`
 
 ## Audit Summary
 
@@ -20,15 +20,15 @@
 
 7 open: broken_premise=3  unproved_assumption=4
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.expansion.h0dn::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
-| `broken_premise` | `std.cosmology.expansion.h0dn::early_cmb / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
-| `broken_premise` | `std.cosmology.expansion.h0dn::h0dn_local / h0dn_v00_h0_mb` | `regime.h0dn_flow_cosmography` | supply a reviewed bridge granting `regime.h0dn_flow_cosmography` for `h0dn_v00_h0_mb` |
-| `unproved_assumption` | `regime.cand.endpoint_proxy` |  | `regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template. |
-| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
-| `unproved_assumption` | `regime.h0dn_flow_cosmography` |  | `regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.expansion.h0dn::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion.h0dn::early_cmb / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
+| `broken_premise` | `std.cosmology.expansion.h0dn::h0dn_local / h0dn_v00_h0_mb` | `regime.h0dn_flow_cosmography` | grant `regime.h0dn_flow_cosmography` through a reviewed prediction or rule for `h0dn_v00_h0_mb` |
+| `unproved_assumption` | `regime.cand.endpoint_proxy` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -37,7 +37,17 @@
 | total_obligations | 3 |
 | `blocked` | 3 |
 
-- Assumptions: 0 discharged, 3 postulates, 12 calibration floor, 4 burn-down targets, 13 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 3 |
+| `empirical_floor` | 12 |
+| `open_premises` | 4 |
+| `tested_domain` | 13 |
+
+Open premises: `regime.cand.endpoint_proxy`, `regime.early_cmb_compression`, `regime.h0dn_flow_cosmography`, `regime.template_near_fiducial`
 
 ## Findings
 

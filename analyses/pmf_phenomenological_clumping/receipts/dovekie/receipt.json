@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
+      "489ecbcd647d2d9fc926c9596cd9180dfbf26fd604aa41064105fba58e4f12b3"
     ],
-    "attempt_id": "attempt-8f6682ab670b6e65791f9b96dd7ee0dd072700eaf4b96f869774fdf1f4090152",
-    "timestamp_utc": "unix:1796631833",
+    "attempt_id": "attempt-e4d481d2cab74a262844a57df02f97c4802765a4e36496baa2c5e4a1c104a9bb",
+    "timestamp_utc": "unix:1796776056",
     "plumb_version": "0.2.0",
     "target": "analyses/pmf_phenomenological_clumping/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "166f4b55613b0a85fcc12c2591abaa1c468f8fb03e6f6a217000dec5e0480e76",
-    "ir_sha256": "cd6b5d2808d93a14fcdb4b1eaace074ed1447f9e36fd6cd622b5b05941160112",
-    "body_sha256": "7492c75535f10a10fcba89191dcf14e1e697bf0f054f8e289368df7ffe83541d",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "69e224e144290c5333e72c87a50748eaeb1f46532364cf58dfc90d50a5a62adf",
+    "ir_sha256": "a403407122ad559541a03261f8cb759e5d7f6fb373e05fe84a00f90a10f103c3",
+    "body_sha256": "626fab4f2a7d57f1e929299435235fc79a0a381a2ed38e426f0b01e2316568be",
     "execution": {
       "state": "completed"
     }
@@ -44,15 +44,18 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 11,
-      "burn_down_targets": [
-        "regime.gl8_quadrature",
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 11,
+        "open_premises": 3,
+        "tested_domain": 5
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 5
+      ]
     },
     "open_goals": [
       {
@@ -61,15 +64,15 @@
         "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "pmf_phenomenological_clumping_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.cold_dark_matter",
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.cold_dark_matter",
               "regime.template_near_fiducial"
             ]
@@ -83,15 +86,15 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "pmf_phenomenological_clumping_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.shoes_2022_baseline",
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.shoes_2022_baseline",
               "regime.r22_kinematic_q0j0"
             ]
@@ -100,23 +103,26 @@
         "summary": "`shoes_2022_mb_marginal` requires `calibration.shoes_2022_baseline`, `regime.r22_kinematic_q0j0`, which the model does not grant"
       },
       {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
         "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "cd6b5d2808d93a14fcdb4b1eaace074ed1447f9e36fd6cd622b5b05941160112",
+    "ir_sha256": "a403407122ad559541a03261f8cb759e5d7f6fb373e05fe84a00f90a10f103c3",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -239,7 +245,7 @@
               "prediction_sha256": "bridge:pmf_phenomenological_clumping_dovekie.split",
               "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b",
               "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
-              "value": "[1655006685627591/70368744177664, 3310013371256083/140737488355328]",
+              "value": "[1655006685627591/70368744177664, 6620026742510477/281474976710656]",
               "unit": "1"
             }
           }
@@ -252,17 +258,17 @@
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate pmf_phenomenological_clumping_dovekie.split"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate pmf_phenomenological_clumping_dovekie.split"
+            },
             "ontology.cand.three_zone_clumping": {
               "id": "ontology.cand.three_zone_clumping",
               "kind": "physical_ontology",
               "statement": "Jedamzik–Pogosian M1: post-BBN three-zone density PDF enters recombination, with no magnetic stress in the homogeneous expansion.",
               "introduced_by": "candidate pmf_phenomenological_clumping"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate pmf_phenomenological_clumping_dovekie.split"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -314,7 +320,7 @@
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "3310013371256083/140737488355328",
+          "chi2.hi": "6620026742510477/281474976710656",
           "chi2.lo": "1655006685627591/70368744177664",
           "witness.b": "526918146710169557/22517998136852480000",
           "witness.b.unit": "Dimensionless",

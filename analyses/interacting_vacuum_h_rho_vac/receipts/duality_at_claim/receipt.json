@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-f2f927a042f3990ca7d405856fd881aefda4777196f214a7d14b77481b204943",
-    "timestamp_utc": "unix:1796631828",
+    "attempt_id": "attempt-fc4fb3a834e045e372091f1ccf59117915780d94a21dcbd9a5937a6371523241",
+    "timestamp_utc": "unix:1796776054",
     "plumb_version": "0.2.0",
     "target": "analyses/interacting_vacuum_h_rho_vac/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "c90de2d78ef02cd1299dd9f4d41d15cdd8b91d9bffd36dc1078fe793e03b8b11",
-    "ir_sha256": "930e765898ec9e5588324a1ee2ec4cac4445d9d080db251e2f51bd3f97d01c99",
-    "body_sha256": "8e6621c511096bd519a55b872cdae1348decc4719e945be8cf139b5942840574",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "ced261a0754163557bcd892461463fab91f6a03e19e7381ad024d22be9b56fd3",
+    "ir_sha256": "8415a744eb212c10e63b01b8854a2d95c1dcaef17ce6ed9a12b663476320a4d7",
+    "body_sha256": "71f2a0c142e7b41ce8f3ca344e439de72130926d2a2b883fc60a36329d5ebd92",
     "execution": {
       "state": "completed"
     }
@@ -50,15 +50,18 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 5,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 5,
+        "open_premises": 3,
+        "tested_domain": 4
+      },
+      "open_premise_ids": [
         "regime.flat_lcdm_background",
         "regime.stellar_clock",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 4
+      ]
     },
     "open_goals": [
       {
@@ -67,14 +70,14 @@
         "block": "std.cosmology.duality::duality_tilt",
         "observation": "desi_dr2_bao",
         "theory": "interacting_vacuum_h_rho_vac",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -84,21 +87,24 @@
       {
         "id": "goal:module:unproved_assumption:regime.flat_lcdm_background",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background."
       },
       {
         "id": "goal:module:unproved_assumption:regime.stellar_clock",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "930e765898ec9e5588324a1ee2ec4cac4445d9d080db251e2f51bd3f97d01c99",
+    "ir_sha256": "8415a744eb212c10e63b01b8854a2d95c1dcaef17ce6ed9a12b663476320a4d7",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -247,7 +253,8 @@
           "at.beta.fixed": "1/5",
           "at.beta.unit": "Dimensionless",
           "at.little_h.fixed": "1683/2500",
-          "at.little_h.unit": "Dimensionless"
+          "at.little_h.unit": "Dimensionless",
+          "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
         }
       }
     }

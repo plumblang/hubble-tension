@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-77b02416816d877595db2dc3e8cfa64335c0360788dd78298e512067e28a9222",
-    "timestamp_utc": "unix:1796631833",
+    "attempt_id": "attempt-10c812b94b32bfae5dc2ea0bf5066c38a0d094469ffaf932859cfdcce7c2493c",
+    "timestamp_utc": "unix:1796776055",
     "plumb_version": "0.2.0",
     "target": "analyses/pmf_baryon_clumping/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "65ad1298cb5071e2c637adc1fb8344e3b69ce3a616eac057fd88c8264f02110a",
-    "ir_sha256": "2ee1aee0bceb63dc104225ae55acb74a5e5069e237f8cb29e4f9fa445ae29c86",
-    "body_sha256": "90c139f398adec273f799e478af37856539120f62de20844394f593576ec9877",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "f87a5e2e4f9ef94f6b5fed2829cbdbc7f416681f357241df3f324a3386109a76",
+    "ir_sha256": "755990e6bf47cbc841f33f41fb9dbedc62768f60e03b0b6d3dde52307006558e",
+    "body_sha256": "2326d3d8d4a1185b68bc16375b7c18c68da37b78ff0eb0434ef5fff4926481d3",
     "execution": {
       "state": "completed"
     }
@@ -43,16 +43,19 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 12,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 12,
+        "open_premises": 4,
+        "tested_domain": 13
+      },
+      "open_premise_ids": [
         "regime.cand.mhd_endpoints",
         "regime.early_cmb_compression",
         "regime.h0dn_flow_cosmography",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 13
+      ]
     },
     "open_goals": [
       {
@@ -61,14 +64,14 @@
         "block": "std.cosmology.expansion.h0dn::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "pmf_baryon_clumping",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -81,15 +84,15 @@
         "block": "std.cosmology.expansion.h0dn::early_cmb",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "pmf_baryon_clumping",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -103,14 +106,14 @@
         "block": "std.cosmology.expansion.h0dn::h0dn_local",
         "observation": "h0dn_v00_h0_mb",
         "theory": "pmf_baryon_clumping",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.h0dn_flow_cosmography"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "h0dn_v00_h0_mb",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.h0dn_flow_cosmography"
             ]
           }
@@ -120,26 +123,30 @@
       {
         "id": "goal:module:unproved_assumption:regime.cand.mhd_endpoints",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.mhd_endpoints` (regime_approximation) is not discharged: Interpolate drag and last-scattering redshift shifts from the mean MHD ionization histories at the simulation cosmology. Transfer to other densities and neglect of realization scatter lack uniform error bounds."
       },
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.h0dn_flow_cosmography",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "2ee1aee0bceb63dc104225ae55acb74a5e5069e237f8cb29e4f9fa445ae29c86",
+    "ir_sha256": "755990e6bf47cbc841f33f41fb9dbedc62768f60e03b0b6d3dde52307006558e",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,

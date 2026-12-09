@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-f9d67f4b2b2496ca89a2664ab65eabde4ba038ac83d8f61db0cd40d9e28c91a5`
+- Attempt: `attempt-656b047ce3b3ab727694c440faebdefc9caba82685b2172f85ea5497d781ae0e`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
-- IR SHA-256: `1e74a4a230d9991453b765a77ec0313132763e4d119af1dc7724ac0b3497ef9f`
-- Inputs SHA-256: `b9d8432ca8c8364001e6344555c54b3130a2054053504c4886d6f83461c93903`
-- Body SHA-256: `5b2fddcabb0a82671ec169948cc908ceb530695aff4d9e60de61fc8750c8bff2`
+- IR SHA-256: `10f5fd8c25b0fd56d09caeb0194a537a4b1233eb6b33edfed89a9b377bb59076`
+- Inputs SHA-256: `b7d929e5e7fb0ddeead32e5df8161f1c65fcbb9548fa6240383708539f4475e9`
+- Body SHA-256: `01f7715d8eb5c4f773236855e04101eee8358e528b18b314ac9ecb27f0538418`
 
 ## Audit Summary
 
@@ -20,17 +20,17 @@
 
 9 open: broken_premise=4  unproved_assumption=5
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | supply a reviewed bridge granting `ontology.cold_dark_matter`, `regime.template_near_fiducial` for `desi_dr2_bao` |
-| `broken_premise` | `std.cosmology.expansion::clocks / moresco_2020_cc15` | `calibration.cc_bc03`, `regime.stellar_clock` | supply a reviewed bridge granting `calibration.cc_bc03`, `regime.stellar_clock` for `moresco_2020_cc15` |
-| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
-| `broken_premise` | `std.cosmology.expansion::sn_shape / pantheon_plus_disjoint_sn` | `calibration.pantheon_disjoint` | supply a reviewed bridge granting `calibration.pantheon_disjoint` for `pantheon_plus_disjoint_sn` |
-| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
-| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
-| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
-| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion::clocks / moresco_2020_cc15` | `calibration.cc_bc03`, `regime.stellar_clock` | grant `calibration.cc_bc03`, `regime.stellar_clock` through a reviewed prediction or rule for `moresco_2020_cc15` |
+| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
+| `broken_premise` | `std.cosmology.expansion::sn_shape / pantheon_plus_disjoint_sn` | `calibration.pantheon_disjoint` | grant `calibration.pantheon_disjoint` through a reviewed prediction or rule for `pantheon_plus_disjoint_sn` |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -40,11 +40,21 @@
 | `blocked` | 4 |
 | `compared` | 5 |
 
-- Assumptions: 0 discharged, 3 postulates, 17 calibration floor, 5 burn-down targets, 11 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 3 |
+| `empirical_floor` | 17 |
+| `open_premises` | 5 |
+| `tested_domain` | 11 |
+
+Open premises: `numeric.gl8_quadrature`, `regime.early_cmb_compression`, `regime.fields_central_rates`, `regime.stellar_clock`, `regime.template_near_fiducial`
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=91125928495932810140994875992055038843/85070591730234615865843651857942052864 dimensionless (~1.07118))  [assumptions=8, ontology=1]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=45562964247966405070495372507615722939/42535295865117307932921825928971026432 dimensionless (~1.07118))  [assumptions=8, ontology=1]
   - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
   - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  [assumptions=5, ontology=1]
   - std.cosmology.expansion::deuterium COMPARED(chi2.hi=337656741295306246536339486457633670459/340282366920938463463374607431768211456 dimensionless (~0.992284))  [assumptions=5, ontology=1]

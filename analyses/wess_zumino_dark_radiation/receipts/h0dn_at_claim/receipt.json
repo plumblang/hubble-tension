@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-1ad2564336cc47ad5d9f79f3b9e89c2389d532ab2c0a2ef22c59b1a47f79b2af",
-    "timestamp_utc": "unix:1796631873",
+    "attempt_id": "attempt-3b5d24aec17a6c55534831e57c4fb3371c4bbf7d1f46902b223433ef535c2d36",
+    "timestamp_utc": "unix:1796776061",
     "plumb_version": "0.2.0",
     "target": "analyses/wess_zumino_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "f3ba7b3e58eb7e514b2e13c8d63c49ee070d0c40c02d782a9312583b969e5a4a",
-    "ir_sha256": "1425940e12730b17914f26d1b41a1dbca0c3cdc29ae595b57a2f959961e86c95",
-    "body_sha256": "b15f8d27ab3028e3672c9e7fdf7346420682fcda9c0ef17a09f0082ee0477664",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "320111d2d617e7340d7da3f4c034802461b014e2438d2f38e19829ca31c9c4c3",
+    "ir_sha256": "a59653ee10010c1ce150b68d0b14fb7545f5a2de34e85cd843db95f3e7f96f82",
+    "body_sha256": "d736be47fe8ec66a2e0b588bf027f3f74afcd472972b433e16557503ce878595",
     "execution": {
       "state": "completed"
     }
@@ -44,17 +44,20 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 4,
-      "calibration_floor": 12,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 4,
+        "empirical_floor": 12,
+        "open_premises": 5,
+        "tested_domain": 16
+      },
+      "open_premise_ids": [
         "regime.cand.wz_acoustic",
         "regime.cand.wz_late",
         "regime.early_cmb_compression",
         "regime.h0dn_flow_cosmography",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 16
+      ]
     },
     "open_goals": [
       {
@@ -63,14 +66,14 @@
         "block": "std.cosmology.expansion.h0dn::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "wess_zumino_dark_radiation",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -83,15 +86,15 @@
         "block": "std.cosmology.expansion.h0dn::early_cmb",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "wess_zumino_dark_radiation",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -105,14 +108,14 @@
         "block": "std.cosmology.expansion.h0dn::h0dn_local",
         "observation": "h0dn_v00_h0_mb",
         "theory": "wess_zumino_dark_radiation",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.h0dn_flow_cosmography"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "h0dn_v00_h0_mb",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.h0dn_flow_cosmography"
             ]
           }
@@ -122,31 +125,36 @@
       {
         "id": "goal:module:unproved_assumption:regime.cand.wz_acoustic",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.wz_acoustic` (regime_approximation) is not discharged: Geometric acoustic diagnostic with the paper's Maxwell-Boltzmann moments, the post-production background extrapolated to the sound-integral origin, and standard fitted epochs. CMB phase, damping and BAO template transfer require separate likelihoods."
       },
       {
         "id": "goal:module:unproved_assumption:regime.cand.wz_late",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.wz_late` (regime_approximation) is not discharged: Distances, clocks and age use the flat matter-plus-Lambda late expansion. The small residual radiation contribution is omitted."
       },
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.h0dn_flow_cosmography",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "1425940e12730b17914f26d1b41a1dbca0c3cdc29ae595b57a2f959961e86c95",
+    "ir_sha256": "a59653ee10010c1ce150b68d0b14fb7545f5a2de34e85cd843db95f3e7f96f82",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,

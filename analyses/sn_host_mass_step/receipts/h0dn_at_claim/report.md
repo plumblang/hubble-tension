@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-866be42e848efc2881f77c6078fe978973c998bf4870486d28e033f8d0903c4c`
+- Attempt: `attempt-75bbd83a9b138313f8dbd44841303ec6d13ca14cba60430ae00d3f7b8a775b50`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `8f53505b28aadcaaabab28305369bddb0eba59b92c8f007556677d0ac97d2347`
-- Inputs SHA-256: `57cca5412dc03d7f97a349873506e0cb63f1bcfe5ac936c61c118ac54836f389`
-- Body SHA-256: `abc6204a9e8853acf4215bb3b36cb9ab0f03b301d6097672c19359514dbc2ad6`
+- IR SHA-256: `b6a78ae676635765cc627c7716ba9c5e772776e72d6bf65ec218aaa88eeed1cd`
+- Inputs SHA-256: `b6431d1efbd1e64d2508cd8376f08d3d2b1444a83213d0237fce104cb66d2e7c`
+- Body SHA-256: `afdce10eac58a56df58e0807ced8666df94b241a5165f638a0f2c56a3eb7d00e`
 
 ## Audit Summary
 
@@ -17,17 +17,17 @@
 
 9 open: unproved_assumption=9
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.blackbody_photon_gas` |  | `regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4. |
-| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
-| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
-| `unproved_assumption` | `regime.h0dn_flow_cosmography` |  | `regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1. |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` |  | `regime.hyrec_camb_epochs` (regime_approximation) is not discharged: Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets |
-| `unproved_assumption` | `regime.linearized_theta_star` |  | `regime.linearized_theta_star` (regime_approximation) is not discharged: First-order response at the DESI early-CMB mean densities. The 0.00002161 rad triangle bound combines the 0.0000215 rad flat T1 certificate in scripts/certify_theta.py at plumb-hubble 79c9fb92e0b4b2a791eb3288c64f59e5f10cbc46 with the affine coefficient change. It covers h in [0.6, 0.8], omega_b in [0.0214, 0.0234], omega_bc in [0.13, 0.15], and N_eff = 3.046 with the same background and recombination prescriptions. A uniform bound relative to a Boltzmann and recombination calculation remains open. |
-| `unproved_assumption` | `regime.radiation_matter_drag` |  | `regime.radiation_matter_drag` (regime_approximation) is not discharged: Relativistic neutrinos and negligible early dark energy |
-| `unproved_assumption` | `regime.single_momentum_neutrino` |  | `regime.single_momentum_neutrino` (regime_approximation) is not discharged: Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.linearized_theta_star` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -37,11 +37,21 @@
 | `compared` | 1 |
 | `conflict` | 3 |
 
-- Assumptions: 0 discharged, 2 postulates, 11 calibration floor, 9 burn-down targets, 12 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 11 |
+| `open_premises` | 9 |
+| `tested_domain` | 12 |
+
+Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.early_cmb_compression`, `regime.h0dn_flow_cosmography`, `regime.hyrec_camb_epochs`, `regime.linearized_theta_star`, `regime.radiation_matter_drag`, `regime.single_momentum_neutrino`, `regime.template_near_fiducial`
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 538544656668459098463300771058034844913/21267647932558653966460912964485513216  [assumptions=14, ontology=1]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 269272328334229549231706010797326538933/10633823966279326983230456482242756608  [assumptions=14, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -49,11 +59,11 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - calibration.codata_2022
 
+- numeric.gl8_quadrature
+
 - ontology.cold_dark_matter
 
 - regime.blackbody_photon_gas
-
-- regime.gl8_quadrature
 
 - regime.hyrec_camb_epochs
 
@@ -103,7 +113,7 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - std.cosmology.expansion.h0dn::early_cmb::box.little_h
 
-  - std.cosmology.expansion.h0dn::global_joint CONFLICT(CertifiedEnclosure): core [desi_dr2_bao]: the declared budgets have no common witness (joint chi2 >= 538544656668459098463300771058034844913/21267647932558653966460912964485513216)  [assumptions=34, ontology=2]
+  - std.cosmology.expansion.h0dn::global_joint CONFLICT(CertifiedEnclosure): core [desi_dr2_bao]: the declared budgets have no common witness (joint chi2 >= 269272328334229549231706010797326538933/10633823966279326983230456482242756608)  [assumptions=34, ontology=2]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -127,25 +137,25 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - std.cosmology.expansion.h0dn::global_joint::box.little_h
 
+- numeric.gl8_quadrature, ontology.standard_bbn_recombination
+
+- numeric.gl8_quadrature, regime.early_cmb_compression
+
+- numeric.gl8_quadrature, regime.linearized_theta_star
+
 - ontology.cold_dark_matter, ontology.standard_bbn_recombination
 
 - ontology.cold_dark_matter, regime.early_cmb_compression
 
 - ontology.cold_dark_matter, regime.linearized_theta_star
 
-- ontology.standard_bbn_recombination, regime.gl8_quadrature
-
 - ontology.standard_bbn_recombination, regime.template_near_fiducial
 
 - ontology.standard_bbn_recombination, stat.desi_dr2_lya_bao_shift
 
-- regime.early_cmb_compression, regime.gl8_quadrature
-
 - regime.early_cmb_compression, regime.template_near_fiducial
 
 - regime.early_cmb_compression, stat.desi_dr2_lya_bao_shift
-
-- regime.gl8_quadrature, regime.linearized_theta_star
 
 - regime.linearized_theta_star, regime.template_near_fiducial
 

@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-3a7e5c10a542f581c5652f4b76023e68fdc3b65e971f66a58f19532cdd19c1a0`
+- Attempt: `attempt-178d7709b2e84e83ca253a057c171d17c6142fd0764a69b3aac0e5db29733edc`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `3e831403c665ce7b690045087881996088c254fa869b1d0cedca469820fab545`
-- Inputs SHA-256: `c45400d91459be6e380671d9256e2e15479a8806e7ce0692d71f878fd2ee88e3`
-- Body SHA-256: `d87e44a1578f1d6e42d0d1b6aa195b0b7a449b89273829deddf521bed235f89b`
+- IR SHA-256: `d5ef6c621a12ad0f5e298b8ae77f3bfd38bf1f613c2ba1181e9d631ab4673364`
+- Inputs SHA-256: `b508de282f482ad4615579002d4ac1d2a419a22e5afa7f4f18bfc6e96ddb8623`
+- Body SHA-256: `d558b892b8afea11646913b47bec769da33a0daad7f63b994df7d420de734e95`
 
 ## Audit Summary
 
@@ -18,12 +18,12 @@
 
 4 open: broken_premise=1  unproved_assumption=3
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `ontology.cold_dark_matter` | supply a reviewed bridge granting `ontology.cold_dark_matter` for `desi_dr2_bao` |
-| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` |  | `regime.cand.chandrasekhar_luminosity` (regime_approximation) is not discharged: Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2). |
-| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -32,7 +32,17 @@
 | total_obligations | 1 |
 | `blocked` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 2 calibration floor, 3 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 2 |
+| `open_premises` | 3 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.cand.chandrasekhar_luminosity`, `regime.flat_lcdm_background`, `regime.template_near_fiducial`
 
 ## Findings
 

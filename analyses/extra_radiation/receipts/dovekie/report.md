@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-6b2d1866ae13d7ff9e36f1dc4722b90c5a38bb3d2b4fc316831749832e59e8d0`
+- Attempt: `attempt-3355c04d3e29813a50486397e570c58c06bf6bc0281b6cdf9dc0292c4f903426`
 - Target: `analyses/extra_radiation/candidate.plumb`
-- IR SHA-256: `b07920dc49200e1d7bc698ac3631710fd179bc9d0210ab055d6cb0d21d67760c`
-- Inputs SHA-256: `13208353a075cd391910bdfbc656cccd31c44d3af19982cc089db8d8942d5dad`
-- Body SHA-256: `2520cbcf853fdea9b936b6d6ab7a960d34bfb632a21f08e999cc62c009f6d7b2`
+- IR SHA-256: `18dc9febeff26604fbe4ea3b26e10007467ba1cec5d3ce57c7044e040d8155da`
+- Inputs SHA-256: `846e2328a3af4a2c953d1206c33490ca60f2ec76b4d2cd4bd39d744e80382acf`
+- Body SHA-256: `fc1ca74c553cdf77676ffb07c030e6f157ecf7891d892764cd2cd7782950815e`
 
 ## Audit Summary
 
@@ -19,14 +19,14 @@
 
 6 open: broken_premise=2  unproved_assumption=4
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
-| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | supply a reviewed bridge granting `regime.r22_kinematic_q0j0` for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `regime.cand.endpoint_proxy` |  | `regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template. |
-| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` |  | `regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
+| `unproved_assumption` | `regime.cand.endpoint_proxy` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -36,10 +36,20 @@
 | `blocked` | 2 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 11 calibration floor, 4 burn-down targets, 9 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 11 |
+| `open_premises` | 4 |
+| `tested_domain` | 9 |
+
+Open premises: `numeric.gl8_quadrature`, `regime.cand.endpoint_proxy`, `regime.r22_kinematic_q0j0`, `regime.template_near_fiducial`
 
 ## Findings
 
   - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[6529559205537521/281474976710656, 1632389801384833/70368744177664] (~[23.197654, 23.197654]))  [assumptions=8, ontology=1]
+  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[6529559205537521/281474976710656, 3264779602768817/140737488355328] (~[23.197654, 23.197654]))  [assumptions=8, ontology=1]
   - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=11, ontology=1]

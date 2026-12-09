@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-b7e9724b6576210d35a7c8342bf2a44de1bff19ad89a30de0331f2bed7f86df3",
-    "timestamp_utc": "unix:1796631828",
+    "attempt_id": "attempt-95c99ce5adf7c21624091f9b5bf44334c1b4101a0e84d8741f56a97e3638f70a",
+    "timestamp_utc": "unix:1796776054",
     "plumb_version": "0.2.0",
     "target": "analyses/late_g_transition/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "d42f6de351c82f75c75558e8b57b66ef0b2065c5001d4bd480127107b4ecb0e8",
-    "ir_sha256": "0d80431ba78819143432ce1414a0e35fb58671827e3bdeeef9d1ef8aa94cc921",
-    "body_sha256": "c2be42c9743eae0f276569b768d0548bfaa4fa5063a264bc8f334fa2df090721",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "5e0aa837bae2683b01906b58b669c16ab53fae32fd59241065a39d43abba1974",
+    "ir_sha256": "2dd411fcea59da6dcd0df3a3de26b54d324366e3aa6716c2882e06340001464c",
+    "body_sha256": "c03ac288e25bd7c181e9e4227f95c8ad102ac1d9317f64ebfbe53896afd04ad3",
     "execution": {
       "state": "completed"
     }
@@ -48,16 +48,19 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 9,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 9,
+        "open_premises": 4,
+        "tested_domain": 9
+      },
+      "open_premise_ids": [
         "regime.cand.chandrasekhar_luminosity",
         "regime.early_cmb_compression",
         "regime.h0dn_flow_cosmography",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 9
+      ]
     },
     "open_goals": [
       {
@@ -66,15 +69,15 @@
         "block": "std.cosmology.expansion.h0dn::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "late_g_transition",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.cold_dark_matter",
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.cold_dark_matter",
               "regime.template_near_fiducial"
             ]
@@ -88,15 +91,15 @@
         "block": "std.cosmology.expansion.h0dn::early_cmb",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "late_g_transition",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -110,16 +113,16 @@
         "block": "std.cosmology.expansion.h0dn::h0dn_local",
         "observation": "h0dn_v00_h0_mb",
         "theory": "late_g_transition",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.h0dn_flow_cosmography",
           "stat.h0dn_gls",
           "stat.h0dn_range_projection"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "h0dn_v00_h0_mb",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.h0dn_flow_cosmography",
               "stat.h0dn_gls",
               "stat.h0dn_range_projection"
@@ -131,26 +134,30 @@
       {
         "id": "goal:module:unproved_assumption:regime.cand.chandrasekhar_luminosity",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.chandrasekhar_luminosity` (regime_approximation) is not discharged: Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2)."
       },
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.h0dn_flow_cosmography",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "0d80431ba78819143432ce1414a0e35fb58671827e3bdeeef9d1ef8aa94cc921",
+    "ir_sha256": "2dd411fcea59da6dcd0df3a3de26b54d324366e3aa6716c2882e06340001464c",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,

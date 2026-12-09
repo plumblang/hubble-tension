@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/ide_h_rho_dm/candidate.plumb`
 
-- Attempt: `attempt-95904bd8784f39600021f25deccfa1744ccc9bb85ac71feedb380f874d956416`
+- Attempt: `attempt-501358c557cb9dfa3f6001ef734a3abeed7809733c524c154e0addcebafabb70`
 - Target: `analyses/ide_h_rho_dm/candidate.plumb`
-- IR SHA-256: `1ddfe5215b3dc6248eddf42fb5976645c6e2b5e8a3e49d3292bc72363ced6b81`
-- Inputs SHA-256: `8843efe21e3615505e1b73001deb6e847b3f3d3ec082c1268dfff771c8deedb9`
-- Body SHA-256: `f7ffb472fffdb652e292302b2c23d0a45e24902a049e616e8f460a8090b67d57`
+- IR SHA-256: `62f020989f2cf826cb00faf779c51ee633aea5b54619c364dee05de1412ef976`
+- Inputs SHA-256: `db772847920ecff9d4e2b685fbcd59153c50da0b3fa482bd1ac98ebf6b5d7b86`
+- Body SHA-256: `1f53bfb27c8f6506edcb58ea4b8ec2f441408609a90b60c81b9631c0e0f523c3`
 
 ## Audit Summary
 
@@ -19,10 +19,10 @@
 
 2 open: unproved_assumption=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.cand.ide_late_dust` |  | `regime.cand.ide_late_dust` (regime_approximation) is not discharged: Late background drops radiation and treats the massive neutrino as nonrelativistic, including in the age integral. |
-| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
+| `unproved_assumption` | `regime.cand.ide_late_dust` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -31,7 +31,17 @@
 | total_obligations | 1 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 2 burn-down targets, 4 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 5 |
+| `open_premises` | 2 |
+| `tested_domain` | 4 |
+
+Open premises: `regime.cand.ide_late_dust`, `regime.paired_stellar_reduction`
 
 ## Findings
 

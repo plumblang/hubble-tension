@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/ide_h_rho_dm/candidate.plumb`
 
-- Attempt: `attempt-8bf510eee13d541e003c43bf9af0383375f137eaf315e8b48fb679ae90f83d35`
+- Attempt: `attempt-9ea510bf091ea94f2f7152ff31ef3a27a17e3a54a20fd716e2be864035a4bfd3`
 - Target: `analyses/ide_h_rho_dm/candidate.plumb`
-- IR SHA-256: `70b0a00bcab05b2b7cfc67274ae21af4377ce0c70da48243b0ca9b614a2e657b`
-- Inputs SHA-256: `ed2837d8aa39a57bf0b9e3bcd3a03a0523c3954d1c447c2d1a2ad575382a47e9`
-- Body SHA-256: `c89602f4abe67892dcb77afcc5633dcccc9494b234dd79ab54bca593bac969ac`
+- IR SHA-256: `eb5d82e1d7c4dad229e6a39f6e105bc896c862daa2adf97db6be70cdc1f16f45`
+- Inputs SHA-256: `b2ab239c8ae34311f6ba5137ed319c4e557d6baaa630ccc9bed3ece15dc6f5f1`
+- Body SHA-256: `3a71e1c53411ed2ee47909254e5bd2f16abf29be144f9fc8595e91a6d212d393`
 
 ## Audit Summary
 
@@ -21,14 +21,14 @@
 
 6 open: broken_premise=2  unproved_assumption=4
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | supply a reviewed bridge granting `ontology.cold_dark_matter`, `regime.template_near_fiducial` for `desi_dr2_bao` |
-| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `calibration.shoes_2022_baseline`, `regime.r22_kinematic_q0j0` | supply a reviewed bridge granting `calibration.shoes_2022_baseline`, `regime.r22_kinematic_q0j0` for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `regime.cand.ide_late_dust` |  | `regime.cand.ide_late_dust` (regime_approximation) is not discharged: Late background drops radiation and treats the massive neutrino as nonrelativistic, including in the age integral. |
-| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` |  | `regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `calibration.shoes_2022_baseline`, `regime.r22_kinematic_q0j0` | grant `calibration.shoes_2022_baseline`, `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
+| `unproved_assumption` | `regime.cand.ide_late_dust` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -38,7 +38,17 @@
 | `blocked` | 2 |
 | `conflict` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 11 calibration floor, 4 burn-down targets, 14 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 11 |
+| `open_premises` | 4 |
+| `tested_domain` | 14 |
+
+Open premises: `numeric.gl8_quadrature`, `regime.cand.ide_late_dust`, `regime.r22_kinematic_q0j0`, `regime.template_near_fiducial`
 
 ## Findings
 

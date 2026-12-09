@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-95904bd8784f39600021f25deccfa1744ccc9bb85ac71feedb380f874d956416",
-    "timestamp_utc": "unix:1796631818",
+    "attempt_id": "attempt-501358c557cb9dfa3f6001ef734a3abeed7809733c524c154e0addcebafabb70",
+    "timestamp_utc": "unix:1796776052",
     "plumb_version": "0.2.0",
     "target": "analyses/ide_h_rho_dm/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "8843efe21e3615505e1b73001deb6e847b3f3d3ec082c1268dfff771c8deedb9",
-    "ir_sha256": "1ddfe5215b3dc6248eddf42fb5976645c6e2b5e8a3e49d3292bc72363ced6b81",
-    "body_sha256": "f7ffb472fffdb652e292302b2c23d0a45e24902a049e616e8f460a8090b67d57",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "db772847920ecff9d4e2b685fbcd59153c50da0b3fa482bd1ac98ebf6b5d7b86",
+    "ir_sha256": "62f020989f2cf826cb00faf779c51ee633aea5b54619c364dee05de1412ef976",
+    "body_sha256": "1f53bfb27c8f6506edcb58ea4b8ec2f441408609a90b60c81b9631c0e0f523c3",
     "execution": {
       "state": "completed"
     }
@@ -44,29 +44,34 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 1,
-      "calibration_floor": 5,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 5,
+        "open_premises": 2,
+        "tested_domain": 4
+      },
+      "open_premise_ids": [
         "regime.cand.ide_late_dust",
         "regime.paired_stellar_reduction"
-      ],
-      "tested_domain": 4
+      ]
     },
     "open_goals": [
       {
         "id": "goal:module:unproved_assumption:regime.cand.ide_late_dust",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.ide_late_dust` (regime_approximation) is not discharged: Late background drops radiation and treats the massive neutrino as nonrelativistic, including in the age integral."
       },
       {
         "id": "goal:module:unproved_assumption:regime.paired_stellar_reduction",
         "kind": "unproved_assumption",
-        "summary": "`regime.paired_stellar_reduction` (regime_approximation) is not discharged: "
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.paired_stellar_reduction` (regime_approximation) is not discharged: Subtract the released moduli for the same galaxy. Pair R24 Table A1 HST Cepheids with F25 Table 2 JWST F115W TRGB, counting each host once. For JAGB comparisons use the hosts whose JAGB luminosity-function mode converged with radius, as in F25 §VII.3."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "1ddfe5215b3dc6248eddf42fb5976645c6e2b5e8a3e49d3292bc72363ced6b81",
+    "ir_sha256": "62f020989f2cf826cb00faf779c51ee633aea5b54619c364dee05de1412ef976",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
@@ -120,7 +125,7 @@
             "calibration.n4258_only": {
               "id": "calibration.n4258_only",
               "kind": "calibration_and_instrument",
-              "statement": "",
+              "statement": "Use NGC 4258 as the sole geometric anchor for both indicators, as in R24 Table A1 and F25 §V. Put the Cepheid moduli on the F25 NGC 4258 reference. The shared geometric modulus cancels in each paired difference.",
               "introduced_by": "cchp_r24_ceph_minus_trgb"
             },
             "calibration.ngc4258_maser_disk": {
@@ -144,7 +149,7 @@
             "regime.paired_stellar_reduction": {
               "id": "regime.paired_stellar_reduction",
               "kind": "regime_approximation",
-              "statement": "",
+              "statement": "Subtract the released moduli for the same galaxy. Pair R24 Table A1 HST Cepheids with F25 Table 2 JWST F115W TRGB, counting each host once. For JAGB comparisons use the hosts whose JAGB luminosity-function mode converged with radius, as in F25 §VII.3.",
               "introduced_by": "cchp_r24_ceph_minus_trgb"
             },
             "stat.anchor_systematic_gaussian": {

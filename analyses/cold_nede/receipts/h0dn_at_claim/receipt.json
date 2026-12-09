@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-08bb3633fdb63609778bd7aba380cb7a5ffedb9ad772851051504ed2a8da597c",
-    "timestamp_utc": "unix:1796631813",
+    "attempt_id": "attempt-c5c7d45baad0a83ea940226ea6c74d3d4830a76f69488bb8e584d63db51c15fc",
+    "timestamp_utc": "unix:1796776050",
     "plumb_version": "0.2.0",
     "target": "analyses/cold_nede/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "9cb482db8e2df45d6e9596280af27d9f75df932ab1cf36a6a42c1afab34ddbb2",
-    "ir_sha256": "75ec416c1b2af9dfbb23e8895cbe12a1538c16ed398662382ad47fa7c62aaef8",
-    "body_sha256": "3aa58f6cb3b0b58e33bdc185c340355078e410a29eb8db4a56722d75f11d6920",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "271ef7a15087e0dca7d35372476593a0cc6cae9cbd22b753cc3baae921f0ab79",
+    "ir_sha256": "d1e2c2c1b7e89b1f78c3b8891e65fafda914cb6bc9ca7df6785afba248a68aff",
+    "body_sha256": "ef384bb6c4c0fcf774350aa677c7ccf280b98b7ebd766787596f8c549ab3ec61",
     "execution": {
       "state": "completed"
     }
@@ -44,17 +44,20 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 12,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 12,
+        "open_premises": 5,
+        "tested_domain": 16
+      },
+      "open_premise_ids": [
         "regime.cand.nede_acoustics",
         "regime.cand.nede_late",
         "regime.early_cmb_compression",
         "regime.h0dn_flow_cosmography",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 16
+      ]
     },
     "open_goals": [
       {
@@ -63,14 +66,14 @@
         "block": "std.cosmology.expansion.h0dn::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "cold_nede",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -83,15 +86,15 @@
         "block": "std.cosmology.expansion.h0dn::early_cmb",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "cold_nede",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -105,14 +108,14 @@
         "block": "std.cosmology.expansion.h0dn::h0dn_local",
         "observation": "h0dn_v00_h0_mb",
         "theory": "cold_nede",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.h0dn_flow_cosmography"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "h0dn_v00_h0_mb",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.h0dn_flow_cosmography"
             ]
           }
@@ -122,31 +125,36 @@
       {
         "id": "goal:module:unproved_assumption:regime.cand.nede_acoustics",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.nede_acoustics` (regime_approximation) is not discharged: Geometrical diagnostics use standard drag and last-scattering epoch fits. Matching the trigger perturbations, computing recombination and transferring the CMB and BAO likelihoods require separate checks."
       },
       {
         "id": "goal:module:unproved_assumption:regime.cand.nede_late",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.nede_late` (regime_approximation) is not discharged: Matter-plus-Lambda late distances, stellar age and local expansion omit the residual decayed fluid and radiation; comparison to TriggerCLASS is available at the source point."
       },
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.h0dn_flow_cosmography",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "75ec416c1b2af9dfbb23e8895cbe12a1538c16ed398662382ad47fa7c62aaef8",
+    "ir_sha256": "d1e2c2c1b7e89b1f78c3b8891e65fafda914cb6bc9ca7df6785afba248a68aff",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,

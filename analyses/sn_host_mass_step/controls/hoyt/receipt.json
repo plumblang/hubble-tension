@@ -2,24 +2,44 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "193c11dc1e849d1c818f41ac7c170c8f52b09712ae8e4ea6cb30f80f8c3d87b2",
-      "9b8087b8c3642b9656de459e42256ea48136894c4351e5c71a5d03960ded6511"
+      "7f0d3fc053203a6e8415dd5a3abce489868a15aeb3ed2deff2510d05db3ab453",
+      "9a343b529470f5f859ee789a0384416ab832c024a82de77f8a41e6f8b24300e2"
     ],
-    "attempt_id": "attempt-ec09d4d6b64bcd290d8adcef074bcd1c01fa7cbcb0fdf7309545fe16c74d630f",
-    "timestamp_utc": "unix:1796244778",
-    "plumb_version": "0.0.1",
+    "attempt_id": "attempt-73e9d5b862d2ef40cc46208a0f3f39d2a283fdad81ea6aa87559d2f1ac49edc8",
+    "timestamp_utc": "unix:1796776073",
+    "plumb_version": "0.2.0",
     "target": "analyses/sn_host_mass_step/hoyt_control.plumb",
-    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
-    "inputs_sha256": "9291f1259da7834b324eefeeec1901c29a862100515266d9de54a098a34a46a8",
-    "ir_sha256": "e88637ffd198d6ec530e9ae95cd84c9fbd0c73a7d7d1fa31ea592190c0ca44d9",
-    "body_sha256": "51e712e7126a04d7e933d4cf60741ab720b8209655f54a9596ede3d3b048d505",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "203b3af1c4be0215efb3499fda5e3df1b7a99a4ae22829f050f5ab8b8006fba6",
+    "ir_sha256": "d2d1783141a4a48d15dc865859ae0d59d402ea91d72dff8de3dc17ba875782e4",
+    "body_sha256": "783e854c6e58fc782df4f11ddf365c8555b2144e3f886dfdb70f9895e7ec87a7",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 10,
+        "open_premises": 1,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "e88637ffd198d6ec530e9ae95cd84c9fbd0c73a7d7d1fa31ea592190c0ca44d9",
+    "ir_sha256": "d2d1783141a4a48d15dc865859ae0d59d402ea91d72dff8de3dc17ba875782e4",
     "coverage": {
       "total_obligations": 3,
       "counts": {
@@ -48,7 +68,7 @@
               "prediction_sha256": "bridge:hoyt_ladder_control.sn.m_b_pantheon_plus",
               "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974",
               "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df",
-              "value": "[3938041934208755/1152921504606846976, 3938041934209073/1152921504606846976]",
+              "value": "[3938041934208755/1152921504606846976, 7876083868417551/2305843009213693952]",
               "unit": "1"
             }
           }
@@ -105,7 +125,7 @@
         "checker_id": "consistency_graph",
         "bridge_id": "hoyt_ladder_control.sn.m_b_pantheon_plus",
         "measures": {
-          "chi2.hi": "3938041934209073/1152921504606846976",
+          "chi2.hi": "7876083868417551/2305843009213693952",
           "chi2.lo": "3938041934208755/1152921504606846976"
         }
       },
@@ -149,7 +169,7 @@
             "calibration.pantheon_hoyt_lowz": {
               "id": "calibration.pantheon_hoyt_lowz",
               "kind": "calibration_and_instrument",
-              "statement": "Pantheon+ HoytFixLowZbiasCorr low-redshift bias correction over the same 1,298 rows",
+              "statement": "Use the Hoyt-corrected magnitudes and Pantheon+ STAT+SYS marginal for the same 1,298 rows. Approximate residuals from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of the same 20 redshift bins.",
               "introduced_by": "pantheon_plus_hoyt_disjoint_sn"
             },
             "calibration.sn_standardization": {
@@ -158,9 +178,9 @@
               "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
               "introduced_by": "pantheon_plus_calibrator_mb"
             },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "hoyt_ladder_control.sn.pantheon_disjoint_mb"
             },
@@ -204,7 +224,9 @@
         "bridge_id": "hoyt_ladder_control.sn.m_b_pantheon_plus,hoyt_ladder_control.sn.pantheon_disjoint_mb",
         "measures": {
           "chi2.hi": "371959772466615139431/9223372036854775808",
-          "chi2.lo": "743919544933230278859/18446744073709551616"
+          "chi2.lo": "743919544933230278859/18446744073709551616",
+          "conflict_core.minimal": "unproved",
+          "conflict_cores.complete": "false"
         }
       },
       "hoyt_shape_at_point": {
@@ -229,12 +251,12 @@
             "calibration.pantheon_hoyt_lowz": {
               "id": "calibration.pantheon_hoyt_lowz",
               "kind": "calibration_and_instrument",
-              "statement": "Pantheon+ HoytFixLowZbiasCorr low-redshift bias correction over the same 1,298 rows",
+              "statement": "Use the Hoyt-corrected magnitudes and Pantheon+ STAT+SYS marginal for the same 1,298 rows. Approximate residuals from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of the same 20 redshift bins.",
               "introduced_by": "pantheon_plus_hoyt_disjoint_sn"
             },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "hoyt_ladder_control.sn.pantheon_disjoint_mb"
             },
@@ -258,8 +280,10 @@
         "checker_id": "consistency_graph",
         "bridge_id": "hoyt_ladder_control.sn.pantheon_disjoint_mb",
         "measures": {
-          "chi2.hi": "2836695951697843/70368744177664",
-          "chi2.lo": "2836695951697317/70368744177664"
+          "chi2.hi": "5673391903394727/140737488355328",
+          "chi2.lo": "2836695951697317/70368744177664",
+          "conflict_core.minimal": "unproved",
+          "conflict_cores.complete": "false"
         }
       }
     },

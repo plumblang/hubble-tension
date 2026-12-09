@@ -2,17 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
-      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+      "9a343b529470f5f859ee789a0384416ab832c024a82de77f8a41e6f8b24300e2"
     ],
-    "attempt_id": "attempt-f9d67f4b2b2496ca89a2664ab65eabde4ba038ac83d8f61db0cd40d9e28c91a5",
-    "timestamp_utc": "unix:1796631813",
+    "attempt_id": "attempt-656b047ce3b3ab727694c440faebdefc9caba82685b2172f85ea5497d781ae0e",
+    "timestamp_utc": "unix:1796776050",
     "plumb_version": "0.2.0",
     "target": "analyses/compensated_lambda_ltb/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "b9d8432ca8c8364001e6344555c54b3130a2054053504c4886d6f83461c93903",
-    "ir_sha256": "1e74a4a230d9991453b765a77ec0313132763e4d119af1dc7724ac0b3497ef9f",
-    "body_sha256": "5b2fddcabb0a82671ec169948cc908ceb530695aff4d9e60de61fc8750c8bff2",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "b7d929e5e7fb0ddeead32e5df8161f1c65fcbb9548fa6240383708539f4475e9",
+    "ir_sha256": "10f5fd8c25b0fd56d09caeb0194a537a4b1233eb6b33edfed89a9b377bb59076",
+    "body_sha256": "01f7715d8eb5c4f773236855e04101eee8358e528b18b314ac9ecb27f0538418",
     "execution": {
       "state": "completed"
     }
@@ -47,17 +46,20 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 17,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 17,
+        "open_premises": 5,
+        "tested_domain": 11
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.early_cmb_compression",
         "regime.fields_central_rates",
-        "regime.gl8_quadrature",
         "regime.stellar_clock",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 11
+      ]
     },
     "open_goals": [
       {
@@ -66,15 +68,15 @@
         "block": "std.cosmology.expansion::bao",
         "observation": "desi_dr2_bao",
         "theory": "compensated_lambda_ltb",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.cold_dark_matter",
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.cold_dark_matter",
               "regime.template_near_fiducial"
             ]
@@ -88,15 +90,15 @@
         "block": "std.cosmology.expansion::clocks",
         "observation": "moresco_2020_cc15",
         "theory": "compensated_lambda_ltb",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.cc_bc03",
           "regime.stellar_clock"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "moresco_2020_cc15",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.cc_bc03",
               "regime.stellar_clock"
             ]
@@ -110,15 +112,15 @@
         "block": "std.cosmology.expansion::early",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "compensated_lambda_ltb",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -132,14 +134,14 @@
         "block": "std.cosmology.expansion::sn_shape",
         "observation": "pantheon_plus_disjoint_sn",
         "theory": "compensated_lambda_ltb",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.pantheon_disjoint"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "pantheon_plus_disjoint_sn",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.pantheon_disjoint"
             ]
           }
@@ -147,33 +149,38 @@
         "summary": "`pantheon_plus_disjoint_sn` requires `calibration.pantheon_disjoint`, which the model does not grant"
       },
       {
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.fields_central_rates",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
-      },
-      {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
-        "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
         "id": "goal:module:unproved_assumption:regime.stellar_clock",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "1e74a4a230d9991453b765a77ec0313132763e4d119af1dc7724ac0b3497ef9f",
+    "ir_sha256": "10f5fd8c25b0fd56d09caeb0194a537a4b1233eb6b33edfed89a9b377bb59076",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -219,7 +226,7 @@
               "observation_sha256": "inline:valcin_2026_gc_age",
               "prediction_sha256": "bridge:compensated_lambda_ltb.age.globular_cluster",
               "axis_sha256": "",
-              "value": "91125928495932810140994875992055038843/85070591730234615865843651857942052864",
+              "value": "45562964247966405070495372507615722939/42535295865117307932921825928971026432",
               "unit": "dimensionless"
             }
           }
@@ -232,17 +239,17 @@
               "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
               "introduced_by": "candidate compensated_lambda_ltb.age.globular_cluster"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate compensated_lambda_ltb.age.globular_cluster"
+            },
             "ontology.cand.compensated_patch": {
               "id": "ontology.cand.compensated_patch",
               "kind": "physical_ontology",
               "statement": "Central comoving observer, spherical GR dust and Lambda, flat exterior, common bang time, mass proportional to r^3 and the compact P3 curvature profile of Camarena et al., Eqs. (2)-(13).",
               "introduced_by": "candidate compensated_lambda_ltb"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate compensated_lambda_ltb.age.globular_cluster"
             },
             "stat.box_bound_modeling": {
               "id": "stat.box_bound_modeling",
@@ -292,8 +299,8 @@
           "at.matter_h2.hi": "3/20",
           "at.matter_h2.lo": "13/100",
           "at.matter_h2.unit": "Dimensionless",
-          "chi2.hi": "91125928495932810140994875992055038843/85070591730234615865843651857942052864",
-          "chi2_min.hi": "117584846989772190345802604941264385791/2722258935367507707706996859454145691648",
+          "chi2.hi": "45562964247966405070495372507615722939/42535295865117307932921825928971026432",
+          "chi2_min.hi": "117584846989772190345787616283683749701/2722258935367507707706996859454145691648",
           "chi2_min.lo": "0",
           "param.delay.hi": "2/5",
           "param.delay.lo": "1/5",
@@ -746,6 +753,12 @@
               "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
               "introduced_by": "candidate compensated_lambda_ltb.sn.m_b_pantheon_plus"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate compensated_lambda_ltb.age.globular_cluster"
+            },
             "ontology.cand.compensated_patch": {
               "id": "ontology.cand.compensated_patch",
               "kind": "physical_ontology",
@@ -757,12 +770,6 @@
               "kind": "regime_approximation",
               "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
               "introduced_by": "candidate compensated_lambda_ltb.bbn.deuterium_ratio, candidate compensated_lambda_ltb.bbn.helium_mass_fraction"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate compensated_lambda_ltb.age.globular_cluster"
             },
             "stat.abundance_marginal": {
               "id": "stat.abundance_marginal",
@@ -899,7 +906,7 @@
           "cooke_2018_dh.chi2.hi": "1327926917844129497722069/77371252455336267181195264",
           "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::deuterium,std.cosmology.expansion::helium,std.cosmology.expansion::age",
           "pantheon_plus_calibrator_mb.chi2.hi": "0",
-          "valcin_2026_gc_age.chi2.hi": "1294977330643587409625111/1208925819614629174706176",
+          "valcin_2026_gc_age.chi2.hi": "1294977330643587409625053/1208925819614629174706176",
           "witness.M_B": "-192488845401/10000000000",
           "witness.M_B.unit": "mag",
           "witness.b": "1807/80000",

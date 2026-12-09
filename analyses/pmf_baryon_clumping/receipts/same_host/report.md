@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-e8ecd441ba9618378172598e125611b4cf0fed4556ac94cfd4191682729f25d2`
+- Attempt: `attempt-5c4e0a36f6e43af3f7ca09b577e0f6ce1932b2a17892b1466dd8fc2f207d6435`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
-- IR SHA-256: `0cd408f6f4b9bbf94fb8f0e3075d8dd807ad88a7b8e98dc93c7fd6c95e0481c5`
-- Inputs SHA-256: `4945dfc5f70039846b5b350f8e8fbd3d2b7d8c3bcb0cc4271c1e129b69c1895e`
-- Body SHA-256: `81efdf32e479a4a16d8f4dfedc97651ab8abf0f6c1afe8a5704b7a9b9efeaa15`
+- IR SHA-256: `435c07080fc05ca4979675bb508ee19b45fc4f2c2a3f9958fae0da9509367f97`
+- Inputs SHA-256: `248dbb7158810a8ba2c260508c48ea4280d9462982da347a3ce70f1dff216712`
+- Body SHA-256: `4b2075c734f3e7d5bcf05ebb2ec074ab8cd9a1e556e8ebc05ff40b66674f4fb4`
 
 ## Audit Summary
 
@@ -17,9 +17,9 @@
 
 1 open: unproved_assumption=1
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -28,7 +28,17 @@
 | total_obligations | 1 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 5 |
+| `open_premises` | 1 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.paired_stellar_reduction`
 
 ## Findings
 

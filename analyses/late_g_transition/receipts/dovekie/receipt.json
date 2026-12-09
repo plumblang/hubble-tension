@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
+      "489ecbcd647d2d9fc926c9596cd9180dfbf26fd604aa41064105fba58e4f12b3"
     ],
-    "attempt_id": "attempt-7975e4d2107282bc340addeea7d3c1c8cf6662ccd632a8e0c2e3fe6b53e88e0d",
-    "timestamp_utc": "unix:1796631828",
+    "attempt_id": "attempt-6ef54e52a694ed05a1eb459f4414895da6907914b29d5bc1f78b5b288976edb2",
+    "timestamp_utc": "unix:1796776054",
     "plumb_version": "0.2.0",
     "target": "analyses/late_g_transition/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "63385e0f6d671f7b65460af90f60252a93581bfb90bf65661c3693b43c32d628",
-    "ir_sha256": "7e26903e15292c9bb83d000b1607dbfcb1529c2f49da89a5f7d17b9e32e69520",
-    "body_sha256": "8424785f8a1fe0c3b6496f906c16b784571bf234905eefe1ffd25a602c936c63",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "e86d8cd5acaa15ca0e899d81c9e599e6fbf7edae4b25222bc548944f5e692e0c",
+    "ir_sha256": "d37c5c5f36b8674bfb2d7174c1aa9277f6c44998430f786f2b05c13d4bcb2102",
+    "body_sha256": "001689b07397951f6eff10e228709e3267ac6128ec2bdba64c3791270de8a4ec",
     "execution": {
       "state": "completed"
     }
@@ -43,16 +43,19 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 10,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 10,
+        "open_premises": 4,
+        "tested_domain": 4
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.cand.chandrasekhar_luminosity",
-        "regime.gl8_quadrature",
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 4
+      ]
     },
     "open_goals": [
       {
@@ -61,15 +64,15 @@
         "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "late_g_transition_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.cold_dark_matter",
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.cold_dark_matter",
               "regime.template_near_fiducial"
             ]
@@ -83,16 +86,16 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "late_g_transition_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.shoes_2022_baseline",
           "calibration.sn_standardization",
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.shoes_2022_baseline",
               "calibration.sn_standardization",
               "regime.r22_kinematic_q0j0"
@@ -102,28 +105,32 @@
         "summary": "`shoes_2022_mb_marginal` requires `calibration.shoes_2022_baseline`, `calibration.sn_standardization`, `regime.r22_kinematic_q0j0`, which the model does not grant"
       },
       {
-        "id": "goal:module:unproved_assumption:regime.cand.chandrasekhar_luminosity",
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
         "kind": "unproved_assumption",
-        "summary": "`regime.cand.chandrasekhar_luminosity` (regime_approximation) is not discharged: Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2)."
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "id": "goal:module:unproved_assumption:regime.cand.chandrasekhar_luminosity",
         "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.cand.chandrasekhar_luminosity` (regime_approximation) is not discharged: Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2)."
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "7e26903e15292c9bb83d000b1607dbfcb1529c2f49da89a5f7d17b9e32e69520",
+    "ir_sha256": "d37c5c5f36b8674bfb2d7174c1aa9277f6c44998430f786f2b05c13d4bcb2102",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -252,7 +259,7 @@
               "prediction_sha256": "bridge:late_g_transition_dovekie.split",
               "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b",
               "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
-              "value": "[1657202743730465/70368744177664, 6628810974923641/281474976710656]",
+              "value": "[1657202743730465/70368744177664, 6628810974921973/281474976710656]",
               "unit": "1"
             }
           }
@@ -263,6 +270,12 @@
               "id": "calibration.dovekie_split",
               "kind": "calibration_and_instrument",
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
+              "introduced_by": "candidate late_g_transition_dovekie.split"
+            },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate late_g_transition_dovekie.split"
             },
             "ontology.cand.late_g_transition": {
@@ -276,12 +289,6 @@
               "kind": "regime_approximation",
               "statement": "Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2).",
               "introduced_by": "candidate late_g_transition"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate late_g_transition_dovekie.split"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -333,7 +340,7 @@
           "at.prior_g.hi": "1",
           "at.prior_g.lo": "4/5",
           "at.prior_g.unit": "Dimensionless",
-          "chi2.hi": "6628810974923641/281474976710656",
+          "chi2.hi": "6628810974921973/281474976710656",
           "chi2.lo": "1657202743730465/70368744177664",
           "witness.des_offset": "0",
           "witness.des_offset.unit": "mag",

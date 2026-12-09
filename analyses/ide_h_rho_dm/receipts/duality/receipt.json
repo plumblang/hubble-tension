@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-fb20796a7dc6bec316c66aab831002b0ec78a9fa5392008e0a542c8a917bec21",
-    "timestamp_utc": "unix:1796631818",
+    "attempt_id": "attempt-69303c2e41f9d216f636fbb6bd17f99aa6d1a29993733c6d660558378d011946",
+    "timestamp_utc": "unix:1796776052",
     "plumb_version": "0.2.0",
     "target": "analyses/ide_h_rho_dm/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "3fd86280a65eace7fe148a30148452c862df35d9d579d20dc5c6fc96463de721",
-    "ir_sha256": "59e2b9a2ec506ad1109584baeea0fe9e3f58e6e1502367e6d09d74b37b37abea",
-    "body_sha256": "c863c43af18635deadfbb3df4218dbc2cfaeca6c48450a306e68e2949178c384",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "d342e645f0ddef585b2824d5372d7be2f4ce72da4f0683fe71287af5aadff8f2",
+    "ir_sha256": "ddb264976dcba6f167e5b06c45fb6c28c0908965ecdce87d8d1720dd5973c5aa",
+    "body_sha256": "075c05fd6fac9dd545ea08a2583782dea472008b05206b5a9b07992d15107dcb",
     "execution": {
       "state": "completed"
     }
@@ -44,15 +44,18 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 2,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 2,
+        "open_premises": 3,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
         "regime.cand.ide_late_dust",
         "regime.flat_lcdm_background",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 0
+      ]
     },
     "open_goals": [
       {
@@ -61,38 +64,43 @@
         "block": "std.cosmology.duality::duality_tilt",
         "observation": "desi_dr2_bao",
         "theory": "ide_h_rho_dm",
-        "missing_or_revoked_premises": [
-          "ontology.cold_dark_matter"
+        "missing_premises": [
+          "ontology.cold_dark_matter",
+          "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
-              "ontology.cold_dark_matter"
+            "missing_premises": [
+              "ontology.cold_dark_matter",
+              "regime.template_near_fiducial"
             ]
           }
         ],
-        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, which the model does not grant"
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, `regime.template_near_fiducial`, which the model does not grant"
       },
       {
         "id": "goal:module:unproved_assumption:regime.cand.ide_late_dust",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.ide_late_dust` (regime_approximation) is not discharged: Late background drops radiation and treats the massive neutrino as nonrelativistic, including in the age integral."
       },
       {
         "id": "goal:module:unproved_assumption:regime.flat_lcdm_background",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "59e2b9a2ec506ad1109584baeea0fe9e3f58e6e1502367e6d09d74b37b37abea",
+    "ir_sha256": "ddb264976dcba6f167e5b06c45fb6c28c0908965ecdce87d8d1720dd5973c5aa",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -189,7 +197,10 @@
         "active_biases": [
           "artola_2026_duality_tilt.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.desi_dr2_bao": "ontology.cold_dark_matter,regime.template_near_fiducial"
+        }
       }
     }
   }

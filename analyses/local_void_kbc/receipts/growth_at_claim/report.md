@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-ef09b2526258fc3f65b87fc627ada5de63ba45bb5f710e7d270a89d4807ff363`
+- Attempt: `attempt-4cf4fd6e996c043dcfda135144ed2c4b1ad0d95630e25df2f7b380cdd85fc5d3`
 - Target: `analyses/local_void_kbc/candidate.plumb`
-- IR SHA-256: `80280f2babf4e54b3aa322e19e9f30bec84081e0c8b28c3d2429500dceee71fb`
-- Inputs SHA-256: `4e96b1a62b0622045bae31b48e9c69ee271feff617e7c4480018c46634138e9c`
-- Body SHA-256: `f7aef870eac82279188571ff58738b313d06f0599bedfb6dea0a5b00cbbe1dc4`
+- IR SHA-256: `fe50431ba94b1ed6731a2adf71653f373c7f28ed3667105678702f33ef0eefb6`
+- Inputs SHA-256: `cda792d2b45534c8995ff3e4abe23f5c1c1941486403a9f87148310b7caab099`
+- Body SHA-256: `94623a60d61dda6139ab03d128ee33ca78da5f687acd5e4735fbd5d0ec674525`
 
 ## Audit Summary
 
@@ -19,13 +19,13 @@
 
 5 open: broken_premise=2  unproved_assumption=3
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.growth::growth_desi / desi_dr1_lrg2_fsigma8` | `regime.shapefit_response`, `regime.velocity_index` | supply a reviewed bridge granting `regime.shapefit_response`, `regime.velocity_index` for `desi_dr1_lrg2_fsigma8` |
-| `broken_premise` | `std.cosmology.growth::shear_s8 / des_y6_s8` | `regime.s8_reduction` | supply a reviewed bridge granting `regime.s8_reduction` for `des_y6_s8` |
-| `unproved_assumption` | `regime.s8_reduction` |  | `regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response |
-| `unproved_assumption` | `regime.shapefit_response` |  | `regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10 |
-| `unproved_assumption` | `regime.velocity_index` |  | `regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity |
+| `broken_premise` | `std.cosmology.growth::growth_desi / desi_dr1_lrg2_fsigma8` | `regime.shapefit_response`, `regime.velocity_index` | grant `regime.shapefit_response`, `regime.velocity_index` through a reviewed prediction or rule for `desi_dr1_lrg2_fsigma8` |
+| `broken_premise` | `std.cosmology.growth::shear_s8 / des_y6_s8` | `regime.s8_reduction` | grant `regime.s8_reduction` through a reviewed prediction or rule for `des_y6_s8` |
+| `unproved_assumption` | `regime.s8_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.shapefit_response` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.velocity_index` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -34,7 +34,17 @@
 | total_obligations | 2 |
 | `blocked` | 2 |
 
-- Assumptions: 0 discharged, 1 postulates, 1 calibration floor, 3 burn-down targets, 6 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 1 |
+| `open_premises` | 3 |
+| `tested_domain` | 6 |
+
+Open premises: `regime.s8_reduction`, `regime.shapefit_response`, `regime.velocity_index`
 
 ## Findings
 

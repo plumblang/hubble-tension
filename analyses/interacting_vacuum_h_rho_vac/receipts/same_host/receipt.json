@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-d4144ac8138f4d2303be4482f380ff421bbba2e6c9066407bcbc6cf8778fdd3c",
-    "timestamp_utc": "unix:1796631827",
+    "attempt_id": "attempt-0097993fbc1dff88decd078fe7666065f3dd7c273233cfdb15f6816c3fc48f00",
+    "timestamp_utc": "unix:1796776053",
     "plumb_version": "0.2.0",
     "target": "analyses/interacting_vacuum_h_rho_vac/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "f836dfabce367de90c0575a04d2db240ff6012bd9a335aa5d2c849893d2aab23",
-    "ir_sha256": "911b029a0d932541a009303dc381bc460691ece420a8afe8069a55e9a2bbd57f",
-    "body_sha256": "0a2c11253af0493c29888a936bff7a24ca0daa139ebaffe512cb3a48b7c35de5",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "d4032077a7e81761010642881180736f956d4b38c376f9b0b4aca6c16e88687f",
+    "ir_sha256": "5256dedd007300abb7a7359cd634d696c0875d1f82b28304d12249357d3cf047",
+    "body_sha256": "98094280f1d4f3bacea9bf5ee70cfd717dc2a6e73e26680e5c53da24cf759775",
     "execution": {
       "state": "completed"
     }
@@ -38,29 +38,34 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 8,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 8,
+        "open_premises": 2,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
         "regime.paired_stellar_reduction",
         "regime.stellar_clock"
-      ],
-      "tested_domain": 0
+      ]
     },
     "open_goals": [
       {
         "id": "goal:module:unproved_assumption:regime.paired_stellar_reduction",
         "kind": "unproved_assumption",
-        "summary": "`regime.paired_stellar_reduction` (regime_approximation) is not discharged: "
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.paired_stellar_reduction` (regime_approximation) is not discharged: Subtract the released moduli for the same galaxy. Pair R24 Table A1 HST Cepheids with F25 Table 2 JWST F115W TRGB, counting each host once. For JAGB comparisons use the hosts whose JAGB luminosity-function mode converged with radius, as in F25 §VII.3."
       },
       {
         "id": "goal:module:unproved_assumption:regime.stellar_clock",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "911b029a0d932541a009303dc381bc460691ece420a8afe8069a55e9a2bbd57f",
+    "ir_sha256": "5256dedd007300abb7a7359cd634d696c0875d1f82b28304d12249357d3cf047",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
@@ -126,7 +131,7 @@
             "calibration.n4258_only": {
               "id": "calibration.n4258_only",
               "kind": "calibration_and_instrument",
-              "statement": "",
+              "statement": "Use NGC 4258 as the sole geometric anchor for both indicators, as in R24 Table A1 and F25 §V. Put the Cepheid moduli on the F25 NGC 4258 reference. The shared geometric modulus cancels in each paired difference.",
               "introduced_by": "cchp_r24_ceph_minus_trgb"
             },
             "calibration.ngc4258_maser_disk": {
@@ -156,7 +161,7 @@
             "regime.paired_stellar_reduction": {
               "id": "regime.paired_stellar_reduction",
               "kind": "regime_approximation",
-              "statement": "",
+              "statement": "Subtract the released moduli for the same galaxy. Pair R24 Table A1 HST Cepheids with F25 Table 2 JWST F115W TRGB, counting each host once. For JAGB comparisons use the hosts whose JAGB luminosity-function mode converged with radius, as in F25 §VII.3.",
               "introduced_by": "cchp_r24_ceph_minus_trgb"
             },
             "regime.stellar_clock": {

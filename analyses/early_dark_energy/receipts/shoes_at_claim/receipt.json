@@ -2,17 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
-      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+      "9a343b529470f5f859ee789a0384416ab832c024a82de77f8a41e6f8b24300e2"
     ],
-    "attempt_id": "attempt-de03e18d2dcc1c06d135fa69872ff7ec7c317264fa52b696fc666011dd496df3",
-    "timestamp_utc": "unix:1796631815",
+    "attempt_id": "attempt-7fbe301e8a6f5c4c7b261a4a1c60d1ba6a7a74678f7341b062486e1c094fed0b",
+    "timestamp_utc": "unix:1796776050",
     "plumb_version": "0.2.0",
     "target": "analyses/early_dark_energy/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "396408d055613f9753ed2d37fd0ce83f7745915f4a32c358aa8599139e60eccc",
-    "ir_sha256": "b07c28519f536f14b2c4dd10161b7c7cf8a0eb80e42d46f0219b5a37e5ce43c1",
-    "body_sha256": "890cc9b39251fd24f77583ee9f68dd8a77b458088dd57fb456218086b8f008c1",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "d62cd013ecbce87d145cdaa454818ae901125dff8af0d0f013df22129a92ff05",
+    "ir_sha256": "601e3aea961ee4a7006e668909d65dede12c895e523ef6e213c292d9b2feb92d",
+    "body_sha256": "be47e2e224fc515a5ec8fbcc2b56019943c9c38b0174ea4984743980cc33f118",
     "execution": {
       "state": "completed"
     }
@@ -43,17 +42,20 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 18,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 18,
+        "open_premises": 5,
+        "tested_domain": 23
+      },
+      "open_premise_ids": [
         "regime.bbn_equivalent_radiation",
         "regime.early_cmb_compression",
         "regime.fields_central_rates",
         "regime.stellar_clock",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 23
+      ]
     },
     "open_goals": [
       {
@@ -62,14 +64,14 @@
         "block": "std.cosmology.expansion::age",
         "observation": "valcin_2026_gc_age",
         "theory": "early_dark_energy_shoes",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.cluster_clock"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "valcin_2026_gc_age",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.cluster_clock"
             ]
           }
@@ -82,15 +84,15 @@
         "block": "std.cosmology.expansion::bao",
         "observation": "desi_dr2_bao",
         "theory": "early_dark_energy_shoes",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.cold_dark_matter",
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.cold_dark_matter",
               "regime.template_near_fiducial"
             ]
@@ -104,15 +106,15 @@
         "block": "std.cosmology.expansion::clocks",
         "observation": "moresco_2020_cc15",
         "theory": "early_dark_energy_shoes",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.cc_bc03",
           "regime.stellar_clock"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "moresco_2020_cc15",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.cc_bc03",
               "regime.stellar_clock"
             ]
@@ -126,15 +128,15 @@
         "block": "std.cosmology.expansion::early",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "early_dark_energy_shoes",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -148,14 +150,14 @@
         "block": "std.cosmology.expansion::sn_shape",
         "observation": "pantheon_plus_disjoint_sn",
         "theory": "early_dark_energy_shoes",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.pantheon_disjoint"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "pantheon_plus_disjoint_sn",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.pantheon_disjoint"
             ]
           }
@@ -165,31 +167,36 @@
       {
         "id": "goal:module:unproved_assumption:regime.bbn_equivalent_radiation",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.bbn_equivalent_radiation` (regime_approximation) is not discharged: Constant equivalent radiation at weak freezeout"
       },
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.fields_central_rates",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
       },
       {
         "id": "goal:module:unproved_assumption:regime.stellar_clock",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "b07c28519f536f14b2c4dd10161b7c7cf8a0eb80e42d46f0219b5a37e5ce43c1",
+    "ir_sha256": "601e3aea961ee4a7006e668909d65dede12c895e523ef6e213c292d9b2feb92d",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,

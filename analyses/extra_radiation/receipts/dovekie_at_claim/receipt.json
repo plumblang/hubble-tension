@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
+      "489ecbcd647d2d9fc926c9596cd9180dfbf26fd604aa41064105fba58e4f12b3"
     ],
-    "attempt_id": "attempt-7a7fb33c8fd84182b6f35a862a1565fbcdb35190ed49f34d5af0d05bee786a42",
-    "timestamp_utc": "unix:1796631817",
+    "attempt_id": "attempt-28c37db59d47130567700f5f02a8b26588684be3db069e66825764d8c882a56e",
+    "timestamp_utc": "unix:1796776051",
     "plumb_version": "0.2.0",
     "target": "analyses/extra_radiation/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "828fa0f233bdcc0a38896e343b35e40f3fde272fc40cfdf9bab97eb34513d50a",
-    "ir_sha256": "c900672b585503cdf7a7cff195e48c2c8290928ed9b5b324b92d40578b94b75e",
-    "body_sha256": "0ae8be25e3c02dfaa5dd88e191c8d4c1ac39e6584fbc7c6ad02cea41b7f67bc8",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "0f3ab8d990b4564b72e56015d0f8a85179418d838db616626f8a5868663491e6",
+    "ir_sha256": "5c1246252a2b317872b55f7d0f64f7e9ca83a4bcd524c233bb8875e5188a8e81",
+    "body_sha256": "f2126028165604d92edeab1276da89ecb9114e330cad765817c45f06dfdadd33",
     "execution": {
       "state": "completed"
     }
@@ -46,16 +46,19 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 11,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 11,
+        "open_premises": 4,
+        "tested_domain": 14
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.cand.endpoint_proxy",
-        "regime.gl8_quadrature",
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 14
+      ]
     },
     "open_goals": [
       {
@@ -64,14 +67,14 @@
         "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "extra_radiation_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -84,14 +87,14 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "extra_radiation_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.r22_kinematic_q0j0"
             ]
           }
@@ -99,28 +102,32 @@
         "summary": "`shoes_2022_mb_marginal` requires `regime.r22_kinematic_q0j0`, which the model does not grant"
       },
       {
-        "id": "goal:module:unproved_assumption:regime.cand.endpoint_proxy",
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
         "kind": "unproved_assumption",
-        "summary": "`regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template."
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "id": "goal:module:unproved_assumption:regime.cand.endpoint_proxy",
         "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template."
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "c900672b585503cdf7a7cff195e48c2c8290928ed9b5b324b92d40578b94b75e",
+    "ir_sha256": "5c1246252a2b317872b55f7d0f64f7e9ca83a4bcd524c233bb8875e5188a8e81",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -282,7 +289,7 @@
               "prediction_sha256": "bridge:extra_radiation_dovekie.split",
               "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b",
               "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
-              "value": "[7159624348091665/281474976710656, 7159624348093517/281474976710656]",
+              "value": "[7159624348091665/281474976710656, 3579812174045893/140737488355328]",
               "unit": "1"
             }
           }
@@ -295,17 +302,17 @@
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate extra_radiation_dovekie.split"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate extra_radiation_dovekie.split"
+            },
             "ontology.cand.thermal_relic": {
               "id": "ontology.cand.thermal_relic",
               "kind": "physical_ontology",
               "statement": "Signed change in massless thermal radiation present through BBN, unchanged nuclear rates, and no change to electron-neutrino weak spectra.",
               "introduced_by": "candidate extra_radiation"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate extra_radiation_dovekie.split"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -362,7 +369,7 @@
           "at.little_h.unit": "Dimensionless",
           "at.neff.fixed": "2833508707/1000000000",
           "at.neff.unit": "Dimensionless",
-          "chi2.hi": "7159624348093517/281474976710656",
+          "chi2.hi": "3579812174045893/140737488355328",
           "chi2.lo": "7159624348091665/281474976710656",
           "witness.b": "558909577/25000000000",
           "witness.b.unit": "Dimensionless",

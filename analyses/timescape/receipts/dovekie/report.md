@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-0e65c23078d1f0ed8a9047945870d42a49a8087542aaf14cfc434453ed9da540`
+- Attempt: `attempt-61c3f7792f0d1a737257cdb0507977cfee4d5e5f8708a024d013c5ca6af776d5`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `2e10f262699a27310b633425c2d7fbdac242a35f17e4e1752b29752f1f1bcd90`
-- Inputs SHA-256: `4a518f1094b1238398242f47d99d3615beb1486d0c28c061fbf451477bc57db5`
-- Body SHA-256: `2e256db0f524cd41183ff6e1773fa04870bbc59f73c5e509e35ffabd1f98f72d`
+- IR SHA-256: `0ee4ab30d46a3ec4546d7732d345af27c179bb7c43efa076cdee9da3265bcffe`
+- Inputs SHA-256: `399a2c5202a3f07365a3aa23e3eb65857630328c64a9da16cd1591b1c8f4af15`
+- Body SHA-256: `b07738311ad6dd1d0551a37d1dec15449689964034f462d69dcbadc3ea5891ca`
 
 ## Audit Summary
 
@@ -19,12 +19,12 @@
 
 4 open: broken_premise=2  unproved_assumption=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | supply a reviewed bridge granting `ontology.cold_dark_matter`, `regime.template_near_fiducial` for `desi_dr2_bao` |
-| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | supply a reviewed bridge granting `regime.r22_kinematic_q0j0` for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` |  | `regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -34,10 +34,20 @@
 | `blocked` | 2 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 11 calibration floor, 2 burn-down targets, 3 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 11 |
+| `open_premises` | 2 |
+| `tested_domain` | 3 |
+
+Open premises: `regime.r22_kinematic_q0j0`, `regime.template_near_fiducial`
 
 ## Findings
 
   - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=5, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[7593936580811419/281474976710656, 3796968297139269/140737488355328] (~[26.979082, 26.979082]))  [assumptions=5, ontology=1]
+  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[7593936580811419/281474976710656, 1898484145285841/70368744177664] (~[26.979082, 26.979082]))  [assumptions=5, ontology=1]
   - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=11, ontology=1]

@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-cc664b783a3a9de2a82ab794b3d087dab4551aff87bb5c0289dd16351e1a5dc4",
-    "timestamp_utc": "unix:1796631814",
+    "attempt_id": "attempt-b5fcb9c6082f71c70eb3d7eaa01030cd63faee06787f5fd5c38666882fbff9e3",
+    "timestamp_utc": "unix:1796776050",
     "plumb_version": "0.2.0",
     "target": "analyses/compensated_lambda_ltb/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "e309e3193dbd330bdb077638b43110376bad48bcd2e9f8589105fc589ad3713f",
-    "ir_sha256": "7d7895dcc76f63adb764b786325c7d72eddfced6ca4df1bf47e89be4c825ae4d",
-    "body_sha256": "21ae2fb971eb6f2cdf912a2fd4aacbd87afb75f18c0e8395771bd9075ae0af40",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "3f2100953c7379a03b4d87377e135e8e4edd535fdd1674f5e5ff49e4af74673a",
+    "ir_sha256": "8b95732b17441866262ef437decce263e3833e1207a440fd2305336b3c52b8e7",
+    "body_sha256": "72f643da4c11f34e5806639c951585975e8e4f6c859e6a2c511b25c22c722d2b",
     "execution": {
       "state": "completed"
     }
@@ -41,17 +41,20 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 9,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 9,
+        "open_premises": 5,
+        "tested_domain": 3
+      },
+      "open_premise_ids": [
         "regime.cand.drag_transport",
         "regime.cand.exterior_ray",
         "regime.early_cmb_compression",
         "regime.h0dn_flow_cosmography",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 3
+      ]
     },
     "open_goals": [
       {
@@ -60,14 +63,14 @@
         "block": "std.cosmology.expansion.h0dn::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "compensated_lambda_ltb_at_claim",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -80,15 +83,15 @@
         "block": "std.cosmology.expansion.h0dn::early_cmb",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "compensated_lambda_ltb_at_claim",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -102,16 +105,16 @@
         "block": "std.cosmology.expansion.h0dn::h0dn_local",
         "observation": "h0dn_v00_h0_mb",
         "theory": "compensated_lambda_ltb_at_claim",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.h0dn_flow_cosmography",
           "stat.h0dn_gls",
           "stat.h0dn_range_projection"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "h0dn_v00_h0_mb",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.h0dn_flow_cosmography",
               "stat.h0dn_gls",
               "stat.h0dn_range_projection"
@@ -123,31 +126,36 @@
       {
         "id": "goal:module:unproved_assumption:regime.cand.drag_transport",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.drag_transport` (regime_approximation) is not discharged: The exterior dust carries an initially isotropic, comoving ruler. Its effective early matching and DESI template transfer are unqualified."
       },
       {
         "id": "goal:module:unproved_assumption:regime.cand.exterior_ray",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.exterior_ray` (regime_approximation) is not discharged: Outside the matching radius, use the flat dust-Lambda solution with the redshift and area distance transported across the central patch."
       },
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.h0dn_flow_cosmography",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "7d7895dcc76f63adb764b786325c7d72eddfced6ca4df1bf47e89be4c825ae4d",
+    "ir_sha256": "8b95732b17441866262ef437decce263e3833e1207a440fd2305336b3c52b8e7",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,

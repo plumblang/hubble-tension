@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-ecdaa890c32ab1f5038382c30325b5a522235cf53c6880c398df167ffdd04211",
-    "timestamp_utc": "unix:1796631832",
+    "attempt_id": "attempt-97738ae68067c89f96c021d807ecc8b1e77ae7e3c126aaf8fa1a461b4c26eb81",
+    "timestamp_utc": "unix:1796776056",
     "plumb_version": "0.2.0",
     "target": "analyses/pmf_baryon_clumping/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "e29ddece482b43cfef504d512eb33a045492d1703f603b2781a12509b8abff57",
-    "ir_sha256": "cf74563521e9fa42742a7aa34c563096795a52bd0b225c4cbc68d53cd501e537",
-    "body_sha256": "9388ca6d93e8b8775a2ecf49762dee045bf3788d430d14a5113da2eb8ed8996c",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "7e7edbbe6775a6943ca1582e74768459fe51344d4be4ddc39e0bab6fa5885344",
+    "ir_sha256": "43057e76ef3df7ace87e2e24d9240a0b50ed35f51c92066eb092ec0fb716827e",
+    "body_sha256": "b4d1a7a4638acbd20e3811357b66a789648bbff8b7382a116a337955473fddc0",
     "execution": {
       "state": "completed"
     }
@@ -35,23 +35,27 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 1,
-      "calibration_floor": 5,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 5,
+        "open_premises": 1,
+        "tested_domain": 4
+      },
+      "open_premise_ids": [
         "regime.paired_stellar_reduction"
-      ],
-      "tested_domain": 4
+      ]
     },
     "open_goals": [
       {
         "id": "goal:module:unproved_assumption:regime.paired_stellar_reduction",
         "kind": "unproved_assumption",
-        "summary": "`regime.paired_stellar_reduction` (regime_approximation) is not discharged: "
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.paired_stellar_reduction` (regime_approximation) is not discharged: Subtract the released moduli for the same galaxy. Pair R24 Table A1 HST Cepheids with F25 Table 2 JWST F115W TRGB, counting each host once. For JAGB comparisons use the hosts whose JAGB luminosity-function mode converged with radius, as in F25 §VII.3."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "cf74563521e9fa42742a7aa34c563096795a52bd0b225c4cbc68d53cd501e537",
+    "ir_sha256": "43057e76ef3df7ace87e2e24d9240a0b50ed35f51c92066eb092ec0fb716827e",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
@@ -105,7 +109,7 @@
             "calibration.n4258_only": {
               "id": "calibration.n4258_only",
               "kind": "calibration_and_instrument",
-              "statement": "",
+              "statement": "Use NGC 4258 as the sole geometric anchor for both indicators, as in R24 Table A1 and F25 §V. Put the Cepheid moduli on the F25 NGC 4258 reference. The shared geometric modulus cancels in each paired difference.",
               "introduced_by": "cchp_r24_ceph_minus_trgb"
             },
             "calibration.ngc4258_maser_disk": {
@@ -123,7 +127,7 @@
             "regime.paired_stellar_reduction": {
               "id": "regime.paired_stellar_reduction",
               "kind": "regime_approximation",
-              "statement": "",
+              "statement": "Subtract the released moduli for the same galaxy. Pair R24 Table A1 HST Cepheids with F25 Table 2 JWST F115W TRGB, counting each host once. For JAGB comparisons use the hosts whose JAGB luminosity-function mode converged with radius, as in F25 §VII.3.",
               "introduced_by": "cchp_r24_ceph_minus_trgb"
             },
             "stat.anchor_systematic_gaussian": {

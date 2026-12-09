@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-fba9db3bcc3453a56fdae9e20315a8528745c3703d9b1d0a5e84269770adcc0c",
-    "timestamp_utc": "unix:1796631833",
+    "attempt_id": "attempt-e80dae49acd26930fc278780b725207bd940ee3b6e2950185048e4ab5fe0066a",
+    "timestamp_utc": "unix:1796776056",
     "plumb_version": "0.2.0",
     "target": "analyses/pmf_phenomenological_clumping/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "d282f6f6570b69b79a1ef385dfcba2f35defd010a9a716116777b4c0bd038d5b",
-    "ir_sha256": "6cf3cfdb2e6b3c716430d701e1fe0da5f0c900fefd9a0d6abd95101a6bf62788",
-    "body_sha256": "34fc3f02ba451a43f14d61774b07cecdf55b24444a3863c960b99a0a78046837",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "161a81a3480207e6087df0a5f615d1807e933f24a1b276ee30331b500f05146b",
+    "ir_sha256": "5238c6734df277ad58a898bde6fc841944c2327182e0d814f0a91b05bb70902e",
+    "body_sha256": "a87fb46079e09f83cac4f49cdbd42b78f6b1eb28becb4b59d6aecaadbc184b99",
     "execution": {
       "state": "completed"
     }
@@ -44,14 +44,17 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 2,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 2,
+        "open_premises": 2,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
         "regime.flat_lcdm_background",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 0
+      ]
     },
     "open_goals": [
       {
@@ -60,33 +63,37 @@
         "block": "std.cosmology.duality::duality_tilt",
         "observation": "desi_dr2_bao",
         "theory": "pmf_phenomenological_clumping",
-        "missing_or_revoked_premises": [
-          "ontology.cold_dark_matter"
+        "missing_premises": [
+          "ontology.cold_dark_matter",
+          "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
-              "ontology.cold_dark_matter"
+            "missing_premises": [
+              "ontology.cold_dark_matter",
+              "regime.template_near_fiducial"
             ]
           }
         ],
-        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, which the model does not grant"
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, `regime.template_near_fiducial`, which the model does not grant"
       },
       {
         "id": "goal:module:unproved_assumption:regime.flat_lcdm_background",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "6cf3cfdb2e6b3c716430d701e1fe0da5f0c900fefd9a0d6abd95101a6bf62788",
+    "ir_sha256": "5238c6734df277ad58a898bde6fc841944c2327182e0d814f0a91b05bb70902e",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -177,7 +184,10 @@
         "active_biases": [
           "artola_2026_duality_tilt.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.desi_dr2_bao": "ontology.cold_dark_matter,regime.template_near_fiducial"
+        }
       }
     }
   }

@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-cacf4d45196a061905d322dcbe216a053b1daca832a18f6c90f4a3d31fd4d392`
+- Attempt: `attempt-4c22fdfb665865341b500f4fc91197c15e6dfefbbce5cb9ae3fca89b51afa742`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
-- IR SHA-256: `eca94ba98f742885f1fa7907b11bebc15b42f5fa6c5a4437e8ed4c01c6921ec7`
-- Inputs SHA-256: `517b7d5a31d1baabf1b7466743d535b0bd5dcf00a9672c338e45fdd331127fc5`
-- Body SHA-256: `f7843db2615b24ac22e30b8870689f1ef2fad585b3f15a7b47692c31d25ec3f7`
+- IR SHA-256: `8c19355c2b0892bbc8294997886da105a9d63e7b678d5bba81620ca49cfc3726`
+- Inputs SHA-256: `66449d5d1fbab62d43c84e0e73c84962a978fc366529ae43f7a481f9c5fdc295`
+- Body SHA-256: `016c4cec974dca95599aa76863ea910fe66fdbd7639c024405ebb82f4c1d9941`
 
 ## Audit Summary
 
@@ -19,11 +19,11 @@
 
 3 open: broken_premise=1  unproved_assumption=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `ontology.cold_dark_matter` | supply a reviewed bridge granting `ontology.cold_dark_matter` for `desi_dr2_bao` |
-| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -32,7 +32,17 @@
 | total_obligations | 1 |
 | `blocked` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 2 calibration floor, 2 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 2 |
+| `open_premises` | 2 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.flat_lcdm_background`, `regime.template_near_fiducial`
 
 ## Findings
 

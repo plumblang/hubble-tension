@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-ecd5ea54e94f0eb10b99ec3277766ad93e77305765bc2fb80946d82fed88aa18`
+- Attempt: `attempt-81dbc1442400e7031fb84a2d7a9e084018b64eee180af3ca79b844ff0557a9e1`
 - Target: `analyses/local_void_kbc/candidate.plumb`
-- IR SHA-256: `6a2263b1ed796f13ea721f0c5826ece29d9c82ea17469816f279d9f4528da0f4`
-- Inputs SHA-256: `f4ccf3c2e49d4e503dc85c46a3740dcfd4ce9998da32e12abbc091fc58997cb6`
-- Body SHA-256: `9b940d6c63c6f469e16b678034daef61236551ef896a08b63140bbd591b290cb`
+- IR SHA-256: `c432cb4eccede42ffe3cce3036c71ffac9e983916cab20404616a3cec7032655`
+- Inputs SHA-256: `fecca3fb2c564399bedb0d32cee8e0eea2ce30c7e5e4c89fbe53d9b06c9a0143`
+- Body SHA-256: `c9cf468270177a1d938817f5a065c0f36200fd4752281b89401331dbe63526b4`
 
 ## Audit Summary
 
@@ -19,10 +19,10 @@
 
 2 open: broken_premise=1  unproved_assumption=1
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.same_host::paired_hosts / cchp_r24_ceph_minus_trgb` | `calibration.n4258_only`, `regime.paired_stellar_reduction` | supply a reviewed bridge granting `calibration.n4258_only`, `regime.paired_stellar_reduction` for `cchp_r24_ceph_minus_trgb` |
-| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
+| `broken_premise` | `std.cosmology.same_host::paired_hosts / cchp_r24_ceph_minus_trgb` | `calibration.n4258_only`, `regime.paired_stellar_reduction` | grant `calibration.n4258_only`, `regime.paired_stellar_reduction` through a reviewed prediction or rule for `cchp_r24_ceph_minus_trgb` |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -31,7 +31,17 @@
 | total_obligations | 1 |
 | `blocked` | 1 |
 
-- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 3 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 5 |
+| `open_premises` | 1 |
+| `tested_domain` | 3 |
+
+Open premises: `regime.paired_stellar_reduction`
 
 ## Findings
 

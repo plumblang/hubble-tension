@@ -1,32 +1,33 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-cfa916ae4e129841ed74e29d1b636919fb62515f45e7dac4fd735721f58a87cb",
-    "timestamp_utc": "unix:1796631915",
+    "attempt_id": "attempt-f4df8334328f8a72af7bdc4cabc3164b18a5cb873bdddcd772278d3304537575",
+    "timestamp_utc": "unix:1796776073",
     "plumb_version": "0.2.0",
     "target": "research/bbn_rates/extra_radiation.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "6f0000ba4c930226228b2f4b79c70ccc0521e6d49f3a6ccb1dc32308607c7077",
-    "ir_sha256": "5bbe742e679544092c8e6709353067b9e50e357164e121c809a5dfe2e576b964",
-    "body_sha256": "5619fd11903591fe1a8654f7f322c07e19d988c86faa3d6aef280ed535e54acb",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "9fe3b90409ae2df05caec8cae2c195b60e9f5975c2434bc9eff8eff3d9131435",
+    "ir_sha256": "9c47a358f5c1238595a97e68433004f7c19f299b043029f716440d6c6e569294",
+    "body_sha256": "ce8f4a91f868fcdd9dfd41c4c54f839289d6bd6779745f83459a7e5602c00878",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 1,
-      "calibration_floor": 4,
-      "burn_down_targets": [
-        "primat_signed_radiation::fixed.b",
-        "primat_signed_radiation::fixed.neff",
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 4,
+        "open_premises": 4,
+        "tested_domain": 2
+      },
+      "open_premise_ids": [
         "regime.conserved_baryon_photon_ratio",
         "regime.mossa_2020_rates",
         "regime.primat_bbn_history",
         "regime.primat_grid"
-      ],
-      "tested_domain": 0
+      ]
     },
     "open_goals": [
       {
@@ -35,7 +36,7 @@
         "block": "parthenope_signed_radiation",
         "observation": "mossa_2020_bbn_baryon_density",
         "theory": "act_signed_radiation",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.mossa_2020_rates"
         ],
         "promotion_targets": [
@@ -43,19 +44,19 @@
         ],
         "resolution_paths": [
           {
-            "action": "promote_via_supersedes",
+            "action": "promote_observation",
             "from_observation": "mossa_2020_bbn_baryon_density",
             "to_observations": [
               "cooke_2018_dh_for_bbn"
             ],
-            "revoked_premises": [
+            "missing_premises": [
               "regime.mossa_2020_rates"
             ]
           },
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "mossa_2020_bbn_baryon_density",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.mossa_2020_rates"
             ]
           }
@@ -68,14 +69,14 @@
         "block": "primat_changed_weak_history",
         "observation": "primat_signed_radiation_dh",
         "theory": "changed_weak_history",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.primat_bbn_history"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "primat_signed_radiation_dh",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.primat_bbn_history"
             ]
           }
@@ -83,38 +84,32 @@
         "summary": "`primat_signed_radiation_dh` requires `regime.primat_bbn_history`, which the model does not grant"
       },
       {
-        "id": "goal:module:unproved_assumption:primat_signed_radiation::fixed.b",
-        "kind": "unproved_assumption",
-        "summary": "`primat_signed_radiation::fixed.b` (mathematical_premise) is not discharged: b = omega_signed_radiation"
-      },
-      {
-        "id": "goal:module:unproved_assumption:primat_signed_radiation::fixed.neff",
-        "kind": "unproved_assumption",
-        "summary": "`primat_signed_radiation::fixed.neff` (mathematical_premise) is not discharged: neff = neff_act"
-      },
-      {
         "id": "goal:module:unproved_assumption:regime.conserved_baryon_photon_ratio",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.conserved_baryon_photon_ratio` (regime_approximation) is not discharged: Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination."
       },
       {
         "id": "goal:module:unproved_assumption:regime.mossa_2020_rates",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.mossa_2020_rates` (regime_approximation) is not discharged: Mossa et al. use second-release PArthENoPE with three active neutrinos (N_eff = 3.045), their LUNA proton-capture result and their updated deuteron-transfer rates."
       },
       {
         "id": "goal:module:unproved_assumption:regime.primat_bbn_history",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.primat_bbn_history` (regime_approximation) is not discharged: Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044."
       },
       {
         "id": "goal:module:unproved_assumption:regime.primat_grid",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.primat_grid` (regime_approximation) is not discharged: Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "5bbe742e679544092c8e6709353067b9e50e357164e121c809a5dfe2e576b964",
+    "ir_sha256": "9c47a358f5c1238595a97e68433004f7c19f299b043029f716440d6c6e569294",
     "coverage": {
       "total_obligations": 4,
       "counts": {
@@ -188,7 +183,8 @@
           "at.b.fixed": "558909577/25000000000",
           "at.b.unit": "Dimensionless",
           "at.neff.fixed": "2833508707/1000000000",
-          "at.neff.unit": "Dimensionless"
+          "at.neff.unit": "Dimensionless",
+          "conditioning.missing.mossa_2020_bbn_baryon_density": "regime.mossa_2020_rates"
         }
       },
       "primat_changed_weak_history": {
@@ -244,7 +240,10 @@
           "primat_signed_radiation_dh.noise"
         ],
         "checker_id": "gaussian_ldlt",
-        "bridge_id": "changed_weak_history.bbn.dh_residual"
+        "bridge_id": "changed_weak_history.bbn.dh_residual",
+        "measures": {
+          "conditioning.missing.primat_signed_radiation_dh": "regime.primat_bbn_history"
+        }
       },
       "primat_grid_reference": {
         "obligation_id": "primat_grid_reference",
@@ -347,13 +346,13 @@
             },
             "primat_signed_radiation::fixed.b": {
               "id": "primat_signed_radiation::fixed.b",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "b = omega_signed_radiation",
               "introduced_by": "primat_signed_radiation"
             },
             "primat_signed_radiation::fixed.neff": {
               "id": "primat_signed_radiation::fixed.neff",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "neff = neff_act",
               "introduced_by": "primat_signed_radiation"
             },

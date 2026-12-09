@@ -1,25 +1,23 @@
 # Plumb Receipt: `research/bbn_rates/extra_radiation.plumb`
 
-- Attempt: `attempt-cfa916ae4e129841ed74e29d1b636919fb62515f45e7dac4fd735721f58a87cb`
+- Attempt: `attempt-f4df8334328f8a72af7bdc4cabc3164b18a5cb873bdddcd772278d3304537575`
 - Target: `research/bbn_rates/extra_radiation.plumb`
-- IR SHA-256: `5bbe742e679544092c8e6709353067b9e50e357164e121c809a5dfe2e576b964`
-- Inputs SHA-256: `6f0000ba4c930226228b2f4b79c70ccc0521e6d49f3a6ccb1dc32308607c7077`
-- Body SHA-256: `5619fd11903591fe1a8654f7f322c07e19d988c86faa3d6aef280ed535e54acb`
+- IR SHA-256: `9c47a358f5c1238595a97e68433004f7c19f299b043029f716440d6c6e569294`
+- Inputs SHA-256: `9fe3b90409ae2df05caec8cae2c195b60e9f5975c2434bc9eff8eff3d9131435`
+- Body SHA-256: `ce8f4a91f868fcdd9dfd41c4c54f839289d6bd6779745f83459a7e5602c00878`
 
 ## Open Goals
 
-8 open: broken_premise=2  unproved_assumption=6
+6 open: broken_premise=2  unproved_assumption=4
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `parthenope_signed_radiation / mossa_2020_bbn_baryon_density` | `regime.mossa_2020_rates` | face `cooke_2018_dh_for_bbn` in place of `mossa_2020_bbn_baryon_density` |
-| `broken_premise` | `primat_changed_weak_history / primat_signed_radiation_dh` | `regime.primat_bbn_history` | supply a reviewed bridge granting `regime.primat_bbn_history` for `primat_signed_radiation_dh` |
-| `unproved_assumption` | `primat_signed_radiation::fixed.b` |  | `primat_signed_radiation::fixed.b` (mathematical_premise) is not discharged: b = omega_signed_radiation |
-| `unproved_assumption` | `primat_signed_radiation::fixed.neff` |  | `primat_signed_radiation::fixed.neff` (mathematical_premise) is not discharged: neff = neff_act |
-| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` |  | `regime.conserved_baryon_photon_ratio` (regime_approximation) is not discharged: Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination. |
-| `unproved_assumption` | `regime.mossa_2020_rates` |  | `regime.mossa_2020_rates` (regime_approximation) is not discharged: Mossa et al. use second-release PArthENoPE with three active neutrinos (N_eff = 3.045), their LUNA proton-capture result and their updated deuteron-transfer rates. |
-| `unproved_assumption` | `regime.primat_bbn_history` |  | `regime.primat_bbn_history` (regime_approximation) is not discharged: Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044. |
-| `unproved_assumption` | `regime.primat_grid` |  | `regime.primat_grid` (regime_approximation) is not discharged: Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate. |
+| `broken_premise` | `parthenope_signed_radiation / mossa_2020_bbn_baryon_density` | `regime.mossa_2020_rates` | test against `cooke_2018_dh_for_bbn` instead of `mossa_2020_bbn_baryon_density` (via `supersedes`) |
+| `broken_premise` | `primat_changed_weak_history / primat_signed_radiation_dh` | `regime.primat_bbn_history` | grant `regime.primat_bbn_history` through a reviewed prediction or rule for `primat_signed_radiation_dh` |
+| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.mossa_2020_rates` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.primat_bbn_history` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.primat_grid` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -30,7 +28,17 @@
 | `compared` | 1 |
 | `conflict` | 1 |
 
-- Assumptions: 0 discharged, 1 postulates, 4 calibration floor, 6 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 4 |
+| `open_premises` | 4 |
+| `tested_domain` | 2 |
+
+Open premises: `regime.conserved_baryon_photon_ratio`, `regime.mossa_2020_rates`, `regime.primat_bbn_history`, `regime.primat_grid`
 
 ## Findings
 

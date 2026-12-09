@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-48e221e503d5b846c2d6d4290ee3c52ad9a2074dc0589bee7e8658b2c6a3ff42`
+- Attempt: `attempt-05bfef42fec5ee2c739dfc2b79b3fa8decf1f53420e28c91f220afe6a3b93d19`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `21094ac9e332fc5e62b3910d8dbb96400f400b6726afe9cb69ae6fcc3a3c2043`
-- Inputs SHA-256: `21c31a154ee71b2b842635765cc18ddd7450287c915f1affbb74b1a51d4de9d0`
-- Body SHA-256: `9caccfd6726445dd0251fdfcfc32d2be26122cf722a18233105bc3f294d0940e`
+- IR SHA-256: `d60555651357808e17493fa3e4a733eecbe385d259274007d733ac2d65d81757`
+- Inputs SHA-256: `e07cc29a473eb3f92416a3521adee40abea0eb6caf5c00a8954ab85828d63e04`
+- Body SHA-256: `9db6cdff2017b30f29085169743a4ce0f2ac6ea0dd4a92037ed04d39487914c6`
 
 ## Audit Summary
 
@@ -20,16 +20,16 @@
 
 8 open: broken_premise=2  unproved_assumption=6
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
-| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | supply a reviewed bridge granting `regime.r22_kinematic_q0j0` for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `regime.cand.classig_output` |  | `regime.cand.classig_output` (regime_approximation) is not discharged: Fixed-point ClassIG outputs from the World Cup uncalibrated CMB+BAO+SN optimizer row. |
-| `unproved_assumption` | `regime.cand.emg_distance` |  | `regime.cand.emg_distance` (regime_approximation) is not discharged: At the released optimizer point, use its total Omega_m and a flat matter-plus-Lambda distance law for the late SN and chronometer bins. Residual radiation, scalar energy and variation of the Planck mass are omitted. |
-| `unproved_assumption` | `regime.cand.emg_stars` |  | `regime.cand.emg_stars` (regime_approximation) is not discharged: At this optimizer point the standard candle luminosities, calibrator responses and stellar clock calibrations carry over to the late Jordan-frame solution. |
-| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` |  | `regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
+| `unproved_assumption` | `regime.cand.classig_output` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.cand.emg_distance` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.cand.emg_stars` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -39,7 +39,17 @@
 | `blocked` | 2 |
 | `conflict` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 11 calibration floor, 6 burn-down targets, 4 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 11 |
+| `open_premises` | 6 |
+| `tested_domain` | 4 |
+
+Open premises: `numeric.gl8_quadrature`, `regime.cand.classig_output`, `regime.cand.emg_distance`, `regime.cand.emg_stars`, `regime.r22_kinematic_q0j0`, `regime.template_near_fiducial`
 
 ## Findings
 

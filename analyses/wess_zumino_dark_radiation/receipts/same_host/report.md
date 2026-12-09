@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-96d9e23b63e49889e81aedcbcad908e9f8b582273ef1f37016e889919ef44434`
+- Attempt: `attempt-7c907f9894029582551393d238b9329ee2713bf08239a1405370c6c4b3d61d90`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
-- IR SHA-256: `942bb2a7d75ce2a62d31f52cba72f4047e1d4851f7fb9034649b2727b18c5a38`
-- Inputs SHA-256: `37f57f3277b9d610cfaedef611b887e550119f7341713ee3650c99c23334822e`
-- Body SHA-256: `3f2010b62a8831a4266ae4fc3c1e57a4942a4f53651297388e75056dc0d3c584`
+- IR SHA-256: `94021041287e72252666bccc855e34f19a6bde3fa12b0a02fe8cece38fe0cb3b`
+- Inputs SHA-256: `14106dbd485d1fa53c5d013a81176549addb9719542f70e1c30b09ed442508b1`
+- Body SHA-256: `3aa12d4a5f96a7f62a002b48cb0fdd7a2e15240417ee3076997b26eb8aafcbff`
 
 ## Audit Summary
 
@@ -17,9 +17,9 @@
 
 1 open: unproved_assumption=1
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -28,7 +28,17 @@
 | total_obligations | 1 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 5 calibration floor, 1 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 5 |
+| `open_premises` | 1 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.paired_stellar_reduction`
 
 ## Findings
 

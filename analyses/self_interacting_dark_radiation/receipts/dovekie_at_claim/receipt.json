@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
+      "489ecbcd647d2d9fc926c9596cd9180dfbf26fd604aa41064105fba58e4f12b3"
     ],
-    "attempt_id": "attempt-477cc1cf9a28774d4a2627dd8142bbfc4e820f67b3ebf7e1fb49feca6e7e855a",
-    "timestamp_utc": "unix:1796631837",
+    "attempt_id": "attempt-6c2d3528b43d355c72f88c49c2c82c4097e92ac608049e656867881ab5c48c66",
+    "timestamp_utc": "unix:1796776057",
     "plumb_version": "0.2.0",
     "target": "analyses/self_interacting_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "1f416480224e0bcdd96e4065be6fe53e7707eb49845c6aebc03a435eb5d69d36",
-    "ir_sha256": "5c5b2e273c1cf72f49a15e22e6f369d7126c11d1cf10f6b6c8ed7cba831051d9",
-    "body_sha256": "8a5cf36b97444f076b4a4ba38f4ec3d84120e727582cb6c6cc8c69fd25fc1942",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "09984b8971a3e6ee5b6e09fad9867a5c05b94f640953fb5fc8a201e6894c9172",
+    "ir_sha256": "9ef1d39adc9dce0675c9dc38b97b0600bec0b6f38300f6acd742dd91d4db2e03",
+    "body_sha256": "2a9c3db99c4e740b19a07ff056053cf88cb81d5918434131d78830c8b3de97b0",
     "execution": {
       "state": "completed"
     }
@@ -45,17 +45,20 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 11,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 11,
+        "open_premises": 5,
+        "tested_domain": 14
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.cand.endpoint_proxy",
         "regime.cand.late_geometry",
-        "regime.gl8_quadrature",
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 14
+      ]
     },
     "open_goals": [
       {
@@ -64,14 +67,14 @@
         "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "self_interacting_dark_radiation_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -84,14 +87,14 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "self_interacting_dark_radiation_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.r22_kinematic_q0j0"
             ]
           }
@@ -99,33 +102,38 @@
         "summary": "`shoes_2022_mb_marginal` requires `regime.r22_kinematic_q0j0`, which the model does not grant"
       },
       {
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
         "id": "goal:module:unproved_assumption:regime.cand.endpoint_proxy",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Acoustic diagnostics use standard fitted drag and recombination epochs. The CMB phase and DESI template transfer require independent calibration."
       },
       {
         "id": "goal:module:unproved_assumption:regime.cand.late_geometry",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.late_geometry` (regime_approximation) is not discharged: At low redshift distances and ages use the flat matter–Lambda approximation, with the massive neutrino counted as matter and the radiation term omitted."
-      },
-      {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
-        "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "5c5b2e273c1cf72f49a15e22e6f369d7126c11d1cf10f6b6c8ed7cba831051d9",
+    "ir_sha256": "9ef1d39adc9dce0675c9dc38b97b0600bec0b6f38300f6acd742dd91d4db2e03",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -293,7 +301,7 @@
               "prediction_sha256": "bridge:self_interacting_dark_radiation_dovekie.split",
               "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b",
               "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
-              "value": "[7548421124512963/281474976710656, 7548421124514867/281474976710656]",
+              "value": "[7548421124512963/281474976710656, 117944080070517/4398046511104]",
               "unit": "1"
             }
           }
@@ -306,6 +314,12 @@
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate self_interacting_dark_radiation_dovekie.split"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate self_interacting_dark_radiation_dovekie.split"
+            },
             "ontology.cand.primordial_fluid": {
               "id": "ontology.cand.primordial_fluid",
               "kind": "physical_ontology",
@@ -316,12 +330,6 @@
               "id": "regime.cand.late_geometry",
               "kind": "regime_approximation",
               "statement": "At low redshift distances and ages use the flat matter–Lambda approximation, with the massive neutrino counted as matter and the radiation term omitted.",
-              "introduced_by": "candidate self_interacting_dark_radiation_dovekie.split"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate self_interacting_dark_radiation_dovekie.split"
             },
             "stat.gaussian_compressed": {
@@ -379,7 +387,7 @@
           "at.fluid_neff.unit": "Dimensionless",
           "at.little_h.fixed": "684357927/1000000000",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "7548421124514867/281474976710656",
+          "chi2.hi": "117944080070517/4398046511104",
           "chi2.lo": "7548421124512963/281474976710656",
           "witness.b": "282428271/12500000000",
           "witness.b.unit": "Dimensionless",

@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-a9997bf7ef27b086d10ae6df4ac4af76785d4ed5e2c3baef6eba31006fd2cd38",
-    "timestamp_utc": "unix:1796631816",
+    "attempt_id": "attempt-2dd1b7e696b5ab020a277fc0a0296e9ddc3d48a24811ea56275d21f62081a888",
+    "timestamp_utc": "unix:1796776050",
     "plumb_version": "0.2.0",
     "target": "analyses/compensated_lambda_ltb/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "801608b4d66925b04601fa20dd8605150c850ea1c4e2032eef863b6c109e1658",
-    "ir_sha256": "d1bfe298828278c24c7cb14d2615a9edbbc44a2008aae184268c6eacac6c5b1b",
-    "body_sha256": "dbf8533cfdcc79ea6c8ff6d6f258acce668d6de872df66db3ac15068ed8b3022",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "2eccd82efe9fcdb538ffb2feb98402cbbceeb0d350ed0654e4426da06549e126",
+    "ir_sha256": "bc807f74373e8d60f15fa06809715952f19972dbf9775dc8e4c8ad776299f7b0",
+    "body_sha256": "41e36b6fc050c0f76ce10d8f4f7c2f31d33e28a4c76aa34c3bb12f68be4a1918",
     "execution": {
       "state": "completed"
     }
@@ -40,17 +40,20 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 11,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 11,
+        "open_premises": 5,
+        "tested_domain": 8
+      },
+      "open_premise_ids": [
         "regime.cand.drag_transport",
         "regime.cand.exterior_ray",
         "regime.cand.shallow_distances",
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 8
+      ]
     },
     "open_goals": [
       {
@@ -59,14 +62,14 @@
         "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "compensated_lambda_ltb_at_claim_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -79,14 +82,14 @@
         "block": "std.cosmology.expansion.dovekie::dovekie_sn",
         "observation": "des_dovekie_split_sn",
         "theory": "compensated_lambda_ltb_at_claim_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.dovekie_split"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "des_dovekie_split_sn",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.dovekie_split"
             ]
           }
@@ -99,15 +102,15 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "compensated_lambda_ltb_at_claim_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.shoes_2022_baseline",
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.shoes_2022_baseline",
               "regime.r22_kinematic_q0j0"
             ]
@@ -118,31 +121,36 @@
       {
         "id": "goal:module:unproved_assumption:regime.cand.drag_transport",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.drag_transport` (regime_approximation) is not discharged: The exterior dust carries an initially isotropic, comoving ruler. Its effective early matching and DESI template transfer are unqualified."
       },
       {
         "id": "goal:module:unproved_assumption:regime.cand.exterior_ray",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.exterior_ray` (regime_approximation) is not discharged: Outside the matching radius, use the flat dust-Lambda solution with the redshift and area distance transported across the central patch."
       },
       {
         "id": "goal:module:unproved_assumption:regime.cand.shallow_distances",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.shallow_distances` (regime_approximation) is not discharged: At the rounded Eq. (21) geometry, interpolate the inner distance between the central Hubble slope and boundary distance using P3. Supernova flow corrections and compression require model-specific transfer."
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "d1bfe298828278c24c7cb14d2615a9edbbc44a2008aae184268c6eacac6c5b1b",
+    "ir_sha256": "bc807f74373e8d60f15fa06809715952f19972dbf9775dc8e4c8ad776299f7b0",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,

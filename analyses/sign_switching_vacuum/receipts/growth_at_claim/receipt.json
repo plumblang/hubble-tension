@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-52d3c17f55d70be6a00cd6bdb952f46efd9c455741e0663e414c2c7d4fedcd09",
-    "timestamp_utc": "unix:1796631858",
+    "attempt_id": "attempt-27c49e87d1d37c4d5b5bdf40f9c759ec5584dba850aa4030df2ac4679195f062",
+    "timestamp_utc": "unix:1796776058",
     "plumb_version": "0.2.0",
     "target": "analyses/sign_switching_vacuum/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "a913c72bdde03206f97c635f407f37d52912efc7c311b37551d3823201459426",
-    "ir_sha256": "8c8fda6d22b2a9d94202128447c8c2497b9c0e0386eefd821f8de9ad005aa3ed",
-    "body_sha256": "b4b0a3f81e768dcd4f3bd9419efa90e622761ddd748e02beb8d635a1f2b5d3e9",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "c35dfafd71a1076878d36a1e335fb3a0838deed4d03e3d2445bb2aae9f1a2348",
+    "ir_sha256": "9be281a0fe647bd98b226eb0b79ef3cce6babf3eb30c4861bb4ab2801804e425",
+    "body_sha256": "e406945124970a8f66c59b638652e46f8f6b96430ec827a239d8260ec77f7243",
     "execution": {
       "state": "completed"
     }
@@ -40,16 +40,19 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 1,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 1,
+        "open_premises": 4,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
         "regime.cand.thermal_neutrinos",
         "regime.s8_reduction",
         "regime.shapefit_response",
         "regime.velocity_index"
-      ],
-      "tested_domain": 0
+      ]
     },
     "open_goals": [
       {
@@ -58,15 +61,15 @@
         "block": "std.cosmology.growth::growth_desi",
         "observation": "desi_dr1_lrg2_fsigma8",
         "theory": "sign_switching_vacuum_at_claim",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.shapefit_response",
           "regime.velocity_index"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr1_lrg2_fsigma8",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.shapefit_response",
               "regime.velocity_index"
             ]
@@ -80,14 +83,14 @@
         "block": "std.cosmology.growth::shear_s8",
         "observation": "des_y6_s8",
         "theory": "sign_switching_vacuum_at_claim",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.s8_reduction"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "des_y6_s8",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.s8_reduction"
             ]
           }
@@ -97,26 +100,30 @@
       {
         "id": "goal:module:unproved_assumption:regime.cand.thermal_neutrinos",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits."
       },
       {
         "id": "goal:module:unproved_assumption:regime.s8_reduction",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response"
       },
       {
         "id": "goal:module:unproved_assumption:regime.shapefit_response",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10"
       },
       {
         "id": "goal:module:unproved_assumption:regime.velocity_index",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity"
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "8c8fda6d22b2a9d94202128447c8c2497b9c0e0386eefd821f8de9ad005aa3ed",
+    "ir_sha256": "9be281a0fe647bd98b226eb0b79ef3cce6babf3eb30c4861bb4ab2801804e425",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,

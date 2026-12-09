@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
+      "489ecbcd647d2d9fc926c9596cd9180dfbf26fd604aa41064105fba58e4f12b3"
     ],
-    "attempt_id": "attempt-08b29e9671f2023469fe99855770c9a168484b44ab08103e3a37d399a4a82480",
-    "timestamp_utc": "unix:1796631833",
+    "attempt_id": "attempt-6c934bb8abf19d25a19aefeb84807e4496208134a8666eafa4ea8a9b2b399cde",
+    "timestamp_utc": "unix:1796776056",
     "plumb_version": "0.2.0",
     "target": "analyses/pmf_baryon_clumping/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "27742543b5092a0faee213ef4e8a0068ddcdcf9d12f94009ec746ba494be9c13",
-    "ir_sha256": "14f1a8dfae2a78ad370ebca8a3b5e5508ff5f329917d87f4cbe15c0a9b40af64",
-    "body_sha256": "8cafbf48681e08784c0771736c207d8164f19cb9d74eb27078fc3b3a0a7cbdd0",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "bfd27d04b1675c766f036377d7b1accd88505e6eced168a4409242f23021792b",
+    "ir_sha256": "d86c0811f681a1b11e5dbbacd127a9ac38592fdbb86bb1428641e1174352e8ec",
+    "body_sha256": "e95499ff8d681b89727ab6fd14f091a67a81c55c794c9caaa5212a27ea216a1b",
     "execution": {
       "state": "completed"
     }
@@ -46,16 +46,19 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 11,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 11,
+        "open_premises": 4,
+        "tested_domain": 14
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.cand.mhd_endpoints",
-        "regime.gl8_quadrature",
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 14
+      ]
     },
     "open_goals": [
       {
@@ -64,14 +67,14 @@
         "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "pmf_baryon_clumping_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -84,14 +87,14 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "pmf_baryon_clumping_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.r22_kinematic_q0j0"
             ]
           }
@@ -99,28 +102,32 @@
         "summary": "`shoes_2022_mb_marginal` requires `regime.r22_kinematic_q0j0`, which the model does not grant"
       },
       {
-        "id": "goal:module:unproved_assumption:regime.cand.mhd_endpoints",
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
         "kind": "unproved_assumption",
-        "summary": "`regime.cand.mhd_endpoints` (regime_approximation) is not discharged: Interpolate drag and last-scattering redshift shifts from the mean MHD ionization histories at the simulation cosmology. Transfer to other densities and neglect of realization scatter lack uniform error bounds."
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "id": "goal:module:unproved_assumption:regime.cand.mhd_endpoints",
         "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.cand.mhd_endpoints` (regime_approximation) is not discharged: Interpolate drag and last-scattering redshift shifts from the mean MHD ionization histories at the simulation cosmology. Transfer to other densities and neglect of realization scatter lack uniform error bounds."
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "14f1a8dfae2a78ad370ebca8a3b5e5508ff5f329917d87f4cbe15c0a9b40af64",
+    "ir_sha256": "d86c0811f681a1b11e5dbbacd127a9ac38592fdbb86bb1428641e1174352e8ec",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -288,17 +295,17 @@
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate pmf_baryon_clumping_dovekie.split"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate pmf_baryon_clumping_dovekie.split"
+            },
             "ontology.cand.batchelor_pmf": {
               "id": "ontology.cand.batchelor_pmf",
               "kind": "physical_ontology",
               "statement": "Nonhelical Batchelor magnetic initial conditions with negligible background stress and standard light-element synthesis. Magnetic stresses generate baryon clumping near recombination; Lyman-alpha photons mix between regions. Local stars and photon propagation follow standard physics.",
               "introduced_by": "candidate pmf_baryon_clumping"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate pmf_baryon_clumping_dovekie.split"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -355,7 +362,7 @@
           "at.little_h.unit": "Dimensionless",
           "at.pmf.fixed": "3/3125000000000000",
           "at.pmf.unit": "T",
-          "chi2.hi": "25029145704605844",
+          "chi2.hi": "8764229461480197/137438953472",
           "chi2.lo": "7680733533196831/281474976710656",
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false"

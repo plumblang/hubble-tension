@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-5394b599df14ad09042be16e23957f1b532149b00a6e71e7c6709178890fac87`
+- Attempt: `attempt-d28ecdfebb097a56e2e47fd7f86df70c4d2a08dce5dedc235310bc02e0420148`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `84442bcbe60a53cb501e31ec2b5eb52a7dfb62314cc1e20d3dcc10a4d824e403`
-- Inputs SHA-256: `f698bb0cf8506e3204d2b484b618789b45671dac0031ccd6bdb93283e80ec3ea`
-- Body SHA-256: `b3b87419a9b4039e5efa6b04f8617f963378aff1d925b456da9fc34ff6d7254f`
+- IR SHA-256: `399c65d61cd99708b259787018fe847fdad9af0fef5b9326f28fd12677505f8a`
+- Inputs SHA-256: `1eb4491b57160f47c9895156da69f2961b9d3b357d869716e465b01fbef90e00`
+- Body SHA-256: `8b89d1a823ac6bd0e9c9d8db61ec0c4317cce3f0aac8ef5391d6ef2654807070`
 
 ## Audit Summary
 
@@ -20,12 +20,12 @@
 
 4 open: broken_premise=1  unproved_assumption=3
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
-| `unproved_assumption` | `regime.cand.thermal_neutrinos` |  | `regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits. |
-| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `unproved_assumption` | `regime.cand.thermal_neutrinos` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -34,7 +34,17 @@
 | total_obligations | 1 |
 | `blocked` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 2 calibration floor, 3 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 2 |
+| `open_premises` | 3 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.cand.thermal_neutrinos`, `regime.flat_lcdm_background`, `regime.template_near_fiducial`
 
 ## Findings
 

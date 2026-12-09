@@ -1,10 +1,10 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-e9055d5bedb63a8f3b3c4db299e7569f02b9df32fbe08739e57e7b05792d5b8e`
+- Attempt: `attempt-e35e36697077967699e86dbf97e3a3975f4e7b0c843134e72c77995d985994d5`
 - Target: `baseline/candidate.plumb`
-- IR SHA-256: `a522c78e91e8be7f0148982a85230bf0d278fd1cc160311fbfb2badac24bb2ca`
-- Inputs SHA-256: `b56ded66beb45180ac3b85e5e59333525d98fa18e53031e1362d77292d0a5b3e`
-- Body SHA-256: `e9a74564318d97dfffa99caeaad9a140fe7f412a4c2372367d2266b53fb60677`
+- IR SHA-256: `79f44a9fd05bc78658417913e4b11f1d1a3d83d7d2b361fea70d4a737d32e265`
+- Inputs SHA-256: `f0f9ce50ad9ee42c37a3c87c03c99d744fc9897c07767ff54f9ed77ae79012a0`
+- Body SHA-256: `17ce6c439e67da0d2475c9d59cac45294d15288eb3ce98d647081eee9568374f`
 
 ## Audit Summary
 
@@ -16,10 +16,10 @@
 
 2 open: unproved_assumption=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -28,7 +28,17 @@
 | total_obligations | 1 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 1 postulates, 2 calibration floor, 2 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 2 |
+| `open_premises` | 2 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.flat_lcdm_background`, `regime.template_near_fiducial`
 
 ## Findings
 

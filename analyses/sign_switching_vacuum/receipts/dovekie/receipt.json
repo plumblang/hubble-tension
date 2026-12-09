@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-fed6a3b5d6a641488804e2b07613eff785974e7de55900e0e98a9b3947b35857",
-    "timestamp_utc": "unix:1796631866",
+    "attempt_id": "attempt-e52e308b6454ad5ba4e05c9648f74c2aefa2d765a67af576ae260ed8b4e541cd",
+    "timestamp_utc": "unix:1796776058",
     "plumb_version": "0.2.0",
     "target": "analyses/sign_switching_vacuum/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "ca70cb4e31d3407fe385689235970c800f156330f9cab10a2f456d0ae4fe3fa0",
-    "ir_sha256": "026c15eb7797529d003d48f3def588c61a56334ec20394740dde000c8bd4603a",
-    "body_sha256": "eb3b56861311c87e0541bffeedaab5881e245159fe5c1fb99bfa345825823af3",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "4dae089d074006bd00ab2851435ef133e85be611717218f8d7b571b71acb5b1b",
+    "ir_sha256": "7ee515c4c64f55860b7ab6ccc4308c300d743d566e77e2947ddbbb459bc22837",
+    "body_sha256": "e5131f864e0fa2fbbeeb5c1bc734718c22cd76e8b09cc8558fce60bed5d34033",
     "execution": {
       "state": "completed"
     }
@@ -41,16 +41,19 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 11,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 11,
+        "open_premises": 4,
+        "tested_domain": 12
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.cand.thermal_neutrinos",
-        "regime.gl8_quadrature",
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 12
+      ]
     },
     "open_goals": [
       {
@@ -59,14 +62,14 @@
         "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "sign_switching_vacuum_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -79,14 +82,14 @@
         "block": "std.cosmology.expansion.dovekie::dovekie_sn",
         "observation": "des_dovekie_split_sn",
         "theory": "sign_switching_vacuum_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.dovekie_split"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "des_dovekie_split_sn",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.dovekie_split"
             ]
           }
@@ -99,14 +102,14 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "sign_switching_vacuum_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.r22_kinematic_q0j0"
             ]
           }
@@ -114,28 +117,32 @@
         "summary": "`shoes_2022_mb_marginal` requires `regime.r22_kinematic_q0j0`, which the model does not grant"
       },
       {
-        "id": "goal:module:unproved_assumption:regime.cand.thermal_neutrinos",
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
         "kind": "unproved_assumption",
-        "summary": "`regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits."
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "id": "goal:module:unproved_assumption:regime.cand.thermal_neutrinos",
         "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits."
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "026c15eb7797529d003d48f3def588c61a56334ec20394740dde000c8bd4603a",
+    "ir_sha256": "7ee515c4c64f55860b7ab6ccc4308c300d743d566e77e2947ddbbb459bc22837",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -312,6 +319,12 @@
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "des_dovekie_split_sn"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate sign_switching_vacuum_dovekie.split"
+            },
             "ontology.cand.mirror_vacuum": {
               "id": "ontology.cand.mirror_vacuum",
               "kind": "physical_ontology",
@@ -329,12 +342,6 @@
               "kind": "regime_approximation",
               "statement": "Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits.",
               "introduced_by": "candidate sign_switching_vacuum"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate sign_switching_vacuum_dovekie.split"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",

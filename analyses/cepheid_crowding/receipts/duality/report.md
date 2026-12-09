@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-976569e5779542aff2a195a5cef56bb9170fbc58885a84a1f7cf4cbebd28e239`
+- Attempt: `attempt-e2cbc8d239f419efbcf59cd2f53099670d7ec9ff1481ef9458ca98b4dce6fe87`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `040fbea339d64fa42928a0b24578931f445e16e2294ecc7c9f112af4bb66de1a`
-- Inputs SHA-256: `71620b8d870534d59994b1712a446c421d9907196f592fbfee65df2e8da4089e`
-- Body SHA-256: `506fdb1e5979fc949a4931928fecc889ca1fc49dfb83bf4a51148817b61cb85f`
+- IR SHA-256: `f3b9a45a68c03679b22e6c04240f3fb765c0c7e06a9c1dbc55690b667917cd9c`
+- Inputs SHA-256: `11a7d7597cef6e8e307f5f1bb6270af75cb117ca13dc63562e51e0c013da4d9e`
+- Body SHA-256: `2a2679a8e54509022177f327c04575083c6d42ac054950d64a08f57d1ccb2235`
 
 ## Audit Summary
 
@@ -16,10 +16,10 @@
 
 2 open: unproved_assumption=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -28,7 +28,17 @@
 | total_obligations | 1 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 1 postulates, 2 calibration floor, 2 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 2 |
+| `open_premises` | 2 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.flat_lcdm_background`, `regime.template_near_fiducial`
 
 ## Findings
 

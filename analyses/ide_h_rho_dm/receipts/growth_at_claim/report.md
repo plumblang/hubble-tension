@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/ide_h_rho_dm/candidate.plumb`
 
-- Attempt: `attempt-e4cef424564298a4a21b932af2c7b4081b58288c51e51ad82492529b8734e501`
+- Attempt: `attempt-682c288bc1e36afc09ce11fc47189c62ede6fcc2c26b4b6b7e8f545d6e6e5a1d`
 - Target: `analyses/ide_h_rho_dm/candidate.plumb`
-- IR SHA-256: `ce9532c93112db7145e8ce542eb40fcc574833d37cf74ca63633e428ec400974`
-- Inputs SHA-256: `0c718ed36c02bd9aebcff4432fd87c83e10d036bb1caf89edf8865a6cea981dc`
-- Body SHA-256: `863f342e9b334c374ce2a6cb9d467fa94ab7acbf300ef5e0eb893e2d89dad00c`
+- IR SHA-256: `6786aca4a1334c3406ac8e9bbba85a28412b974eb4ce06ceae82d87b78280691`
+- Inputs SHA-256: `deb2a7ee22e366737817c6d716f2672378fd0bcbe12efc9a9864021ff0ab5ca9`
+- Body SHA-256: `6311a6ae0163cca9ba88ec0cfc90ae8b40cf385fceaf039396b49d155044d04d`
 
 ## Audit Summary
 
@@ -21,14 +21,14 @@
 
 6 open: broken_premise=2  unproved_assumption=4
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.growth::growth_desi / desi_dr1_lrg2_fsigma8` | `regime.shapefit_response`, `regime.velocity_index` | supply a reviewed bridge granting `regime.shapefit_response`, `regime.velocity_index` for `desi_dr1_lrg2_fsigma8` |
-| `broken_premise` | `std.cosmology.growth::shear_s8 / des_y6_s8` | `regime.s8_reduction` | supply a reviewed bridge granting `regime.s8_reduction` for `des_y6_s8` |
-| `unproved_assumption` | `regime.cand.ide_late_dust` |  | `regime.cand.ide_late_dust` (regime_approximation) is not discharged: Late background drops radiation and treats the massive neutrino as nonrelativistic, including in the age integral. |
-| `unproved_assumption` | `regime.s8_reduction` |  | `regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response |
-| `unproved_assumption` | `regime.shapefit_response` |  | `regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10 |
-| `unproved_assumption` | `regime.velocity_index` |  | `regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity |
+| `broken_premise` | `std.cosmology.growth::growth_desi / desi_dr1_lrg2_fsigma8` | `regime.shapefit_response`, `regime.velocity_index` | grant `regime.shapefit_response`, `regime.velocity_index` through a reviewed prediction or rule for `desi_dr1_lrg2_fsigma8` |
+| `broken_premise` | `std.cosmology.growth::shear_s8 / des_y6_s8` | `regime.s8_reduction` | grant `regime.s8_reduction` through a reviewed prediction or rule for `des_y6_s8` |
+| `unproved_assumption` | `regime.cand.ide_late_dust` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.s8_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.shapefit_response` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.velocity_index` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -37,7 +37,17 @@
 | total_obligations | 2 |
 | `blocked` | 2 |
 
-- Assumptions: 0 discharged, 1 postulates, 1 calibration floor, 4 burn-down targets, 8 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 1 |
+| `open_premises` | 4 |
+| `tested_domain` | 8 |
+
+Open premises: `regime.cand.ide_late_dust`, `regime.s8_reduction`, `regime.shapefit_response`, `regime.velocity_index`
 
 ## Findings
 

@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-c15d57e94e52736e19db6657d7a9d0f50fc7ba309d501118c3aa17d4ad7bb4f3`
+- Attempt: `attempt-f7c72cde7b10b5828ab767fadd4297d3210b9a185df9b6d525b5aa84c522eb66`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `fb8b6d372abbfbdddbe58b0ed33af842db6ddc8838679c0d11596226f06a18c0`
-- Inputs SHA-256: `e99bc8b7f4f4fee718b7aae09a205277904be14e6fcc0146c0078855416afee5`
-- Body SHA-256: `b2267473bb607e9465fb8e2fa0aad891f4615767db6272833f89d4b49975b4fd`
+- IR SHA-256: `dbf09c231727095305072a8a481cb71a1ab9d7368205e89b057b49ba0ff343fa`
+- Inputs SHA-256: `1f9a5f23501b6838bfdabd66631027e0427c24850a35663c9cff719ffc7a3ada`
+- Body SHA-256: `b497678a7f0ea23c99365aca41b6c120218783001451569f9a4e931aea29b114`
 
 ## Audit Summary
 
@@ -20,10 +20,10 @@
 
 2 open: broken_premise=1  unproved_assumption=1
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.same_host::paired_hosts / cchp_r24_ceph_minus_trgb` | `calibration.n4258_only`, `regime.paired_stellar_reduction` | supply a reviewed bridge granting `calibration.n4258_only`, `regime.paired_stellar_reduction` for `cchp_r24_ceph_minus_trgb` |
-| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
+| `broken_premise` | `std.cosmology.same_host::paired_hosts / cchp_r24_ceph_minus_trgb` | `calibration.n4258_only`, `regime.paired_stellar_reduction` | grant `calibration.n4258_only`, `regime.paired_stellar_reduction` through a reviewed prediction or rule for `cchp_r24_ceph_minus_trgb` |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -32,7 +32,17 @@
 | total_obligations | 1 |
 | `blocked` | 1 |
 
-- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 5 |
+| `open_premises` | 1 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.paired_stellar_reduction`
 
 ## Findings
 

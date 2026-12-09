@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-73dee327f3f55858d875dd5c674f99b32ebb9b3eed217c2bc4ed306d1da8f5a7`
+- Attempt: `attempt-d8ab21342ed4034789af07f18169210f2cbacc03082e6d7b76edd3b0d961ba51`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `c415e236401d2d9e89f4e34e56657a1c69564bd483695f48466f8708c356511a`
-- Inputs SHA-256: `63b5db9621955f1506c0a7203de29d62cf231b675760aeed19d430402a7d320b`
-- Body SHA-256: `dc42ffd6a2e4e4e2280c3db4fe699a7ac6d4e2bc94bff5c0688929db0fe6ef7b`
+- IR SHA-256: `cdc328f6068e0441d8055c13088af3fc1e8ad1170fbe6260a3607927495c7457`
+- Inputs SHA-256: `ab5b8cccecf358670e11151c1bbf55b7253dc018e940854a95a1124c888f4bab`
+- Body SHA-256: `de6b19186ca4f07a99452ccca8451e3d73cedd98d9911fac266890a8e6d0a91f`
 
 ## Audit Summary
 
@@ -18,11 +18,11 @@
 
 3 open: broken_premise=1  unproved_assumption=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.same_host::paired_hosts / cchp_r24_ceph_minus_trgb` | `calibration.n4258_only`, `regime.paired_stellar_reduction` | supply a reviewed bridge granting `calibration.n4258_only`, `regime.paired_stellar_reduction` for `cchp_r24_ceph_minus_trgb` |
-| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` |  | `regime.cand.chandrasekhar_luminosity` (regime_approximation) is not discharged: Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2). |
-| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
+| `broken_premise` | `std.cosmology.same_host::paired_hosts / cchp_r24_ceph_minus_trgb` | `calibration.n4258_only`, `regime.paired_stellar_reduction` | grant `calibration.n4258_only`, `regime.paired_stellar_reduction` through a reviewed prediction or rule for `cchp_r24_ceph_minus_trgb` |
+| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -31,7 +31,17 @@
 | total_obligations | 1 |
 | `blocked` | 1 |
 
-- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 2 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 5 |
+| `open_premises` | 2 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.cand.chandrasekhar_luminosity`, `regime.paired_stellar_reduction`
 
 ## Findings
 

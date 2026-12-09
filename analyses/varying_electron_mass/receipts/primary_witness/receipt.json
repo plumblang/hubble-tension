@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
-      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+      "7f0d3fc053203a6e8415dd5a3abce489868a15aeb3ed2deff2510d05db3ab453",
+      "9a343b529470f5f859ee789a0384416ab832c024a82de77f8a41e6f8b24300e2"
     ],
-    "attempt_id": "attempt-84e73298887c8e5854d3d3a49adb29e2f38a65680be1e50be96aa57c6ea1b581",
-    "timestamp_utc": "unix:1796631870",
+    "attempt_id": "attempt-c0bb6eccebf216e6f44eea4436f7fc13d8c03488aefc3c692c74808df3da8489",
+    "timestamp_utc": "unix:1796776060",
     "plumb_version": "0.2.0",
     "target": "analyses/varying_electron_mass/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "df122eb89bd169592047fa9385d960d09778c08c32b0d3805bff51ee46204cf8",
-    "ir_sha256": "2edcfa02e0b111c9e232ab2b21ee21f19592823ff1b2af1c05259e1b59f2ebbc",
-    "body_sha256": "7a5b172214bf2f014c9b01900305dea6430d41a390e52031e97a7924e9e39743",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "02d36529041880ba574d88be952d18201feaf5f5260a4a023fdea50d4835e230",
+    "ir_sha256": "4cb33e9588f68ba363094aeb2de34825ee2ac9aca600e42d6869e1fb0a143467",
+    "body_sha256": "9cfcfee6d1305eea57e2b4151c24dbf7ef0a669bf7210f0844d46b125678f1aa",
     "execution": {
       "state": "completed"
     }
@@ -47,18 +47,21 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 19,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 19,
+        "open_premises": 6,
+        "tested_domain": 54
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.cand.endpoint_proxy",
         "regime.early_cmb_compression",
         "regime.fields_central_rates",
-        "regime.gl8_quadrature",
         "regime.stellar_clock",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 54
+      ]
     },
     "open_goals": [
       {
@@ -67,14 +70,14 @@
         "block": "std.cosmology.expansion::bao",
         "observation": "desi_dr2_bao",
         "theory": "varying_electron_mass",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -87,15 +90,15 @@
         "block": "std.cosmology.expansion::early",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "varying_electron_mass",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -104,38 +107,44 @@
         "summary": "`planck_pr4_camspec_compressed` requires `ontology.standard_bbn_recombination`, `regime.early_cmb_compression`, which the model does not grant"
       },
       {
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
         "id": "goal:module:unproved_assumption:regime.cand.endpoint_proxy",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Leading mass-scaled epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template."
       },
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.fields_central_rates",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
-      },
-      {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
-        "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
         "id": "goal:module:unproved_assumption:regime.stellar_clock",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "2edcfa02e0b111c9e232ab2b21ee21f19592823ff1b2af1c05259e1b59f2ebbc",
+    "ir_sha256": "4cb33e9588f68ba363094aeb2de34825ee2ac9aca600e42d6869e1fb0a143467",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -182,7 +191,7 @@
               "observation_sha256": "inline:valcin_2026_gc_age",
               "prediction_sha256": "bridge:varying_electron_mass.age.globular_cluster",
               "axis_sha256": "",
-              "value": "497584726874849152689928010241290256005/340282366920938463463374607431768211456",
+              "value": "248792363437424576344964058838944514629/170141183460469231731687303715884105728",
               "unit": "dimensionless"
             }
           }
@@ -195,17 +204,17 @@
               "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
               "introduced_by": "candidate varying_electron_mass.age.globular_cluster"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate varying_electron_mass.age.globular_cluster"
+            },
             "ontology.cand.recombination_mass": {
               "id": "ontology.cand.recombination_mass",
               "kind": "physical_ontology",
               "statement": "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density.",
               "introduced_by": "candidate varying_electron_mass"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate varying_electron_mass.age.globular_cluster"
             },
             "stat.box_bound_modeling": {
               "id": "stat.box_bound_modeling",
@@ -278,8 +287,8 @@
           "at.little_h.unit": "Dimensionless",
           "at.mass_ratio.fixed": "1007901667/1000000000",
           "at.mass_ratio.unit": "Dimensionless",
-          "chi2.hi": "497584726874849152689928010241290256005/340282366920938463463374607431768211456",
-          "chi2_min.hi": "205304965707262331409969091813596731747/680564733841876926926749214863536422912",
+          "chi2.hi": "248792363437424576344964058838944514629/170141183460469231731687303715884105728",
+          "chi2_min.hi": "205304965707262331409969189409919579411/680564733841876926926749214863536422912",
           "chi2_min.lo": "0",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
@@ -465,7 +474,7 @@
               "prediction_sha256": "bridge:varying_electron_mass.cc.bc03_rate",
               "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
-              "value": "276749718020607718340254663017693321075217/43556142965880123323311949751266331066368",
+              "value": "2213997744164861746721974593729916658341437/348449143727040986586495598010130648530944",
               "unit": "dimensionless"
             }
           }
@@ -560,9 +569,9 @@
           "at.little_h.unit": "Dimensionless",
           "at.mass_ratio.fixed": "1007901667/1000000000",
           "at.mass_ratio.unit": "Dimensionless",
-          "chi2.hi": "276749718020607718340254663017693321075217/43556142965880123323311949751266331066368",
-          "chi2_min.hi": "276749718020607718340254663017693321075217/43556142965880123323311949751266331066368",
-          "chi2_min.lo": "4427995488329723493443415006287200643416475/696898287454081973172991196020261297061888",
+          "chi2.hi": "2213997744164861746721974593729916658341437/348449143727040986586495598010130648530944",
+          "chi2_min.hi": "2213997744164861746721974593729916658341437/348449143727040986586495598010130648530944",
+          "chi2_min.lo": "4427995488329723493443542877385615938939313/696898287454081973172991196020261297061888",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
           "param.M_B.unit": "mag",
@@ -1025,6 +1034,12 @@
               "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
               "introduced_by": "pantheon_plus_calibrator_mb"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate varying_electron_mass.age.globular_cluster, candidate varying_electron_mass.sn.pantheon_disjoint_mb"
+            },
             "ontology.cand.recombination_mass": {
               "id": "ontology.cand.recombination_mass",
               "kind": "physical_ontology",
@@ -1036,12 +1051,6 @@
               "kind": "regime_approximation",
               "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
               "introduced_by": "candidate varying_electron_mass.bbn.deuterium_ratio, candidate varying_electron_mass.bbn.helium_mass_fraction"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate varying_electron_mass.age.globular_cluster, candidate varying_electron_mass.sn.pantheon_disjoint_mb"
             },
             "regime.stellar_clock": {
               "id": "regime.stellar_clock",
@@ -1380,7 +1389,7 @@
           "conditional.chi2.lo": "379639664593497106196672604724599016569998301922849930123282119642171/3369993333393829974333376885877453834204643052817571560137951281152",
           "conditional.observed": "pantheon_plus_disjoint_sn",
           "conflict_core": "pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn",
-          "conflict_core.assumptions": "calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,calibration.pantheon_cepheid_distances,calibration.pantheon_disjoint,calibration.shoes_2022_baseline,calibration.sn_standardization,ontology.cand.recombination_mass,regime.gl8_quadrature,stat.anchor_systematic_gaussian,stat.gaussian_compressed,stat.gaussian_geometric,stat.pantheon_calibrator_shape,std.cosmology.expansion::global_joint::box.M_B,std.cosmology.expansion::global_joint::box.b,std.cosmology.expansion::global_joint::box.cdm,std.cosmology.expansion::global_joint::box.little_h",
+          "conflict_core.assumptions": "calibration.lmc_deb_sb,calibration.ngc4258_maser_disk,calibration.pantheon_cepheid_distances,calibration.pantheon_disjoint,calibration.shoes_2022_baseline,calibration.sn_standardization,numeric.gl8_quadrature,ontology.cand.recombination_mass,stat.anchor_systematic_gaussian,stat.gaussian_compressed,stat.gaussian_geometric,stat.pantheon_calibrator_shape,std.cosmology.expansion::global_joint::box.M_B,std.cosmology.expansion::global_joint::box.b,std.cosmology.expansion::global_joint::box.cdm,std.cosmology.expansion::global_joint::box.little_h",
           "conflict_core.minimal": "proved",
           "conflict_core.size": "2",
           "conflict_cores": "pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn",
@@ -1408,10 +1417,10 @@
               "calibration.sn_standardization"
             ],
             [
-              "ontology.cand.recombination_mass"
+              "numeric.gl8_quadrature"
             ],
             [
-              "regime.gl8_quadrature"
+              "ontology.cand.recombination_mass"
             ],
             [
               "stat.anchor_systematic_gaussian"
@@ -1809,7 +1818,7 @@
               "prediction_sha256": "bridge:varying_electron_mass.sn.pantheon_disjoint_mb",
               "covariance_sha256": "bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27",
               "axis_sha256": "a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704",
-              "value": "[2349133405662085/70368744177664, 4698266811325091/140737488355328]",
+              "value": "[2349133405662085/70368744177664, 4698266811324251/140737488355328]",
               "unit": "1"
             }
           }
@@ -1822,17 +1831,17 @@
               "statement": "Use the Pantheon+ STAT+SYS marginal of 1,298 SH0ES-excised rows with zHD > 0.01. Approximate residuals from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 20 redshift bins.",
               "introduced_by": "candidate varying_electron_mass.sn.pantheon_disjoint_mb"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate varying_electron_mass.sn.pantheon_disjoint_mb"
+            },
             "ontology.cand.recombination_mass": {
               "id": "ontology.cand.recombination_mass",
               "kind": "physical_ontology",
               "statement": "Post-BBN mass shift during recombination, standard mass below redshift 50; fixed fine structure constant and no extra background density.",
               "introduced_by": "candidate varying_electron_mass"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate varying_electron_mass.sn.pantheon_disjoint_mb"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -1898,7 +1907,7 @@
           "at.little_h.unit": "Dimensionless",
           "at.mass_ratio.fixed": "1007901667/1000000000",
           "at.mass_ratio.unit": "Dimensionless",
-          "chi2.hi": "4698266811325091/140737488355328",
+          "chi2.hi": "4698266811324251/140737488355328",
           "chi2.lo": "2349133405662085/70368744177664",
           "witness.M_B": "-968901149/50000000",
           "witness.M_B.unit": "mag",

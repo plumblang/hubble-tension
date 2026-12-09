@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
+      "489ecbcd647d2d9fc926c9596cd9180dfbf26fd604aa41064105fba58e4f12b3"
     ],
-    "attempt_id": "attempt-fd7805ee7cd43a2e7139a8f9642ff79a9012910971b090f28f682a0f981b0303",
-    "timestamp_utc": "unix:1796631817",
+    "attempt_id": "attempt-1c12e5d8eca114ef1006a1e05e6c6b7705468ca61a068f390f1f250a3befb744",
+    "timestamp_utc": "unix:1796776051",
     "plumb_version": "0.2.0",
     "target": "analyses/early_dark_energy/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "41cbecb5974153bfdfe1f517b5b2c7245d4589a10b32f1c8fb62953df47e10e4",
-    "ir_sha256": "1e70b5dfded9e8aeffb0e91d72ade03243370d329c97b841ace381f297716a78",
-    "body_sha256": "8dc84683b44d40a94e15904250b348eb2df1a9994ddd27ee66fb81e101d12fcc",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "aa269f5e1514c9a9f5cc8671dc475cebccbc7cb17f08ad680a71a3e08563f219",
+    "ir_sha256": "2d678acfa236023bf5244b2645502a18d33cc396f20d75ce2a4fa660807c1d90",
+    "body_sha256": "d3753c50f24705c741dbafea9b3147a282a4b04601748a37293891d230565a75",
     "execution": {
       "state": "completed"
     }
@@ -51,16 +51,19 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 11,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 11,
+        "open_premises": 4,
+        "tested_domain": 20
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.cand.endpoint_proxy",
-        "regime.gl8_quadrature",
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 20
+      ]
     },
     "open_goals": [
       {
@@ -69,14 +72,14 @@
         "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "early_dark_energy_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -89,14 +92,14 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "early_dark_energy_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.r22_kinematic_q0j0"
             ]
           }
@@ -104,28 +107,32 @@
         "summary": "`shoes_2022_mb_marginal` requires `regime.r22_kinematic_q0j0`, which the model does not grant"
       },
       {
-        "id": "goal:module:unproved_assumption:regime.cand.endpoint_proxy",
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
         "kind": "unproved_assumption",
-        "summary": "`regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template."
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "id": "goal:module:unproved_assumption:regime.cand.endpoint_proxy",
         "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.cand.endpoint_proxy` (regime_approximation) is not discharged: Frozen standard epoch estimates for acoustic diagnostics; no transfer calibration of the standard CMB Gaussian or BAO template."
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "1e70b5dfded9e8aeffb0e91d72ade03243370d329c97b841ace381f297716a78",
+    "ir_sha256": "2d678acfa236023bf5244b2645502a18d33cc396f20d75ce2a4fa660807c1d90",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -309,17 +316,17 @@
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate early_dark_energy_dovekie.split"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate early_dark_energy_dovekie.split"
+            },
             "ontology.cand.axion_fluid": {
               "id": "ontology.cand.axion_fluid",
               "kind": "physical_ontology",
               "statement": "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics.",
               "introduced_by": "candidate early_dark_energy"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate early_dark_energy_dovekie.split"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -392,8 +399,8 @@
           "at.log_zc.unit": "Dimensionless",
           "at.theta_i.fixed": "69/25",
           "at.theta_i.unit": "Dimensionless",
-          "chi2.hi": "3188906174947496131/70368744177664",
-          "chi2.lo": "252471571448648780971/9223372036854775808",
+          "chi2.hi": "6377812349893953685/140737488355328",
+          "chi2.lo": "504943142969391155837/18446744073709551616",
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false",
           "search.escalation": "taylor_model",

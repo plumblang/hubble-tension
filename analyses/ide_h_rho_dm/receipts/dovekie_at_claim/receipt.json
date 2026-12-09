@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
+      "489ecbcd647d2d9fc926c9596cd9180dfbf26fd604aa41064105fba58e4f12b3"
     ],
-    "attempt_id": "attempt-8bf510eee13d541e003c43bf9af0383375f137eaf315e8b48fb679ae90f83d35",
-    "timestamp_utc": "unix:1796631823",
+    "attempt_id": "attempt-9ea510bf091ea94f2f7152ff31ef3a27a17e3a54a20fd716e2be864035a4bfd3",
+    "timestamp_utc": "unix:1796776053",
     "plumb_version": "0.2.0",
     "target": "analyses/ide_h_rho_dm/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "ed2837d8aa39a57bf0b9e3bcd3a03a0523c3954d1c447c2d1a2ad575382a47e9",
-    "ir_sha256": "70b0a00bcab05b2b7cfc67274ae21af4377ce0c70da48243b0ca9b614a2e657b",
-    "body_sha256": "c89602f4abe67892dcb77afcc5633dcccc9494b234dd79ab54bca593bac969ac",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "b2ab239c8ae34311f6ba5137ed319c4e557d6baaa630ccc9bed3ece15dc6f5f1",
+    "ir_sha256": "eb5d82e1d7c4dad229e6a39f6e105bc896c862daa2adf97db6be70cdc1f16f45",
+    "body_sha256": "3a71e1c53411ed2ee47909254e5bd2f16abf29be144f9fc8595e91a6d212d393",
     "execution": {
       "state": "completed"
     }
@@ -50,16 +50,19 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 11,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 11,
+        "open_premises": 4,
+        "tested_domain": 14
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.cand.ide_late_dust",
-        "regime.gl8_quadrature",
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 14
+      ]
     },
     "open_goals": [
       {
@@ -68,15 +71,15 @@
         "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "ide_h_rho_dm_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.cold_dark_matter",
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.cold_dark_matter",
               "regime.template_near_fiducial"
             ]
@@ -90,15 +93,15 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "ide_h_rho_dm_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.shoes_2022_baseline",
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.shoes_2022_baseline",
               "regime.r22_kinematic_q0j0"
             ]
@@ -107,28 +110,32 @@
         "summary": "`shoes_2022_mb_marginal` requires `calibration.shoes_2022_baseline`, `regime.r22_kinematic_q0j0`, which the model does not grant"
       },
       {
-        "id": "goal:module:unproved_assumption:regime.cand.ide_late_dust",
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
         "kind": "unproved_assumption",
-        "summary": "`regime.cand.ide_late_dust` (regime_approximation) is not discharged: Late background drops radiation and treats the massive neutrino as nonrelativistic, including in the age integral."
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "id": "goal:module:unproved_assumption:regime.cand.ide_late_dust",
         "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.cand.ide_late_dust` (regime_approximation) is not discharged: Late background drops radiation and treats the massive neutrino as nonrelativistic, including in the age integral."
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "70b0a00bcab05b2b7cfc67274ae21af4377ce0c70da48243b0ca9b614a2e657b",
+    "ir_sha256": "eb5d82e1d7c4dad229e6a39f6e105bc896c862daa2adf97db6be70cdc1f16f45",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -287,6 +294,12 @@
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate ide_h_rho_dm_dovekie.split"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate ide_h_rho_dm_dovekie.split"
+            },
             "ontology.cand.interacting_cdm": {
               "id": "ontology.cand.interacting_cdm",
               "kind": "physical_ontology",
@@ -298,12 +311,6 @@
               "kind": "regime_approximation",
               "statement": "Late background drops radiation and treats the massive neutrino as nonrelativistic, including in the age integral.",
               "introduced_by": "candidate ide_h_rho_dm"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate ide_h_rho_dm_dovekie.split"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -360,7 +367,7 @@
           "at.des_offset.unit": "mag",
           "at.little_h.fixed": "857/1250",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "25029145704610280",
+          "chi2.hi": "4624663819362513/68719476736",
           "chi2.lo": "7638221138819265/281474976710656",
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false"

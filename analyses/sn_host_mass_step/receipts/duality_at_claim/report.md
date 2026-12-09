@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-0a5a9ba3f08b977d153e227efe0acab96502c103813486ea8f761f7f3203ef81`
+- Attempt: `attempt-164d6a0a07eb780cd569291309414308da4478ed87e5e11fa3085ca2682397e7`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `cc58e6333c7364def87e9bcd40c00432cd5e98da96543a16dd78188c46ddb045`
-- Inputs SHA-256: `d0c78a8f6f6e22d0c93a06a6929244db98fa3098286d0c4d9d1c0b808861d8a1`
-- Body SHA-256: `fbe8a242916d76e2d13cf544c50dbb22774ca4a97d9bff7a89a2ccfc2a3aa544`
+- IR SHA-256: `14b6c8297dc7eaa008011b65436dee8ae0c3a0f5d9c27fa341a92b420e6a9347`
+- Inputs SHA-256: `2055b8f7ace5d0b2ea67ed6eae41b8aa4974d95762e691f1909f06d7e56cad2e`
+- Body SHA-256: `3784b777bf43123a63aea8c5034b8e178262ccf07fac144c187722b306d5aeab`
 
 ## Audit Summary
 
@@ -17,10 +17,10 @@
 
 2 open: unproved_assumption=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -29,7 +29,17 @@
 | total_obligations | 1 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 1 postulates, 3 calibration floor, 2 burn-down targets, 1 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 3 |
+| `open_premises` | 2 |
+| `tested_domain` | 1 |
+
+Open premises: `regime.flat_lcdm_background`, `regime.template_near_fiducial`
 
 ## Findings
 

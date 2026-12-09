@@ -1,23 +1,22 @@
 # Plumb Receipt: `research/bbn_rates/early_dark_energy.plumb`
 
-- Attempt: `attempt-b9751a75f691ad7986f098050f84a6a1afbcbfe478248755750ef3c4f5d43ec4`
+- Attempt: `attempt-1ec30c8d959f9d9428dc257c69a59424dff96b5cc2d0148e3e3cb4748b7ba739`
 - Target: `research/bbn_rates/early_dark_energy.plumb`
-- IR SHA-256: `832e9e995f4eacad908e0941747de39845ed67ec14840ae7682426aa448b7d38`
-- Inputs SHA-256: `eeec772423bfe75fd19aeab8ad7b2c8141dc8933e98504fcf512b954cb548f1f`
-- Body SHA-256: `88c5cf4c60006b84a1cffdcd4c76ed8d6523d4e7fe3410d19aeac6716f521d21`
+- IR SHA-256: `4cba5608521c32394f0d79c81acb40996e861834f6478f4e6e44c713612064c1`
+- Inputs SHA-256: `225d1b5d05d2966bf533b28518a511c3f91a003f629f0ef143547332a7d8ca12`
+- Body SHA-256: `e08baaf356ea8b1f47203cc8990b7e28cc78cf4e630ee7c46da68f19d504d54b`
 
 ## Open Goals
 
-6 open: missing_data=1  unproved_assumption=5
+5 open: missing_data=1  unproved_assumption=4
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `missing_data` | `release_tests_share_cooke` |  | supply the empirical input for `release_tests_share_cooke` (unknown_dataset_dependence) |
-| `unproved_assumption` | `primat_jhaveri::fixed.b` |  | `primat_jhaveri::fixed.b` (mathematical_premise) is not discharged: b = omega_jhaveri |
-| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` |  | `regime.conserved_baryon_photon_ratio` (regime_approximation) is not discharged: Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination. |
-| `unproved_assumption` | `regime.mossa_2020_rates` |  | `regime.mossa_2020_rates` (regime_approximation) is not discharged: Mossa et al. use second-release PArthENoPE with three active neutrinos (N_eff = 3.045), their LUNA proton-capture result and their updated deuteron-transfer rates. |
-| `unproved_assumption` | `regime.primat_bbn_history` |  | `regime.primat_bbn_history` (regime_approximation) is not discharged: Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044. |
-| `unproved_assumption` | `regime.primat_grid` |  | `regime.primat_grid` (regime_approximation) is not discharged: Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate. |
+| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.mossa_2020_rates` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.primat_bbn_history` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.primat_grid` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -28,7 +27,17 @@
 | `compared` | 2 |
 | `conflict` | 2 |
 
-- Assumptions: 0 discharged, 1 postulates, 4 calibration floor, 5 burn-down targets, 3 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 4 |
+| `open_premises` | 4 |
+| `tested_domain` | 4 |
+
+Open premises: `regime.conserved_baryon_photon_ratio`, `regime.mossa_2020_rates`, `regime.primat_bbn_history`, `regime.primat_grid`
 
 ## Findings
 

@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-5e6018b07af3e8320be10ff8517c681c79a1d77e9af591134a5382a0bdf03c38`
+- Attempt: `attempt-c66656322539c6100e8f611c060b39619cdf9582b81825b200634b53545705da`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `d3e5753f6e5d657a7d23e4de70d68a9a4085904347d6a34935685e62b23f08c4`
-- Inputs SHA-256: `3b2aed3ea8bc325a73f2e432e9e0a61f86db933932a47a4c5e5210731b5413a7`
-- Body SHA-256: `b20e813c920e5be649c7fae2955c5f94b0739aeb40ea3f166391579b4c30189d`
+- IR SHA-256: `b156ea252443ebf92e04d9737ddb5c63287123b2364fb924d63e357885df0a12`
+- Inputs SHA-256: `450d4b30a619ac71f2fe033250b92337859a01205f1afbb9c748bb4852fffe80`
+- Body SHA-256: `48148f004322295577bfcb77da7369c7c5231609166ca8290cdc173cdda50619`
 
 ## Audit Summary
 
@@ -17,9 +17,9 @@
 
 1 open: unproved_assumption=1
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -28,7 +28,17 @@
 | total_obligations | 1 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 1 postulates, 5 calibration floor, 1 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 5 |
+| `open_premises` | 1 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.paired_stellar_reduction`
 
 ## Findings
 

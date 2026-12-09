@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-6a22264a6d1788ae777a4fb07e1d32e095822ceffa67d85b844c7003e8916e97`
+- Attempt: `attempt-f4e71efbaf9ede96917ce9289ed0002c4dc357e11992ae2082ec4f86c16b0cf8`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `9df52259647df13c17d0a630688a2d77276188ab289720b15a0418b8da35f891`
-- Inputs SHA-256: `273134239e7f779145027869138856f3186e9e56a2d882d42e3aab74033be3f6`
-- Body SHA-256: `f6f403eac237fb25d5d548b91028a361ec86cfd223632b9f101d42a5b969e4e4`
+- IR SHA-256: `1f6eab9c01ad68739aa8ed18ab112268480e0928827b6c5fac84d1a9bc3e16dd`
+- Inputs SHA-256: `22361c3e8c09bceb5547542ef1ec133f8a6114d496ccdac00d01a8e2789423ac`
+- Body SHA-256: `12f087d152f9cfa3c27210235c97ed2bd96255a9136120dbb40c6279f915ee7b`
 
 ## Audit Summary
 
@@ -20,10 +20,10 @@
 
 2 open: broken_premise=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.bbn::deuterium / cooke_2018_dh` | `calibration.primordial_deuterium_fit` | supply a reviewed bridge granting `calibration.primordial_deuterium_fit` for `cooke_2018_dh` |
-| `broken_premise` | `std.cosmology.bbn::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | supply a reviewed bridge granting `calibration.primordial_helium_fit` for `aver_2021_yp` |
+| `broken_premise` | `std.cosmology.bbn::deuterium / cooke_2018_dh` | `calibration.primordial_deuterium_fit` | grant `calibration.primordial_deuterium_fit` through a reviewed prediction or rule for `cooke_2018_dh` |
+| `broken_premise` | `std.cosmology.bbn::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | grant `calibration.primordial_helium_fit` through a reviewed prediction or rule for `aver_2021_yp` |
 
 ## Coverage
 
@@ -32,7 +32,15 @@
 | total_obligations | 2 |
 | `blocked` | 2 |
 
-- Assumptions: 0 discharged, 1 postulates, 3 calibration floor, 0 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 3 |
+| `open_premises` | 0 |
+| `tested_domain` | 0 |
 
 ## Findings
 

@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-81da48610c145348610eab8fdbc87a8e9d8b6c10c8297f1a65af5a4f74408f65`
+- Attempt: `attempt-8433494ad1cc7b100c2f9cce808b7b5cff31f1e74cd9bc8670d740e4342a74c5`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
-- IR SHA-256: `c64f2098e6f080d6da5c0ef29b97a0f833c4e96741054f9a4fba06469126c631`
-- Inputs SHA-256: `746d897159d221b1a5c81546b0ac25b5e7eda887bc5b0bbe529ab75ac8cec09a`
-- Body SHA-256: `18d53b006cb0fdb612660c86e60b61795f4a4131f11e06859bd7968280a229a2`
+- IR SHA-256: `bc0bbf2c0a5ffa600328866efcd869460c22d0a725915e9411f8090671dcde24`
+- Inputs SHA-256: `75b1ab0a34d24105312242fc6a1479a9ab9ce8d7713233478e68efeefc59363e`
+- Body SHA-256: `16e7f4acf0e4cf7d0dab4f5a93f9adc4e2e27df0beaa1f3ebe72e31fef0893fe`
 
 ## Audit Summary
 
@@ -20,12 +20,12 @@
 
 4 open: broken_premise=1  unproved_assumption=3
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
-| `unproved_assumption` | `regime.flat_lcdm_background` |  | `regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background. |
-| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -34,7 +34,17 @@
 | total_obligations | 1 |
 | `blocked` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 5 calibration floor, 3 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 5 |
+| `open_premises` | 3 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.flat_lcdm_background`, `regime.stellar_clock`, `regime.template_near_fiducial`
 
 ## Findings
 

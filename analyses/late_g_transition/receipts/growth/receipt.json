@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-89ca26e205465f83e89f03345a95c80d8f68fa35c1db5ec0160b4bd3677cccd0",
-    "timestamp_utc": "unix:1796631828",
+    "attempt_id": "attempt-ef6389e7f3816c0822e5623aecf685253a16868eab8e28a9ba3de7ef93274935",
+    "timestamp_utc": "unix:1796776054",
     "plumb_version": "0.2.0",
     "target": "analyses/late_g_transition/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "c20a8a78ce5212dd477e7d5501848c713f4127a97a1431aa9e2247c94a3f9a73",
-    "ir_sha256": "1156904274757d77d49f6e16066736b10f6f21adeb06bcd3afcbb19153e73f01",
-    "body_sha256": "6c0f60569358ad8ca07558aa972a795ce1816fc5018d9d03125c10bc0298002d",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "bdb8acca9ef6a6c4c0aa6a28f334bb41fdb53657fa37637f958a42199496cb62",
+    "ir_sha256": "21a7539fb49395741b5c2862b17b0b0337e18b90c0a81d7648cbd826db88abd3",
+    "body_sha256": "141a3a2a8e01c9ee4984737257130f712a9a8fee14b81a121e7eba619b5e416b",
     "execution": {
       "state": "completed"
     }
@@ -36,16 +36,19 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 1,
-      "calibration_floor": 1,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 1,
+        "open_premises": 4,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
         "regime.cand.chandrasekhar_luminosity",
         "regime.s8_reduction",
         "regime.shapefit_response",
         "regime.velocity_index"
-      ],
-      "tested_domain": 0
+      ]
     },
     "open_goals": [
       {
@@ -54,15 +57,15 @@
         "block": "std.cosmology.growth::growth_desi",
         "observation": "desi_dr1_lrg2_fsigma8",
         "theory": "late_g_transition",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.shapefit_response",
           "regime.velocity_index"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr1_lrg2_fsigma8",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.shapefit_response",
               "regime.velocity_index"
             ]
@@ -76,14 +79,14 @@
         "block": "std.cosmology.growth::shear_s8",
         "observation": "des_y6_s8",
         "theory": "late_g_transition",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.s8_reduction"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "des_y6_s8",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.s8_reduction"
             ]
           }
@@ -93,26 +96,30 @@
       {
         "id": "goal:module:unproved_assumption:regime.cand.chandrasekhar_luminosity",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.chandrasekhar_luminosity` (regime_approximation) is not discharged: Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2)."
       },
       {
         "id": "goal:module:unproved_assumption:regime.s8_reduction",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response"
       },
       {
         "id": "goal:module:unproved_assumption:regime.shapefit_response",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10"
       },
       {
         "id": "goal:module:unproved_assumption:regime.velocity_index",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity"
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "1156904274757d77d49f6e16066736b10f6f21adeb06bcd3afcbb19153e73f01",
+    "ir_sha256": "21a7539fb49395741b5c2862b17b0b0337e18b90c0a81d7648cbd826db88abd3",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,

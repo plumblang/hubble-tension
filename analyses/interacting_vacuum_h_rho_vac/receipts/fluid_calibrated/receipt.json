@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
-      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+      "7f0d3fc053203a6e8415dd5a3abce489868a15aeb3ed2deff2510d05db3ab453",
+      "9a343b529470f5f859ee789a0384416ab832c024a82de77f8a41e6f8b24300e2"
     ],
-    "attempt_id": "attempt-58a3dd7141b864f41626cfdcbbafca1733ebe33e13e63998e5698c63e79b5468",
-    "timestamp_utc": "unix:1796631827",
+    "attempt_id": "attempt-17337b958956f17b02460814943b3f2a9dd24d7c76426cd37c0626e90b76803f",
+    "timestamp_utc": "unix:1796776053",
     "plumb_version": "0.2.0",
     "target": "analyses/interacting_vacuum_h_rho_vac/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "a4abec15f6adf036baf315b827c11a7a53294fdcfd15c81669131ca890bf3b5b",
-    "ir_sha256": "54a8482d291edcd439e42fe0ebcf630eab86844f761187b9713c624daf681b9f",
-    "body_sha256": "a167719f2c766c8ada216dc2219f933da514e2caf8e4af19dfb43f870a4815ea",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "c628f1230679b34c6cf7541573e30ce6b61b7303ee76f48813acf93798bd1936",
+    "ir_sha256": "9816f5f90f1e8bc0fa912f162dd7178d1fdb576900874f0aae8d6f813cba02ed",
+    "body_sha256": "18a98552b30f4d2a46150067d075278f14665c8f4d148a591ebf5cad231b77ec",
     "execution": {
       "state": "completed"
     }
@@ -41,16 +41,19 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 19,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 19,
+        "open_premises": 4,
+        "tested_domain": 22
+      },
+      "open_premise_ids": [
         "regime.early_cmb_compression",
         "regime.fields_central_rates",
         "regime.stellar_clock",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 22
+      ]
     },
     "open_goals": [
       {
@@ -59,14 +62,14 @@
         "block": "std.cosmology.expansion::bao",
         "observation": "desi_dr2_bao",
         "theory": "interacting_fluid_calibrated",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -79,15 +82,15 @@
         "block": "std.cosmology.expansion::early",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "interacting_fluid_calibrated",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -98,26 +101,30 @@
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.fields_central_rates",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
       },
       {
         "id": "goal:module:unproved_assumption:regime.stellar_clock",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "54a8482d291edcd439e42fe0ebcf630eab86844f761187b9713c624daf681b9f",
+    "ir_sha256": "9816f5f90f1e8bc0fa912f162dd7178d1fdb576900874f0aae8d6f813cba02ed",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -164,7 +171,7 @@
               "observation_sha256": "inline:valcin_2026_gc_age",
               "prediction_sha256": "bridge:exchange_geometry.age.globular_cluster",
               "axis_sha256": "",
-              "value": "300268327345793368813894951369391605085/680564733841876926926749214863536422912",
+              "value": "150134163672896684406943086777172573363/340282366920938463463374607431768211456",
               "unit": "dimensionless"
             }
           }
@@ -261,8 +268,8 @@
           "at.little_h.unit": "Dimensionless",
           "at.xi.fixed": "-7794967/100000000",
           "at.xi.unit": "Dimensionless",
-          "chi2.hi": "300268327345793368813894951369391605085/680564733841876926926749214863536422912",
-          "chi2_min.hi": "199736970187185970416203985420989019931/11150372599265311570767859136324180752990208",
+          "chi2.hi": "150134163672896684406943086777172573363/340282366920938463463374607431768211456",
+          "chi2_min.hi": "199736970187185970415287615422950152855/11150372599265311570767859136324180752990208",
           "chi2_min.lo": "0",
           "param.delay.hi": "2/5",
           "param.delay.lo": "1/5",
@@ -433,7 +440,7 @@
               "prediction_sha256": "bridge:exchange_geometry.cc.bc03_rate",
               "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
-              "value": "141766706987361303055528778293368360767644761/22300745198530623141535718272648361505980416",
+              "value": "141766706987361303055524303053174022455274099/22300745198530623141535718272648361505980416",
               "unit": "dimensionless"
             }
           }
@@ -520,9 +527,9 @@
           "at.little_h.unit": "Dimensionless",
           "at.xi.fixed": "-7794967/100000000",
           "at.xi.unit": "Dimensionless",
-          "chi2.hi": "141766706987361303055528778293368360767644761/22300745198530623141535718272648361505980416",
-          "chi2_min.hi": "141766706987361303055528778293368360767644761/22300745198530623141535718272648361505980416",
-          "chi2_min.lo": "141766706987361303055504304270234475231659127/22300745198530623141535718272648361505980416",
+          "chi2.hi": "141766706987361303055524303053174022455274099/22300745198530623141535718272648361505980416",
+          "chi2_min.hi": "141766706987361303055524303053174022455274099/22300745198530623141535718272648361505980416",
+          "chi2_min.lo": "70883353493680651527754391948882755596925503/11150372599265311570767859136324180752990208",
           "witness.b": "224221/10000000",
           "witness.b.unit": "Dimensionless",
           "witness.little_h": "6932967/10000000",
@@ -1522,7 +1529,7 @@
               "prediction_sha256": "bridge:exchange_geometry.sn.pantheon_disjoint_mb",
               "covariance_sha256": "bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27",
               "axis_sha256": "a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704",
-              "value": "[162525340362489/4398046511104, 2600405445800311/70368744177664]",
+              "value": "[162525340362489/4398046511104, 5200810891599737/140737488355328]",
               "unit": "1"
             }
           }
@@ -1612,7 +1619,7 @@
           "at.little_h.unit": "Dimensionless",
           "at.xi.fixed": "-7794967/100000000",
           "at.xi.unit": "Dimensionless",
-          "chi2.hi": "2600405445800311/70368744177664",
+          "chi2.hi": "5200810891599737/140737488355328",
           "chi2.lo": "162525340362489/4398046511104",
           "witness.M_B": "-1746452836797604157/90071992547409920",
           "witness.M_B.unit": "mag",

@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
-      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+      "7f0d3fc053203a6e8415dd5a3abce489868a15aeb3ed2deff2510d05db3ab453",
+      "9a343b529470f5f859ee789a0384416ab832c024a82de77f8a41e6f8b24300e2"
     ],
-    "attempt_id": "attempt-a14e50d0d4a7048393eefee3f87753099e3a58bf434010f66c0c1d4e0f6485b5",
-    "timestamp_utc": "unix:1796631841",
+    "attempt_id": "attempt-bf43c7df2b81d0cc45cb2476f8c2b447f936afd4ca543a6ce883e1ceda69bbbd",
+    "timestamp_utc": "unix:1796776058",
     "plumb_version": "0.2.0",
     "target": "analyses/screened_fifth_force/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "f572757dc5a493de17f54a2750107d86b1d4718f4fdc1368cdf892c602b0ae38",
-    "ir_sha256": "7651e6520dd534b86bb6ba580eaef550b79b34e05ccebbba71124edcad8be02c",
-    "body_sha256": "eb68caa5e4fbc5ffb617d5a83da38b65179a294d26b1857491691c0f0a7e43c4",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "8e4451b0bd252a4c169e3b5cd77d85faf69bb84a0ff944885a49a597974a61c2",
+    "ir_sha256": "78aca4104f54264000ca5dedbcea2054d0dc2e2b1890bf9680ff9ade4401e27f",
+    "body_sha256": "027741ddbc4fddddef0dc6ab8abcd055a4af253dd2bb8dae8dad06f704a8d1c9",
     "execution": {
       "state": "completed"
     }
@@ -50,83 +50,97 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 20,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 20,
+        "open_premises": 11,
+        "tested_domain": 24
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.bbn_equivalent_radiation",
         "regime.blackbody_photon_gas",
         "regime.early_cmb_compression",
         "regime.fields_central_rates",
-        "regime.gl8_quadrature",
         "regime.hyrec_camb_epochs",
         "regime.linearized_theta_star",
         "regime.radiation_matter_drag",
         "regime.single_momentum_neutrino",
         "regime.stellar_clock",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 24
+      ]
     },
     "open_goals": [
       {
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
         "id": "goal:module:unproved_assumption:regime.bbn_equivalent_radiation",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.bbn_equivalent_radiation` (regime_approximation) is not discharged: Constant equivalent radiation at weak freezeout"
       },
       {
         "id": "goal:module:unproved_assumption:regime.blackbody_photon_gas",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4."
       },
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.fields_central_rates",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
-      },
-      {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
-        "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
         "id": "goal:module:unproved_assumption:regime.hyrec_camb_epochs",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.hyrec_camb_epochs` (regime_approximation) is not discharged: Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets"
       },
       {
         "id": "goal:module:unproved_assumption:regime.linearized_theta_star",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.linearized_theta_star` (regime_approximation) is not discharged: First-order response at the DESI early-CMB mean densities. The 0.00002161 rad triangle bound combines the 0.0000215 rad flat T1 certificate in scripts/certify_theta.py at plumb-hubble 79c9fb92e0b4b2a791eb3288c64f59e5f10cbc46 with the affine coefficient change. It covers h in [0.6, 0.8], omega_b in [0.0214, 0.0234], omega_bc in [0.13, 0.15], and N_eff = 3.046 with the same background and recombination prescriptions. A uniform bound relative to a Boltzmann and recombination calculation remains open."
       },
       {
         "id": "goal:module:unproved_assumption:regime.radiation_matter_drag",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.radiation_matter_drag` (regime_approximation) is not discharged: Relativistic neutrinos and negligible early dark energy"
       },
       {
         "id": "goal:module:unproved_assumption:regime.single_momentum_neutrino",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.single_momentum_neutrino` (regime_approximation) is not discharged: Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance"
       },
       {
         "id": "goal:module:unproved_assumption:regime.stellar_clock",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "7651e6520dd534b86bb6ba580eaef550b79b34e05ccebbba71124edcad8be02c",
+    "ir_sha256": "78aca4104f54264000ca5dedbcea2054d0dc2e2b1890bf9680ff9ade4401e27f",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -171,7 +185,7 @@
               "observation_sha256": "inline:valcin_2026_gc_age",
               "prediction_sha256": "bridge:flat_lcdm_background.age.globular_cluster",
               "axis_sha256": "",
-              "value": "415122067111000208007308975428564309631/340282366920938463463374607431768211456",
+              "value": "207561033555500104003645681964294908573/170141183460469231731687303715884105728",
               "unit": "dimensionless"
             }
           }
@@ -184,17 +198,17 @@
               "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
               "introduced_by": "valcin_2026_gc_age"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "flat_lcdm_background.age.globular_cluster"
+            },
             "ontology.cand.screened_fifth_force": {
               "id": "ontology.cand.screened_fifth_force",
               "kind": "physical_ontology",
               "statement": "Screened fifth force enhancing G by (1 + x) in unscreened SN Ia Cepheid hosts relative to NGC 4258",
               "introduced_by": "candidate screened_fifth_force"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "flat_lcdm_background.age.globular_cluster"
             },
             "stat.box_bound_modeling": {
               "id": "stat.box_bound_modeling",
@@ -244,8 +258,8 @@
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "415122067111000208007308975428564309631/340282366920938463463374607431768211456",
-          "chi2_min.hi": "12807328177850602231217142525572248765/680564733841876926926749214863536422912",
+          "chi2.hi": "207561033555500104003645681964294908573/170141183460469231731687303715884105728",
+          "chi2_min.hi": "204917250845609635699434756802873621563/10889035741470030830827987437816582766592",
           "chi2_min.lo": "0",
           "param.bc.hi": "3/20",
           "param.bc.lo": "13/100",
@@ -301,7 +315,7 @@
               "prediction_sha256": "bridge:flat_lcdm_background.bao_ratios",
               "covariance_sha256": "591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
               "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
-              "value": "129387057347084830157627424440867552165/5316911983139663491615228241121378304",
+              "value": "258774114694169660315130571326281813351/10633823966279326983230456482242756608",
               "unit": "dimensionless"
             }
           }
@@ -312,6 +326,12 @@
               "id": "calibration.codata_2022",
               "kind": "calibration_and_instrument",
               "statement": "CODATA 2022 recommended adjustment of fundamental physical constants.",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "flat_lcdm_background.bao_ratios"
             },
             "ontology.cand.screened_fifth_force": {
@@ -330,12 +350,6 @@
               "id": "regime.blackbody_photon_gas",
               "kind": "regime_approximation",
               "statement": "The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4.",
-              "introduced_by": "flat_lcdm_background.bao_ratios"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "flat_lcdm_background.bao_ratios"
             },
             "regime.hyrec_camb_epochs": {
@@ -409,8 +423,8 @@
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "129387057347084830157627424440867552165/5316911983139663491615228241121378304",
-          "chi2_min.hi": "129387057347084830157627424440867552165/5316911983139663491615228241121378304",
+          "chi2.hi": "258774114694169660315130571326281813351/10633823966279326983230456482242756608",
+          "chi2_min.hi": "258774114694169660315130571326281813351/10633823966279326983230456482242756608",
           "chi2_min.lo": "0",
           "param.b.hi": "117/5000",
           "param.b.lo": "107/5000",
@@ -462,7 +476,7 @@
               "prediction_sha256": "bridge:flat_lcdm_background.cc.bc03_rate",
               "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
-              "value": "2256527180071238748721494321138408837201241/348449143727040986586495598010130648530944",
+              "value": "4513054360142477497442859862012453711296339/696898287454081973172991196020261297061888",
               "unit": "dimensionless"
             }
           }
@@ -525,8 +539,8 @@
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "2256527180071238748721494321138408837201241/348449143727040986586495598010130648530944",
-          "chi2_min.hi": "286972474726890838974646684675912553175005299/44601490397061246283071436545296723011960832",
+          "chi2.hi": "4513054360142477497442859862012453711296339/696898287454081973172991196020261297061888",
+          "chi2_min.hi": "573944949453781677949278477090173803059342891/89202980794122492566142873090593446023921664",
           "chi2_min.lo": "0",
           "param.bc.hi": "3/20",
           "param.bc.lo": "13/100",
@@ -1018,6 +1032,12 @@
               "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
               "introduced_by": "candidate screened_fifth_force.sn.m_b_pantheon_plus"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "flat_lcdm_background.age.globular_cluster"
+            },
             "ontology.cand.screened_fifth_force": {
               "id": "ontology.cand.screened_fifth_force",
               "kind": "physical_ontology",
@@ -1059,12 +1079,6 @@
               "kind": "regime_approximation",
               "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
               "introduced_by": "flat_lcdm_background.bbn.deuterium_ratio"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "flat_lcdm_background.age.globular_cluster"
             },
             "regime.hyrec_camb_epochs": {
               "id": "regime.hyrec_camb_epochs",
@@ -1338,9 +1352,9 @@
           "chi2.hi": "69893322553529030671/1152921504606846976",
           "chi2.lo": "1118293160856464490733/18446744073709551616",
           "cooke_2018_dh.chi2.hi": "87904487074299386420729/302231454903657293676544",
-          "desi_dr2_bao.chi2.hi": "20827407755207523055395383/1208925819614629174706176",
+          "desi_dr2_bao.chi2.hi": "10413703877603761527693591/604462909807314587353088",
           "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::bao,std.cosmology.expansion::early,std.cosmology.expansion::deuterium,std.cosmology.expansion::helium,std.cosmology.expansion::clocks,std.cosmology.expansion::age",
-          "moresco_2020_cc15.chi2.hi": "3765383602022857275648263/604462909807314587353088",
+          "moresco_2020_cc15.chi2.hi": "470672950252857159456013/75557863725914323419136",
           "pantheon_plus_calibrator_mb.chi2.hi": "2392853857867370950136907/1208925819614629174706176",
           "pantheon_plus_disjoint_sn.chi2.hi": "38011545130890490109545871/1208925819614629174706176",
           "planck_pr4_camspec_compressed.chi2.hi": "4248697666555225257294197/1208925819614629174706176",
@@ -1506,7 +1520,7 @@
               "prediction_sha256": "bridge:screened_fifth_force.sn.m_b_pantheon_plus",
               "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974",
               "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df",
-              "value": "[8636137871882837/18014398509481984, 8636137871883645/18014398509481984]",
+              "value": "[8636137871882837/18014398509481984, 2159034467970721/4503599627370496]",
               "unit": "1"
             }
           }
@@ -1593,7 +1607,7 @@
           "at.x.hi": "7/20",
           "at.x.lo": "0",
           "at.x.unit": "Dimensionless",
-          "chi2.hi": "8636137871883645/18014398509481984",
+          "chi2.hi": "2159034467970721/4503599627370496",
           "chi2.lo": "8636137871882837/18014398509481984",
           "witness.M_B": "-3615549510747909092551/184467440737095516160",
           "witness.M_B.unit": "mag",
@@ -1640,7 +1654,7 @@
               "prediction_sha256": "bridge:flat_lcdm_background.sn.pantheon_disjoint_mb",
               "covariance_sha256": "bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27",
               "axis_sha256": "a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704",
-              "value": "[4472212103002195/140737488355328, 4472212103003095/140737488355328]",
+              "value": "[4472212103002195/140737488355328, 8944424206004543/281474976710656]",
               "unit": "1"
             }
           }
@@ -1653,17 +1667,17 @@
               "statement": "Use the Pantheon+ STAT+SYS marginal of 1,298 SH0ES-excised rows with zHD > 0.01. Approximate residuals from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 20 redshift bins.",
               "introduced_by": "pantheon_plus_disjoint_sn"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "flat_lcdm_background.sn.pantheon_disjoint_mb"
+            },
             "ontology.cand.screened_fifth_force": {
               "id": "ontology.cand.screened_fifth_force",
               "kind": "physical_ontology",
               "statement": "Screened fifth force enhancing G by (1 + x) in unscreened SN Ia Cepheid hosts relative to NGC 4258",
               "introduced_by": "candidate screened_fifth_force"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "flat_lcdm_background.sn.pantheon_disjoint_mb"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -1706,7 +1720,7 @@
           "at.little_h.hi": "4/5",
           "at.little_h.lo": "3/5",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "4472212103003095/140737488355328",
+          "chi2.hi": "8944424206004543/281474976710656",
           "chi2.lo": "4472212103002195/140737488355328",
           "witness.M_B": "-3485821822329476949/180143985094819840",
           "witness.M_B.unit": "mag",

@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-efb5e4717dea94434283c7cfa48d57fcf7e7e3be51e169df8129898486393aad`
+- Attempt: `attempt-40d856ee8b5b8439877c0ccf2be0af21a5b66438451f44b76c1b399755bb4963`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
-- IR SHA-256: `fb549c45d554592834a5ea82cc2f14d80e5875940891930df32fd18e0d15515c`
-- Inputs SHA-256: `8cb9573dc8772978ecb5597d125f332a10cdb5f3eb9998768aedf99e76126a26`
-- Body SHA-256: `96cb339e40637f5ed4e1a4b1b94229d9783d77e4ca632401c7ccc7d43bdb0170`
+- IR SHA-256: `86be1d561034b2d54fc278d2cbb8646bfacc4fc17d15c61a1369e27a3ddd527c`
+- Inputs SHA-256: `cc806334ec38c873bf206322e71714661c2dc9abbc0a9e4f2a194067d16fbf44`
+- Body SHA-256: `7e1776f25998b62a08ea89d5d614df95829a946afef65b0e23fb4cb12cdc9cce`
 
 ## Audit Summary
 
@@ -17,9 +17,9 @@
 
 1 open: unproved_assumption=1
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
+| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -28,7 +28,17 @@
 | total_obligations | 3 |
 | `compared` | 3 |
 
-- Assumptions: 0 discharged, 2 postulates, 3 calibration floor, 1 burn-down targets, 3 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 3 |
+| `open_premises` | 1 |
+| `tested_domain` | 3 |
+
+Open premises: `regime.fields_central_rates`
 
 ## Findings
 

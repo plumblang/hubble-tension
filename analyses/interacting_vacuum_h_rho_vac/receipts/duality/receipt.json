@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-81da48610c145348610eab8fdbc87a8e9d8b6c10c8297f1a65af5a4f74408f65",
-    "timestamp_utc": "unix:1796631827",
+    "attempt_id": "attempt-8433494ad1cc7b100c2f9cce808b7b5cff31f1e74cd9bc8670d740e4342a74c5",
+    "timestamp_utc": "unix:1796776054",
     "plumb_version": "0.2.0",
     "target": "analyses/interacting_vacuum_h_rho_vac/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "746d897159d221b1a5c81546b0ac25b5e7eda887bc5b0bbe529ab75ac8cec09a",
-    "ir_sha256": "c64f2098e6f080d6da5c0ef29b97a0f833c4e96741054f9a4fba06469126c631",
-    "body_sha256": "18d53b006cb0fdb612660c86e60b61795f4a4131f11e06859bd7968280a229a2",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "75b1ab0a34d24105312242fc6a1479a9ab9ce8d7713233478e68efeefc59363e",
+    "ir_sha256": "bc0bbf2c0a5ffa600328866efcd869460c22d0a725915e9411f8090671dcde24",
+    "body_sha256": "16e7f4acf0e4cf7d0dab4f5a93f9adc4e2e27df0beaa1f3ebe72e31fef0893fe",
     "execution": {
       "state": "completed"
     }
@@ -44,15 +44,18 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 5,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 5,
+        "open_premises": 3,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
         "regime.flat_lcdm_background",
         "regime.stellar_clock",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 0
+      ]
     },
     "open_goals": [
       {
@@ -61,14 +64,14 @@
         "block": "std.cosmology.duality::duality_tilt",
         "observation": "desi_dr2_bao",
         "theory": "interacting_vacuum_h_rho_vac",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -78,21 +81,24 @@
       {
         "id": "goal:module:unproved_assumption:regime.flat_lcdm_background",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background."
       },
       {
         "id": "goal:module:unproved_assumption:regime.stellar_clock",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "c64f2098e6f080d6da5c0ef29b97a0f833c4e96741054f9a4fba06469126c631",
+    "ir_sha256": "bc0bbf2c0a5ffa600328866efcd869460c22d0a725915e9411f8090671dcde24",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -208,7 +214,10 @@
           "artola_2026_duality_tilt.noise"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "exchange_geometry.propagation.tilt"
+        "bridge_id": "exchange_geometry.propagation.tilt",
+        "measures": {
+          "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
+        }
       }
     }
   }

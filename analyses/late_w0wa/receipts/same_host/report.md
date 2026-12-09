@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-67d7a0c196a257d8633cc4e47b0f620f9f6d3266ea4b69ffbe2c7b2908208d4e`
+- Attempt: `attempt-231a094aed83501f9bfad84fe93c7f852ea3fcc5943fc897aa904cb4ec61cca5`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `4ee54f05a628078ff54378572039f16991d1630e06fa59c96f54656c8648907d`
-- Inputs SHA-256: `c34b67eddcfca8231395a68b3fac25796b8c6b1b96ecb99a45956ccead5de01b`
-- Body SHA-256: `e17ceb5988600bac06601dfa388953ac472831df3570120bcef7d5614b537558`
+- IR SHA-256: `185744a42bf3e8cac0e6f2c1ac1f020762c706f26501be117390915088733662`
+- Inputs SHA-256: `22a718aaad469b08364ad9430c9552a6a598edd8d066362dbb1cd9d1644c0087`
+- Body SHA-256: `3e55a9c29431f32a5d0680423b85f76cf5a5f76b297f3d610cf45f62cec0aa19`
 
 ## Audit Summary
 
@@ -18,9 +18,9 @@
 
 1 open: unproved_assumption=1
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -29,7 +29,17 @@
 | total_obligations | 1 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 7 calibration floor, 1 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 7 |
+| `open_premises` | 1 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.paired_stellar_reduction`
 
 ## Findings
 

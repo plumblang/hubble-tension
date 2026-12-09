@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-f4aa7fe93abdfe9e8a9ad03cb069992c2a46b8d0eaeb45fce7e3627cd7054b06`
+- Attempt: `attempt-eafa434fbc41bf1926464c3d26be9c70114c8ec5ef236e046c0338d9221af418`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `c2cd721f0065eddbaf2f46bbd0e515655cd751ba15a961b2e7575ea26738e83a`
-- Inputs SHA-256: `f094f42e24b70259b399f2597ea5ee9441ed1c71ab386aad986217436185dab7`
-- Body SHA-256: `b9a8a09dfd35260da106269314575813e16c9c02ee317df07e7141076f2f5c92`
+- IR SHA-256: `e9356387bde2b74014cb2ddaa78c642b82ecdb0fe1fbd913042faabb32180abd`
+- Inputs SHA-256: `bfd271e9b75266e9ccf52b5e2723d406b135d88fa9fc0aceaf0a1e356164cf57`
+- Body SHA-256: `40a727db189e9b2b47749b424555982cfd274f4cce299436089a0083d08678fb`
 
 ## Audit Summary
 
@@ -17,10 +17,10 @@
 
 2 open: unproved_assumption=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.bbn_equivalent_radiation` |  | `regime.bbn_equivalent_radiation` (regime_approximation) is not discharged: Constant equivalent radiation at weak freezeout |
-| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -29,7 +29,17 @@
 | total_obligations | 3 |
 | `compared` | 3 |
 
-- Assumptions: 0 discharged, 1 postulates, 3 calibration floor, 2 burn-down targets, 3 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 1 |
+| `empirical_floor` | 3 |
+| `open_premises` | 2 |
+| `tested_domain` | 3 |
+
+Open premises: `regime.bbn_equivalent_radiation`, `regime.fields_central_rates`
 
 ## Findings
 

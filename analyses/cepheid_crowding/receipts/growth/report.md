@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-6f3945f57e31a0702671c7504b4893451e2e4e3e29749a6a65752746611a6239`
+- Attempt: `attempt-8de72e912804e3a0261aad1c3dc3899c2bad66e14b00b335c0032009fd666079`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `d059938d9cea91cbd2a40e071f35f13cc9a8881312c3ce6b1510c2f5b51b3b03`
-- Inputs SHA-256: `98607c3aab2dd728b9d609811a89f1cd4523444cc6b9fb98fffe9c8896785007`
-- Body SHA-256: `b8b3e972619500dd3b75048fb5e2235fbdfee36a575ff2d9ecfa08e7db225314`
+- IR SHA-256: `61b9b2fade054294d360954b588441d41a1fbd888605da51fb6e6ff12d8e3216`
+- Inputs SHA-256: `3b139ade9233485c673e61ff14afefcdcb687198058bb4c373a2a1d8774ec78a`
+- Body SHA-256: `cbeb07e7a092dcb3156c69e1af5354d13ad070e7de0d109ec5551566b08c9e88`
 
 ## Audit Summary
 
@@ -16,11 +16,11 @@
 
 3 open: unproved_assumption=3
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.s8_reduction` |  | `regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response |
-| `unproved_assumption` | `regime.shapefit_response` |  | `regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10 |
-| `unproved_assumption` | `regime.velocity_index` |  | `regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity |
+| `unproved_assumption` | `regime.s8_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.shapefit_response` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.velocity_index` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -29,7 +29,17 @@
 | total_obligations | 3 |
 | `compared` | 3 |
 
-- Assumptions: 0 discharged, 0 postulates, 1 calibration floor, 3 burn-down targets, 9 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 0 |
+| `empirical_floor` | 1 |
+| `open_premises` | 3 |
+| `tested_domain` | 9 |
+
+Open premises: `regime.s8_reduction`, `regime.shapefit_response`, `regime.velocity_index`
 
 ## Findings
 

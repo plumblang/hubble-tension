@@ -2,17 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
-      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+      "9a343b529470f5f859ee789a0384416ab832c024a82de77f8a41e6f8b24300e2"
     ],
-    "attempt_id": "attempt-9b1195285ec4d0488b9b5fa1e00b4f1147d5cf0e46ab07227e73a953ba4fc0c7",
-    "timestamp_utc": "unix:1796631817",
+    "attempt_id": "attempt-c17d67319349e9a54d6e0c4483e51c10f1d03c596721ff57dee19f4992727496",
+    "timestamp_utc": "unix:1796776050",
     "plumb_version": "0.2.0",
     "target": "analyses/compensated_lambda_ltb/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "8a044572a5329ccc1476f1682b8df2086a942b7cf344fa81dc2d004e5c8c6fac",
-    "ir_sha256": "b4949176996734200cdc5409d5fc986205c4657a665b397557660971ac8d1f09",
-    "body_sha256": "767c7a2f15de8b52e0061a1a50a17867aabbca0e5d9d8f57902742c63368cc41",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "cfdde83df77397ad5d4d8bbcbed2672613b4134285538ebcdc326209cf3561fb",
+    "ir_sha256": "4014da56814d6837c06703eb203f0053687e69db58cce76c50b5bf89330d6505",
+    "body_sha256": "e378fd2ab323dd16908707aa845af672f1d9e599e4d4098f2cee1532f16a99d0",
     "execution": {
       "state": "completed"
     }
@@ -41,20 +40,23 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 17,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 17,
+        "open_premises": 8,
+        "tested_domain": 54
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.cand.drag_transport",
         "regime.cand.exterior_ray",
         "regime.cand.shallow_distances",
         "regime.early_cmb_compression",
         "regime.fields_central_rates",
-        "regime.gl8_quadrature",
         "regime.stellar_clock",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 54
+      ]
     },
     "open_goals": [
       {
@@ -63,14 +65,14 @@
         "block": "std.cosmology.expansion::bao",
         "observation": "desi_dr2_bao",
         "theory": "compensated_lambda_ltb_at_claim",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -83,15 +85,15 @@
         "block": "std.cosmology.expansion::early",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "compensated_lambda_ltb_at_claim",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -105,14 +107,14 @@
         "block": "std.cosmology.expansion::sn_shape",
         "observation": "pantheon_plus_disjoint_sn",
         "theory": "compensated_lambda_ltb_at_claim",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.pantheon_disjoint"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "pantheon_plus_disjoint_sn",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.pantheon_disjoint"
             ]
           }
@@ -120,48 +122,56 @@
         "summary": "`pantheon_plus_disjoint_sn` requires `calibration.pantheon_disjoint`, which the model does not grant"
       },
       {
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
         "id": "goal:module:unproved_assumption:regime.cand.drag_transport",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.drag_transport` (regime_approximation) is not discharged: The exterior dust carries an initially isotropic, comoving ruler. Its effective early matching and DESI template transfer are unqualified."
       },
       {
         "id": "goal:module:unproved_assumption:regime.cand.exterior_ray",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.exterior_ray` (regime_approximation) is not discharged: Outside the matching radius, use the flat dust-Lambda solution with the redshift and area distance transported across the central patch."
       },
       {
         "id": "goal:module:unproved_assumption:regime.cand.shallow_distances",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.shallow_distances` (regime_approximation) is not discharged: At the rounded Eq. (21) geometry, interpolate the inner distance between the central Hubble slope and boundary distance using P3. Supernova flow corrections and compression require model-specific transfer."
       },
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.fields_central_rates",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate."
-      },
-      {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
-        "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
         "id": "goal:module:unproved_assumption:regime.stellar_clock",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "b4949176996734200cdc5409d5fc986205c4657a665b397557660971ac8d1f09",
+    "ir_sha256": "4014da56814d6837c06703eb203f0053687e69db58cce76c50b5bf89330d6505",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -207,7 +217,7 @@
               "observation_sha256": "inline:valcin_2026_gc_age",
               "prediction_sha256": "bridge:compensated_lambda_ltb_at_claim.age.globular_cluster",
               "axis_sha256": "",
-              "value": "128466203851676805352792427957859040151/340282366920938463463374607431768211456",
+              "value": "513864815406707221411186345338389037157/1361129467683753853853498429727072845824",
               "unit": "dimensionless"
             }
           }
@@ -220,17 +230,17 @@
               "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
               "introduced_by": "candidate compensated_lambda_ltb_at_claim.age.globular_cluster"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate compensated_lambda_ltb_at_claim.age.globular_cluster"
+            },
             "ontology.cand.compensated_patch": {
               "id": "ontology.cand.compensated_patch",
               "kind": "physical_ontology",
               "statement": "Central comoving observer, spherical GR dust and Lambda, flat exterior, common bang time, mass proportional to r^3 and the compact P3 curvature profile of Camarena et al., Eqs. (2)-(13).",
               "introduced_by": "candidate compensated_lambda_ltb"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate compensated_lambda_ltb_at_claim.age.globular_cluster"
             },
             "stat.box_bound_modeling": {
               "id": "stat.box_bound_modeling",
@@ -304,8 +314,8 @@
           "at.delay.unit": "Gyr",
           "at.little_h.fixed": "171/250",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "128466203851676805352792427957859040151/340282366920938463463374607431768211456",
-          "chi2_min.hi": "90436793897795561639890416819484894861/43556142965880123323311949751266331066368",
+          "chi2.hi": "513864815406707221411186345338389037157/1361129467683753853853498429727072845824",
+          "chi2_min.hi": "361747175591182246559399688945775298175/174224571863520493293247799005065324265472",
           "chi2_min.lo": "0",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
@@ -501,7 +511,7 @@
               "prediction_sha256": "bridge:compensated_lambda_ltb_at_claim.cc.bc03_rate",
               "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
-              "value": "272888136313095751933383183173424015663079/43556142965880123323311949751266331066368",
+              "value": "2183105090504766015467036273791309194207355/348449143727040986586495598010130648530944",
               "unit": "dimensionless"
             }
           }
@@ -603,9 +613,9 @@
           "at.delay.unit": "Gyr",
           "at.little_h.fixed": "171/250",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "272888136313095751933383183173424015663079/43556142965880123323311949751266331066368",
-          "chi2_min.hi": "272888136313095751933383183173424015663079/43556142965880123323311949751266331066368",
-          "chi2_min.lo": "1091552545252383007733375403589233594140483/174224571863520493293247799005065324265472",
+          "chi2.hi": "2183105090504766015467036273791309194207355/348449143727040986586495598010130648530944",
+          "chi2_min.hi": "2183105090504766015467036273791309194207355/348449143727040986586495598010130648530944",
+          "chi2_min.lo": "1091552545252383007733389963228471789776809/174224571863520493293247799005065324265472",
           "param.M_B.hi": "-191/10",
           "param.M_B.lo": "-98/5",
           "param.M_B.unit": "mag",
@@ -1031,6 +1041,12 @@
               "statement": "Pantheon+/SH0ES Type Ia supernova standardization (m_B^0).",
               "introduced_by": "candidate compensated_lambda_ltb.sn.m_b_pantheon_plus"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate compensated_lambda_ltb_at_claim.age.globular_cluster"
+            },
             "ontology.cand.compensated_patch": {
               "id": "ontology.cand.compensated_patch",
               "kind": "physical_ontology",
@@ -1048,12 +1064,6 @@
               "kind": "regime_approximation",
               "statement": "Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate.",
               "introduced_by": "candidate compensated_lambda_ltb.bbn.deuterium_ratio, candidate compensated_lambda_ltb.bbn.helium_mass_fraction"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate compensated_lambda_ltb_at_claim.age.globular_cluster"
             },
             "regime.stellar_clock": {
               "id": "regime.stellar_clock",
@@ -1352,9 +1362,9 @@
           "chi2.lo": "30311776869915112909/4611686018427387904",
           "cooke_2018_dh.chi2.hi": "288880075034557728588891/154742504910672534362390528",
           "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::deuterium,std.cosmology.expansion::helium,std.cosmology.expansion::clocks,std.cosmology.expansion::age",
-          "moresco_2020_cc15.chi2.hi": "7574167302046179493329547/1208925819614629174706176",
-          "pantheon_plus_calibrator_mb.chi2.hi": "5378061006468413/302231454903657293676544",
-          "valcin_2026_gc_age.chi2.hi": "444928785990266816398195/9671406556917033397649408",
+          "moresco_2020_cc15.chi2.hi": "3787083651023089746664723/604462909807314587353088",
+          "pantheon_plus_calibrator_mb.chi2.hi": "336128812904247/18889465931478580854784",
+          "valcin_2026_gc_age.chi2.hi": "1779715143961067265592945/38685626227668133590597632",
           "witness.M_B": "-433446255778609423/22517998136852480",
           "witness.M_B.unit": "mag",
           "witness.b": "126991675346485213/5629499534213120000",

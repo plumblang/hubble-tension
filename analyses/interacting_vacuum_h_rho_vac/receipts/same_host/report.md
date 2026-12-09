@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-d4144ac8138f4d2303be4482f380ff421bbba2e6c9066407bcbc6cf8778fdd3c`
+- Attempt: `attempt-0097993fbc1dff88decd078fe7666065f3dd7c273233cfdb15f6816c3fc48f00`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
-- IR SHA-256: `911b029a0d932541a009303dc381bc460691ece420a8afe8069a55e9a2bbd57f`
-- Inputs SHA-256: `f836dfabce367de90c0575a04d2db240ff6012bd9a335aa5d2c849893d2aab23`
-- Body SHA-256: `0a2c11253af0493c29888a936bff7a24ca0daa139ebaffe512cb3a48b7c35de5`
+- IR SHA-256: `5256dedd007300abb7a7359cd634d696c0875d1f82b28304d12249357d3cf047`
+- Inputs SHA-256: `d4032077a7e81761010642881180736f956d4b38c376f9b0b4aca6c16e88687f`
+- Body SHA-256: `98094280f1d4f3bacea9bf5ee70cfd717dc2a6e73e26680e5c53da24cf759775`
 
 ## Audit Summary
 
@@ -18,10 +18,10 @@
 
 2 open: unproved_assumption=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
-| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -30,7 +30,17 @@
 | total_obligations | 1 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 8 calibration floor, 2 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 8 |
+| `open_premises` | 2 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.paired_stellar_reduction`, `regime.stellar_clock`
 
 ## Findings
 

@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-a52371830bbf58aaec4b4da97c8ce6627c473a6beba574e815bfd29d20ec3ed5`
+- Attempt: `attempt-b1262f100c913c64e55303412a6d1860a71bd24c063570d58726919716f3e002`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `adb0ad4ba1a99bdcb9950ce7f0c324c4a4d6e7142e1ea646e48d4cd33f00b00d`
-- Inputs SHA-256: `6080faeae58cc2974e8337955b300d6862c893218b8c15ce5ef82801bc188ff8`
-- Body SHA-256: `e2d5b4db16c3c70abd05c3a9f834062f562ebc911e430fe8b3b100e8f29cd87d`
+- IR SHA-256: `e57e00f87072ed303f127ece5203ccb4c56e2a214ac64e8a00edf282cf8da0d6`
+- Inputs SHA-256: `098fec2d9280c930938d97408a94501e5a114e01ef5b598d0213dd5e6c98eb73`
+- Body SHA-256: `94e5688dfdf57218740d6121102ab5d89d02d1a544f97b39ef2530cbeeb1520e`
 
 ## Audit Summary
 
@@ -20,17 +20,17 @@
 
 9 open: broken_premise=1  unproved_assumption=8
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.expansion.h0dn::h0dn_local / h0dn_v00_h0_mb` | `regime.h0dn_flow_cosmography` | supply a reviewed bridge granting `regime.h0dn_flow_cosmography` for `h0dn_v00_h0_mb` |
-| `unproved_assumption` | `regime.blackbody_photon_gas` |  | `regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4. |
-| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
-| `unproved_assumption` | `regime.gl8_quadrature` |  | `regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only. |
-| `unproved_assumption` | `regime.h0dn_flow_cosmography` |  | `regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1. |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` |  | `regime.hyrec_camb_epochs` (regime_approximation) is not discharged: Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets |
-| `unproved_assumption` | `regime.radiation_matter_drag` |  | `regime.radiation_matter_drag` (regime_approximation) is not discharged: Relativistic neutrinos and negligible early dark energy |
-| `unproved_assumption` | `regime.single_momentum_neutrino` |  | `regime.single_momentum_neutrino` (regime_approximation) is not discharged: Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.expansion.h0dn::h0dn_local / h0dn_v00_h0_mb` | `regime.h0dn_flow_cosmography` | grant `regime.h0dn_flow_cosmography` through a reviewed prediction or rule for `h0dn_v00_h0_mb` |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -40,11 +40,21 @@
 | `blocked` | 1 |
 | `compared` | 3 |
 
-- Assumptions: 0 discharged, 3 postulates, 15 calibration floor, 8 burn-down targets, 17 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 3 |
+| `empirical_floor` | 15 |
+| `open_premises` | 8 |
+| `tested_domain` | 17 |
+
+Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.early_cmb_compression`, `regime.h0dn_flow_cosmography`, `regime.hyrec_camb_epochs`, `regime.radiation_matter_drag`, `regime.single_momentum_neutrino`, `regime.template_near_fiducial`
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=108252544686505225313284657592274999705/10633823966279326983230456482242756608 dimensionless (~10.18002))  [assumptions=18, ontology=2]
-  - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2.hi=25285924750100157277570779177151370039751/43556142965880123323311949751266331066368 dimensionless (~0.580536))  [assumptions=18, ontology=3]
-  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=57212933079348823261814543051160860453/5316911983139663491615228241121378304 dimensionless (~10.760557))  [assumptions=30, ontology=3]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=216505089373010450626488962204219271537/21267647932558653966460912964485513216 dimensionless (~10.18002))  [assumptions=18, ontology=2]
+  - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2.hi=25285924750100157277212514164704509131339/43556142965880123323311949751266331066368 dimensionless (~0.580536))  [assumptions=18, ontology=3]
+  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=7151616634918602907718840160506371723/664613997892457936451903530140172288 dimensionless (~10.760557))  [assumptions=30, ontology=3]
   - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=17, ontology=2]

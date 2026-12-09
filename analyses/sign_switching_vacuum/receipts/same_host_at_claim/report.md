@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-dc8b3f26b28b3875b2a5e108fc8d487a5b58e0aefb81721fc3c2224c1c2f2bb9`
+- Attempt: `attempt-cbdba841f9f918f06137467eefa24747f793cb10326bd4caadc094ffb4107452`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `2d795ca71d5d21e868487d6962b0b4b38c43829f37ea883812b70f53997278f0`
-- Inputs SHA-256: `657e62ace94c90bd0aabc4cb15f7e3c76bcfbd692b26e9d9d8c316e40cfdccf1`
-- Body SHA-256: `f2af6bcc2cecc1aceeba39c75d3afd6d38286a9e18eaac8f5faf9e9d54062e36`
+- IR SHA-256: `a92f36a272cd7d3167ce42d49661488a060d6d1ddc50d1841f648ffdf406f59e`
+- Inputs SHA-256: `c96aab558d05628ec50ea3a969b0ce7b96639ffefcdc4f2c2e575178294333ef`
+- Body SHA-256: `29f83b98f2ac521f591850ea15c8128d444d31effa3c62df074516d7fe1d2dee`
 
 ## Audit Summary
 
@@ -18,10 +18,10 @@
 
 2 open: unproved_assumption=2
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.cand.thermal_neutrinos` |  | `regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits. |
-| `unproved_assumption` | `regime.paired_stellar_reduction` |  | `regime.paired_stellar_reduction` (regime_approximation) is not discharged:  |
+| `unproved_assumption` | `regime.cand.thermal_neutrinos` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -30,7 +30,17 @@
 | total_obligations | 1 |
 | `compared` | 1 |
 
-- Assumptions: 0 discharged, 2 postulates, 5 calibration floor, 2 burn-down targets, 0 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 2 |
+| `empirical_floor` | 5 |
+| `open_premises` | 2 |
+| `tested_domain` | 0 |
+
+Open premises: `regime.cand.thermal_neutrinos`, `regime.paired_stellar_reduction`
 
 ## Findings
 

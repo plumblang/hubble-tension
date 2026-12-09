@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-5394b599df14ad09042be16e23957f1b532149b00a6e71e7c6709178890fac87",
-    "timestamp_utc": "unix:1796631872",
+    "attempt_id": "attempt-d28ecdfebb097a56e2e47fd7f86df70c4d2a08dce5dedc235310bc02e0420148",
+    "timestamp_utc": "unix:1796776059",
     "plumb_version": "0.2.0",
     "target": "analyses/sign_switching_vacuum/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "f698bb0cf8506e3204d2b484b618789b45671dac0031ccd6bdb93283e80ec3ea",
-    "ir_sha256": "84442bcbe60a53cb501e31ec2b5eb52a7dfb62314cc1e20d3dcc10a4d824e403",
-    "body_sha256": "b3b87419a9b4039e5efa6b04f8617f963378aff1d925b456da9fc34ff6d7254f",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "1eb4491b57160f47c9895156da69f2961b9d3b357d869716e465b01fbef90e00",
+    "ir_sha256": "399c65d61cd99708b259787018fe847fdad9af0fef5b9326f28fd12677505f8a",
+    "body_sha256": "8b89d1a823ac6bd0e9c9d8db61ec0c4317cce3f0aac8ef5391d6ef2654807070",
     "execution": {
       "state": "completed"
     }
@@ -39,15 +39,18 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 2,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 2,
+        "open_premises": 3,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
         "regime.cand.thermal_neutrinos",
         "regime.flat_lcdm_background",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 0
+      ]
     },
     "open_goals": [
       {
@@ -56,14 +59,14 @@
         "block": "std.cosmology.duality::duality_tilt",
         "observation": "desi_dr2_bao",
         "theory": "sign_switching_vacuum_at_claim",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -73,21 +76,24 @@
       {
         "id": "goal:module:unproved_assumption:regime.cand.thermal_neutrinos",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.thermal_neutrinos` (regime_approximation) is not discharged: Three equal-temperature, equal-mass neutrinos with single-momentum interpolation between their relativistic and rest-mass limits."
       },
       {
         "id": "goal:module:unproved_assumption:regime.flat_lcdm_background",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "84442bcbe60a53cb501e31ec2b5eb52a7dfb62314cc1e20d3dcc10a4d824e403",
+    "ir_sha256": "399c65d61cd99708b259787018fe847fdad9af0fef5b9326f28fd12677505f8a",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -185,7 +191,10 @@
           "artola_2026_duality_tilt.noise"
         ],
         "checker_id": "consistency_graph",
-        "bridge_id": "sign_switching_vacuum.propagation.tilt"
+        "bridge_id": "sign_switching_vacuum.propagation.tilt",
+        "measures": {
+          "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
+        }
       }
     }
   }

@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-a52371830bbf58aaec4b4da97c8ce6627c473a6beba574e815bfd29d20ec3ed5",
-    "timestamp_utc": "unix:1796631830",
+    "attempt_id": "attempt-b1262f100c913c64e55303412a6d1860a71bd24c063570d58726919716f3e002",
+    "timestamp_utc": "unix:1796776055",
     "plumb_version": "0.2.0",
     "target": "analyses/late_w0wa/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "6080faeae58cc2974e8337955b300d6862c893218b8c15ce5ef82801bc188ff8",
-    "ir_sha256": "adb0ad4ba1a99bdcb9950ce7f0c324c4a4d6e7142e1ea646e48d4cd33f00b00d",
-    "body_sha256": "e2d5b4db16c3c70abd05c3a9f834062f562ebc911e430fe8b3b100e8f29cd87d",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "098fec2d9280c930938d97408a94501e5a114e01ef5b598d0213dd5e6c98eb73",
+    "ir_sha256": "e57e00f87072ed303f127ece5203ccb4c56e2a214ac64e8a00edf282cf8da0d6",
+    "body_sha256": "94e5688dfdf57218740d6121102ab5d89d02d1a544f97b39ef2530cbeeb1520e",
     "execution": {
       "state": "completed"
     }
@@ -38,20 +38,23 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 15,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 15,
+        "open_premises": 8,
+        "tested_domain": 17
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.blackbody_photon_gas",
         "regime.early_cmb_compression",
-        "regime.gl8_quadrature",
         "regime.h0dn_flow_cosmography",
         "regime.hyrec_camb_epochs",
         "regime.radiation_matter_drag",
         "regime.single_momentum_neutrino",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 17
+      ]
     },
     "open_goals": [
       {
@@ -60,14 +63,14 @@
         "block": "std.cosmology.expansion.h0dn::h0dn_local",
         "observation": "h0dn_v00_h0_mb",
         "theory": "late_w0wa_at_claim",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.h0dn_flow_cosmography"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "h0dn_v00_h0_mb",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.h0dn_flow_cosmography"
             ]
           }
@@ -75,48 +78,56 @@
         "summary": "`h0dn_v00_h0_mb` requires `regime.h0dn_flow_cosmography`, which the model does not grant"
       },
       {
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
         "id": "goal:module:unproved_assumption:regime.blackbody_photon_gas",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4."
       },
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
-      },
-      {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
-        "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
         "id": "goal:module:unproved_assumption:regime.h0dn_flow_cosmography",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.h0dn_flow_cosmography` (regime_approximation) is not discharged: Use the released low-redshift flow reduction at q0=-0.55 and j0=1."
       },
       {
         "id": "goal:module:unproved_assumption:regime.hyrec_camb_epochs",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.hyrec_camb_epochs` (regime_approximation) is not discharged: Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets"
       },
       {
         "id": "goal:module:unproved_assumption:regime.radiation_matter_drag",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.radiation_matter_drag` (regime_approximation) is not discharged: Relativistic neutrinos and negligible early dark energy"
       },
       {
         "id": "goal:module:unproved_assumption:regime.single_momentum_neutrino",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.single_momentum_neutrino` (regime_approximation) is not discharged: Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "adb0ad4ba1a99bdcb9950ce7f0c324c4a4d6e7142e1ea646e48d4cd33f00b00d",
+    "ir_sha256": "e57e00f87072ed303f127ece5203ccb4c56e2a214ac64e8a00edf282cf8da0d6",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 4,
@@ -165,7 +176,7 @@
               "prediction_sha256": "bridge:late_w0wa_at_claim.bao_ratios",
               "covariance_sha256": "591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
               "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
-              "value": "108252544686505225313284657592274999705/10633823966279326983230456482242756608",
+              "value": "216505089373010450626488962204219271537/21267647932558653966460912964485513216",
               "unit": "dimensionless"
             }
           }
@@ -190,6 +201,12 @@
               "statement": "Nebular helium extrapolation to zero metallicity",
               "introduced_by": "candidate late_w0wa"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate late_w0wa_at_claim.bao_ratios"
+            },
             "ontology.cand.cpl_dark_energy": {
               "id": "ontology.cand.cpl_dark_energy",
               "kind": "physical_ontology",
@@ -206,12 +223,6 @@
               "id": "regime.blackbody_photon_gas",
               "kind": "regime_approximation",
               "statement": "The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4.",
-              "introduced_by": "candidate late_w0wa_at_claim.bao_ratios"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate late_w0wa_at_claim.bao_ratios"
             },
             "regime.hyrec_camb_epochs": {
@@ -298,9 +309,9 @@
           "at.w0.unit": "Dimensionless",
           "at.wa.fixed": "-3019140307/5000000000",
           "at.wa.unit": "Dimensionless",
-          "chi2.hi": "108252544686505225313284657592274999705/10633823966279326983230456482242756608",
-          "chi2_min.hi": "108252544686505225313284657592274999705/10633823966279326983230456482242756608",
-          "chi2_min.lo": "216505089373010450625883437084622633485/21267647932558653966460912964485513216",
+          "chi2.hi": "216505089373010450626488962204219271537/21267647932558653966460912964485513216",
+          "chi2_min.hi": "216505089373010450626488962204219271537/21267647932558653966460912964485513216",
+          "chi2_min.lo": "216505089373010450625973024836971812293/21267647932558653966460912964485513216",
           "witness.b": "444723251/20000000000",
           "witness.b.unit": "Dimensionless",
           "witness.bc": "2825586597/20000000000",
@@ -349,7 +360,7 @@
               "prediction_sha256": "bridge:late_w0wa_at_claim.acoustic",
               "covariance_sha256": "7ecd2222545ed32fa8244c1f9d6b957130bc971b25ea550058b27f534a1ed860",
               "axis_sha256": "b06d926109f99500f6883daef43c98519a9fbc4df3773e4d689268fd0cf2ffd9",
-              "value": "25285924750100157277570779177151370039751/43556142965880123323311949751266331066368",
+              "value": "25285924750100157277212514164704509131339/43556142965880123323311949751266331066368",
               "unit": "dimensionless"
             }
           }
@@ -373,6 +384,12 @@
               "kind": "calibration_and_instrument",
               "statement": "Nebular helium extrapolation to zero metallicity",
               "introduced_by": "candidate late_w0wa"
+            },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate late_w0wa_at_claim.acoustic"
             },
             "ontology.cand.cpl_dark_energy": {
               "id": "ontology.cand.cpl_dark_energy",
@@ -402,12 +419,6 @@
               "id": "regime.early_cmb_compression",
               "kind": "regime_approximation",
               "statement": "Standard early physics with late effects marginalized",
-              "introduced_by": "candidate late_w0wa_at_claim.acoustic"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate late_w0wa_at_claim.acoustic"
             },
             "regime.hyrec_camb_epochs": {
@@ -482,9 +493,9 @@
           "at.w0.unit": "Dimensionless",
           "at.wa.fixed": "-3019140307/5000000000",
           "at.wa.unit": "Dimensionless",
-          "chi2.hi": "25285924750100157277570779177151370039751/43556142965880123323311949751266331066368",
-          "chi2_min.hi": "25285924750100157277570779177151370039751/43556142965880123323311949751266331066368",
-          "chi2_min.lo": "1580370296881259829534442666975012770837/2722258935367507707706996859454145691648",
+          "chi2.hi": "25285924750100157277212514164704509131339/43556142965880123323311949751266331066368",
+          "chi2_min.hi": "25285924750100157277212514164704509131339/43556142965880123323311949751266331066368",
+          "chi2_min.lo": "1580370296881259829560072574505273287671/2722258935367507707706996859454145691648",
           "witness.b": "444723251/20000000000",
           "witness.b.unit": "Dimensionless",
           "witness.bc": "2825586597/20000000000",
@@ -549,7 +560,7 @@
               "prediction_sha256": "bridge:late_w0wa_at_claim.acoustic,late_w0wa_at_claim.bao_ratios",
               "covariance_sha256": "7ecd2222545ed32fa8244c1f9d6b957130bc971b25ea550058b27f534a1ed860;591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
               "axis_sha256": "b06d926109f99500f6883daef43c98519a9fbc4df3773e4d689268fd0cf2ffd9;8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
-              "value": "57212933079348823261814543051160860453/5316911983139663491615228241121378304",
+              "value": "7151616634918602907718840160506371723/664613997892457936451903530140172288",
               "unit": "dimensionless"
             }
           }
@@ -573,6 +584,12 @@
               "kind": "calibration_and_instrument",
               "statement": "Nebular helium extrapolation to zero metallicity",
               "introduced_by": "candidate late_w0wa"
+            },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate late_w0wa_at_claim.acoustic, candidate late_w0wa_at_claim.bao_ratios"
             },
             "ontology.cand.cpl_dark_energy": {
               "id": "ontology.cand.cpl_dark_energy",
@@ -603,12 +620,6 @@
               "kind": "regime_approximation",
               "statement": "Standard early physics with late effects marginalized",
               "introduced_by": "candidate late_w0wa_at_claim.acoustic"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate late_w0wa_at_claim.acoustic, candidate late_w0wa_at_claim.bao_ratios"
             },
             "regime.hyrec_camb_epochs": {
               "id": "regime.hyrec_camb_epochs",
@@ -755,14 +766,14 @@
           "at.w0.unit": "Dimensionless",
           "at.wa.fixed": "-3019140307/5000000000",
           "at.wa.unit": "Dimensionless",
-          "chi2.hi": "57212933079348823261814543051160860453/5316911983139663491615228241121378304",
-          "chi2_min.hi": "57212933079348823261814543051160860453/5316911983139663491615228241121378304",
-          "chi2_min.lo": "228851732317395293044121270420364920757/21267647932558653966460912964485513216",
-          "desi_dr2_bao.chi2.hi": "108252544686505225313284657592274999705/10633823966279326983230456482242756608",
+          "chi2.hi": "7151616634918602907718840160506371723/664613997892457936451903530140172288",
+          "chi2_min.hi": "7151616634918602907718840160506371723/664613997892457936451903530140172288",
+          "chi2_min.lo": "228851732317395293044411091825294259853/21267647932558653966460912964485513216",
+          "desi_dr2_bao.chi2.hi": "216505089373010450626488962204219271537/21267647932558653966460912964485513216",
           "joint.blocks": "std.cosmology.expansion.h0dn::early_cmb,std.cosmology.expansion.h0dn::bao_desi_dr2",
-          "planck_pr4_camspec_compressed.chi2.hi": "25285924750100157277570779177151370039751/43556142965880123323311949751266331066368",
-          "q_dmap.hi": "784226964663220005/5316911983139663491615228241121378304",
-          "q_dmap.lo": "-3136909395763591243/21267647932558653966460912964485513216",
+          "planck_pr4_camspec_compressed.chi2.hi": "25285924750100157277212514164704509131339/43556142965880123323311949751266331066368",
+          "q_dmap.hi": "80993972416175755/664613997892457936451903530140172288",
+          "q_dmap.lo": "-2591807779143731571/21267647932558653966460912964485513216",
           "witness.b": "444723251/20000000000",
           "witness.b.unit": "Dimensionless",
           "witness.bc": "2825586597/20000000000",

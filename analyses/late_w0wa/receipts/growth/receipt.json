@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-0518f3fc947bc8554524778bc0ee98b5450bf274affb8ff1b5cc0320bd53e67d",
-    "timestamp_utc": "unix:1796631829",
+    "attempt_id": "attempt-1cdd76ca910c9a0a58b57c1e0a25a1ee445d3270afac958e66d80aeb6877913d",
+    "timestamp_utc": "unix:1796776054",
     "plumb_version": "0.2.0",
     "target": "analyses/late_w0wa/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "6cb952322a3f08dfa658d24313843f4b983835afc962857c051f6f51e0146794",
-    "ir_sha256": "8be5221ec3771b430bc2dec0501181e4b02bbea31d0fc73fcbc5e7d4e4594ebd",
-    "body_sha256": "eb8e556bc21b3495d0b916abd1f5dc8c381890613446319b0f58dd000eb58df0",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "9640d9775302e9a60beb6691a882e22e661ff1ffce460e2df061c62fb3f20a94",
+    "ir_sha256": "ebf85ad61d41338d7dd079bd2cb9bde0d95e66ef0135c8cf584af6c92734b4d5",
+    "body_sha256": "96a85ace3b9104798c9b635d4e38c502092717a5987813bed74b49a7ec71e9a3",
     "execution": {
       "state": "completed"
     }
@@ -46,15 +46,18 @@
       ]
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 3,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 3,
+        "open_premises": 3,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
         "regime.s8_reduction",
         "regime.shapefit_response",
         "regime.velocity_index"
-      ],
-      "tested_domain": 0
+      ]
     },
     "open_goals": [
       {
@@ -63,15 +66,15 @@
         "block": "std.cosmology.growth::growth_desi",
         "observation": "desi_dr1_lrg2_fsigma8",
         "theory": "late_w0wa_prior",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.shapefit_response",
           "regime.velocity_index"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr1_lrg2_fsigma8",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.shapefit_response",
               "regime.velocity_index"
             ]
@@ -85,14 +88,14 @@
         "block": "std.cosmology.growth::shear_s8",
         "observation": "des_y6_s8",
         "theory": "late_w0wa_prior",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.s8_reduction"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "des_y6_s8",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.s8_reduction"
             ]
           }
@@ -102,21 +105,24 @@
       {
         "id": "goal:module:unproved_assumption:regime.s8_reduction",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.s8_reduction` (regime_approximation) is not discharged: Published flat LCDM S8 reduction with GR Weyl potential and survey nonlinear response"
       },
       {
         "id": "goal:module:unproved_assumption:regime.shapefit_response",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.shapefit_response` (regime_approximation) is not discharged: T0 reference-shape screen: fiducial sound rescaling, cold+baryon normalisation and zero shape correction in DESI Eq. 4.10"
       },
       {
         "id": "goal:module:unproved_assumption:regime.velocity_index",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.velocity_index` (regime_approximation) is not discharged: Scale-independent linear growing mode and standard velocity-density continuity"
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "8be5221ec3771b430bc2dec0501181e4b02bbea31d0fc73fcbc5e7d4e4594ebd",
+    "ir_sha256": "ebf85ad61d41338d7dd079bd2cb9bde0d95e66ef0135c8cf584af6c92734b4d5",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,

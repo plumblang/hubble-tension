@@ -2,17 +2,17 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a953fbf26f8bc380b131914960755ca376c4a2363232b42821cd13125dd4f0df",
-      "f24db4085ed2f278d5ed7bfc809df8fba016640d0d669df70bcb22eb6675c221"
+      "7f0d3fc053203a6e8415dd5a3abce489868a15aeb3ed2deff2510d05db3ab453",
+      "9a343b529470f5f859ee789a0384416ab832c024a82de77f8a41e6f8b24300e2"
     ],
-    "attempt_id": "attempt-ced5d2475946160e41e49ff3c62905ae959b2178571d49cf026d150fb27c5590",
-    "timestamp_utc": "unix:1796631874",
+    "attempt_id": "attempt-d8af8b61d12dcd4fce402f91d0dbb98bf4b0f459e49130b11fcaf780c0667847",
+    "timestamp_utc": "unix:1796776060",
     "plumb_version": "0.2.0",
     "target": "analyses/timescape/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "516109495edfa261ce87623496eac2cdc136ac6dea8cde12bfdac722f777b67b",
-    "ir_sha256": "e14546329709afe833cdce4a7c1102350c319f5c1a3da0efd6219f0fa30f2b8e",
-    "body_sha256": "bf4e2fb7c5556ea4385867472ba03a612f6a8128868310876c5652efdb7eb473",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "efab593457bbc3a20484cad0a72ee1f36bd4761e614e9b5b42de84c7fcdc8c46",
+    "ir_sha256": "b80d28237680533995185c6bb42237decadc398d25b905bf512d644cd21ba81d",
+    "body_sha256": "31c91f986130ca1132c8de386fd8d9a181a10048e26733f10ce0480d09ab5bf0",
     "execution": {
       "state": "completed"
     }
@@ -47,15 +47,18 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 19,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 19,
+        "open_premises": 3,
+        "tested_domain": 36
+      },
+      "open_premise_ids": [
         "regime.early_cmb_compression",
         "regime.stellar_clock",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 36
+      ]
     },
     "open_goals": [
       {
@@ -64,15 +67,15 @@
         "block": "std.cosmology.expansion::bao",
         "observation": "desi_dr2_bao",
         "theory": "timescape",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.cold_dark_matter",
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.cold_dark_matter",
               "regime.template_near_fiducial"
             ]
@@ -86,15 +89,15 @@
         "block": "std.cosmology.expansion::clocks",
         "observation": "moresco_2020_cc15",
         "theory": "timescape",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.cc_bc03",
           "regime.stellar_clock"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "moresco_2020_cc15",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.cc_bc03",
               "regime.stellar_clock"
             ]
@@ -108,14 +111,14 @@
         "block": "std.cosmology.expansion::deuterium",
         "observation": "cooke_2018_dh",
         "theory": "timescape",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.primordial_deuterium_fit"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "cooke_2018_dh",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.primordial_deuterium_fit"
             ]
           }
@@ -128,15 +131,15 @@
         "block": "std.cosmology.expansion::early",
         "observation": "planck_pr4_camspec_compressed",
         "theory": "timescape",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "ontology.standard_bbn_recombination",
           "regime.early_cmb_compression"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "planck_pr4_camspec_compressed",
-            "revoked_premises": [
+            "missing_premises": [
               "ontology.standard_bbn_recombination",
               "regime.early_cmb_compression"
             ]
@@ -150,14 +153,14 @@
         "block": "std.cosmology.expansion::helium",
         "observation": "aver_2021_yp",
         "theory": "timescape",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.primordial_helium_fit"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "aver_2021_yp",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.primordial_helium_fit"
             ]
           }
@@ -167,21 +170,24 @@
       {
         "id": "goal:module:unproved_assumption:regime.early_cmb_compression",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized"
       },
       {
         "id": "goal:module:unproved_assumption:regime.stellar_clock",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "e14546329709afe833cdce4a7c1102350c319f5c1a3da0efd6219f0fa30f2b8e",
+    "ir_sha256": "b80d28237680533995185c6bb42237decadc398d25b905bf512d644cd21ba81d",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -1109,7 +1115,7 @@
               "prediction_sha256": "bridge:timescape_calibration.sn.m_b_pantheon_plus",
               "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974",
               "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df",
-              "value": "[8592916934932619/144115188075855872, 8592916934933369/144115188075855872]",
+              "value": "[8592916934932619/144115188075855872, 4296458467466331/72057594037927936]",
               "unit": "1"
             }
           }
@@ -1213,7 +1219,7 @@
           "at.delay.hi": "2/5",
           "at.delay.lo": "1/5",
           "at.delay.unit": "Gyr",
-          "chi2.hi": "8592916934933369/144115188075855872",
+          "chi2.hi": "4296458467466331/72057594037927936",
           "chi2.lo": "8592916934932619/144115188075855872",
           "witness.F": "27/40",
           "witness.F.unit": "Dimensionless",
@@ -1325,8 +1331,8 @@
           "at.delay.hi": "2/5",
           "at.delay.lo": "1/5",
           "at.delay.unit": "Gyr",
-          "chi2.hi": "57376581222466344",
-          "chi2.lo": "902920997222653171943/18446744073709551616",
+          "chi2.hi": "8378460493710869/68719476736",
+          "chi2.lo": "228087542311819019243/4611686018427387904",
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false",
           "search.escalation": "taylor_model",

@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-c58fb0ef2d78234d4934c97b5b9db470c850b76f90c8a8dac2d10135a8ff2fbd`
+- Attempt: `attempt-ac1eaa6c9887d4d0df9a7d8683593cebda0fe7ded16b21e1aaea7d2e77d438e7`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
-- IR SHA-256: `7368e89fd06f5c39fd1621b336c6581d8d511de17919e1b802cc8a27847f4007`
-- Inputs SHA-256: `4ea926bdb1a0dc35ed3d264673b773fec36ef9e23e8916abb0523f46be39f145`
-- Body SHA-256: `6566a804a67118c16641eec59ed17e70f330dfc215b0706b4a57aedff2c8887d`
+- IR SHA-256: `1347b3fb22971c404aca3f099cb17d8e48b92635fe76ee1e9465c9097bcba7be`
+- Inputs SHA-256: `9378afc01d2797b82611d104251c316fb2dc2f25fd232176d54a80fc92754bb0`
+- Body SHA-256: `e6c685415424d5bae0a5690402cf15048d27626f9bd35a0b5bfb65f5a6774f58`
 
 ## Audit Summary
 
@@ -19,14 +19,14 @@
 
 6 open: broken_premise=2  unproved_assumption=4
 
-| Kind | Block / Target | Missing / Revoked | Suggested Next Step |
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | supply a reviewed bridge granting `regime.template_near_fiducial` for `desi_dr2_bao` |
-| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | supply a reviewed bridge granting `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` for `planck_pr4_camspec_compressed` |
-| `unproved_assumption` | `regime.early_cmb_compression` |  | `regime.early_cmb_compression` (regime_approximation) is not discharged: Standard early physics with late effects marginalized |
-| `unproved_assumption` | `regime.fields_central_rates` |  | `regime.fields_central_rates` (regime_approximation) is not discharged: Fields et al., arXiv:1912.01132v1, Eqs. 16–17 and A24, central rates, neutron lifetime 879.4 s and T_CMB = 2.7255 K. Off-pivot sensitivity has no uniform residual certificate. |
-| `unproved_assumption` | `regime.stellar_clock` |  | `regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping |
-| `unproved_assumption` | `regime.template_near_fiducial` |  | `regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology. |
+| `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
+| `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
+| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
 
 ## Coverage
 
@@ -37,13 +37,23 @@
 | `compared` | 6 |
 | `conflict` | 1 |
 
-- Assumptions: 0 discharged, 3 postulates, 19 calibration floor, 4 burn-down targets, 27 tested domain
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 3 |
+| `empirical_floor` | 19 |
+| `open_premises` | 4 |
+| `tested_domain` | 27 |
+
+Open premises: `regime.early_cmb_compression`, `regime.fields_central_rates`, `regime.stellar_clock`, `regime.template_near_fiducial`
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=59480017671018116141229859527075179677/170141183460469231731687303715884105728 dimensionless (~0.349592))  [assumptions=13, ontology=2]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=7435002208877264517653487944118872239/21267647932558653966460912964485513216 dimensionless (~0.349592))  [assumptions=13, ontology=2]
   - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=13, ontology=2]
-  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=1094159102587505362616952187641021244008457/174224571863520493293247799005065324265472 dimensionless (~6.280165))  [assumptions=12, ontology=2]
+  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=2188318205175010725233834677124440598322961/348449143727040986586495598010130648530944 dimensionless (~6.280165))  [assumptions=12, ontology=2]
   - std.cosmology.expansion::deuterium COMPARED(chi2.hi=77213767401210779311327341714270800583/85070591730234615865843651857942052864 dimensionless (~0.907643))  [assumptions=10, ontology=2]
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=9, ontology=3]
   - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn]: pantheon_plus_disjoint_sn exceeds its budget over the remaining parameter domain  [assumptions=45, ontology=2]
@@ -92,4 +102,4 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
   - std.cosmology.expansion::helium  COMPARED(chi2.hi=163808539583932949890461515359360677009/680564733841876926926749214863536422912 dimensionless (~0.240695))  [assumptions=10, ontology=2]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=15, ontology=2]
-  - std.cosmology.expansion::sn_shape COMPARED(chi2=[2290084033060263/70368744177664, 1145042016530359/35184372088832] (~[32.544051, 32.544051]))  [assumptions=12, ontology=2]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[2290084033060263/70368744177664, 4580168066120605/140737488355328] (~[32.544051, 32.544051]))  [assumptions=12, ontology=2]

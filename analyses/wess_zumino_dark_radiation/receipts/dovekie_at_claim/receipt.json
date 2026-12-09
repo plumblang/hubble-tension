@@ -2,16 +2,16 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
+      "489ecbcd647d2d9fc926c9596cd9180dfbf26fd604aa41064105fba58e4f12b3"
     ],
-    "attempt_id": "attempt-772e982d51965c5ba182b440bda51c15c2c762da75e89f8a596949ee707f0780",
-    "timestamp_utc": "unix:1796631874",
+    "attempt_id": "attempt-ebd835f798f34ead0b403587c38ab9262cac04c09c42f495c735fc3124860c7f",
+    "timestamp_utc": "unix:1796776061",
     "plumb_version": "0.2.0",
     "target": "analyses/wess_zumino_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "0592b7448c4407316c229b33e037d31c1286aecbbe84c8fa9c2f139c03b2e4db",
-    "ir_sha256": "3f3d40eb1aebabc4154f159f26c22e98864a128147cb414797a14cae236c3af6",
-    "body_sha256": "327499af22511082c897306fcf46cf95f3b88860413e1dfc9e404860aaf691dc",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "48afb14855cdc2e6b839d27194ebea9e082b8b2990eedcffa731fa0216994820",
+    "ir_sha256": "b0fac9f288fbad1470257805e25f2bde05f10281f3b74e6cd958aa7e06f06aa1",
+    "body_sha256": "4d591f0c6ef35f7cc8d5f9d641f86f44b289bb40c27842d14abd31f514cf2ae2",
     "execution": {
       "state": "completed"
     }
@@ -47,17 +47,20 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 3,
-      "calibration_floor": 11,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 3,
+        "empirical_floor": 11,
+        "open_premises": 5,
+        "tested_domain": 17
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.cand.wz_acoustic",
         "regime.cand.wz_late",
-        "regime.gl8_quadrature",
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 17
+      ]
     },
     "open_goals": [
       {
@@ -66,14 +69,14 @@
         "block": "std.cosmology.expansion.dovekie::bao_desi_dr2",
         "observation": "desi_dr2_bao",
         "theory": "wess_zumino_dark_radiation_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.template_near_fiducial"
             ]
           }
@@ -86,14 +89,14 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "wess_zumino_dark_radiation_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "regime.r22_kinematic_q0j0"
             ]
           }
@@ -101,33 +104,38 @@
         "summary": "`shoes_2022_mb_marginal` requires `regime.r22_kinematic_q0j0`, which the model does not grant"
       },
       {
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
         "id": "goal:module:unproved_assumption:regime.cand.wz_acoustic",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.wz_acoustic` (regime_approximation) is not discharged: Geometric acoustic diagnostic with the paper's Maxwell-Boltzmann moments, the post-production background extrapolated to the sound-integral origin, and standard fitted epochs. CMB phase, damping and BAO template transfer require separate likelihoods."
       },
       {
         "id": "goal:module:unproved_assumption:regime.cand.wz_late",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.cand.wz_late` (regime_approximation) is not discharged: Distances, clocks and age use the flat matter-plus-Lambda late expansion. The small residual radiation contribution is omitted."
-      },
-      {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
-        "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "3f3d40eb1aebabc4154f159f26c22e98864a128147cb414797a14cae236c3af6",
+    "ir_sha256": "b0fac9f288fbad1470257805e25f2bde05f10281f3b74e6cd958aa7e06f06aa1",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -315,6 +323,12 @@
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate wess_zumino_dark_radiation_dovekie.split"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate wess_zumino_dark_radiation_dovekie.split"
+            },
             "ontology.cand.wz_after_bbn": {
               "id": "ontology.cand.wz_after_bbn",
               "kind": "physical_ontology",
@@ -331,12 +345,6 @@
               "id": "regime.cand.wz_late",
               "kind": "regime_approximation",
               "statement": "Distances, clocks and age use the flat matter-plus-Lambda late expansion. The small residual radiation contribution is omitted.",
-              "introduced_by": "candidate wess_zumino_dark_radiation_dovekie.split"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate wess_zumino_dark_radiation_dovekie.split"
             },
             "stat.gaussian_compressed": {
@@ -402,7 +410,7 @@
           "at.log_zt.unit": "Dimensionless",
           "at.n_ir.fixed": "59/100",
           "at.n_ir.unit": "Dimensionless",
-          "chi2.hi": "25029145704607140",
+          "chi2.hi": "2226862865261889/34359738368",
           "chi2.lo": "7612986185294569/281474976710656",
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false"

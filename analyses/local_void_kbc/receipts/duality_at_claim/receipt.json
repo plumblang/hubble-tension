@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-d19cadb81b1e1f86a10c029f8d3828670715cf37b920b3b24a8cd6a40beb9a4f",
-    "timestamp_utc": "unix:1796631831",
+    "attempt_id": "attempt-06f3188efbf11522605a7c36883ea57379b0a0badceb3267a7449c1fbdd7c396",
+    "timestamp_utc": "unix:1796776055",
     "plumb_version": "0.2.0",
     "target": "analyses/local_void_kbc/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "1107a5c481b58397673e0bcaaf126699402a22b2329d835c67d0759d9e5d596a",
-    "ir_sha256": "887dd0e2e26df546c21b383e42bd9fc5c9cea8d6dd7f02aee9d95d643e4fdc49",
-    "body_sha256": "a6918214bfe2e0f4e0e10734fe9d921cecd5b7d964965d8268312f5c90a98e5e",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "787f0c851ff3418374f5950fb232abd34f65f141668aefd5131959df4f86cdcc",
+    "ir_sha256": "faf4035687f09eb6c1b53faf94beb1a34b636530627f08f57178cbdf23662a29",
+    "body_sha256": "01f5763843f61afc083a7000b43dbaf723feb2a6817adcecd312144651eed115",
     "execution": {
       "state": "completed"
     }
@@ -39,14 +39,17 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 2,
-      "calibration_floor": 2,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 2,
+        "open_premises": 2,
+        "tested_domain": 3
+      },
+      "open_premise_ids": [
         "regime.flat_lcdm_background",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 3
+      ]
     },
     "open_goals": [
       {
@@ -55,33 +58,37 @@
         "block": "std.cosmology.duality::duality_tilt",
         "observation": "desi_dr2_bao",
         "theory": "local_void_kbc",
-        "missing_or_revoked_premises": [
-          "ontology.cold_dark_matter"
+        "missing_premises": [
+          "ontology.cold_dark_matter",
+          "regime.template_near_fiducial"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "desi_dr2_bao",
-            "revoked_premises": [
-              "ontology.cold_dark_matter"
+            "missing_premises": [
+              "ontology.cold_dark_matter",
+              "regime.template_near_fiducial"
             ]
           }
         ],
-        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, which the model does not grant"
+        "summary": "`desi_dr2_bao` requires `ontology.cold_dark_matter`, `regime.template_near_fiducial`, which the model does not grant"
       },
       {
         "id": "goal:module:unproved_assumption:regime.flat_lcdm_background",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.flat_lcdm_background` (regime_approximation) is not discharged: Spatially flat FLRW radiation + matter + cosmological-constant background."
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "887dd0e2e26df546c21b383e42bd9fc5c9cea8d6dd7f02aee9d95d643e4fdc49",
+    "ir_sha256": "faf4035687f09eb6c1b53faf94beb1a34b636530627f08f57178cbdf23662a29",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -190,7 +197,10 @@
         "active_biases": [
           "artola_2026_duality_tilt.noise"
         ],
-        "checker_id": "consistency_graph"
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.desi_dr2_bao": "ontology.cold_dark_matter,regime.template_near_fiducial"
+        }
       }
     }
   }

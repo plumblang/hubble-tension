@@ -1,17 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "certificate_memo_hits": [
-      "a7989889453e170832862ee30d23896d3ce185f8514b2c7d74db4599b7155d3a"
-    ],
-    "attempt_id": "attempt-ad838bd34a6bdaaaca4bfeee9d4cb1d07e17a7acc59383ebe7255c7f8a838aeb",
-    "timestamp_utc": "unix:1796631814",
+    "attempt_id": "attempt-88fbccbc649b7674408562c7b0351dc88bde2da77cf6bb0c92fe4cbea0deff3d",
+    "timestamp_utc": "unix:1796776048",
     "plumb_version": "0.2.0",
     "target": "analyses/sn_host_mass_step/candidate.plumb",
-    "std_lock_sha256": "22ee2e172111621d9de56ca113cc3a3f18acf040ce7b224fd450bd819cfed521",
-    "inputs_sha256": "00d44da3c47b05cb348b21c9e60f9568396e84decaeff8762ce3a6f74c7b2b60",
-    "ir_sha256": "39299634d08abe17aeabfff3f91c82a95c82c7500448e7d2d2ae6014f0c9b41e",
-    "body_sha256": "ac8fc99a03192fd051dd14d53104b42fd1cbaaee30999e572c92a240b384cb81",
+    "std_lock_sha256": "c6e11d8fa23367d4fe2e27561fbf416670b6dd76936a0dbfa7e2ded596aba3f7",
+    "inputs_sha256": "8d1cc67fffeca2a50d1da622b2598c85157d502adae156d241cb32cd2c0486fb",
+    "ir_sha256": "271c96b7307debe64c6a9acf181a1776882293413ea6bbd0dbbe85cb768f5afd",
+    "body_sha256": "dee6e158d68fdd9376daac58e8228e0b62fdedcaf6bfc958e2cab1ad4babf7af",
     "execution": {
       "state": "completed"
     }
@@ -38,19 +35,22 @@
       }
     },
     "axiom_summary": {
-      "discharged": 0,
-      "postulates": 1,
-      "calibration_floor": 12,
-      "burn_down_targets": [
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 12,
+        "open_premises": 7,
+        "tested_domain": 12
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
         "regime.blackbody_photon_gas",
-        "regime.gl8_quadrature",
         "regime.hyrec_camb_epochs",
         "regime.r22_kinematic_q0j0",
         "regime.radiation_matter_drag",
         "regime.single_momentum_neutrino",
         "regime.template_near_fiducial"
-      ],
-      "tested_domain": 12
+      ]
     },
     "open_goals": [
       {
@@ -59,16 +59,16 @@
         "block": "std.cosmology.expansion.dovekie::shoes_mb",
         "observation": "shoes_2022_mb_marginal",
         "theory": "sn_host_mass_step_dovekie",
-        "missing_or_revoked_premises": [
+        "missing_premises": [
           "calibration.shoes_2022_baseline",
           "calibration.sn_standardization",
           "regime.r22_kinematic_q0j0"
         ],
         "resolution_paths": [
           {
-            "action": "supply_transfer_bridge",
+            "action": "grant_premises",
             "observation": "shoes_2022_mb_marginal",
-            "revoked_premises": [
+            "missing_premises": [
               "calibration.shoes_2022_baseline",
               "calibration.sn_standardization",
               "regime.r22_kinematic_q0j0"
@@ -78,43 +78,50 @@
         "summary": "`shoes_2022_mb_marginal` requires `calibration.shoes_2022_baseline`, `calibration.sn_standardization`, `regime.r22_kinematic_q0j0`, which the model does not grant"
       },
       {
-        "id": "goal:module:unproved_assumption:regime.blackbody_photon_gas",
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
         "kind": "unproved_assumption",
-        "summary": "`regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4."
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
       },
       {
-        "id": "goal:module:unproved_assumption:regime.gl8_quadrature",
+        "id": "goal:module:unproved_assumption:regime.blackbody_photon_gas",
         "kind": "unproved_assumption",
-        "summary": "`regime.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.blackbody_photon_gas` (regime_approximation) is not discharged: The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4."
       },
       {
         "id": "goal:module:unproved_assumption:regime.hyrec_camb_epochs",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.hyrec_camb_epochs` (regime_approximation) is not discharged: Standard drag and optical-depth epochs from local HyRec-2 fits with CAMB convention offsets"
       },
       {
         "id": "goal:module:unproved_assumption:regime.r22_kinematic_q0j0",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.r22_kinematic_q0j0` (regime_approximation) is not discharged: Adopt the R22 flow reduction at q0=-0.55 and j0=1. The full-fit magnitude marginal retains a response to redshift-dependent changes in the flow rows."
       },
       {
         "id": "goal:module:unproved_assumption:regime.radiation_matter_drag",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.radiation_matter_drag` (regime_approximation) is not discharged: Relativistic neutrinos and negligible early dark energy"
       },
       {
         "id": "goal:module:unproved_assumption:regime.single_momentum_neutrino",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.single_momentum_neutrino` (regime_approximation) is not discharged: Relativistic neutrinos in the early sound integral and single-momentum massive species in the distance"
       },
       {
         "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
         "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
         "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "39299634d08abe17aeabfff3f91c82a95c82c7500448e7d2d2ae6014f0c9b41e",
+    "ir_sha256": "271c96b7307debe64c6a9acf181a1776882293413ea6bbd0dbbe85cb768f5afd",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 4,
@@ -158,7 +165,7 @@
             "outcome": "conflict",
             "kind": "certified_enclosure",
             "method": "statistical_comparison",
-            "witness": "no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 538544656668459098463300771058034844913/21267647932558653966460912964485513216"
+            "witness": "no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 269272328334229549231706010797326538933/10633823966279326983230456482242756608"
           }
         },
         "assumptions": {
@@ -175,6 +182,12 @@
               "statement": "CODATA 2022 recommended adjustment of fundamental physical constants.",
               "introduced_by": "flat_lcdm_background.bao_ratios"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "flat_lcdm_background.bao_ratios"
+            },
             "ontology.cold_dark_matter": {
               "id": "ontology.cold_dark_matter",
               "kind": "physical_ontology",
@@ -185,12 +198,6 @@
               "id": "regime.blackbody_photon_gas",
               "kind": "regime_approximation",
               "statement": "The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4.",
-              "introduced_by": "flat_lcdm_background.bao_ratios"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "flat_lcdm_background.bao_ratios"
             },
             "regime.hyrec_camb_epochs": {
@@ -263,15 +270,15 @@
           "at.bc.unit": "Dimensionless",
           "at.little_h.fixed": "4579/6250",
           "at.little_h.unit": "Dimensionless",
-          "chi2_min.hi": "241510493786625674258182156157124761801/1329227995784915872903807060280344576",
-          "chi2_min.lo": "538544656668459098463300771058034844913/21267647932558653966460912964485513216",
+          "chi2_min.hi": "241510493786625674258136890929861124811/1329227995784915872903807060280344576",
+          "chi2_min.lo": "269272328334229549231706010797326538933/10633823966279326983230456482242756608",
           "conflict_core": "desi_dr2_bao",
-          "conflict_core.assumptions": "calibration.cand.host_mass_reassignment,calibration.codata_2022,ontology.cold_dark_matter,regime.blackbody_photon_gas,regime.gl8_quadrature,regime.hyrec_camb_epochs,regime.radiation_matter_drag,regime.single_momentum_neutrino,regime.template_near_fiducial,stat.desi_dr2_lya_bao_shift,stat.gaussian_compressed,std.cosmology.expansion.dovekie::bao_desi_dr2::box.b,std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc,std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
+          "conflict_core.assumptions": "calibration.cand.host_mass_reassignment,calibration.codata_2022,numeric.gl8_quadrature,ontology.cold_dark_matter,regime.blackbody_photon_gas,regime.hyrec_camb_epochs,regime.radiation_matter_drag,regime.single_momentum_neutrino,regime.template_near_fiducial,stat.desi_dr2_lya_bao_shift,stat.gaussian_compressed,std.cosmology.expansion.dovekie::bao_desi_dr2::box.b,std.cosmology.expansion.dovekie::bao_desi_dr2::box.bc,std.cosmology.expansion.dovekie::bao_desi_dr2::box.little_h",
           "conflict_core.minimal": "proved",
           "conflict_core.size": "1",
           "conflict_cores": "desi_dr2_bao",
           "conflict_cores.complete": "true",
-          "core.chi2_min.lo": "538544656668459098463300771058034844913/21267647932558653966460912964485513216"
+          "core.chi2_min.lo": "269272328334229549231706010797326538933/10633823966279326983230456482242756608"
         },
         "assumption_hitting_sets": {
           "sets": [
@@ -282,13 +289,13 @@
               "calibration.codata_2022"
             ],
             [
+              "numeric.gl8_quadrature"
+            ],
+            [
               "ontology.cold_dark_matter"
             ],
             [
               "regime.blackbody_photon_gas"
-            ],
-            [
-              "regime.gl8_quadrature"
             ],
             [
               "regime.hyrec_camb_epochs"
@@ -370,8 +377,8 @@
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate sn_host_mass_step_dovekie.split"
             },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
               "kind": "numerical_approximation",
               "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate sn_host_mass_step_dovekie.split"
@@ -416,8 +423,8 @@
           "at.des_offset.unit": "mag",
           "at.little_h.fixed": "4579/6250",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "469088585645288371395045/9223372036854775808",
-          "chi2.lo": "637016708685547424899/18446744073709551616",
+          "chi2.hi": "117206693975351876509791/2305843009213693952",
+          "chi2.lo": "637033305749417308315/18446744073709551616",
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false",
           "search.escalation": "taylor_model",
@@ -495,6 +502,12 @@
               "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
               "introduced_by": "candidate sn_host_mass_step_dovekie.split"
             },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate sn_host_mass_step_dovekie.split"
+            },
             "ontology.cold_dark_matter": {
               "id": "ontology.cold_dark_matter",
               "kind": "physical_ontology",
@@ -506,12 +519,6 @@
               "kind": "regime_approximation",
               "statement": "The CMB monopole is a Planck spectrum, so its energy density is a_rad * T^4.",
               "introduced_by": "flat_lcdm_background.bao_ratios"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "numerical_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
-              "introduced_by": "candidate sn_host_mass_step_dovekie.split"
             },
             "regime.hyrec_camb_epochs": {
               "id": "regime.hyrec_camb_epochs",
@@ -629,8 +636,8 @@
           "at.des_offset.unit": "mag",
           "at.little_h.fixed": "4579/6250",
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "960986264827854478894107/18446744073709551616",
-          "chi2.lo": "643104136484171346287/4611686018427387904",
+          "chi2.hi": "29416340319191789408269/576460752303423488",
+          "chi2.lo": "1286259127181562985639/9223372036854775808",
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false",
           "joint.blocks": "std.cosmology.expansion.dovekie::dovekie_sn,std.cosmology.expansion.dovekie::bao_desi_dr2",
