@@ -131,6 +131,72 @@ class RunAuditTest(unittest.TestCase):
                     triage.run_audit(cmd, Path(tmp), "example")
 
 
+FAKE_SERVE = """\
+import json, os, sys
+for number, line in enumerate(sys.stdin):
+    request = json.loads(line)
+    params = request["params"]
+    target = params["target"]
+    print(f"request {number}: {target}", file=sys.stderr, flush=True)
+    if target == "crash":
+        sys.exit(1)
+    if target == "garbled":
+        print("{not json", flush=True)
+        continue
+    if target == "wrong_id":
+        print(json.dumps({"id": -1, "exit_code": 0}), flush=True)
+        continue
+    if target == "protocol":
+        print(json.dumps({"id": request["id"], "error": {"code": "invalid_params", "message": "bad"}}), flush=True)
+        continue
+    os.makedirs(params["out"], exist_ok=True)
+    code = 2 if target == "refused" else 0
+    if code:
+        with open(os.path.join(params["out"], "diagnostics.json"), "w") as stream:
+            json.dump({"message": "refused here", "diagnostics": []}, stream)
+    else:
+        with open(os.path.join(params["out"], "receipt.json"), "w") as stream:
+            json.dump({"target": target, "theory": params["theory"], "worker": os.getpid()}, stream)
+    print(json.dumps({"id": request["id"], "exit_code": code, "modules": {"reused": number},
+                      "artifacts": {"reused": 1}}), flush=True)
+"""
+
+
+class ServePoolTest(unittest.TestCase):
+    def pool(self, tmp, jobs=1):
+        binary = Path(tmp) / "plumb"
+        binary.write_text(f"#!{sys.executable}\n{FAKE_SERVE}")
+        binary.chmod(0o755)
+        return triage.ServePool(str(binary), jobs, None, Path(tmp) / "logs")
+
+    def test_requests_reuse_one_worker_and_count_reuse(self):
+        with TemporaryDirectory() as tmp, self.pool(tmp) as pool:
+            receipts = [pool({"target": f"t{i}", "theory": "m", "scope": "s"}, Path(tmp) / f"out{i}", "case")[0]
+                        for i in range(3)]
+            self.assertEqual(len({receipt["worker"] for receipt in receipts}), 1)
+            self.assertEqual([receipt["target"] for receipt in receipts], ["t0", "t1", "t2"])
+            self.assertEqual((pool.modules["reused"], pool.artifacts["reused"]), (3, 3))
+        self.assertTrue(all(worker.process.returncode == 0 for worker in pool.workers))
+
+    def test_refusal_reports_diagnostics(self):
+        with TemporaryDirectory() as tmp, self.pool(tmp) as pool:
+            with self.assertRaisesRegex(ValueError, "case: Plumb audit exited 2\nrefused here"):
+                pool({"target": "refused", "theory": "m", "scope": "s"}, Path(tmp) / "out", "case")
+
+    def test_broken_workers_fail_visibly_and_are_reaped(self):
+        for target, message in [("crash", "stopped before answering[\\s\\S]*request 0: crash"),
+                                ("garbled", "malformed response"),
+                                ("wrong_id", "does not answer request 1"),
+                                ("protocol", "invalid_params: bad")]:
+            with self.subTest(target=target), TemporaryDirectory() as tmp:
+                with self.pool(tmp, jobs=2) as pool:
+                    with self.assertRaisesRegex(ValueError, message):
+                        pool({"target": target, "theory": "m", "scope": "s"}, Path(tmp) / "out", "case")
+                self.assertTrue(all(worker.process.poll() is not None for worker in pool.workers))
+                with self.assertRaisesRegex(ValueError, "closed"):
+                    pool({"target": "t", "theory": "m", "scope": "s"}, Path(tmp) / "out", "case")
+
+
 class CampaignTest(unittest.TestCase):
     def test_parallel_completion_order_does_not_change_indexes_or_control_lineage(self):
         control = triage.AuditCase("primary_box", triage.PRIMARY, "baseline")
@@ -147,7 +213,7 @@ class CampaignTest(unittest.TestCase):
         }}
         release_control = Event()
 
-        def stub_audit(binary, folder, temporary, check, case, env):
+        def stub_audit(runner, folder, temporary, check, case):
             if folder.name == "early_dark_energy" and case == second:
                 release_control.set()
             if folder.name == "baseline" and parallel:
@@ -259,6 +325,22 @@ class JobsTest(unittest.TestCase):
                 )
                 self.assertEqual(result.returncode, 2)
                 self.assertIn("--jobs must be at least 1", result.stderr)
+
+    def test_serve_and_only_arguments(self):
+        for options, message in [
+            (["--serve", "--check"], "--serve with --check requires --warm"),
+            (["--serve", "--rebudget"], "--serve and --only cannot record latencies"),
+            (["--only", "baseline/primary_box", "--check", "--latency-out", "x"],
+             "--serve and --only cannot record latencies"),
+            (["--only", "baseline/nonexistent"], "unknown cases: ['baseline/nonexistent']"),
+        ]:
+            with self.subTest(options=options):
+                result = subprocess.run(
+                    [sys.executable, triage.__file__, "--plumb", sys.executable, *options],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(message, result.stderr)
 
 
 if __name__ == "__main__":

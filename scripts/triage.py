@@ -8,12 +8,15 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from fractions import Fraction
 from math import ceil, floor
 from pathlib import Path
+from queue import Empty, SimpleQueue
 from statistics import median
 from typing import NamedTuple
 
@@ -113,15 +116,19 @@ EXTRA_CASES = {
 }
 
 
-def read_json(path):
+def strict_json(text, source):
     def unique(pairs):
         result = {}
         for key, value in pairs:
             if key in result:
-                raise ValueError(f"duplicate JSON key {key} in {path}")
+                raise ValueError(f"duplicate JSON key {key} in {source}")
             result[key] = value
         return result
-    return json.loads(path.read_text(), object_pairs_hook=unique)
+    return json.loads(text, object_pairs_hook=unique)
+
+
+def read_json(path):
+    return strict_json(path.read_text(), path)
 
 
 def stable(receipt):
@@ -158,7 +165,10 @@ def run_audit(command, out, label, env=None):
     returncode, stderr, cpu = run_process([*command, "--json", "--out", str(out)], env)
     if returncode == 0:
         return read_json(out / "receipt.json"), cpu
+    raise audit_failure(label, returncode, out, stderr)
 
+
+def audit_failure(label, returncode, out, fallback):
     path = out / "diagnostics.json"
     if path.is_file():
         report = read_json(path)
@@ -175,11 +185,136 @@ def run_audit(command, out, label, env=None):
                 if message is None:
                     continue
                 details.append(f"{prefix}: {message}" if prefix else str(message))
-        fallback = report.get("message") if isinstance(report, dict) else None
-        reason = "\n".join(details) or (str(fallback) if fallback else stderr.strip() or "malformed diagnostics.json")
+        message = report.get("message") if isinstance(report, dict) else None
+        reason = "\n".join(details) or (str(message) if message else fallback.strip() or "malformed diagnostics.json")
     else:
-        reason = stderr.strip() or "Plumb emitted no diagnostic"
-    raise ValueError(f"{label}: Plumb audit exited {returncode}\n{reason}")
+        reason = fallback.strip() or "Plumb emitted no diagnostic"
+    return ValueError(f"{label}: Plumb audit exited {returncode}\n{reason}")
+
+
+def cli_runner(binary, env=None):
+    def run(params, out, label):
+        command = [binary, "audit", params["target"], "--theory", params["theory"], "--scope", params["scope"]]
+        for key in ("fix", "witness"):
+            if key in params:
+                command.extend([f"--{key}", params[key]])
+        return run_audit(command, out, label, env)
+    return run
+
+
+class ServeWorker:
+    """One `plumb serve` process answering one JSON-lines request at a time."""
+
+    def __init__(self, binary, env, log_path):
+        self.log_path = log_path
+        self.next_id = 0
+        with log_path.open("w") as log:
+            self.process = subprocess.Popen([binary, "serve"], cwd=ROOT, env=env, stdin=subprocess.PIPE,
+                                            stdout=subprocess.PIPE, stderr=log, text=True, encoding="utf-8")
+
+    def failure(self, message):
+        try:
+            tail = self.log_path.read_text().strip().splitlines()[-20:]
+        except OSError:
+            tail = []
+        return ValueError("\n".join([f"plumb serve worker {self.process.pid}: {message}", *tail]))
+
+    def request(self, method, params):
+        self.next_id += 1
+        try:
+            self.process.stdin.write(json.dumps({"id": self.next_id, "method": method, "params": params}) + "\n")
+            self.process.stdin.flush()
+            line = self.process.stdout.readline()
+        except (OSError, ValueError) as error:
+            raise self.failure(f"request failed: {error}") from error
+        if not line.endswith("\n"):
+            raise self.failure("stopped before answering")
+        try:
+            response = strict_json(line, "plumb serve response")
+        except ValueError as error:
+            raise self.failure(f"malformed response: {error}") from error
+        if not isinstance(response, dict) or response.get("id") != self.next_id:
+            raise self.failure(f"response does not answer request {self.next_id}: {line.strip()}")
+        if "error" in response:
+            error = response["error"]
+            raise self.failure(f"{error.get('code')}: {error.get('message')}")
+        if not isinstance(response.get("exit_code"), int):
+            raise self.failure(f"response has no exit code: {line.strip()}")
+        return response
+
+    def close(self):
+        # End of input stops the worker; a kill also ends any read still waiting on it.
+        try:
+            self.process.stdin.close()
+        except (OSError, ValueError):
+            pass
+        try:
+            self.process.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            self.process.kill()
+            self.process.wait()
+        self.process.stdout.close()
+
+
+class ServePool:
+    """Persistent `plumb serve` workers, one per job, each holding one request at a time."""
+
+    def __init__(self, binary, jobs, env, logs):
+        logs.mkdir(parents=True, exist_ok=True)
+        self.workers = []
+        self.idle = SimpleQueue()
+        self.closed = False
+        self.lock = threading.Lock()
+        self.modules = Counter()
+        self.artifacts = Counter()
+        try:
+            for index in range(jobs):
+                worker = ServeWorker(binary, env, logs / f"worker-{index}.log")
+                self.workers.append(worker)
+                self.idle.put(worker)
+        except BaseException:
+            self.close()
+            raise
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+    def close(self):
+        self.closed = True
+        for worker in self.workers:
+            worker.close()
+
+    def acquire(self):
+        while not self.closed:
+            try:
+                return self.idle.get(timeout=1)
+            except Empty:
+                continue
+        raise ValueError("plumb serve workers were closed")
+
+    def __call__(self, params, out, label):
+        worker = self.acquire()
+        try:
+            if self.closed:
+                raise ValueError("plumb serve workers were closed")
+            response = worker.request("audit", {**params, "out": str(out)})
+        finally:
+            self.idle.put(worker)
+        with self.lock:
+            self.modules.update(response.get("modules", {}))
+            self.artifacts.update(response.get("artifacts", {}))
+        if response["exit_code"] != 0:
+            raise audit_failure(label, response["exit_code"], out, response.get("message") or "")
+        # A persistent worker reports no per-request CPU time.
+        return read_json(out / "receipt.json"), None
+
+    def summary(self):
+        def fields(counter):
+            return ", ".join(f"{key} {value}" for key, value in sorted(counter.items()))
+        return f"serve reuse: modules ({fields(self.modules)}); artifacts ({fields(self.artifacts)})"
 
 
 def boltzmann_points(binary, class_exe, ede_exe, tmp, check):
@@ -306,18 +441,18 @@ def audit_cases(folder):
     return cases
 
 
-def audit(binary, folder, temporary, check, case, env=None):
+def audit(runner, folder, temporary, check, case):
     name, scope, model, fix, witness = case
     target = folder.relative_to(ROOT) / "candidate.plumb"
     out = temporary / target.parent / name
     out.parent.mkdir(parents=True, exist_ok=True)
     label = f"{target.parent} {name}"
-    command = [binary, "audit", str(target), "--theory", model, "--scope", scope]
+    params = {"target": str(target), "theory": model, "scope": scope}
     fixed = {}
     if fix is not None:
         path = target.with_name(fix)
         fixed = read_json(ROOT / path)
-        command.extend(["--fix", str(path)])
+        params["fix"] = str(path)
     if witness is not None:
         path = target.with_name(witness)
         if fixed:
@@ -328,9 +463,9 @@ def audit(binary, folder, temporary, check, case, env=None):
                     raise ValueError(f"{label}: {key} differs between {fix} and {witness}")
             path = out.with_suffix(".witness.json")
             path.write_text(json.dumps(seed, sort_keys=True) + "\n")
-        command.extend(["--witness", str(path)])
+        params["witness"] = str(path)
     start = time.monotonic()
-    receipt, cpu = run_audit(command, out, label, env)
+    receipt, cpu = runner(params, out, label)
     seconds = time.monotonic() - start
     body = receipt["body"]
     if receipt["envelope"]["execution"]["state"] != "completed" or body["scope_id"] != scope:
@@ -341,11 +476,12 @@ def audit(binary, folder, temporary, check, case, env=None):
     record_receipt(out, stored, receipt, check)
     row = summarize(receipt, stored, name, scope, model)
     print(f"{label}: {row['status']} ({seconds:.3f} s)", flush=True)
-    timing = {"kind": case.kind, "wall_seconds": round(seconds, 3), "cpu_seconds": round(cpu, 3)}
+    timing = {"kind": case.kind, "wall_seconds": round(seconds, 3),
+              "cpu_seconds": None if cpu is None else round(cpu, 3)}
     return row, body["findings"], timing
 
 
-def audit_campaign(binary, analyses, tmp, check, jobs, env=None):
+def audit_campaign(runner, analyses, tmp, check, jobs, only=None):
     folders = [ROOT / "baseline", *sorted(analyses)]
     cases_by_folder = {folder: audit_cases(folder) for folder in folders}
     if check:
@@ -354,19 +490,25 @@ def audit_campaign(binary, analyses, tmp, check, jobs, env=None):
             actual = {p.name for p in (folder / "receipts").iterdir()}
             if expected != actual:
                 raise ValueError(f"{folder}: receipt folders differ: {sorted(expected ^ actual)}")
+    if only is not None:
+        cases_by_folder = {
+            folder: selected for folder, cases in cases_by_folder.items()
+            if (selected := [case for case in cases if f"{folder.name}/{case.name}" in only])
+        }
     queue = [(folder, case) for folder, cases in cases_by_folder.items() for case in cases]
     priority = {key: index for index, key in enumerate(EARLY_JOBS)}
     queue.sort(key=lambda item: priority.get((item[0].name, item[1].name), len(priority)))
     executor = ThreadPoolExecutor(max_workers=jobs)
     try:
         pending = {
-            (folder, case.name): executor.submit(audit, binary, folder, tmp, check, case, env)
+            (folder, case.name): executor.submit(audit, runner, folder, tmp, check, case)
             for folder, case in queue
         }
-        baseline_row, baseline_findings, _ = pending[ROOT / "baseline", "primary_box"].result()
         reference_cores = []
-        if baseline_row["status"] == "contradicted":
-            reference_cores = list(conflict_sets(baseline_findings).values())
+        if (ROOT / "baseline", "primary_box") in pending:
+            baseline_row, baseline_findings, _ = pending[ROOT / "baseline", "primary_box"].result()
+            if baseline_row["status"] == "contradicted":
+                reference_cores = list(conflict_sets(baseline_findings).values())
         rows = {}
         timings = {}
         for folder, cases in cases_by_folder.items():
@@ -390,7 +532,7 @@ def audit_campaign(binary, analyses, tmp, check, jobs, env=None):
         "median_wall_seconds": medians(timings),
         "cases": timings,
     }
-    return {"baseline": rows.pop("baseline"), "analyses": rows, "latency": latency}
+    return {"baseline": rows.pop("baseline", []), "analyses": rows, "latency": latency}
 
 
 def medians(timings):
@@ -451,6 +593,12 @@ def main():
     parser.add_argument("--class", dest="class_exe", type=Path, help="include the pinned CLASS point replay")
     parser.add_argument("--class-ede", type=Path, help="include the pinned CLASS_EDE point replay")
     parser.add_argument("--backend-only", action="store_true", help="run just the two external point comparisons")
+    parser.add_argument("--serve", action="store_true",
+                        help="send audits to one persistent `plumb serve` worker per job; "
+                             "with --check it requires --warm, and it records no latencies")
+    parser.add_argument("--only", action="append", metavar="IDEA/CASE",
+                        help="audit just this case, e.g. baseline/primary_box (repeatable); "
+                             "skips the index and the latency budgets")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be at least 1")
@@ -462,13 +610,26 @@ def main():
         parser.error("--rebudget cannot be combined with --check")
     if bool(args.class_exe) != bool(args.class_ede) or (args.backend_only and not args.class_exe):
         parser.error("the external point replay needs both --class and --class-ede")
+    if args.serve and args.check and not args.warm:
+        parser.error("--serve with --check requires --warm: a persistent worker has no cold per-audit latency")
+    if (args.serve or args.only) and (args.latency_out or args.rebudget):
+        parser.error("--serve and --only cannot record latencies")
+    if args.only and args.backend_only:
+        parser.error("--only cannot be combined with --backend-only")
     command = shutil.which(args.plumb)
     if command is None:
         parser.error(f"Plumb executable not found: {args.plumb}")
     binary = str(Path(command).resolve())
     analyses = [p for p in (ROOT / "analyses").glob("*") if p.is_dir()]
+    only = None
+    if args.only:
+        only = set(args.only)
+        known = {f"{folder.name}/{case.name}" for folder in [ROOT / "baseline", *analyses]
+                 for case in audit_cases(folder)}
+        if only - known:
+            parser.error(f"unknown cases: {sorted(only - known)}")
     recorded = None
-    if not (args.warm or args.rebudget or args.backend_only):
+    if not (args.warm or args.rebudget or args.backend_only or only):
         recorded = recorded_latency(ROOT / "triage_report.json")
         expected = {f"{folder.name}/{case.name}" for folder in [ROOT / "baseline", *analyses]
                     for case in audit_cases(folder)}
@@ -483,13 +644,20 @@ def main():
             return
         # Latencies are cold: one empty audit cache per campaign run.
         env = None if args.warm else {**os.environ, "PLUMB_CACHE_DIR": str(tmp / "plumb-cache")}
-        report = audit_campaign(binary, analyses, tmp, args.check, args.jobs, env)
+        if args.serve:
+            with ServePool(binary, args.jobs, env, tmp / "serve-logs") as pool:
+                report = audit_campaign(pool, analyses, tmp, args.check, args.jobs, only)
+            print(pool.summary(), flush=True)
+        else:
+            report = audit_campaign(cli_runner(binary, env), analyses, tmp, args.check, args.jobs, only)
     failures = []
-    if not args.warm:
+    if not (args.warm or args.serve or only):
         report_latency(report["latency"])
         if args.latency_out:
             args.latency_out.write_text(json.dumps(report["latency"], indent=2) + "\n")
-    if recorded is not None:
+    if recorded is not None and args.serve:
+        report["latency"] = recorded
+    elif recorded is not None:
         failures, warnings = latency_failures(report["latency"], recorded)
         if not args.check:
             # Only a replay judges latency; regeneration keeps the committed budgets.
@@ -497,7 +665,10 @@ def main():
             report["latency"] = recorded
         for warning in warnings:
             print(f"latency warning: {warning}", flush=True)
-    write_index(report, args.check)
+    if only:
+        print("--only: index not written or compared", flush=True)
+    else:
+        write_index(report, args.check)
     if failures:
         raise ValueError("latency regression:\n" + "\n".join(failures))
 
