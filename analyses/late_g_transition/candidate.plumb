@@ -18,12 +18,12 @@ theory late_g_transition {
   def growth_source(z) = (1 + z) * gstep_ratio(z, prior_g) * om
   -- All retained Pantheon+ rows have zHD > 0.01.
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl(z), M_B + gstep_magnitude(prior_g))
-    assuming regime.gl8_quadrature, calibration.pantheon_disjoint
+    assuming numeric.gl8_quadrature, calibration.pantheon_disjoint
 }
 
 theory late_g_transition_dovekie extends late_g_transition {
   des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset + gstep_magnitude(prior_g))
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }

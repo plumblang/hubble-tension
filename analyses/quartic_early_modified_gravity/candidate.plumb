@@ -81,7 +81,7 @@ theory quartic_early_modified_gravity_at_claim extends quartic_early_modified_gr
   predict sn.m_b_pantheon_plus = M_B
     assuming regime.cand.emg_stars, calibration.pantheon_cepheid_distances, calibration.shoes_2022_baseline, calibration.sn_standardization
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl(z), M_B)
-    assuming regime.cand.emg_stars, regime.cand.emg_distance, regime.gl8_quadrature, calibration.pantheon_disjoint
+    assuming regime.cand.emg_stars, regime.cand.emg_distance, numeric.gl8_quadrature, calibration.pantheon_disjoint
   predict cc.bc03_rate(z) = rate(z)
     assuming regime.cand.emg_stars, regime.cand.emg_distance, calibration.cc_bc03, regime.stellar_clock
   predict age.globular_cluster = 13.55821 Gyr - delay
@@ -92,7 +92,7 @@ theory quartic_early_modified_gravity_at_claim extends quartic_early_modified_gr
 
 theory quartic_early_modified_gravity_at_claim_dovekie extends quartic_early_modified_gravity_at_claim {
   des_offset in [-1, 1] mag
-  predict split assuming regime.cand.emg_stars, regime.cand.emg_distance, regime.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming regime.cand.emg_stars, regime.cand.emg_distance, numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }

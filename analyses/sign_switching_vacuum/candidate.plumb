@@ -47,11 +47,11 @@ theory sign_switching_vacuum {
   predict sn.flow_magnitude = M_B - 5 mag * log10(H0 / 1 km/s/Mpc)
     assuming calibration.sn_standardization
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl(z), M_B)
-    assuming regime.gl8_quadrature
+    assuming numeric.gl8_quadrature
   predict cc.bc03_rate(z) = H_late(z)
     assuming regime.stellar_clock
   predict age.globular_cluster = age - delay
-    assuming regime.gl8_quadrature, calibration.cluster_clock
+    assuming numeric.gl8_quadrature, calibration.cluster_clock
   predict h0dn.five_log10_h0 = 5 mag * log10(H0 / 1 km/s/Mpc)
     assuming stat.h0dn_gls, stat.h0dn_range_projection
   predict local_ladder.ceph_host_true_minus_gr = 0 mag
@@ -80,12 +80,12 @@ theory sign_switching_vacuum_at_claim extends sign_switching_vacuum {
   -- At this cosmology the cap is 10.3155 eV, above the sampled upper limit.
   def mass: eV = mass_coordinate
   predict age.globular_cluster = age - delay
-    assuming regime.gl8_quadrature, calibration.cluster_clock
+    assuming numeric.gl8_quadrature, calibration.cluster_clock
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl(z), M_B)
-    assuming regime.gl8_quadrature, calibration.pantheon_disjoint
+    assuming numeric.gl8_quadrature, calibration.pantheon_disjoint
   predict cc.bc03_rate(z) = H_late(z)
     assuming calibration.cc_bc03, regime.stellar_clock
-  predict acoustic assuming regime.gl8_quadrature, regime.early_cmb_compression, ontology.standard_bbn_recombination, regime.single_momentum_neutrino, regime.hyrec_camb_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
+  predict acoustic assuming numeric.gl8_quadrature, regime.early_cmb_compression, ontology.standard_bbn_recombination, regime.single_momentum_neutrino, regime.hyrec_camb_epochs, regime.radiation_matter_drag, regime.blackbody_photon_gas, calibration.codata_2022 {
     early.theta_star = theta
     cosmo.omega_b = b
     early.omega_bc = bc
@@ -98,7 +98,7 @@ theory sign_switching_vacuum_at_claim extends sign_switching_vacuum {
 
 theory sign_switching_vacuum_dovekie extends sign_switching_vacuum {
   des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature {
+  predict split assuming numeric.gl8_quadrature {
     sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
@@ -106,7 +106,7 @@ theory sign_switching_vacuum_dovekie extends sign_switching_vacuum {
 
 theory sign_switching_vacuum_at_claim_dovekie extends sign_switching_vacuum_at_claim {
   des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }

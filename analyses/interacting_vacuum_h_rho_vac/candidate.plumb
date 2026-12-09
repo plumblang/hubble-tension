@@ -46,11 +46,11 @@ theory exchange_geometry {
   predict sn.m_b_pantheon_plus = M_B
     assuming calibration.pantheon_cepheid_distances, calibration.shoes_2022_baseline, calibration.sn_standardization
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
-    assuming regime.gl8_quadrature, calibration.pantheon_disjoint
+    assuming numeric.gl8_quadrature, calibration.pantheon_disjoint
   predict cc.bc03_rate(z) = H_at(z)
     assuming calibration.cc_bc03, regime.stellar_clock
   predict age.globular_cluster = age_late - delay
-    assuming regime.gl8_quadrature, calibration.cluster_clock
+    assuming numeric.gl8_quadrature, calibration.cluster_clock
   predict h0dn.five_log10_h0 = 5 mag * log10(H0 / 1 km/s/Mpc)
     assuming stat.h0dn_gls, stat.h0dn_range_projection
   predict propagation.tilt = 0
@@ -76,7 +76,7 @@ theory interacting_vacuum_h_rho_vac extends exchange_geometry {
 
 theory interacting_vacuum_h_rho_vac_dovekie extends interacting_vacuum_h_rho_vac {
   des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }

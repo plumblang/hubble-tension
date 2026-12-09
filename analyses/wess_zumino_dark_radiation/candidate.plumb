@@ -53,11 +53,11 @@ theory wess_zumino_dark_radiation extends flat_lcdm_background {
   predict bbn.helium_mass_fraction = fields_helium(fields_eta10(baryons, 3), 3)
     assuming ontology.cand.wz_after_bbn, regime.fields_central_rates, calibration.primordial_helium_fit
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
-    assuming regime.cand.wz_late, regime.gl8_quadrature, calibration.pantheon_disjoint
+    assuming regime.cand.wz_late, numeric.gl8_quadrature, calibration.pantheon_disjoint
   predict cc.bc03_rate(z) = H_late(z)
     assuming regime.cand.wz_late, calibration.cc_bc03, regime.stellar_clock
   predict age.globular_cluster = cosmic_age_gyr - delay
-    assuming regime.cand.wz_late, regime.gl8_quadrature, calibration.cluster_clock
+    assuming regime.cand.wz_late, numeric.gl8_quadrature, calibration.cluster_clock
   predict propagation.tilt = 0
   predict local_ladder.ceph_host_true_minus_gr = 0 mag
   predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
@@ -69,7 +69,7 @@ theory wess_zumino_dark_radiation extends flat_lcdm_background {
 -- The DES release measures relative distances with its own magnitude offset.
 theory wess_zumino_dark_radiation_dovekie extends wess_zumino_dark_radiation {
   des_offset in [-1, 1] mag
-  predict split assuming regime.cand.wz_late, regime.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming regime.cand.wz_late, numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }

@@ -39,7 +39,7 @@ Audits against a frozen, lockfile-pinned scope return a deterministic receipt (`
 
 Photometry, crowding simulations, SALT2/SALT3 fits, and BBC pipelines are **out of scope** and enter only as named upstream assumptions.
 
-**Conditioning-driven promotion:** A candidate blocked on an observation's `conditioned on ... requires` clause is never excused. If the primary backbone already uses the deepest available T1/T2 block directly (e.g., a native drag ruler + early CMB 3×3 rather than Planck's published $r_d$), a proposal modifying pre-recombination physics cleanly returns `Incomplete → escalate_tier` naming the exact deeper tier (full CMB damping tail at T3) required to decide it. Explicit `supersedes_for` substitution rules are useful when T0 and T1 summaries coexist in the same scope, and remain an optional refinement.
+**Conditioning-driven promotion:** A candidate blocked on an observation's `conditioned on ... requires` clause is never excused. If the primary backbone already uses the deepest available T1/T2 block directly (e.g., a native drag ruler + early CMB 3×3 rather than Planck's published $r_d$), a proposal modifying pre-recombination physics cleanly returns `Incomplete → escalate_tier` naming the exact deeper tier (full CMB damping tail at T3) required to decide it. Explicit `supersedes` substitution rules are useful when T0 and T1 summaries coexist in the same scope, and remain an optional refinement.
 
 ---
 

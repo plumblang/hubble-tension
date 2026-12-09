@@ -44,18 +44,18 @@ theory self_interacting_dark_radiation extends flat_lcdm_background {
     assuming stat.h0dn_gls, stat.h0dn_range_projection
   -- The retained SN bins and the same-release Pantheon+ calibrators share M_B.
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
-    assuming regime.cand.late_geometry, regime.gl8_quadrature, calibration.pantheon_disjoint
+    assuming regime.cand.late_geometry, numeric.gl8_quadrature, calibration.pantheon_disjoint
   predict cc.bc03_rate(z) = H_late(z)
     assuming regime.cand.late_geometry, calibration.cc_bc03, regime.stellar_clock
   predict age.globular_cluster = cosmic_age_gyr - delay
-    assuming regime.cand.late_geometry, regime.gl8_quadrature, calibration.cluster_clock
+    assuming regime.cand.late_geometry, numeric.gl8_quadrature, calibration.cluster_clock
 }
 
 -- The DES release subtracts a common nominal M0. Profile its additive
 -- normalization independently of the Dovekie companion's R22 magnitude marginal.
 theory self_interacting_dark_radiation_dovekie extends self_interacting_dark_radiation {
   des_offset in [-1, 1] mag
-  predict split assuming regime.cand.late_geometry, regime.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming regime.cand.late_geometry, numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }

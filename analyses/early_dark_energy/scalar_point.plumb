@@ -13,7 +13,7 @@ theory jhaveri_scalar {
   ruler : Mpc from class_ede.drag_horizon(h, wb, wc, peak_fraction, log_zc, initial_angle, 0.02 Mpc)
   def matter_fraction = (wb + wc + flrw_massive_nu(1)) / h^2
   def H0: km/s/Mpc = h * H100
-  predict bao_ratios assuming regime.low_redshift_flat_matter_lambda, regime.gl8_quadrature, regime.template_near_fiducial, ontology.cold_dark_matter {
+  predict bao_ratios assuming regime.low_redshift_flat_matter_lambda, numeric.gl8_quadrature, regime.template_near_fiducial, ontology.cold_dark_matter {
     bao.d_m_over_r_d(z) = c / (H0 * ruler) * gl8_flat_chi(z, matter_fraction)
     bao.d_h_over_r_d(z) = c / (H0 * ruler * E_flat(z, matter_fraction))
     bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)

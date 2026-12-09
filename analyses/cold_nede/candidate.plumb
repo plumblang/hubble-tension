@@ -48,11 +48,11 @@ theory cold_nede extends flat_lcdm_background {
   predict bbn.deuterium_ratio = fields_deuterium(fields_eta10(baryons, 3), 3)
     assuming regime.fields_central_rates, calibration.primordial_deuterium_fit
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
-    assuming regime.cand.nede_late, regime.gl8_quadrature, calibration.pantheon_disjoint
+    assuming regime.cand.nede_late, numeric.gl8_quadrature, calibration.pantheon_disjoint
   predict cc.bc03_rate(z) = H_late(z)
     assuming regime.cand.nede_late, calibration.cc_bc03, regime.stellar_clock
   predict age.globular_cluster = cosmic_age_gyr - delay
-    assuming regime.cand.nede_late, regime.gl8_quadrature, calibration.cluster_clock
+    assuming regime.cand.nede_late, numeric.gl8_quadrature, calibration.cluster_clock
   predict propagation.tilt = 0
   predict local_ladder.ceph_host_true_minus_gr = 0 mag
   predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
@@ -63,7 +63,7 @@ theory cold_nede extends flat_lcdm_background {
 
 theory cold_nede_dovekie extends cold_nede {
   des_offset in [-1, 1] mag
-  predict split assuming regime.cand.nede_late, regime.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming regime.cand.nede_late, numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }

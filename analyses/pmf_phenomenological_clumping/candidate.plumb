@@ -23,11 +23,11 @@ theory pmf_phenomenological_clumping {
   predict sn.m_b_pantheon_plus = M_B
     assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl(z), M_B)
-    assuming regime.gl8_quadrature, calibration.pantheon_disjoint
+    assuming numeric.gl8_quadrature, calibration.pantheon_disjoint
   predict cc.bc03_rate(z) = H0 * E_flat(z, om)
     assuming calibration.cc_bc03, regime.stellar_clock
   predict age.globular_cluster = gl8_flat_age(H0, om) - delay
-    assuming regime.gl8_quadrature, calibration.cluster_clock
+    assuming numeric.gl8_quadrature, calibration.cluster_clock
   predict bbn.deuterium_ratio = fields_deuterium(fields_eta10(b, 3), 3)
     assuming regime.fields_central_rates, calibration.primordial_deuterium_fit
   predict bbn.helium_mass_fraction = fields_helium(fields_eta10(b, 3), 3)
@@ -39,7 +39,7 @@ theory pmf_phenomenological_clumping {
 
 theory pmf_phenomenological_clumping_dovekie extends pmf_phenomenological_clumping {
   des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }

@@ -33,7 +33,7 @@ theory compensated_lambda_ltb {
   -- The boundary is found where the same central null ray reaches boundary_redshift.
   def shell_age(a, k) = integral(u in range(0, sqrt(a)), 2 * u^2 / sqrt(omega_out + k * u^2 + (1 - omega_out) * u^6))
   predict age.globular_cluster = gl8_flat_age(H0, omega_out) - delay
-    assuming calibration.cluster_clock, regime.gl8_quadrature
+    assuming calibration.cluster_clock, numeric.gl8_quadrature
   -- b is the early homogeneous baryon density at the standard photon temperature.
   predict bbn.deuterium_ratio = fields_deuterium(fields_eta10(b, 3), 3)
     assuming regime.fields_central_rates, calibration.primordial_deuterium_fit
@@ -58,7 +58,7 @@ theory compensated_lambda_ltb_at_claim extends compensated_lambda_ltb {
   central_contrast in [-0.0439483394, -0.0439483394]
   boundary_redshift in [0.1501731157, 0.1501731157]
   predict age.globular_cluster = gl8_flat_age(H0, omega_out) - delay
-    assuming calibration.cluster_clock, regime.gl8_quadrature
+    assuming calibration.cluster_clock, numeric.gl8_quadrature
   def radius_b: Mpc = 635.169034275 Mpc
   def redshift_factor = 0.999998808618
   def central_rate = shell_speed(centre_scale, shell_k(0, 0.0294040095)) / centre_scale

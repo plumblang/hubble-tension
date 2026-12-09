@@ -16,7 +16,7 @@ theory sn_host_mass_step extends flat_lcdm_background {
   predict sn.flow_magnitude = M_B - 5 mag * log10(H0 / 1 km/s/Mpc)
   -- The ordinary distance bridge is valid for the already corrected Hoyt vector.
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
-    assuming regime.gl8_quadrature, calibration.pantheon_hoyt_lowz, stat.pantheon_hoyt_mean_only
+    assuming numeric.gl8_quadrature, calibration.pantheon_hoyt_lowz, stat.pantheon_hoyt_mean_only
   predict local_ladder.ceph_host_true_minus_gr = 0 mag
   predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
   predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
@@ -45,7 +45,7 @@ theory sn_host_mass_step_dovekie extends sn_host_mass_step {
   -- This companion uses the R22 marginal instead of the Pantheon+ calibrators.
   predict sn.m_b_pantheon_plus = M_B
   des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }

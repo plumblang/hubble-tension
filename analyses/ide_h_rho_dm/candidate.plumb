@@ -32,11 +32,11 @@ theory ide_h_rho_dm {
   predict sn.m_b_pantheon_plus = M_B
     assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl(z), M_B)
-    assuming regime.gl8_quadrature, calibration.pantheon_disjoint
+    assuming numeric.gl8_quadrature, calibration.pantheon_disjoint
   predict cc.bc03_rate(z) = rate(z)
     assuming calibration.cc_bc03, regime.stellar_clock
   predict age.globular_cluster = age - delay
-    assuming regime.gl8_quadrature, calibration.cluster_clock
+    assuming numeric.gl8_quadrature, calibration.cluster_clock
   predict local_ladder.ceph_host_true_minus_gr = 0 mag
   predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
   predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
@@ -44,7 +44,7 @@ theory ide_h_rho_dm {
 
 theory ide_h_rho_dm_dovekie extends ide_h_rho_dm {
   des_offset in [-1, 1] mag
-  predict split assuming regime.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
