@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-d749627a2d838484b52c199fda13dcc99f549ed7d257873b06e2dbfa89c8dd00`
+- Attempt: `attempt-0628232b7a904410934dbcad598978e98573c91344a360b794941e165c759625`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `4921c7c83856709195dc510409daf7c1382f72cafb578b9c2c4e4a49fe1024d9`
-- Inputs SHA-256: `223fa6b44cd041e8cf4cf06b6a71d4b3f13a07b342868fd6b8db8b54ad30d1e5`
-- Body SHA-256: `14f9767392139d9ce3c5f4d7c3bde91b5342beaa1c3ffe126d7b7f69624611f7`
+- IR SHA-256: `a68f2883264d14722cf7c943e8247da35eaca6d72c22ccfe70c82bab4ccf2bcc`
+- Inputs SHA-256: `eb968c5882b883bb77668aefe575769c27d207e22fb687bc305bfb52a90e1947`
+- Body SHA-256: `2c270caa0ed4b70a3d17455032dd4bd32b0da1a711f737399afb24920d2153df`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=4, numeric_literals=22, dropped_assumptions=3, candidate_assumptions=6, price=29
+- Complexity: free_parameters=4, numeric_literals=21, dropped_assumptions=3, candidate_assumptions=6, price=28
 - Also: `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unused Parameters: F, H_bare, M_B, delay

@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-f2d98389dff84cf22958cb4286fb271e2aa8be6f6829700d3bf1b875b0c91464`
+- Attempt: `attempt-406c18c8d5a837ad6c2704627f16ec03dbd6c6c725c36ff787d61d963064b02a`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `c05690c01508f982e0a62ec9b6ce46bea37305d6d1ed4e4d6f263545620d851c`
-- Inputs SHA-256: `79a5efe5ee73ce0b6634c5c82675fe35919b2495bb78d2cb60fb0de16907d626`
-- Body SHA-256: `10174d1b350747dc3bc46619c013e22368cf94618143d781a0b70660424f1b5a`
+- IR SHA-256: `e8be4cd95fbb03e1b5aad08a748813ecb7ea46d8e7b063c6d0f0f5e39bfa98ee`
+- Inputs SHA-256: `f0ba82e8b50d0fe145a95f99591fae5c8665b6f03ae7eb1662485bbac82fcf44`
+- Body SHA-256: `4b1b2c425c6d1026989cd36af4b9adf47c689f98694380f3d51fb7bf36efa1be`
 
 ## Audit Summary
 
@@ -55,12 +55,12 @@ Open premises: `numeric.gl8_quadrature`, `regime.bbn_equivalent_radiation`, `reg
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=207561033555500104003645681964294908573/170141183460469231731687303715884105728 dimensionless (~1.219934))  [assumptions=7, ontology=0]
-  - std.cosmology.expansion::bao     COMPARED(chi2.hi=258774114694169660315130571326281813351/10633823966279326983230456482242756608 dimensionless (~24.335001))  [assumptions=13, ontology=1]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=415122067112237335525298757107029637551/340282366920938463463374607431768211456 dimensionless (~1.219934))  [assumptions=7, ontology=0]
+  - std.cosmology.expansion::bao     COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  [assumptions=13, ontology=1]
   - std.cosmology.expansion::clocks  COMPARED(chi2.hi=4513054360142477497442859862012453711296339/696898287454081973172991196020261297061888 dimensionless (~6.475915))  [assumptions=6, ontology=0]
   - std.cosmology.expansion::deuterium COMPARED(chi2.hi=337656741295306246536339486457633670459/340282366920938463463374607431768211456 dimensionless (~0.992284))  [assumptions=6, ontology=1]
   - std.cosmology.expansion::early   COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  [assumptions=12, ontology=1]
-  - std.cosmology.expansion::global_joint COMPARED(chi2=[273064125046924193307/4611686018427387904, 546128250093853269047/9223372036854775808] (~[59.211344, 59.211344]))  [assumptions=46, ontology=2]
+  - std.cosmology.expansion::global_joint COMPARED(chi2=[546128250093786042853/9223372036854775808, 273064125046895462643/4611686018427387904] (~[59.211344, 59.211344]))  [assumptions=46, ontology=2]
   - std.cosmology.expansion::helium  COMPARED(chi2.hi=326410641355956353401983729629797496529/1361129467683753853853498429727072845824 dimensionless (~0.239809))  [assumptions=5, ontology=0]
   - std.cosmology.expansion::ladder  BLOCKED(IncompatibleConditioning): `pantheon_plus_calibrator_mb` is conditioned on `pantheon_cepheid_calibration` requiring `calibration.pantheon_cepheid_distances`, which the model does not grant  [assumptions=10, ontology=0]
-  - std.cosmology.expansion::sn_shape COMPARED(chi2=[4472212103002195/140737488355328, 8944424206004543/281474976710656] (~[31.776978, 31.776978]))  [assumptions=6, ontology=0]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[8944424206004169/281474976710656, 279513256437635/8796093022208] (~[31.776978, 31.776978]))  [assumptions=6, ontology=0]

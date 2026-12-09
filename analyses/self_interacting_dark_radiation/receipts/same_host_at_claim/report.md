@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-f52f16002ba962cb5c34f435606c171637795d0282c88f61e96d357fc6f94ce2`
+- Attempt: `attempt-cc5d5ad956018810f8107467e144b14452e7ca5c54ce045faaa127dd4d71d14a`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
-- IR SHA-256: `5b552949ddb7b079d765b442e215ae217500d8f08771d20b695737240a59a062`
-- Inputs SHA-256: `7c94e70d2172b4f4d59f65ff7bff128a73d3f846f3e2d626f9e5817a4140ac04`
-- Body SHA-256: `3047803a17fe6f7f83fab8c253abd71fd9afcdb731690787771acbc2a76c0625`
+- IR SHA-256: `bca4e4e1960bc32d5ffb795349c4411cffcf32c4749c479d41d1f5cd46b4ef4b`
+- Inputs SHA-256: `a609a5d76a7bd88d500f7ecf3cb3eabfb0ea8b9b314b8a19e0b26ed82da4aed6`
+- Body SHA-256: `6bc7c62986b612a958ebf72c57437cd1bd2669c78bcbab1022a0a2745c70fc49`
 
 ## Audit Summary
 
 - Status: `consistent`
 - Next Action: `hold_for_promotion`
-- Complexity: free_parameters=3, numeric_literals=8, dropped_assumptions=0, candidate_assumptions=14, price=11
+- Complexity: free_parameters=3, numeric_literals=7, dropped_assumptions=0, candidate_assumptions=14, price=10
 - Fixed Parameters: `b = 0.02259426168`, `cdm = 0.1181630366`, `fluid_neff = 0.02281103436`, `little_h = 0.6843579270`
 
 ## Open Goals

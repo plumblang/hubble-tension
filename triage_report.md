@@ -232,8 +232,8 @@ For each certified conflict, the last column compares its observations with the 
 | self_interacting_dark_radiation | same_host_at_claim | [consistent](analyses/self_interacting_dark_radiation/receipts/same_host_at_claim/receipt.json) | ≤ 5.060 | — | — | — | — | — |
 | self_interacting_dark_radiation | duality | [incomplete](analyses/self_interacting_dark_radiation/receipts/duality/receipt.json) | blocked | duality_tilt | — | — | — | — |
 | self_interacting_dark_radiation | duality_at_claim | [incomplete](analyses/self_interacting_dark_radiation/receipts/duality_at_claim/receipt.json) | blocked | duality_tilt | — | — | — | — |
-| self_interacting_dark_radiation | bbn | [unaffected](analyses/self_interacting_dark_radiation/receipts/bbn/receipt.json) | ≤ 6.634 | — | — | — | — | — |
-| self_interacting_dark_radiation | bbn_at_claim | [unaffected](analyses/self_interacting_dark_radiation/receipts/bbn_at_claim/receipt.json) | ≤ 0.369 | — | — | — | — | — |
+| self_interacting_dark_radiation | bbn | [consistent](analyses/self_interacting_dark_radiation/receipts/bbn/receipt.json) | ≤ 6.634 | — | — | — | — | — |
+| self_interacting_dark_radiation | bbn_at_claim | [consistent](analyses/self_interacting_dark_radiation/receipts/bbn_at_claim/receipt.json) | ≤ 0.369 | — | — | — | — | — |
 | sign_switching_vacuum | primary_box | [incomplete](analyses/sign_switching_vacuum/receipts/primary_box/receipt.json) | [5.317, 5.318] | bao, clocks, deuterium, early, helium, sn_shape | — | — | — | — |
 | sign_switching_vacuum | primary_witness | [contradicted](analyses/sign_switching_vacuum/receipts/primary_witness/receipt.json) | pantheon_plus_disjoint_sn ≥ 223.689 (given the other core budgets) | bao | — | global_joint | pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn | control tension, shares fit inputs |
 | sign_switching_vacuum | growth | [incomplete](analyses/sign_switching_vacuum/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |

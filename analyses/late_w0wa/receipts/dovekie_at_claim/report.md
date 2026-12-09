@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-57b1acea33f327418408387676ffe54f9508a5911248936648b31ca3d180971c`
+- Attempt: `attempt-58f6d25bb37f66a2ac045c1c39afc71a9ee233df1a074dfd6d19b85bb9aa90a3`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `8c8b5e80574bb6c8276aefe960290a49055acecfd3a73e08e64982ef19304fa1`
-- Inputs SHA-256: `755dadccb1e0f44485855a82bb1fc29a0403aec1b7fa4c2bb8c8f9a41df5c186`
-- Body SHA-256: `0ea81c2757c0f095dc3c2d934fa9fefaf8347708c82560c33112866d66068c81`
+- IR SHA-256: `2d7571e0a59c2993e8e900978a00c5b2306e9922aababedb34206424f454e4d6`
+- Inputs SHA-256: `92937834f42d67e6554f357af6aff11c394a119f587b5fabb7b8f1ada18a5080`
+- Body SHA-256: `94cb52568b2e1802994dce95b671c02fedf0601e7f31984642189c2aeb56143d`
 
 ## Audit Summary
 
@@ -53,7 +53,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 COMPARED(chi2.hi=216505089373010450626488962204219271537/21267647932558653966460912964485513216 dimensionless (~10.18002))  [assumptions=18, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[731515301659009/35184372088832, 5852122413272177/281474976710656] (~[20.790915, 20.790915]))  [assumptions=12, ontology=2]
-  - std.cosmology.expansion.dovekie::global_joint COMPARED(chi2=[285656462539053747145/9223372036854775808, 571312925078114375571/18446744073709551616] (~[30.970936, 30.970936]))  [assumptions=30, ontology=2]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 COMPARED(chi2.hi=216505089372880937923968105233101717593/21267647932558653966460912964485513216 dimensionless (~10.18002))  [assumptions=18, ontology=2]
+  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[5852122413271877/281474976710656, 2926061206635991/140737488355328] (~[20.790915, 20.790915]))  [assumptions=12, ontology=2]
+  - std.cosmology.expansion.dovekie::global_joint COMPARED(chi2=[571312925077982380407/18446744073709551616, 571312925077989261689/18446744073709551616] (~[30.970936, 30.970936]))  [assumptions=30, ontology=2]
   - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=14, ontology=2]

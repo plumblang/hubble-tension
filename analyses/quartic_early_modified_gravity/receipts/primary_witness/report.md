@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-7b6a8493c142f74383ff151bacc62600fbf2baca282d560be2d3910ef018c497`
+- Attempt: `attempt-985644b1e4460cb9752f9ea2ea87f64e651d53743a2635945b81165cdcd3b54a`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `4fdf353c65ca4c3cf66513e5ef85a3f1441649d4d03281db9448f075fb173ec5`
-- Inputs SHA-256: `e80bab36a4071b2e4a8aa555d646cd0ef628257b89e06c2e7e723af57626b57d`
-- Body SHA-256: `50acdac70f4e54d4690baeaac60c28d709187b9781d43695d734a2e12fc40448`
+- IR SHA-256: `fcb252519d50409cd9cffcadca348f48713e644d8d4e6b5d76e173ecffa5b79b`
+- Inputs SHA-256: `d704c7779a1d1f7e38ab0ac4ec20d57a8154ee90cb38db74389e8a33f96f09ea`
+- Body SHA-256: `7d34a09217e58c1f07bde0aff1a91a7068290545ed0795459084a3fbbff371e8`
 
 ## Audit Summary
 
@@ -99,4 +99,4 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
   - std.cosmology.expansion::helium  BLOCKED(IncompatibleConditioning): `aver_2021_yp` is conditioned on `nebular_helium_fit` requiring `calibration.primordial_helium_fit`, which the model does not grant  [assumptions=12, ontology=1]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=19, ontology=1]
-  - std.cosmology.expansion::sn_shape COMPARED(chi2=[2313829528201819/70368744177664, 4627659056403719/140737488355328] (~[32.881495, 32.881495]))  [assumptions=15, ontology=1]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[2313829528201753/70368744177664, 4627659056403587/140737488355328] (~[32.881495, 32.881495]))  [assumptions=15, ontology=1]

@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-c0bb6eccebf216e6f44eea4436f7fc13d8c03488aefc3c692c74808df3da8489`
+- Attempt: `attempt-5897156d9e9ba8f31db14201f1b028c43f68d48ada71759f62ac06a5e945bd2e`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `4cb33e9588f68ba363094aeb2de34825ee2ac9aca600e42d6869e1fb0a143467`
-- Inputs SHA-256: `02d36529041880ba574d88be952d18201feaf5f5260a4a023fdea50d4835e230`
-- Body SHA-256: `9cfcfee6d1305eea57e2b4151c24dbf7ef0a669bf7210f0844d46b125678f1aa`
+- IR SHA-256: `e572c8988d8eee39a648848440d0b245e5f4ec2481fb3b4fe4de84ed114dda5e`
+- Inputs SHA-256: `440e96101fb8544357234a404206a67b16ef0e35b849f3e04093ef60ed4d557b`
+- Body SHA-256: `08e87bfa41f4907fc82c7b748c851fe7844def63af19c96079286217120fcd49`
 
 ## Audit Summary
 
@@ -54,7 +54,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.cand.endpoint_proxy`, `regime.e
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=248792363437424576344964058838944514629/170141183460469231731687303715884105728 dimensionless (~1.46227))  [assumptions=11, ontology=1]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=124396181719087024807502070983397891863/85070591730234615865843651857942052864 dimensionless (~1.46227))  [assumptions=11, ontology=1]
   - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=12, ontology=2]
   - std.cosmology.expansion::clocks  COMPARED(chi2.hi=2213997744164861746721974593729916658341437/348449143727040986586495598010130648530944 dimensionless (~6.353862))  [assumptions=11, ontology=1]
   - std.cosmology.expansion::deuterium COMPARED(chi2.hi=415543413752365687829597410753521145549/680564733841876926926749214863536422912 dimensionless (~0.610586))  [assumptions=10, ontology=1]
@@ -97,4 +97,4 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
   - std.cosmology.expansion::helium  COMPARED(chi2.hi=378166603324657620329150526437705709083/1361129467683753853853498429727072845824 dimensionless (~0.277833))  [assumptions=10, ontology=1]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=15, ontology=1]
-  - std.cosmology.expansion::sn_shape COMPARED(chi2=[2349133405662085/70368744177664, 4698266811324251/140737488355328] (~[33.383194, 33.383194]))  [assumptions=10, ontology=1]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[4698266811324027/140737488355328, 1174566702831027/35184372088832] (~[33.383194, 33.383194]))  [assumptions=10, ontology=1]

@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-28c37db59d47130567700f5f02a8b26588684be3db069e66825764d8c882a56e`
+- Attempt: `attempt-9a5206f12016e93ee3ed67ce08da5b735ff1ca6cc48ab210da044230768d2bef`
 - Target: `analyses/extra_radiation/candidate.plumb`
-- IR SHA-256: `5c1246252a2b317872b55f7d0f64f7e9ca83a4bcd524c233bb8875e5188a8e81`
-- Inputs SHA-256: `0f3ab8d990b4564b72e56015d0f8a85179418d838db616626f8a5868663491e6`
-- Body SHA-256: `f2126028165604d92edeab1276da89ecb9114e330cad765817c45f06dfdadd33`
+- IR SHA-256: `aca7d52ab676540990a1392b1058c6dba2d6bc6b6b25d6f74287b4ebcdecfb63`
+- Inputs SHA-256: `ed69ffa288efe4c3fb17828ea3dbf034b8e0537b9c00d1b6fcfded5609694563`
+- Body SHA-256: `8d3edc7f338456e153761673bce84dd15dd8f8ada28d77cd7edc02e00cc0d8d2`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=5, numeric_literals=6, dropped_assumptions=7, candidate_assumptions=14, price=18
+- Complexity: free_parameters=5, numeric_literals=5, dropped_assumptions=7, candidate_assumptions=14, price=17
 - Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unsatisfied Conditioning: regime.r22_kinematic_q0j0, regime.template_near_fiducial
@@ -52,5 +52,5 @@ Open premises: `numeric.gl8_quadrature`, `regime.cand.endpoint_proxy`, `regime.r
 ## Findings
 
   - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[7159624348091665/281474976710656, 3579812174045893/140737488355328] (~[25.436095, 25.436095]))  [assumptions=9, ontology=1]
+  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[3579812174045675/140737488355328, 7159624348091471/281474976710656] (~[25.436095, 25.436095]))  [assumptions=9, ontology=1]
   - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=15, ontology=1]

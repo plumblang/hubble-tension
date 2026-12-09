@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/ide_h_rho_dm/candidate.plumb`
 
-- Attempt: `attempt-9ea510bf091ea94f2f7152ff31ef3a27a17e3a54a20fd716e2be864035a4bfd3`
+- Attempt: `attempt-6c6489586970d874fb1a2fe010b6f0ef693ec628a927d274bda5a9492fbf4d17`
 - Target: `analyses/ide_h_rho_dm/candidate.plumb`
-- IR SHA-256: `eb5d82e1d7c4dad229e6a39f6e105bc896c862daa2adf97db6be70cdc1f16f45`
-- Inputs SHA-256: `b2ab239c8ae34311f6ba5137ed319c4e557d6baaa630ccc9bed3ece15dc6f5f1`
-- Body SHA-256: `3a71e1c53411ed2ee47909254e5bd2f16abf29be144f9fc8595e91a6d212d393`
+- IR SHA-256: `885c31138e7ad33596f076e1682c5a7ec5d5d3bcec5d5091e07da26062bd55c6`
+- Inputs SHA-256: `d3b7805aa33d7db336d6c220d65712aa7e7c91aedb03f0de610094d40d64fba5`
+- Body SHA-256: `3fe6ff951663c858eaf7ee482d17696fad88b55fae92e827e8c69c81e0503129`
 
 ## Audit Summary
 

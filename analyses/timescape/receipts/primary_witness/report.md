@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-d8af8b61d12dcd4fce402f91d0dbb98bf4b0f459e49130b11fcaf780c0667847`
+- Attempt: `attempt-19e7f30b5189d1bd04a269719774fdb6a541f7853c1494cc42585674c1f3a427`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `b80d28237680533995185c6bb42237decadc398d25b905bf512d644cd21ba81d`
-- Inputs SHA-256: `efab593457bbc3a20484cad0a72ee1f36bd4761e614e9b5b42de84c7fcdc8c46`
-- Body SHA-256: `31c91f986130ca1132c8de386fd8d9a181a10048e26733f10ce0480d09ab5bf0`
+- IR SHA-256: `53f4639ec7a5c385f70799cd9d7214671b0972e801e91d628c583f710b98cbe8`
+- Inputs SHA-256: `34526516114c2d591dc75488011051f70b22d0fbdc87bfacc6d93836fc3b165d`
+- Body SHA-256: `6fb46558d95185f62cedb044dbabf61b3e3adc3ee00321c61bbfec1bdd71672c`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
-- Complexity: free_parameters=4, numeric_literals=22, dropped_assumptions=17, candidate_assumptions=6, price=43
+- Complexity: free_parameters=4, numeric_literals=21, dropped_assumptions=17, candidate_assumptions=6, price=42
 - Also: `incomplete`, `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: calibration.cc_bc03, calibration.primordial_deuterium_fit, calibration.primordial_helium_fit, ontology.cold_dark_matter, regime.early_cmb_compression

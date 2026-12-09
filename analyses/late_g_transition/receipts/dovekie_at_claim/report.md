@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-0f7f7be7ae20f4f6967d613a6bb037fcc22e4dbd977d12b745691e80118e12ec`
+- Attempt: `attempt-1b39ea0bdb831d92ab8dc19153cbb8f0c035b8516037b7fde0224f0192a255ff`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `5a4cb9fedfd1df324dfcc3347c6d0384027653bff43e39ba71f7018bc69564dc`
-- Inputs SHA-256: `a9af72330b3b7e85dbfa89cbee17b700b2dd31ad7f0d317e036f564452429974`
-- Body SHA-256: `00fff97e8270d155b6b15ad00ad77aa692f134b78c453d4ed24b84f1a3514046`
+- IR SHA-256: `1676d833652de5c1f8144a7406bcab1a4abd496d9da046e25ff21079a36dc545`
+- Inputs SHA-256: `0e7a245695812e3137eb773dc639c3c72e16dbad9961ab605c71ed84dcd42964`
+- Body SHA-256: `6ca91253c9248f35fba7f611ee56e957b6873e6ee8bb969f7a4d892501700386`
 
 ## Audit Summary
 
@@ -53,5 +53,5 @@ Open premises: `numeric.gl8_quadrature`, `regime.cand.chandrasekhar_luminosity`,
 ## Findings
 
   - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=9, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[6807085701088949/281474976710656, 850885712636133/35184372088832] (~[24.183626, 24.183626]))  [assumptions=9, ontology=1]
+  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[3403542850544363/140737488355328, 6807085701088841/281474976710656] (~[24.183626, 24.183626]))  [assumptions=9, ontology=1]
   - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `calibration.shoes_2022_baseline`, which the model does not grant  [assumptions=13, ontology=1]

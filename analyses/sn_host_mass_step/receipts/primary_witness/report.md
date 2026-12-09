@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-57a8521dc3519b309a4dc99756b7eae3a8876f32979a5fe03a6b259347673d99`
+- Attempt: `attempt-af29b406bc127314d1010722162666f2ec159a37fb7c9c690d47b30b70761b41`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `23bf36ed06419b98570773d1d2ea326e91d63a3989a2f5c9c09a2690b02829c1`
-- Inputs SHA-256: `f321b3baa86ed922fa776cfd3ed717d71528b16f91e18043aebb1624e5f2742c`
-- Body SHA-256: `8034b12ddc542054096cb25bd272b10531df13ec5da65bf596e504d23365fbcb`
+- IR SHA-256: `45fb87ce1103c9142df2d82f9950983d0388be83f75473eafc884330aa693129`
+- Inputs SHA-256: `086c67a0d8dfc301239e60075407e08aa472f6e35139a1bed1b9337616a4fdc2`
+- Body SHA-256: `24c1b9bd23d03226ff73e8d7297869353c6efb94753e7cdac479615353c8b435`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
-- Complexity: free_parameters=0, numeric_literals=3, dropped_assumptions=2, candidate_assumptions=9, price=5
+- Complexity: free_parameters=0, numeric_literals=2, dropped_assumptions=2, candidate_assumptions=9, price=4
 - Also: `incomplete`
 - Unsatisfied Conditioning: calibration.pantheon_disjoint
 - Fixed Parameters: `little_h = 0.73264`
@@ -57,8 +57,8 @@ Open premises: `numeric.gl8_quadrature`, `regime.bbn_equivalent_radiation`, `reg
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=84249649113639636194997021546844097571/21267647932558653966460912964485513216 dimensionless (~3.961399))  [assumptions=10, ontology=0]
-  - std.cosmology.expansion::bao     CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 269272328334229549231706010797326538933/10633823966279326983230456482242756608  [assumptions=16, ontology=1]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=168499298227468348307235936604332413529/42535295865117307932921825928971026432 dimensionless (~3.961399))  [assumptions=10, ontology=0]
+  - std.cosmology.expansion::bao     CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 67318082083559399206682696255985211995/2658455991569831745807614120560689152  [assumptions=16, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 

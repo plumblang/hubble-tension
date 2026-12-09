@@ -1,18 +1,16 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-7c6c281487530c63e434cb370b3c4f92378420bb302172db850f876b8a360274`
+- Attempt: `attempt-716c1d1aa97f38e942841a6b5a933cf01da016b107992e744dfcf4e2654fbf75`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
-- IR SHA-256: `577e22a4891e42e983f76bed2fee4d775a3624b7eeec6b5afe31a55d96cbcf90`
-- Inputs SHA-256: `869471ffe3e7f1a1dc52d34232af9bfc9fb32b80a296d340595958164030a7c9`
-- Body SHA-256: `4e126872d07f559534842e395e14fdfbd4e52b5d4517e97316a3553caed49230`
+- IR SHA-256: `de2a46b360812ae5f090bf59650de5e7ea7a6510deba6c200cabcd7f914dfa32`
+- Inputs SHA-256: `9cba4c05e376d22b43b11b0f34ff90eed084388b7d499fad28905b87c112fbbf`
+- Body SHA-256: `aa4861ae2d34a735c82c74f9d3a63d895d6ca9385cc171634b238b5d602ace2e`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=3, numeric_literals=8, dropped_assumptions=2, candidate_assumptions=14, price=13
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12
+- Complexity: free_parameters=3, numeric_literals=7, dropped_assumptions=2, candidate_assumptions=14, price=12
 - Unsatisfied Conditioning: ontology.cold_dark_matter
 
 ## Open Goals

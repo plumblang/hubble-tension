@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-894461f2a71274e5d8ee66cddd73d356acf6121989190e5c1de61d62722b0308`
+- Attempt: `attempt-14b12e68a3e6ec803604e5f7eb56219c2b95e2cb0e47878cd25cd07a0a0f852d`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
-- IR SHA-256: `730a23f0c94734d6570291f6163b3a5c6d5a39dd51080e372f5c094fb094f15f`
-- Inputs SHA-256: `90653e9ada04a5c508084e68b0004ade2eed91b762161770d48c8c7466ba722b`
-- Body SHA-256: `b35880d1955250193b7774b7f7629b1c12b3e35a63e7355ac7978cbc8025ae18`
+- IR SHA-256: `87a537be23baf4629a3347cde2216802adf77140f67499afdc8da2f585f58c74`
+- Inputs SHA-256: `02b11f3fae74a18228964462a0f83cee04d381cc634ed65776773d522bd46b21`
+- Body SHA-256: `d887fb634e16f96be4899afd9b933f6c54b0d13bd1d8ff5cf13e37eb09bb7e38`
 
 ## Audit Summary
 
@@ -52,7 +52,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=258774114694169660315130571326281813351/10633823966279326983230456482242756608 dimensionless (~24.335001))  [assumptions=14, ontology=2]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  [assumptions=14, ontology=2]
   - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  [assumptions=13, ontology=2]
-  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=322738094018841270614277388897341775499/21267647932558653966460912964485513216 dimensionless (~15.175072))  [assumptions=23, ontology=3]
+  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=5042782719043955443215984187167782847/332306998946228968225951765070086144 dimensionless (~15.175072))  [assumptions=23, ontology=3]
   - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  [assumptions=9, ontology=1]

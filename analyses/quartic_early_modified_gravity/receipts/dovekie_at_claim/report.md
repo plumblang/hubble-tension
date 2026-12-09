@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-05bfef42fec5ee2c739dfc2b79b3fa8decf1f53420e28c91f220afe6a3b93d19`
+- Attempt: `attempt-b5e8cfcd5f5534937c892b02bf4646d6dc324597f51a0c067031601f882448f8`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `d60555651357808e17493fa3e4a733eecbe385d259274007d733ac2d65d81757`
-- Inputs SHA-256: `e07cc29a473eb3f92416a3521adee40abea0eb6caf5c00a8954ab85828d63e04`
-- Body SHA-256: `9db6cdff2017b30f29085169743a4ce0f2ac6ea0dd4a92037ed04d39487914c6`
+- IR SHA-256: `8cff3908018817d2c87615a23e87016d151784f9889119f53a9a210cfaf41bc1`
+- Inputs SHA-256: `bcfaf6b0590d1503f7a6ba04a27600d8aff2df82938facbdc99986ea68953208`
+- Body SHA-256: `084d9de23efb35d245a750fcde52deda1dee723e6677a218cd279fe31b21349f`
 
 ## Audit Summary
 

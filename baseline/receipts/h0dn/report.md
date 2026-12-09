@@ -1,16 +1,16 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-27ccff146125dc22b2b59e01105e1913723ba5f622914a3740fd470d1fc914f1`
+- Attempt: `attempt-4d95568270763e79b2342d7c606147e42d4e94266e772b7e37fe5de71ff85afd`
 - Target: `baseline/candidate.plumb`
-- IR SHA-256: `7b6fb813a6cd66dd8826f0cf32d1374c5801b8c9c75016e87faed42cfaefc97c`
-- Inputs SHA-256: `8a5367bd1b07605fabc25e1191a3f75c17d22716d6586f358848835b7fdfc472`
-- Body SHA-256: `220113c980a5b33b06f856dbd71f8054a653a772c311d8470777f718a732e540`
+- IR SHA-256: `8904642cea24b70573537fd4d7971323951686abefcaf5db4831e226f6aa8a69`
+- Inputs SHA-256: `dafacd27c5ad637d251fbba6d6b708252b660ed60ea1c8fd131d8fbfecb5e943`
+- Body SHA-256: `8fb4d4f1d2a6f657efb814151df874cf5a64c0e0b7fd4cd7239b1d7f580e372b`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
-- Complexity: free_parameters=0, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=6, price=3
+- Complexity: free_parameters=0, numeric_literals=2, dropped_assumptions=0, candidate_assumptions=6, price=2
 
 ## Open Goals
 
@@ -50,7 +50,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=258774114694169660315130571326281813351/10633823966279326983230456482242756608 dimensionless (~24.335001))  [assumptions=13, ontology=1]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  [assumptions=13, ontology=1]
   - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  [assumptions=12, ontology=1]
   - std.cosmology.expansion.h0dn::global_joint CONFLICT(CertifiedEnclosure): core [h0dn_v00_h0_mb,planck_pr4_camspec_compressed]: the budget projections on little_h are disjoint  [assumptions=36, ontology=2]
 

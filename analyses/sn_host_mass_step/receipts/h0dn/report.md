@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-889843162d1b70ddc712d68029df14dc4a4be76ae66c41b663d69eee45d8484a`
+- Attempt: `attempt-daa7f186f60c2063e8bfbf7ecfdb67befc669cf56669b59fe6f489b6dcdb05dd`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `01f5604c6dfe2c39bbd220e8c52ff3abf70d30ee96c089dacd536deffd05de71`
-- Inputs SHA-256: `a20d7d97c8bff5bee351123bc8bea2c0f887acb1f02bb7c95d093246b9ddcee5`
-- Body SHA-256: `5595c7e0c67d57b11750f1fd136bebbea3d98cc6787781c71c4f99e7be3226c2`
+- IR SHA-256: `a91158698d6ab1a26df76ee206ae544ad9a7605ca85ef4e8ed169f48eeca9057`
+- Inputs SHA-256: `3f2c611b7b74e4f821dd7be15b28bde48e25f60a2071b763468d58c6b2f4aba0`
+- Body SHA-256: `53a6511d804506c3556d4e5e12ba71bd38c8d0d2a5d814fdea70a39d6ae3ab61`
 
 ## Audit Summary
 
@@ -50,7 +50,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=258774114694169660315130571326281813351/10633823966279326983230456482242756608 dimensionless (~24.335001))  [assumptions=14, ontology=1]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  [assumptions=14, ontology=1]
   - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  [assumptions=13, ontology=1]
   - std.cosmology.expansion.h0dn::global_joint CONFLICT(CertifiedEnclosure): core [h0dn_v00_h0_mb,planck_pr4_camspec_compressed]: the budget projections on little_h are disjoint  [assumptions=34, ontology=2]
 

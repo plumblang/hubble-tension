@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-50eb9bce4d0e2ee1b3a6bc6023d21c5aba2687de28aa9443de315e2310cf90dc`
+- Attempt: `attempt-4cafcef301a10ad6fa4816df8d0a76026a9806481fd9886d13b9601c28feda32`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `bba8514aec93614814a6e3103ee04ab4917e7569a4222de62c7d63eff0864772`
-- Inputs SHA-256: `1bcea7d930eeb251beb3beb14e78876bc51645967169afb3a5a5690265ea4c47`
-- Body SHA-256: `a737619ab4e4ae48cd3342536f2bc6c2e4c3d6d8355809d9265cd1c210f3ab36`
+- IR SHA-256: `f4eb6104711e04c2dc5efe1536b1abfd91904c0ab7bfbb2eaea3ee1905f61350`
+- Inputs SHA-256: `f71540ca491d94aec906493d375f0390533d87751e49a4a868c24f2e01aa494b`
+- Body SHA-256: `7a4547da2e678d9cd9314a1fbb48fc6cec066e91a99d12811eb570e87b7d3813`
 
 ## Audit Summary
 
@@ -53,7 +53,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=258774114694169660315130571326281813351/10633823966279326983230456482242756608 dimensionless (~24.335001))  [assumptions=14, ontology=1]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  [assumptions=14, ontology=1]
   - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  [assumptions=13, ontology=1]
-  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=322738094018841270614277388897341775499/21267647932558653966460912964485513216 dimensionless (~15.175072))  [assumptions=25, ontology=2]
+  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=5042782719043955443215984187167782847/332306998946228968225951765070086144 dimensionless (~15.175072))  [assumptions=25, ontology=2]
   - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  [assumptions=9, ontology=0]

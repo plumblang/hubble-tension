@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-b88c4414abf1826933dcdb78b196e0a8483ffd6d95c76e677c35bd138a007b9c`
+- Attempt: `attempt-997d291c2e3e8098dc60e389698d17aabbe621f0f94700f8efd3785c5fd53712`
 - Target: `analyses/early_dark_energy/candidate.plumb`
-- IR SHA-256: `0cde3e433359cc098c0ceb8e39267c6db7fe4d29963358820dcfefd1717b6cb9`
-- Inputs SHA-256: `c80d692a1ad9db63c8108a4087e60522fab4c904fb57e2644515428f459d0985`
-- Body SHA-256: `a1310db2e7c120dcdb31ac1e731d1bfba3b3097442f66e1914cada2ead320e67`
+- IR SHA-256: `d4ea8ac2eca12d58c11d61c2cf874fbf7d8f9abe9efc04a3332af9d2b466e7aa`
+- Inputs SHA-256: `f389eade076ee8b1ab71bb4f3ee43e1de84252416d3a00b439d2e1f8efc71512`
+- Body SHA-256: `4b59cdc7e80b6278448a536facc51b551b34958325479b2aa1f80de17266e94f`
 
 ## Audit Summary
 

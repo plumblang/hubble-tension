@@ -1,16 +1,16 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-dceb90b75519184ceb2b554b7961e8f555e5ec8714ca15d01b1d8afaf2f4e0fe`
+- Attempt: `attempt-750f64db7d6ecefe4c25dc609e93567b9423971186b66108fb8eb95f1e9ab9c5`
 - Target: `baseline/candidate.plumb`
-- IR SHA-256: `fec340638b455a8fe71f3c4f82a5db55343a43f0303ea83f8522c709e8acaa90`
-- Inputs SHA-256: `4b0a78c648b051eb3f914d68f23f20d7194342ed51fbcc51cadd4df8a06c2ac6`
-- Body SHA-256: `3eb3e63027f4929d71d489fbb6811e7d392d064c07735e7aabbd28403e65e27f`
+- IR SHA-256: `4007cc3bdd2fcc7bd49274a303725a8fac4ae325192184b093a23d2e8c7e14ec`
+- Inputs SHA-256: `6b53acfbff27963afcdbb3c355305f324181de6f052864b441f22fe60ba7b42b`
+- Body SHA-256: `3c3f00f5e938dd185d49bd36ec4f0634127b7dd696e11ffd16dcb06a959ca08d`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
-- Complexity: free_parameters=0, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=6, price=3
+- Complexity: free_parameters=0, numeric_literals=2, dropped_assumptions=0, candidate_assumptions=6, price=2
 
 ## Open Goals
 
@@ -52,8 +52,8 @@ Open premises: `numeric.gl8_quadrature`, `regime.bbn_equivalent_radiation`, `reg
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=125166320811138112240716260726961950263/1361129467683753853853498429727072845824 dimensionless (~0.091958))  [assumptions=9, ontology=0]
-  - std.cosmology.expansion::bao     COMPARED(chi2.hi=246487564065750248614990219625492012923/21267647932558653966460912964485513216 dimensionless (~11.58979))  [assumptions=15, ontology=1]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=250332641625451829110080657465370424437/2722258935367507707706996859454145691648 dimensionless (~0.091958))  [assumptions=9, ontology=0]
+  - std.cosmology.expansion::bao     COMPARED(chi2.hi=246487564065711077556857105277996669355/21267647932558653966460912964485513216 dimensionless (~11.58979))  [assumptions=15, ontology=1]
   - std.cosmology.expansion::clocks  COMPARED(chi2.hi=273472491839812520992229446104494397612047/43556142965880123323311949751266331066368 dimensionless (~6.27862))  [assumptions=9, ontology=0]
   - std.cosmology.expansion::deuterium COMPARED(chi2.hi=384524593647604221505693963306815358681/340282366920938463463374607431768211456 dimensionless (~1.130016))  [assumptions=10, ontology=1]
   - std.cosmology.expansion::early   COMPARED(chi2=7066037791995669177921420260719170675075666831/1973827947540204899400563406250000000000000000 dimensionless (~3.579865))  [assumptions=14, ontology=1]
@@ -109,4 +109,4 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
   - std.cosmology.expansion::helium  COMPARED(chi2.hi=324558208603815608030919166601677354793/1361129467683753853853498429727072845824 dimensionless (~0.238448))  [assumptions=9, ontology=0]
   - std.cosmology.expansion::ladder  COMPARED(chi2=[328250793833/18446744073709551616, 164125396917/9223372036854775808] (~[1.7795e-8, 1.7795e-8]))  [assumptions=13, ontology=0]
-  - std.cosmology.expansion::sn_shape COMPARED(chi2=[4772555724009965/140737488355328, 1193138931002511/35184372088832] (~[33.911048, 33.911048]))  [assumptions=8, ontology=0]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[596569465501225/17592186044416, 4772555724009879/140737488355328] (~[33.911048, 33.911048]))  [assumptions=8, ontology=0]

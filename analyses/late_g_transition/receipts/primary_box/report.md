@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-ac8384285826de95548112c13497460965935c72d18b33bdd15d411ad001d416`
+- Attempt: `attempt-9bdecb796fc786d059cd65449534eb9d486c1f2fa1ce1ad745c422d21cf370ff`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `72e4d9d6d169dc437bdf51437e3f6a441b09e9fa43a48b24ab8237cd0681e3d5`
-- Inputs SHA-256: `5513b085b5e9703657c7c7b4a93baf7c0183f9d84625ebdbd063a2381f6c5ca2`
-- Body SHA-256: `140078c0e74feba87340e6510bde0216917d9548998b53902a7510ec0840930a`
+- IR SHA-256: `3571080855d03f7a17a347646b94a8d82c7c666750d7c3eac40b3c13df6d34d2`
+- Inputs SHA-256: `cefbe9bec47978098871c10e4260fa56bebf8bc53d9ef0407c1df92ddbfe7970`
+- Body SHA-256: `a6081d37d1480e119b79a98696645c847f15ff46784cc3900d50f561ae25452b`
 
 ## Audit Summary
 
@@ -63,4 +63,4 @@ Open premises: `numeric.gl8_quadrature`, `regime.cand.chandrasekhar_luminosity`,
   - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=5, ontology=2]
   - std.cosmology.expansion::helium  BLOCKED(IncompatibleConditioning): `aver_2021_yp` is conditioned on `nebular_helium_fit` requiring `calibration.primordial_helium_fit`, which the model does not grant  [assumptions=4, ontology=1]
   - std.cosmology.expansion::ladder  BLOCKED(IncompatibleConditioning): `pantheon_plus_calibrator_mb` is conditioned on `pantheon_cepheid_calibration` requiring `calibration.pantheon_cepheid_distances`, which the model does not grant  [assumptions=9, ontology=1]
-  - std.cosmology.expansion::sn_shape COMPARED(chi2=[8363886628848257/281474976710656, 4181943314424201/140737488355328] (~[29.714494, 29.714494]))  [assumptions=9, ontology=1]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[8363886628848263/281474976710656, 1045485828606051/35184372088832] (~[29.714494, 29.714494]))  [assumptions=9, ontology=1]

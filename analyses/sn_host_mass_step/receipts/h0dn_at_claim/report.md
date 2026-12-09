@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-75bbd83a9b138313f8dbd44841303ec6d13ca14cba60430ae00d3f7b8a775b50`
+- Attempt: `attempt-0eeb0fddf0206d3b882e62f4da3b58e1fc296d6c949d8c68386abce8b4f9263b`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `b6a78ae676635765cc627c7716ba9c5e772776e72d6bf65ec218aaa88eeed1cd`
-- Inputs SHA-256: `b6431d1efbd1e64d2508cd8376f08d3d2b1444a83213d0237fce104cb66d2e7c`
-- Body SHA-256: `afdce10eac58a56df58e0807ced8666df94b241a5165f638a0f2c56a3eb7d00e`
+- IR SHA-256: `102f06526463c838d76feda73c2a0b3dee9a6a398b371eb1d6f7748155a05480`
+- Inputs SHA-256: `b6152e006b206e1c16ef1923432c30ba0a461789d55368d65a788a0561e1ccf6`
+- Body SHA-256: `dbe914662a967b0dceb14b5dd7cc469b903c113ce2cc2350c6cf8a8d9aa64f24`
 
 ## Audit Summary
 
@@ -51,7 +51,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 269272328334229549231706010797326538933/10633823966279326983230456482242756608  [assumptions=14, ontology=1]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 67318082083559399206682696255985211995/2658455991569831745807614120560689152  [assumptions=14, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -113,7 +113,7 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - std.cosmology.expansion.h0dn::early_cmb::box.little_h
 
-  - std.cosmology.expansion.h0dn::global_joint CONFLICT(CertifiedEnclosure): core [desi_dr2_bao]: the declared budgets have no common witness (joint chi2 >= 269272328334229549231706010797326538933/10633823966279326983230456482242756608)  [assumptions=34, ontology=2]
+  - std.cosmology.expansion.h0dn::global_joint CONFLICT(CertifiedEnclosure): core [desi_dr2_bao]: the declared budgets have no common witness (joint chi2 >= 67318082083559399206682696255985211995/2658455991569831745807614120560689152)  [assumptions=34, ontology=2]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 

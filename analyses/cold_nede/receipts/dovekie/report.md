@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-ef67ff994930561b1a9c76524da9ee352c55e6403fb5a0a099e6f74013c50496`
+- Attempt: `attempt-b22e37baf78fb49aa2ed47b47d0745620f47a3958bf5650d21954c73643d8e37`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `9e9cd5f401ae069355d1c89359d2e5b8727bdd3f36f58793c5f5ef2c14ad65c9`
-- Inputs SHA-256: `db278a24920ea621102fbf88535a81360ed824fe2aa82c6200f3c3a54f32cba3`
-- Body SHA-256: `1dfa7f08d72ef34a81c82d6c0931a4b8e7b51a13edbf1c4780f8caf67bdc4c15`
+- IR SHA-256: `c9369c488e04ce1a6e0149eaafe7220fa3afcbe9bc1dbabb049b45bac4004167`
+- Inputs SHA-256: `8ad49837da8b6349feaa062f60e8fff37c0778b7ffa435f1f5348ce95e6095fa`
+- Body SHA-256: `c0ad02915286c46388a4b5d67c232aef699d74a5a6d25af231637c42d4604785`
 
 ## Audit Summary
 
@@ -52,5 +52,5 @@ Open premises: `numeric.gl8_quadrature`, `regime.cand.nede_acoustics`, `regime.c
 ## Findings
 
   - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=12, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[6563353599718271/281474976710656, 410209599982399/17592186044416] (~[23.317716, 23.317716]))  [assumptions=8, ontology=1]
+  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[6563353599718187/281474976710656, 3281676799859149/140737488355328] (~[23.317716, 23.317716]))  [assumptions=8, ontology=1]
   - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=11, ontology=1]

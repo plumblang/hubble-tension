@@ -1,10 +1,10 @@
 # Plumb Receipt: `research/bbn_rates/extra_radiation.plumb`
 
-- Attempt: `attempt-f4df8334328f8a72af7bdc4cabc3164b18a5cb873bdddcd772278d3304537575`
+- Attempt: `attempt-2f9d217ab41360777b2eb2f6d8584cb65776d596a2391d621a86dca0a94af818`
 - Target: `research/bbn_rates/extra_radiation.plumb`
-- IR SHA-256: `9c47a358f5c1238595a97e68433004f7c19f299b043029f716440d6c6e569294`
-- Inputs SHA-256: `9fe3b90409ae2df05caec8cae2c195b60e9f5975c2434bc9eff8eff3d9131435`
-- Body SHA-256: `ce8f4a91f868fcdd9dfd41c4c54f839289d6bd6779745f83459a7e5602c00878`
+- IR SHA-256: `d147cfbe699e3adfa746dc7efc52a03e4e928501d5d688bdff503758007fe02b`
+- Inputs SHA-256: `cfc11b6e709686fdafe0e191cb0324799bebc094d99e99e235272dfa3deedffd`
+- Body SHA-256: `140a518bf4ea0da7cd56dc15eb585dd67088b3768e62c93ec0b78924fec27a9e`
 
 ## Open Goals
 

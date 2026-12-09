@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-81dbc1442400e7031fb84a2d7a9e084018b64eee180af3ca79b844ff0557a9e1`
+- Attempt: `attempt-54977d51f0a3ed39d04d664bb7c2d12726eed2fce8cb53cd0af73ffddd9bad85`
 - Target: `analyses/local_void_kbc/candidate.plumb`
-- IR SHA-256: `c432cb4eccede42ffe3cce3036c71ffac9e983916cab20404616a3cec7032655`
-- Inputs SHA-256: `fecca3fb2c564399bedb0d32cee8e0eea2ce30c7e5e4c89fbe53d9b06c9a0143`
-- Body SHA-256: `c9cf468270177a1d938817f5a065c0f36200fd4752281b89401331dbe63526b4`
+- IR SHA-256: `26d397f0e2660faa7da798d7e1420614cbb11c11d97433aaef2b33adce8b2191`
+- Inputs SHA-256: `5dd394f56c2f448eb249ebad00c9d79556dc8c5c3005d754c73f07f05738bdaf`
+- Body SHA-256: `0bfbb91306e139da3b1eb490c3721c4b321e683c3e40f3752c2607fb8eb5ff15`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=3, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=1, price=9
+- Complexity: free_parameters=3, numeric_literals=5, dropped_assumptions=0, candidate_assumptions=1, price=8
 - Unused Parameters: external, radius, strength
 - Unsatisfied Conditioning: calibration.n4258_only
 - Fixed Parameters: `external = 0.055`, `radius = 228.2 Mpc`, `strength = 0.0000376`

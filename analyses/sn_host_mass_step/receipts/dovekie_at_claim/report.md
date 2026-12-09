@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-88fbccbc649b7674408562c7b0351dc88bde2da77cf6bb0c92fe4cbea0deff3d`
+- Attempt: `attempt-daab1342eb2286df6f66aec2ba8807eb06cf96c971722d6ece9fb18d780fddb9`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `271c96b7307debe64c6a9acf181a1776882293413ea6bbd0dbbe85cb768f5afd`
-- Inputs SHA-256: `8d1cc67fffeca2a50d1da622b2598c85157d502adae156d241cb32cd2c0486fb`
-- Body SHA-256: `dee6e158d68fdd9376daac58e8228e0b62fdedcaf6bfc958e2cab1ad4babf7af`
+- IR SHA-256: `c8a61e5b2e620abc8ffbac0d29e66195bf773e0dc1c2bc732dad148d1e435554`
+- Inputs SHA-256: `82e433c343c15ea35466ba52f5fe50cba1492212357200d6a12b98a84e43fc41`
+- Body SHA-256: `ab5031a13eb65a15b1bda0ffef933662f7e494a77006b5fbdd8d659f6fc3f23c`
 
 ## Audit Summary
 
 - Status: `contradicted`
 - Next Action: `retire`
-- Complexity: free_parameters=1, numeric_literals=3, dropped_assumptions=4, candidate_assumptions=8, price=8
+- Complexity: free_parameters=1, numeric_literals=2, dropped_assumptions=4, candidate_assumptions=8, price=7
 - Also: `incomplete`
 - Unsatisfied Conditioning: calibration.shoes_2022_baseline
 - Fixed Parameters: `little_h = 0.73264`
@@ -52,7 +52,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 269272328334229549231706010797326538933/10633823966279326983230456482242756608  [assumptions=14, ontology=1]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 67318082083559399206682696255985211995/2658455991569831745807614120560689152  [assumptions=14, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 

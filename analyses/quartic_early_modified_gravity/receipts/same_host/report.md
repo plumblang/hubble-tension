@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-80f6762d50481344ac577a10d4f5c3f77428fe5625c8bbba5c9480a5964626f8`
+- Attempt: `attempt-e977862bfdfc38574520d551b734db29f76f2fe70c20f0f7384cbde8458da469`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `8b9b47ac067ceb89ca39dfe547d019b2c48d214a9b4a00eff709597c627ac579`
-- Inputs SHA-256: `28aa118d669d0fde6c1b6d8cad31d33c9c66bb08526f2113b9338123283b5e48`
-- Body SHA-256: `5205cfb9dcb089aa09d35def88ef7b2a30ce8c78d2e9dbc26176b804f88c0142`
+- IR SHA-256: `13e77be874f1f95e3380a07bc48e4159b289b6b5f4ff0f838904cdc877dc1861`
+- Inputs SHA-256: `abb99b2ebeb9c3b7f05b5ddd5f36f665fce2bab7829f566190c016d0527dad79`
+- Body SHA-256: `9913db7abb65d0edd624d94f7b0dd2f0d03fb89a89f1dede9ed23f361441da07`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=7, numeric_literals=13, dropped_assumptions=0, candidate_assumptions=2, price=20
+- Complexity: free_parameters=7, numeric_literals=12, dropped_assumptions=0, candidate_assumptions=2, price=19
 - Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: b, cdm, initial_coupling, initial_field, little_h, log_potential_scale, neutrino_mass
