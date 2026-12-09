@@ -1,12 +1,29 @@
 # /// script
 # dependencies = ["python-flint==0.9.0"]
 # ///
-# The historical CPL ellipse cover still uses Arb. Native domain, flat, and fixed-point checks live in research/surrogate_errors/.
+# Plumb certifies the historical CPL late-distance, age and early-distance
+# rules natively (examples/cosmology/cpl_gl8_*.plumb in the Plumb source).
+# The Arb checks below cross-check native modules in research/surrogate_errors/.
 """Uniform and fixed-cosmology bounds for the flagship's rounded GL8 rules."""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
 
 from certify_theta import GAMMA, H100, MASS, MASS_TODAY, ONE, epoch, sound
 from flint import acb, arb_series, ctx
 from flint import arb as A
+
+ROOT = Path(__file__).resolve().parents[1]
+# Plumb module, claim, quantity and limit of each native historical CPL certificate.
+NATIVE = [
+    ("cpl_gl8_bernstein", "rounded_cpl_gl8_error_per_redshift", "CPL |delta chi| / z", ".00042"),
+    ("cpl_gl8_age", "historical_cpl_gl8_age_error", "CPL age [Gyr]", ".42"),
+    ("cpl_gl8_early_distance", "historical_cpl_gl8_early_distance_error", "CPL early distance [Mpc]", "34"),
+]
 
 NODES = list(map(A, (".019855071751", ".101666761293", ".237233795042", ".408282678752")))
 WEIGHTS = list(map(A, (".050614268145", ".111190517227", ".156853322939", ".181341891689")))
@@ -14,8 +31,6 @@ RULE = list(zip(NODES, WEIGHTS)) + [(1 - t, w) for t, w in zip(NODES, WEIGHTS)]
 GYR = A("31557600000000000")
 HUBBLE_MPC = A("2997.92458")
 MATTER = A(".13").union(A(".15"))
-LIGHT = A(".000035").union(A(".000038"))
-VACUUM = A(".2").union(A(".51"))
 
 
 def require(condition, message):
@@ -36,95 +51,56 @@ def check_domain():
     require(1 / (H100 * A(".6") * GYR) < 17, "age conversion bound")
 
 
-def projected_lower(base, amplitude, exponent, phase):
-    # Lower bound the projection of base + amplitude * exp(exponent).
-    projection = (base * acb(0, -phase).exp()).real.lower()
-    cosine = (exponent.imag - phase).cos().lower()
-    if cosine < 0:
-        return projection + cosine * amplitude.upper() * exponent.real.upper().exp()
-    return projection + cosine * amplitude.lower() * exponent.real.lower().exp()
-
-
-def certify_ellipse(kind, left, right, rho, bound):
+def certify_flat_ellipse(left, right, rho, bound):
     mid = (right + left) / 2
     major = (right - left) * (rho + 1 / rho) / 4
     minor = (right - left) * (rho - 1 / rho) / 4
     require(mid > major, "ellipse crosses logarithm cut")
-    rotations = [A(0), A.pi() / 4, -A.pi() / 4, A.pi() / 2, -A.pi() / 2]
-    if kind == "flat":
-        axes = (0, 2, 4)
-    elif kind == "cpl":
-        axes = (0, 2, 6, 8, 0, 2, 4)
-    else:
-        axes = (0, 2, 6, 8)
 
     def visit(box, depth):
-        x, y, om, p, q = (a.union(b) for a, b in zip(box[::2], box[1::2]))
+        x, y, om = (a.union(b) for a, b in zip(box[::2], box[1::2]))
         if x.abs_lower() ** 2 + y.abs_lower() ** 2 > 1:
             return
-        if kind in ("age", "early") and (p + 2 * q > 9 or p + 2 * q < 3):
-            return  # p + 2q = -6w0
         u = acb(mid + major * x, minor * y)
-        if kind == "flat":
-            valid = (1 + om * (u**3 - 1)).abs_lower() * bound**2 > 1
-        elif kind == "cpl":
-            log = u.log()
-            dark = (3 * p * log + 3 * q * (log - 1 + 1 / u)).exp()
-            valid = u.abs_lower() ** 3 * (om + (1 - om) * dark).abs_lower() * bound**2 > 1
-        else:
-            exponent = p * u.log() + q * (u**2 - 1)
-            if kind == "age":
-                base, amplitude = acb(om), 1 - om
-            else:
-                massive = (ONE**2 + (MASS * u**2) ** 2).sqrt(analytic=True)
-                base, amplitude = MATTER + (LIGHT + massive) / u**2, VACUUM
-            valid = any(
-                projected_lower(base, amplitude, exponent, angle) * bound**2 > 4
-                for angle in rotations
-            )
-        if valid:
+        if (1 + om * (u**3 - 1)).abs_lower() * bound**2 > 1:
             return
-        require(depth < 34, f"unable to certify {kind} ellipse at {u}")
-        i = axes[depth % len(axes)]
+        require(depth < 34, f"unable to certify flat ellipse at {u}")
+        i = 2 * (depth % 3)
         a, b = box[i : i + 2]
         middle = (a + b) / 2
         for pair in [(a, middle), (middle, b)]:
             visit(box[:i] + pair + box[i + 2 :], depth + 1)
 
-    parameters = ("-1.5", "-.5", -2, 1) if kind in ("flat", "cpl") else (-3, 21, -6, 3)
-    visit(tuple(map(A, (-1, 1, 0, 1, ".2", ".42", *parameters))), 0)
+    visit(tuple(map(A, (-1, 1, 0, 1, ".2", ".42"))), 0)
 
 
 def moment(k):
     return A(0) if k % 2 else A(1) / (1 - k * k)
 
 
-def rounded_error(rho, bound, cutoff=None):
+def rounded_error(rho, bound):
     # Chebyshev moments of the rounded rule, including its low-degree defects.
-    a = A(0) if cutoff is None else cutoff
-    mid, half = (1 + a) / 2, (1 - a) / 2
     total = A(0)
     for k in range(96):
-        integral = moment(k)
-        if cutoff is not None:
-            integral = (1 - a) * (
-                (mid**2 + half**2 / 2) * moment(k)
-                + mid * half * (moment(k - 1) + moment(k + 1))
-                + half**2 / 4 * (moment(k - 2) + moment(k + 2))
-            )
-        quadrature = sum(
-            w * (1 if cutoff is None else t * t) * ((t - mid) / half).chebyshev_t(k)
-            for t, w in RULE
-            if t > a
-        )
-        total += abs(integral - quadrature) / rho**k
+        quadrature = sum(w * (2 * t - 1).chebyshev_t(k) for t, w in RULE)
+        total += abs(moment(k) - quadrature) / rho**k
     # Both positive measures have mass at most one; |T_k| <= 1 on their support.
-    error = 2 * bound * (total + 2 * rho**-96 / (1 - 1 / rho))
-    if cutoff is not None:
-        # On [0,a], 0 <= f(x) <= 2x²/sqrt(.2), for integral and omitted nodes.
-        missing = sum(w * t * t for t, w in RULE if t < a)
-        error += 2 / A(".2").sqrt() * (a**3 / 3).max(missing)
-    return error
+    return 2 * bound * (total + 2 * rho**-96 / (1 - 1 / rho))
+
+
+def native_cpl(binary, plumb_repo):
+    for module, claim, name, limit in NATIVE:
+        result = subprocess.run(
+            [binary, "check", "--locked", "--json", f"examples/cosmology/{module}.plumb"],
+            cwd=plumb_repo, capture_output=True, text=True, check=False,
+        )
+        require(result.returncode == 0, f"{module}: plumb check failed\n{result.stderr}")
+        report = json.loads(result.stdout)
+        expectations = report["expectations"]
+        require(expectations and all(expectations.values()), f"{module}: failed expectations")
+        outcome = report["findings"][claim]["disposition"]["outcome"]["outcome"]
+        require(expectations.get(claim) and outcome == "conditional_result", f"{module}: {claim} not certified")
+        print(name, "<", limit, f"(Plumb {module}::{claim})")
 
 
 def flat_age_error():
@@ -201,27 +177,23 @@ def point_cpl(values):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plumb", default=os.environ.get("PLUMB_BIN", "plumb"))
+    parser.add_argument("--plumb-repo", type=Path, default=ROOT.with_name("plumb"),
+                        help="Plumb source checkout providing examples/cosmology")
+    args = parser.parse_args()
+    binary = shutil.which(args.plumb)
+    if binary is None:
+        parser.error(f"Plumb executable not found: {args.plumb}")
+    native_cpl(str(Path(binary).resolve()), args.plumb_repo.resolve())
+
     check_domain()
-    specs = [
-        ("flat", "1", "3.33", "3", "5"),
-        ("cpl", "1", "3.33", "1.9", "6"),
-        ("age", ".06", "1", "1.5", "7"),
-        ("early", ".029", ".2", "1.95", "12"),
-        ("early", ".2", "1", "1.6", "12"),
-    ]
-    errors = []
-    for kind, *values in specs:
-        left, right, rho, bound = map(A, values)
-        certify_ellipse(kind, left, right, rho, bound)
-        error = rounded_error(rho, bound, left if kind == "age" else None)
-        errors.append(error * (right - left) if kind == "early" else error)
+    left, right, rho, bound = map(A, ("1", "3.33", "3", "5"))
+    certify_flat_ellipse(left, right, rho, bound)
     limits = [
-        ("flat |delta chi| / z", errors[0], "2e-7"),
-        ("CPL |delta chi| / z", errors[1], ".00042"),
+        ("flat |delta chi| / z", rounded_error(rho, bound), "2e-7"),
         ("flat age [Gyr]", flat_age_error(), ".000043"),
-        ("CPL age [Gyr]", 17 * errors[2], ".42"),
-        ("CPL early distance [Mpc]", HUBBLE_MPC * (errors[3] + errors[4]), "34"),
-        ("CPL early angle", cpl_angle_error(errors[3] + errors[4]), ".00014"),
+        ("CPL early angle", cpl_angle_error(A(34) / HUBBLE_MPC), ".00014"),
     ]
     for name, error, limit in limits:
         require(error < A(limit), f"{name}: {error} exceeds {limit}")
