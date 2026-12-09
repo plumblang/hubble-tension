@@ -237,23 +237,37 @@ class ServeWorker:
             raise self.failure(f"response does not answer request {self.next_id}: {line.strip()}")
         if "error" in response:
             error = response["error"]
-            raise self.failure(f"{error.get('code')}: {error.get('message')}")
-        if not isinstance(response.get("exit_code"), int):
+            if isinstance(error, dict):
+                raise self.failure(f"{error.get('code')}: {error.get('message')}")
+            raise self.failure(f"malformed error: {line.strip()}")
+        exit_code = response.get("exit_code")
+        if isinstance(exit_code, bool) or not isinstance(exit_code, int):
             raise self.failure(f"response has no exit code: {line.strip()}")
         return response
 
-    def close(self):
-        # End of input stops the worker; a kill also ends any read still waiting on it.
+    def stop_input(self):
         try:
             self.process.stdin.close()
         except (OSError, ValueError):
             pass
+
+    def close(self, *, force=False):
+        # End of input stops an idle worker; force-killing unblocks any active read on abort.
+        self.stop_input()
+        if force:
+            try:
+                self.process.kill()
+            except OSError:
+                pass
         try:
-            self.process.wait(timeout=30)
+            self.process.wait(timeout=5 if force else 30)
         except subprocess.TimeoutExpired:
             self.process.kill()
             self.process.wait()
-        self.process.stdout.close()
+        try:
+            self.process.stdout.close()
+        except (OSError, ValueError):
+            pass
 
 
 class ServePool:
@@ -279,13 +293,15 @@ class ServePool:
     def __enter__(self):
         return self
 
-    def __exit__(self, *_):
-        self.close()
+    def __exit__(self, exc_type, *_):
+        self.close(force=exc_type is not None)
 
-    def close(self):
+    def close(self, *, force=False):
         self.closed = True
         for worker in self.workers:
-            worker.close()
+            worker.stop_input()
+        for worker in self.workers:
+            worker.close(force=force)
 
     def acquire(self):
         while not self.closed:
@@ -297,11 +313,14 @@ class ServePool:
 
     def __call__(self, params, out, label):
         worker = self.acquire()
+        if self.closed:
+            raise ValueError("plumb serve workers were closed")
         try:
-            if self.closed:
-                raise ValueError("plumb serve workers were closed")
             response = worker.request("audit", {**params, "out": str(out)})
-        finally:
+        except BaseException:
+            worker.close(force=True)
+            raise
+        if not self.closed:
             self.idle.put(worker)
         with self.lock:
             self.modules.update(response.get("modules", {}))

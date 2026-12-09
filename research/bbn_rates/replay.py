@@ -26,8 +26,9 @@ def main():
         source = (HERE / "primat_interpolation.plumb").relative_to(ROOT)
         out = Path(workspace) / "primat_interpolation"
         subprocess.run([binary, "check", source, "--out", out], cwd=ROOT, check=True)
-        expectations = read_json(out / "receipt.json")["body"]["expectations"]
-        if not expectations or not all(expectations.values()):
+        receipt = read_json(out / "receipt.json")
+        expectations = receipt["body"]["expectations"]
+        if expectations.keys() != receipt["body"]["findings"].keys() or not all(expectations.values()):
             raise ValueError("PRIMAT spline expectation failed")
         for idea in ("early_dark_energy", "varying_electron_mass", "extra_radiation"):
             source = (HERE / f"{idea}.plumb").relative_to(ROOT)
