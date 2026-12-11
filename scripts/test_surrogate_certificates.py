@@ -1,7 +1,6 @@
 """Check the surrogate certificates with --plumb or PLUMB_BIN."""
 
 import argparse
-import csv
 import json
 import os
 import shutil
@@ -38,6 +37,14 @@ class SurrogateCertificatesTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, failed or report.get("diagnostics") or result.stderr)
                 self.assertTrue(report["expectations"])
                 self.assertFalse(failed)
+                if module.name == "hoyt_range.plumb":
+                    findings = report["findings"]
+                    shift = "hoyt_with_angle_bound.shared.flat_theta_star_t1_error"
+                    for name in ("edge_shifted", "three_way"):
+                        self.assertEqual(findings[name]["active_biases"].count(shift), 1)
+                    self.assertNotIn(shift, findings["edge_unshifted"]["active_biases"])
+                    self.assertIn("witness.systematic.flat_theta_star_t1_error",
+                                  findings["edge_shifted"]["measures"])
 
     def test_contrast_uses_published_rows(self):
         std = ROOT.with_name("plumb") / "std/data"
@@ -61,19 +68,16 @@ class SurrogateCertificatesTest(unittest.TestCase):
         contrast = read_json(CERTIFICATES / "data/pantheon_contrast.table.json")
         axes = read_json(std / "pantheon_disjoint_axes.json")["items"]
         means = read_json(std / "pantheon_disjoint_means.json")["rows"]
-        with (std / "pantheon_disjoint_cov.csv").open() as stream:
-            for index, (row, axis, mean, covariance) in enumerate(
-                zip(contrast["rows"], axes, means, csv.reader(stream), strict=True), 1
-            ):
-                with self.subTest(row=index):
-                    self.assertEqual(row["label"], axis["id"])
-                    self.assertEqual(row["label"], mean["label"])
-                    self.assertEqual(row["values"]["index"], str(index))
-                    self.assertEqual(row["values"]["z"], axis["coordinate"].removeprefix("z="))
-                    self.assertEqual(row["values"]["magnitude"], mean["values"]["value"])
-                    self.assertEqual(
-                        [row["values"][f"c{i}"] for i in range(1, len(axes) + 1)], covariance
-                    )
+        for index, (row, axis, mean) in enumerate(zip(contrast["rows"], axes, means, strict=True)):
+            with self.subTest(row=index):
+                self.assertEqual(row["label"], axis["id"])
+                self.assertEqual(row["label"], mean["label"])
+                self.assertEqual(row["values"], {
+                    "index": str(index),
+                    "z": axis["coordinate"].removeprefix("z="),
+                    "magnitude": mean["values"]["value"],
+                    "hoyt_magnitude": mean["values"]["hoyt_value"],
+                })
 
 
 if __name__ == "__main__":

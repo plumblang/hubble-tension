@@ -1,0 +1,76 @@
+import analyses.sn_host_mass_step.candidate
+
+-- Allow the full flat T1 angle error as one bounded offset.
+-- The acoustic relation and all other coordinates retain their original definitions.
+theory hoyt_with_angle_bound extends sn_host_mass_step {
+  predict acoustic assuming regime.linearized_theta_star,
+      regime.early_cmb_compression,
+      ontology.standard_bbn_recombination,
+      regime.single_momentum_neutrino,
+      regime.hyrec_camb_epochs,
+      regime.radiation_matter_drag,
+      regime.blackbody_photon_gas,
+      calibration.codata_2022 {
+    early.theta_star = theta shared flat_theta_star_t1_error along 1
+    cosmo.omega_b = baryons
+    early.omega_bc = matter_bc
+  }
+}
+
+-- A near-boundary point distinguishes the affine comparison from the
+-- comparison allowing any offset inside the certified flat T1 envelope.
+compare edge_unshifted: planck_pr4_camspec_compressed ~ sn_host_mass_step
+  at little_h = 0.67013, b = 0.02223208, bc = 0.14207901
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare edge_shifted: planck_pr4_camspec_compressed ~ hoyt_with_angle_bound
+  at little_h = 0.67013, b = 0.02223208, bc = 0.14207901
+  accept chi2 <= 9
+  expect systematics_limited
+  by consistency_graph
+
+compare three_way: planck_pr4_camspec_compressed,
+    pantheon_plus_calibrator_mb,
+    pantheon_plus_hoyt_disjoint_sn ~ hoyt_with_angle_bound
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  accept pantheon_plus_calibrator_mb.chi2 <= 9
+  accept pantheon_plus_hoyt_disjoint_sn.chi2 <= 40
+  expect conflict certified_enclosure
+  by consistency_graph
+
+-- Leave out each observation. The unshifted pairs use zero angle error.
+-- With the corrected means the old ladder/shape point fails, but changing
+-- just the intercept at the same cosmology supplies a common witness.
+compare early_and_ladder: planck_pr4_camspec_compressed,
+    pantheon_plus_calibrator_mb ~ sn_host_mass_step
+  at little_h = 0.6724786, b = 0.02223208, bc = 0.14207901, M_B = -19.252917112 mag
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  accept pantheon_plus_calibrator_mb.chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare early_and_shape: planck_pr4_camspec_compressed,
+    pantheon_plus_hoyt_disjoint_sn ~ sn_host_mass_step
+  at little_h = 0.6724786, b = 0.02223208, bc = 0.14207901, M_B = -19.44253 mag
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  accept pantheon_plus_hoyt_disjoint_sn.chi2 <= 40
+  expect compared
+  by consistency_graph
+
+compare ladder_and_shape_at_nominal_witness: pantheon_plus_calibrator_mb,
+    pantheon_plus_hoyt_disjoint_sn ~ sn_host_mass_step
+  at little_h = 0.72, bc = 0.149, M_B = -19.30421 mag
+  accept pantheon_plus_calibrator_mb.chi2 <= 9
+  accept pantheon_plus_hoyt_disjoint_sn.chi2 <= 40
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare ladder_and_shape: pantheon_plus_calibrator_mb,
+    pantheon_plus_hoyt_disjoint_sn ~ sn_host_mass_step
+  at little_h = 0.72, bc = 0.149, M_B = -19.301 mag
+  accept pantheon_plus_calibrator_mb.chi2 <= 9
+  accept pantheon_plus_hoyt_disjoint_sn.chi2 <= 40
+  expect compared
+  by consistency_graph
