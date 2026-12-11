@@ -1,0 +1,32 @@
+-- ACT DR6 P-ACT-LB signed N_eff minimum, p-actlite-l-b_neff_camb.minimum.
+-- CAMB 1.6.5 set_cosmology with mnu=0.06 eV and the archived helium fraction.
+import std.cosmology.cmb.planck_pr4_lensing
+
+theory signed_lensing {
+  h in [0.6686827166, 0.6686827166]
+  wb in [0.02235638308, 0.02235638308]
+  wc in [0.1146573917, 0.1146573917]
+  neff in [2.833508707, 2.833508707]
+  g_nu in [1.0146666666666666, 1.0146666666666666]
+  wnu in [0.0006111246359988895, 0.0006111246359988895]
+  helium in [0.2429672136, 0.2429672136]
+  amp in [2.111899743e-9, 2.111899743e-9]
+  tilt in [0.9653112163, 0.9653112163]
+  tau in [0.06240901977, 0.06240901977]
+  assume calibration.planck_pr4_lensing_response, regime.planck_pr4_lensing_cmbmarged
+  pp(L in range(8, 2501)) from camb.lens_potential_pp(
+      h,
+      wb,
+      wc,
+      neff,
+      g_nu,
+      wnu,
+      helium,
+      amp,
+      tilt,
+      tau,
+      L,
+      3e-11
+  )
+  predict cmb.planck_pr4_lensing_bandpower(band) = planck_pr4_lensing_band_predict(pp, band)
+}

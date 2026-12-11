@@ -1,0 +1,46 @@
+# Plumb Receipt: `baseline/matched_lcdm_lensing.plumb`
+
+- Attempt: `attempt-36915987042903c5be32455e3ac28b31c0942709e8dd191e4d3a5387a0380ce8`
+- Target: `baseline/matched_lcdm_lensing.plumb`
+- IR SHA-256: `58e64d51c7e024b82207457b16c0bccb726e0477eb86fa6db7ad6e45e93124e8`
+- Inputs SHA-256: `f063657a8866ae933f2378188a5d304627a3b14f86cc13fde01965907edf5071`
+- Body SHA-256: `e7ea36d17b99134e12404910a327024082d6087471ebdd2a0881635cd060b3d4`
+
+## External backend point
+
+camb 1.6.5, T3 backend_evaluated, theory `matched_lcdm_lensing`.
+
+- `pp[8…2500]` (`camb.lens_potential_pp`, 2493 multipoles) with declared discrepancy 3/100000000000 and maximum print rounding 1/2000000000000 Dimensionless.
+
+`receipt.json` records each multipole's value and both error allowances.
+
+## Open Goals
+
+1 open: unproved_assumption=1
+
+| Kind | Block / Target | Missing / Kind | Suggested Next Step |
+| --- | --- | --- | --- |
+| `unproved_assumption` | `regime.planck_pr4_lensing_cmbmarged` | `RegimeApproximation` | — |
+
+## Coverage
+
+| Class | Count |
+| --- | ---: |
+| total_obligations | 1 |
+| `compared` | 1 |
+
+## Assumptions
+
+| Group | Count |
+| --- | ---: |
+| `discharged` | 0 |
+| `postulates` | 0 |
+| `empirical_floor` | 2 |
+| `open_premises` | 1 |
+| `tested_domain` | 2503 |
+
+Open premises: `regime.planck_pr4_lensing_cmbmarged`
+
+## Findings
+
+  - baseline.pr4_lensing::lensing    COMPARED(chi2=[38422771963831727011/4611686018427387904, 159274234946417041115/18446744073709551616] (~[8.331611, 8.634274]))  [assumptions=2506, ontology=0]

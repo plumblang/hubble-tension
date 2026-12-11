@@ -8,6 +8,7 @@
 import argparse
 import hashlib
 import importlib.util
+import inspect
 import os
 import re
 import subprocess
@@ -23,6 +24,7 @@ import camb
 import numpy as np
 import yaml
 import camb_points
+from cobaya.likelihoods.base_classes import CMBlikes
 from cobaya.likelihoods.planck_2018_highl_plik.TTTEEE_lite_native import TTTEEE_lite_native
 from cobaya.likelihoods.planck_2018_lowl.EE import EE
 from cobaya.likelihoods.planck_2018_lowl.TT import TT
@@ -33,6 +35,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ACT = "https://lambda.gsfc.nasa.gov/data/act/"
 ACT_CODE = "ACTCollaboration/DR6-ACT-lite/880eacb40d66722eb1c32d7b5621e91662b4d808/act_dr6_cmbonly/"
 PLANCK = "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/"
+PR4_REVISION = "e08f1dc256f0c442662a708eb22e2cb488408fee"
+PR4_ARCHIVE = "58ba0f1cda0b2d0b2dcaace225a0f8a34b109836ad44e38a53558498569fc6de"
+CMBLIKES = "5b837b3f40bc57ae45ad0cbf639a28013b8c2ddbf555b3372910888fe4877881"
 PLANCK_DATA = [
     (
         "plik_lite_2018_AL.zip",
@@ -262,20 +267,51 @@ def camb_params(point):
     return params
 
 
-def camb_spectra(point, z):
+def camb_spectra(point, z, boosts=None):
     params = camb_params(point)
+    if boosts is not None:
+        params.Accuracy.lSampleBoost, params.Accuracy.AccuracyBoost, params.Accuracy.lAccuracyBoost = boosts
     results = camb.get_results(params)
     tt, ee, _, te = results.get_lensed_scalar_cls(lmax=9000, CMB_unit="muK").T
     print("solver CAMB", camb.__version__, "binary_sha256", digest(Path(camb.baseconfig.camblib._name)))
     return (
-        {"tt": tt, "te": te, "ee": ee},
+        {"tt": tt, "te": te, "ee": ee, "pp": results.get_lens_potential_cls(lmax=2500)[:, 0]},
         results.get_derived_params()["rdrag"],
         results.comoving_radial_distance(z),
         299792.458 / results.hubble_parameter(z),
     )
 
 
-def check_camb_receipts(point, cl, rd, scores, z, bao_chi2, calibration, control):
+def pr4_likelihood(cache, work):
+    if digest(Path(inspect.getfile(CMBlikes))) != CMBLIKES:
+        raise ValueError("unexpected Cobaya CMBlikes implementation")
+    archive = release(cache, "https://codeload.github.com/",
+                      f"carronj/planck_PR4_lensing/tar.gz/{PR4_REVISION}", PR4_ARCHIVE)
+    with tarfile.open(archive) as tar:
+        tar.extractall(work, filter="data")
+    data = work / f"planck_PR4_lensing-{PR4_REVISION}/planckpr4lensing/data_pr4"
+    dataset, = data.glob("*_PS1_CMBmarged.dataset")
+    return CMBlikes({"dataset_file": str(dataset)})
+
+
+def scan_accuracy(point, control, z, cl, likelihoods, lensing, a_cal, p_cal):
+    case = camb_points.LENSING.control if control else camb_points.LENSING
+    receipt = read_json(case.receipt)
+    for boosts in ((2, 1, 1.2), (2, 1.5, 1.8), (2, 2, 2)):
+        other, _, _, _ = camb_spectra(point, z, boosts)
+        lens_score = -2 * lensing.log_likelihood({"pp": other["pp"]})
+        residuals = camb_points.compare_reference(case, receipt, other, lens_score)
+        peak, key = residuals["pp"]
+        shift = np.max(np.abs(other["pp"][8:] - cl["pp"][8:]))
+        scores = cmb_scores(likelihoods, other, a_cal, p_cal)
+        act = scores["ACT DR6 CMB-only TT TE EE"] + ((a_cal - 1) / 0.003)**2
+        plik = scores["Planck Plik-lite TT TE EE"] + ((a_cal - 1) / 0.0025)**2
+        print(case.theory, "boosts", boosts, f"max |ΔPP| {shift:.8g}",
+              f"after print rounding {key} {float(peak):.8g}",
+              f"χ² PR4 {lens_score:.8f} ACT {act:.8f} Plik {plik:.8f}", flush=True)
+
+
+def check_camb_receipts(point, cl, rd, scores, z, bao_chi2, calibration, control, lensing):
     params = camb_params(point)
     massive = Fraction(str(params.nu_mass_degeneracies[0]))
     expected = {
@@ -299,6 +335,7 @@ def check_camb_receipts(point, cl, rd, scores, z, bao_chi2, calibration, control
         (camb_points.RULER, rd, bao_chi2(dm, dh(z), rd)),
         (camb_points.ACT, cl, scores["ACT DR6 CMB-only TT TE EE"] + ((a - 1) / 0.003)**2),
         (camb_points.PLIK, cl, scores["Planck Plik-lite TT TE EE"] + ((a - 1) / 0.0025)**2),
+        (camb_points.LENSING, cl, -2 * lensing.log_likelihood({"pp": cl["pp"]})),
     ):
         case = candidate.control if control else candidate
         receipt = read_json(case.receipt)
@@ -375,7 +412,7 @@ def print_scores(name, rd, rd_ref, a_cal, p_cal, scores, reference):
     sys.stdout.flush()
 
 
-def run(cache, names, check_camb=False):
+def run(cache, names, check_camb=False, scan=False):
     cache.mkdir(parents=True, exist_ok=True)
     lcdm = lcdm_inputs(cache)
     for host, path, pin in FILES:
@@ -419,8 +456,12 @@ def run(cache, names, check_camb=False):
             scores = cmb_scores(likelihoods, cl, a_cal, p_cal)
             scores[bao_key] = bao_chi2(dm, dh, rd)
             if check_camb and name == "extra_radiation":
-                check_camb_receipts(point, cl, rd, scores, z, bao_chi2, point, False)
-                check_camb_receipts(lcdm, cl_ref, rd_ref, reference, z, bao_chi2, point, True)
+                lensing = pr4_likelihood(cache, work)
+                check_camb_receipts(point, cl, rd, scores, z, bao_chi2, point, False, lensing)
+                check_camb_receipts(lcdm, cl_ref, rd_ref, reference, z, bao_chi2, point, True, lensing)
+                if scan:
+                    scan_accuracy(point, False, z, cl, likelihoods, lensing, a_cal, p_cal)
+                    scan_accuracy(lcdm, True, z, cl_ref, likelihoods, lensing, a_cal, p_cal)
             if name == "early_dark_energy":
                 # Hold every distance and the DR2 reduction fixed; change only the ruler.
                 fluid_key = "DESI DR2 with 140.7353 Mpc fluid ruler"
@@ -435,9 +476,13 @@ if __name__ == "__main__":
     parser.add_argument("analysis", choices=("baseline", *cases, "all"))
     parser.add_argument("download_cache", type=Path)
     parser.add_argument("--check-camb-receipts", action="store_true",
-                        help="check the signed radiation pair against the six native CAMB receipts")
+                        help="check the signed radiation pair against the eight native CAMB receipts")
+    parser.add_argument("--scan-camb-accuracy", action="store_true",
+                        help="also check lensing at three higher resolution settings and report primary scores")
     args = parser.parse_args()
+    if args.scan_camb_accuracy:
+        args.check_camb_receipts = True
     if args.check_camb_receipts and args.analysis not in ("extra_radiation", "all"):
         parser.error("--check-camb-receipts needs extra_radiation or all")
     run(args.download_cache.resolve(), cases if args.analysis == "all" else (args.analysis,),
-        args.check_camb_receipts)
+        args.check_camb_receipts, args.scan_camb_accuracy)

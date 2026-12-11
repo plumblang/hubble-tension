@@ -21,7 +21,7 @@ class CambPointTest(unittest.TestCase):
                 self.assertLess(lo, hi)
                 if case == camb.RULER:
                     self.assertLess(hi, 0)
-                elif case == camb.ACT:
+                elif case in (camb.ACT, camb.LENSING):
                     self.assertLess(lo, 0)
                     self.assertGreater(hi, 0)
                 elif case == camb.PLIK:
@@ -90,6 +90,31 @@ class CambPointTest(unittest.TestCase):
         reference["tt"][2508] += 1
         with self.assertRaisesRegex(ValueError, r"outside allowance at tt\[2508\]"):
             camb.compare_reference(case, receipt, reference, 588.38908071)
+
+    def test_pr4_checks_dimensionless_pp_including_the_response_tail(self):
+        case = camb.LENSING
+        receipt = read_json(case.receipt)
+        q = receipt["body"]["backend_point"]["quantities"]
+        pp = {ell: float(Fraction(q[f"pp[{ell}]"]["value"])) for ell in range(8, 2501)}
+        camb.compare_reference(case, receipt, {"pp": pp}, 8.75936995)
+        pp[2500] += 4e-11
+        with self.assertRaisesRegex(ValueError, r"outside allowance at pp\[2500\]"):
+            camb.compare_reference(case, receipt, {"pp": pp}, 8.75936995)
+        q["pp[2500]"]["value"] = "-1/1000000000"
+        with self.assertRaisesRegex(ValueError, "invalid multipole"):
+            camb.check_point(receipt, case)
+
+    def test_pr4_requires_the_marginalized_standalone_likelihood(self):
+        case = camb.LENSING.control
+        receipt = read_json(case.receipt)
+        finding = camb.check_point(receipt, case)
+        finding["measures"]["supersession"] = "planck_pr4_camspec_compressed -> other"
+        with self.assertRaisesRegex(ValueError, "standalone"):
+            camb.check_point(receipt, case)
+        del finding["measures"]["supersession"]
+        del finding["assumptions"]["assumptions"]["regime.planck_pr4_lensing_cmbmarged"]
+        with self.assertRaisesRegex(ValueError, "standalone"):
+            camb.check_point(receipt, case)
 
 
 if __name__ == "__main__":

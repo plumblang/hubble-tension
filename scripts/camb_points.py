@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the ACT signed-radiation minimum on three separate Plumb scopes."""
+"""Replay the ACT signed-radiation minimum on four separate Plumb scopes."""
 import argparse
 import subprocess
 import tempfile
@@ -49,7 +49,9 @@ ACT = Point("signed_act", "std.cosmology.cmb.act_dr6_floor", "early",
 PLIK = Point("signed_plik", "std.cosmology.cmb.plik_lite_floor", "early",
              ("plik_lite_calibration_prior", "plik_lite_cmb_only"), "672.755",
              {"tt": (30, 2509, "2e-18"), "te": (30, 1997, "2e-19"), "ee": (30, 1997, "1e-19")})
-POINTS = (RULER, ACT, PLIK)
+LENSING = Point("signed_lensing", "baseline.pr4_lensing", "lensing",
+                ("planck_pr4_reconstructed_cmb_lensing",), "16.919", {"pp": (8, 2501, "3e-11")})
+POINTS = (RULER, ACT, PLIK, LENSING)
 
 
 def check_point(receipt, case):
@@ -73,15 +75,23 @@ def check_point(receipt, case):
         raise ValueError(f"{case.theory}: comparison did not reproduce")
     quantities = point["quantities"]
     if case.spectra:
-        if (not measures.get("supersession", "").startswith("planck_pr4_camspec_compressed -> ")
-                or len(quantities) != sum(end - first for first, end, _ in case.spectra.values())):
-            raise ValueError(f"{case.theory}: wrong spectral replacement or multipole count")
+        if case.scope == LENSING.scope:
+            required = {"calibration.planck_pr4_lensing_response", "regime.planck_pr4_lensing_cmbmarged",
+                        "stat.planck_pr4_lensing_cmbmarged"}
+            if "supersession" in measures or not required.issubset(finding["assumptions"]["assumptions"]):
+                raise ValueError(f"{case.theory}: expected standalone CMB-marginalized lensing")
+        elif not measures.get("supersession", "").startswith("planck_pr4_camspec_compressed -> "):
+            raise ValueError(f"{case.theory}: wrong spectral replacement")
+        if len(quantities) != sum(end - first for first, end, _ in case.spectra.values()):
+            raise ValueError(f"{case.theory}: wrong multipole count")
         for field, (first, end, error) in case.spectra.items():
             allowance = Fraction(error)
+            source = "camb.lens_potential_" if field == "pp" else "camb.lensed_"
             for ell in range(first, end):
                 key = f"{field}[{ell}]"
                 q = quantities.get(key)
-                if (not q or q["quantity"] != f"camb.lensed_{key}" or q["unit"] != "Dimensionless"
+                if (not q or q["quantity"] != source + key or q["unit"] != "Dimensionless"
+                        or (field != "te" and Fraction(q["value"]) < 0)
                         or Fraction(q["declared_error"]) != allowance or Fraction(q["print_error"]) <= 0):
                     raise ValueError(f"{case.theory}: invalid multipole or allowance for {key}")
     else:
@@ -103,8 +113,10 @@ def compare_reference(case, receipt, reference, score):
         field = key.split("[", 1)[0]
         if case.spectra:
             ell = int(key[len(field) + 1:-1])
-            # Python returns D_ell in microkelvin squared. Plumb uses dimensionless D_ell.
-            value = Fraction.from_float(float(reference[field][ell])) / 2725500**2
+            value = Fraction.from_float(float(reference[field][ell]))
+            # Only TT, TE and EE are in microkelvin squared. PP is already dimensionless.
+            if field != "pp":
+                value /= 2725500**2
         else:
             value = Fraction.from_float(float(reference))
         excess = max(0, abs(value - Fraction(row["value"])) - Fraction(row["print_error"]))

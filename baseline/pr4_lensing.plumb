@@ -1,0 +1,9 @@
+-- Carron et al. (2022), Eq. (2.15), CMB-marginalized NPIPE likelihood.
+-- Standalone 95% Gaussian point cut for all nine bands.
+import std.cosmology.cmb.planck_pr4_lensing
+
+scope baseline.pr4_lensing {
+  backend camb
+  allow calibration.planck_pr4_lensing_response, regime.planck_pr4_lensing_cmbmarged
+  check lensing: planck_pr4_reconstructed_cmb_lensing accept chi2 <= 16.919
+}

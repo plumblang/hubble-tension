@@ -61,15 +61,16 @@ For all three mechanisms, apply each source's own acoustic-angle convention, sol
 
 ## Signed radiation and matched ΛCDM in Plumb
 
-At the ACT signed minimum, $N_{eff}=2.833508707$ and $H_0=66.86827166$ km/s/Mpc. The [matched flat control](../baseline/matched_lcdm_ruler.plumb) uses $N_{eff}=3.044$ and $H_0=67.67354479$ km/s/Mpc. For each of the two published cosmologies, the three receipts use one set of physical inputs. The ACT and Plik-lite comparisons hold the calibrations at the signed point on both sides. Each pair passes `plumb compare`. The table gives outward-rounded score bounds and their conservative difference, signed point minus control.
+At the ACT signed minimum, $N_{eff}=2.833508707$ and $H_0=66.86827166$ km/s/Mpc. The [matched flat control](../baseline/matched_lcdm_ruler.plumb) uses $N_{eff}=3.044$ and $H_0=67.67354479$ km/s/Mpc. For each of the two published cosmologies, the four receipts use one set of physical inputs. The ACT and Plik-lite comparisons hold the calibrations at the signed point on both sides. Each pair passes `plumb compare`. The table gives outward-rounded score bounds and their conservative difference, signed point minus control.
 
 | Separate comparison | Signed χ² | Matched ΛCDM χ² | Δχ² | Fixed-point cut |
 |---|---:|---:|---:|---:|
 | Conditional DESI DR2 | [17.411, 17.593](boltzmann_points/receipts/signed_ruler/report.md) | [23.457, 23.682](boltzmann_points/receipts/matched_lcdm_ruler/report.md) | [−6.271, −5.864] | 25 |
 | ACT DR6 + calibration | [157.094, 158.204](boltzmann_points/receipts/signed_act/report.md) | [157.940, 159.059](boltzmann_points/receipts/matched_lcdm_act/report.md) | [−1.965, 0.264] | 164.216 |
 | Plik-lite + calibration | [588.332, 588.450](boltzmann_points/receipts/signed_plik/report.md) | [588.181, 588.298](boltzmann_points/receipts/matched_lcdm_plik/report.md) | [0.034, 0.268] | 672.755 |
+| PR4 lensing alone | [8.614, 8.906](boltzmann_points/receipts/signed_lensing/report.md) | [8.331, 8.635](boltzmann_points/receipts/matched_lcdm_lensing/report.md) | [−0.020, 0.575] | 16.919 |
 
-Both cosmologies clear each companion's existing cut. ACT leaves the ordering unresolved at this precision. Plik-lite scores the signed point slightly higher and conditional DESI scores it lower. ACT and Plik-lite use overlapping sky and share calibration information. They are alternatives here. Neither their sum nor the sign of a score difference gives a significance. The ACT point was fitted on overlapping data. Its low H₀ and the [local supernova conflict](09-surrogate-errors.md) remain consequential. The primary campaign and its open obligations are unchanged.
+Both cosmologies clear all four cuts separately. ACT and PR4 lensing leave the ordering unresolved at this precision. Plik-lite scores the signed point slightly higher and conditional DESI scores it lower. ACT and Plik-lite use overlapping sky and share calibration information. They are alternatives here. Neither their sum nor the sign of a score difference gives a significance. The ACT point was fitted on overlapping data. Its low H₀ and the [local supernova conflict](09-surrogate-errors.md) remain consequential. The primary campaign and its open obligations are unchanged.
 
 **Radiation convention.** CAMB 1.6.5 uses the archived helium fraction and one 0.06 eV massive species. The [Python interface](https://github.com/cmbant/CAMB/blob/53c1f1c0208f75223cf3da2b163187deb7310f42/camb/model.py#L693-L709) gives degeneracy 1.0146666666666666 and physical neutrino density 0.0006111246359988895 for the signed point, 0.000644866570625114 for the control. The executable receives that density, the degeneracy and the remaining massless radiation explicitly. The [ruler](../analyses/extra_radiation/signed_ruler.plumb) enters the fixed flat matter-plus-Λ distance formula once. At the Python drag radii, independent eight-node Gaussian quadrature with the released DESI mean and covariance gives 17.518855 and 23.518727. Full CAMB distances give 17.372240 and 23.305875. The difference comes from the late-distance approximation and is outside the ruler error model. Both comparisons assume transfer of the survey template.
 
@@ -81,6 +82,27 @@ Both cosmologies clear each companion's existing cut. ACT leaves the ordering un
 | Plik-lite | 2e−18 | 2e−19 | 1e−19 | ≤ 8.287e−19, 5.082e−20, 3.522e−20 |
 
 The reference adds the appropriate calibration term once per separate comparison, $((A-1)/0.003)^2$ for ACT or $((A-1)/0.0025)^2$ for Plik-lite. It gives 157.668020 and 158.516330 for ACT, 588.389081 and 588.240667 for Plik-lite. All four values lie inside the receipts. These are pointwise checks against a second interface to the same numerical solver. Both runs use RECFAST. They leave the original CosmoRec fit, shared model error, the continuous prior and the survey-template transfer unverified.
+
+### Standalone Planck PR4 lensing
+
+The [lensing scope](../baseline/pr4_lensing.plumb) uses the [nine NPIPE GMV bands](https://github.com/carronj/planck_PR4_lensing/tree/e08f1dc256f0c442662a708eb22e2cb488408fee/planckpr4lensing/data_pr4) and the covariance marginalized over primary CMB uncertainty. The fixed-point cut 16.919 is the 95th percentile of χ² with nine degrees of freedom, rounded to three decimals. The released estimator compares bands over $8 \le L \le 400$ and uses the linear response through $L=2500$. Both points supply dimensionless $[L(L+1)]^2 C_L^{\phi\phi}/(2\pi)$ directly. [Carron, Mirmelstein & Lewis (2022), Eq. (2.15)](https://arxiv.org/abs/2206.07773) describes the marginalization. Do not add this score to a primary CMB comparison. The fit itself uses overlapping lensing data.
+
+Cobaya `CMBlikes` reads the pinned release windows, fiducial correction and covariance independently of Plumb's reduction. It gives χ² = 8.759370 and 8.482065. Every one of the 4,986 Python CAMB values lies within the corresponding executable print interval at the reference settings. A separate absolute allowance of $3 \times 10^{-11}$ per multipole covers the resolution checks below. Each bound propagates through the lensing response before evaluating the covariance.
+
+### Sensitivity to CAMB resolution
+
+The three numbers are CAMB's `lSampleBoost`, `AccuracyBoost` and `lAccuracyBoost`. Each cell lists χ² for the signed point followed by its matched control. Only the numerical settings change. The primary scores include their respective calibration terms.
+
+| Boosts | PR4 lensing | ACT DR6 | Plik-lite |
+|---|---:|---:|---:|
+| 1, 1, 1.2 | 8.7594 / 8.4821 | 157.6680 / 158.5163 | 588.3891 / 588.2407 |
+| 2, 1, 1.2 | 8.7567 / 8.4809 | 157.6991 / 158.5372 | 588.4103 / 588.2404 |
+| 2, 1.5, 1.8 | 8.7477 / 8.4739 | 157.7273 / 158.4294 | 588.4534 / 587.8061 |
+| 2, 2, 2 | 8.7500 / 8.4756 | 157.8006 / 158.5697 | 588.3776 / 587.7357 |
+
+The largest lensing residual after print rounding was $2.954 \times 10^{-11}$ or less, at $L=8$ in the control. The script checks every lensing value and the released χ² against its receipt at all four settings. This finite scan cannot bound the exact Boltzmann solution or other cosmologies.
+
+All scores stay below their respective cuts. Plik-lite moves outside the fixed-settings intervals for both points. At the highest boosts the control reaches 587.7357, below the receipt's 588.181 lower bound. Keep the primary spectrum error allowances tied to the specified settings. The scan does not establish a converged score difference.
 
 ## Drag-ruler checks in Plumb
 
@@ -99,7 +121,7 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 uv run --python 3.12 \
 
 On macOS, set `CC` to an OpenMP-capable GNU C compiler such as `gcc-16` for CLASS_EDE. Cross-platform floating point differences affect the last digits. For example, the arm64 GCC 16.1 calculation gives Jhaveri ACT 161.4523 and Plik-lite 591.3554, with paired differences +2.0395 and −0.9941. The conditional DESI comparison gives 11.9290 and the fluid substitution gives 43.8674.
 
-For the six signed-radiation and matched-control receipts, build [CAMB 1.6.5](https://github.com/cmbant/CAMB/tree/53c1f1c0208f75223cf3da2b163187deb7310f42) with its pinned `forutils` submodule. The recorded executable used GNU Fortran 16.1.0 on macOS arm64 with the SDK below. Two clean builds in different directories yielded SHA-256 `51f25d8f8ffaf04d97d64cf80bc6614d912a9974dae4043cd3cb92186c1fea6f`. The first check verifies complete native receipts, including the solver, template, settings and paired comparability. The second fetches the pinned releases and independently checks the coordinates, calibration, all 47,326 spectral quantities, the two rulers and six scores.
+For the eight signed-radiation and matched-control receipts, build [CAMB 1.6.5](https://github.com/cmbant/CAMB/tree/53c1f1c0208f75223cf3da2b163187deb7310f42) with its pinned `forutils` submodule. The recorded executable used GNU Fortran 16.1.0 on macOS arm64 with the SDK below. Two clean builds in different directories yielded SHA-256 `51f25d8f8ffaf04d97d64cf80bc6614d912a9974dae4043cd3cb92186c1fea6f`. The first check verifies complete native receipts, including the solver, template, settings and paired comparability. The second fetches the pinned releases and independently checks the coordinates, calibration, all 47,326 primary CMB and 4,986 lensing values, the two rulers and eight scores.
 
 ```sh
 work=$(mktemp -d)
@@ -112,7 +134,7 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 uv run --python 3.12 \
   scripts/spectral_point.py extra_radiation .cache/spectra --check-camb-receipts
 ```
 
-The four large spectrum receipts are losslessly compressed. To verify one without a solver, run
+Use `--scan-camb-accuracy` in place of `--check-camb-receipts` to repeat the resolution checks as well. The six spectrum receipts are losslessly compressed. To verify one without a solver, run
 
 ```sh
 work=$(mktemp -d)
