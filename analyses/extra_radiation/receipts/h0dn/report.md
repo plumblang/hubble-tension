@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-0a1a189685eaa1494ff1dd2c0fd2365f106c69c81a1b838eb160d5b0048f49b2`
+- Attempt: `attempt-db2b32f58ac8ba3228d0a9fe8b9b538b9291e4ab7dfe624c734bbba5a637c555`
 - Target: `analyses/extra_radiation/candidate.plumb`
-- IR SHA-256: `cdebb888ef43aa1d4b71312904016420030c6717b08fc80d29ca425dfb36bc16`
-- Inputs SHA-256: `3c099f4110546d10ebbdd90b1e60e26ca6a3c1834161e4ea7c483b71ff1298d4`
-- Body SHA-256: `0b3e86991efb1031e375f546ebb370226b4c9c02693fe704a4524eef9ee90fad`
+- IR SHA-256: `ac63bf921e4eae89611d56f4fadd51d89bf7d85224efbd47f321bafa96fdc91e`
+- Inputs SHA-256: `3fe90750ee394216d799f072471612d77f37daaac2a636dda26f1495d3a7b415`
+- Body SHA-256: `de8e289ab0e72d744011b2d88dad192063833ae58d776f72687817d77f888dd6`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=4, numeric_literals=5, dropped_assumptions=10, candidate_assumptions=13, price=19
+- Complexity: free_parameters=4, numeric_literals=5, dropped_assumptions=11, candidate_assumptions=13, price=20
 - Also: `unaffected`
 - Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: regime.early_cmb_compression, regime.h0dn_flow_cosmography, regime.template_near_fiducial

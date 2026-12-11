@@ -29,6 +29,10 @@ In the flat ΛCDM baseline box, imposing both the early CMB and calibrator limit
 
 The primary calibrator is the only primary prediction that reads $x$. The other seven comparisons omit the enhancement from their search coordinates, including the retained diagram with its unchanged magnitude prediction. The [same-host companion](receipts/same_host/report.md) also reads $x$ through the Cepheid and TRGB responses and has its own passing witness. The controls check that changing $x$ changes the budget outcome for each of these two observations. Growth and H0DN still require their own physical transfers.
 
+Under the published host error model, the [GR control](../../baseline/receipts/same_host/report.md) gives χ² = 5.059710. The separate paired-host search finds $x = 7/320$ with χ² ≤ 7.851700. Both clear 18. The same-host verdict is `consistent`, so this comparison alone gives no need for a stellar correction. The primary witness and the covariance sensitivity exercise below use a different $x$.
+
+The [H0DN comparison](receipts/h0dn/report.md) remains `incomplete`. Its standard control uses the GLS reduction, the range projection and the flow cosmography. The candidate does not justify applying these three premises to a modified calibration. Counting them in the comparison brings the price to 13 against a limit of 12. This is a separate limitation from the measurement budget.
+
 The omission and parameter-read checks show that $x$ has no predictive surplus in the primary scope. After the witness passes the joint budgets, the classifier recomputes the baseline joint check to determine core membership. The [baseline joint receipt](../../baseline/receipts/primary_box/receipt.json) proves the three-observation core minimal and complete, and the separate omission witnesses check the same minimality outside the audit.
 
 Run from the study root with the controls included in its Plumb lockfile. The receipt check verifies the certified bounds and the parameter coordinates recorded by each comparison.

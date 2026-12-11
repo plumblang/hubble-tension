@@ -64,13 +64,38 @@ class ScreenedControlsTest(unittest.TestCase):
             check=True, cwd=ROOT, stdout=subprocess.DEVNULL,
         )
 
-    def test_correlation_sensitivity(self):
-        findings = self.check("host_covariance.plumb")
+    def paired_hosts(self):
         table = ROOT.with_name("plumb") / "std/data/cchp_r24_paired.table.json"
         if not table.is_file():
             self.skipTest("the independent calculation uses the sibling Plumb checkout")
         rows = [r["values"] for r in read_json(table)["rows"]]
         self.assertEqual(len(rows), 10)
+        return rows
+
+    def test_same_host_control_and_candidate_have_separate_passing_witnesses(self):
+        rows = self.paired_hosts()
+        for folder in (Path("baseline"), ANALYSIS):
+            with self.subTest(folder=folder):
+                body = read_json(ROOT / folder / "receipts/same_host/receipt.json")["body"]
+                self.assertEqual(body["audit_summary"]["status"], "consistent")
+                host = body["findings"]["std.cosmology.same_host::paired_hosts"]["measures"]
+                x = 0 if folder != ANALYSIS else float(Fraction(host["witness.x"]))
+                upper = float(Fraction(host["chi2.hi"]))
+                self.assertLessEqual(upper, 18)
+                self.assertAlmostEqual(upper, host_score(rows, 0, x), delta=1e-9)
+
+    def test_unjustified_h0dn_transfer_counts_against_the_companion_price(self):
+        body = read_json(ROOT / ANALYSIS / "receipts/h0dn/receipt.json")["body"]
+        summary = body["audit_summary"]
+        self.assertEqual(summary["status"], "incomplete")
+        self.assertEqual(summary["complexity"]["price"], 13)
+        self.assertEqual(summary["exceeded_limits"], ["limit price <= 12"])
+        missing, = (g["missing_premises"] for g in body["open_goals"] if g["kind"] == "broken_premise")
+        self.assertCountEqual(missing, ["regime.h0dn_flow_cosmography", "stat.h0dn_gls", "stat.h0dn_range_projection"])
+
+    def test_correlation_sensitivity(self):
+        findings = self.check("host_covariance.plumb")
+        rows = self.paired_hosts()
         submitted = float(read_json(ROOT / ANALYSIS / "witness.json")["x"])
         controls = {
             "published_independence": (0, submitted),

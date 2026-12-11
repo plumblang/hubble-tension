@@ -70,7 +70,7 @@ For each certified conflict, the last column compares its observations with the 
 | screened_fifth_force | growth | [incomplete](analyses/screened_fifth_force/receipts/growth/receipt.json) | unavailable | growth_desi, shear_s8 | — | — | — | — |
 | screened_fifth_force | dovekie | [incomplete](analyses/screened_fifth_force/receipts/dovekie/receipt.json) | [37.517, 37.518] | shoes_mb | — | — | — | — |
 | screened_fifth_force | h0dn | [incomplete](analyses/screened_fifth_force/receipts/h0dn/receipt.json) | ≤ 15.176 | h0dn_local | — | — | — | — |
-| screened_fifth_force | same_host | [unresolved](analyses/screened_fifth_force/receipts/same_host/receipt.json) | ≤ 7.852 | — | — | — | — | — |
+| screened_fifth_force | same_host | [consistent](analyses/screened_fifth_force/receipts/same_host/receipt.json) | ≤ 7.852 | — | — | — | — | — |
 | screened_fifth_force | duality | [consistent](analyses/screened_fifth_force/receipts/duality/receipt.json) | ≈ 3.738 | — | — | — | — | — |
 | varying_electron_mass | primary_box | [incomplete](analyses/varying_electron_mass/receipts/primary_box/receipt.json) | [51.814, 51.815] | bao, early | — | — | — | — |
 | varying_electron_mass | primary_witness | [contradicted](analyses/varying_electron_mass/receipts/primary_witness/receipt.json) | pantheon_plus_disjoint_sn ≥ 112.652 (given the other core budgets) | bao, early | — | global_joint | pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn | control tension, outside fit |

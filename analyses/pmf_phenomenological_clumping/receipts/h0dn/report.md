@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-eecd24e5354df1096d97f485879c23758c7d96ac726d674ac10a2961b0a34e6b`
+- Attempt: `attempt-4dbce4ab60800e034c94eade0dd70a42771829e119eab5dd48b71a3bae87ec79`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
-- IR SHA-256: `1ce4e3d72b5678dc317ab972b5bc1ffa8d74b5ab177e765da75d2d70730b3f30`
-- Inputs SHA-256: `ac0dcfe22832cfb5b49be11f7c64e9310917f54e3ae2a7b811025d4c74bc09c8`
-- Body SHA-256: `2654b1067f4d5fb7608cb3dfc7e754c7f13ba0b0c5c686af955d6e52f2fcd371`
+- IR SHA-256: `ab690e7d71632ffc699514f86f64050336eeb981956d11a5e1c64b93928aabef`
+- Inputs SHA-256: `acc7436a856b0ac323b2de5511dc611c99b5a52e9c5c1c2adf6a7b97caeafdbd`
+- Body SHA-256: `34707445bdad9e512d54d9d117091673a5945cfc14dd6175be696aced167e5ec`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=6, numeric_literals=11, dropped_assumptions=14, candidate_assumptions=11, price=31
+- Complexity: free_parameters=6, numeric_literals=11, dropped_assumptions=17, candidate_assumptions=11, price=34
 - Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: M_B, b, cdm, clumping, delay, little_h

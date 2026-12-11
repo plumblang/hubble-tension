@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-e2ed61f37ad17502992e03cfa4fff09bc5365441d9f6382d0d88a73a0f45a719`
+- Attempt: `attempt-1baeb8c9c974a75a337adee7e05fe7751d8f47ea161c95141bf190da3cc13fb3`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `f4eb6104711e04c2dc5efe1536b1abfd91904c0ab7bfbb2eaea3ee1905f61350`
-- Inputs SHA-256: `4ccda047784111af2c2ada17699112fd1b35f1ed8b98117a8165d2dc9c1cfbc9`
-- Body SHA-256: `7a4547da2e678d9cd9314a1fbb48fc6cec066e91a99d12811eb570e87b7d3813`
+- IR SHA-256: `a5a31264dd685744c609f8a5ae527cde248618173c0647ba5573a8f2193254e8`
+- Inputs SHA-256: `243e0cc10d1237d422396c5069db37d691caccf384a950462e0f7f0b0a7ab39c`
+- Body SHA-256: `c8adb509e5f88eab3b80ee86d58e342e6590a8973851852d71497449db59a6b7`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=3, candidate_assumptions=5, price=8
+- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=6, candidate_assumptions=5, price=11
 - Unsatisfied Conditioning: stat.h0dn_gls
 - Fixed Parameters: `fraction = 1`
 

@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-884e788c995738725f5d79036b94c7c6964bb85913d1edb14fb6781fb72a9253`
+- Attempt: `attempt-27a24d3231b64493326ab61a356f8223818653a2e82177dc37fd50a35be098ca`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `1ed7352d286be682aa43675238241f0142b4ab6d373fb8975482426660da443d`
-- Inputs SHA-256: `f8038b1acd5b1e555d8fe2f3dc1e01c2eaec0fbefd28cfd859b64028e109420a`
-- Body SHA-256: `a222febbfe89b049adfc0903512783e79a0d13eb54c89dfe905b50f9ffa3ba43`
+- IR SHA-256: `bfeb1593602e1088afd159920cfd4a8f514e8a5e60cd9e524cb5a59f5200584a`
+- Inputs SHA-256: `46e7390124e6a863294c3aab95eb7b7b44c8143c1b2a8b6c5ac5392c870b74db`
+- Body SHA-256: `1467c8fa880d5d72cde50b5130a8fddc23effe471746a42fc4d442248815adc3`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=5, price=5
+- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=2, candidate_assumptions=5, price=7
 - Unsatisfied Conditioning: calibration.n4258_only
 
 ## Open Goals

@@ -1,16 +1,16 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-052604679be57caa9f9c13abae1f0d8b3b62692309b5c59459a6a7571c70041d`
+- Attempt: `attempt-180fd467e79a420ff49b10bd9e162f22565a17a451bb7f859da4cce8e1f49f43`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
-- IR SHA-256: `3618606c98d7f84132517b4b8ccd0376a146bd34aec7fdc269caae7914568b23`
-- Inputs SHA-256: `a84db144b8973eebab3021250ccc027b9c824e862a2ea07b7dfb1879795c77e2`
-- Body SHA-256: `09b168213e0e55760ea11ace6e5777e1e8a1893d7ab3a2ea4d5f08e551fbc5b7`
+- IR SHA-256: `9e2af75858c70ae6a4534de6432974fdb2687e15d5f993ab7bcaddefc951ab1c`
+- Inputs SHA-256: `ee4dae4bed1f4ed24821c0b43eb9dcc55b38e0f1c336b8b9a9257d78e4cb26c1`
+- Body SHA-256: `7295b0af4a49cba0ed314aa0875782ca5d9ad66a67659733c4c6c5c20e689af4`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=7, numeric_literals=7, dropped_assumptions=11, candidate_assumptions=8, price=25
+- Complexity: free_parameters=7, numeric_literals=7, dropped_assumptions=12, candidate_assumptions=8, price=26
 - Also: `unaffected`
 - Limits Exceeded: limit price <= 12, limit free_parameters <= 4
 - Unused Parameters: b, boundary_redshift, central_contrast, delay, little_h, matter_h2

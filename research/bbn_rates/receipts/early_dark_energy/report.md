@@ -1,9 +1,9 @@
 # Plumb Receipt: `research/bbn_rates/early_dark_energy.plumb`
 
-- Attempt: `attempt-f186ae876474cd67d80c838bc35c040a977bc0df4a28c18d3b744929d08a277b`
+- Attempt: `attempt-9a3e8538a54f31d5786ae69e97ddd64de54486b7167c56ae215988fd358932d2`
 - Target: `research/bbn_rates/early_dark_energy.plumb`
 - IR SHA-256: `d995a4d7c30bea43202c2a8faf7387600de8c49581cc231381e552fd72cb852e`
-- Inputs SHA-256: `c530b49b6ec6dd39712be0d136145a156aeac11f848f722a7e17b7ac783891c8`
+- Inputs SHA-256: `795c1427a0f53d2e5cfdebdce7a19d6dc6a8d6a9109b3e80089c7b7876c8d29f`
 - Body SHA-256: `04b9b1cb7c7d1b39975a54b1fd18f3d65821fafca5e63405d7bb14d16899f176`
 
 ## Open Goals

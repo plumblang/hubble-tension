@@ -1,16 +1,18 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-b39f5a69b09e12cd386b6645f5f54fbfa8194fff3f66a285bed926f2ef63e791`
+- Attempt: `attempt-b52058f7dfe248314c1cc648d9ddf6aceffe1983c44b73c640792b89458a4f22`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
-- IR SHA-256: `87a537be23baf4629a3347cde2216802adf77140f67499afdc8da2f585f58c74`
-- Inputs SHA-256: `dab6017e8ed14d2719cf3e07941b27b8430163c50cbe6d565174b8ef7590aa6d`
-- Body SHA-256: `d887fb634e16f96be4899afd9b933f6c54b0d13bd1d8ff5cf13e37eb09bb7e38`
+- IR SHA-256: `f1d9395c83635530d936546b12d49ff083562769a521501806cd7f408bf30b83`
+- Inputs SHA-256: `c05fb3d427d40e424bd010f6ac245d275043bc0f542b39b5ac2e1109eeff47f5`
+- Body SHA-256: `f07a41fba2ed2c8c0d11d73c56979830711e06756752f72f26dc9b2f6a52979c`
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `escalate_tier`
-- Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=3, candidate_assumptions=7, price=10
+- Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=6, candidate_assumptions=7, price=13
+- Also: `unaffected`
+- Limits Exceeded: limit price <= 12
 - Unsatisfied Conditioning: stat.h0dn_gls
 
 ## Open Goals

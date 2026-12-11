@@ -1,15 +1,15 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-9e93fc2c8e423d51098293ffa3bba725b1a1eb9609d6ad033665db208341474e`
+- Attempt: `attempt-e798c95173c699a0dc0f54fb61c0058b965c6265058271beed98425ac45ebfa6`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
-- IR SHA-256: `2fa2fd2071c365f8aef1a2bf293352fd58f18b1f201bbcd06ed4abc62076d436`
-- Inputs SHA-256: `ecb1392d047781da29064b57586869b210201eec73129eeb392bd74ba2d411a1`
-- Body SHA-256: `898c9f239ad3a2858ceda61b11c40454e51cdc2c3c505e068e12ed5cc9aaf954`
+- IR SHA-256: `74460970fc70b769aa44652eacb4977238e66ff2b644493a2ede95f7290a6dc9`
+- Inputs SHA-256: `fc78be06e588b2c7216a820955ad9fa7c1394fadbeb789660d18d7f47ae9e576`
+- Body SHA-256: `f823fe687d91370321a71659ce60c8d883f6ea97d3babbb74d10f0f421fd268d`
 
 ## Audit Summary
 
-- Status: `unresolved`
-- Next Action: `escalate_tier`
+- Status: `consistent`
+- Next Action: `hold_for_promotion`
 - Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=0, candidate_assumptions=7, price=7
 
 ## Open Goals

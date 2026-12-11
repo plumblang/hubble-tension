@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-fb231751599a0d3ac77014abe556f8940b896b0f2e268841fe359d81bf33f777`
+- Attempt: `attempt-24569dd6e7f813664c1ece3976b722fe23fc7c0e9d68bee45aa860d255201fc4`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `e6592e6c80851fca0c118213cd002a02ca6b23f119d96b23d82a960aed68ff2e`
-- Inputs SHA-256: `451997156bd497ff227979dc68a9d6d3c2e5509c0f000579da221d34d3229315`
-- Body SHA-256: `76beb243d20e5df5ef0754a750e690f48b679f0c936eb379ac412f0ab6c05819`
+- IR SHA-256: `b3d17b7b39118ede1a28a2e2f5ea3a9cb6baaffaafec6b4f64d130ee39576b80`
+- Inputs SHA-256: `24be199435b142ea3f158e144f1343aabc0ac2f0e66f838d7f864545fdafa31e`
+- Body SHA-256: `cbc74d49e338b1727e2809938f27e964e3aad0979a27096ec848cc4279d69aa0`
 
 ## Audit Summary
 

@@ -2,7 +2,7 @@
 
 Each directory in `analyses/` represents one proposed mechanism. Its README identifies the source papers, equations, test point and limits. Its candidate predicts observables under stated assumptions. The [triage report](triage_report.md) links each verdict to the receipt. [Flat ΛCDM](baseline/README.md) is the reference control.
 
-The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **6b7962c9237f71269f1f6435df128218cf6e77ad**, with embedded standard-library lock SHA-256 **7f8099449c450ed2289d33747adb13994b73b8f9637fe74d29b65762e3e4a980**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt. The campaign runs 264 audits over the control and 20 analyses, 35 of which certify a conflict.
+The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **72f02867e2d3859f61a666dd96e12295473f67b4**, with embedded standard-library lock SHA-256 **2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt. The campaign runs 264 audits over the control and 20 analyses, 35 of which certify a conflict.
 
 ## Literature analyses
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-69398719c76e8395d4728aafd1e4fb226f63ed478d5a3bcadc5d14909c856c7f`
+- Attempt: `attempt-6a1d7f135028491b3b57ecb6175bdacee7f41d2cf3eb1ba9f41faa5f009c5f7a`
 - Target: `analyses/extra_radiation/candidate.plumb`
 - IR SHA-256: `acb67cea4234b606b61fb38c969349a43bbec9877fa0d4c09b6d97fc618c526b`
-- Inputs SHA-256: `34f112e9630dbf5c7d5c2a30f2b3ea54ec09ac1c37ecee141d09b7b12ee73e3f`
+- Inputs SHA-256: `f11ca3ddfd9afc411dee3508aa0de05bfdd30403a967f4216f19f94ead46291d`
 - Body SHA-256: `b5a7769306661480fbf6d03626f0c1c70155f411163b265b8b5239136ab521b2`
 
 ## Audit Summary
