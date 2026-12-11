@@ -424,6 +424,25 @@ def chi2(finding):
     return f"≈ {float(Fraction(value)):.3f}"
 
 
+def audit_chi2(findings, joint, status):
+    if status == "contradicted" and "conditional.chi2.lo" not in (joint or {}).get("measures", {}):
+        bounds = []
+        for key, finding in sorted(findings.items()):
+            outcome = finding["disposition"].get("outcome", {})
+            observed = finding.get("observed", [])
+            if (key.endswith("::global_joint") or len(observed) != 1
+                    or outcome.get("outcome") != "conflict" or outcome.get("kind") != "certified_enclosure"
+                    or outcome.get("method") != "statistical_comparison"):
+                continue
+            measures = finding.get("measures", {})
+            lower = measures.get("chi2_min.lo", measures.get("chi2.lo"))
+            if lower is not None:
+                bounds.append(f"{observed[0]['name']} ≥ {endpoint(lower, floor)}")
+        if bounds:
+            return ", ".join(bounds)
+    return chi2(joint) if joint else "unavailable"
+
+
 def summarize(receipt, stored, name, scope, model):
     body = receipt["body"]
     findings = body["findings"]
@@ -447,7 +466,7 @@ def summarize(receipt, stored, name, scope, model):
         "scope": scope,
         "status": summary["status"],
         "next_action": summary["next_action"],
-        "chi2": chi2(joint) if joint else "unavailable",
+        "chi2": audit_chi2(findings, joint, summary["status"]),
         "cores": cores,
         "conflicting_blocks": conflicts,
         "baseline_core": accommodation.get("conflict_core", []),
@@ -735,11 +754,35 @@ def report_latency(latency):
           + ", ".join(f"{name} {timing['wall_seconds']:.3f} s" for name, timing in slowest), flush=True)
 
 
+def outside_conflicts(analyses):
+    groups = {}
+    for idea, rows in analyses.items():
+        for row in rows:
+            if row["status"] != "contradicted" or not row["fit_id"]:
+                continue
+            for record in row["conflict_lineage"]:
+                if record["unrelated_to_fit_and_control"] is True:
+                    key = (tuple(sorted(record["observations"])), row["fit_id"], row["fit_source"])
+                    groups.setdefault(key, {})[row["receipt"]] = f"{idea}/{row['case']}"
+    if not groups:
+        return []
+    lines = ["## Conflicts outside the fitted data and the control conflict", "",
+             "Each row groups one published fit and one set of conflicting observations. "
+             "Repeated audits of the same observations share evidence, including across different fits.", "",
+             "| Observations | Published fit | Audits |", "|---|---|---|"]
+    for (symbols, fit, source), cases in sorted(groups.items()):
+        observations = ", ".join(f"`{symbol.rsplit('.', 1)[-1]}`" for symbol in symbols)
+        links = ", ".join(f"[{label}]({path})" for path, label in sorted(cases.items()))
+        lines.append(f"| {observations} | [{fit}]({source}) | {links} |")
+    return [*lines, ""]
+
+
 def write_index(report, check):
     md = ["# Hubble proposal audits", "", "Each scope can choose its own witness. Some companions reuse primary observations, so read their verdicts separately.", "",
           "Joint excluded lists blocks omitted from the joint evaluation because of overlapping data or absorbed shared nuisances.", "",
           "For each certified conflict, the last column compares its observations with the primary control’s certified conflict subsets and the fitted paper data. Outside-fit means the identified observations were absent from that fit. Shared calibration and unregistered covariance can still couple distinct datasets.", ""]
     analyses = report["analyses"]
+    md.extend(outside_conflicts(analyses))
     groups = [
         ("Reference control", {"baseline": report["baseline"]}),
         ("Exploratory controls", {name: rows for name, rows in analyses.items() if name in EXPLORATORY}),

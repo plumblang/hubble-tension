@@ -129,6 +129,46 @@ class JointExclusionTest(unittest.TestCase):
         self.assertEqual(cells["Conflicting blocks"], "cmb")
 
 
+    def test_singleton_lower_bounds_are_rounded_down_and_kept_separate(self):
+        conflict = {
+            "disposition": {"disposition": "evaluated", "outcome": {
+                "outcome": "conflict", "kind": "certified_enclosure", "method": "statistical_comparison",
+            }},
+            "observed": [{"name": "bao"}],
+            "measures": {"chi2_min.lo": "253229/10000", "chi2_min.hi": "100"},
+        }
+        shape = {**conflict, "observed": [{"name": "sn"}], "measures": {"chi2.lo": "301/10"}}
+        row, cells = self.build_index({}, "contradicted", {"shape": shape, "bao": conflict})
+        self.assertEqual(row["chi2"], "bao ≥ 25.322, sn ≥ 30.100")
+        self.assertEqual(cells["χ² certificate on evaluated observations"], row["chi2"])
+        multi = {**conflict, "observed": conflict["observed"] + shape["observed"]}
+        row, _ = self.build_index({}, "contradicted", {"bao": multi, "global_joint": conflict})
+        self.assertEqual(row["chi2"], "conflict")
+        joint = {**multi, "measures": {"conditional.observed": "sn", "conditional.chi2.lo": "101/3"}}
+        row, _ = self.build_index({}, "contradicted", {"bao": conflict, "global_joint": joint})
+        self.assertEqual(row["chi2"], "sn ≥ 33.666 (given the other core budgets)")
+
+    def test_outside_conflicts_group_repeated_observations_only_within_the_same_fit(self):
+        def case(name, fit, symbols, outside):
+            return {"case": name, "status": "contradicted", "receipt": f"{name}/receipt.json",
+                    "fit_id": fit, "fit_source": f"https://example.org/{fit}",
+                    "conflict_lineage": [{"observations": symbols, "unrelated_to_fit_and_control": outside}]}
+
+        one = case("primary", "one", ["x.a", "x.b"], True)
+        repeat = case("swap", "one", ["x.b", "x.a"], True)
+        other = case("second", "two", ["x.a", "x.b"], True)
+        missing = case("unknown", "one", ["x.c"], None)
+        shared = case("shared", "one", ["x.c"], False)
+        self.assertEqual(triage.outside_conflicts({"model": [missing, shared]}), [])
+        groups = triage.outside_conflicts({"model": [one, repeat, other, missing, shared]})
+        self.assertEqual(groups, triage.outside_conflicts({"model": [other, repeat, one]}))
+        lines = [line for line in groups if line.startswith("| `")]
+        self.assertEqual(len(lines), 2)
+        self.assertIn("[model/primary]", lines[0])
+        self.assertIn("[model/swap]", lines[0])
+        self.assertIn("[model/second]", lines[1])
+
+
 class RunAuditTest(unittest.TestCase):
     def test_static_refusal_reports_code_and_source_position(self):
         with TemporaryDirectory() as tmp:
