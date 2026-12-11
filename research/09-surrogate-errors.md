@@ -91,6 +91,23 @@ Keep the same 77 calibrator and 1,298 retained light curves, the projection oper
 
 A separate [three-observation comparison](surrogate_errors/hoyt_range.plumb) allows one bounded shift on the acoustic angle. It fails over the full flat study box. Each omission admits a shared point with zero shift. For the ladder and shape pair, the nominal witness at $h=0.72$, $\omega_{bc}=0.149$ and $M_B=-19.30421$ mag fails after the correction. Moving only $M_B$ to $-19.301$ mag restores both budgets. The comparison at $h=0.67013$ checks that the same angle allowance can change an individual CMB decision. The bound concerns this flat T1 prescription and the mean-only replacement. Boltzmann fidelity and the significance of the working budgets remain separate questions.
 
+## DESI distance ratios at the corrected ladder scale
+
+The [magnitude-only H0DN refit](../analyses/sn_host_mass_step/README.md) gives $H_0=73.264\pm0.806$ km/s/Mpc. Twice the quoted error gives a sensitivity interval of $[71.652,74.876]$ km/s/Mpc. The following test uses the 13 DESI DR2 distance ratios alone, with the flat study geometry, its standard drag ruler and the near-fiducial template assumption. The interval has no assigned joint coverage. [Native bounds and controls](surrogate_errors/desi_ruler.plumb) · [DESI rows and covariance](https://github.com/plumblang/plumb/blob/6ec563e69ad019d4eaf7d7e659b5c27a098f03d8/std/cosmology/lss/desi_dr2_bao.plumb)
+
+Write $m=\omega_{bc}\in[0.13,0.15]$ and $b=\omega_b\in[0.0214,0.0234]$. At fixed $m$, raising $b$ raises the fitted $z_d$ and shortens the upper integration limit $1/(1+z_d)$. The positive sound-horizon integrand is proportional to $[(1+3ba/(4\omega_\gamma))(\omega_r+ma)]^{-1/2}$ and also decreases with $b$. Thus the shortest ruler occurs at $b=0.0234$. This uses the [HyRec fit, CAMB offset and radiation-plus-matter integral](https://github.com/plumblang/plumb/blob/6ec563e69ad019d4eaf7d7e659b5c27a098f03d8/std/cosmology/recombination.plumb#L77-L119).
+
+For fixed $m$, $H(z)^2/H_{100}^2=h^2+(m+\omega_\nu)[(1+z)^3-1]$. The smallest $h$ maximizes $D_H$, each positively weighted GL8 term of $D_M$, and hence $D_V=(zD_M^2D_H)^{1/3}$. Adding $2\times10^{-7}z$ to the dimensionless GL8 integral also covers the [continuous flat distance](surrogate_errors/flat_distance.plumb). These monotonicity arguments reduce the bounds to one continuous density coordinate. Plumb encloses it on two closed intervals meeting at 0.148.
+
+For data $y$, prediction $p$ and covariance $S$, the fixed positive weights in release order give $w^Ty>1938.64$ and $w^TSw<37.31$. Both Lyα shifts are already in $S$. We chose the direction by rounding a precision-weighted residual near the limiting corner and flooring each weight at one. It bounds the original quadratic form by Cauchy–Schwarz, $\chi^2\ge[w^T(y-p)]^2/(w^TSw)$. It adds no observation or independent trial.
+
+| Lower limit on $H_0$ (km/s/Mpc), up to 80 | Upper bound on $w^Tp$ | Lower bound on DESI χ² | Necessary shortening of the standard ruler to meet 25 | Example shortening that passes |
+|---|---:|---:|---:|---:|
+| 71.652 | 1901 | 37.9 | >0.35% | 0.5% gives 22.9685 |
+| 73.264 | 1877.5 | 100.1 | >1.6% | 2% gives 20.1214 |
+
+Scaling only the ruler by $f>0$ divides the predicted ratios by $f$. At $f=0.9965$ and $0.984$ respectively, the projected gaps remain positive and still force χ² above 25. The passing examples use the indicated lower endpoint and $(b,m)=(0.0234,0.15)$. With the unscaled ruler those densities give 38.7894 at 71.652 and 24.9852 at 71.1. The scaled comparison is refused until template transfer is explicit. This exercise cannot establish such transfer for a modified early universe, the feasibility of a physical model producing the shift, or the significance of the working cut.
+
 ## Calibrator and shape budgets at the reported cosmologies
 
 The ACT radiation and electron-mass points exceed the retained SN budget at every magnitude allowed by the Pantheon+ Cepheid calibration. Both CPL points have the same local-scale conflict. The two EDE points and the screened-gravity control admit a common magnitude. These conclusions concern the two marginal budgets within the source-matched 21-coordinate factor. [Native point comparisons](surrogate_errors/local_profiles.plumb)

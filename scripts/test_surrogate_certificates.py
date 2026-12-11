@@ -79,6 +79,29 @@ class SurrogateCertificatesTest(unittest.TestCase):
                     "hoyt_magnitude": mean["values"]["hoyt_value"],
                 })
 
+    def test_desi_contrast_uses_published_rows(self):
+        std = ROOT.with_name("plumb") / "std/data"
+        if not std.is_dir():
+            self.skipTest("the source comparison uses the sibling Plumb checkout")
+
+        contrast = json.loads((CERTIFICATES / "data/desi_contrast.table.json").read_text())
+        axes = json.loads((std / "desi_dr2_bao.axes.json").read_text())["items"]
+        means = json.loads((std / "desi_dr2_bao.table.json").read_text())["rows"]
+        labels = json.loads((std / "desi_dr2_bao.cov.json").read_text())["labels"]
+        kinds = {"bao.d_v_over_r_d": "0", "bao.d_m_over_r_d": "1", "bao.d_h_over_r_d": "2"}
+        rows = zip(contrast["rows"], axes, means, labels, strict=True)
+        for index, (row, axis, mean, label) in enumerate(rows):
+            with self.subTest(row=index):
+                self.assertEqual(row["label"], axis["id"])
+                self.assertEqual(row["label"], mean["label"])
+                self.assertEqual(row["label"], label)
+                self.assertEqual(row["values"], {
+                    "index": str(index),
+                    "kind": kinds[axis["role"]],
+                    "z": axis["coordinate"].removeprefix("z="),
+                    "value": mean["values"]["value"],
+                })
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(add_help=False)

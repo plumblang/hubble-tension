@@ -1,0 +1,162 @@
+import analyses.sn_host_mass_step.candidate
+
+-- DESI DR2 distance ratios. Selector 0 = DV, 1 = DM, 2 = DH.
+artifact bao_rows: Table[Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  from "research/surrogate_errors/data/desi_contrast.table.json"
+  axes desi_dr2_axes
+  rows 13
+
+-- Positive direction in release order, including DH then DM for the forest.
+-- The covariance already includes both Ly-alpha dilation shifts.
+def w = [30, 22, 2, 6, 1, 15, 14, 5, 9, 2, 2, 18, 4]
+
+claim positive_rows: sum(
+    i in bao_rows,
+    if w[i["index"]] > 0 and i["z"] > 0 and i["z"] <= 2.33 then 1 else 0
+)
+    == 13
+  expect conditional_result
+  by exact_rational
+
+claim positive_nodes: sum(
+    i in gauss_legendre_8,
+    if i["weight"] > 0 and -1 < i["node"] < 1 then 1 else 0
+)
+    == 8
+  expect conditional_result
+  by exact_rational
+
+claim variance_bound: dot(w, matvec(desi_dr2_cov, w)) < 37.31
+  expect conditional_result
+  by exact_rational
+
+-- At each m, raising b raises the fitted z_drag and lowers the sound speed.
+-- The shortest ruler is therefore at the upper baryon endpoint.
+def ruler_floor(m): Mpc = rd_at_drag(camb_drag(0.0234, m), 0.0234, m, 3.046, 2.7255 K)
+
+-- For fixed m, H(z)^2/H100^2 = h^2 + (m+nu)*((1+z)^3-1).
+-- The smallest h maximizes DH and every positive GL8 distance term.
+-- The extra 2e-7 z also covers the continuous flat distance (flat_distance.plumb).
+def corner_matter(h, m) = (m + flrw_massive_nu(1)) / h^2
+
+def corner_dm(z, h, m): Mpc = c / (h * H100) * (gl8_flat_chi(z, corner_matter(h, m)) + 2e-7 * z)
+
+def corner_dh(z, h, m): Mpc = c / (h * H100 * E_flat(z, corner_matter(h, m)))
+
+def upper_distance(z, kind, h, m): Mpc =
+    if kind == 1 then
+        corner_dm(z, h, m)
+    else if kind == 2 then
+        corner_dh(z, h, m)
+    else
+        (z * corner_dm(z, h, m)^2 * corner_dh(z, h, m))^(1 / 3)
+
+def weighted_data = sum(i in bao_rows, w[i["index"]] * i["value"])
+
+def projected_distance(h, m): Mpc =
+    sum(i in bao_rows, w[i["index"]] * upper_distance(i["z"], i["kind"], h, m))
+
+claim data_lower_bound: weighted_data > 1938.64
+  expect conditional_result
+  by exact_rational
+
+claim matter_domain: forall h in [0.71652, 0.8],
+    forall m in [0.13, 0.15], 0.2 < corner_matter(h, m) < 0.42
+  expect conditional_result
+  by interval_enclosure
+
+-- H0 = 73.264 +/- 0.806 km/s/Mpc (Roy Choudhury, Table 1, magnitude only).
+-- Evaluate the lower edge at twice the quoted error and the central value.
+claim projected_predictions_low: forall m in [0.13, 0.148],
+    projected_distance(0.71652, m) / ruler_floor(m) < 1901
+        and projected_distance(0.73264, m) / ruler_floor(m) < 1877.5
+  assuming numeric.gl8_quadrature,
+      regime.template_near_fiducial,
+      ontology.cold_dark_matter,
+      regime.single_momentum_neutrino,
+      regime.hyrec_camb_epochs,
+      regime.radiation_matter_drag,
+      regime.blackbody_photon_gas,
+      calibration.codata_2022
+  expect conditional_result
+  by interval_enclosure
+
+claim projected_predictions_high: forall m in [0.148, 0.15],
+    projected_distance(0.71652, m) / ruler_floor(m) < 1901
+        and projected_distance(0.73264, m) / ruler_floor(m) < 1877.5
+  assuming numeric.gl8_quadrature,
+      regime.template_near_fiducial,
+      ontology.cold_dark_matter,
+      regime.single_momentum_neutrino,
+      regime.hyrec_camb_epochs,
+      regime.radiation_matter_drag,
+      regime.blackbody_photon_gas,
+      calibration.codata_2022
+  expect conditional_result
+  by interval_enclosure
+
+-- Cauchy-Schwarz in the full covariance. The numerator must be positive
+-- before squaring, including for a shorter ruler at fixed late geometry.
+def gap(upper, scale) = 1938.64 - upper / scale
+
+claim contrast_floors: gap(1901, 0.9965) > 0
+    and gap(1877.5, 0.984) > 0
+    and gap(1901, 1)^2 / 37.31 > 37.9
+    and gap(1877.5, 1)^2 / 37.31 > 100.1
+    and gap(1901, 0.9965)^2 / 37.31 > 25
+    and gap(1877.5, 0.984)^2 / 37.31 > 25
+  expect conditional_result
+  by exact_rational
+
+compare lower_edge: desi_dr2_bao ~ sn_host_mass_step
+  at little_h = 0.71652, b = 0.0234, bc = 0.15
+  accept chi2 <= 25
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare below_range: desi_dr2_bao ~ sn_host_mass_step
+  at little_h = 0.711, b = 0.0234, bc = 0.15
+  accept chi2 <= 25
+  expect compared
+  by consistency_graph
+
+-- Supply a shorter ruler solely as a sensitivity check on this BAO block.
+theory scaled_ruler_control extends sn_host_mass_step {
+  scale in [0.98, 1]
+  assume calibration.supplied_ruler
+  def ruler: Mpc = scale * rs(zd)
+}
+
+compare template_unverified: desi_dr2_bao ~ scaled_ruler_control
+  at little_h = 0.71652, b = 0.0234, bc = 0.15, scale = 0.995
+  accept chi2 <= 25
+  expect blocked incompatible_conditioning from ontology.cold_dark_matter
+  by consistency_graph
+
+-- The two passes below condition on transfer of the survey template.
+theory scaled_ruler_with_template extends scaled_ruler_control {
+  predict bao_ratios assuming numeric.gl8_quadrature,
+      regime.template_near_fiducial,
+      ontology.cold_dark_matter,
+      regime.single_momentum_neutrino,
+      regime.hyrec_camb_epochs,
+      regime.radiation_matter_drag,
+      regime.blackbody_photon_gas,
+      calibration.codata_2022 {
+    bao.d_m_over_r_d(z) = dm_late(z) / ruler
+    bao.d_h_over_r_d(z) = c / (H_late(z) * ruler)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
+  }
+}
+
+compare shorter_at_edge: desi_dr2_bao ~ scaled_ruler_with_template
+  at little_h = 0.71652, b = 0.0234, bc = 0.15, scale = 0.995
+  accept chi2 <= 25
+  expect compared
+  by consistency_graph
+
+compare shorter_at_centre: desi_dr2_bao ~ scaled_ruler_with_template
+  at little_h = 0.73264, b = 0.0234, bc = 0.15, scale = 0.98
+  accept chi2 <= 25
+  expect compared
+  by consistency_graph
