@@ -336,33 +336,61 @@ class ServePool:
         return f"serve reuse: modules ({fields(self.modules)}); artifacts ({fields(self.artifacts)})"
 
 
+class DragPoint(NamedTuple):
+    entry: str
+    theory: str
+    solver: str
+    pin: str
+    published_mpc: str
+
+
+CLASS_POINTS = (
+    DragPoint("early_dark_energy/scalar_point.plumb", "jhaveri_scalar", "class_ede",
+              "1871d39f871a25efac720a27e55ae49eb6ca21d169ffddadd87d98369180e71b", "142.51"),
+    DragPoint("varying_electron_mass/drag_point.plumb", "act_mass_ruler", "class",
+              "c2bf7fb26f1426bc1e380fcdaa5142f280126ef2c4f04ac0f0e2336988bf247d", "146.06026"),
+)
+DESI_POINT_SCOPE = "baseline.conditional_desi"
+
+
+def check_drag_point(receipt, case):
+    body = receipt["body"]
+    point = body["backend_point"]
+    finding = body["findings"][f"{DESI_POINT_SCOPE}::bao_desi_dr2"]
+    measures = finding["measures"]
+    if (receipt["envelope"]["execution"]["state"] != "completed"
+            or body["scope_id"] != DESI_POINT_SCOPE or "audit_summary" in body
+            or len(body["findings"]) != 1 or point["theory"] != case.theory
+            or point["backend"] != case.solver or point["executable_sha256"] != case.pin
+            or measures.get("trust") != "backend_evaluated" or measures.get("tier") != "T3"
+            or finding["disposition"].get("outcome", {}).get("outcome") != "compared"
+            or Fraction(measures["chi2.hi"]) > 25):
+        raise ValueError(f"{case.theory}: conditional backend comparison did not reproduce")
+    ruler = point["quantities"]["ruler"]
+    # Cover both rounding cells, without treating either as statistical noise.
+    reference = Decimal(case.published_mpc)
+    half_last_digit = Fraction(10) ** reference.as_tuple().exponent / 2
+    distance = abs(Fraction(ruler["value"]) - Fraction(reference))
+    if (ruler["quantity"] != f"{case.solver}.drag_horizon" or ruler["unit"] != "Mpc"
+            or distance + half_last_digit + Fraction(ruler["print_error"])
+            > Fraction(ruler["declared_error"])):
+        raise ValueError(f"{case.theory}: drag allowance misses the published point")
+    return finding
+
+
 def boltzmann_points(binary, class_exe, ede_exe, tmp, check):
-    scope = "baseline.conditional_desi"
-    cases = [
-        ("early_dark_energy/scalar_point.plumb", "jhaveri_scalar", "class_ede", ede_exe,
-         "df5a90e2e057ecbddb582f2840dd3cf00c4c6c568eb6cfb3c6a9658ee3b684f6"),
-        ("varying_electron_mass/drag_point.plumb", "act_mass_ruler", "class", class_exe,
-         "fe22ca26aa9e295d5ec33bc3f8b4ffdc3d14c059f6cf288d05aa09f0df19731f"),
-    ]
-    for entry, theory, solver, executable, pin in cases:
-        target = Path("analyses") / entry
-        out = tmp / "boltzmann" / theory
-        cmd = [binary, "audit", str(target), "--scope", scope, "--theory", theory,
-               "--class", str(executable.resolve()), "--class-sha256", pin]
+    executables = {"class": class_exe, "class_ede": ede_exe}
+    for case in CLASS_POINTS:
+        target = Path("analyses") / case.entry
+        out = tmp / "boltzmann" / case.theory
+        cmd = [binary, "audit", str(target), "--scope", DESI_POINT_SCOPE, "--theory", case.theory,
+               "--locked", "--class", str(executables[case.solver].resolve()),
+               "--class-sha256", case.pin]
         receipt, _ = run_audit(cmd, out, target)
-        body = receipt["body"]
-        point = body["backend_point"]
-        finding = body["findings"][f"{scope}::bao_desi_dr2"]
-        measures = finding["measures"]
-        if (receipt["envelope"]["execution"]["state"] != "completed"
-                or body["scope_id"] != scope or "audit_summary" in body
-                or point["backend"] != solver or point["executable_sha256"] != pin
-                or measures.get("trust") != "backend_evaluated" or measures.get("tier") != "T3"
-                or finding["disposition"].get("outcome", {}).get("outcome") != "compared"):
-            raise ValueError(f"{theory}: conditional backend comparison did not reproduce")
-        stored = ROOT / "research" / "boltzmann_points" / "receipts" / theory
+        finding = check_drag_point(receipt, case)
+        stored = ROOT / "research" / "boltzmann_points" / "receipts" / case.theory
         record_receipt(out, stored, receipt, check)
-        print(f"{theory} conditional DESI χ² {chi2(finding)}", flush=True)
+        print(f"{case.theory} conditional DESI χ² {chi2(finding)}", flush=True)
 
 
 def endpoint(value, round_integer):

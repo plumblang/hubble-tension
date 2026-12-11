@@ -1,14 +1,14 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-82bf603b05d322873844a62d45a768e729b6de87752696e14552d275a8845aaf",
-    "timestamp_utc": "unix:1796244431",
-    "plumb_version": "0.0.1",
+    "attempt_id": "attempt-797d1b4aa561265c5df9c1052d6b125bf496973444406791f4b5af80204df74a",
+    "timestamp_utc": "unix:1797023933",
+    "plumb_version": "0.3.0",
     "target": "analyses/varying_electron_mass/drag_point.plumb",
-    "std_lock_sha256": "d001ca9a3fed06f2ef0513c0e0f730ccc9895c31aeb419fa5c693f755066cdc9",
-    "inputs_sha256": "6950721679897f5d2fdf51cde7d983845eab8362cee6482eaccd828fd60a3bbe",
-    "ir_sha256": "b3d21e0b91daf5ebb4cc11a91262ec02d4a7b83c16022d15950337a8a19303fa",
-    "body_sha256": "59f3bca048eb950226dd7ef4645a2378cedaf483a43d6808775762bea6b12eaf",
+    "std_lock_sha256": "7f8099449c450ed2289d33747adb13994b73b8f9637fe74d29b65762e3e4a980",
+    "inputs_sha256": "f67053e00b1e2d99c55d9f129b868c37f90c95416d6ce95d7f47c5089d445492",
+    "ir_sha256": "2ea2b8a88110ecdad18fa9ebcc8403edb64735c01520a3b632bbd1663577ef87",
+    "body_sha256": "21b2d8d6a7405bc7d61786e260fc2984ebd69abf542785795ef0596a49806bc4",
     "execution": {
       "state": "completed"
     }
@@ -21,7 +21,7 @@
       "tier": "T3",
       "trust": "backend_evaluated",
       "theory": "act_mass_ruler",
-      "executable_sha256": "fe22ca26aa9e295d5ec33bc3f8b4ffdc3d14c059f6cf288d05aa09f0df19731f",
+      "executable_sha256": "c2bf7fb26f1426bc1e380fcdaa5142f280126ef2c4f04ac0f0e2336988bf247d",
       "data_sha256": {
         "external/HyRec2020/Alpha_inf.dat": "357101049c9382e90e5e1e896961407d3b465b61b78de9750b852c05ea4d1023",
         "external/HyRec2020/R_inf.dat": "ce914f4b552ba55ba00f7916f36b0986f19adfdb638e5aefae91f7b2d05a8112",
@@ -31,24 +31,58 @@
         "external/bbn/sBBN_2025.dat": "321b3adc1ffd711d67be1f5a56948191a1121bf1e4864aa0212c4aa556ee670e",
         "external/heating/Galli_et_al_2013.dat": "8bc1a12eb0d81df187839a14d5b1e92d32c3175e3066e47683cd3ce1fe218577"
       },
-      "request_sha256": "1cf911d967e7829a6f22f0c30929e53b9d5d27d407061d2cf9020ede9a4bee97",
-      "configuration": "h = 6949951035e-10\nomega_b = 2269756303e-11\nomega_cdm = 1199036898e-10\nN_ncdm = 1\nm_ncdm = 0.06\nT_cmb = 2.7255\nYHe = BBN\nrecombination = HyRec\nbackground_verbose = 1\nthermodynamics_verbose = 1\nwrite_warnings = yes\nroot = point_\nbase_path = .\nN_ur = 20308e-4\nvarying_fundamental_constants = instantaneous\nvarying_transition_redshift = 50\nvarying_me = 1007901667e-9\n",
+      "request_sha256": "fc0d6fb3fb1aedb5cce669ae39e735c283d81d6177f4ea121de2da0124b34824",
+      "configuration": "h = 6949951035e-10\nomega_b = 2269756303e-11\nomega_cdm = 1199036898e-10\nN_ncdm = 1\nm_ncdm = 0.06\nT_cmb = 2.7255\nYHe = BBN\nrecombination = HyRec\nbackground_verbose = 1\nthermodynamics_verbose = 1\nwrite_warnings = yes\nroot = point_\nbase_path = .\nsBBN file = /external/bbn/sBBN_2025.dat\nhyrec_path = /external/HyRec2020/\nGalli_file = /external/heating/Galli_et_al_2013.dat\nreio_parametrization = reio_none\nN_ur = 20308e-4\nvarying_fundamental_constants = instantaneous\nvarying_transition_redshift = 50\nvarying_me = 1007901667e-9\n",
       "quantities": {
         "ruler": {
           "quantity": "class.drag_horizon",
           "unit": "Mpc",
-          "value": "73030883/500000",
+          "value": "146058847/1000000",
           "declared_error": "1/500",
           "print_error": "1/2000000"
         }
       }
     },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 2,
+        "open_premises": 3,
+        "tested_domain": 4
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
+        "regime.low_redshift_flat_matter_lambda",
+        "regime.template_near_fiducial"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.low_redshift_flat_matter_lambda",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.low_redshift_flat_matter_lambda` (regime_approximation) is not discharged: Use flat matter-plus-Lambda distances through z = 2.33, with the massive neutrino in the matter density. Neglect late radiation and the residual scalar density."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "b3d21e0b91daf5ebb4cc11a91262ec02d4a7b83c16022d15950337a8a19303fa",
+    "ir_sha256": "2ea2b8a88110ecdad18fa9ebcc8403edb64735c01520a3b632bbd1663577ef87",
     "scope_id": "baseline.conditional_desi",
     "coverage": {
       "total_obligations": 1,
-      "uncovered": 0,
+      "incomplete": 0,
       "counts": {
         "compared": 1
       },
@@ -65,7 +99,11 @@
               "origins": [
                 "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
               ],
-              "tags": [],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
               "releases": {},
               "objects": {}
             }
@@ -86,9 +124,9 @@
               "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
               "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
               "prediction_sha256": "bridge:act_mass_ruler.bao_ratios",
-              "covariance_sha256": "13280fab75649dceb56d70cf8c18f1982e96bfc7e20dca797f798fc51bed4685",
+              "covariance_sha256": "591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
               "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
-              "value": "[95756290386638126795/9223372036854775808, 192362003266608008149/18446744073709551616]",
+              "value": "[47901749006657254507/4611686018427387904, 192456367234233113041/18446744073709551616]",
               "unit": "1"
             }
           }
@@ -97,38 +135,38 @@
           "assumptions": {
             "baseline.conditional_desi::bao_desi_dr2::box.h": {
               "id": "baseline.conditional_desi::bao_desi_dr2::box.h",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "h in [0.6949951035, 0.6949951035]",
               "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
             },
             "baseline.conditional_desi::bao_desi_dr2::box.ruler": {
               "id": "baseline.conditional_desi::bao_desi_dr2::box.ruler",
-              "kind": "mathematical_premise",
-              "statement": "ruler in [292119531 Mpc / 2000000, 292127533 Mpc / 2000000]",
+              "kind": "parameter_domain",
+              "statement": "ruler in [292113693 Mpc / 2000000, 58424339 Mpc / 400000]",
               "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
             },
             "baseline.conditional_desi::bao_desi_dr2::box.wb": {
               "id": "baseline.conditional_desi::bao_desi_dr2::box.wb",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "wb in [0.02269756303, 0.02269756303]",
               "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
             },
             "baseline.conditional_desi::bao_desi_dr2::box.wc": {
               "id": "baseline.conditional_desi::bao_desi_dr2::box.wc",
-              "kind": "mathematical_premise",
+              "kind": "parameter_domain",
               "statement": "wc in [0.1199036898, 0.1199036898]",
               "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate act_mass_ruler.bao_ratios"
             },
             "ontology.cold_dark_matter": {
               "id": "ontology.cold_dark_matter",
               "kind": "physical_ontology",
               "statement": "Cold dark matter contributes pressureless matter density omega_c.",
-              "introduced_by": "candidate act_mass_ruler.bao_ratios"
-            },
-            "regime.gl8_quadrature": {
-              "id": "regime.gl8_quadrature",
-              "kind": "regime_approximation",
-              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
               "introduced_by": "candidate act_mass_ruler.bao_ratios"
             },
             "regime.low_redshift_flat_matter_lambda": {
@@ -142,6 +180,12 @@
               "kind": "regime_approximation",
               "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
               "introduced_by": "candidate act_mass_ruler.bao_ratios"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
             },
             "stat.gaussian_compressed": {
               "id": "stat.gaussian_compressed",
@@ -158,8 +202,8 @@
         "bridge_id": "act_mass_ruler.bao_ratios",
         "measures": {
           "backend.bindings": "ruler",
-          "chi2.hi": "192362003266608008149/18446744073709551616",
-          "chi2.lo": "95756290386638126795/9223372036854775808",
+          "chi2.hi": "192456367234233113041/18446744073709551616",
+          "chi2.lo": "47901749006657254507/4611686018427387904",
           "tier": "T3",
           "trust": "backend_evaluated"
         }

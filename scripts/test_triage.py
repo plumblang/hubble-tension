@@ -11,6 +11,42 @@ from unittest.mock import patch
 import triage
 
 
+class DragPointTest(unittest.TestCase):
+    def receipt(self, case):
+        folder = triage.ROOT / "research/boltzmann_points/receipts" / case.theory
+        return triage.read_json(folder / "receipt.json")
+
+    def test_published_drag_intervals_and_template_conditioning(self):
+        for case in triage.CLASS_POINTS:
+            with self.subTest(theory=case.theory):
+                record = self.receipt(case)
+                finding = triage.check_drag_point(record, case)
+                self.assertIn("numeric.gl8_quadrature", finding["assumptions"]["assumptions"])
+                self.assertIn("regime.template_near_fiducial", finding["assumptions"]["assumptions"])
+                self.assertEqual(record["envelope"]["target"], f"analyses/{case.entry}")
+
+    def test_published_rounding_cannot_exhaust_the_declared_allowance(self):
+        case = triage.CLASS_POINTS[0]
+        record = self.receipt(case)
+        ruler = record["body"]["backend_point"]["quantities"]["ruler"]
+        # The point centres fit inside 0.012 Mpc. The paper rounds to 0.01 Mpc.
+        ruler["declared_error"] = "0.012"
+        with self.assertRaisesRegex(ValueError, "drag allowance"):
+            triage.check_drag_point(record, case)
+
+    def test_wrong_solver_or_campaign_verdict_refused(self):
+        case = triage.CLASS_POINTS[1]
+        for extra in ({"backend": "class_ede"}, {"executable_sha256": "0" * 64}):
+            record = self.receipt(case)
+            record["body"]["backend_point"].update(extra)
+            with self.assertRaises(ValueError):
+                triage.check_drag_point(record, case)
+        record = self.receipt(case)
+        record["body"]["audit_summary"] = {"status": "consistent"}
+        with self.assertRaises(ValueError):
+            triage.check_drag_point(record, case)
+
+
 class JointExclusionTest(unittest.TestCase):
     compared = {
         "disposition": {

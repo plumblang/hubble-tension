@@ -63,9 +63,9 @@ The native Plumb point backend accepts the documented CLASS/CLASS_EDE drag and a
 
 ## Drag-ruler checks in Plumb
 
-Two native point receipts evaluate the same 13-row DESI comparison with a CLASS thermodynamics ruler and the study’s flat matter-plus-Λ late distances. At Jhaveri, CLASS_EDE gives 142.498755 Mpc. Propagating the declared ±0.02 Mpc discrepancy and ±0.0000005 Mpc print rounding gives χ² ∈ [11.778009, 12.270838]. At the ACT electron-mass point, CLASS with its bundled BBN helium prescription gives 146.061766 Mpc. The ±0.002 Mpc discrepancy and the same print rounding give χ² ∈ [10.381918, 10.427965]. Both upper endpoints clear the conditional budget of 25. The spectral table above uses distances from the solver and fixes the electron-mass point’s helium fraction to the archived value.
+For the same 13 DESI ratios, Plumb uses the thermodynamics ruler from each named solver and the study’s flat matter-plus-Λ late distances. The [Jhaveri point](boltzmann_points/receipts/jhaveri_scalar/report.md) gives 142.498754 Mpc with CLASS_EDE. Its ±0.02 Mpc discrepancy and ±0.0000005 Mpc print rounding give χ² ∈ [11.778015, 12.270846]. The [ACT electron-mass point](boltzmann_points/receipts/act_mass_ruler/report.md) gives 146.058847 Mpc with CLASS and its bundled BBN helium table. The ±0.002 Mpc discrepancy and the same print rounding give χ² ∈ [10.387036, 10.433081]. Each declared allowance covers the distance to the published value plus both half-last-digit rounding errors. Both upper endpoints clear 25 conditional on template transfer. The spectral table above uses distances from the solver and fixes the electron-mass point’s helium fraction to the archived value.
 
-Both receipts label the ruler `T3` and `backend_evaluated`. Each records one DESI finding conditional on template transfer. Release Plumb verifies both stored receipt digests. Rebuilding the pinned solvers and running against the current library reproduced the complete finding records. Cached and uncached replays agreed for each rebuilt solver. Receipt hashes bind the executable and library, which differ from the historical receipt pins.
+The [earlier receipts and executable pins](https://github.com/plumblang/hubble-tension/tree/9b7ef2e8cd173cee581cd4826085513fd7db9b47/research/boltzmann_points/receipts) record 142.498755 and 146.061766 Mpc. The current public CLASS adapter excludes reionization for its optical-depth crossing. Replaying the historical configuration on the new binary gives 146.061765 Mpc. Changing only `reio_parametrization` to `reio_none` gives 146.058847 Mpc. Making the external table paths explicit alone leaves the result at 146.061765 Mpc. This isolates a convention change in the calculation. The published electron-mass ruler is 146.06026 Mpc, within the original allowance of either calculation.
 
 ## Reproduce
 
@@ -76,4 +76,18 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 uv run --python 3.12 \
   scripts/spectral_point.py all .cache/spectra
 ```
 
-The two native point receipts can be regenerated with `python scripts/triage.py --backend-only --plumb /path/to/plumb --class /path/to/CLASS/class --class-ede /path/to/CLASS_EDE/class`. Add `--check` to compare the complete receipts and Markdown reports. This replay uses the recorded executable hashes and the input tables beside each solver. A separately built executable can be evaluated using `plumb audit` with its reviewed SHA-256, which identifies that build in the resulting receipt.
+The exact CLASS point replay uses [pinned executable digests](../scripts/triage.py), including the external tables checked by Plumb. These two builds used macOS 27.0.1 arm64, SDK 27.0, Apple Clang 21.0.0 (clang-2100.3.34.2) and Homebrew GCC 16.1.0. The flags remove build-directory dependencies. Two clean builds in different directories gave identical binaries. From the study root, with the Plumb binary on PATH, run
+
+```sh
+work=$(mktemp -d)
+export LC_ALL=C SOURCE_DATE_EPOCH=0
+git clone --no-checkout https://github.com/lesgourg/class_public.git "$work/class_public"
+git -C "$work/class_public" checkout --detach 3ad9caf3f9425cc7d6e17298e82c5b7b61f7bee3
+git clone --no-checkout https://github.com/mwt5345/class_ede.git "$work/class_ede"
+git -C "$work/class_ede" checkout --detach 5a131c91d657dd9a7c6364cc45b038710f8d0d97
+make -C "$work/class_public" -j4 MDIR=. 'LDFLAG=-fPIC -Wl,-S' CC=clang CXX=clang++ class
+make -C "$work/class_ede" -j4 MDIR=. 'LDFLAG=-fPIC -Wl,-S' CC=gcc-16 'OPTFLAG=-O3 -std=gnu17' class
+python scripts/triage.py --backend-only --check --class "$work/class_public/class" --class-ede "$work/class_ede/class"
+```
+
+The check compares the complete scientific receipts and Markdown reports. Omit `--check` to regenerate them with the same pins. Other builds can run the individual `plumb audit` commands using their own executable hashes. The resulting records have their own provenance. All of these are backend-evaluated points. They do not establish numerical bounds over a continuous prior.
