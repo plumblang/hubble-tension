@@ -1,6 +1,6 @@
 # Plumb Receipt: `research/bbn_rates/extra_radiation.plumb`
 
-- Attempt: `attempt-2f9d217ab41360777b2eb2f6d8584cb65776d596a2391d621a86dca0a94af818`
+- Attempt: `attempt-0d65914658f40d3677f323865b98e85ede9492d968f5ca4701d1d57c9c80acd5`
 - Target: `research/bbn_rates/extra_radiation.plumb`
 - IR SHA-256: `d147cfbe699e3adfa746dc7efc52a03e4e928501d5d688bdff503758007fe02b`
 - Inputs SHA-256: `cfc11b6e709686fdafe0e191cb0324799bebc094d99e99e235272dfa3deedffd`

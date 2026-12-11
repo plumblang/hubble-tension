@@ -1,6 +1,6 @@
 # Plumb Receipt: `research/bbn_rates/early_dark_energy.plumb`
 
-- Attempt: `attempt-16161dcdff0382e2db8b46d2f1feb9a13f3d2fd252862abed3e812a4fa7fbd3b`
+- Attempt: `attempt-bba10169f6d0f0fa17d1d5749a908926c1f82e14bc48808e17c1069b1de31a64`
 - Target: `research/bbn_rates/early_dark_energy.plumb`
 - IR SHA-256: `d995a4d7c30bea43202c2a8faf7387600de8c49581cc231381e552fd72cb852e`
 - Inputs SHA-256: `2615d916417752a8208ffb9cc78ac89a3ddef8f8d8d33f9f9e1e65539d6afd1d`

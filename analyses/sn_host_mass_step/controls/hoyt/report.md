@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/hoyt_control.plumb`
 
-- Attempt: `attempt-a0497d8bbfb51e189c920dd5acac0af5dc2633038c8279e3c256c7921d09dece`
+- Attempt: `attempt-8f991c9b65e81f73dc0a5f04a49e81f6b1b448b04b70c51c6a6484c52fd9bccc`
 - Target: `analyses/sn_host_mass_step/hoyt_control.plumb`
 - IR SHA-256: `2428d4ee02fc534a342094e9c46347e89784cec3e678af6b7bd8c3eedac67a9a`
-- Inputs SHA-256: `16557425bb2e3e3568e54fb9e3b3b29c4a345ee19c9915e821f0b1faa8b2aece`
+- Inputs SHA-256: `bbe22e6278c43a2c80159b08c072b32e834534eac0b31ecd532e839cc4f16e94`
 - Body SHA-256: `7c86f5a56c45462e531f762a2f2427d2ae79ddfc894de8d42d40fde31978217e`
 
 ## Open Goals
