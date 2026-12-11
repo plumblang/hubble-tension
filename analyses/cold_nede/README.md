@@ -12,6 +12,8 @@ A subdominant scalar field sets the time at which a metastable vacuum decays. Th
 
 **Abundance sensitivity.** At the archived baryon density, the Fields central-rate fit gives 10⁵ D/H = 2.45693 against Cooke's 2.527 ± 0.030 (χ² = 5.46, budget 9). The PArthENoPE central-rate fit in `cold_nede_parthenope` gives 2.41326 (χ² = 14.37) for the same cosmology. That conflict is conditional on the nuclear-rate prescription and on this pinned point. The paper's BBN constraint was a helium observation. [Fields et al., Eqs. (16)–(17) and (A24)](https://arxiv.org/abs/1912.01132v1) · [Pisanti et al., Appendix B](https://arxiv.org/abs/2011.11537v1) · [Cooke et al., Eq. (10)](https://arxiv.org/abs/1710.11129)
 
+Reconstructing the seven Cooke absorbers in log abundance gives χ² = 14.69. Adding J1332+0052 still exceeds 9 at every nonsingular correlation of the two log estimates with fixed marginal errors. Allowing the three deuterium-burning rates to vary in the published seven-system likelihood gives χ² = 3.125. [Absorber and rate checks](../../research/bbn_rates/README.md#which-absorbers-drive-the-fixed-rate-conflicts)
+
 ## Reference calculations
 
 The reference run uses TriggerCLASS to match trigger fluctuations across the transition and compute the total-matter power spectrum. The last column evaluates the candidate's background equations independently with SciPy. The acoustic angles use different epochs, the standard fitted epoch in the candidate and the visibility maximum in TriggerCLASS. [Reproduction script](reference.py) · [TriggerCLASS source](https://github.com/NEDE-Cosmo/TriggerCLASS/tree/c1fd794f24122522704f41654276a6f7a36e9011)

@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/matched_lcdm_act.plumb`
 
-- Attempt: `attempt-7e763c7beeacf69606347dcfddf70c6977faf65f186ce0554b4f129daa23ec08`
+- Attempt: `attempt-c14e848a16bce6545d0949969cf05f0103b6f1fd681f2380bffd6377ebafe7c2`
 - Target: `baseline/matched_lcdm_act.plumb`
 - IR SHA-256: `cb91b9b4b63927e45d863be0e90727e08c240135cab437d626ef9b18414115c0`
-- Inputs SHA-256: `3b8bb25daa9cb7bd352a995a9f417b57e8181ab0f1b56f575439db3746aca7a0`
+- Inputs SHA-256: `71d3dc06ed818f3f704154a1ed1dc826911ebb269b4d42ee973142cd54f3864e`
 - Body SHA-256: `e5b9bd4f13463558b70776270c73b735327b7a1e3f017c741d6956c9e552d1b7`
 
 ## External backend point

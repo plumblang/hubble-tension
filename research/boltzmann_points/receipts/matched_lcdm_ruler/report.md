@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/matched_lcdm_ruler.plumb`
 
-- Attempt: `attempt-7009d59eeb671468758fd4cfe9287d37d6d482bf1f53a1eea85b8bfe749fef2a`
+- Attempt: `attempt-96975e6ac426a19c78864e256806c8e83919bfd1e7a2044cd194e8d810fa9906`
 - Target: `baseline/matched_lcdm_ruler.plumb`
 - IR SHA-256: `6482409571ec9319ca71634ed16b90fcb4246ad52e56d8ee944059281953319d`
-- Inputs SHA-256: `d2225b0818063ce83fc7105eee3aa4419a4fb7639e65210fc9400a8730c2140e`
+- Inputs SHA-256: `ee3c1da42541c1bb88638539d6015457c35f255fa098ca9f87f01754d3270156`
 - Body SHA-256: `f478a1a3fd09db7c90565b7dbc31b745d0c06849b337bd838f295d23313cc576`
 
 ## External backend point

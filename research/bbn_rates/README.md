@@ -12,12 +12,31 @@ At the fiducial ωb = 0.02242, Pisanti Eq. (16) gives logarithmic D/H derivative
 |---|---:|---:|---:|
 | [Jhaveri EDE](receipts/early_dark_energy/report.md) | 0.022606 | 0.588 | ≈0.60 |
 | [Poulin EDE + SH0ES](receipts/early_dark_energy/report.md) | 0.02285 | 2.086 | ≈2.08 |
+| [Cold NEDE](receipts/absorber_samples/report.md) | 0.02296635 | 3.125 | ≈3.11 |
 | [ACT post-BBN electron mass](receipts/varying_electron_mass/report.md) | 0.02269756303 | 1.042 | ≈1.04 |
 | [ACT signed radiation](receipts/extra_radiation/report.md) | 0.02235638308 | Incompatible conditioning | Requires a varying-radiation likelihood |
 
-The third column is [(ωb − 0.02233)/0.00036]². The fourth is an independent reading of −2 ln(L/Lmax) from the solid blue D-only curve in Fig. 14. On page 17 of the pinned arXiv PDF, `pdfimages` yields a 1600 × 1158 pixel source image. The ticks at ωb = 0.020 and 0.025 lie at x ≈ 167 and 1539, and L = 0 and 1 at y ≈ 974 and 180, measured from the top left. For an abundance-space check, Fig. 13 at the Poulin density gives 10⁵ D/H ≈ 2.433 and a nuclear standard error ≈ 0.060. Against Cooke's 2.527 ± 0.030 this gives χ² ≈ 2 using Eq. (25). The 9.72 in the primary PArthENoPE branch conditions on central nuclear rates. Fig. 14 agrees with the rate-marginalized compression at these three points. [Pisanti et al., Figs. 13–14](https://arxiv.org/pdf/2011.11537v1) · [Cooke et al., Eq. (10)](https://arxiv.org/pdf/1710.11129v1)
+The third column is [(ωb − 0.02233)/0.00036]². The fourth is an independent reading of −2 ln(L/Lmax) from the solid blue D-only curve in Fig. 14. On page 17 of the pinned arXiv PDF, `pdfimages` yields a 1600 × 1158 pixel source image. The ticks at ωb = 0.020 and 0.025 lie at x ≈ 167 and 1539, and L = 0 and 1 at y ≈ 974 and 180, measured from the top left. At the Cold NEDE density (x ≈ 981), the blue line spans y ≈ 802–811. Its midpoint gives 3.11, with the two adjacent columns giving 3.08 and 3.15. For an abundance-space check, Fig. 13 at the Poulin density gives 10⁵ D/H ≈ 2.433 and a nuclear standard error ≈ 0.060. Against Cooke's 2.527 ± 0.030 this gives χ² ≈ 2 using Eq. (25). The 9.72 in the primary PArthENoPE branch conditions on central nuclear rates. Fig. 14 agrees with the rate-marginalized compression at the four digitized points. [Pisanti et al., Figs. 13–14](https://arxiv.org/pdf/2011.11537v1) · [Cooke et al., Eq. (10)](https://arxiv.org/pdf/1710.11129v1)
 
 The EDE checks assume standard expansion and nuclear physics at BBN. The electron-mass check assumes the standard mass at BBN. The reduction also requires conserved baryon-to-photon ratio, standard neutrino content and the stated nuclear-rate evaluation. A BBN-active mass shift or altered weak spectra requires a different calculation. The same Cooke data enter each release comparison.
+
+## Which absorbers drive the fixed-rate conflicts?
+
+The [sample checks](absorber_samples.plumb) use the [Poulin et al. Table I best fit](https://arxiv.org/pdf/2505.08051v2#page=8) and the [archived Cold NEDE row](https://github.com/NEDE-Cosmo/TriggerCLASS/blob/c1fd794f24122522704f41654276a6f7a36e9011/montepython_tree/bestfit/runNEDE_base_wH0.bestfit). Both exceed the working cut of 9 with the central PArthENoPE rates. Both clear it with the rate uncertainty included in the published D-only density above. This test keeps the baryon densities and standard BBN history fixed.
+
+| D/H reduction at fixed rates | Poulin | Cold NEDE |
+|---|---:|---:|
+| Cooke Eq. (10) in linear units, nominal fit | 9.720 | 14.375 |
+| Cooke Table 3 common log abundance, nominal fit | 9.851 | 14.690 |
+| Same seven, allowing the full fit residual | [9.335, 10.381] | [14.058, 15.335] |
+| J1332+0052 alone, nominal fit | 0.345 | 0.108 |
+| Seven plus J1332 at zero cross-covariance, allowing the full fit residual | [7.005, 7.978] | [11.476, 12.712] |
+
+Each entry tests **one common abundance**. The seven-system estimate uses inverse-variance weights in dex and zero intrinsic scatter. Its uncertainty excludes the internal scatter score. The two Cooke rows reuse the same spectra, so the [receipt](receipts/absorber_samples/report.md) refuses to score them jointly. The deterministic interval takes the relative error (fit − network)/network anywhere in [−0.001, 0.001] under the Appendix B accuracy premise. It contains no nuclear-rate variance. [Cooke et al., Table 3 and Eqs. (9)–(10)](https://arxiv.org/pdf/1710.11129#page=13) · [Pisanti et al., Appendix B](https://arxiv.org/pdf/2011.11537v1)
+
+The added observation uses only the J1332 sightline with its quoted total 0.014 dex width treated as Gaussian. Its correlation ρ with the seven-system estimate is unknown. Keeping both marginal errors fixed, the Cold NEDE score exceeds 9 for every −1 < ρ < 1. The Poulin score is below 9 throughout [−0.2, 0.2] and above 9 throughout [0.35, 1). The checks multiply out the positive variance denominator before bounding the sign. Singular endpoints have no invertible covariance. [Kislitsyn et al., Table 4](https://doi.org/10.1093/mnras/stae248)
+
+As a sensitivity check, reweighting the six remaining systems after **each** single omission gives just one omission that puts both points below 9 across the fit allowance. Omitting J1358+0349 gives [4.544, 5.206] for Poulin and [7.600, 8.450] for Cold NEDE. The scored comparisons retain all seven systems. No omission is a data-quality decision or a new independent test.
 
 ## PRIMAT at fixed baryon density
 

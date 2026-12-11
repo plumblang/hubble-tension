@@ -1,0 +1,263 @@
+-- Cooke et al. (2018), Table 3, Eqs. (9)-(10). Test the same D/H
+-- predictions as the two campaign conflicts, at their published densities.
+import analyses.cold_nede.candidate (cold_nede_parthenope)
+import analyses.early_dark_energy.candidate (early_dark_energy_shoes_parthenope)
+import std.cosmology.bbn.absorbers
+import std.cosmology.bbn.primordial (cooke_2018_dh, calibration.primordial_deuterium_fit)
+import std.cosmology.bbn.deuterium (
+    pisanti_2021_standard_dh,
+    pisanti_2021_relative_fit_error,
+    regime.pisanti_2021_standard_fit,
+    mossa_2020_bbn_baryon_density,
+    regime.mossa_2020_rates,
+    regime.conserved_baryon_photon_ratio
+)
+import std.cosmology.flrw (cosmo.omega_b)
+import std.math.correlated_estimates (
+    blue_estimate,
+    blue_variance,
+    blue_contrast_variance,
+    blue_covariance_determinant,
+    stat.blue_common_mean
+)
+
+-- Poulin et al. (2025), Table I, and TriggerCLASS c1fd794f,
+-- montepython_tree/bestfit/runNEDE_base_wH0.bestfit.
+def poulin_b = 0.02285
+
+def cold_b = 0.02296635
+
+compare seven_poulin: cooke_2018_log_dh ~ early_dark_energy_shoes_parthenope
+  at b = poulin_b
+  assuming regime.absorber_neutral_ratio, regime.conserved_baryon_photon_ratio
+  accept chi2 <= 9
+  expect conflict declared_budget_exceeded
+  by gaussian_ldlt
+
+compare seven_cold: cooke_2018_log_dh ~ cold_nede_parthenope
+  at b = cold_b
+  assuming regime.absorber_neutral_ratio, regime.conserved_baryon_photon_ratio
+  accept chi2 <= 9
+  expect conflict declared_budget_exceeded
+  by gaussian_ldlt
+
+compare seven_reuse: cooke_2018_log_dh, cooke_2018_dh ~ cold_nede_parthenope
+  at b = cold_b
+  assuming regime.absorber_neutral_ratio, regime.conserved_baryon_photon_ratio
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by gaussian_ldlt
+
+compare j1332_poulin: kislitsyn_2024_j1332 ~ early_dark_energy_shoes_parthenope
+  at b = poulin_b
+  assuming calibration.j1332_profiles,
+      regime.absorber_neutral_ratio,
+      regime.conserved_baryon_photon_ratio
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+compare j1332_cold: kislitsyn_2024_j1332 ~ cold_nede_parthenope
+  at b = cold_b
+  assuming calibration.j1332_profiles,
+      regime.absorber_neutral_ratio,
+      regime.conserved_baryon_photon_ratio
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+-- Alternative reduction of the original seven absorbers, with the three
+-- deuterium burning rates varied in Pisanti et al. (2021), Fig. 14.
+theory cold_baryon_density extends cold_nede_parthenope {
+  predict cosmo.omega_b = b
+    assuming calibration.primordial_deuterium_fit,
+        regime.mossa_2020_rates,
+        regime.conserved_baryon_photon_ratio
+}
+
+compare varied_rates_cold: mossa_2020_bbn_baryon_density ~ cold_baryon_density
+  at b = cold_b
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+assumption numerics.pisanti_fit_residual: NumericalApproximation
+    "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates."
+
+def network_log_ratio(b, e) = log10(pisanti_2021_standard_dh(b) / (1 + e))
+
+def seven_score(b, e) = (network_log_ratio(b, e) - cooke_log_mean)^2 / cooke_log_variance
+
+claim poulin_seven_over_fit_error: forall e in [-pisanti_2021_relative_fit_error, pisanti_2021_relative_fit_error],
+    9.335 < seven_score(poulin_b, e) < 10.381
+  assuming numerics.pisanti_fit_residual,
+      regime.conserved_baryon_photon_ratio,
+      regime.pisanti_2021_standard_fit,
+      calibration.primordial_deuterium_fit,
+      stat.cooke_common_log_ratio,
+      regime.absorber_neutral_ratio
+  expect conditional_result
+  by interval_enclosure
+
+claim cold_seven_over_fit_error: forall e in [-pisanti_2021_relative_fit_error, pisanti_2021_relative_fit_error],
+    14.058 < seven_score(cold_b, e) < 15.335
+  assuming numerics.pisanti_fit_residual,
+      regime.conserved_baryon_photon_ratio,
+      regime.pisanti_2021_standard_fit,
+      calibration.primordial_deuterium_fit,
+      stat.cooke_common_log_ratio,
+      regime.absorber_neutral_ratio
+  expect conditional_result
+  by interval_enclosure
+
+-- Kislitsyn et al. (2024), Table 4. Use only their new J1332 sightline.
+assumption stat.independent_j1332_profile: StatisticalModel
+    "Take the J1332 profile and the Cooke common log abundance as independent estimates. This tests zero cross-covariance only."
+
+def eight_mean =
+    blue_estimate(cooke_log_mean, j1332_log_mean, cooke_log_variance, j1332_log_variance, 0)
+
+def eight_variance = blue_variance(cooke_log_variance, j1332_log_variance, 0)
+
+def eight_score(b, e) = (network_log_ratio(b, e) - eight_mean)^2 / eight_variance
+
+claim poulin_eight_over_fit_error: forall e in [-pisanti_2021_relative_fit_error, pisanti_2021_relative_fit_error],
+    7.005 < eight_score(poulin_b, e) < 7.978
+  assuming numerics.pisanti_fit_residual,
+      regime.conserved_baryon_photon_ratio,
+      regime.pisanti_2021_standard_fit,
+      calibration.primordial_deuterium_fit,
+      stat.cooke_common_log_ratio,
+      regime.absorber_neutral_ratio,
+      stat.blue_common_mean,
+      calibration.j1332_profiles,
+      stat.j1332_total_width,
+      stat.independent_j1332_profile
+  expect conditional_result
+  by interval_enclosure
+
+claim cold_eight_over_fit_error: forall e in [-pisanti_2021_relative_fit_error, pisanti_2021_relative_fit_error],
+    11.476 < eight_score(cold_b, e) < 12.712
+  assuming numerics.pisanti_fit_residual,
+      regime.conserved_baryon_photon_ratio,
+      regime.pisanti_2021_standard_fit,
+      calibration.primordial_deuterium_fit,
+      stat.cooke_common_log_ratio,
+      regime.absorber_neutral_ratio,
+      stat.blue_common_mean,
+      calibration.j1332_profiles,
+      stat.j1332_total_width,
+      stat.independent_j1332_profile
+  expect conditional_result
+  by interval_enclosure
+
+-- Keep both marginal variances fixed. For |rho| < 1 the determinant
+-- and contrast variance are positive. Multiply both sides by their
+-- product to enclose the cut without dividing at the singular endpoints.
+assumption stat.j1332_covariance_sensitivity: StatisticalModel
+    "Treat the two published log estimates as a joint Gaussian with fixed marginal errors and unknown correlation. The two singular limits are excluded."
+
+def j1332_cov(rho) = rho * sqrt(cooke_log_variance * j1332_log_variance)
+
+def eight_margin(b, e, c) =
+    ((j1332_log_variance - c) * (cooke_log_mean - network_log_ratio(b, e)) + (cooke_log_variance - c) * (j1332_log_mean - network_log_ratio(b, e)))^2
+        - 9
+            * blue_covariance_determinant(cooke_log_variance, j1332_log_variance, c)
+            * blue_contrast_variance(cooke_log_variance, j1332_log_variance, c)
+
+claim cold_all_correlations: forall rho in [-1, 1],
+    forall e in [-pisanti_2021_relative_fit_error, pisanti_2021_relative_fit_error],
+        eight_margin(cold_b, e, j1332_cov(rho)) > 0
+  assuming numerics.pisanti_fit_residual,
+      regime.conserved_baryon_photon_ratio,
+      regime.pisanti_2021_standard_fit,
+      calibration.primordial_deuterium_fit,
+      stat.cooke_common_log_ratio,
+      regime.absorber_neutral_ratio,
+      stat.blue_common_mean,
+      calibration.j1332_profiles,
+      stat.j1332_total_width,
+      stat.j1332_covariance_sensitivity
+  expect conditional_result
+  by interval_enclosure
+
+claim poulin_small_correlation: forall rho in [-0.2, 0.2],
+    forall e in [-pisanti_2021_relative_fit_error, pisanti_2021_relative_fit_error],
+        eight_margin(poulin_b, e, j1332_cov(rho)) < 0
+  assuming numerics.pisanti_fit_residual,
+      regime.conserved_baryon_photon_ratio,
+      regime.pisanti_2021_standard_fit,
+      calibration.primordial_deuterium_fit,
+      stat.cooke_common_log_ratio,
+      regime.absorber_neutral_ratio,
+      stat.blue_common_mean,
+      calibration.j1332_profiles,
+      stat.j1332_total_width,
+      stat.j1332_covariance_sensitivity
+  expect conditional_result
+  by interval_enclosure
+
+claim poulin_large_correlation: forall rho in [0.35, 1],
+    forall e in [-pisanti_2021_relative_fit_error, pisanti_2021_relative_fit_error],
+        eight_margin(poulin_b, e, j1332_cov(rho)) > 0
+  assuming numerics.pisanti_fit_residual,
+      regime.conserved_baryon_photon_ratio,
+      regime.pisanti_2021_standard_fit,
+      calibration.primordial_deuterium_fit,
+      stat.cooke_common_log_ratio,
+      regime.absorber_neutral_ratio,
+      stat.blue_common_mean,
+      calibration.j1332_profiles,
+      stat.j1332_total_width,
+      stat.j1332_covariance_sensitivity
+  expect conditional_result
+  by interval_enclosure
+
+-- Delete each sightline in turn, retaining all seven in the actual comparison.
+-- The omitted index, expected redshift and outward bounds follow Table 3.
+table omission(i, z, p_lo, p_hi, c_lo, c_hi)
+  | hs0105_plus_1619 => 0, 2.53651, 8.567, 9.549, 13.01, 14.214
+  | q0913_plus_072 => 1, 2.61829, 8.511, 9.467, 12.829, 13.997
+  | q1243_plus_307 => 2, 2.52564, 12.062, 13.171, 17.006, 18.319
+  | j1358_plus_0349 => 3, 2.85305, 4.544, 5.206, 7.6, 8.45
+  | j1358_plus_6522 => 4, 3.06726, 5.632, 6.367, 8.989, 9.912
+  | j1419_plus_0829 => 5, 3.04973, 7.696, 8.468, 11.155, 12.08
+  | j1558_minus_0031 => 6, 2.70242, 10.007, 11.066, 14.772, 16.053
+
+def omitted_weight(i) = 1 / cooke_2018_absorbers[i]["sigma_dex"]^2
+
+def remaining_weight(i) = 1 / cooke_log_variance - omitted_weight(i)
+
+def remaining_mean(i) =
+    (cooke_log_mean / cooke_log_variance - omitted_weight(i) * cooke_2018_absorbers[i]["log_dh"])
+        / remaining_weight(i)
+
+def remaining_score(b, i, e) = remaining_weight(i) * (network_log_ratio(b, e) - remaining_mean(i))^2
+
+claim sightline_order: forall row in omission, cooke_2018_absorbers[row["i"]]["z_abs"] == row["z"]
+  expect conditional_result
+  by exact_enumeration
+
+claim poulin_omissions: forall row in omission,
+    forall e in [-pisanti_2021_relative_fit_error, pisanti_2021_relative_fit_error],
+        row["p_lo"] < remaining_score(poulin_b, row["i"], e) < row["p_hi"]
+  assuming numerics.pisanti_fit_residual,
+      regime.conserved_baryon_photon_ratio,
+      regime.pisanti_2021_standard_fit,
+      calibration.primordial_deuterium_fit,
+      stat.cooke_common_log_ratio,
+      regime.absorber_neutral_ratio
+  expect conditional_result
+  by interval_enclosure
+
+claim cold_omissions: forall row in omission,
+    forall e in [-pisanti_2021_relative_fit_error, pisanti_2021_relative_fit_error],
+        row["c_lo"] < remaining_score(cold_b, row["i"], e) < row["c_hi"]
+  assuming numerics.pisanti_fit_residual,
+      regime.conserved_baryon_photon_ratio,
+      regime.pisanti_2021_standard_fit,
+      calibration.primordial_deuterium_fit,
+      stat.cooke_common_log_ratio,
+      regime.absorber_neutral_ratio
+  expect conditional_result
+  by interval_enclosure

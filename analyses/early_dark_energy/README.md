@@ -42,3 +42,5 @@ The cosmology stays fixed in the at-claim column. The unreported absolute magnit
 | duality | [incomplete](receipts/duality/report.md) | [incomplete](receipts/duality_at_claim/report.md) | The flat-ΛCDM reduction requires a verified transfer to this early history. |
 
 In a separate D-only test that propagates nuclear-rate uncertainty, the three-neutrino PArthENoPE likelihood gives χ² = 0.588 (Jhaveri) and 2.086 (Poulin). PRIMAT gives 9.176 and 16.717 at the same points. The Jhaveri crossing is removed by a 2.2% increase in the theoretical width at fixed central abundance. [Nuclear-rate comparisons and receipts](../../research/bbn_rates/README.md)
+
+At the Poulin point, the seven Cooke profiles give χ² = 9.85 in log abundance at fixed central PArthENoPE rates. Including J1332+0052 gives [7.005, 7.978] at zero cross-covariance over the fit allowance. This crossing depends on the unknown correlation between the two estimates. [Absorber and rate checks](../../research/bbn_rates/README.md#which-absorbers-drive-the-fixed-rate-conflicts)

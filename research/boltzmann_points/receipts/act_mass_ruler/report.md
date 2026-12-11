@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/varying_electron_mass/drag_point.plumb`
 
-- Attempt: `attempt-74248a0c49efcc6491a7aa6f1ad736896a070b983fd4687a193c8cead63de765`
+- Attempt: `attempt-c06b01e92c798ef98d2cd0d386dde70b147259c7599e14650af0994f8c4d77e1`
 - Target: `analyses/varying_electron_mass/drag_point.plumb`
 - IR SHA-256: `f1f88b454f915f0c95b7844557e54ca52d8be5da61777e7bb503456680edf202`
-- Inputs SHA-256: `765960e18c40eb69460e343f64cbe56e5560343ed50677c97fc5ac1eec67b59c`
+- Inputs SHA-256: `b1037df36110f3679a6101b33bb262b330a3fee9b7fa360ec84b1f320cab6a31`
 - Body SHA-256: `fec62629ff5930a990d8a934392ec093017bcffc043ad755f6c4fe671d87a1e1`
 
 ## External backend point

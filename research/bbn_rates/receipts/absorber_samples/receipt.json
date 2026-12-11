@@ -1,0 +1,1327 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-c0967c0505e329d623d1b71fe809d08d9af6c041ae1350127a83708631f6e15f",
+    "timestamp_utc": "unix:1797028209",
+    "plumb_version": "0.3.0",
+    "target": "research/bbn_rates/absorber_samples.plumb",
+    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
+    "inputs_sha256": "4877be220447bef6b11468d975a6d10193c9bd5936cbbaa753f14cd7fed7e7c8",
+    "ir_sha256": "c2ce87a4f9cb0f45e8dec752485110608dfd07ba6ad0f8043ec0c7b79efcdf16",
+    "body_sha256": "448052c64aa73c5f6a8fa41b308dbc03ae61a4153c48cb7a02283e58c6b6a38d",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 2,
+        "empirical_floor": 9,
+        "open_premises": 5,
+        "tested_domain": 2
+      },
+      "open_premise_ids": [
+        "numerics.pisanti_fit_residual",
+        "regime.absorber_neutral_ratio",
+        "regime.conserved_baryon_photon_ratio",
+        "regime.mossa_2020_rates",
+        "regime.pisanti_2021_standard_fit"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:seven_reuse:missing_data:seven_reuse",
+        "kind": "missing_data",
+        "block": "seven_reuse",
+        "resolution_paths": [
+          {
+            "action": "supply_empirical_input",
+            "target": "seven_reuse",
+            "reason": "unknown_dataset_dependence"
+          }
+        ],
+        "summary": "`cooke_2018_log_dh` and `cooke_2018_dh` both read the literal value of `cooke_2018_dh`, so the joint comparison would count it twice"
+      },
+      {
+        "id": "goal:module:unproved_assumption:numerics.pisanti_fit_residual",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "resolution_paths": [
+          {
+            "action": "discharge_assumption",
+            "assumption_id": "numerics.pisanti_fit_residual",
+            "needs_statement": true,
+            "suggested_checkers": [
+              "certified_quadrature",
+              "ode_residual",
+              "ode_enclosure",
+              "interval_enclosure",
+              "lean"
+            ]
+          }
+        ],
+        "summary": "`numerics.pisanti_fit_residual` (numerical_approximation) is not discharged: Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.absorber_neutral_ratio",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.absorber_neutral_ratio` (regime_approximation) is not discharged: Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.conserved_baryon_photon_ratio",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.conserved_baryon_photon_ratio` (regime_approximation) is not discharged: Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.mossa_2020_rates",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.mossa_2020_rates` (regime_approximation) is not discharged: Mossa et al. use second-release PArthENoPE with three active neutrinos (N_eff = 3.045), their LUNA proton-capture result and their updated deuteron-transfer rates."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.pisanti_2021_standard_fit",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.pisanti_2021_standard_fit` (regime_approximation) is not discharged: Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "c2ce87a4f9cb0f45e8dec752485110608dfd07ba6ad0f8043ec0c7b79efcdf16",
+    "coverage": {
+      "total_obligations": 16,
+      "counts": {
+        "blocked": 1,
+        "compared": 3,
+        "conditional_result": 10,
+        "conflict": 2
+      },
+      "first_blocked": "seven_reuse"
+    },
+    "findings": {
+      "cold_all_correlations": {
+        "obligation_id": "cold_all_correlations",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "validated enclosures meet the comparison on every cell of the parameter box"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "validated enclosures meet the comparison on every cell of the parameter box"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.j1332_profiles": {
+              "id": "calibration.j1332_profiles",
+              "kind": "calibration_and_instrument",
+              "statement": "Adopt the VLT/UVES and Keck/HIRES Lyman-series and low-ion metal fits and the authors' treatment of velocity structure, blends and continuum choices.",
+              "introduced_by": "cold_all_correlations"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cold_all_correlations"
+            },
+            "numerics.pisanti_fit_residual": {
+              "id": "numerics.pisanti_fit_residual",
+              "kind": "numerical_approximation",
+              "statement": "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates.",
+              "introduced_by": "cold_all_correlations"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "cold_all_correlations"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "cold_all_correlations"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "cold_all_correlations"
+            },
+            "stat.blue_common_mean": {
+              "id": "stat.blue_common_mean",
+              "kind": "statistical_model",
+              "statement": "Two unbiased estimates of one scalar with a fixed joint covariance.",
+              "introduced_by": "cold_all_correlations"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "cold_all_correlations"
+            },
+            "stat.j1332_covariance_sensitivity": {
+              "id": "stat.j1332_covariance_sensitivity",
+              "kind": "statistical_model",
+              "statement": "Treat the two published log estimates as a joint Gaussian with fixed marginal errors and unknown correlation. The two singular limits are excluded.",
+              "introduced_by": "cold_all_correlations"
+            },
+            "stat.j1332_total_width": {
+              "id": "stat.j1332_total_width",
+              "kind": "statistical_model",
+              "statement": "Approximate the reported total 0.014 dex width by a Gaussian scale. It already includes statistical (0.008 dex) and model-choice (0.012 dex) contributions. The latter is not a hard bound.",
+              "introduced_by": "cold_all_correlations"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "enclosure.certified_boxes": "20",
+          "enclosure.parameter_boxes": "39"
+        }
+      },
+      "cold_eight_over_fit_error": {
+        "obligation_id": "cold_eight_over_fit_error",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.j1332_profiles": {
+              "id": "calibration.j1332_profiles",
+              "kind": "calibration_and_instrument",
+              "statement": "Adopt the VLT/UVES and Keck/HIRES Lyman-series and low-ion metal fits and the authors' treatment of velocity structure, blends and continuum choices.",
+              "introduced_by": "cold_eight_over_fit_error"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cold_eight_over_fit_error"
+            },
+            "numerics.pisanti_fit_residual": {
+              "id": "numerics.pisanti_fit_residual",
+              "kind": "numerical_approximation",
+              "statement": "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates.",
+              "introduced_by": "cold_eight_over_fit_error"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "cold_eight_over_fit_error"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "cold_eight_over_fit_error"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "cold_eight_over_fit_error"
+            },
+            "stat.blue_common_mean": {
+              "id": "stat.blue_common_mean",
+              "kind": "statistical_model",
+              "statement": "Two unbiased estimates of one scalar with a fixed joint covariance.",
+              "introduced_by": "cold_eight_over_fit_error"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "cold_eight_over_fit_error"
+            },
+            "stat.independent_j1332_profile": {
+              "id": "stat.independent_j1332_profile",
+              "kind": "statistical_model",
+              "statement": "Take the J1332 profile and the Cooke common log abundance as independent estimates. This tests zero cross-covariance only.",
+              "introduced_by": "cold_eight_over_fit_error"
+            },
+            "stat.j1332_total_width": {
+              "id": "stat.j1332_total_width",
+              "kind": "statistical_model",
+              "statement": "Approximate the reported total 0.014 dex width by a Gaussian scale. It already includes statistical (0.008 dex) and model-choice (0.012 dex) contributions. The latter is not a hard bound.",
+              "introduced_by": "cold_eight_over_fit_error"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "2869/250",
+          "value.lo": "2869/250"
+        }
+      },
+      "cold_omissions": {
+        "obligation_id": "cold_omissions",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "validated enclosures meet the comparison in every family case"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "validated enclosures meet the comparison in every family case"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cold_omissions"
+            },
+            "numerics.pisanti_fit_residual": {
+              "id": "numerics.pisanti_fit_residual",
+              "kind": "numerical_approximation",
+              "statement": "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates.",
+              "introduced_by": "cold_omissions"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "cold_omissions"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "cold_omissions"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "cold_omissions"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "cold_omissions"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "enclosure.certified_boxes": "7",
+          "enclosure.parameter_boxes": "7"
+        }
+      },
+      "cold_seven_over_fit_error": {
+        "obligation_id": "cold_seven_over_fit_error",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cold_seven_over_fit_error"
+            },
+            "numerics.pisanti_fit_residual": {
+              "id": "numerics.pisanti_fit_residual",
+              "kind": "numerical_approximation",
+              "statement": "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates.",
+              "introduced_by": "cold_seven_over_fit_error"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "cold_seven_over_fit_error"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "cold_seven_over_fit_error"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "cold_seven_over_fit_error"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "cold_seven_over_fit_error"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "7029/500",
+          "value.lo": "7029/500"
+        }
+      },
+      "j1332_cold": {
+        "obligation_id": "j1332_cold",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "j1332_sub_dla(calibration.j1332_profiles,regime.absorber_neutral_ratio)",
+              "observation_sha256": "inline:kislitsyn_2024_j1332",
+              "prediction_sha256": "bridge:log_deuterium_from_ratio(cold_nede_parthenope.bbn.deuterium_ratio)",
+              "axis_sha256": "",
+              "value": "[1994749400047429927/18446744073709551616, 249343675005928741/2305843009213693952]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.j1332_profiles": {
+              "id": "calibration.j1332_profiles",
+              "kind": "calibration_and_instrument",
+              "statement": "Adopt the VLT/UVES and Keck/HIRES Lyman-series and low-ion metal fits and the authors' treatment of velocity structure, blends and continuum choices.",
+              "introduced_by": "kislitsyn_2024_j1332"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cold_nede_parthenope.bbn.deuterium_ratio"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "cold_nede_parthenope"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "kislitsyn_2024_j1332"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "j1332_cold"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "cold_nede_parthenope.bbn.deuterium_ratio"
+            },
+            "stat.j1332_total_width": {
+              "id": "stat.j1332_total_width",
+              "kind": "statistical_model",
+              "statement": "Approximate the reported total 0.014 dex width by a Gaussian scale. It already includes statistical (0.008 dex) and model-choice (0.012 dex) contributions. The latter is not a hard bound.",
+              "introduced_by": "kislitsyn_2024_j1332"
+            }
+          }
+        },
+        "active_biases": [
+          "kislitsyn_2024_j1332.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "log_deuterium_from_ratio(cold_nede_parthenope.bbn.deuterium_ratio)",
+        "measures": {
+          "chi2.hi": "249343675005928741/2305843009213693952",
+          "chi2.lo": "1994749400047429927/18446744073709551616",
+          "predicted.hi": "-10646990848820745169/2305843009213693952",
+          "predicted.lo": "-85175926790565961353/18446744073709551616",
+          "residual.hi": "-84924318119586217/18446744073709551616",
+          "residual.lo": "-42462159059793109/9223372036854775808"
+        }
+      },
+      "j1332_poulin": {
+        "obligation_id": "j1332_poulin",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "j1332_sub_dla(calibration.j1332_profiles,regime.absorber_neutral_ratio)",
+              "observation_sha256": "inline:kislitsyn_2024_j1332",
+              "prediction_sha256": "bridge:log_deuterium_from_ratio(early_dark_energy_shoes_parthenope.bbn.deuterium_ratio)",
+              "axis_sha256": "",
+              "value": "[6368798678858496079/18446744073709551616, 398049917428656005/1152921504606846976]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.j1332_profiles": {
+              "id": "calibration.j1332_profiles",
+              "kind": "calibration_and_instrument",
+              "statement": "Adopt the VLT/UVES and Keck/HIRES Lyman-series and low-ion metal fits and the authors' treatment of velocity structure, blends and continuum choices.",
+              "introduced_by": "kislitsyn_2024_j1332"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "early_dark_energy_shoes_parthenope.bbn.deuterium_ratio"
+            },
+            "ontology.cand.axion_fluid": {
+              "id": "ontology.cand.axion_fluid",
+              "kind": "physical_ontology",
+              "statement": "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics.",
+              "introduced_by": "early_dark_energy_shoes_parthenope"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "kislitsyn_2024_j1332"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "j1332_poulin"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "early_dark_energy_shoes_parthenope.bbn.deuterium_ratio"
+            },
+            "stat.j1332_total_width": {
+              "id": "stat.j1332_total_width",
+              "kind": "statistical_model",
+              "statement": "Approximate the reported total 0.014 dex width by a Gaussian scale. It already includes statistical (0.008 dex) and model-choice (0.012 dex) contributions. The latter is not a hard bound.",
+              "introduced_by": "kislitsyn_2024_j1332"
+            }
+          }
+        },
+        "active_biases": [
+          "kislitsyn_2024_j1332.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "log_deuterium_from_ratio(early_dark_energy_shoes_parthenope.bbn.deuterium_ratio)",
+        "measures": {
+          "chi2.hi": "398049917428656005/1152921504606846976",
+          "chi2.lo": "6368798678858496079/18446744073709551616",
+          "predicted.hi": "-85109105316453825677/18446744073709551616",
+          "predicted.lo": "-42554552658226912839/9223372036854775808",
+          "residual.hi": "-37936448057930473/4611686018427387904",
+          "residual.lo": "-151745792231721893/18446744073709551616"
+        }
+      },
+      "poulin_eight_over_fit_error": {
+        "obligation_id": "poulin_eight_over_fit_error",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.j1332_profiles": {
+              "id": "calibration.j1332_profiles",
+              "kind": "calibration_and_instrument",
+              "statement": "Adopt the VLT/UVES and Keck/HIRES Lyman-series and low-ion metal fits and the authors' treatment of velocity structure, blends and continuum choices.",
+              "introduced_by": "poulin_eight_over_fit_error"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "poulin_eight_over_fit_error"
+            },
+            "numerics.pisanti_fit_residual": {
+              "id": "numerics.pisanti_fit_residual",
+              "kind": "numerical_approximation",
+              "statement": "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates.",
+              "introduced_by": "poulin_eight_over_fit_error"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "poulin_eight_over_fit_error"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "poulin_eight_over_fit_error"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "poulin_eight_over_fit_error"
+            },
+            "stat.blue_common_mean": {
+              "id": "stat.blue_common_mean",
+              "kind": "statistical_model",
+              "statement": "Two unbiased estimates of one scalar with a fixed joint covariance.",
+              "introduced_by": "poulin_eight_over_fit_error"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "poulin_eight_over_fit_error"
+            },
+            "stat.independent_j1332_profile": {
+              "id": "stat.independent_j1332_profile",
+              "kind": "statistical_model",
+              "statement": "Take the J1332 profile and the Cooke common log abundance as independent estimates. This tests zero cross-covariance only.",
+              "introduced_by": "poulin_eight_over_fit_error"
+            },
+            "stat.j1332_total_width": {
+              "id": "stat.j1332_total_width",
+              "kind": "statistical_model",
+              "statement": "Approximate the reported total 0.014 dex width by a Gaussian scale. It already includes statistical (0.008 dex) and model-choice (0.012 dex) contributions. The latter is not a hard bound.",
+              "introduced_by": "poulin_eight_over_fit_error"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "1401/200",
+          "value.lo": "1401/200"
+        }
+      },
+      "poulin_large_correlation": {
+        "obligation_id": "poulin_large_correlation",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "validated enclosures meet the comparison on every cell of the parameter box"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "validated enclosures meet the comparison on every cell of the parameter box"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.j1332_profiles": {
+              "id": "calibration.j1332_profiles",
+              "kind": "calibration_and_instrument",
+              "statement": "Adopt the VLT/UVES and Keck/HIRES Lyman-series and low-ion metal fits and the authors' treatment of velocity structure, blends and continuum choices.",
+              "introduced_by": "poulin_large_correlation"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "poulin_large_correlation"
+            },
+            "numerics.pisanti_fit_residual": {
+              "id": "numerics.pisanti_fit_residual",
+              "kind": "numerical_approximation",
+              "statement": "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates.",
+              "introduced_by": "poulin_large_correlation"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "poulin_large_correlation"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "poulin_large_correlation"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "poulin_large_correlation"
+            },
+            "stat.blue_common_mean": {
+              "id": "stat.blue_common_mean",
+              "kind": "statistical_model",
+              "statement": "Two unbiased estimates of one scalar with a fixed joint covariance.",
+              "introduced_by": "poulin_large_correlation"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "poulin_large_correlation"
+            },
+            "stat.j1332_covariance_sensitivity": {
+              "id": "stat.j1332_covariance_sensitivity",
+              "kind": "statistical_model",
+              "statement": "Treat the two published log estimates as a joint Gaussian with fixed marginal errors and unknown correlation. The two singular limits are excluded.",
+              "introduced_by": "poulin_large_correlation"
+            },
+            "stat.j1332_total_width": {
+              "id": "stat.j1332_total_width",
+              "kind": "statistical_model",
+              "statement": "Approximate the reported total 0.014 dex width by a Gaussian scale. It already includes statistical (0.008 dex) and model-choice (0.012 dex) contributions. The latter is not a hard bound.",
+              "introduced_by": "poulin_large_correlation"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "enclosure.certified_boxes": "35",
+          "enclosure.parameter_boxes": "69"
+        }
+      },
+      "poulin_omissions": {
+        "obligation_id": "poulin_omissions",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "validated enclosures meet the comparison in every family case"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "validated enclosures meet the comparison in every family case"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "poulin_omissions"
+            },
+            "numerics.pisanti_fit_residual": {
+              "id": "numerics.pisanti_fit_residual",
+              "kind": "numerical_approximation",
+              "statement": "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates.",
+              "introduced_by": "poulin_omissions"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "poulin_omissions"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "poulin_omissions"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "poulin_omissions"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "poulin_omissions"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "enclosure.certified_boxes": "7",
+          "enclosure.parameter_boxes": "7"
+        }
+      },
+      "poulin_seven_over_fit_error": {
+        "obligation_id": "poulin_seven_over_fit_error",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the validated enclosures meet the declared comparison"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the validated enclosures meet the declared comparison"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "poulin_seven_over_fit_error"
+            },
+            "numerics.pisanti_fit_residual": {
+              "id": "numerics.pisanti_fit_residual",
+              "kind": "numerical_approximation",
+              "statement": "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates.",
+              "introduced_by": "poulin_seven_over_fit_error"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "poulin_seven_over_fit_error"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "poulin_seven_over_fit_error"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "poulin_seven_over_fit_error"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "poulin_seven_over_fit_error"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "value.hi": "1867/200",
+          "value.lo": "1867/200"
+        }
+      },
+      "poulin_small_correlation": {
+        "obligation_id": "poulin_small_correlation",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "validated enclosures meet the comparison on every cell of the parameter box"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "validated enclosures meet the comparison on every cell of the parameter box"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.j1332_profiles": {
+              "id": "calibration.j1332_profiles",
+              "kind": "calibration_and_instrument",
+              "statement": "Adopt the VLT/UVES and Keck/HIRES Lyman-series and low-ion metal fits and the authors' treatment of velocity structure, blends and continuum choices.",
+              "introduced_by": "poulin_small_correlation"
+            },
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "poulin_small_correlation"
+            },
+            "numerics.pisanti_fit_residual": {
+              "id": "numerics.pisanti_fit_residual",
+              "kind": "numerical_approximation",
+              "statement": "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates.",
+              "introduced_by": "poulin_small_correlation"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "poulin_small_correlation"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "poulin_small_correlation"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "poulin_small_correlation"
+            },
+            "stat.blue_common_mean": {
+              "id": "stat.blue_common_mean",
+              "kind": "statistical_model",
+              "statement": "Two unbiased estimates of one scalar with a fixed joint covariance.",
+              "introduced_by": "poulin_small_correlation"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "poulin_small_correlation"
+            },
+            "stat.j1332_covariance_sensitivity": {
+              "id": "stat.j1332_covariance_sensitivity",
+              "kind": "statistical_model",
+              "statement": "Treat the two published log estimates as a joint Gaussian with fixed marginal errors and unknown correlation. The two singular limits are excluded.",
+              "introduced_by": "poulin_small_correlation"
+            },
+            "stat.j1332_total_width": {
+              "id": "stat.j1332_total_width",
+              "kind": "statistical_model",
+              "statement": "Approximate the reported total 0.014 dex width by a Gaussian scale. It already includes statistical (0.008 dex) and model-choice (0.012 dex) contributions. The latter is not a hard bound.",
+              "introduced_by": "poulin_small_correlation"
+            }
+          }
+        },
+        "active_biases": [],
+        "checker_id": "interval_enclosure",
+        "measures": {
+          "enclosure.certified_boxes": "14",
+          "enclosure.parameter_boxes": "27"
+        }
+      },
+      "seven_cold": {
+        "obligation_id": "seven_cold",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [67746507112913117895/4611686018427387904, 270986028451652471581/18446744073709551616] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "cold_nede_parthenope"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "cooke_2018_log_dh"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "seven_cold"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "cold_nede_parthenope.bbn.deuterium_ratio"
+            },
+            "seven_cold::fixed.b": {
+              "id": "seven_cold::fixed.b",
+              "kind": "parameter_domain",
+              "statement": "b = cold_b",
+              "introduced_by": "seven_cold"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "cooke_2018_log_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_log_dh.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "log_deuterium_from_ratio(cold_nede_parthenope.bbn.deuterium_ratio)",
+        "measures": {
+          "chi2.hi": "270986028451652471581/18446744073709551616",
+          "chi2.lo": "67746507112913117895/4611686018427387904",
+          "predicted.hi": "-10646990848820745169/2305843009213693952",
+          "predicted.lo": "-85175926790565961353/18446744073709551616",
+          "residual.hi": "368942130275039427/18446744073709551616",
+          "residual.lo": "184471065137519713/9223372036854775808"
+        }
+      },
+      "seven_poulin": {
+        "obligation_id": "seven_poulin",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [181715191625677360855/18446744073709551616, 22714398953209670107/2305843009213693952] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.axion_fluid": {
+              "id": "ontology.cand.axion_fluid",
+              "kind": "physical_ontology",
+              "statement": "Minimally coupled n=3 axion fluid envelope; the fraction at the transition approximates the scalar peak fraction. Standard stellar and BBN physics.",
+              "introduced_by": "early_dark_energy_shoes_parthenope"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "cooke_2018_log_dh"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "seven_poulin"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "early_dark_energy_shoes_parthenope.bbn.deuterium_ratio"
+            },
+            "seven_poulin::fixed.b": {
+              "id": "seven_poulin::fixed.b",
+              "kind": "parameter_domain",
+              "statement": "b = poulin_b",
+              "introduced_by": "seven_poulin"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "cooke_2018_log_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_log_dh.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "log_deuterium_from_ratio(early_dark_energy_shoes_parthenope.bbn.deuterium_ratio)",
+        "measures": {
+          "chi2.hi": "22714398953209670107/2305843009213693952",
+          "chi2.lo": "181715191625677360855/18446744073709551616",
+          "predicted.hi": "-85109105316453825677/18446744073709551616",
+          "predicted.lo": "-42554552658226912839/9223372036854775808",
+          "residual.hi": "37765082020362969/2305843009213693952",
+          "residual.lo": "302120656162903751/18446744073709551616"
+        }
+      },
+      "seven_reuse": {
+        "obligation_id": "seven_reuse",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`cooke_2018_log_dh` and `cooke_2018_dh` both read the literal value of `cooke_2018_dh`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "cold_nede_parthenope"
+            },
+            "regime.absorber_neutral_ratio": {
+              "id": "regime.absorber_neutral_ratio",
+              "kind": "regime_approximation",
+              "statement": "Identify the fitted neutral column ratio N(D I)/N(H I) with a common primordial D/H. Neglect differential ionization, astration and any trend with redshift or metallicity.",
+              "introduced_by": "cooke_2018_log_dh"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "seven_reuse"
+            },
+            "regime.pisanti_2021_standard_fit": {
+              "id": "regime.pisanti_2021_standard_fit",
+              "kind": "regime_approximation",
+              "statement": "Use the zero-extra-radiation slice of PArthENoPE 2.1, with N_eff = 3.045, neutron lifetime 879.4 s and the nominal Pisanti et al. 2021 rates.",
+              "introduced_by": "cold_nede_parthenope.bbn.deuterium_ratio"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.cooke_common_log_ratio": {
+              "id": "stat.cooke_common_log_ratio",
+              "kind": "statistical_model",
+              "statement": "Use the seven independent Gaussian profile estimates in dex with zero intrinsic scatter as in Eq. (9). The free-scatter fit in Eq. (7) is a different summary.",
+              "introduced_by": "cooke_2018_log_dh"
+            }
+          }
+        },
+        "active_biases": [
+          "cooke_2018_log_dh.noise",
+          "cooke_2018_dh.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "measures": {
+          "overlap.class": "Duplicate",
+          "overlap.count": "1",
+          "overlap.first": "std.cosmology.bbn.primordial.cooke_2018_dh"
+        }
+      },
+      "sightline_order": {
+        "obligation_id": "sightline_order",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "witnessed",
+          "witness": "the exact rational comparisons hold on the declared inputs"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conditional_result",
+            "method": "reviewed_analytic",
+            "detail": "the exact rational comparisons hold on the declared inputs"
+          }
+        },
+        "assumptions": {
+          "assumptions": {}
+        },
+        "active_biases": [],
+        "checker_id": "exact_enumeration",
+        "measures": {
+          "value": "153363/50000"
+        }
+      },
+      "varied_rates_cold": {
+        "obligation_id": "varied_rates_cold",
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "mossa_d_three_nu(regime.mossa_2020_rates,regime.conserved_baryon_photon_ratio,calibration.primordial_deuterium_fit)",
+              "observation_sha256": "inline:mossa_2020_bbn_baryon_density",
+              "prediction_sha256": "bridge:cold_baryon_density.cosmo.omega_b",
+              "axis_sha256": "",
+              "value": "161976529/51840000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.primordial_deuterium_fit": {
+              "id": "calibration.primordial_deuterium_fit",
+              "kind": "calibration_and_instrument",
+              "statement": "Metal-poor absorber deuterium profiles",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "ontology.cand.cold_nede": {
+              "id": "ontology.cand.cold_nede",
+              "kind": "physical_ontology",
+              "statement": "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible.",
+              "introduced_by": "cold_baryon_density"
+            },
+            "regime.conserved_baryon_photon_ratio": {
+              "id": "regime.conserved_baryon_photon_ratio",
+              "kind": "regime_approximation",
+              "statement": "Use the standard thermal history to identify the baryon density of nucleosynthesis with that inferred at recombination.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            },
+            "regime.mossa_2020_rates": {
+              "id": "regime.mossa_2020_rates",
+              "kind": "regime_approximation",
+              "statement": "Mossa et al. use second-release PArthENoPE with three active neutrinos (N_eff = 3.045), their LUNA proton-capture result and their updated deuteron-transfer rates.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            },
+            "stat.abundance_marginal": {
+              "id": "stat.abundance_marginal",
+              "kind": "statistical_model",
+              "statement": "Gaussian primordial abundance uncertainty",
+              "introduced_by": "cooke_2018_dh"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "mossa_2020_bbn_baryon_density"
+            }
+          }
+        },
+        "active_biases": [
+          "mossa_2020_bbn_baryon_density.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "cold_baryon_density.cosmo.omega_b",
+        "measures": {
+          "at.b.fixed": "459327/20000000",
+          "at.b.unit": "Dimensionless",
+          "chi2": "161976529/51840000",
+          "chi2_min.hi": "161976529/51840000",
+          "chi2_min.lo": "161976529/51840000",
+          "witness.b": "459327/20000000",
+          "witness.b.unit": "Dimensionless"
+        }
+      }
+    },
+    "expectations": {
+      "cold_all_correlations": true,
+      "cold_eight_over_fit_error": true,
+      "cold_omissions": true,
+      "cold_seven_over_fit_error": true,
+      "j1332_cold": true,
+      "j1332_poulin": true,
+      "poulin_eight_over_fit_error": true,
+      "poulin_large_correlation": true,
+      "poulin_omissions": true,
+      "poulin_seven_over_fit_error": true,
+      "poulin_small_correlation": true,
+      "seven_cold": true,
+      "seven_poulin": true,
+      "seven_reuse": true,
+      "sightline_order": true,
+      "varied_rates_cold": true
+    }
+  }
+}
