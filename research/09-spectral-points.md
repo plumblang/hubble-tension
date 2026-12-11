@@ -59,7 +59,28 @@ For the EDE fluid diagnostic, write $Q(a)=a^4H_{\rm base}^2(a)/H_{100}^2$ for th
 
 For all three mechanisms, apply each source's own acoustic-angle convention, solve for h at each retained set of physical coordinates, and intersect with the declared h range before reusing its projected prior. Establish the mapping where roots appear or disappear. A full-domain T3 claim also requires verified accuracy or a discrepancy enclosure for the spectral, lensing and BAO predictions, including the edges and separate physical branches, over the proposed domain. The enclosures require evidence across the domain. [Jhaveri Eq. (4)](https://arxiv.org/html/2604.08530v1) · [ACT chain configurations](https://lambda.gsfc.nasa.gov/product/act/act_dr6.02/act_dr6.02_chains_get.html) · [Seto & Toda BBN-active electron mass](https://arxiv.org/html/2206.13209v3)
 
-The native Plumb point backend accepts the documented CLASS/CLASS_EDE drag and acoustic-angle quantities at fixed coordinates. The CLASS adapter takes a CLASS $N_{ur}$ and an electron-mass ratio, and uses its own pinned BBN helium table. It cannot take the released CAMB point's explicit helium fraction and CAMB radiation convention. Converting $N_{eff}$ approximately and setting the mass ratio to one would select a different recombination calculation. The signed radiation comparison therefore remains a separately reproducible CAMB diagnostic. A native receipt for that same point needs an adapter that takes the pinned CAMB thermal and radiation inputs, or a reviewed conversion with a demonstrated discrepancy bound.
+## Signed radiation and matched ΛCDM in Plumb
+
+At the ACT signed minimum, $N_{eff}=2.833508707$ and $H_0=66.86827166$ km/s/Mpc. The [matched flat control](../baseline/matched_lcdm_ruler.plumb) uses $N_{eff}=3.044$ and $H_0=67.67354479$ km/s/Mpc. For each of the two published cosmologies, the three receipts use one set of physical inputs. The ACT and Plik-lite comparisons hold the calibrations at the signed point on both sides. Each pair passes `plumb compare`. The table gives outward-rounded score bounds and their conservative difference, signed point minus control.
+
+| Separate comparison | Signed χ² | Matched ΛCDM χ² | Δχ² | Fixed-point cut |
+|---|---:|---:|---:|---:|
+| Conditional DESI DR2 | [17.411, 17.593](boltzmann_points/receipts/signed_ruler/report.md) | [23.457, 23.682](boltzmann_points/receipts/matched_lcdm_ruler/report.md) | [−6.271, −5.864] | 25 |
+| ACT DR6 + calibration | [157.094, 158.204](boltzmann_points/receipts/signed_act/report.md) | [157.940, 159.059](boltzmann_points/receipts/matched_lcdm_act/report.md) | [−1.965, 0.264] | 164.216 |
+| Plik-lite + calibration | [588.332, 588.450](boltzmann_points/receipts/signed_plik/report.md) | [588.181, 588.298](boltzmann_points/receipts/matched_lcdm_plik/report.md) | [0.034, 0.268] | 672.755 |
+
+Both cosmologies clear each companion's existing cut. ACT leaves the ordering unresolved at this precision. Plik-lite scores the signed point slightly higher and conditional DESI scores it lower. ACT and Plik-lite use overlapping sky and share calibration information. They are alternatives here. Neither their sum nor the sign of a score difference gives a significance. The ACT point was fitted on overlapping data. Its low H₀ and the [local supernova conflict](09-surrogate-errors.md) remain consequential. The primary campaign and its open obligations are unchanged.
+
+**Radiation convention.** CAMB 1.6.5 uses the archived helium fraction and one 0.06 eV massive species. The [Python interface](https://github.com/cmbant/CAMB/blob/53c1f1c0208f75223cf3da2b163187deb7310f42/camb/model.py#L693-L709) gives degeneracy 1.0146666666666666 and physical neutrino density 0.0006111246359988895 for the signed point, 0.000644866570625114 for the control. The executable receives that density, the degeneracy and the remaining massless radiation explicitly. The [ruler](../analyses/extra_radiation/signed_ruler.plumb) enters the fixed flat matter-plus-Λ distance formula once. At the Python drag radii, independent eight-node Gaussian quadrature with the released DESI mean and covariance gives 17.518855 and 23.518727. Full CAMB distances give 17.372240 and 23.305875. The difference comes from the late-distance approximation and is outside the ruler error model. Both comparisons assume transfer of the survey template.
+
+**What the numerical checks establish.** The [ACT](../analyses/extra_radiation/signed_act.plumb) and [Plik-lite](../analyses/extra_radiation/signed_plik.plumb) receipts cover 17,250 and 6,413 multipoles per cosmology. The reference uses CAMB 1.6.5 in Python, with the log-sampling transition at ℓ = 6000. The [executable](https://github.com/cmbant/CAMB/blob/53c1f1c0208f75223cf3da2b163187deb7310f42/fortran/model.f90#L186) uses 5000. For every TT, TE and EE entry, the check converts the reference μK² to dimensionless power by dividing by 2,725,500². It subtracts half the last printed unit from the absolute difference and compares any positive remainder with the declared discrepancy.
+
+| Survey | TT allowance | TE allowance | EE allowance | Largest residuals after rounding across both points (TT, TE, EE) |
+|---|---:|---:|---:|---|
+| ACT | 6e−16 | 3e−17 | 2e−17 | ≤ 4.983e−16, 1.966e−17, 1.382e−17 |
+| Plik-lite | 2e−18 | 2e−19 | 1e−19 | ≤ 8.287e−19, 5.082e−20, 3.522e−20 |
+
+The reference adds the appropriate calibration term once per separate comparison, $((A-1)/0.003)^2$ for ACT or $((A-1)/0.0025)^2$ for Plik-lite. It gives 157.668020 and 158.516330 for ACT, 588.389081 and 588.240667 for Plik-lite. All four values lie inside the receipts. These are pointwise checks against a second interface to the same numerical solver. Both runs use RECFAST. They leave the original CosmoRec fit, shared model error, the continuous prior and the survey-template transfer unverified.
 
 ## Drag-ruler checks in Plumb
 
@@ -74,6 +95,29 @@ From the study root, run the three pairs with Python 3.12, uv, Make and C/C++ co
 ```sh
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 uv run --python 3.12 \
   scripts/spectral_point.py all .cache/spectra
+```
+
+On macOS, set `CC` to an OpenMP-capable GNU C compiler such as `gcc-16` for CLASS_EDE. Cross-platform floating point differences affect the last digits. For example, the arm64 GCC 16.1 calculation gives Jhaveri ACT 161.4523 and Plik-lite 591.3554, with paired differences +2.0395 and −0.9941. The conditional DESI comparison gives 11.9290 and the fluid substitution gives 43.8674.
+
+For the six signed-radiation and matched-control receipts, build [CAMB 1.6.5](https://github.com/cmbant/CAMB/tree/53c1f1c0208f75223cf3da2b163187deb7310f42) with its pinned `forutils` submodule. The recorded executable used GNU Fortran 16.1.0 on macOS arm64 with the SDK below. Two clean builds in different directories yielded SHA-256 `51f25d8f8ffaf04d97d64cf80bc6614d912a9974dae4043cd3cb92186c1fea6f`. The first check verifies complete native receipts, including the solver, template, settings and paired comparability. The second fetches the pinned releases and independently checks the coordinates, calibration, all 47,326 spectral quantities, the two rulers and six scores.
+
+```sh
+work=$(mktemp -d)
+git clone --no-checkout https://github.com/cmbant/CAMB.git "$work/CAMB"
+git -C "$work/CAMB" checkout --detach 53c1f1c0208f75223cf3da2b163187deb7310f42
+git -C "$work/CAMB" submodule update --init forutils
+make -C "$work/CAMB/fortran" -j1 COMPILER=gfortran CLUSTER_SAFE=1 camb
+python scripts/camb_points.py --camb "$work/CAMB/fortran/camb" --check
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 uv run --python 3.12 \
+  scripts/spectral_point.py extra_radiation .cache/spectra --check-camb-receipts
+```
+
+The four large spectrum receipts are losslessly compressed. To verify one without a solver, run
+
+```sh
+work=$(mktemp -d)
+gzip -dc research/boltzmann_points/receipts/signed_act/receipt.json.gz > "$work/receipt.json"
+plumb show "$work/receipt.json"
 ```
 
 The exact CLASS point replay uses [pinned executable digests](../scripts/triage.py), including the external tables checked by Plumb. These two builds used macOS 27.0.1 arm64, SDK 27.0, Apple Clang 21.0.0 (clang-2100.3.34.2) and Homebrew GCC 16.1.0. The flags remove build-directory dependencies. Two clean builds in different directories gave identical binaries. From the study root, with the Plumb binary on PATH, run

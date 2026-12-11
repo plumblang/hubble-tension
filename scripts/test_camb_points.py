@@ -1,0 +1,96 @@
+"""Verify the stored signed-radiation point pairs without a local Boltzmann solver."""
+import gzip
+import os
+import shutil
+import tempfile
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+import camb_points as camb
+from triage import read_json
+
+
+class CambPointTest(unittest.TestCase):
+    def test_matched_scores_stay_separate(self):
+        for case in camb.POINTS:
+            with self.subTest(case=case.theory):
+                point = camb.check_point(read_json(case.receipt), case)
+                control = camb.check_point(read_json(case.control.receipt), case.control)
+                lo, hi = camb.difference(point, control)
+                self.assertLess(lo, hi)
+                if case == camb.RULER:
+                    self.assertLess(hi, 0)
+                elif case == camb.ACT:
+                    self.assertLess(lo, 0)
+                    self.assertGreater(hi, 0)
+                elif case == camb.PLIK:
+                    self.assertGreater(lo, 0)
+
+    def test_plumb_verifies_both_digests_and_compares_only_matching_blocks(self):
+        binary = shutil.which(os.environ.get("PLUMB_BIN", "plumb"))
+        if binary is None and "PLUMB_BIN" not in os.environ:
+            self.skipTest("set PLUMB_BIN to the Plumb executable")
+        self.assertIsNotNone(binary)
+        with tempfile.TemporaryDirectory() as work:
+            for case in camb.POINTS:
+                paths = []
+                for item in (case, case.control):
+                    path = Path(work) / f"{item.theory}.json"
+                    data = item.receipt.read_bytes()
+                    path.write_bytes(gzip.decompress(data) if item.spectra else data)
+                    paths.append(path)
+                camb.compare_pair(binary, case, *paths)
+
+    def test_missing_multipole_or_wider_error_refused(self):
+        case = camb.ACT
+        receipt = read_json(case.receipt)
+        q = receipt["body"]["backend_point"]["quantities"]
+        last = q.pop("te[6325]")
+        with self.assertRaisesRegex(ValueError, "multipole count"):
+            camb.check_point(receipt, case)
+        q["te[6325]"] = {**last, "declared_error": "1/100"}
+        with self.assertRaisesRegex(ValueError, "invalid multipole"):
+            camb.check_point(receipt, case)
+
+    def test_wrong_point_missing_condition_and_wrong_solver_refused(self):
+        case = camb.RULER
+        receipt = read_json(case.receipt)
+        with self.assertRaisesRegex(ValueError, "wrong CAMB point"):
+            camb.check_point(receipt, case.control)
+        finding = camb.check_point(receipt, case)
+        del finding["assumptions"]["assumptions"]["regime.template_near_fiducial"]
+        with self.assertRaisesRegex(ValueError, "missing template condition"):
+            camb.check_point(receipt, case)
+        receipt["body"]["backend_point"]["executable_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "solver provenance"):
+            camb.check_point(receipt, case)
+
+    def test_reference_must_fit_both_the_printed_cells_and_score(self):
+        case = camb.RULER
+        receipt = read_json(case.receipt)
+        camb.compare_reference(case, receipt, 149.64854457, 17.51885478)
+        with self.assertRaisesRegex(ValueError, "outside allowance"):
+            camb.compare_reference(case, receipt, 149.64, 17.51885478)
+        # Full CAMB distances and the flat matter-plus-Lambda reduction are different predictions.
+        with self.assertRaisesRegex(ValueError, "reference score"):
+            camb.compare_reference(case, receipt, 149.64854457, 17.3722398)
+
+    def test_last_multipole_is_checked_in_physical_units(self):
+        case = camb.PLIK
+        receipt = read_json(case.receipt)
+        q = receipt["body"]["backend_point"]["quantities"]
+        reference = {}
+        for field, (first, end, _) in case.spectra.items():
+            reference[field] = {
+                ell: float(Fraction(q[f"{field}[{ell}]"]["value"]) * 2725500**2)
+                for ell in range(first, end)
+            }
+        camb.compare_reference(case, receipt, reference, 588.38908071)
+        reference["tt"][2508] += 1
+        with self.assertRaisesRegex(ValueError, r"outside allowance at tt\[2508\]"):
+            camb.compare_reference(case, receipt, reference, 588.38908071)
+
+
+if __name__ == "__main__":
+    unittest.main()

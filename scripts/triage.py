@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit each idea on the same primary and companion scopes and replay its receipts."""
 import argparse
+import gzip
 import json
 import os
 import platform
@@ -128,6 +129,9 @@ def strict_json(text, source):
 
 
 def read_json(path):
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            return strict_json(stream.read(), path)
     return strict_json(path.read_text(), path)
 
 
@@ -138,16 +142,20 @@ def stable(receipt):
     return {**receipt, "envelope": envelope}
 
 
-def record_receipt(out, stored, receipt, check):
+def record_receipt(out, stored, receipt, check, *, compress=False):
+    path = stored / ("receipt.json.gz" if compress else "receipt.json")
     if check:
-        if stable(receipt) != stable(read_json(stored / "receipt.json")):
+        if stable(receipt) != stable(read_json(path)):
             raise ValueError(f"receipt mismatch: {stored}")
         if (stored / "report.md").read_bytes() != (out / "report.md").read_bytes():
             raise ValueError(f"report mismatch: {stored}")
     else:
         stored.mkdir(parents=True, exist_ok=True)
-        for filename in ("receipt.json", "report.md"):
-            shutil.copyfile(out / filename, stored / filename)
+        if compress:
+            path.write_bytes(gzip.compress((out / "receipt.json").read_bytes(), mtime=0))
+        else:
+            shutil.copyfile(out / "receipt.json", path)
+        shutil.copyfile(out / "report.md", stored / "report.md")
 
 
 def run_process(command, env=None):

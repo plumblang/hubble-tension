@@ -1,0 +1,249 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-92f0e33a4dfecf85a9378d1323fbee50e252eda61d3ba61c9fe454b73b1d5aed",
+    "timestamp_utc": "unix:1797024991",
+    "plumb_version": "0.3.0",
+    "target": "baseline/matched_lcdm_ruler.plumb",
+    "std_lock_sha256": "7f8099449c450ed2289d33747adb13994b73b8f9637fe74d29b65762e3e4a980",
+    "inputs_sha256": "e4ecb0b70f309e0515e121442a22b9535c4d3fab4d8bae916b7d679f38012458",
+    "ir_sha256": "6482409571ec9319ca71634ed16b90fcb4246ad52e56d8ee944059281953319d",
+    "body_sha256": "f478a1a3fd09db7c90565b7dbc31b745d0c06849b337bd838f295d23313cc576",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "backend_point": {
+      "backend": "camb",
+      "adapter_source_revision": "53c1f1c0208f75223cf3da2b163187deb7310f42",
+      "version": "1.6.5",
+      "tier": "T3",
+      "trust": "backend_evaluated",
+      "theory": "matched_lcdm_ruler",
+      "executable_sha256": "51f25d8f8ffaf04d97d64cf80bc6614d912a9974dae4043cd3cb92186c1fea6f",
+      "data_sha256": {
+        "HighLExtrapTemplate_lenspotentialCls.dat": "506ddef3d81ae0b5e62b675742c87f0de09fa2b39a31fdebf3091d3e0197c44f"
+      },
+      "request_sha256": "ccc3a2491d68d4c93be590ef8443961fc45277299febccf97932a3698699cc2c",
+      "configuration": "# camb.drag_horizon gives the comoving sound horizon at drag in Mpc.\n# camb.theta_s gives the angle in radians at z_star, where optical depth excluding reionization reaches one.\n# CLASS theta_s uses peak visibility. CLASS theta_star uses the thermodynamics table crossing.\n# camb.lensed_tt/ee/te give dimensionless D_ell = ell*(ell+1)*C_ell/(2*pi).\n# Lensing, when enabled, uses HMcode 2020 nonlinear matter power at DR6-ACT-lite accuracy settings.\noutput_root = point\nfeedback_level = 1\nnumber_of_threads = 1\nderived_parameters = T\nget_scalar_cls = T\nget_vector_cls = F\nget_tensor_cls = F\nget_transfer = F\ndo_lensing = F\ndo_nonlinear = 0\nl_max_scalar = 300\nk_eta_max_scalar = 750\nhighL_unlensed_cl_template = HighLExtrapTemplate_lenspotentialCls.dat\nscalar_output_file =\nscalar_covariance_output_file =\nlensed_output_file = lensed.dat\noutput_file_headers = T\nCMB_outputscale = 1\nhubble = 6767354479e-8\nuse_physical = T\nombh2 = 2249754018e-11\nomch2 = 1191918509e-10\nomk = 0\nw = -1\nwa = 0\ntemp_cmb = 2.7255\nhelium_fraction = 2459100771e-10\nmassless_neutrinos = 20293333333333334e-16\nmassive_neutrinos = 1\nnu_mass_eigenstates = 1\nshare_delta_neff = F\nnu_mass_degeneracies = 10146666666666666e-16\nomnuh2 = 644866570625114e-18\nrecombination_model = Recfast\nreionization = T\naccurate_reionization = T\nre_use_optical_depth = T\nre_optical_depth = 6013004225e-11\ninitial_condition = 1\npivot_scalar = 0.05\nscalar_amp(1) = 2123076565e-18\nscalar_spectral_index(1) = 9711681806e-10\naccuracy_boost = 1\nl_accuracy_boost = 1\n",
+      "quantities": {
+        "ruler": {
+          "quantity": "camb.drag_horizon",
+          "unit": "Mpc",
+          "value": "14717/100",
+          "declared_error": "1/1000",
+          "print_error": "1/200"
+        }
+      }
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 2,
+        "open_premises": 3,
+        "tested_domain": 11
+      },
+      "open_premise_ids": [
+        "numeric.gl8_quadrature",
+        "regime.low_redshift_flat_matter_lambda",
+        "regime.template_near_fiducial"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:numeric.gl8_quadrature",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.gl8_quadrature` (numerical_approximation) is not discharged: Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.low_redshift_flat_matter_lambda",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.low_redshift_flat_matter_lambda` (regime_approximation) is not discharged: Use flat matter-plus-Lambda distances through z = 2.33, with the massive neutrino in the matter density. Neglect late radiation and the residual scalar density."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "6482409571ec9319ca71634ed16b90fcb4246ad52e56d8ee944059281953319d",
+    "scope_id": "baseline.conditional_desi",
+    "coverage": {
+      "total_obligations": 1,
+      "incomplete": 0,
+      "counts": {
+        "compared": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "baseline.conditional_desi::bao_desi_dr2": {
+        "obligation_id": "baseline.conditional_desi::bao_desi_dr2",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
+              "prediction_sha256": "bridge:matched_lcdm_ruler.bao_ratios",
+              "covariance_sha256": "591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
+              "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
+              "value": "[432707624138781731445/18446744073709551616, 436846240267942560505/18446744073709551616]",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "baseline.conditional_desi::bao_desi_dr2::box.amp": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.amp",
+              "kind": "parameter_domain",
+              "statement": "amp in [2.123076565e-9, 2.123076565e-9]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.g_nu": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.g_nu",
+              "kind": "parameter_domain",
+              "statement": "g_nu in [1.0146666666666666, 1.0146666666666666]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.h": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.h",
+              "kind": "parameter_domain",
+              "statement": "h in [0.6767354479, 0.6767354479]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.helium": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.helium",
+              "kind": "parameter_domain",
+              "statement": "helium in [0.2459100771, 0.2459100771]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.neff": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.neff",
+              "kind": "parameter_domain",
+              "statement": "neff in [3.044, 3.044]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.ruler": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.ruler",
+              "kind": "parameter_domain",
+              "statement": "ruler in [36791 Mpc / 250, 18397 Mpc / 125]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.tau": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.tau",
+              "kind": "parameter_domain",
+              "statement": "tau in [0.06013004225, 0.06013004225]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.tilt": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.tilt",
+              "kind": "parameter_domain",
+              "statement": "tilt in [0.9711681806, 0.9711681806]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.wb": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.wb",
+              "kind": "parameter_domain",
+              "statement": "wb in [0.02249754018, 0.02249754018]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.wc": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.wc",
+              "kind": "parameter_domain",
+              "statement": "wc in [0.1191918509, 0.1191918509]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "baseline.conditional_desi::bao_desi_dr2::box.wnu": {
+              "id": "baseline.conditional_desi::bao_desi_dr2::box.wnu",
+              "kind": "parameter_domain",
+              "statement": "wnu in [0.000644866570625114, 0.000644866570625114]",
+              "introduced_by": "baseline.conditional_desi::bao_desi_dr2"
+            },
+            "numeric.gl8_quadrature": {
+              "id": "numeric.gl8_quadrature",
+              "kind": "numerical_approximation",
+              "statement": "Eight-point Gauss-Legendre distance and age evaluation, with residual checked at selected points only.",
+              "introduced_by": "candidate matched_lcdm_ruler.bao_ratios"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate matched_lcdm_ruler.bao_ratios"
+            },
+            "regime.low_redshift_flat_matter_lambda": {
+              "id": "regime.low_redshift_flat_matter_lambda",
+              "kind": "regime_approximation",
+              "statement": "Use flat matter-plus-Lambda distances through z = 2.33, with the massive neutrino in the matter density. Neglect late radiation and the residual scalar density.",
+              "introduced_by": "candidate matched_lcdm_ruler.bao_ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate matched_lcdm_ruler.bao_ratios"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "bounded_gaussian",
+        "bridge_id": "matched_lcdm_ruler.bao_ratios",
+        "measures": {
+          "backend.bindings": "ruler",
+          "chi2.hi": "436846240267942560505/18446744073709551616",
+          "chi2.lo": "432707624138781731445/18446744073709551616",
+          "tier": "T3",
+          "trust": "backend_evaluated"
+        }
+      }
+    }
+  }
+}

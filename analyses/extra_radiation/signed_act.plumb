@@ -1,0 +1,70 @@
+-- ACT DR6 P-ACT-LB signed N_eff minimum, p-actlite-l-b_neff_camb.minimum.
+-- CAMB 1.6.5 set_cosmology with mnu=0.06 eV and the archived helium fraction.
+import std.cosmology.cmb.act_dr6_spectra
+
+theory signed_act {
+  h in [0.6686827166, 0.6686827166]
+  wb in [0.02235638308, 0.02235638308]
+  wc in [0.1146573917, 0.1146573917]
+  neff in [2.833508707, 2.833508707]
+  g_nu in [1.0146666666666666, 1.0146666666666666]
+  wnu in [0.0006111246359988895, 0.0006111246359988895]
+  helium in [0.2429672136, 0.2429672136]
+  amp in [2.111899743e-9, 2.111899743e-9]
+  tilt in [0.9653112163, 0.9653112163]
+  tau in [0.06240901977, 0.06240901977]
+  A_act in [1.001939683, 1.001939683]
+  P_act in [1.001371217, 1.001371217]
+  assume regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  tt(l in range(576, 6326)) from camb.lensed_tt(
+      h,
+      wb,
+      wc,
+      neff,
+      g_nu,
+      wnu,
+      helium,
+      amp,
+      tilt,
+      tau,
+      l,
+      6e-16
+  )
+  te(l in range(576, 6326)) from camb.lensed_te(
+      h,
+      wb,
+      wc,
+      neff,
+      g_nu,
+      wnu,
+      helium,
+      amp,
+      tilt,
+      tau,
+      l,
+      3e-17
+  )
+  ee(l in range(576, 6326)) from camb.lensed_ee(
+      h,
+      wb,
+      wc,
+      neff,
+      g_nu,
+      wnu,
+      helium,
+      amp,
+      tilt,
+      tau,
+      l,
+      2e-17
+  )
+  predict cmb.act_dr6_tt_bandpower(band) =
+      act_dr6_tt_response(act_dr6_camb_power(act_dr6_band_mean(tt, band)), A_act)
+  predict cmb.act_dr6_te_bandpower(band) =
+      act_dr6_te_response(act_dr6_camb_power(act_dr6_band_mean(te, band)), A_act, P_act)
+  predict cmb.act_dr6_ee_bandpower(band) =
+      act_dr6_ee_response(act_dr6_camb_power(act_dr6_band_mean(ee, band)), A_act, P_act)
+  predict cmb.act_dr6_calibration = A_act
+}

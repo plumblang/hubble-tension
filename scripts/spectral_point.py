@@ -15,12 +15,14 @@ import sys
 import tarfile
 import tempfile
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from zipfile import ZipFile
 
 import camb
 import numpy as np
 import yaml
+import camb_points
 from cobaya.likelihoods.planck_2018_highl_plik.TTTEEE_lite_native import TTTEEE_lite_native
 from cobaya.likelihoods.planck_2018_lowl.EE import EE
 from cobaya.likelihoods.planck_2018_lowl.TT import TT
@@ -163,7 +165,7 @@ def build_class(cache, work, name):
     src = work / f"{Path(repo).name}-{commit}"
     binary = src / "class"
     subprocess.run(
-        ["make", "-j2", "CC=gcc -std=gnu17", "class"],
+        ["make", "-j2", f"CC={os.environ.get('CC', 'gcc')} -std=gnu17", "class"],
         cwd=src,
         check=True,
         stdout=sys.stderr,
@@ -245,7 +247,7 @@ def class_control(name, point, lcdm):
     return control
 
 
-def camb_spectra(point, z):
+def camb_params(point):
     params = camb.CAMBparams()
     params.set_cosmology(
         **{k: float(point[k]) for k in ("H0", "ombh2", "omch2", "nnu", "tau")},
@@ -257,6 +259,11 @@ def camb_spectra(point, z):
     params.Accuracy.lAccuracyBoost = 1.2
     params.min_l_logl_sampling = 6000
     params.DoLateRadTruncation = False
+    return params
+
+
+def camb_spectra(point, z):
+    params = camb_params(point)
     results = camb.get_results(params)
     tt, ee, _, te = results.get_lensed_scalar_cls(lmax=9000, CMB_unit="muK").T
     print("solver CAMB", camb.__version__, "binary_sha256", digest(Path(camb.baseconfig.camblib._name)))
@@ -266,6 +273,52 @@ def camb_spectra(point, z):
         results.comoving_radial_distance(z),
         299792.458 / results.hubble_parameter(z),
     )
+
+
+def check_camb_receipts(point, cl, rd, scores, z, bao_chi2, calibration, control):
+    params = camb_params(point)
+    massive = Fraction(str(params.nu_mass_degeneracies[0]))
+    expected = {
+        "hubble": point["H0"], "ombh2": point["ombh2"], "omch2": point["omch2"],
+        "massless_neutrinos": Fraction(point["nnu"]) - massive,
+        "nu_mass_degeneracies": massive, "omnuh2": str(params.omnuh2),
+        "helium_fraction": point["YHe"], "scalar_amp(1)": point["As"],
+        "scalar_spectral_index(1)": point["ns"], "re_optical_depth": point["tau"],
+    }
+    # Match the native flat late-distance model. The CAMB distance score is a separate diagnostic.
+    h0 = float(point["H0"])
+    om = (params.ombh2 + params.omch2 + params.omnuh2) / (h0 / 100)**2
+    nodes, weights = np.polynomial.legendre.leggauss(8)
+
+    def dh(redshift):
+        return 299792.458 / (h0 * np.sqrt(1 + om * ((1 + redshift)**3 - 1)))
+
+    dm = z / 2 * (dh(np.outer(z / 2, 1 + nodes)) @ weights)
+    a = float(calibration["A_planck"])
+    for candidate, values, score in (
+        (camb_points.RULER, rd, bao_chi2(dm, dh(z), rd)),
+        (camb_points.ACT, cl, scores["ACT DR6 CMB-only TT TE EE"] + ((a - 1) / 0.003)**2),
+        (camb_points.PLIK, cl, scores["Planck Plik-lite TT TE EE"] + ((a - 1) / 0.0025)**2),
+    ):
+        case = candidate.control if control else candidate
+        receipt = read_json(case.receipt)
+        body = receipt["body"]
+        ini = body["backend_point"]["configuration"]
+        config = dict(line.split(" = ", 1) for line in ini.splitlines()
+                      if not line.startswith("#") and " = " in line)
+        for key, value in expected.items():
+            if Fraction(config[key]) != Fraction(value):
+                raise ValueError(f"{case.theory}: CAMB setting {key} differs from the published point")
+        for key in {"signed_act": ("A_act", "P_act"), "signed_plik": ("A_planck",)}.get(candidate.theory, ()):
+            origin = f"{case.scope}::{case.block}"
+            assumptions = body["findings"][origin]["assumptions"]["assumptions"]
+            declaration = assumptions[f"{origin}::box.{key}"]["statement"]
+            value = Fraction(calibration["A_planck" if key == "A_act" else key])
+            if any(Fraction(bound) != value for bound in declaration.split("[", 1)[1][:-1].split(",")):
+                raise ValueError(f"{case.theory}: unmatched {key} calibration")
+        maxima = camb_points.compare_reference(case, receipt, values, score)
+        print(case.theory, f"reference χ² {score:.8f}", "largest residuals beyond print rounding",
+              ", ".join(f"{key} {float(error):.8g}" for error, key in maxima.values()), flush=True)
 
 
 def cmb_likelihoods(cache, work):
@@ -322,7 +375,7 @@ def print_scores(name, rd, rd_ref, a_cal, p_cal, scores, reference):
     sys.stdout.flush()
 
 
-def run(cache, names):
+def run(cache, names, check_camb=False):
     cache.mkdir(parents=True, exist_ok=True)
     lcdm = lcdm_inputs(cache)
     for host, path, pin in FILES:
@@ -365,6 +418,9 @@ def run(cache, names):
             reference[bao_key] = bao_chi2(dm_ref, dh_ref, rd_ref)
             scores = cmb_scores(likelihoods, cl, a_cal, p_cal)
             scores[bao_key] = bao_chi2(dm, dh, rd)
+            if check_camb and name == "extra_radiation":
+                check_camb_receipts(point, cl, rd, scores, z, bao_chi2, point, False)
+                check_camb_receipts(lcdm, cl_ref, rd_ref, reference, z, bao_chi2, point, True)
             if name == "early_dark_energy":
                 # Hold every distance and the DR2 reduction fixed; change only the ruler.
                 fluid_key = "DESI DR2 with 140.7353 Mpc fluid ruler"
@@ -378,5 +434,10 @@ if __name__ == "__main__":
     cases = ("early_dark_energy", *CHAINS)
     parser.add_argument("analysis", choices=("baseline", *cases, "all"))
     parser.add_argument("download_cache", type=Path)
+    parser.add_argument("--check-camb-receipts", action="store_true",
+                        help="check the signed radiation pair against the six native CAMB receipts")
     args = parser.parse_args()
-    run(args.download_cache.resolve(), cases if args.analysis == "all" else (args.analysis,))
+    if args.check_camb_receipts and args.analysis not in ("extra_radiation", "all"):
+        parser.error("--check-camb-receipts needs extra_radiation or all")
+    run(args.download_cache.resolve(), cases if args.analysis == "all" else (args.analysis,),
+        args.check_camb_receipts)

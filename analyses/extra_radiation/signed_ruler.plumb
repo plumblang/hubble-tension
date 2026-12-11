@@ -1,0 +1,28 @@
+-- ACT DR6 P-ACT-LB signed N_eff minimum, p-actlite-l-b_neff_camb.minimum.
+-- CAMB 1.6.5 set_cosmology with mnu=0.06 eV and the archived helium fraction.
+import baseline.conditional_desi (regime.low_redshift_flat_matter_lambda)
+import std.cosmology.expansion
+
+theory signed_ruler {
+  h in [0.6686827166, 0.6686827166]
+  wb in [0.02235638308, 0.02235638308]
+  wc in [0.1146573917, 0.1146573917]
+  neff in [2.833508707, 2.833508707]
+  g_nu in [1.0146666666666666, 1.0146666666666666]
+  wnu in [0.0006111246359988895, 0.0006111246359988895]
+  helium in [0.2429672136, 0.2429672136]
+  amp in [2.111899743e-9, 2.111899743e-9]
+  tilt in [0.9653112163, 0.9653112163]
+  tau in [0.06240901977, 0.06240901977]
+  ruler: Mpc from camb.drag_horizon(h, wb, wc, neff, g_nu, wnu, helium, amp, tilt, tau, 0.001 Mpc)
+  def matter_fraction = (wb + wc + wnu) / h^2
+  def H0: km/s/Mpc = h * H100
+  predict bao_ratios assuming regime.low_redshift_flat_matter_lambda,
+      numeric.gl8_quadrature,
+      regime.template_near_fiducial,
+      ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = c / (H0 * ruler) * gl8_flat_chi(z, matter_fraction)
+    bao.d_h_over_r_d(z) = c / (H0 * ruler * E_flat(z, matter_fraction))
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
+  }
+}

@@ -77,6 +77,8 @@ python scripts/project_dovekie.py --plumb /path/to/plumb
 python scripts/project_h0dn.py --plumb /path/to/plumb
 ```
 
+The [Boltzmann point comparisons](research/09-spectral-points.md) include separate signed-radiation and matched ΛCDM receipts for ACT DR6, Planck Plik-lite and conditional DESI DR2. These diagnostics sit outside the 264 campaign audits.
+
 Independent background checks use CAMB 1.6.5, CLASS commit `3ad9caf3f9425cc7d6e17298e82c5b7b61f7bee3` and CLASS_EDE commit `5a131c91d657dd9a7c6364cc45b038710f8d0d97`. Run the applicable backends with NumPy available.
 
 ```sh
