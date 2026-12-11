@@ -1,0 +1,107 @@
+"""Cross-check the screened control against the ten released paired hosts."""
+
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import unittest
+from fractions import Fraction
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from triage import ROOT, read_json, run_audit
+
+
+ANALYSIS = Path("analyses/screened_fifth_force")
+
+
+def host_score(rows, rho, x):
+    # Independent least-squares reduction. The two anchor zero points add a
+    # rank-one mode. A freely fitted common shift absorbs it entirely.
+    values = []
+    for row in rows:
+        a = float(row["sigma_ceph_h0dn_host"])
+        b = float(row["sigma_trgb_host"])
+        variance = a * a + b * b - 2 * rho * a * b
+        observed = float(row["mu_ceph_r24_printed"]) - 0.001 - float(row["mu_trgb_f115w"])
+        values.append((observed, 1 / variance))
+    precision = sum(w for _, w in values)
+    mean = sum(y * w for y, w in values) / precision
+    scatter = sum(w * (y - mean) ** 2 for y, w in values)
+    if x is None:
+        return scatter
+    cepheid = 11.25 * math.log10(1 + x)
+    tip = 2.5 * math.log10((1 - 0.04663 * (1 + x) ** 8.389) / (1 - 0.04663))
+    return scatter + (mean - (tip - cepheid)) ** 2 / (1 / precision + 2 * 0.025**2)
+
+
+class ScreenedControlsTest(unittest.TestCase):
+    def setUp(self):
+        binary = shutil.which(os.environ.get("PLUMB_BIN", "plumb"))
+        if binary is None and "PLUMB_BIN" not in os.environ:
+            self.skipTest("set PLUMB_BIN to the Plumb executable")
+        self.assertIsNotNone(binary, "PLUMB_BIN does not name an executable")
+        self.binary = str(Path(binary).resolve())
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.tmp = Path(temp.name)
+
+    def check(self, module):
+        target = ANALYSIS / module
+        receipt, _ = run_audit([self.binary, "check", str(target), "--locked"],
+                               self.tmp / target.stem, target)
+        body = receipt["body"]
+        self.assertEqual(body["expectations"], dict.fromkeys(body["findings"], True))
+        return body["findings"]
+
+    def test_primary_omissions_and_parameter_reads(self):
+        self.check("controls.plumb")
+        subprocess.run(
+            [sys.executable, str(ANALYSIS / "verify_controls.py"),
+             str(self.tmp / "controls/receipt.json")],
+            check=True, cwd=ROOT, stdout=subprocess.DEVNULL,
+        )
+
+    def test_correlation_sensitivity(self):
+        findings = self.check("host_covariance.plumb")
+        table = ROOT.with_name("plumb") / "std/data/cchp_r24_paired.table.json"
+        if not table.is_file():
+            self.skipTest("the independent calculation uses the sibling Plumb checkout")
+        rows = [r["values"] for r in read_json(table)["rows"]]
+        self.assertEqual(len(rows), 10)
+        submitted = float(read_json(ROOT / ANALYSIS / "witness.json")["x"])
+        controls = {
+            "published_independence": (0, submitted),
+            "alternative_half": (0.5, 0.020),
+            "offset_at_limit": (0.77558, None),
+            "no_common_offset": (0.77559, None),
+        }
+        for suffix, rho in (("below", 0.40719), ("above", 0.40720), ("half", 0.5)):
+            controls[f"null_{suffix}"] = (rho, 0)
+            controls[f"screened_{suffix}"] = (rho, submitted)
+        self.assertEqual(set(findings), set(controls) | {"common_offset_range"})
+        for name, (rho, x) in controls.items():
+            with self.subTest(control=name):
+                score = host_score(rows, rho, x)
+                for key in ("chi2_min.lo", "chi2_min.hi"):
+                    bound = Fraction(findings[name]["measures"][key])
+                    self.assertAlmostEqual(float(bound), score, delta=1e-9)
+
+    def test_alternate_primary_changes_only_enhancement(self):
+        point = read_json(ROOT / ANALYSIS / "witness.json")
+        point["x"] = "0.020"
+        fixed = self.tmp / "fixed.json"
+        fixed.write_text(json.dumps(point))
+        scope = "std.cosmology.expansion"
+        command = [self.binary, "audit", str(ANALYSIS / "candidate.plumb"), "--locked",
+                   "--theory", "screened_fifth_force", "--scope", scope, "--fix", str(fixed)]
+        receipt, _ = run_audit(command, self.tmp / "alternate", ANALYSIS)
+        body = receipt["body"]
+        self.assertEqual(body["audit_summary"]["fixed_parameters"], point)
+        self.assertEqual(body["audit_summary"]["status"], "accommodation")
+        joint = body["findings"][f"{scope}::global_joint"]
+        self.assertEqual(joint["disposition"]["outcome"]["outcome"], "compared")
+        self.assertEqual(Fraction(joint["measures"]["witness.x"]), Fraction(1, 50))
+        self.assertEqual(len(body["findings"]), 9)

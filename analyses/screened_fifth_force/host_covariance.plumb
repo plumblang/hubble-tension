@@ -1,0 +1,167 @@
+-- R24 Table A1, F25 Table 2, and H0DN host errors. Vary only the
+-- within-galaxy correlation of the two host measurements. Keep independent
+-- photometric zero points, exact geometry cancellation and all ten galaxies.
+import analyses.screened_fifth_force.candidate
+import std.cosmology.same_host
+
+assumption stat.hypothetical_pair_correlation: StatisticalModel
+    "One assumed host correlation for every pair, with no correlation between hosts. The releases do not measure it."
+
+compare published_independence: cchp_r24_ceph_minus_trgb ~ screened_fifth_force
+  at x = 0.032
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+inference hosts_below: Vector[paired_axes, mag] {
+  value paired["mu_ceph_r24_printed"] - 0.001 mag - paired["mu_trgb_f115w"]
+  shared ngc4258_geom along 1 - 1
+  shared n4258_ceph_intercept along 1
+  shared n4258_trgb_tip along -1
+  noise gaussian(
+      sigma = sqrt(
+          paired["sigma_ceph_h0dn_host"]^2
+              + paired["sigma_trgb_host"]^2
+              - 2 * 0.40719 * paired["sigma_ceph_h0dn_host"] * paired["sigma_trgb_host"]
+      )
+  ) assuming stat.hypothetical_pair_correlation
+  derived from r22_ceph_host_overlap, f25_trgb_overlap
+  conditioned on matched_host_reduction requires calibration.n4258_only,
+      regime.paired_stellar_reduction
+}
+
+compare screened_below: hosts_below ~ screened_fifth_force
+  at x = 0.032
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+compare null_below: hosts_below ~ screened_fifth_force
+  at x = 0
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+inference hosts_above: Vector[paired_axes, mag] {
+  value paired["mu_ceph_r24_printed"] - 0.001 mag - paired["mu_trgb_f115w"]
+  shared ngc4258_geom along 1 - 1
+  shared n4258_ceph_intercept along 1
+  shared n4258_trgb_tip along -1
+  noise gaussian(
+      sigma = sqrt(
+          paired["sigma_ceph_h0dn_host"]^2
+              + paired["sigma_trgb_host"]^2
+              - 2 * 0.4072 * paired["sigma_ceph_h0dn_host"] * paired["sigma_trgb_host"]
+      )
+  ) assuming stat.hypothetical_pair_correlation
+  derived from r22_ceph_host_overlap, f25_trgb_overlap
+  conditioned on matched_host_reduction requires calibration.n4258_only,
+      regime.paired_stellar_reduction
+}
+
+compare screened_above: hosts_above ~ screened_fifth_force
+  at x = 0.032
+  accept chi2 <= 18
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare null_above: hosts_above ~ screened_fifth_force
+  at x = 0
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+inference hosts_half: Vector[paired_axes, mag] {
+  value paired["mu_ceph_r24_printed"] - 0.001 mag - paired["mu_trgb_f115w"]
+  shared ngc4258_geom along 1 - 1
+  shared n4258_ceph_intercept along 1
+  shared n4258_trgb_tip along -1
+  noise gaussian(
+      sigma = sqrt(
+          paired["sigma_ceph_h0dn_host"]^2
+              + paired["sigma_trgb_host"]^2
+              - 2 * 0.5 * paired["sigma_ceph_h0dn_host"] * paired["sigma_trgb_host"]
+      )
+  ) assuming stat.hypothetical_pair_correlation
+  derived from r22_ceph_host_overlap, f25_trgb_overlap
+  conditioned on matched_host_reduction requires calibration.n4258_only,
+      regime.paired_stellar_reduction
+}
+
+compare screened_half: hosts_half ~ screened_fifth_force
+  at x = 0.032
+  accept chi2 <= 18
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare null_half: hosts_half ~ screened_fifth_force
+  at x = 0
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+-- Hold all other primary coordinates fixed in the separate audit.
+compare alternative_half: hosts_half ~ screened_fifth_force
+  at x = 0.02
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+-- Every screened prediction in the study lies inside this enlarged
+-- constant-offset box. Only the scatter between galaxies can exclude it.
+claim common_offset_range: forall x in [0, 0.35],
+    -3 mag < ff_trgb_contrast(x) - ff_cepheid_mu_shift(x) < 3 mag
+  assuming ontology.cand.screened_fifth_force
+  expect conditional_result
+  by interval_enclosure
+
+theory common_offset {
+  offset in [-3, 3] mag
+  predict local_ladder.ceph_host_true_minus_gr = 0 mag
+  predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
+  predict local_ladder.trgb_host_minus_n4258_correction = offset
+}
+
+inference hosts_at_limit: Vector[paired_axes, mag] {
+  value paired["mu_ceph_r24_printed"] - 0.001 mag - paired["mu_trgb_f115w"]
+  shared ngc4258_geom along 1 - 1
+  shared n4258_ceph_intercept along 1
+  shared n4258_trgb_tip along -1
+  noise gaussian(
+      sigma = sqrt(
+          paired["sigma_ceph_h0dn_host"]^2
+              + paired["sigma_trgb_host"]^2
+              - 2 * 0.77558 * paired["sigma_ceph_h0dn_host"] * paired["sigma_trgb_host"]
+      )
+  ) assuming stat.hypothetical_pair_correlation
+  derived from r22_ceph_host_overlap, f25_trgb_overlap
+  conditioned on matched_host_reduction requires calibration.n4258_only,
+      regime.paired_stellar_reduction
+}
+
+compare offset_at_limit: hosts_at_limit ~ common_offset
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+inference hosts_strong: Vector[paired_axes, mag] {
+  value paired["mu_ceph_r24_printed"] - 0.001 mag - paired["mu_trgb_f115w"]
+  shared ngc4258_geom along 1 - 1
+  shared n4258_ceph_intercept along 1
+  shared n4258_trgb_tip along -1
+  noise gaussian(
+      sigma = sqrt(
+          paired["sigma_ceph_h0dn_host"]^2
+              + paired["sigma_trgb_host"]^2
+              - 2 * 0.77559 * paired["sigma_ceph_h0dn_host"] * paired["sigma_trgb_host"]
+      )
+  ) assuming stat.hypothetical_pair_correlation
+  derived from r22_ceph_host_overlap, f25_trgb_overlap
+  conditioned on matched_host_reduction requires calibration.n4258_only,
+      regime.paired_stellar_reduction
+}
+
+compare no_common_offset: hosts_strong ~ common_offset
+  accept chi2 <= 18
+  expect conflict certified_enclosure
+  by consistency_graph

@@ -38,3 +38,18 @@ out=$(mktemp -d)
 plumb check analyses/screened_fifth_force/controls.plumb --out "$out"
 python analyses/screened_fifth_force/verify_controls.py "$out/receipt.json"
 ```
+
+## Sensitivity to within-host covariance
+
+The same-host comparison pairs R24 Table A1 HST Cepheid moduli with F25 Table 2 JWST F115W red-giant tips, using the H0DN host-only Cepheid errors. The shared NGC 4258 geometric distance cancels. Its two photometric zero points remain independent at 0.025 mag each. For this sensitivity test only, give the two measurements within each of the ten galaxies a common assumed correlation $\rho$. Keep the marginal errors fixed and assume no host error shared between galaxies. The releases do not measure $\rho$. [R24](https://arxiv.org/abs/2408.11770v2) · [F25](https://arxiv.org/abs/2408.06153v3) · [H0DN](https://github.com/StefCas789/H0DN/tree/cc0a4b9f36e65470d514f254a3c5cffa463fbd94) · [Plumb comparisons](host_covariance.plumb)
+
+The submitted $x=0.032$ gives χ² = 13.2588 under independence. It crosses the working budget of 18 between $\rho=0.40719$ and $0.40720$. At $\rho=0.5$ its χ² is 19.8253. Holding all other coordinates fixed and changing only $x$ to 0.020 gives **12.0570** and still meets all eight primary budgets. The primary classification remains `accommodation`. The two checks reuse ladder data and their scores cannot be added.
+
+A stronger test allows an arbitrary common predicted offset. Let $d_i$ be each adjusted Cepheid-minus-tip modulus, $a_i,b_i$ the two host errors and $v_i=a_i^2+b_i^2-2\rho a_i b_i$. The covariance is $\mathrm{diag}(v_i)+2(0.025\,\mathrm{mag})^2\mathbf{1}\mathbf{1}^T$. Fitting one offset absorbs the common term. The minimum χ² is the weighted scatter $\sum_i(d_i-\bar d)^2/v_i$, where $\bar d$ uses weights $1/v_i$. Every fixed-offset score increases with $\rho$ as the diagonal variances shrink, so the minimum cannot decrease. It crosses 18 between **0.77558 and 0.77559**. Above this crossing, the scatter alone excludes every common shift, including $0\le x\le0.35$ in this model. Host-dependent responses would require a separate calculation.
+
+The brackets describe numerical crossings in this assumed covariance family. They supply no evidence that the actual correlation lies near either crossing. The [independent calculation](../../scripts/test_screened_controls.py) checks the released rows against Plumb and replays the alternate primary point. Run from the study root with the pinned Plumb checkout alongside it.
+
+```sh
+plumb check analyses/screened_fifth_force/host_covariance.plumb
+PLUMB_BIN=plumb python -m unittest discover -s scripts -p 'test_screened_controls.py'
+```
