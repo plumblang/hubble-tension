@@ -1,0 +1,37 @@
+--- a/hyrec/history.h
++++ b/hyrec/history.h
+@@ -79,0 +80,2 @@
++   struct background *trigger_background;
++   double *trigger_vector;
+@@ -83,0 +86 @@
++double rec_internal_expansion(REC_COSMOPARAMS *param, double z);
+--- a/hyrec/history.c
++++ b/hyrec/history.c
+@@ -68 +68 @@
+-double rec_HubbleConstant(REC_COSMOPARAMS *param, double z) {
++double rec_internal_expansion(REC_COSMOPARAMS *param, double z) {
+--- a/source/thermodynamics.c
++++ b/source/thermodynamics.c
+@@ -78,0 +79,13 @@
++
++double rec_HubbleConstant(REC_COSMOPARAMS *param, double z) {
++  struct background *bg = param->trigger_background;
++  double *v = param->trigger_vector;
++  int last = 0;
++  double tau;
++  if (background_tau_of_z(bg,z,&tau) == _FAILURE_ ||
++      background_at_tau(bg,tau,bg->short_info,bg->inter_normal,&last,v) == _FAILURE_) {
++    fprintf(stderr, "H(z) lookup failed at z=%.17g: %s\n", z, bg->error_message);
++    exit(EXIT_FAILURE);
++  }
++  return v[bg->index_bg_H] * _c_ / _Mpc_over_m_;
++}
+@@ -3153,0 +3167,2 @@
++  param.trigger_background = pba;
++  param.trigger_vector = pvecback;
+@@ -3271,0 +3287,5 @@
++  if (pth->thermodynamics_verbose > 0) {
++    printf("TriggerCLASS / internal HyRec H at z=1100: %.12g, z=4959: %.12g\n",
++           rec_HubbleConstant(&param,1100.) / rec_internal_expansion(&param,1100.),
++           rec_HubbleConstant(&param,4959.) / rec_internal_expansion(&param,4959.));
++  }

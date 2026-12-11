@@ -1,0 +1,447 @@
+-- TriggerCLASS c1fd794f. Cold NEDE uses the archived runNEDE_base_wH0
+-- optimizer. Flat controls use the published P-ACT-lite LCDM minimum.
+-- All 45 TT, 45 TE and 45 EE bands are pre-calibration D_ell in uK^2.
+import analyses.cold_nede.candidate (ontology.cand.cold_nede)
+import std.cosmology.cmb.act_dr6_spectra
+
+assumption ontology.trigger_lcdm: PhysicalOntology
+    "Flat Lambda CDM with the archived ACT minimum, N_eff = 3.044 and one 0.06 eV thermal species, with no transition."
+
+assumptions RegimeApproximation {
+  regime.trigger_matching
+      "Use Junction_tag = 1 to match the density and velocity perturbations at the archived Cold NEDE transition."
+  regime.trigger_hmcode
+      "Use the bundled HMcode nonlinear prescription for lensing wherever TriggerCLASS applies it, with its high-redshift fallback to linear power."
+  regime.trigger_lensing_checks
+      "Test two alternatives at base resolution, linear power alone and the bundled Halofit prescription where available."
+  regime.trigger_recfast
+      "Use the default CLASS RECFAST implementation with the TriggerCLASS background."
+  regime.trigger_full "Use the bundled November 2011 hydrogen solver with MODEL = FULL."
+  regime.trigger_simple
+      "Diagnostic only. The bundled HyRec interface ships with MODEL = RECFAST, an effective hydrogen atom with the single fudge factor 1.14."
+  regime.trigger_internal
+      "Diagnostic only. The internal HyRec H(z) omits the decaying fluid and treats massive species approximately during recombination."
+  regime.trigger_direct
+      "Supply the TriggerCLASS H(z) in inverse seconds to every expansion-rate call in the bundled recombination solver."
+}
+
+assumption numerics.trigger_bands: NumericalApproximation
+    "Use the printed TriggerCLASS spectra with the production ACT DR6 windows. The settings probe numerical sensitivity at fixed inputs. They supply no continuous solver-error bound."
+
+artifact trigger_bands: CSV[uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2]
+  from "analyses/cold_nede/trigger_act.csv"
+  axes act_dr6_cmbonly_axes
+  layout table
+  labels "id"
+  rows 135
+
+-- A fixed direction from the full_lens column after fitting three free
+-- amplitudes. Cauchy-Schwarz needs neither optimality nor exact rounding.
+def w =
+    [
+        0.0236016383,
+        -0.00643480558,
+        0.01990834893,
+        0.03818661472,
+        -0.00875429507,
+        0.01334329388,
+        -0.02123603206,
+        -0.02013307179,
+        0.02384733346,
+        0.00053016151,
+        0.05535478065,
+        -0.05559029048,
+        -0.06369326063,
+        0.04851786473,
+        -0.17354490014,
+        0.0601326463,
+        -0.11599475957,
+        -0.11745815857,
+        0.16332386371,
+        -0.2093904156,
+        -0.11408237107,
+        0.0592229796,
+        -0.09301717274,
+        -0.21682855907,
+        -0.07676175602,
+        -0.895358158,
+        0.70035743765,
+        0.23216337772,
+        -0.36896429018,
+        0.7732782169,
+        0.1479698944,
+        -0.41445755695,
+        3.31420345066,
+        -0.23548688571,
+        2.34946665934,
+        -2.94863587156,
+        -0.14050190941,
+        -5.84328067986,
+        8.90477463758,
+        -4.84029715646,
+        6.58999021788,
+        -3.32293967644,
+        -2.7895694177,
+        -2.26303603588,
+        -1.24769109141,
+        0.25930372494,
+        -0.12851570066,
+        0.38789315094,
+        -0.01330331587,
+        -0.33840054604,
+        -0.33664924759,
+        0.90433552678,
+        -0.18500176556,
+        0.38960006807,
+        0.70843428066,
+        0.55582093388,
+        0.33720805437,
+        -0.30933601413,
+        -0.7249921336,
+        -1.2730462108,
+        1.06137409324,
+        0.51660658213,
+        -1.85992750972,
+        -1.55548012244,
+        0.12027995807,
+        -1.35244311869,
+        -0.21709243853,
+        1.19590912694,
+        2.69301267564,
+        -0.87836872843,
+        0.42764301725,
+        0.74401511029,
+        -2.06493639805,
+        1.15692240876,
+        -2.45896838793,
+        -5.36080396952,
+        -6.92749229454,
+        -0.86445232388,
+        -2.55265129111,
+        -5.92616217973,
+        0.75696992971,
+        -1.7579861607,
+        4.77773617372,
+        8.07509192252,
+        -0.57640995943,
+        -3.48520418301,
+        4.27239553827,
+        -4.83976607056,
+        -0.73221151789,
+        -1.15424058793,
+        0.19515763761,
+        -1.48316807822,
+        0.55928812277,
+        1.81646351586,
+        -4.93905367883,
+        -3.02169644717,
+        -3.32654669135,
+        -1.547359077,
+        -3.56119715953,
+        0.65314402063,
+        -1.55877338871,
+        -12.93829063278,
+        2.27802126103,
+        -3.08487690437,
+        -1.59116726036,
+        0.85033662863,
+        4.49703287881,
+        -0.41976564414,
+        10.79756420711,
+        5.50689600104,
+        2.87235187334,
+        6.3060973865,
+        4.52458135428,
+        1.7513214219,
+        7.82460301312,
+        -7.77729677263,
+        -7.52210814517,
+        3.12066118287,
+        -3.13293222526,
+        15.68464338914,
+        6.65921648503,
+        1.88512699592,
+        3.82303049512,
+        3.38064089401,
+        -0.520047827,
+        -0.06291480415,
+        3.263488332,
+        -2.61677145517,
+        0.32053930977,
+        -0.73914512613,
+        -3.08251240232,
+        -1.26554501399,
+        -0.70759534125,
+        -0.29155593836,
+        0.01257717629
+    ]
+
+def observed_projection = sum(i in range(0, 135), w[i] * act_dr6_cmbonly_bandpowers[i]["power_uk2"])
+
+def projected_variance = dot(w, matvec(act_dr6_cmbonly_covariance, w)) * 1 K^4
+
+table settings(recfast, full)
+  | base => 0, 6
+  | lens => 1, 7
+  | fine => 2, 8
+  | wide => 3, 9
+
+table lensing_controls(recfast, full)
+  | linear => 4, 10
+  | halofit => 5, 11
+
+def model_band(s, b): K^2 =
+    if s == 0 then
+        trigger_bands[b]["recfast_base"]
+    else if s == 1 then
+        trigger_bands[b]["recfast_lens"]
+    else if s == 2 then
+        trigger_bands[b]["recfast_fine"]
+    else if s == 3 then
+        trigger_bands[b]["recfast_wide"]
+    else if s == 4 then
+        trigger_bands[b]["recfast_linear"]
+    else if s == 5 then
+        trigger_bands[b]["recfast_halofit"]
+    else if s == 6 then
+        trigger_bands[b]["full_base"]
+    else if s == 7 then
+        trigger_bands[b]["full_lens"]
+    else if s == 8 then
+        trigger_bands[b]["full_fine"]
+    else if s == 9 then
+        trigger_bands[b]["full_wide"]
+    else if s == 10 then
+        trigger_bands[b]["full_linear"]
+    else if s == 11 then
+        trigger_bands[b]["full_halofit"]
+    else if s == 12 then
+        trigger_bands[b]["simple_internal"]
+    else if s == 13 then
+        trigger_bands[b]["simple_direct"]
+    else if s == 14 then
+        trigger_bands[b]["full_internal"]
+    else if s == 15 then
+        trigger_bands[b]["lcdm_recfast"]
+    else if s == 16 then
+        trigger_bands[b]["lcdm_full"]
+    else
+        1 K^2 / 0
+
+def residual(s, A, P): K^2 =
+    observed_projection
+        - (
+            act_dr6_tt_response(sum(i in range(0, 45), w[i] * model_band(s, i)), A)
+                + act_dr6_te_response(sum(i in range(45, 90), w[i] * model_band(s, i)), A, P)
+                + act_dr6_ee_response(sum(i in range(90, 135), w[i] * model_band(s, i)), A, P)
+        )
+
+claim positive_variance: 167.456 uK^4 < projected_variance < 167.457 uK^4
+  assuming stat.act_dr6_lite_marginal
+  expect conditional_result
+  by exact_rational
+
+claim recfast_calibrations: forall row in settings,
+    forall A in [0.5, 1.5], forall P in [0.9, 1.1], residual(row["recfast"], A, P) > 167.45 uK^2
+  assuming ontology.cand.cold_nede,
+      regime.trigger_matching,
+      regime.trigger_hmcode,
+      regime.trigger_recfast,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  expect conditional_result
+  by interval_enclosure
+
+claim full_calibrations: forall row in settings,
+    forall A in [0.5, 1.5], forall P in [0.9, 1.1], residual(row["full"], A, P) > 167.45 uK^2
+  assuming ontology.cand.cold_nede,
+      regime.trigger_matching,
+      regime.trigger_hmcode,
+      regime.trigger_full,
+      regime.trigger_direct,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  expect conditional_result
+  by interval_enclosure
+
+claim recfast_lensing_controls: forall row in lensing_controls,
+    forall A in [0.5, 1.5], forall P in [0.9, 1.1], residual(row["recfast"], A, P) > 167.45 uK^2
+  assuming ontology.cand.cold_nede,
+      regime.trigger_matching,
+      regime.trigger_lensing_checks,
+      regime.trigger_recfast,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  expect conditional_result
+  by interval_enclosure
+
+claim full_lensing_controls: forall row in lensing_controls,
+    forall A in [0.5, 1.5], forall P in [0.9, 1.1], residual(row["full"], A, P) > 167.45 uK^2
+  assuming ontology.cand.cold_nede,
+      regime.trigger_matching,
+      regime.trigger_lensing_checks,
+      regime.trigger_full,
+      regime.trigger_direct,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  expect conditional_result
+  by interval_enclosure
+
+claim full_internal_calibrations: forall A in [0.5, 1.5],
+    forall P in [0.9, 1.1], residual(14, A, P) > 166.88 uK^2
+  assuming ontology.cand.cold_nede,
+      regime.trigger_matching,
+      regime.trigger_hmcode,
+      regime.trigger_full,
+      regime.trigger_internal,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  expect conditional_result
+  by interval_enclosure
+
+-- The independent calibration prior adds a nonnegative contribution.
+claim direct_floor: (167.45 uK^2)^2 / 167.457 uK^4 > 167.44
+  assuming stat.act_dr6_lite_marginal,
+      stat.act_dr6_calibration_factorized,
+      stat.act_dr6_external_calibration
+  expect conditional_result
+  by exact_rational
+
+-- Sensitivity to an additional signed shift along w after calibration.
+-- This does not assign that error budget to the solver.
+claim direct_margin: forall shift in [-1.62, 1.62],
+    ((167.45 - shift) * 1 uK^2)^2 / 167.457 uK^4 > 164.216
+  assuming stat.act_dr6_lite_marginal,
+      stat.act_dr6_calibration_factorized,
+      stat.act_dr6_external_calibration
+  expect conditional_result
+  by interval_enclosure
+
+claim internal_floor: (166.88 uK^2)^2 / 167.457 uK^4 > 166.3
+  assuming stat.act_dr6_lite_marginal,
+      stat.act_dr6_calibration_factorized,
+      stat.act_dr6_external_calibration
+  expect conditional_result
+  by exact_rational
+
+theory trigger_spectra {
+  A
+  P
+  setting
+  predict cmb.act_dr6_tt_bandpower(band) = act_dr6_tt_response(model_band(setting, band), A)
+  predict cmb.act_dr6_te_bandpower(band) = act_dr6_te_response(model_band(setting, band + 45), A, P)
+  predict cmb.act_dr6_ee_bandpower(band) = act_dr6_ee_response(model_band(setting, band + 90), A, P)
+  predict cmb.act_dr6_calibration = A
+}
+
+-- The first four comparisons share the ACT P-ACT-lite LCDM calibration.
+compare lcdm_recfast: act_dr6_cmb_only, act_dr6_calibration_prior ~ trigger_spectra
+  at setting = 15, A = 1.000970418, P = 1.002238754
+  assuming ontology.trigger_lcdm,
+      regime.trigger_hmcode,
+      regime.trigger_recfast,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  accept chi2 <= 164.216
+  expect compared
+  by gaussian_ldlt
+
+compare lcdm_full: act_dr6_cmb_only, act_dr6_calibration_prior ~ trigger_spectra
+  at setting = 16, A = 1.000970418, P = 1.002238754
+  assuming ontology.trigger_lcdm,
+      regime.trigger_hmcode,
+      regime.trigger_full,
+      regime.trigger_direct,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  accept chi2 <= 164.216
+  expect compared
+  by gaussian_ldlt
+
+compare cold_recfast: act_dr6_cmb_only, act_dr6_calibration_prior ~ trigger_spectra
+  at setting = 0, A = 1.000970418, P = 1.002238754
+  assuming ontology.cand.cold_nede,
+      regime.trigger_matching,
+      regime.trigger_hmcode,
+      regime.trigger_recfast,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  accept chi2 <= 164.216
+  expect conflict certified_enclosure
+  by gaussian_ldlt
+
+compare cold_full: act_dr6_cmb_only, act_dr6_calibration_prior ~ trigger_spectra
+  at setting = 6, A = 1.000970418, P = 1.002238754
+  assuming ontology.cand.cold_nede,
+      regime.trigger_matching,
+      regime.trigger_hmcode,
+      regime.trigger_full,
+      regime.trigger_direct,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  accept chi2 <= 164.216
+  expect conflict certified_enclosure
+  by gaussian_ldlt
+
+-- The next two use an existence witness fitted on these same ACT data.
+compare simple_internal: act_dr6_cmb_only, act_dr6_calibration_prior ~ trigger_spectra
+  at setting = 12, A = 1.0041, P = 1.0008
+  assuming ontology.cand.cold_nede,
+      regime.trigger_matching,
+      regime.trigger_hmcode,
+      regime.trigger_simple,
+      regime.trigger_internal,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  accept chi2 <= 164.216
+  expect compared
+  by gaussian_ldlt
+
+compare simple_direct: act_dr6_cmb_only, act_dr6_calibration_prior ~ trigger_spectra
+  at setting = 13, A = 1.0041, P = 1.0008
+  assuming ontology.cand.cold_nede,
+      regime.trigger_matching,
+      regime.trigger_hmcode,
+      regime.trigger_simple,
+      regime.trigger_direct,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model,
+      calibration.act_dr6_lite_response
+  accept chi2 <= 164.216
+  expect compared
+  by gaussian_ldlt
+
+compare without_response: act_dr6_cmb_only, act_dr6_calibration_prior ~ trigger_spectra
+  at setting = 6, A = 1.000970418, P = 1.002238754
+  assuming ontology.cand.cold_nede,
+      regime.trigger_matching,
+      regime.trigger_hmcode,
+      regime.trigger_full,
+      regime.trigger_direct,
+      numerics.trigger_bands,
+      regime.lensed_primary_cmb_spectra,
+      regime.act_dr6_foreground_model
+  accept chi2 <= 164.216
+  expect blocked incompatible_conditioning from calibration.act_dr6_lite_response
+  by gaussian_ldlt

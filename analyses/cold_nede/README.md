@@ -35,6 +35,53 @@ The trigger supplied 5.86 × 10⁻⁹ of the total density at transition in the 
 
 To reproduce, build the linked TriggerCLASS revision (`make CC=gcc OPTFLAG='-O2 -std=gnu17' class` with GNU C) and run `python reference.py /path/to/TriggerCLASS` with NumPy and SciPy. Add `--fixed-mass` to use the rounded uncalibrated Table I coordinates.
 
+## ACT spectra at the archived point
+
+The [native checks](trigger_act.plumb) put the archived Cold NEDE cosmology **above the ACT DR6 cut of 164.216 for every allowed calibration** in twelve numerical runs. We used six settings with the original CLASS RECFAST calculation and repeated them with full hydrogen physics in the bundled 2011 HyRec code using the TriggerCLASS background. The same solver and two recombination choices both accept the [P-ACT-lite flat ΛCDM control](../../baseline/matched_lcdm_act.plumb) at its own published calibration. The [receipt](controls/trigger_act/report.md) is a fixed-point sensitivity test, separate from the expansion campaign.
+
+| Base calculation | Cold NEDE χ² | Flat ΛCDM χ² |
+|---|---:|---:|
+| CLASS RECFAST | 172.655 | 157.279 |
+| Full hydrogen calculation with TriggerCLASS H(z) | 170.926 | 156.757 |
+
+All four entries use A = 1.000970418 and P = 1.002238754 from the flat minimum. The flat run uses the minimum's helium fraction and N_eff = 3.044 with one 0.06 eV thermal species. Cold NEDE keeps the source's helium prescription and N_eff = 3.046. Each comparison uses all 135 [ACT DR6 CMB-only bands](https://arxiv.org/abs/2503.14452v2), the full covariance, foreground-marginalization assumptions and an independent ((A − 1)/0.003)² penalty. The cut is a working budget on 136 entries. It has no fitted-parameter or multiple-test significance calibration here.
+
+### A recombination control
+
+Setting `recombination = HyRec` in this particular checkout selects [MODEL = RECFAST](https://github.com/NEDE-Cosmo/TriggerCLASS/blob/c1fd794f24122522704f41654276a6f7a36e9011/hyrec/history.h#L12-L20) inside the bundled code. That effective hydrogen treatment differs from the default CLASS RECFAST implementation. Also, [its internal expansion formula](https://github.com/NEDE-Cosmo/TriggerCLASS/blob/c1fd794f24122522704f41654276a6f7a36e9011/hyrec/history.c#L68-L98) uses [matter, curvature, smooth dark energy and radiation parameters](https://github.com/NEDE-Cosmo/TriggerCLASS/blob/c1fd794f24122522704f41654276a6f7a36e9011/source/thermodynamics.c#L3152-L3165) and omits the decaying fluid. At the Cold NEDE point, TriggerCLASS H divided by that internal rate is 1.00511 at z = 1100 and 1.07093 at z = 4959. The [small source patch](trigger_background.patch) reads H(z) in inverse seconds from the same background interpolator as [CLASS RECFAST](https://github.com/NEDE-Cosmo/TriggerCLASS/blob/c1fd794f24122522704f41654276a6f7a36e9011/source/thermodynamics.c#L3894-L3915). The hydrogen switch is changed independently.
+
+| Bundled hydrogen treatment, base resolution | Internal H(z) | TriggerCLASS H(z) |
+|---|---:|---:|
+| Simplified hydrogen atom | 163.826 at one calibration | 163.452 at the same calibration |
+| Full radiative transfer | >166.30 for all calibrations | >167.44 for all calibrations |
+
+The simplified runs use A = 1.0041, P = 1.0008, selected using these ACT data. They show that changing only the expansion input leaves an acceptable calibration. Changing the hydrogen calculation removes it with either expansion input. The test fixes the archived coordinates throughout. A refit across the source prior or a different recombination release requires a separate calculation.
+
+### How the calibration bound works
+
+In the [band table](trigger_act.csv), each spectrum is a decimal window sum in μK² from the production FITS file. For a fixed 135-vector w and band residual r, the covariance inequality gives χ² ≥ (wᵀr)²/(wᵀΣw). To choose w, whiten the `full_lens` column and the observed bands by a Cholesky factor of Σ in μK⁴, fit three separate TT, TE and EE amplitudes, apply the inverse transposed factor to the whitened residual, then round to 11 decimal places. The inequality holds for any such direction. The checks use the rounded vector directly.
+
+Plumb bounds wᵀΣw below 167.457 μK⁴. It sums each polarization before applying the released factors 1/A², 1/(A²P) and 1/(A²P²). Throughout A ∈ [0.5, 1.5], P ∈ [0.9, 1.1] it obtains wᵀr > 167.45 μK² for both direct-background calculations at every setting. This gives χ² > 167.44 even before the calibration penalty. A further shift of up to 1.62 μK² in this **projected residual after calibration** would leave the score above the cut. This is a sensitivity margin. The solver's actual error in that direction is unknown. An [independent rational calculation](../../scripts/test_trigger_act.py) checks the endpoints and interior extrema in 1/P.
+
+The base run uses lensed spectra to ℓ = 9000 and the archived inputs with the bundled HMcode nonlinear prescription. The lens setting adds `cl_permille.pre` and `accurate_lensing = 1`. The fine setting also takes ℓ to 11050 with `l_linstep = 20`, `l_logstep = 1.06` and `k_step_sub = 0.035`. The wide run changes only the base matter-power request from 1 to 100 h/Mpc. The solver reports a return to linear power above z ≈ 5.2–5.3 (≈7.3 in the wide run). Two further controls use linear matter power alone or Halofit at the base resolution. Halofit reports its fallback near z = 5.8. The same lower bound survives both changes. These variations supply no uniform accuracy bound and leave the nonlinear prescription open.
+
+### Perturbation control at unchanged expansion
+
+The optional junction check uses the original CLASS RECFAST run with linear matter power and unit calibration. Switching [Junction_tag from 1 to 0](https://github.com/NEDE-Cosmo/TriggerCLASS/blob/c1fd794f24122522704f41654276a6f7a36e9011/source/perturbations.c#L5247-L5268) sets the matching amplitude to zero. This artificial control leaves the printed background byte-identical and the ruler at 140.875165 Mpc. ACT changes from 175.613 to 297.159 and Plik-lite from 586.257 to 1000.526. Halving the background step and doubling the transition resolution gives 175.606 and 297.088 for ACT, 586.267 and 1000.268 for Plik-lite, with the same 140.875386 Mpc ruler in both runs. A matching ruler alone therefore cannot establish a matching CMB response. The two likelihoods overlap and are scored separately.
+
+### Reproduce
+
+From the repository root, `plumb check analyses/cold_nede/trigger_act.plumb --locked` replays the inequalities and comparisons without a solver. To reproduce the [upstream calculation](spectra.py), use GNU C with OpenMP and the pinned Python dependencies. The script downloads the hash-checked [TriggerCLASS source](https://github.com/NEDE-Cosmo/TriggerCLASS/tree/c1fd794f24122522704f41654276a6f7a36e9011), ACT windows and likelihoods, builds temporary variants, checks the cosmological coordinates against the witness and refuses unused inputs or any change to a band sum.
+
+```sh
+CC=gcc-16 OPENBLAS_NUM_THREADS=1 uv run --python 3.12 analyses/cold_nede/spectra.py \
+  --cache /path/to/inputs --profiles base lens wide linear halofit --junction
+CC=gcc-16 OPENBLAS_NUM_THREADS=1 uv run --python 3.12 analyses/cold_nede/spectra.py \
+  --cache /path/to/inputs --profiles fine
+```
+
+The fine calculation can exceed 18 GB of memory. Exact print replay can depend on the compiler and libraries. The archived results use macOS arm64, GCC 16.1.0, GNU C17, `-O2` and one solver thread. Every run prints the executable SHA-256. The source tarball SHA-256 is `3c4111cb46359999f71e44005d1ba2765c2db4cf46f7fe2e87c84b469665c690`.
+
 ## Expansion audit
 
 The pinned cosmology is **incomplete**. The CMB and DESI comparisons each lack their required transfer premise. At the witness, the 77-light-curve Pantheon+ calibration gives χ² = 4.91329 against 9, and Pantheon+ shape gives 32.30344 against 40. These are marginal block values. The joint check includes their cross-covariance and certifies a common witness on the covered observations at χ² ≈ 55.83746. The other individual blocks give χ² = 5.46 for deuterium with Fields central rates, 0.31 for helium, 6.82 for chronometers and 6.59 for cluster age. The separate PArthENoPE deuterium check crosses its budget at the same pinned cosmology. The full audit remains incomplete because the two transfer premises are open. [Study protocol](../../ROADMAP.md)

@@ -66,11 +66,7 @@ def fluid_diagnostics(p):
     print(f"Late matter-Lambda H(0.51)={100*h*expansion(.51):.5f} km/s/Mpc, age={age:.6f} Gyr")
 
 
-def run(checkout, fixed_mass):
-    checkout = checkout.resolve()
-    commit = subprocess.check_output(["git", "-C", checkout, "rev-parse", "HEAD"], text=True).strip()
-    if commit != REVISION:
-        raise ValueError(f"expected TriggerCLASS {REVISION}, found {commit}")
+def archived_point(checkout, fixed_mass=False):
     tree = checkout / "montepython_tree"
     header, row = (tree / "bestfit/runNEDE_base_wH0.bestfit").read_text().splitlines()
     p = dict(zip(map(str.strip, header.lstrip("#").split(",")), map(float, row.split()), strict=True))
@@ -79,7 +75,11 @@ def run(checkout, fixed_mass):
         p = {"h": .695, "omega_b": .02271, "omega_cdm": .1254, "ln10^{10}A_s": 3.058,
              "n_s": .9794, "tau_reio": .0558, "frac_EDE": .072, "log10mass": 2.58,
              "z_decay": 5110, "rs_d": 143.8, "sigma8": .826}
-    fluid_diagnostics(p)
+    return p
+
+
+def solver_settings(checkout, p):
+    tree = checkout / "montepython_tree"
     settings = {name: p[name] for name in ("h", "omega_b", "omega_cdm", "ln10^{10}A_s", "n_s", "tau_reio")}
     for line in (tree / "input/runNEDE_base_wH0.param").read_text().splitlines():
         match = re.fullmatch(r"data\.cosmo_arguments\['([^']+)'\]\s*=\s*(.+)", line)
@@ -92,6 +92,17 @@ def run(checkout, fixed_mass):
     hstar = settings["Bubble_trigger_H_over_m"] * mass
     settings.update({"EDE2_clock_mass": mass, "Omega_EDE2": p["frac_EDE"] * (hstar * 299792.458 / (100 * p["h"]))**2,
                      "thermodynamics_verbose": 1, "nonlinear_verbose": 1, "write background": "yes"})
+    return settings
+
+
+def run(checkout, fixed_mass):
+    checkout = checkout.resolve()
+    commit = subprocess.check_output(["git", "-C", checkout, "rev-parse", "HEAD"], text=True).strip()
+    if commit != REVISION:
+        raise ValueError(f"expected TriggerCLASS {REVISION}, found {commit}")
+    p = archived_point(checkout, fixed_mass)
+    fluid_diagnostics(p)
+    settings = solver_settings(checkout, p)
     with tempfile.TemporaryDirectory() as temporary:
         directory = Path(temporary)
         settings["root"] = directory / "nede_"

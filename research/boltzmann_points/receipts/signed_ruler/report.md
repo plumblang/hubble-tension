@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/signed_ruler.plumb`
 
-- Attempt: `attempt-ad6770cca7cf5f647b353748d25e2b62b648257a962230b4839d54228ba0a6cc`
+- Attempt: `attempt-676152a9fb381dae2dbcad5ebee00f5e9d39980e66034dc80e7c520073af2a39`
 - Target: `analyses/extra_radiation/signed_ruler.plumb`
 - IR SHA-256: `ef1ded7bc36c13033e6a880afae2292e91758dd4d01a5353ad089d95bb823bb4`
-- Inputs SHA-256: `2e5783671a046a5a3860aa3b92c16ee7e1d383fa90f502e26d36820158284352`
+- Inputs SHA-256: `83a277ada6f2cf5dfe0aaa97a6d87fff65f5d1d9f421d8e523251735929f85a9`
 - Body SHA-256: `642a63217559e3c59114de89af12acb0e9a88e7c72197f27c49a0b452df3bc84`
 
 ## External backend point

@@ -1,5 +1,7 @@
 # CMB spectra at three literature points
 
+The later [Cold NEDE calculation](../analyses/cold_nede/README.md#act-spectra-at-the-archived-point) uses a separate TriggerCLASS build, recombination controls and a calibration bound. It does not enter the three paired comparisons below.
+
 Solving the axion field and recombination at the printed Jhaveri cosmology gives a drag radius of 142.4994 Mpc and DESI DR2 χ² of 11.929. Jhaveri et al. report 142.51 Mpc and 11.9. Holding the 13 CLASS distances, observed vector and covariance fixed and inserting the fluid ruler of 140.7353 Mpc raises χ² to 43.867. The ruler approximation alone moves this comparison across the study's budget of 25. Both scores assume the published DESI template transfers to the proposed cosmology. Testing that premise requires a tracer-level analysis. [Jhaveri et al., Tables II–III](https://arxiv.org/abs/2604.08530v1) · [DESI DR2 distance vector and covariance](https://github.com/CobayaSampler/bao_data/tree/b7b8a36e9bccb063081f811f323cada21ab5fbdd/desi_bao_dr2)
 
 | Published cosmology | Drag radius (Mpc) | ACT DR6 TT/TE/EE | Planck Plik-lite TT/TE/EE | Commander TT | SimAll EE | Conditional DESI DR2 |
