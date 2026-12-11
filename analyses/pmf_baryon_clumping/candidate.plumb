@@ -1,17 +1,35 @@
 import std.cosmology.propagation (propagation.tilt)
-import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.supernovae.des_dovekie (
+    sn.dovekie_legacy_modulus,
+    sn.dovekie_des_modulus,
+    calibration.dovekie_split
+)
 import std.astronomy.ladder.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
-import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.astronomy.ladder.same_host (
+    local_ladder.ceph_host_true_minus_gr,
+    local_ladder.ceph_n4258_true_minus_gr,
+    local_ladder.trgb_host_minus_n4258_correction
+)
 import std.cosmology.expansion
 import std.cosmology.bbn.deuterium (pisanti_2021_standard_dh, regime.pisanti_2021_standard_fit)
 
-assumption ontology.cand.batchelor_pmf: PhysicalOntology "Nonhelical Batchelor magnetic initial conditions with negligible background stress and standard light-element synthesis. Magnetic stresses generate baryon clumping near recombination; Lyman-alpha photons mix between regions. Local stars and photon propagation follow standard physics."
+assumption ontology.cand.batchelor_pmf: PhysicalOntology
+    "Nonhelical Batchelor magnetic initial conditions with negligible background stress and standard light-element synthesis. Magnetic stresses generate baryon clumping near recombination; Lyman-alpha photons mix between regions. Local stars and photon propagation follow standard physics."
 
-assumption regime.cand.mhd_endpoints: RegimeApproximation "Interpolate drag and last-scattering redshift shifts from the mean MHD ionization histories at the simulation cosmology. Transfer to other densities and neglect of realization scatter lack uniform error bounds."
+assumption regime.cand.mhd_endpoints: RegimeApproximation
+    "Interpolate drag and last-scattering redshift shifts from the mean MHD ionization histories at the simulation cosmology. Transfer to other densities and neglect of realization scatter lack uniform error bounds."
 
 -- arXiv:2503.09599v2, sec. IV.2, Table III; z=10 comoving rms field in pG.
 -- This interpolates two derived endpoints. The reference calculation interpolates Delta_e(z) first.
-def pmf_shift(p, a, b2, d, e) = if p <= 4.45 then a * p / 4.45 else if p <= 9.25 then a + (b2 - a) * (p - 4.45) / (9.25 - 4.45) else if p <= 19.3 then b2 + (d - b2) * (p - 9.25) / (19.3 - 9.25) else d + (e - d) * (p - 19.3) / (36.6 - 19.3)
+def pmf_shift(p, a, b2, d, e) =
+    if p <= 4.45 then
+        a * p / 4.45
+    else if p <= 9.25 then
+        a + (b2 - a) * (p - 4.45) / (9.25 - 4.45)
+    else if p <= 19.3 then
+        b2 + (d - b2) * (p - 9.25) / (19.3 - 9.25)
+    else
+        d + (e - d) * (p - 19.3) / (36.6 - 19.3)
 
 theory pmf_baryon_clumping extends flat_lcdm_background {
   -- One pG is 1e-16 T. The upper bound is the largest simulated comoving field.
@@ -47,7 +65,6 @@ theory pmf_baryon_clumping extends flat_lcdm_background {
 -- Table VI, PL+DESI+PP+M_b, separately reported marginal medians.
 -- The 77 Pantheon+ calibrator light curves and the retained SN bins share M_B.
 -- It can vary in the primary audit. The witness proposes the paper's median.
-
 theory pmf_baryon_clumping_dovekie extends pmf_baryon_clumping {
   des_offset in [-1, 1] mag
   predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {

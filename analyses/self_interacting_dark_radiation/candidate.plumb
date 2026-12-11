@@ -1,15 +1,26 @@
 import std.cosmology.propagation (propagation.tilt)
-import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.supernovae.des_dovekie (
+    sn.dovekie_legacy_modulus,
+    sn.dovekie_des_modulus,
+    calibration.dovekie_split
+)
 import std.astronomy.ladder.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
-import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.astronomy.ladder.same_host (
+    local_ladder.ceph_host_true_minus_gr,
+    local_ladder.ceph_n4258_true_minus_gr,
+    local_ladder.trgb_host_minus_n4258_correction
+)
 import std.cosmology.expansion
 
 -- ACT DR6, arXiv:2503.14454v2 §6.5.1 and the P-ACT-LB SIDR CLASS input.
-assumption ontology.cand.primordial_fluid: PhysicalOntology "Massless hidden radiation present through BBN, with w = c_s² = 1/3, vanishing anisotropic stress, unchanged active-neutrino weak spectra, and zero dark-matter momentum exchange."
+assumption ontology.cand.primordial_fluid: PhysicalOntology
+    "Massless hidden radiation present through BBN, with w = c_s² = 1/3, vanishing anisotropic stress, unchanged active-neutrino weak spectra, and zero dark-matter momentum exchange."
 
-assumption regime.cand.endpoint_proxy: RegimeApproximation "Acoustic diagnostics use standard fitted drag and recombination epochs. The CMB phase and DESI template transfer require independent calibration."
+assumption regime.cand.endpoint_proxy: RegimeApproximation
+    "Acoustic diagnostics use standard fitted drag and recombination epochs. The CMB phase and DESI template transfer require independent calibration."
 
-assumption regime.cand.late_geometry: RegimeApproximation "At low redshift distances and ages use the flat matter–Lambda approximation, with the massive neutrino counted as matter and the radiation term omitted."
+assumption regime.cand.late_geometry: RegimeApproximation
+    "At low redshift distances and ages use the flat matter–Lambda approximation, with the massive neutrino counted as matter and the radiation term omitted."
 
 theory self_interacting_dark_radiation extends flat_lcdm_background {
   fluid_neff in [0, 6]
@@ -31,7 +42,9 @@ theory self_interacting_dark_radiation extends flat_lcdm_background {
     cosmo.omega_b = baryons
     early.omega_bc = matter_bc
   }
-  predict bao_ratios assuming regime.cand.endpoint_proxy, regime.cand.late_geometry, ontology.cold_dark_matter {
+  predict bao_ratios assuming regime.cand.endpoint_proxy,
+      regime.cand.late_geometry,
+      ontology.cold_dark_matter {
     bao.d_m_over_r_d(z) = dm_late(z) / ruler
     bao.d_h_over_r_d(z) = c / (H_late(z) * ruler)
     bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
@@ -55,10 +68,11 @@ theory self_interacting_dark_radiation extends flat_lcdm_background {
 -- normalization independently of the Dovekie companion's R22 magnitude marginal.
 theory self_interacting_dark_radiation_dovekie extends self_interacting_dark_radiation {
   des_offset in [-1, 1] mag
-  predict split assuming regime.cand.late_geometry, numeric.gl8_quadrature, calibration.dovekie_split {
+  predict split assuming regime.cand.late_geometry,
+      numeric.gl8_quadrature,
+      calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
 }
-
 -- Released P-ACT-LB SIDR .minimum, uncalibrated by local supernovae.

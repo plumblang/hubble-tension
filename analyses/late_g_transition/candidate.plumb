@@ -1,15 +1,23 @@
 import std.cosmology.expansion
-import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.supernovae.des_dovekie (
+    sn.dovekie_legacy_modulus,
+    sn.dovekie_des_modulus,
+    calibration.dovekie_split
+)
 
-assumption ontology.cand.late_g_transition: PhysicalOntology "Marra and Perivolaropoulos Eqs. (8), (12)–(15): a step in the effective gravitational strength at z=0.01, at fixed flat matter-plus-Lambda background."
-assumption regime.cand.chandrasekhar_luminosity: RegimeApproximation "Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2)."
+assumption ontology.cand.late_g_transition: PhysicalOntology
+    "Marra and Perivolaropoulos Eqs. (8), (12)–(15): a step in the effective gravitational strength at z=0.01, at fixed flat matter-plus-Lambda background."
+
+assumption regime.cand.chandrasekhar_luminosity: RegimeApproximation
+    "Standardized SN Ia luminosity scales as the Chandrasekhar mass, G_eff^(-3/2)."
 
 def gstep_ratio(z, prior_g) = if z <= 0.01 then 1 else prior_g
+
 def gstep_magnitude(ratio): mag = 3.75 mag * log10(ratio)
 
 theory late_g_transition {
-  little_h in [0.6682, 0.6790]
-  om in [0.3080, 0.3226]
+  little_h in [0.6682, 0.679]
+  om in [0.308, 0.3226]
   prior_g in [0.8, 1]
   M_B in [-19.6, -19.1] mag
   assume ontology.cand.late_g_transition, regime.cand.chandrasekhar_luminosity
@@ -29,6 +37,6 @@ theory late_g_transition_dovekie extends late_g_transition {
   }
 }
 
-claim gstep_earlier_is_brighter: gstep_magnitude(gstep_ratio(0.02, 0.88)) < -0.20 mag
+claim gstep_earlier_is_brighter: gstep_magnitude(gstep_ratio(0.02, 0.88)) < -0.2 mag
   expect conditional_result
   by interval_enclosure

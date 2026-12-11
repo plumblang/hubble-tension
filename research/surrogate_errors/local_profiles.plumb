@@ -12,108 +12,152 @@ theory local_distance_profiles {
   continuous
   M_B in [-19.6, -19.1] mag
   def om = (bc + flrw_massive_nu(1)) / h^2
-  def chi(z) = if w0 == -1 and wa == 0 then (if continuous == 1 then z * integral(u in range(0, 1), 1 / E_flat(z * u, om)) else gl8_flat_chi(z, om)) else if continuous == 1 then z * integral(u in range(0, 1), cpl_e_inverse(z * u, om, w0, wa)) else gl8_cpl_chi_late(z, om, w0, wa)
+  def chi(z) =
+      if w0 == -1 and wa == 0 then
+          if continuous == 1 then
+              z * integral(u in range(0, 1), 1 / E_flat(z * u, om))
+          else
+              gl8_flat_chi(z, om)
+      else if continuous == 1 then
+          z * integral(u in range(0, 1), cpl_e_inverse(z * u, om, w0, wa))
+      else
+          gl8_cpl_chi_late(z, om, w0, wa)
   predict sn.m_b_pantheon_plus = M_B + 11.25 mag * log10(1 + x)
-    assuming calibration.pantheon_cepheid_distances, calibration.shoes_2022_baseline, calibration.sn_standardization
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.shoes_2022_baseline,
+        calibration.sn_standardization
   predict sn.pantheon_disjoint_mb(z) = obs_mu((1 + z) * c / (h * H100) * chi(z), M_B)
     assuming calibration.pantheon_disjoint, calibration.sn_standardization
 }
 
 -- Cosmology coordinates from analyses/*/witness.json and late_w0wa/dovekie_witness.json.
 -- Poulin et al., Table I, P-ACT-LBS + SH0ES uses h=0.7249 and omega_bc=0.15505.
-
-compare jhaveri_ede_gl8: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
+compare jhaveri_ede_gl8: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
   at h = 0.7087, bc = 0.149966, w0 = -1, wa = 0, x = 0, continuous = 0, M_B = -19.33439471 mag
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect compared
   by consistency_graph
 
-compare jhaveri_ede_integral: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
+compare jhaveri_ede_integral: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
   at h = 0.7087, bc = 0.149966, w0 = -1, wa = 0, x = 0, continuous = 1, M_B = -19.33439471 mag
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect compared
   by consistency_graph
 
-compare poulin_ede_gl8: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
+compare poulin_ede_gl8: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
   at h = 0.7249, bc = 0.15505, w0 = -1, wa = 0, x = 0, continuous = 0, M_B = -19.286643 mag
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect compared
   by consistency_graph
 
-compare poulin_ede_integral: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
+compare poulin_ede_integral: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
   at h = 0.7249, bc = 0.15505, w0 = -1, wa = 0, x = 0, continuous = 1, M_B = -19.286643 mag
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect compared
   by consistency_graph
 
-compare act_radiation_gl8: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
+compare act_radiation_gl8: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
   at h = 0.6686827166, bc = 0.02235638308 + 0.1146573917, w0 = -1, wa = 0, x = 0, continuous = 0
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect conflict certified_enclosure
   by consistency_graph
 
-compare act_radiation_integral: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
+compare act_radiation_integral: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
   at h = 0.6686827166, bc = 0.02235638308 + 0.1146573917, w0 = -1, wa = 0, x = 0, continuous = 1
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect conflict certified_enclosure
   by consistency_graph
 
-compare act_electron_mass_gl8: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
+compare act_electron_mass_gl8: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
   at h = 0.6949951035, bc = 0.02269756303 + 0.1199036898, w0 = -1, wa = 0, x = 0, continuous = 0
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect conflict certified_enclosure
   by consistency_graph
 
-compare act_electron_mass_integral: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
+compare act_electron_mass_integral: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
   at h = 0.6949951035, bc = 0.02269756303 + 0.1199036898, w0 = -1, wa = 0, x = 0, continuous = 1
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect conflict certified_enclosure
   by consistency_graph
 
-compare desi_cpl_gl8: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
-  at h = 0.6751241299, bc = 0.14127932985, w0 = -0.841069645, wa = -0.6038280614, x = 0, continuous = 0
+compare desi_cpl_gl8: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
+  at h = 0.6751241299,
+      bc = 0.14127932985,
+      w0 = -0.841069645,
+      wa = -0.6038280614,
+      x = 0,
+      continuous = 0
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect conflict certified_enclosure
   by consistency_graph
 
-compare desi_cpl_integral: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
-  at h = 0.6751241299, bc = 0.14127932985, w0 = -0.841069645, wa = -0.6038280614, x = 0, continuous = 1
+compare desi_cpl_integral: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
+  at h = 0.6751241299,
+      bc = 0.14127932985,
+      w0 = -0.841069645,
+      wa = -0.6038280614,
+      x = 0,
+      continuous = 1
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect conflict certified_enclosure
   by consistency_graph
 
-compare popovic_cpl_gl8: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
-  at h = 0.672258638551, bc = 0.142010853226, w0 = -0.777274946224, wa = -0.809532967674, x = 0, continuous = 0
+compare popovic_cpl_gl8: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
+  at h = 0.672258638551,
+      bc = 0.142010853226,
+      w0 = -0.777274946224,
+      wa = -0.809532967674,
+      x = 0,
+      continuous = 0
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect conflict certified_enclosure
   by consistency_graph
 
-compare popovic_cpl_integral: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
-  at h = 0.672258638551, bc = 0.142010853226, w0 = -0.777274946224, wa = -0.809532967674, x = 0, continuous = 1
+compare popovic_cpl_integral: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
+  at h = 0.672258638551,
+      bc = 0.142010853226,
+      w0 = -0.777274946224,
+      wa = -0.809532967674,
+      x = 0,
+      continuous = 1
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect conflict certified_enclosure
   by consistency_graph
 
-compare screened_gl8: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
+compare screened_gl8: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
   at h = 0.6834, bc = 0.1398, w0 = -1, wa = 0, x = 0.032, continuous = 0, M_B = -19.413019 mag
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40
   expect compared
   by consistency_graph
 
-compare screened_integral: pantheon_plus_calibrator_mb, pantheon_plus_disjoint_sn ~ local_distance_profiles
+compare screened_integral: pantheon_plus_calibrator_mb,
+    pantheon_plus_disjoint_sn ~ local_distance_profiles
   at h = 0.6834, bc = 0.1398, w0 = -1, wa = 0, x = 0.032, continuous = 1, M_B = -19.413019 mag
   accept pantheon_plus_calibrator_mb.chi2 <= 9
   accept pantheon_plus_disjoint_sn.chi2 <= 40

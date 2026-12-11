@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-b7e60490058b30b7233728160b7ee8cd80cd08bc4cef2d83629ba8a91fb8b8b1`
+- Attempt: `attempt-0b74c6f48cf6d9e86298f90fb9b016cb9366190cb2c72ab3f2ed3b15e18d9a3a`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
 - IR SHA-256: `70ff7a3ba23de8ce17100dc30abeae1edfb25b87797f15ec936a94910852535d`
-- Inputs SHA-256: `7221fd4742fdbf79059286234f2ed69ef5e129b654623b2dcf4c7792fe957aa7`
+- Inputs SHA-256: `160cfe656311d502936f36cdce2954790b22d8342e0f87d885d71f0b0e40ed32`
 - Body SHA-256: `54e30de0f6f4b525073dd891efb6901e88f5ff1bde9d7a994129fe9882f3862c`
 
 ## Audit Summary

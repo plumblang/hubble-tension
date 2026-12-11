@@ -2,23 +2,30 @@ import std.cosmology.cpl
 import std.cosmology.lcdm
 
 def matter_fraction(h, bc) = (bc + flrw_massive_nu(1)) / h^2
+
 -- Factor the same HyRec epoch to avoid dividing two dependent intervals.
-def factored_epoch(b, bc) = 391.672 * bc^-0.3530009 * b^0.93681 + 937.422 * bc^0.0192951 * b^-0.04285 + bc^-0.731631 + 1.14
+def factored_epoch(b, bc) =
+    391.672 * bc^-0.3530009 * b^0.93681 + 937.422 * bc^0.0192951 * b^-0.04285 + bc^-0.731631 + 1.14
+
 def early_start(b, bc) = 1 / sqrt(1 + factored_epoch(b, bc))
 
 claim light_domain: forall n in [3.044, 3.046], 0.000035 < flrw_light(n) < 0.000038
   expect conditional_result
   by interval_enclosure
 
-claim vacuum_domain: forall h in [0.6, 0.8], forall bc in [0.13, 0.15], forall n in [3.044, 3.046], 0.2 < flrw_vacuum(h, bc, flrw_light(n), 0) < 0.51
+claim vacuum_domain: forall h in [0.6, 0.8],
+    forall bc in [0.13, 0.15],
+        forall n in [3.044, 3.046], 0.2 < flrw_vacuum(h, bc, flrw_light(n), 0) < 0.51
   expect conditional_result
   by interval_enclosure
 
-claim matter_domain: forall h in [0.6, 0.8], forall bc in [0.13, 0.15], 0.2 < matter_fraction(h, bc) < 0.42
+claim matter_domain: forall h in [0.6, 0.8],
+    forall bc in [0.13, 0.15], 0.2 < matter_fraction(h, bc) < 0.42
   expect conditional_result
   by interval_enclosure
 
-claim early_start_domain: forall b in [0.0214, 0.0234], forall bc in [0.13, 0.15], 0.029 < early_start(b, bc) < 0.032
+claim early_start_domain: forall b in [0.0214, 0.0234],
+    forall bc in [0.13, 0.15], 0.029 < early_start(b, bc) < 0.032
   expect conditional_result
   by interval_enclosure
 
@@ -26,51 +33,136 @@ claim age_conversion: 1 / (0.6 * H100 * 1 Gyr) < 17
   expect conditional_result
   by interval_enclosure
 
-claim wide_prior_negative_expansion: cpl_e2(0.51, matter_fraction(0.25, 0.05 + 0.75), 0.9, -1) < -54.87
+claim wide_prior_negative_expansion: cpl_e2(0.51, matter_fraction(0.25, 0.05 + 0.75), 0.9, -1)
+    < -54.87
   expect conditional_result
   by interval_enclosure
 
 -- The omitted integral lies between zero and the integral of 2*x^2/sqrt(om).
 def age_cut = 1 / 2^18
-def age_tail(h, bc): Gyr = 2 * age_cut^3 / (3 * sqrt(matter_fraction(h, bc)) * h * H100)
-def age_residual_before_tail(h, bc, w0, wa): Gyr = let om = matter_fraction(h, bc) in gl8_cpl_age(h * H100, om, w0, wa) - integral(x in range(age_cut, 1), cpl_age_kernel(x, om, w0, wa)) / (h * H100)
 
-def point_early_integral(x0, bc, light, vacuum, w0, wa) = (1 - x0) * integral(u in range(0, 1), cpl_chi_integrand(x0 + (1 - x0) * u, bc, light, vacuum, w0, wa))
-def early_distance_integral(h, b, bc, w0, wa, n): Mpc = let x0 = 1 / sqrt(1 + camb_star(b, bc)) in let light = flrw_light(n) in let vacuum = flrw_vacuum(h, bc, light, 0) in c / H100 * point_early_integral(x0, bc, light, vacuum, w0, wa)
-def early_distance_rule(h, b, bc, w0, wa, n): Mpc = let light = flrw_light(n) in let vacuum = flrw_vacuum(h, bc, light, 0) in let x0 = 1 / sqrt(1 + camb_star(b, bc)) in c / H100 * (gl8_cpl_panel(x0, 0.2, bc, light, vacuum, w0, wa) + gl8_cpl_panel(0.2, 1, bc, light, vacuum, w0, wa))
-def early_distance_residual(h, b, bc, w0, wa, n): Mpc = early_distance_rule(h, b, bc, w0, wa, n) - early_distance_integral(h, b, bc, w0, wa, n)
-def early_angle_residual(h, b, bc, w0, wa, n) = rd_at_drag(camb_star(b, bc), b, bc, n, 2.7255 K) * (1 / early_distance_rule(h, b, bc, w0, wa, n) - 1 / early_distance_integral(h, b, bc, w0, wa, n))
+def age_tail(h, bc): Gyr = 2 * age_cut^3 / (3 * sqrt(matter_fraction(h, bc)) * h * H100)
+
+def age_residual_before_tail(h, bc, w0, wa): Gyr =
+    let om = matter_fraction(h, bc) in
+    gl8_cpl_age(h * H100, om, w0, wa)
+        - integral(x in range(age_cut, 1), cpl_age_kernel(x, om, w0, wa)) / (h * H100)
+
+def point_early_integral(x0, bc, light, vacuum, w0, wa) =
+    (1 - x0)
+        * integral(
+            u in range(0, 1),
+            cpl_chi_integrand(x0 + (1 - x0) * u, bc, light, vacuum, w0, wa)
+        )
+
+def early_distance_integral(h, b, bc, w0, wa, n): Mpc =
+    let x0 = 1 / sqrt(1 + camb_star(b, bc)) in
+    let light = flrw_light(n) in
+    let vacuum = flrw_vacuum(h, bc, light, 0) in
+    c / H100 * point_early_integral(x0, bc, light, vacuum, w0, wa)
+
+def early_distance_rule(h, b, bc, w0, wa, n): Mpc =
+    let light = flrw_light(n) in
+    let vacuum = flrw_vacuum(h, bc, light, 0) in
+    let x0 = 1 / sqrt(1 + camb_star(b, bc)) in
+    c
+        / H100
+        * (
+            gl8_cpl_panel(x0, 0.2, bc, light, vacuum, w0, wa)
+                + gl8_cpl_panel(0.2, 1, bc, light, vacuum, w0, wa)
+        )
+
+def early_distance_residual(h, b, bc, w0, wa, n): Mpc =
+    early_distance_rule(h, b, bc, w0, wa, n) - early_distance_integral(h, b, bc, w0, wa, n)
+
+def early_angle_residual(h, b, bc, w0, wa, n) =
+    rd_at_drag(camb_star(b, bc), b, bc, n, 2.7255 K)
+        * (
+            1 / early_distance_rule(h, b, bc, w0, wa, n)
+                - 1 / early_distance_integral(h, b, bc, w0, wa, n)
+        )
 
 -- DESI + Pantheon+ MAP and DES-Dovekie highest-posterior chain row.
-
-claim desi_age_lower: -0.0000809645 Gyr < age_residual_before_tail(0.6751241299, 0.14127932985, -0.841069645, -0.6038280614) - age_tail(0.6751241299, 0.14127932985)
+claim desi_age_lower: -0.0000809645 Gyr
+    < age_residual_before_tail(0.6751241299, 0.14127932985, -0.841069645, -0.6038280614)
+        - age_tail(0.6751241299, 0.14127932985)
   expect conditional_result
   by certified_quadrature
 
-claim desi_age_upper: age_residual_before_tail(0.6751241299, 0.14127932985, -0.841069645, -0.6038280614) < -0.0000809635 Gyr
+claim desi_age_upper: age_residual_before_tail(
+    0.6751241299,
+    0.14127932985,
+    -0.841069645,
+    -0.6038280614
+)
+    < -0.0000809635 Gyr
   expect conditional_result
   by certified_quadrature
 
-claim desi_distance: 0.0048415 Mpc < early_distance_residual(0.6751241299, 0.02223616255, 0.14127932985, -0.841069645, -0.6038280614, 3.044) < 0.0048425 Mpc
+claim desi_distance: 0.0048415 Mpc
+    < early_distance_residual(
+        0.6751241299,
+        0.02223616255,
+        0.14127932985,
+        -0.841069645,
+        -0.6038280614,
+        3.044
+    )
+    < 0.0048425 Mpc
   expect conditional_result
   by certified_quadrature
 
-claim desi_angle: -3.6245e-9 < early_angle_residual(0.6751241299, 0.02223616255, 0.14127932985, -0.841069645, -0.6038280614, 3.044) < -3.6235e-9
+claim desi_angle: -3.6245e-9
+    < early_angle_residual(
+        0.6751241299,
+        0.02223616255,
+        0.14127932985,
+        -0.841069645,
+        -0.6038280614,
+        3.044
+    )
+    < -3.6235e-9
   expect conditional_result
   by certified_quadrature
 
-claim dovekie_age_lower: -0.0001250365 Gyr < age_residual_before_tail(0.672258638551, 0.142010853226, -0.777274946224, -0.809532967674) - age_tail(0.672258638551, 0.142010853226)
+claim dovekie_age_lower: -0.0001250365 Gyr
+    < age_residual_before_tail(0.672258638551, 0.142010853226, -0.777274946224, -0.809532967674)
+        - age_tail(0.672258638551, 0.142010853226)
   expect conditional_result
   by certified_quadrature
 
-claim dovekie_age_upper: age_residual_before_tail(0.672258638551, 0.142010853226, -0.777274946224, -0.809532967674) < -0.0001250355 Gyr
+claim dovekie_age_upper: age_residual_before_tail(
+    0.672258638551,
+    0.142010853226,
+    -0.777274946224,
+    -0.809532967674
+)
+    < -0.0001250355 Gyr
   expect conditional_result
   by certified_quadrature
 
-claim dovekie_distance: 0.0080015 Mpc < early_distance_residual(0.672258638551, 0.022465349108, 0.142010853226, -0.777274946224, -0.809532967674, 3.046) < 0.0080025 Mpc
+claim dovekie_distance: 0.0080015 Mpc
+    < early_distance_residual(
+        0.672258638551,
+        0.022465349108,
+        0.142010853226,
+        -0.777274946224,
+        -0.809532967674,
+        3.046
+    )
+    < 0.0080025 Mpc
   expect conditional_result
   by certified_quadrature
 
-claim dovekie_angle: -6.0045e-9 < early_angle_residual(0.672258638551, 0.022465349108, 0.142010853226, -0.777274946224, -0.809532967674, 3.046) < -6.0035e-9
+claim dovekie_angle: -6.0045e-9
+    < early_angle_residual(
+        0.672258638551,
+        0.022465349108,
+        0.142010853226,
+        -0.777274946224,
+        -0.809532967674,
+        3.046
+    )
+    < -6.0035e-9
   expect conditional_result
   by certified_quadrature

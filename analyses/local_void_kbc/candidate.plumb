@@ -1,11 +1,18 @@
 import std.cosmology.expansion
 
-assumption ontology.cand.hbk_mond_void: PhysicalOntology "Haslbauer, Banik and Kroupa: Maxwell–Boltzmann seed in a flat matter-plus-Lambda exterior, MOND shell acceleration and a time-independent external field."
+assumption ontology.cand.hbk_mond_void: PhysicalOntology
+    "Haslbauer, Banik and Kroupa: Maxwell–Boltzmann seed in a flat matter-plus-Lambda exterior, MOND shell acceleration and a time-independent external field."
 
 def hbk_seed_deficit(x, strength) = strength * x^2 * exp(-x^2 / 2)
-def hbk_seed_mass_deficit(x, strength) = strength * x^5 * integral(u in range(0, 1), u^4 * exp(-(x * u)^2 / 2))
+
+def hbk_seed_mass_deficit(x, strength) =
+    strength * x^5 * integral(u in range(0, 1), u^4 * exp(-(x * u)^2 / 2))
+
 def hbk_newtonian_external(external) = external^2 / (1 + external)
-def hbk_mond_ratio(internal, external) = if internal == 0 then 0 else internal * (0.5 + sqrt(0.25 + 1 / sqrt(internal^2 + external^2)))
+
+def hbk_mond_ratio(internal, external) =
+    if internal == 0 then 0 else internal * (0.5 + sqrt(0.25 + 1 / sqrt(internal^2 + external^2)))
+
 def hbk_redshift_factor(a, beta, potential) = sqrt((1 + beta) / (1 - beta)) * exp(potential) / a
 
 theory local_void_kbc {

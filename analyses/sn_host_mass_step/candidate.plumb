@@ -1,11 +1,25 @@
-import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
-import std.astronomy.ladder.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection, regime.h0dn_flow_cosmography)
+import std.astronomy.supernovae.des_dovekie (
+    sn.dovekie_legacy_modulus,
+    sn.dovekie_des_modulus,
+    calibration.dovekie_split
+)
+import std.astronomy.ladder.h0dn (
+    h0dn.five_log10_h0,
+    stat.h0dn_gls,
+    stat.h0dn_range_projection,
+    regime.h0dn_flow_cosmography
+)
 import std.astronomy.supernovae.pantheon_plus
-import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.astronomy.ladder.same_host (
+    local_ladder.ceph_host_true_minus_gr,
+    local_ladder.ceph_n4258_true_minus_gr,
+    local_ladder.trgb_host_minus_n4258_correction
+)
 import std.cosmology.propagation (propagation.tilt)
 import std.cosmology.expansion
 
-assumption calibration.cand.host_mass_reassignment: CalibrationAndInstrument "Roy Choudhury Eqs. 2–3: transfer affected Pantheon+ magnitudes between color-dependent bias branches at fixed redshifts and covariance."
+assumption calibration.cand.host_mass_reassignment: CalibrationAndInstrument
+    "Roy Choudhury Eqs. 2–3: transfer affected Pantheon+ magnitudes between color-dependent bias branches at fixed redshifts and covariance."
 
 theory sn_host_mass_step extends flat_lcdm_background {
   assume calibration.cand.host_mass_reassignment
@@ -28,7 +42,9 @@ theory sn_host_mass_step extends flat_lcdm_background {
 -- To compare to the frozen original means, subtract (corrected minus original)
 -- from the physical prediction on BOTH axes of its original joint covariance.
 theory sn_host_mass_step_h0dn extends sn_host_mass_step {
-  predict h0dn_joint assuming stat.h0dn_gls, stat.h0dn_range_projection, regime.h0dn_flow_cosmography {
+  predict h0dn_joint assuming stat.h0dn_gls,
+      stat.h0dn_range_projection,
+      regime.h0dn_flow_cosmography {
     h0dn.five_log10_h0 = 5 mag * log10(H0 / 1 km/s/Mpc) + 0.006958322668 mag
     sn.m_b_pantheon_plus = M_B - 0.001179368749 mag
   }

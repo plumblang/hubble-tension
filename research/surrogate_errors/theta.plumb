@@ -1,26 +1,49 @@
 import std.cosmology.lcdm
 
-def original_tangent(h, b, bc) = 0.01041037 + 0.00299418 * (h - 0.672512) - 0.03771543 * (b - 0.02223208) + 0.01060092 * (bc - 0.14207901)
-def tangent_change(h, b, bc) = -0.0000001006239 - 0.000000029087 * (h - 0.672512) + 0.000002327490 * (b - 0.02223208) + 0.000000273032 * (bc - 0.14207901)
+def original_tangent(h, b, bc) =
+    0.01041037
+        + 0.00299418 * (h - 0.672512)
+        - 0.03771543 * (b - 0.02223208)
+        + 0.01060092 * (bc - 0.14207901)
+
+def tangent_change(h, b, bc) =
+    -1.006239e-7
+        - 2.9087e-8 * (h - 0.672512)
+        + 2.32749e-6 * (b - 0.02223208)
+        + 2.73032e-7 * (bc - 0.14207901)
+
 def flat_t1(h, b, bc) = flrw_acoustic_angle(camb_star(b, bc), b, bc, 3.046, h, 0)
 
-claim affine_change: forall h in [0.6, 0.8], forall b in [0.0214, 0.0234], forall bc in [0.13, 0.15], early_lcdm_theta_linear(h, b, bc) - original_tangent(h, b, bc) == tangent_change(h, b, bc)
+claim affine_change: forall h in [0.6, 0.8],
+    forall b in [0.0214, 0.0234],
+        forall bc in [0.13, 0.15],
+            early_lcdm_theta_linear(h, b, bc) - original_tangent(h, b, bc)
+                == tangent_change(h, b, bc)
   expect conditional_result
   by exact_symbolic
 
-claim affine_change_extrema: forall h in [0.6, 0.8], forall b in [0.0214, 0.0234], forall bc in [0.13, 0.15], -0.00000010956675759352 <= tangent_change(h, b, bc) <= -0.00000009363373759352
+claim affine_change_extrema: forall h in [0.6, 0.8],
+    forall b in [0.0214, 0.0234],
+        forall bc in [0.13, 0.15],
+            -1.0956675759352e-7 <= tangent_change(h, b, bc) <= -9.363373759352e-8
   expect conditional_result
   by interval_enclosure
 
-claim corrected_limit_from_original: forall h in [0.6, 0.8], forall b in [0.0214, 0.0234], forall bc in [0.13, 0.15], 0.0000215 + abs(tangent_change(h, b, bc)) < flat_theta_star_t1_error_limit
+claim corrected_limit_from_original: forall h in [0.6, 0.8],
+    forall b in [0.0214, 0.0234],
+        forall bc in [0.13, 0.15],
+            0.0000215 + abs(tangent_change(h, b, bc)) < flat_theta_star_t1_error_limit
   expect conditional_result
   by interval_enclosure
 
-claim original_corner: original_tangent(0.8, 0.0234, 0.13) - flat_t1(0.8, 0.0234, 0.13) > 0.000021447
+claim original_corner: original_tangent(0.8, 0.0234, 0.13) - flat_t1(0.8, 0.0234, 0.13)
+    > 0.000021447
   expect conditional_result
   by certified_quadrature
 
-claim corrected_corner: 0.00002134 < early_lcdm_theta_linear(0.8, 0.0234, 0.13) - flat_t1(0.8, 0.0234, 0.13) < flat_theta_star_t1_error_limit
+claim corrected_corner: 0.00002134
+    < early_lcdm_theta_linear(0.8, 0.0234, 0.13) - flat_t1(0.8, 0.0234, 0.13)
+    < flat_theta_star_t1_error_limit
   expect conditional_result
   by certified_quadrature
 

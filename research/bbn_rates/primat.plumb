@@ -2,16 +2,41 @@
 -- D/H, sig(D/H)); the release varies nuclear rates and neutron lifetime.
 -- primat_tools f51331aad86fa62ccc912d331d9a44dde149db35, table SHA-256
 -- 6e308488cebdc9850b597d969555aa3406ecbb835a06fcb9c00dac83325234a4.
-assumption regime.primat_bbn_history: RegimeApproximation "Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044."
-assumption stat.primat_rate_mc: StatisticalModel "At fixed baryon density and DeltaN, approximate the PRIMAT D/H prediction by a Gaussian with the tabulated Monte Carlo standard deviation from nuclear rates and neutron lifetime (878.4 ± 0.5 s), independent of Cooke spectroscopy."
-assumption regime.primat_grid: RegimeApproximation "Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate."
+assumption regime.primat_bbn_history: RegimeApproximation
+    "Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044."
+
+assumption stat.primat_rate_mc: StatisticalModel
+    "At fixed baryon density and DeltaN, approximate the PRIMAT D/H prediction by a Gaussian with the tabulated Monte Carlo standard deviation from nuclear rates and neutron lifetime (878.4 ± 0.5 s), independent of Cooke spectroscopy."
+
+assumption regime.primat_grid: RegimeApproximation
+    "Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate."
 
 def lerp(x, a, b, lo, hi) = lo + (x - a) / (b - a) * (hi - lo)
 
-def standard_row(b, at_0226, at_0228, at_0230) = if 0.0226 <= b and b <= 0.0228 then lerp(b, 0.0226, 0.0228, at_0226, at_0228) else if 0.0228 < b and b <= 0.0230 then lerp(b, 0.0228, 0.0230, at_0228, at_0230) else 1 / 0
+def standard_row(b, at_0226, at_0228, at_0230) =
+    if 0.0226 <= b and b <= 0.0228 then
+        lerp(b, 0.0226, 0.0228, at_0226, at_0228)
+    else if 0.0228 < b and b <= 0.023 then
+        lerp(b, 0.0228, 0.023, at_0228, at_0230)
+    else
+        1 / 0
+
 def standard_dh(b) = standard_row(b, 2.405636e-5, 2.371007e-5, 2.337113e-5)
+
 def standard_sigma(b) = standard_row(b, 2.707579e-7, 2.685182e-7, 2.662853e-7)
 
-def deficit_cell(b, dn, low_b_low_n, high_b_low_n, low_b_high_n, high_b_high_n) = if 0.0222 <= b and b <= 0.0224 and -0.25 <= dn and dn <= 0 then lerp(dn, -0.25, 0, lerp(b, 0.0222, 0.0224, low_b_low_n, high_b_low_n), lerp(b, 0.0222, 0.0224, low_b_high_n, high_b_high_n)) else 1 / 0
+def deficit_cell(b, dn, low_b_low_n, high_b_low_n, low_b_high_n, high_b_high_n) =
+    if 0.0222 <= b and b <= 0.0224 and -0.25 <= dn and dn <= 0 then
+        lerp(
+            dn,
+            -0.25,
+            0,
+            lerp(b, 0.0222, 0.0224, low_b_low_n, high_b_low_n),
+            lerp(b, 0.0222, 0.0224, low_b_high_n, high_b_high_n)
+        )
+    else
+        1 / 0
+
 def deficit_dh(b, dn) = deficit_cell(b, dn, 2.393465e-5, 2.358393e-5, 2.477195e-5, 2.441024e-5)
+
 def deficit_sigma(b, dn) = deficit_cell(b, dn, 2.698447e-7, 2.675616e-7, 2.754096e-7, 2.730473e-7)

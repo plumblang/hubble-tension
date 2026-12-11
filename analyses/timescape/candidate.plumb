@@ -1,12 +1,28 @@
 import std.core (c)
 import std.astronomy.supernovae (obs_mu, sn.m_b_pantheon_plus)
-import std.astronomy.supernovae.shoes_2022 (calibration.sn_standardization, calibration.shoes_2022_baseline)
-import std.astronomy.supernovae.pantheon_plus (sn.pantheon_disjoint_mb, calibration.pantheon_disjoint, calibration.pantheon_cepheid_distances)
-import std.astronomy.supernovae.des_dovekie (sn.dovekie_des_modulus, sn.dovekie_legacy_modulus, calibration.dovekie_split)
-import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.astronomy.supernovae.shoes_2022 (
+    calibration.sn_standardization,
+    calibration.shoes_2022_baseline
+)
+import std.astronomy.supernovae.pantheon_plus (
+    sn.pantheon_disjoint_mb,
+    calibration.pantheon_disjoint,
+    calibration.pantheon_cepheid_distances
+)
+import std.astronomy.supernovae.des_dovekie (
+    sn.dovekie_des_modulus,
+    sn.dovekie_legacy_modulus,
+    calibration.dovekie_split
+)
+import std.astronomy.ladder.same_host (
+    local_ladder.ceph_host_true_minus_gr,
+    local_ladder.ceph_n4258_true_minus_gr,
+    local_ladder.trgb_host_minus_n4258_correction
+)
 import std.cosmology.age (age.globular_cluster, calibration.cluster_clock)
 
-assumption ontology.cand.timescape_tracker: PhysicalOntology "Two-scale Buchert dust tracker with wall dressing, metric photon propagation and unmodified local stellar physics."
+assumption ontology.cand.timescape_tracker: PhysicalOntology
+    "Two-scale Buchert dust tracker with wall dressing, metric photon propagation and unmodified local stellar physics."
 
 -- Wiltshire (2009), Eqs. (38)-(42) and (B1)-(B9). x = (t/t0)^(1/3).
 def tracker_n(f) = 4 * f^2 + f + 4
@@ -21,16 +37,30 @@ def tracker_wall_time(t: Gyr, b: Gyr): Gyr = (2 * t + b * ln(1 + t / b)) / 3
 
 -- q^3=x^3/S(x). Both redshift and the tracker correction
 -- give a strictly positive slope in this polynomial residual.
-def tracker_redshift_residual(q, F, z) = (1 + z) * q^2 - 1 - F / ((1 - F) * (2 + F)) * (1 - q^3 + F * (1 - q^6))
+def tracker_redshift_residual(q, F, z) =
+    (1 + z) * q^2 - 1 - F / ((1 - F) * (2 + F)) * (1 - q^3 + F * (1 - q^6))
 
 -- -d ln(1+z)/d ln(x) = N(f)/(2+f) <= 3.
-def tracker_x(z, F) = let q = certified_root(u in range(1 / (1 + z + 1 / 100), 1), tracker_redshift_residual(u, F, z)) in min(q / (1 + F / (1 - F) * (1 - q^3))^(1 / 3), (1 + z)^(-1 / 3))
+def tracker_x(z, F) =
+    let q = certified_root(
+        u in range(1 / (1 + z + 1 / 100), 1),
+        tracker_redshift_residual(u, F, z)
+    ) in
+    min(q / (1 + F / (1 - F) * (1 - q^3))^(1 / 3), (1 + z)^(-1 / 3))
 
 -- Wiltshire Eq. (41). The path is bounded below by 2(1-x), since
 -- its integrand is 2 + (b/t0)/(u^3 + b/t0).
-def tracker_primitive(x, k) = 2 * x + k / 6 * ln((x + k)^2 / ((x - k / 2)^2 + 3 * k^2 / 4)) + k / sqrt(3) * (atan((2 * x - k) / (sqrt(3) * k)) / 1 rad)
+def tracker_primitive(x, k) =
+    2 * x
+        + k / 6 * ln((x + k)^2 / ((x - k / 2)^2 + 3 * k^2 / 4))
+        + k / sqrt(3) * (atan((2 * x - k) / (sqrt(3) * k)) / 1 rad)
 
-def tracker_d_a(x, F, H_bare: km/s/Mpc): Mpc = let k = tracker_b_ratio(F)^(1 / 3) in c * tracker_t0(F, H_bare) * x^2 * max(2 * (1 - x), tracker_primitive(1, k) - tracker_primitive(x, k))
+def tracker_d_a(x, F, H_bare: km/s/Mpc): Mpc =
+    let k = tracker_b_ratio(F)^(1 / 3) in
+    c
+        * tracker_t0(F, H_bare)
+        * x^2
+        * max(2 * (1 - x), tracker_primitive(1, k) - tracker_primitive(x, k))
 
 def tracker_d_l(z, F, H_bare: km/s/Mpc): Mpc = (1 + z)^2 * tracker_d_a(tracker_x(z, F), F, H_bare)
 
@@ -39,7 +69,9 @@ theory timescape_calibration {
   M_B in [-19.8, -18.8] mag
   assume ontology.cand.timescape_tracker
   predict sn.m_b_pantheon_plus = M_B
-    assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization, calibration.shoes_2022_baseline
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.sn_standardization,
+        calibration.shoes_2022_baseline
 }
 
 theory timescape extends timescape_calibration {
@@ -48,7 +80,8 @@ theory timescape extends timescape_calibration {
   def H0: km/s/Mpc = tracker_h0(F, H_bare)
   def t0: Gyr = tracker_t0(F, H_bare)
   def wall_age: Gyr = tracker_wall_time(t0, tracker_b_ratio(F) * t0)
-  predict sn.pantheon_disjoint_mb(z) = obs_mu(tracker_d_l(z, F, 50 km/s/Mpc), M_B - 5 mag * log10(H_bare / 50 km/s/Mpc))
+  predict sn.pantheon_disjoint_mb(z) =
+      obs_mu(tracker_d_l(z, F, 50 km/s/Mpc), M_B - 5 mag * log10(H_bare / 50 km/s/Mpc))
     assuming calibration.pantheon_disjoint
   predict age.globular_cluster = wall_age - delay
     assuming calibration.cluster_clock

@@ -1,15 +1,26 @@
 import std.cosmology.expansion
 import std.cosmology.bbn.deuterium (pisanti_2021_standard_dh, regime.pisanti_2021_standard_fit)
 import std.cosmology.propagation (propagation.tilt)
-import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.supernovae.des_dovekie (
+    sn.dovekie_legacy_modulus,
+    sn.dovekie_des_modulus,
+    calibration.dovekie_split
+)
 import std.astronomy.ladder.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
-import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.astronomy.ladder.same_host (
+    local_ladder.ceph_host_true_minus_gr,
+    local_ladder.ceph_n4258_true_minus_gr,
+    local_ladder.trgb_host_minus_n4258_correction
+)
 
-assumption ontology.cand.cold_nede: PhysicalOntology "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible."
+assumption ontology.cand.cold_nede: PhysicalOntology
+    "Niedermann and Sloth, arXiv:2006.06686v3, Eq. (67) and Table I. A cold vacuum decays at H/m = 0.2 into a fluid with w = sound speed squared = 2/3 and vanishing viscosity. The trigger density is negligible."
 
-assumption regime.cand.nede_acoustics: RegimeApproximation "Geometrical diagnostics use standard drag and last-scattering epoch fits. Matching the trigger perturbations, computing recombination and transferring the CMB and BAO likelihoods require separate checks."
+assumption regime.cand.nede_acoustics: RegimeApproximation
+    "Geometrical diagnostics use standard drag and last-scattering epoch fits. Matching the trigger perturbations, computing recombination and transferring the CMB and BAO likelihoods require separate checks."
 
-assumption regime.cand.nede_late: RegimeApproximation "Matter-plus-Lambda late distances, stellar age and local expansion omit the residual decayed fluid and radiation; comparison to TriggerCLASS is available at the source point."
+assumption regime.cand.nede_late: RegimeApproximation
+    "Matter-plus-Lambda late distances, stellar age and local expansion omit the residual decayed fluid and radiation; comparison to TriggerCLASS is available at the source point."
 
 theory cold_nede extends flat_lcdm_background {
   -- Released runNEDE_base_wH0.param. The study extends its background bc search
@@ -23,23 +34,43 @@ theory cold_nede extends flat_lcdm_background {
   -- x = 1/a. The present vacuum subtracts the surviving NEDE term A/x_star^5.
   -- The broad numerical root bracket surrounds the Eq. (123a) transition range.
   def nu_mass2 = flrw_massive_nu(1)^2 - flrw_one_rel^2
-  def xstar = certified_root(x in range(100, 100000), light * x^4 + x^3 * (matter_bc + sqrt(nu_mass2 + (flrw_one_rel * x)^2)) + vacuum - amplitude / x^5 - (1 - f_nede) * hstar2)
+  def xstar =
+      certified_root(
+          x in range(100, 100000),
+          light * x^4
+              + x^3 * (matter_bc + sqrt(nu_mass2 + (flrw_one_rel * x)^2))
+              + vacuum
+              - amplitude / x^5
+              - (1 - f_nede) * hstar2
+      )
   def astar = 1 / xstar
   def remaining = amplitude * astar^5
   def q_before(a) = flrw_q(a, matter_bc, light, 0, vacuum - remaining + amplitude)
   def q_after(a) = flrw_q(a, matter_bc, light, 0, vacuum - remaining) + remaining / a
   def sound_before(a) = sound_speed_over_c(a, baryons, omega_gamma_of(2.7255 K)) / sqrt(q_before(a))
   def sound_after(a) = sound_speed_over_c(a, baryons, omega_gamma_of(2.7255 K)) / sqrt(q_after(a))
-  def sound_to(a) = if a <= astar then integral(u in range(0, a), sound_before(u)) else integral(u in range(0, astar), sound_before(u)) + integral(u in range(astar, a), sound_after(u))
+  def sound_to(a) =
+      if a <= astar then
+          integral(u in range(0, a), sound_before(u))
+      else
+          integral(u in range(0, astar), sound_before(u))
+              + integral(u in range(astar, a), sound_after(u))
   def rs(z): Mpc = c / H100 * sound_to(1 / (1 + z))
-  def chi_from(a) = if a >= astar then integral(x in range(sqrt(a), 1), 2 * x / sqrt(q_after(x^2))) else integral(x in range(sqrt(a), sqrt(astar)), 2 * x / sqrt(q_before(x^2))) + integral(x in range(sqrt(astar), 1), 2 * x / sqrt(q_after(x^2)))
+  def chi_from(a) =
+      if a >= astar then
+          integral(x in range(sqrt(a), 1), 2 * x / sqrt(q_after(x^2)))
+      else
+          integral(x in range(sqrt(a), sqrt(astar)), 2 * x / sqrt(q_before(x^2)))
+              + integral(x in range(sqrt(astar), 1), 2 * x / sqrt(q_after(x^2)))
   def theta = rs(zs) / (c / H100 * chi_from(1 / (1 + zs)))
   predict acoustic assuming regime.cand.nede_acoustics {
     early.theta_star = theta
     cosmo.omega_b = baryons
     early.omega_bc = matter_bc
   }
-  predict bao_ratios assuming regime.cand.nede_acoustics, regime.cand.nede_late, ontology.cold_dark_matter {
+  predict bao_ratios assuming regime.cand.nede_acoustics,
+      regime.cand.nede_late,
+      ontology.cold_dark_matter {
     bao.d_m_over_r_d(z) = dm_late(z) / ruler
     bao.d_h_over_r_d(z) = c / (H_late(z) * ruler)
     bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)

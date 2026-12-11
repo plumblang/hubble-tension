@@ -1,9 +1,9 @@
 # Plumb Receipt: `research/bbn_rates/varying_electron_mass.plumb`
 
-- Attempt: `attempt-56c741de57b5d4bd231a7ccb962f342f326fb26ebe7d0818692269d11b4e3635`
+- Attempt: `attempt-48fd198c9e2da886ed079418b584fb9bb6542e41dfb0d5cc3724a5eace6c9fd1`
 - Target: `research/bbn_rates/varying_electron_mass.plumb`
 - IR SHA-256: `cb698269002b0113729c478dd07c41783dde9c13721464572d819551d1d71557`
-- Inputs SHA-256: `0b197437b67f4f4544daf2d556f8425ba5f0564019d6a52bcb20af7e7eec1cf5`
+- Inputs SHA-256: `e9f838c27869907b253df65942b42de1c4e5f51e14983470945525994a04bc07`
 - Body SHA-256: `7a7f18dd5f9517d7b1ad2039cc0e0a52872a4d77fba9073930c7a82cadd73254`
 
 ## Open Goals

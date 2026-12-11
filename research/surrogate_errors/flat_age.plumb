@@ -3,23 +3,45 @@ import std.math.quadrature
 
 -- The primitive and its matter derivatives are dimensionless (H0 times age).
 def primitive(m) = let s = sqrt(1 - m) in 2 * ln((1 + s) / sqrt(m)) / (3 * s)
+
 def primitive_d1(m) = (primitive(m) - 2 / (3 * m)) / (2 * (1 - m))
+
 def primitive_d2(m) = (3 * primitive_d1(m) + 2 / (3 * m^2)) / (2 * (1 - m))
+
 def primitive_d3(m) = (5 * primitive_d2(m) - 4 / (3 * m^3)) / (2 * (1 - m))
 
 def kernel_derivative(x, m, n) = let r = m + (1 - m) * x^6 in x^2 * (1 - x^6)^n / (r^n * sqrt(r))
-def rule_derivative(m, n, factor) = factor * sum(r in gauss_legendre_8, r["weight"] * kernel_derivative((1 + r["node"]) / 2, m, n)) / 2
+
+def rule_derivative(m, n, factor) =
+    factor
+        * sum(r in gauss_legendre_8, r["weight"] * kernel_derivative((1 + r["node"]) / 2, m, n))
+        / 2
 
 -- The third derivatives of the rule and integral both increase with m:
 -- every term has the form -A/(m + (1-m)*x^6)^(7/2) with A >= 0.
-def third_derivative_bound(lo, hi) = max(abs(rule_derivative(lo, 3, -3.75) - primitive_d3(hi)), abs(rule_derivative(hi, 3, -3.75) - primitive_d3(lo)))
+def third_derivative_bound(lo, hi) =
+    max(
+        abs(rule_derivative(lo, 3, -3.75) - primitive_d3(hi)),
+        abs(rule_derivative(hi, 3, -3.75) - primitive_d3(lo))
+    )
 
 def matter_step = (0.42 - 0.2) / 64
-def taylor_bound(i) = let d = matter_step / 2 in let m = 0.2 + i * matter_step + d in abs(gl8_flat_age(H100, m) * H100 - primitive(m)) + d * abs(rule_derivative(m, 1, -1) - primitive_d1(m)) + d^2 / 2 * abs(rule_derivative(m, 2, 1.5) - primitive_d2(m)) + d^3 / 6 * third_derivative_bound(m - d, m + d)
+
+def taylor_bound(i) =
+    let d = matter_step / 2 in
+    let m = 0.2 + i * matter_step + d in
+    abs(gl8_flat_age(H100, m) * H100 - primitive(m))
+        + d * abs(rule_derivative(m, 1, -1) - primitive_d1(m))
+        + d^2 / 2 * abs(rule_derivative(m, 2, 1.5) - primitive_d2(m))
+        + d^3 / 6 * third_derivative_bound(m - d, m + d)
 
 def max_four(a, b, c, d) = max(max(a, b), max(c, d))
-def four_cells(i) = max_four(taylor_bound(i), taylor_bound(i + 1), taylor_bound(i + 2), taylor_bound(i + 3))
-def sixteen_cells(i) = max_four(four_cells(i), four_cells(i + 4), four_cells(i + 8), four_cells(i + 12))
+
+def four_cells(i) =
+    max_four(taylor_bound(i), taylor_bound(i + 1), taylor_bound(i + 2), taylor_bound(i + 3))
+
+def sixteen_cells(i) =
+    max_four(four_cells(i), four_cells(i + 4), four_cells(i + 8), four_cells(i + 12))
 
 claim flat_age_cells_0_15: 17 * sixteen_cells(0) < 0.000043
   expect conditional_result

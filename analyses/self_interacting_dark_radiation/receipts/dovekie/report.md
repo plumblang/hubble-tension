@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-613493a2a96ee1d04b2d0f4b67e2dbf5bd39d906550d3da30360c8ae4fd7afbf`
+- Attempt: `attempt-abbeaf827e849139ca14179a4cc95199356bf4b2b599c48549db3ba2a647a868`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
 - IR SHA-256: `00d158780cd4f4123a917411a0d44644a9937b19cb997785ee1494672b8102aa`
-- Inputs SHA-256: `843d1eb3ed32da91276a0c0c891f5e9434a1b1298ed4e9649df99611e5846adf`
+- Inputs SHA-256: `750f0b0aad3934b6861f1524c377d858d90534d9c1b64f38d2fac0060aa05a21`
 - Body SHA-256: `38a9a4cf5d5b5252b1d6560483360595e02603b182cbc1fe60ad6363e675d99f`
 
 ## Audit Summary

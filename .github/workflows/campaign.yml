@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 env:
-  PLUMB_REV: e11e07c940600e82260e8b9c1fe1f4514eff9e13
+  PLUMB_REV: 6ec563e69ad019d4eaf7d7e659b5c27a098f03d8
 
 jobs:
   campaign:
@@ -43,10 +43,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Lock and validate
+      - name: Lock, format, and validate
         run: |
           echo "$HOME/plumb-bin" >> "$GITHUB_PATH"
           ~/plumb-bin/plumb lock --check .
+          find . -type f -name '*.plumb' -exec ~/plumb-bin/plumb fmt --check {} +
           ~/plumb-bin/plumb validate .
 
       - name: Script tests and native certificates

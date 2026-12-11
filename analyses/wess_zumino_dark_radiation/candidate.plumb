@@ -1,16 +1,28 @@
 import std.cosmology.expansion
 import std.cosmology.propagation (propagation.tilt)
-import std.astronomy.supernovae.des_dovekie (sn.dovekie_legacy_modulus, sn.dovekie_des_modulus, calibration.dovekie_split)
+import std.astronomy.supernovae.des_dovekie (
+    sn.dovekie_legacy_modulus,
+    sn.dovekie_des_modulus,
+    calibration.dovekie_split
+)
 import std.astronomy.ladder.h0dn (h0dn.five_log10_h0, stat.h0dn_gls, stat.h0dn_range_projection)
-import std.astronomy.ladder.same_host (local_ladder.ceph_host_true_minus_gr, local_ladder.ceph_n4258_true_minus_gr, local_ladder.trgb_host_minus_n4258_correction)
+import std.astronomy.ladder.same_host (
+    local_ladder.ceph_host_true_minus_gr,
+    local_ladder.ceph_n4258_true_minus_gr,
+    local_ladder.trgb_host_minus_n4258_correction
+)
 
-assumption ontology.cand.wz_fluid: PhysicalOntology "Aloni et al., arXiv:2111.00014v2, Eq. (2) and Appendix A. After production a complex scalar heats a Weyl fermion in a self-interacting thermal fluid; the effective massive-to-light degree ratio is 8/7."
+assumption ontology.cand.wz_fluid: PhysicalOntology
+    "Aloni et al., arXiv:2111.00014v2, Eq. (2) and Appendix A. After production a complex scalar heats a Weyl fermion in a self-interacting thermal fluid; the effective massive-to-light degree ratio is 8/7."
 
-assumption ontology.cand.wz_after_bbn: PhysicalOntology "The sector is populated after nucleosynthesis with no change to weak rates or nuclear yields. The pre-annihilation dark density refers to the populated sector. The production process is unspecified."
+assumption ontology.cand.wz_after_bbn: PhysicalOntology
+    "The sector is populated after nucleosynthesis with no change to weak rates or nuclear yields. The pre-annihilation dark density refers to the populated sector. The production process is unspecified."
 
-assumption regime.cand.wz_acoustic: RegimeApproximation "Geometric acoustic diagnostic with the paper's Maxwell-Boltzmann moments, the post-production background extrapolated to the sound-integral origin, and standard fitted epochs. CMB phase, damping and BAO template transfer require separate likelihoods."
+assumption regime.cand.wz_acoustic: RegimeApproximation
+    "Geometric acoustic diagnostic with the paper's Maxwell-Boltzmann moments, the post-production background extrapolated to the sound-integral origin, and standard fitted epochs. CMB phase, damping and BAO template transfer require separate likelihoods."
 
-assumption regime.cand.wz_late: RegimeApproximation "Distances, clocks and age use the flat matter-plus-Lambda late expansion. The small residual radiation contribution is omitted."
+assumption regime.cand.wz_late: RegimeApproximation
+    "Distances, clocks and age use the flat matter-plus-Lambda late expansion. The small residual radiation contribution is omitted."
 
 theory wess_zumino_dark_radiation extends flat_lcdm_background {
   -- Aloni Sec. IV gives N_IR >= 0; 5 is the finite study cap from the
@@ -26,32 +38,54 @@ theory wess_zumino_dark_radiation extends flat_lcdm_background {
   -- Eqs. (A3)–(A4), q = momentum / dark temperature. Integrating
   -- the pressure by parts gives (1/2) integral(q^2 exp(-E) dq).
   -- The cutoff 50 removes only the Maxwell-Boltzmann tail.
-  def wz_rho(x) = integral(q in range(0, 50), let energy = sqrt(q^2 + x^2) in q^2 * energy * exp(-energy)) / 6
+  def wz_rho(x) =
+      integral(q in range(0, 50), let energy = sqrt(q^2 + x^2) in q^2 * energy * exp(-energy)) / 6
   def wz_p(x) = integral(q in range(0, 50), q^2 * exp(-sqrt(q^2 + x^2))) / 2
   def entropy(x) = 1 + step_ratio * (3 * wz_rho(x) + wz_p(x)) / 4
   -- y = a/a_t. Solve (x/y)^3 = entropy(x) using a bracket common to all y.
   def temperature_ratio(y) = certified_root(t in range(0.99, 1.3), t^3 - entropy(y * t))
-  def wz_density(y) = if y == 0 then n_uv else if y > 50 then n_ir else let t = temperature_ratio(y) in n_ir * (1 + step_ratio * wz_rho(t * y)) / t^4
+  def wz_density(y) =
+      if y == 0 then
+          n_uv
+      else if y > 50 then
+          n_ir
+      else
+          let t = temperature_ratio(y) in n_ir * (1 + step_ratio * wz_rho(t * y)) / t^4
   def light = flrw_light(3.044)
-  def q_wz(a) = flrw_q(a, matter_bc, light, 0, vacuum - flrw_one_rel * n_ir) + flrw_one_rel * wz_density(a / at_step)
-  def rs(z): Mpc = c / H100 * integral(a in range(0, 1 / (1 + z)), sound_speed_over_c(a, baryons, omega_gamma_of(2.7255 K)) / sqrt(q_wz(a)))
-  def dm_early(z): Mpc = c / H100 * integral(x in range(1 / sqrt(1 + z), 1), 2 * x / sqrt(q_wz(x^2)))
+  def q_wz(a) =
+      flrw_q(a, matter_bc, light, 0, vacuum - flrw_one_rel * n_ir)
+          + flrw_one_rel * wz_density(a / at_step)
+  def rs(z): Mpc =
+      c
+          / H100
+          * integral(
+              a in range(0, 1 / (1 + z)),
+              sound_speed_over_c(a, baryons, omega_gamma_of(2.7255 K)) / sqrt(q_wz(a))
+          )
+  def dm_early(z): Mpc =
+      c / H100 * integral(x in range(1 / sqrt(1 + z), 1), 2 * x / sqrt(q_wz(x^2)))
   def theta = rs(zs) / dm_early(zs)
   predict acoustic assuming regime.cand.wz_acoustic {
     early.theta_star = theta
     cosmo.omega_b = baryons
     early.omega_bc = matter_bc
   }
-  predict bao_ratios assuming regime.cand.wz_acoustic, regime.cand.wz_late, ontology.cold_dark_matter {
+  predict bao_ratios assuming regime.cand.wz_acoustic,
+      regime.cand.wz_late,
+      ontology.cold_dark_matter {
     bao.d_m_over_r_d(z) = dm_late(z) / ruler
     bao.d_h_over_r_d(z) = c / (H_late(z) * ruler)
     bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
   }
   predict particle.delta_neff = wz_density(1 / ((1 + zs) * at_step)) + 3.044 - 3.046
   predict bbn.deuterium_ratio = fields_deuterium(fields_eta10(baryons, 3), 3)
-    assuming ontology.cand.wz_after_bbn, regime.fields_central_rates, calibration.primordial_deuterium_fit
+    assuming ontology.cand.wz_after_bbn,
+        regime.fields_central_rates,
+        calibration.primordial_deuterium_fit
   predict bbn.helium_mass_fraction = fields_helium(fields_eta10(baryons, 3), 3)
-    assuming ontology.cand.wz_after_bbn, regime.fields_central_rates, calibration.primordial_helium_fit
+    assuming ontology.cand.wz_after_bbn,
+        regime.fields_central_rates,
+        calibration.primordial_helium_fit
   predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
     assuming regime.cand.wz_late, numeric.gl8_quadrature, calibration.pantheon_disjoint
   predict cc.bc03_rate(z) = H_late(z)
@@ -74,5 +108,4 @@ theory wess_zumino_dark_radiation_dovekie extends wess_zumino_dark_radiation {
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
 }
-
 -- Aloni Table VIII, same WZDR D+ optimizer column, omega_bc = .022718 + .12880.

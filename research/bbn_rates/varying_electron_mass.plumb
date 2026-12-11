@@ -1,16 +1,36 @@
 -- Pisanti et al., arXiv:2011.11537v1, Eqs. (23)–(25) and Fig. 14.
 -- The D-only PArthENoPE fit uses Cooke and simultaneously varied nuclear rates.
 import std.cosmology.flrw (cosmo.omega_b)
-import std.cosmology.bbn.deuterium (bbn.dh_residual, mossa_2020_bbn_baryon_density, regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio)
-import std.cosmology.bbn.primordial (bbn.deuterium_ratio, cooke_2018_dh, calibration.primordial_deuterium_fit)
-import research.bbn_rates.primat (standard_dh, standard_sigma, regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid)
+import std.cosmology.bbn.deuterium (
+    bbn.dh_residual,
+    mossa_2020_bbn_baryon_density,
+    regime.mossa_2020_rates,
+    regime.conserved_baryon_photon_ratio
+)
+import std.cosmology.bbn.primordial (
+    bbn.deuterium_ratio,
+    cooke_2018_dh,
+    calibration.primordial_deuterium_fit
+)
+import research.bbn_rates.primat (
+    standard_dh,
+    standard_sigma,
+    regime.primat_bbn_history,
+    stat.primat_rate_mc,
+    regime.primat_grid
+)
 import analyses.varying_electron_mass.candidate (varying_electron_mass)
 
 theory act_post_bbn_mass extends varying_electron_mass {
   predict cosmo.omega_b = b
-    assuming regime.mossa_2020_rates, regime.conserved_baryon_photon_ratio, calibration.primordial_deuterium_fit
+    assuming regime.mossa_2020_rates,
+        regime.conserved_baryon_photon_ratio,
+        calibration.primordial_deuterium_fit
   predict bbn.dh_residual = if b == omega_post_bbn_mass and dne == 0 then 0 else 1 / 0
-    assuming regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid, calibration.primordial_deuterium_fit
+    assuming regime.primat_bbn_history,
+        stat.primat_rate_mc,
+        regime.primat_grid,
+        calibration.primordial_deuterium_fit
 }
 
 compare parthenope_post_bbn_mass: mossa_2020_bbn_baryon_density ~ act_post_bbn_mass
@@ -21,9 +41,13 @@ compare parthenope_post_bbn_mass: mossa_2020_bbn_baryon_density ~ act_post_bbn_m
 
 def omega_post_bbn_mass = 0.02269756303
 
-prediction primat_post_bbn_mass_dh: bbn.deuterium_ratio = standard_dh(omega_post_bbn_mass) +- standard_sigma(omega_post_bbn_mass) {
+prediction primat_post_bbn_mass_dh: bbn.deuterium_ratio = standard_dh(
+    omega_post_bbn_mass
+) +- standard_sigma(omega_post_bbn_mass) {
   derived from benchmark.primat_september_2024_grid, benchmark.luna_mossa_2020_deuterium_burning
-  conditioned on primat_at_fixed_cosmology requires regime.primat_bbn_history, stat.primat_rate_mc, regime.primat_grid
+  conditioned on primat_at_fixed_cosmology requires regime.primat_bbn_history,
+      stat.primat_rate_mc,
+      regime.primat_grid
 }
 
 inference cooke_minus_post_bbn_mass: bbn.dh_residual {

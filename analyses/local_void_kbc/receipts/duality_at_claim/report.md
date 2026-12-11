@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-9fc4a454a2582d96ed362290f9d69734bb7ce2e164060e609191a9138a44c77b`
+- Attempt: `attempt-2b578c72f49f8ba862e77ff318229dc17e4662dd295ab1211354caa5c90a1eba`
 - Target: `analyses/local_void_kbc/candidate.plumb`
 - IR SHA-256: `87e6a48becd9e002a4a2db2c63124406ed38c230d30a94ae895dc48fbc9556ab`
-- Inputs SHA-256: `d215e8bca50811099b2ac8a28cdc4385db75fe1eb51d4dd0fc63942ccecf4caf`
+- Inputs SHA-256: `f16b5273c67c5f8e4675c75ce0bcbb053c4e8afe6f20d30751d5fea154356593`
 - Body SHA-256: `25e7d623c333243c2d6ce2304f91832952f1e5f4081a4a473fa70f0683af2891`
 
 ## Audit Summary
