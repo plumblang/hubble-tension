@@ -416,6 +416,17 @@ class CampaignTest(unittest.TestCase):
 
 
 class LatencyTest(unittest.TestCase):
+    def test_cold_campaign_keeps_prefetched_data_and_isolates_results(self):
+        cache = {"PLUMB_CACHE_DIR": "/prefetched", "PLUMB_RESULT_CACHE_DIR": "/prior",
+                 "PLUMB_OFFLINE": "1"}
+        with patch.dict(os.environ, cache), TemporaryDirectory() as work:
+            env = triage.campaign_environment(Path(work), warm=False)
+            self.assertEqual(env["PLUMB_CACHE_DIR"], cache["PLUMB_CACHE_DIR"])
+            self.assertEqual(env["PLUMB_OFFLINE"], "1")
+            self.assertEqual(Path(env["PLUMB_RESULT_CACHE_DIR"]), Path(work) / "plumb-cache")
+            self.assertIsNone(triage.campaign_environment(Path(work), warm=True))
+            self.assertEqual(os.environ["PLUMB_RESULT_CACHE_DIR"], "/prior")
+
     def test_campaign_splits_point_and_box_audits(self):
         folders = [triage.ROOT / "baseline", *sorted(p for p in (triage.ROOT / "analyses").iterdir() if p.is_dir())]
         kinds = [case.kind for folder in folders for case in triage.audit_cases(folder)]

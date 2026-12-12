@@ -75,6 +75,8 @@ plumb validate .
 scripts/triage.py --check
 ```
 
+For an offline run, use `plumb data fetch --all` once while connected. Then run `PLUMB_OFFLINE=1 scripts/triage.py --check`. The timing run starts with an empty result cache and reuses the verified data. External solver checks have separate dependencies.
+
 Each candidate declares its experiments. Use the same name to discover a question, run it and examine the result.
 
 ```sh

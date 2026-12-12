@@ -167,6 +167,13 @@ def audit_failure(label, returncode, out, fallback):
     return ValueError(f"{label}: Plumb audit exited {returncode}\n{reason}")
 
 
+def campaign_environment(tmp, warm):
+    # Start with empty audit results while retaining verified data for offline runs.
+    if warm:
+        return None
+    return {**os.environ, "PLUMB_RESULT_CACHE_DIR": str(tmp / "plumb-cache")}
+
+
 def cli_runner(binary, env=None):
     def run(params, out, label):
         command = [binary, "audit", params["target"], "--case", params["case"], "--locked"]
@@ -679,8 +686,7 @@ def main():
             boltzmann_points(binary, args.class_exe, args.class_ede, tmp, args.check)
         if args.backend_only:
             return
-        # Latencies are cold: one empty audit cache per campaign run.
-        env = None if args.warm else {**os.environ, "PLUMB_CACHE_DIR": str(tmp / "plumb-cache")}
+        env = campaign_environment(tmp, args.warm)
         if args.serve:
             with ServePool(binary, args.jobs, env, tmp / "serve-logs") as pool:
                 report = audit_campaign(pool, registry, tmp, args.check, args.jobs, only, binary=binary)
