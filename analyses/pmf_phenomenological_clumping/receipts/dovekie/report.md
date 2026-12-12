@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-bf4f4b84872d1a5ea6c034e69ca503f07621c3606a05c1d839f734bfc925c95e`
+- Attempt: `attempt-6fe7a18e2c31a80e3f8376bcf9e8ed88f54fb9f4b9f9af6a76051e4a2ed2a541`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 - IR SHA-256: `1ee612ff631ff314670a94cc8eabd31548dc363d155855e45d98c4d6bf8ee1ad`
-- Inputs SHA-256: `a2bb689ce26b5a1795e6cb06d535b0459b7d602ef33fbd780dde2dfdaaa58bc6`
+- Inputs SHA-256: `c91bb252a0a67f009972b4fc17b3b52b6980abee0238712c2771f4fe5edd5909`
 - Body SHA-256: `a0abc7a43771f4e0868d6446ee60eec7cd8498c71241d6a4dc2b632565e28439`
 
 ## Experiment `dovekie`
@@ -42,9 +42,9 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `clumping`, `delay`, `des_offset`, `littl
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `calibration.shoes_2022_baseline`, `regime.r22_kinematic_q0j0` | grant `calibration.shoes_2022_baseline`, `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

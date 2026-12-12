@@ -1,9 +1,9 @@
 # Plumb Receipt: `research/bbn_rates/early_dark_energy.plumb`
 
-- Attempt: `attempt-a657cfce639f1997333e06b2a5e306f96426689ff06a957f64796596e84daf22`
+- Attempt: `attempt-c09ae16873605594fbe2a0fabeeb9faceb83a18461ba6f9e8aa75f32851ab7da`
 - Target: `research/bbn_rates/early_dark_energy.plumb`
 - IR SHA-256: `8b1e444ddbb096fdeb2f095ef0a6473dc140684dc382fd115459e9622837b85e`
-- Inputs SHA-256: `47acac74c15093b52b4a2372927dca67cab5167c9060a8bf1aea63e1cddca4eb`
+- Inputs SHA-256: `d7ec79f2dd213a66ddd05dbdf9dee98edcf59cab5f2c4ed79b4118789eb2339c`
 - Body SHA-256: `846644333a4527a4d64d6b88466a4f712650fc3e271fa619bb3a7570a4e9344d`
 
 ## Open Goals
@@ -13,10 +13,10 @@
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `missing_data` | `release_tests_share_cooke` |  | supply the empirical input for `release_tests_share_cooke` (unknown_dataset_dependence) |
-| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.mossa_2020_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.primat_bbn_history` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.primat_grid` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` | `regime` | — |
+| `unproved_assumption` | `regime.mossa_2020_rates` | `regime` | — |
+| `unproved_assumption` | `regime.primat_bbn_history` | `regime` | — |
+| `unproved_assumption` | `regime.primat_grid` | `regime` | — |
 
 ## Coverage
 

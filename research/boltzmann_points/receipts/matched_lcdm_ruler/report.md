@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/matched_lcdm_ruler.plumb`
 
-- Attempt: `attempt-15811828c7d81c2edd1a2b7692de65e159aa018ae82cd837b7491b0ee382025e`
+- Attempt: `attempt-a89e3d7a919c6760e332db8d6142818281daf573a8cc1d974098b12d97b3f47c`
 - Target: `baseline/matched_lcdm_ruler.plumb`
 - IR SHA-256: `f33d8710e72b70ad1f2c805a84d03308c063334be20159d274d0a6196fed5189`
-- Inputs SHA-256: `1a18d783fe8e97807abf30d9e4feb5d4f0aec5ef8443fa24c3abff42e9ccd39e`
+- Inputs SHA-256: `6fbef6a908bc479453927a907d3c52b431afa22819754662d6a03f1ca013342b`
 - Body SHA-256: `3df87ca5072d33f28870cca10a447f326c2a070824f1631571d069468670f222`
 
 ## External backend point
@@ -18,9 +18,9 @@ camb 1.6.5, T3 backend_evaluated, theory `matched_lcdm_ruler`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.low_redshift_flat_matter_lambda` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.low_redshift_flat_matter_lambda` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

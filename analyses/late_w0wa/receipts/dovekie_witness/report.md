@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-00fb4e817136514027710deb4304d87e3ea7ace293a09284f4a08ff647aaa56c`
+- Attempt: `attempt-dff06dd7f84e7e2bd8cbe95600cb4ba82e521035eb93725b754afec5dac67023`
 - Target: `analyses/late_w0wa/candidate.plumb`
 - IR SHA-256: `e4e2adef16c252e878c71c1df7b80defe3b70304b4ee90af817495de99b9280c`
-- Inputs SHA-256: `7dd7fc48555f5fcbe961798495842586b78e09001de637f2c9eb1f02a7b31a00`
+- Inputs SHA-256: `6faf059d7390e1a85bcc7dc44c42cde334e84b5bae9fae1ff67d00407bd5049c`
 - Body SHA-256: `c3736d95aa8386a103219fe8a40c514e2e4b18bc167dd167c31813568ca489d5`
 
 ## Experiment `dovekie_witness`
@@ -55,13 +55,13 @@ Witness SHA-256 `e8d16efc240a91df81a5cc4a7b7b800d7e53fbd14d92fa8591a224e433da3a9
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::dovekie_sn / des_dovekie_split_sn` | `calibration.dovekie_split` | grant `calibration.dovekie_split` through a reviewed prediction or rule for `des_dovekie_split_sn` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `regime` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `regime` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

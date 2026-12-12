@@ -1,9 +1,9 @@
 # Plumb Receipt: `research/bbn_rates/varying_electron_mass.plumb`
 
-- Attempt: `attempt-b6f7053dd5e1c6f2b3fabe8647354c36bdb6ccfd4c3af972923d5479cad4686e`
+- Attempt: `attempt-ced89eb1ef1981e66a05135be9f673dd901d90a09031e5bd0af9737cc89ac1f1`
 - Target: `research/bbn_rates/varying_electron_mass.plumb`
 - IR SHA-256: `12af82084ede3ab5ef9a8e28f53c3e8a5402468481ba217c59fdabb3a4856a2d`
-- Inputs SHA-256: `3151cb5443e386c08ac9f85cf0160d949966664055ec722f85ee53302f425376`
+- Inputs SHA-256: `cbe499384c8171cb51ff7c25ef9d949e33ec4b48caff2b76eb6cee19ca07447c`
 - Body SHA-256: `3429e1f57931a73ea095a516f9f0b9c0893407c3893cde76ccd6fbd04f6ee98e`
 
 ## Open Goals
@@ -12,10 +12,10 @@
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.mossa_2020_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.primat_bbn_history` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.primat_grid` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` | `regime` | — |
+| `unproved_assumption` | `regime.mossa_2020_rates` | `regime` | — |
+| `unproved_assumption` | `regime.primat_bbn_history` | `regime` | — |
+| `unproved_assumption` | `regime.primat_grid` | `regime` | — |
 
 ## Coverage
 

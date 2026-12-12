@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-b45fdbab39a50b46c59bca7aec7be1096c483548d388f9e9a0117c598e4d64a7`
+- Attempt: `attempt-a175bf7eb3a502540fa90aef5b3fc4f850d030c459c2f4a69aa512c1280aa50a`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
 - IR SHA-256: `bb661578ed653be390bd30ec6b4d0ced32328e2402c03d2c49459b2e5c68cef0`
-- Inputs SHA-256: `bec841bcdbf974342b65a910356dc58979194b3ba21c7b59ad376af35b55c233`
+- Inputs SHA-256: `bd2f846fcfd9d1ef5978e74b86e15f709dbada06ea9298c5e697ace374d635a2`
 - Body SHA-256: `77e8fa65999ab81975b1f6ac939a4f159fd55bdbffd1b110640a9cd673de83a9`
 
 ## Experiment `same_host_at_claim`
@@ -44,8 +44,8 @@ Unfixed coordinates `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.cand.thermal_neutrinos` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.cand.thermal_neutrinos` | `regime` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

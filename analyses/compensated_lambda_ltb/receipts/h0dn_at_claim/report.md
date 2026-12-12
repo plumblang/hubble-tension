@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-8f81590b1e0c1e44e631e8fc9360b284981cbf49b14aa7d91a4483e1666361ff`
+- Attempt: `attempt-96381055ffa6cfa3422110c4933c3429d4286698d06a927c9cbc31f43d64eed8`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
 - IR SHA-256: `495dd10b58757765a5cf15b6aecd928c436301a6f8eef900a5ae49d4de4a20a8`
-- Inputs SHA-256: `0718635bbd83cc292cd2c478bcf6410c6f0e422d0a9a27c58ef9dcf94e3781d6`
+- Inputs SHA-256: `f1f9ec37bd9f08f72707d215f099293c3c37a89ce0bb0221555e9098a8ca4ee0`
 - Body SHA-256: `e4d7f9d5a0844f2ccfdf49736031cf91908ceaa775cfcf48938c64497ceedf7e`
 
 ## Experiment `h0dn_at_claim`
@@ -42,11 +42,11 @@ Unfixed coordinates `M_B`, `b`, `delay`.
 | `broken_premise` | `std.cosmology.expansion.h0dn::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.h0dn::early_cmb / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
 | `broken_premise` | `std.cosmology.expansion.h0dn::h0dn_local / h0dn_v00_h0_mb` | `regime.h0dn_flow_cosmography`, `stat.h0dn_gls`, `stat.h0dn_range_projection` | grant `regime.h0dn_flow_cosmography`, `stat.h0dn_gls`, `stat.h0dn_range_projection` through a reviewed prediction or rule for `h0dn_v00_h0_mb` |
-| `unproved_assumption` | `regime.cand.drag_transport` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.exterior_ray` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.cand.drag_transport` | `regime` | — |
+| `unproved_assumption` | `regime.cand.exterior_ray` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

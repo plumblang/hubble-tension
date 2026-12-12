@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-d2d32a2e9cd892252a053dd761d546797685e858944c78964528b232719c4c1f`
+- Attempt: `attempt-f831235abf2a22cd791d3e3549f889fe97fd64c90c4f2b92f72110a3260d0b2f`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
 - IR SHA-256: `feee778dcf1c92b91f8650ca4f73dd5c54bda64a867dc24aa38d46d3641976cd`
-- Inputs SHA-256: `225a468b973cc3281b2dc4fb623d1c894b7f3c653abba93555e5ce318f82f66f`
+- Inputs SHA-256: `ab9a8df4b31d34480a2d5e6edca84bfaff5f7be763e0fbcf7d5a70f48f982b01`
 - Body SHA-256: `428c1a4eef78ae776d8a72216ffd9df5f78bcad42103d67ed99c4ca89c2bf6eb`
 
 ## Experiment `primary_box`
@@ -42,18 +42,18 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `fraction`, `little_h`, `sigma8`.
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion::ladder / pantheon_plus_calibrator_mb` | `calibration.pantheon_cepheid_distances` | grant `calibration.pantheon_cepheid_distances` through a reviewed prediction or rule for `pantheon_plus_calibrator_mb` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.fixed_pantheon_crowding_template` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.linearized_theta_star` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `regime` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `regime` | — |
+| `unproved_assumption` | `regime.cand.fixed_pantheon_crowding_template` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `regime` | — |
+| `unproved_assumption` | `regime.linearized_theta_star` | `regime` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `regime` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

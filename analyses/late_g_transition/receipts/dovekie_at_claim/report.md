@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-2c2ca2b0dffbb869995e220e47f4eda0505626d5289982117f193f16261b3f2c`
+- Attempt: `attempt-dfd64df5dd17165aabf3f346cd56ee21bc60071288c8b075d1e30d0d5aacdc57`
 - Target: `analyses/late_g_transition/candidate.plumb`
 - IR SHA-256: `41a3dbd5cbd2c81dbfeb1578310ea2d20e5565a8e73eada897ced85cad72c4cf`
-- Inputs SHA-256: `81d61b162d5a7e803982e55815957683212d40d4ee73d113f8667bdefbeccca2`
+- Inputs SHA-256: `dc6ad468f57c0b46f84e973285ee25e08c8394a6f9a3398754dc8171dc6dc089`
 - Body SHA-256: `304c5d9de4b5a2ceb92c47e260d2738db3736c35479241c0bd04bc37d4d42967`
 
 ## Experiment `dovekie_at_claim`
@@ -42,10 +42,10 @@ Unfixed coordinates `M_B`, `des_offset`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `calibration.shoes_2022_baseline`, `calibration.sn_standardization`, `regime.r22_kinematic_q0j0` | grant `calibration.shoes_2022_baseline`, `calibration.sn_standardization`, `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/early_dark_energy/scalar_point.plumb`
 
-- Attempt: `attempt-8b38b6c8dbde41a0ec9a52cc917c1197304028db9979d0698fd128a825e66fc2`
+- Attempt: `attempt-0d3164934297e2209d0d746223ebf9337c940fb5863dceccc8c8e3c1c76aae8f`
 - Target: `analyses/early_dark_energy/scalar_point.plumb`
 - IR SHA-256: `e72f8e8225551c5924bdfd486813488307760f7a31b0aea6fd69ece3187204fb`
-- Inputs SHA-256: `487c030fd65686fd7d8f5445a8e2891140405c089cbe8265ec0c1f8124392c9f`
+- Inputs SHA-256: `0d4ae224931fd3610728d5a6fe8bf0c241a5ea60f38e7d5938083ee89cc638ad`
 - Body SHA-256: `70af1a07db11471fa60c64d4b621fa62621168bf123a9ac2ce14c9a4bd27b91b`
 
 ## External backend point
@@ -18,9 +18,9 @@ class_ede v3.2.2, T3 backend_evaluated, theory `jhaveri_scalar`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.low_redshift_flat_matter_lambda` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.low_redshift_flat_matter_lambda` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

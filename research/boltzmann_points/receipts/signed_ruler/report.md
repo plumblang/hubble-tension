@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/signed_ruler.plumb`
 
-- Attempt: `attempt-a496a8c4079572c351297ed5bf9e05ffb9a5fe9d18ab878d6d104defcb53b13a`
+- Attempt: `attempt-32780150792db68e7225950c5d72146e6e80630376cc01892ead697a036fa261`
 - Target: `analyses/extra_radiation/signed_ruler.plumb`
 - IR SHA-256: `70b1adc585b9d5252c551d860fa7b1b218b041bec020f468b7b74aef4e7d098a`
-- Inputs SHA-256: `d3593e8598bbd9b5b9ddd60e47c95fdcc87d95e6d6e77f986aeec1be10e05992`
+- Inputs SHA-256: `fd5dba4f77829f857847735e2a83e2090fe751ea887a5985d085353d70942e01`
 - Body SHA-256: `053bba67c7a4d9dc7dcc8b447c22cb0ea1dd21ff109e04039c2c96f59602e861`
 
 ## External backend point
@@ -18,9 +18,9 @@ camb 1.6.5, T3 backend_evaluated, theory `signed_ruler`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.low_redshift_flat_matter_lambda` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.low_redshift_flat_matter_lambda` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

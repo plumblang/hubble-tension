@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/varying_electron_mass/drag_point.plumb`
 
-- Attempt: `attempt-d85de80d6f5e1503b86c524bce85e801fc2875571c2becc8aae4d7c8f496a9f4`
+- Attempt: `attempt-0ebbec47077b7d0bba81f2b9a17ed613ecfa4e856746cacb3d9bddd963c0ed7b`
 - Target: `analyses/varying_electron_mass/drag_point.plumb`
 - IR SHA-256: `8e6dfece8a64af528d95dc67fdd30880d5093eedbf18c474fbf164fc83499585`
-- Inputs SHA-256: `70e0b560406b9541702b27e6f4dbedbf5e8267bf1490201c95de6a3549dad620`
+- Inputs SHA-256: `d878fe94cfa7b5e3dd01781dc36faa4798ca396c6e065dbb2e3dc46b3e9fd056`
 - Body SHA-256: `d2bf04e28747698ef38be789ed97dc12bcb422d1e3dcf7dc0daabd981f59acfa`
 
 ## External backend point
@@ -18,9 +18,9 @@ class v3.4.4, T3 backend_evaluated, theory `act_mass_ruler`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.low_redshift_flat_matter_lambda` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.low_redshift_flat_matter_lambda` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-8c422a1362ea0bf8e2ca488f68bb3e065f5ed32b0eddad6daf0a4683d715cbdc`
+- Attempt: `attempt-568c66ce18cf25896f7d9444bc70cf5c2699ddab8feb54156616abea7df44c84`
 - Target: `analyses/timescape/candidate.plumb`
 - IR SHA-256: `c77d3b77d7ac4f8dfeae83dfb488f73c908e203b5249728798321c5114eae4f6`
-- Inputs SHA-256: `de29db8127fe41d2e240a5ef62f45d74d7655fe1852202b6fa1d6e4dd8cd9655`
+- Inputs SHA-256: `b6cfe5da7aa74339bda2627a42b1d5bfbec8bf144e38fe6bf202f9b43e2aa532`
 - Body SHA-256: `649a9db9de99d82bc41ca056ea1db17d8cf0c9a5aab9d80aa53a70a1516bec64`
 
 ## Experiment `same_host`
@@ -40,7 +40,7 @@ Unfixed coordinates `F`, `H_bare`, `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-bb5ba5eccb916f2314abf5a293051974da88569786059d9d13504ea38f3e1549`
+- Attempt: `attempt-410737631fe594d7f3379149f5f34eb0d1e019f13f4c4748c111590ec71c75ec`
 - Target: `analyses/late_g_transition/candidate.plumb`
 - IR SHA-256: `757f130f8101a8c7915ab25c1babc26b86c8dc9b3498ab2c75e6c5b1cef555e2`
-- Inputs SHA-256: `e499a7587cfb378dec9676ad067729188e2ca31506b1e2006ed4d0cde47c8143`
+- Inputs SHA-256: `9ad32c6be563838c0a2ac0e2dde4b6a109df6b1e6868c05ba7901e3b77a6f002`
 - Body SHA-256: `e4329c00c2bb043ceade5f282102a7c215eb9f8d4d127f3ddb51fd6e78b0385f`
 
 ## Experiment `dovekie`
@@ -42,10 +42,10 @@ Unfixed coordinates `M_B`, `des_offset`, `little_h`, `om`, `prior_g`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `calibration.shoes_2022_baseline`, `calibration.sn_standardization`, `regime.r22_kinematic_q0j0` | grant `calibration.shoes_2022_baseline`, `calibration.sn_standardization`, `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

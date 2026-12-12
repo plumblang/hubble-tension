@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/hoyt_control.plumb`
 
-- Attempt: `attempt-4cb5e2401a1bd3462d295c8898c155c83228c461663b43ad8b6e7afd40938da2`
+- Attempt: `attempt-e6a2d58a6c5b19153af88679ced24c115f2a5fe3b5721e4b43d7c89c09e01a8c`
 - Target: `analyses/sn_host_mass_step/hoyt_control.plumb`
 - IR SHA-256: `6fe81034b7e879fea8bbed64cac576bd808ee51b3fba7c7252ceec0345147cfe`
-- Inputs SHA-256: `6f00b5c9091e05c2101c41f34796c67a87e910f09ce7d2556a92e447fef0ac48`
+- Inputs SHA-256: `967e7cc5187521074686ebe2403e20b916eafd36233488c1fbf0bf2cf8c970e2`
 - Body SHA-256: `4c9b708d00ac1a3578c3d04df2e570d58d5cbb356d8eb4b1ae254789e0a18c80`
 
 ## Open Goals
@@ -12,7 +12,7 @@
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
 
 ## Coverage
 

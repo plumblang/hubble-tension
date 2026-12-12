@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-c03a5bfdef4ae8a70e456c99d25b751cef2a5a05a5bed5868c2e6481f71e8fac`
+- Attempt: `attempt-96ea1c54bfdb223ee83cc9571355a1bcf5d95de19f8d24be02a41683beaa6030`
 - Target: `analyses/late_g_transition/candidate.plumb`
 - IR SHA-256: `7b0bc85c3b655743e95518904b1f163bc8a765315ea440aa5174fe25fb09b2fa`
-- Inputs SHA-256: `aa914de2f8fe5c5b971f62be992e1e56f5e854aedbb133a63986c395eb4ba8e8`
+- Inputs SHA-256: `037f59cc14ac1605043e03a7155490ba06e7069c8bbc9e9d9a6a0790bc547d0c`
 - Body SHA-256: `164c331c3d6a00149d0f90b01b9f2a6d9090621ddf67cce9e1f2117df4ad75c8`
 
 ## Experiment `primary_witness`
@@ -46,11 +46,11 @@ Witness SHA-256 `f7de89f9fbda0057f184899be524a183b53673a9bc0a1572019672da0ccd537
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
 | `broken_premise` | `std.cosmology.expansion::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | grant `calibration.primordial_helium_fit` through a reviewed prediction or rule for `aver_2021_yp` |
 | `broken_premise` | `std.cosmology.expansion::ladder / pantheon_plus_calibrator_mb` | `calibration.pantheon_cepheid_distances`, `calibration.sn_standardization` | grant `calibration.pantheon_cepheid_distances`, `calibration.sn_standardization` through a reviewed prediction or rule for `pantheon_plus_calibrator_mb` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

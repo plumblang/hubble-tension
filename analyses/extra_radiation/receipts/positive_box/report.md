@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-ac6c926c0ea04b65ce5c9e83a7fadb86ee3e5ef4421457ac9c3717ceae95d348`
+- Attempt: `attempt-bce3ad6660089679e37338c3cc0dff925065833812c6838a3aea2593b88f4f77`
 - Target: `analyses/extra_radiation/candidate.plumb`
 - IR SHA-256: `f3a147d9983b98d4b77026cb6b0e22a94ee6f4c82f48207a40cb16c2bfe51846`
-- Inputs SHA-256: `b9b5e7dd3d4c9e64d3eded59b7af903cdce8df72d71c3cd90ad8ce2a7dccf0e2`
+- Inputs SHA-256: `34c01a45860e4ac9350610458c72b3900455939ce096909f46ac48e7ea41a0b2`
 - Body SHA-256: `a2d0f8b4574d6a979db66d74e5d85e10e0d7cdea183d2443bc012119277d050e`
 
 ## Experiment `positive_box`
@@ -41,12 +41,12 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `little_h`, `neff`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.endpoint_proxy` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.endpoint_proxy` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

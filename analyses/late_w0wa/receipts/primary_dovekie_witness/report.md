@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-07d26961a4dcc9c9121da0a30ef1d665fe2a6ff8f68bcf421a332e52dd8c57ec`
+- Attempt: `attempt-1130018105c51428b70bb680792b44f3288c709e0b17dff88d6da27a538dddcf`
 - Target: `analyses/late_w0wa/candidate.plumb`
 - IR SHA-256: `f60c64b6a5a16659147ce9ce6d9bbfa5228b7457e66ce6dab0f74cc532765d31`
-- Inputs SHA-256: `91d7600c662a19523732ff8364e4d32ef6258eaffea84e457b0ab73d4bd3ce03`
+- Inputs SHA-256: `d41815e848f61e7443fc972834ae2b25722bcc915a597448adb505a1d17d0ee3`
 - Body SHA-256: `38ba5a98a3420d17aed994f412f1df5f5452af8bf1b2947d5dfed58d19d3be5e`
 
 ## Experiment `primary_dovekie_witness`
@@ -55,14 +55,14 @@ Witness SHA-256 `e8d16efc240a91df81a5cc4a7b7b800d7e53fbd14d92fa8591a224e433da3a9
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `regime` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `regime` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

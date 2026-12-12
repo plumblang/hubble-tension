@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-fbe45ef918938aa0d4f169236f1459b6586e421c52a7707b898b112ccfa3ddb4`
+- Attempt: `attempt-8c512f4e3b3ea7b73c238654f9c4e59a9b9b6c958f53a1031de2bc47eab3b276`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
 - IR SHA-256: `a0c0b779bbc585541c79db8457c5bc555886154c5d8c14971a09d89df2bc405a`
-- Inputs SHA-256: `3a0b67a74aa00fcf20cca5eb2024afcfe53400c01121b2927ece9b31e97d8efd`
+- Inputs SHA-256: `fa3a7cdce0214f3721526b57f93d756ae00f403d0ebca5800df6cfc4f044c5d8`
 - Body SHA-256: `23b5dc6256a48941499aabcf8ea52c0c2989d3b0a8b24667bbdfef73b7b8b40a`
 
 ## Experiment `primary_witness`
@@ -52,16 +52,16 @@ Witness SHA-256 `8bc43c9503ce14b2c512911cff2201955b7353e4ca52a8738480ed3af9c81bd
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.thermal_neutrinos` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `regime` | — |
+| `unproved_assumption` | `regime.cand.thermal_neutrinos` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `regime` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `regime` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

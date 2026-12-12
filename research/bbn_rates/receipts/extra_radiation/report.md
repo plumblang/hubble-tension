@@ -1,9 +1,9 @@
 # Plumb Receipt: `research/bbn_rates/extra_radiation.plumb`
 
-- Attempt: `attempt-952f57ed370acd87cee16d7f2099051d2be2067b8113bcde544ef06908568835`
+- Attempt: `attempt-3e177c9dfa747b88a718c74c6fd5951491f9b094e7392b77686b6bf4d9128344`
 - Target: `research/bbn_rates/extra_radiation.plumb`
 - IR SHA-256: `313e2e2f61f11e304791668349c0c34f12e5b731b40338bd36ce911cf099908a`
-- Inputs SHA-256: `9ee9a355533e02009ca83e7a84107b528bb01e507f5209035ea2633fbbd8c44e`
+- Inputs SHA-256: `7e7d9690aecd89fd5f35b9eb245e860a18655df11b1b37285222f796ff53467f`
 - Body SHA-256: `b6afc57c1b02f6bea8b302f96f0460ef4e6f6f845cd6eecd0fb7c62a9653acce`
 
 ## Open Goals
@@ -14,10 +14,10 @@
 | --- | --- | --- | --- |
 | `broken_premise` | `parthenope_signed_radiation / mossa_2020_bbn_baryon_density` | `regime.mossa_2020_rates` | test against `cooke_2018_dh_for_bbn` instead of `mossa_2020_bbn_baryon_density` (via `supersedes`) |
 | `broken_premise` | `primat_changed_weak_history / primat_signed_radiation_dh` | `regime.primat_bbn_history` | grant `regime.primat_bbn_history` through a reviewed prediction or rule for `primat_signed_radiation_dh` |
-| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.mossa_2020_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.primat_bbn_history` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.primat_grid` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` | `regime` | — |
+| `unproved_assumption` | `regime.mossa_2020_rates` | `regime` | — |
+| `unproved_assumption` | `regime.primat_bbn_history` | `regime` | — |
+| `unproved_assumption` | `regime.primat_grid` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-8d048c3e5cce0c63767fb8ac4237ecc8207922eefa20188b8d408ea505d95f15`
+- Attempt: `attempt-3676afee200c6c17d351d30a35672035085d45656ebc7b8b3ff1b52e2b3d0642`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
 - IR SHA-256: `52be1d71f98f625370fbc0029c62e5bb7d5fe639a170944bb03312b502a247d8`
-- Inputs SHA-256: `2126c3aadb93507768118d9b5cc5e7ffc0043ced42ce2e419b4b9b89ac52c67d`
+- Inputs SHA-256: `f6a28b6d5aa085d848a17ba11bfd94ee46f240e97cf8906474ce0a40d9ea4255`
 - Body SHA-256: `65f68c0b0c1e62693a6f475fddcae723d4bbaaab5ebcfb270a748d304a449392`
 
 ## Experiment `bbn_at_claim`
@@ -48,7 +48,7 @@ Unfixed coordinates `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
 
 ## Coverage
 

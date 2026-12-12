@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-c6e7bd24d002552bfa0e79c146261f2b6fd40457d27c2544139a22cd7558c872`
+- Attempt: `attempt-22096ac7af6eadbf31bf653f91a7d8a4a85bdb89e1d05d303f099fe8a0786c25`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
 - IR SHA-256: `09ee3ed9aa8abdd798223e365a0f8dea0e1129d670030421233d34430e978637`
-- Inputs SHA-256: `3d7d135ac1c37f9b4bc55b1344bfd9340ea065e936ff2c8b999244750e8d7f38`
+- Inputs SHA-256: `b08922a83cf555540f1c80b6f7485b76c1c0ed5c79c9bb12ce73906a5bc48245`
 - Body SHA-256: `b118a0960980b226a5428a643f4d575acaceb271b624b06379392d2987cd1019`
 
 ## Experiment `primary_box`
@@ -46,11 +46,11 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `little_h`, `mass_coordinate`, `
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
 | `broken_premise` | `std.cosmology.expansion::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | grant `calibration.primordial_helium_fit` through a reviewed prediction or rule for `aver_2021_yp` |
 | `broken_premise` | `std.cosmology.expansion::sn_shape / pantheon_plus_disjoint_sn` | `calibration.pantheon_disjoint` | grant `calibration.pantheon_disjoint` through a reviewed prediction or rule for `pantheon_plus_disjoint_sn` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.thermal_neutrinos` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.thermal_neutrinos` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

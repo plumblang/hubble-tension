@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/ide_h_rho_dm/candidate.plumb`
 
-- Attempt: `attempt-c9e3867b28ff6284d012325264e4f2d40a83df11cef6679d4f45b8d890da7921`
+- Attempt: `attempt-5bb144f5a9fa011cda20c9743491e833d119c1002c4ba8bb94d65fcf08ccc6a3`
 - Target: `analyses/ide_h_rho_dm/candidate.plumb`
 - IR SHA-256: `e86d1805eb862ae1650948fb3bba1ea87b110223d571df05e0a1e694c43b36fd`
-- Inputs SHA-256: `534227c03beafc5a32c6506fad85aeb1cfff59c447385a73ad3ac2bd20fc86f7`
+- Inputs SHA-256: `be54b8a54ccec9b37ce6e6b07dafc37715f328e1cb6b34520659218be75e2008`
 - Body SHA-256: `9801762d874c2ae542870c42b769695cf945e1af10bb5da8e66c893453bb889c`
 
 ## Experiment `same_host`
@@ -42,8 +42,8 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `delta0`, `little_h`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.cand.ide_late_dust` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.cand.ide_late_dust` | `regime` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

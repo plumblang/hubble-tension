@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-6ff8c07740b4b719acfde683d1239eb3ebe19a2e6584ee3f81313a306e58dbdc`
+- Attempt: `attempt-a82ef932a408ee8e984eaf5d632db1f41ebf07ec518a2014dac8524afca253fe`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 - IR SHA-256: `5eadd9234c428107eb0c6fde1d9f6298faf1dd4b940f308d29a604ce6cea9d23`
-- Inputs SHA-256: `a9f61f26795e6fabc9f7f0c715f372019bb64802a15f48956e13d7dc26a2c4ac`
+- Inputs SHA-256: `b6f2f7d1ec20709e806920a96070b3591bbbf80731c6bb65fb90703f1e0a754d`
 - Body SHA-256: `76ded24f707ab3cd5f6bb3ecda5dccc549125cc668a3ff4b640f2d29856cd1bb`
 
 ## Experiment `primary_witness`
@@ -46,13 +46,13 @@ Witness SHA-256 `06a440277a20eea0a8c5ee742ba9b2a356859b65e784595188127a0cc6f493a
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.wz_acoustic` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.wz_late` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.wz_acoustic` | `regime` | — |
+| `unproved_assumption` | `regime.cand.wz_late` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

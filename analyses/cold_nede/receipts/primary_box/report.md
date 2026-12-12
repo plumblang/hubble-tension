@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-a0f455e84b883cb3961d669887649b4faa38907a176538b8a69ce46529ffdbc1`
+- Attempt: `attempt-138f44f78adce16ca034a5ddfb752e6d9ac65e5457727ecba703f2f2ee1b1824`
 - Target: `analyses/cold_nede/candidate.plumb`
 - IR SHA-256: `001cc3c880d1134c72ac9859dea297890412fa1d17db4cd6691639120af1a92e`
-- Inputs SHA-256: `88e25c468123fad113bd0b50e43a75f26a03f41ced742ba3f272c73afecfd9ab`
+- Inputs SHA-256: `f9a5fa5ad508a178fa1571291412f9eaf05ab152a7be83db0fc86b68ff3732d9`
 - Body SHA-256: `05c85db8c0453c19cc4db14147b4e82bfd0cef5319270bb0a77e09b869d7c44e`
 
 ## Experiment `primary_box`
@@ -41,14 +41,14 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `f_nede`, `little_h`, `log_mass`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.nede_acoustics` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.nede_late` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `regime` | — |
+| `unproved_assumption` | `regime.cand.nede_acoustics` | `regime` | — |
+| `unproved_assumption` | `regime.cand.nede_late` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

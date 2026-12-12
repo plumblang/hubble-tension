@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-cad59422cc40f7288985fbbbe9e7245fd5c1faacbad4fbb06a661255c69bc38a`
+- Attempt: `attempt-26fff657447c8cb1bf121b98ad05d173b77b91c1d856824663297e650092a112`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
 - IR SHA-256: `c1a898063e13b792ad7a9c69cbc21a2201096e933777ca00923592ec5048784b`
-- Inputs SHA-256: `1a1c22f2a3fa31c6c38c3726635c25792845116595d9683072d4105c3a9e8042`
+- Inputs SHA-256: `8b3b12e79a45d95e22d03adf11feb3c3e9ecb0d25a26c540938577fd9cdf3acb`
 - Body SHA-256: `5b06aec89ea03a9ef1bb3592c71df245c2e5974e7dda6967bd0f289b79d250b6`
 
 ## Experiment `growth_at_claim`
@@ -41,9 +41,9 @@ Unfixed coordinates `M_B`, `b`, `delay`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.growth::growth_desi / desi_dr1_lrg2_fsigma8` | `regime.shapefit_response`, `regime.velocity_index` | grant `regime.shapefit_response`, `regime.velocity_index` through a reviewed prediction or rule for `desi_dr1_lrg2_fsigma8` |
 | `broken_premise` | `std.cosmology.growth::shear_s8 / des_y6_s8` | `regime.s8_reduction` | grant `regime.s8_reduction` through a reviewed prediction or rule for `des_y6_s8` |
-| `unproved_assumption` | `regime.s8_reduction` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.shapefit_response` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.velocity_index` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.s8_reduction` | `regime` | — |
+| `unproved_assumption` | `regime.shapefit_response` | `regime` | — |
+| `unproved_assumption` | `regime.velocity_index` | `regime` | — |
 
 ## Coverage
 

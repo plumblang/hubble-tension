@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-85c4531f82f8cd010788237bde1942a1dc4ae71cf6119c17c08966056bacf380`
+- Attempt: `attempt-5818e90c1467138ad8bf8a5b9dfb56e3e674eeb730760db5de241767774ac769`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `203657baa10b92127d2dbe25ddda312f7f880055673ba82c5f52b72f139ac77c`
-- Inputs SHA-256: `2abe9b0368ac12c9dd29083a0c11bf9487f59185fe56e58ffbdd888cc137b521`
-- Body SHA-256: `d20bc24439002fc95b6e7f6c7ca53ae3d9269410919afbe8cb98ed683840636e`
+- IR SHA-256: `ba7298674e270632f2a33ba5bc4f05628bf045319525b252a01dec68f02ad0be`
+- Inputs SHA-256: `852b0a1cc24ecf02d0976e79583be9effc4edfb4a50d4f9f0bc6020365557748`
+- Body SHA-256: `f5a4ea1f480b4cdf6c04afb6b78237a8c4e409d4f05c3090c5f095db504c7c53`
 
 ## Experiment `h0dn_at_claim`
 
@@ -39,15 +39,15 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.linearized_theta_star` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `regime` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `regime` | — |
+| `unproved_assumption` | `regime.linearized_theta_star` | `regime` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `regime` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

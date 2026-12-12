@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-6235de70afaffe378c753d78b5d626488186e60694a9f983ac6adbcc11817ee7`
+- Attempt: `attempt-049e5424411a9f4cc51f6f9faf60075d2feb8e489f74cdc34e5c9aca9d3e9704`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
 - IR SHA-256: `4e3a485f9ce8b75f2f6325746a881fdb76495c8510f83b83ac34c2af513ead84`
-- Inputs SHA-256: `2b71fa17f555b2bbbb48b4a9fca17ac2eca0aa6806998b7c40c0df7601169652`
+- Inputs SHA-256: `16158991cf6bddb6b884be7e73d667473b7a19012a48e80923f286c8c2e646ec`
 - Body SHA-256: `0c02d6102dd89e5baccf29d907cf91d7a6575ea0df084b2c9287a25e4c978aa4`
 
 ## Experiment `same_host`
@@ -36,7 +36,7 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `fraction`, `little_h`, `sigma8`.
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.same_host::paired_hosts / cchp_r24_ceph_minus_trgb` | `calibration.n4258_only`, `regime.paired_stellar_reduction` | grant `calibration.n4258_only`, `regime.paired_stellar_reduction` through a reviewed prediction or rule for `cchp_r24_ceph_minus_trgb` |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

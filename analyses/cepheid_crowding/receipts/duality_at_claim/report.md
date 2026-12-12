@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-158ae76f63aa28aa74f0a050c0c83ace5e346e2b1bd10064e798bdb0d66a4acd`
+- Attempt: `attempt-8da6a873a5b0038457dca6ea74df9a4af1f729557d8c150d4136acb952e85163`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
 - IR SHA-256: `fa34099ec167915673f0de91962caa2c86a3cc9cb5ed2467a4029ef6db4621d9`
-- Inputs SHA-256: `55879e66fd7d5ee8be796a53aa0a013167207c3b260430ed79e4d4b2ec4eafcd`
+- Inputs SHA-256: `db955620aa71b7dce5ab8b4402b0add7c404f8dfd767ec282ba7f7aba7b6758e`
 - Body SHA-256: `e8dc2b9b8cb7b81f213406a0df14407a195d57d0ffdd9f99e9cea96905721424`
 
 ## Experiment `duality_at_claim`
@@ -41,8 +41,8 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`, `sigma8`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-eb62944e43ab379f86c5e7d496ff9f8dd500e9d9cd00f4fbc39c9d28d0287874`
+- Attempt: `attempt-2b6997c39486e5fd31acea7a28fe3cd126a2b10eaff10c8b7660f964e2f95a6f`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
 - IR SHA-256: `63d08c38512e9c6f29148e7a7b32c39d4d7f9ff30aa7edc7d9ca14a8ee6b4a8a`
-- Inputs SHA-256: `a96fd1a5c8fb134f1fde79d7fc6d72df5bde5b4801532581d92306e1859215d6`
+- Inputs SHA-256: `6700c6c4e86923816f4a0553a10210ee861ebe808eae2f47545f2c34f6e90270`
 - Body SHA-256: `1bf48feea106ed2c998fc4db87f6bc16806266ac485cc7db2c695eabd6e35620`
 
 ## Experiment `growth_at_claim`
@@ -46,9 +46,9 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`, `sigma8`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.s8_reduction` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.shapefit_response` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.velocity_index` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.s8_reduction` | `regime` | — |
+| `unproved_assumption` | `regime.shapefit_response` | `regime` | — |
+| `unproved_assumption` | `regime.velocity_index` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-e2e7a6b9436d04e77f132b8a23928c7cc59e5f918247908ba03c3a107debfaff`
+- Attempt: `attempt-4a972ab88ee0b5160c2d597949b68c07f9cedbcc1443fb2c23a75492eda27396`
 - Target: `baseline/candidate.plumb`
 - IR SHA-256: `fc31f40150006d0bc3aa130f7eaf861a473d56cdaa0a1bbcfff5692f97ef87de`
-- Inputs SHA-256: `bbd82cc1479f2f94c404a13467fe22c9ba9fa8d24e2eb0f2207fc4a5d7bfede9`
+- Inputs SHA-256: `6276a8aec3cb534514247618e4930c5fbc964cfa18287f2fb7b89a70418cd0ad`
 - Body SHA-256: `e723afdfa08c6276e79012741d70e38ae129a141f1b86c8c3acbb861a17b8066`
 
 ## Experiment `same_host`
@@ -35,7 +35,7 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

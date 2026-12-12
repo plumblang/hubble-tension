@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-91de7aae3573e6c1cb65042029c722d4770361e571c9edbba2e98b4ab5756976`
+- Attempt: `attempt-729f07a53b032c07b4fd83ef02cf26d8c5ec65aea7ab71d9671fbb872a388e7d`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `63ff77749f4979a60a2388c36de9445c0aece6712fb95779897d1e6d8bded1ab`
-- Inputs SHA-256: `9db3c9f1b10ee1e2be11e08828ceea3076e4ec7d50eb44421d9c908c631285c8`
-- Body SHA-256: `c75ab01395b6a30be988d1fd9cbfe246fed19388a02c38c98195655785816b0d`
+- IR SHA-256: `f5af79c7b71681f0ced992a2a5fb2b0a37cae9e09a5aed39684bb0e295244e03`
+- Inputs SHA-256: `dbb048d45c5525c969a9264efddbb163c2b65ff5315e6e9a56fd95f8b4ce0d3a`
+- Body SHA-256: `86873d8a7b6c1bd46a08617130238a123bab177fb6c7b409fb5931bfa2fc401c`
 
 ## Experiment `dovekie_at_claim`
 
@@ -42,13 +42,13 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `des_offset`.
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `calibration.shoes_2022_baseline`, `calibration.sn_standardization`, `regime.r22_kinematic_q0j0` | grant `calibration.shoes_2022_baseline`, `calibration.sn_standardization`, `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `regime` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `regime` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

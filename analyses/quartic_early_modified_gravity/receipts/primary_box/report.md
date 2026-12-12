@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-748c8f1235e47b81004c49232e70a33fe18a0e67544aaecfdee04279ba99f489`
+- Attempt: `attempt-294efa73255a499986c4d6f0ec4c456cd8f4989a82bd9809acba0209c80d08ad`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
 - IR SHA-256: `9584f0ce367bd5847f7a32f57757ab2a4fe8a572aef51fa6eded2ed7361f8a92`
-- Inputs SHA-256: `d24b154cab9d58b1d4c1bd3c510a9e2e63aa15797771312b506576af70bb86c1`
+- Inputs SHA-256: `815f730bc9946153e171d34b404d3592f0c1e4d59f1cd62ac0708a5b09d8d719`
 - Body SHA-256: `78eab18298de8b2239959eb05b2f7a21dca6b028af574bb6d1e1148f04e3fb9b`
 
 ## Experiment `primary_box`
@@ -43,9 +43,9 @@ Unfixed coordinates `b`, `cdm`, `initial_coupling`, `initial_field`, `little_h`,
 | `broken_premise` | `std.cosmology.expansion::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | grant `calibration.primordial_helium_fit` through a reviewed prediction or rule for `aver_2021_yp` |
 | `broken_premise` | `std.cosmology.expansion::ladder / pantheon_plus_calibrator_mb` | `calibration.pantheon_cepheid_distances`, `calibration.sn_standardization` | grant `calibration.pantheon_cepheid_distances`, `calibration.sn_standardization` through a reviewed prediction or rule for `pantheon_plus_calibrator_mb` |
 | `broken_premise` | `std.cosmology.expansion::sn_shape / pantheon_plus_disjoint_sn` | `calibration.pantheon_disjoint` | grant `calibration.pantheon_disjoint` through a reviewed prediction or rule for `pantheon_plus_disjoint_sn` |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

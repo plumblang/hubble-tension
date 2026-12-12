@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-72a23b9506597dfefb3f33fc9b1056f9e964c690cb826418e3f08b5321a0e74f`
+- Attempt: `attempt-bbf43f2cecd7192429830e83da4f99f16ba980881e940165a2b9cfb591ef715a`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 - IR SHA-256: `c44c91c8f8385355f4066dd1b484fa1fccf27fb38665ab52541efe6887153cb5`
-- Inputs SHA-256: `1742ff7be3b3d4f88b44e6d3ac4ad5085bb06b86267c58325f1d5cacd8f93c42`
+- Inputs SHA-256: `74e6d78ac237a9650cbda2b2c3fa07855f03cd33d1291dbbcf06248f22a35768`
 - Body SHA-256: `e70480b45faa18218825217b40a940fb77f464cd5fb4ab522837be21ec37733a`
 
 ## Experiment `dovekie`
@@ -39,11 +39,11 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `des_offset`, `little_h`, `log_zt
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.wz_acoustic` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.wz_late` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.wz_acoustic` | `regime` | — |
+| `unproved_assumption` | `regime.cand.wz_late` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

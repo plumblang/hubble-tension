@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-6ac60c2bd9340284124c54aed336d6595a2ff2d484202d6d6416924653f845a8`
+- Attempt: `attempt-e50496ddcbe2221ef2ab64f2667b4e7944c16a6f095c3e065d413e3a7b54abc8`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
 - IR SHA-256: `97829ae5591136952e920d1f13d8a52fda816710238a65795c703709b5c5dbb4`
-- Inputs SHA-256: `94fc30654e603f900aad8c3ee7d8f040be9f04d2d3c45c996945faa1d3483bce`
+- Inputs SHA-256: `5d023b24398db6ec69d14b58e1c33f048fa286774848359592aa75b8ee231d90`
 - Body SHA-256: `32b4c6392a2d88bcf494093270f77133e8db83208f111989769a721bc119a60f`
 
 ## Experiment `same_host_at_claim`
@@ -47,7 +47,7 @@ Unfixed coordinates `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

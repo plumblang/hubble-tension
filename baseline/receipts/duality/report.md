@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-22b2d0681e0b83a35500d85c0469ebcb595a02d7ab7602f486a11254ac94ddcc`
+- Attempt: `attempt-f06886343fc43f51b75c333536c0b40d98208542ad9632e87653282048f77da7`
 - Target: `baseline/candidate.plumb`
 - IR SHA-256: `b3eb4680fd8cb16f620cb2b9edc9918f42f6f77c77280d2ab9a6adea3100b577`
-- Inputs SHA-256: `fc1e6ce269a8df4aca6c20fc4490415fc60c48bc14099f7ae05ce78e043924ab`
+- Inputs SHA-256: `657bdb21c4b20391d42ea8e0e75d7f01e42c6441677640a76694ed5466070963`
 - Body SHA-256: `4c23b4b7b34276266939843ffa010dfd17f2dd1c152c9655b07d9640dbc899dc`
 
 ## Experiment `duality`
@@ -35,8 +35,8 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

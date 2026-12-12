@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-5ea8e07de7d05e4d57983eb0ade96d2311b0b63d352778456cea4df80bbf202c`
+- Attempt: `attempt-5236b70039605a2faade268f6973704f96b433de36c2a1b2bf464d7f4bdef6e5`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
 - IR SHA-256: `72b242bdd7460b69a7de7a86b5b097eaa32de53348767bf4946f8903da264a61`
-- Inputs SHA-256: `dfc2045583a9bf9920185a656e5ecfccd5c5922a6e956906914d5401f6a46844`
+- Inputs SHA-256: `e85fc2359cf30dc02684f62e3f9e02fe302ff137df82ac89ff5343d51f423003`
 - Body SHA-256: `3f81ffb01e28cd039ec25f0154542d5073df57f0621062394bfbe493da15578a`
 
 ## Experiment `dovekie_at_claim`
@@ -42,11 +42,11 @@ Unfixed coordinates `M_B`, `delay`, `des_offset`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.endpoint_proxy` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.late_geometry` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.endpoint_proxy` | `regime` | — |
+| `unproved_assumption` | `regime.cand.late_geometry` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

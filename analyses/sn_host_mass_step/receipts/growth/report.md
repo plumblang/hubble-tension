@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-2a08edaf249e16c33e48301d39094f18dd39112c86e326f6a77526e813b225c5`
+- Attempt: `attempt-65b6566fc60781e4ce54befc51fb73ebc3018ff6985ef2bf45ac348272fe22b2`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `0ed26447aa5605ac8685ee02065d85b87752e9cac720f816211fb5862d8e12b7`
-- Inputs SHA-256: `caba98ed227c18f4d34a57dc08944aba36a7e071bf2fedadf787d9ba3c001235`
-- Body SHA-256: `31a153d6c0a19aff0cd169121c99389a333c08e69e83cd89642f9506713588d4`
+- IR SHA-256: `a7a36b78b9676eaa12a39224e6226988a2fbf122c73d51e7fa7ed7f2ff183b31`
+- Inputs SHA-256: `8b8bcb3cf44ed9aa6f42bac9a78ea7f32fbcb4fea053baa50022017efc7cf488`
+- Body SHA-256: `ed4afdadf7c9bea393d0953e0ace43a865f91fe018245f0066bfa2b0324ea03e`
 
 ## Experiment `growth`
 
@@ -42,9 +42,9 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`, `sigma8`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.s8_reduction` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.shapefit_response` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.velocity_index` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.s8_reduction` | `regime` | — |
+| `unproved_assumption` | `regime.shapefit_response` | `regime` | — |
+| `unproved_assumption` | `regime.velocity_index` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `research/bbn_rates/absorber_samples.plumb`
 
-- Attempt: `attempt-c56a4b8fdc9259c154d8f06a6aef4d53761f5d78fe10f3e3a22305d344fbe01f`
+- Attempt: `attempt-14e323083fd9db286999a71c8cdaa276971970d161fbc15626c49e4c1f37bc84`
 - Target: `research/bbn_rates/absorber_samples.plumb`
 - IR SHA-256: `82aadd85bc72196f4ad2c3aa117c26c50e0b47ac8f4920c080d79c548077685a`
-- Inputs SHA-256: `b4f5b1ad8b821440ff9403631c41002408ab38214d9b5e30960c0561b2f71c65`
+- Inputs SHA-256: `a1846934c23a4b7f7db8dd5a76c82a2f709a5897eefefe89356e53f2d14c2b1a`
 - Body SHA-256: `f1a0e0cba34801eca62b9ed8e4132e38fd2ab8b7c75455f2dd7f535fdbe1622f`
 
 ## Open Goals
@@ -13,11 +13,11 @@
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `missing_data` | `seven_reuse` |  | supply the empirical input for `seven_reuse` (unknown_dataset_dependence) |
-| `unproved_assumption` | `numerics.pisanti_fit_residual` | `NumericalApproximation` | state a proposition on `numerics.pisanti_fit_residual` (`states ...`) and discharge it with certified_quadrature, ode_residual, ode_enclosure, interval_enclosure, or lean |
-| `unproved_assumption` | `regime.absorber_neutral_ratio` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.mossa_2020_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.pisanti_2021_standard_fit` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numerics.pisanti_fit_residual` | `numerical` | state a proposition on `numerics.pisanti_fit_residual` (`states ...`) and discharge it with certified_quadrature, ode_residual, ode_enclosure, interval_enclosure, or lean |
+| `unproved_assumption` | `regime.absorber_neutral_ratio` | `regime` | — |
+| `unproved_assumption` | `regime.conserved_baryon_photon_ratio` | `regime` | — |
+| `unproved_assumption` | `regime.mossa_2020_rates` | `regime` | — |
+| `unproved_assumption` | `regime.pisanti_2021_standard_fit` | `regime` | — |
 
 ## Coverage
 

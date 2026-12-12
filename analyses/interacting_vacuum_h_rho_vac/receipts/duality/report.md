@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-31c3708cb8b3e3cd35a1411ba9d7615d37a7d428fd15a7647239a51e2bcf250c`
+- Attempt: `attempt-8c5a252520be7a4f0cc23d834299ca3ade4d6cd4d1a451daebe9d5515a2ed1b1`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 - IR SHA-256: `594c476bd90b7f7aad630d0a546ccb55182ff18ef5b0f8eeb6ee2fc52894887e`
-- Inputs SHA-256: `fb9aca9de2695004f2439d90ed12a67999426d4fad633eedcb899216cca31a27`
+- Inputs SHA-256: `78a4c7ea89d1fb0bd193ba466f281b0752101fe62f788a1f7a2cfa7f3ad29385`
 - Body SHA-256: `4679e152837c9cea4127b11562092d10d85a57912dde6c1677b4a5ac228485f4`
 
 ## Experiment `duality`
@@ -36,9 +36,9 @@ Unfixed coordinates `M_B`, `b`, `bc`, `beta`, `delay`, `little_h`.
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
-| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

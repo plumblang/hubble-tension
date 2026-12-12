@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-5c9e6a84baebf7b08d8ced5915838f5c0b80a9a5e1f36478e06d564f2cb41297`
+- Attempt: `attempt-204cb2d9752ee9b08801317fe0343e8d3fa3541a9201db2e59c1c81f01de4a3a`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 - IR SHA-256: `e1d5764a70cfc1d3b3996fa02cfb98c5146f7b4a2eb54d79d6e809a69f510268`
-- Inputs SHA-256: `f94860927a9c83e6cd710c7b5e6e23a181f86163b96c406d0a04a746320f5708`
+- Inputs SHA-256: `cb3a4f6ac70d9059ad1a57a8c6cdfae6ceb84a61dc87344cc76273e113e78788`
 - Body SHA-256: `d1220992a8f8ee9bc31477e5363c33c2fa298526dfffcf57266e7b829a449a85`
 
 ## Experiment `same_host_at_claim`
@@ -51,8 +51,8 @@ Unfixed coordinates `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
 
 ## Coverage
 

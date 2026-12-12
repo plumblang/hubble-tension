@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-5e6a9397dbb0adc71eb20f4c5c321458c9879e25e33c761dcbe3b8989ae5229b`
+- Attempt: `attempt-053a42c43f67e0d9c9163dabfdc80dac938c9ff746eb2e3ba0775e9182b90295`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `c83c1b5ae08e64d501264774a2b1fdc37450f57e58f3e6a5b136d85ef382b4b0`
-- Inputs SHA-256: `8ec154c21ef42d9aaa1e6f42bad47025b354205d9ce3786f081e7611cb52b305`
-- Body SHA-256: `c39c0a55207d461ccc167418fff9fe9e7b586312e7eee5af4e0170c7352aecec`
+- IR SHA-256: `aaf42ecbd7e394703a841a552867f4199b3923eeed3de0a91830db36532faf18`
+- Inputs SHA-256: `c259ee0ed31a7da956192eb7658559d2f87ce9c6eaab975cdff38cbe2d8196d8`
+- Body SHA-256: `50b2ff89a6e5c4162d45b04af90d61ae92d8638ea234052aed334b352aa1a000`
 
 ## Experiment `duality`
 
@@ -35,8 +35,8 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

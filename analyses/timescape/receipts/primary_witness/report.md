@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-2f3aa59eb6e067d36912c1304fbe93ca5d62a550456a5164be74a50a11974d20`
+- Attempt: `attempt-296d7a89c98d0b5fb3eac5b33e56d11c86156e6458b678d068ba6ef66d9bcfc8`
 - Target: `analyses/timescape/candidate.plumb`
 - IR SHA-256: `3d82de035bbde78d2b8a47dfb8862683cc6aee5d195a13ea5a92aefa5bb15888`
-- Inputs SHA-256: `4c332ddb3db5d102da541e19c63256e9c7268941505f30617a2250d320acc3c9`
+- Inputs SHA-256: `36026390a31fd9941703673a1b85650133aca33ecf871f7d6f2487e2be7dd9be`
 - Body SHA-256: `1ec797ff45ebdc952bd5f72bbb9af94fa7d21c1edae8f3c54105c4104e10606d`
 
 ## Experiment `primary_witness`
@@ -49,9 +49,9 @@ Witness SHA-256 `46b0b9e9091d82204425eeffd3d6b5f5df6f9d95300962da5ec0dcc6849b1c6
 | `broken_premise` | `std.cosmology.expansion::deuterium / cooke_2018_dh` | `calibration.primordial_deuterium_fit` | grant `calibration.primordial_deuterium_fit` through a reviewed prediction or rule for `cooke_2018_dh` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
 | `broken_premise` | `std.cosmology.expansion::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | grant `calibration.primordial_helium_fit` through a reviewed prediction or rule for `aver_2021_yp` |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

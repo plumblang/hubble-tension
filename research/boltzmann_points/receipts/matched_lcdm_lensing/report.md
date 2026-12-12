@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/matched_lcdm_lensing.plumb`
 
-- Attempt: `attempt-4492c639fb1441cdde6bae362afc292e04c0ec061b17124c437ef198678de7a5`
+- Attempt: `attempt-bcf8503d106f15ff507c79ad2bbdb9c685c7fba8a985c7d3d456b3718251267f`
 - Target: `baseline/matched_lcdm_lensing.plumb`
 - IR SHA-256: `ef835fae62ff5b601a6b3db98c2d6aa0b4560f503eef7c2ad34d68b9b9fe2cf2`
-- Inputs SHA-256: `c2151f032cc55c60fa0bfedbd474b7520dc6d2ce809684a263b9f131894d37c4`
+- Inputs SHA-256: `4bb878d8450c05f60a10ee04d65e96dd2dc2272e233e238c4a175a2acb75bb90`
 - Body SHA-256: `9cb04d6199153a5ae6e7628a8e7e43acd6758c853a16ff92539abe9d288fa3e4`
 
 ## External backend point
@@ -20,7 +20,7 @@ camb 1.6.5, T3 backend_evaluated, theory `matched_lcdm_lensing`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.planck_pr4_lensing_cmbmarged` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.planck_pr4_lensing_cmbmarged` | `regime` | — |
 
 ## Coverage
 

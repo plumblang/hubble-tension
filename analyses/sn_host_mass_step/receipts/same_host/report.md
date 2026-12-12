@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-813cf3e150997e6fd84b336a666808adfd9cb1abd82dd0808d4fbaf2f60bc968`
+- Attempt: `attempt-52cf7457a2dd49319bfa45da541898cb7dd5680a4886bf4f0277ad68b84926ab`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `432e7d7890a6f7274369bb6566f8cd8fd5d5d1188e4d5ea971e9e67e8576f1d3`
-- Inputs SHA-256: `d930fbab2a62feab4b66a57ba2bf767cd7c66c04c3da1951ef0322b0d9c612b1`
-- Body SHA-256: `aca7949ec1908c296211981eaa58707beaff5492266af374aba0deaf99fba195`
+- IR SHA-256: `10522e08179314f7e909199df37dc86148deae5dbbfe0d6b622c7071177ab6ac`
+- Inputs SHA-256: `1cc06f8fd7a59c51333f93f277b16a8013227afbf0beda36e862a488b09e3194`
+- Body SHA-256: `ba092a82a4bfd459c826664d59c2b42d397ac7cefe3e2b0b80e94cecfdf8de03`
 
 ## Experiment `same_host`
 
@@ -35,7 +35,7 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

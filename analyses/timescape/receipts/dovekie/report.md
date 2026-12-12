@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-5464e143e55a3b564c9c42d27f6e6169c0669ac19c484b4eb3981c14de427d26`
+- Attempt: `attempt-cc496988ac38c7ea1cc8041183bb500d7ea18647b1fbb0814c415d90a5b878ab`
 - Target: `analyses/timescape/candidate.plumb`
 - IR SHA-256: `090f5ab5dfb84ef11cba552fcee9be40bf2915e0b20df0dc23fb2dea78bf7a4b`
-- Inputs SHA-256: `4e9c24df0802884329816f846f96aa254f1a238f0168e9fbb41b2ba49a0016d3`
+- Inputs SHA-256: `38c161ba6e954b32d4399dd3afa17ea373e6cb59d5d4e72471f0ff4dc4d50e23`
 - Body SHA-256: `f1a6adf54c7e9086ee65b660b4c2977deb431f339a7d6b082250f9da62eae0dd`
 
 ## Experiment `dovekie`
@@ -38,8 +38,8 @@ Unfixed coordinates `F`, `M_B`, `des_offset`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

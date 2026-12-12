@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-831155dacc3409199499a5c00af73a67c77298d9e1c7f9020b7fd72370ba6e75`
+- Attempt: `attempt-03d5769e99a5de2a185d0461a2cf591ce983cfc7c7d755c665e9999925b8476b`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 - IR SHA-256: `0fb37bf0989aa7d93b3d415b6a2950b7915b36feded3bfdf19dce6b408634d35`
-- Inputs SHA-256: `213c4fcaa93935bbdf47827d1384a88deedc781494ca59066faa5c7491649777`
+- Inputs SHA-256: `052e0291d77ee8c7d63ecf2a9f8b8dd9d6ea36609b7c913e01d0e72f2a7895e1`
 - Body SHA-256: `32f95b1fb543c4f81d7a846496815002f5798d803c6f945cf40069821a9d30d1`
 
 ## Experiment `dovekie_at_claim`
@@ -45,11 +45,11 @@ Unfixed coordinates `M_B`, `delay`, `des_offset`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.wz_acoustic` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.wz_late` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.wz_acoustic` | `regime` | — |
+| `unproved_assumption` | `regime.cand.wz_late` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

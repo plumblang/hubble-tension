@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/matched_lcdm_plik.plumb`
 
-- Attempt: `attempt-53434673e404be64e3883bc651bfeff11098a9255ebaa57d1dbf3fffb29998e4`
+- Attempt: `attempt-09534527108ce583da26813e683d80299310f81243fa5cc59f06e905b4058cce`
 - Target: `baseline/matched_lcdm_plik.plumb`
 - IR SHA-256: `99513cc330f7359d0361912c751e95ef047434dcc8600b3177b52c00dee10c06`
-- Inputs SHA-256: `a1ca3bdda10c45b6462adef74e9a8fb499dd7d373fe683901ed34faa7f5c43c2`
+- Inputs SHA-256: `abe0b02bc3a82a2687fe4e20cf1ca3f6539c0a97b81577984b6a330f69ca731e`
 - Body SHA-256: `c40167e582910d3df2e9e952e19d18ba159b93a8c0832aba177c4a213c54db55`
 
 ## External backend point
@@ -22,8 +22,8 @@ camb 1.6.5, T3 backend_evaluated, theory `matched_lcdm_plik`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.plik_lite_foreground_model` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.plik_lite_lensed_spectra` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.plik_lite_foreground_model` | `regime` | — |
+| `unproved_assumption` | `regime.plik_lite_lensed_spectra` | `regime` | — |
 
 ## Coverage
 

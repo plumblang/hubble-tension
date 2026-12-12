@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-d347508715af92d9223eb8158bc81a148fba5c8a0619f35be049813d148211df`
+- Attempt: `attempt-23a930ade6f4fb28b587855ed7b83f432bd13de5b2ccdc40af791903da55c83c`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
 - IR SHA-256: `3888ff5cfc2cc4785fd11f8e66ff0e8259e964dd74a92b908d0cf2183f1fc003`
-- Inputs SHA-256: `e02d780ab1d5e37f8d75e65d8989c94992f3ba8329d9b968b58ea20a517417e5`
+- Inputs SHA-256: `c2cf2dd09950100200474a73c657272b8e8729acfbf16575fb4150b55c1806de`
 - Body SHA-256: `c2ba7ecaa3af23ccd046a56aaad4fbde26b127a45124babd24bedf24207bd38f`
 
 ## Experiment `duality`
@@ -37,8 +37,8 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`, `x`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

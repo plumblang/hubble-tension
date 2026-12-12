@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/signed_lensing.plumb`
 
-- Attempt: `attempt-949188ccf81be6b9808739d8c926394184296da7a60260470615666215528170`
+- Attempt: `attempt-0b97adebbbd09ae5e97fd29aa4879050f5c08b54347fec0d7740fc2593d6fe14`
 - Target: `analyses/extra_radiation/signed_lensing.plumb`
 - IR SHA-256: `27e4520dd9efcfc1b7e44560776e02d1cf9cc31d4361b2ba07060897d0e1f49c`
-- Inputs SHA-256: `8d2309c7dea004e978755a0a73d0f837d7bd7ff6b697f234741914be8c2e8342`
+- Inputs SHA-256: `306febafaed64ccb6cd35361b0b4b380d663c0f629d1e04157ee5339ec960507`
 - Body SHA-256: `eacfac842ee7938aaebba0f1b3f8c3cb63de305cda98d22cfdf81c43cd10249f`
 
 ## External backend point
@@ -20,7 +20,7 @@ camb 1.6.5, T3 backend_evaluated, theory `signed_lensing`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.planck_pr4_lensing_cmbmarged` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.planck_pr4_lensing_cmbmarged` | `regime` | — |
 
 ## Coverage
 

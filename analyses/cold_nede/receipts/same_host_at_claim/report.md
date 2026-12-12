@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-45e0f51045ff6359679105e3c4e88e20399eec9a0bb6367ea9ad6020c3cd2245`
+- Attempt: `attempt-f6be781167afdb92d878f5aa329803eb59100f8d4d79bf2836f0a10031f883a1`
 - Target: `analyses/cold_nede/candidate.plumb`
 - IR SHA-256: `bef678791d269d0a7b75c2c875b0be41dbcc887b8781b24c25481b52fd09c8e2`
-- Inputs SHA-256: `cdb9e7a219677c440cae9b6cf631151969b9027c9cd3f9561ce80cb518a6901c`
+- Inputs SHA-256: `f5895316f164906d2f47387cede18e282cb541af217df0e39b76e0eebf2fcd2e`
 - Body SHA-256: `420c123c8b4f891f7ea1e1acd1c21f50b9e323201fb4c62f5c561067e4718c82`
 
 ## Experiment `same_host_at_claim`
@@ -50,7 +50,7 @@ Unfixed coordinates `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

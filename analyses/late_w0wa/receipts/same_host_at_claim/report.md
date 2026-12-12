@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-52e8ce7fc3b93b57e4d7279fce87d2880b2452bfea970d0b8665e344ae051e8c`
+- Attempt: `attempt-24076175996ed4cdda02385591abadf3aa7046db7e3db445b055cade7bcd5086`
 - Target: `analyses/late_w0wa/candidate.plumb`
 - IR SHA-256: `8f2c8379328ab33b83628e1e7c7673e94e80e5bc67fe42a43de20cc4a8de9e21`
-- Inputs SHA-256: `d1198bcef2a47fe5dc67b2b7e8bfb1b77a5ea968a0f926f9241072692ec6aae5`
+- Inputs SHA-256: `78b7e934b12fb81fc922626117d98795a43ba7749bccbb1c31e2dd4f8685b669`
 - Body SHA-256: `7e9d49379602dc57c4b3cb34bfc94e7affa841f55c3d1ab36b20cd6097210ce3`
 
 ## Experiment `same_host_at_claim`
@@ -44,7 +44,7 @@ Unfixed coordinates `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

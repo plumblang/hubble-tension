@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-b17e3c0738f56b49fc7a4daee86f793a869198cc192311d9e7087e273e9c03da`
+- Attempt: `attempt-95185a990c07bc189e77dff71e48bc413e070327b2f81b281b3514198a003c5c`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `c751510d865453069da839bb034948455a0950c16a580d1db0f8404fffe80837`
-- Inputs SHA-256: `e04c86300e2d449722c3eefb905c950e0935b8fb4487e95c29699657f6a2bfbc`
-- Body SHA-256: `3716db34c516347f8774d9a8b80f0b7d0cef2b13254f14c6f3b439343112e4df`
+- IR SHA-256: `19aae4eded2fd6713dd6f062216eb99be0af6ec9c29f7a4e3a64f24e2b4a9ca2`
+- Inputs SHA-256: `cdf83bffabbd2ec51c47d312594221040bcc70ba211bdc4944d3831ca065ac49`
+- Body SHA-256: `25930c5cb041ec7910602ab86c67e99482402d1be21098917075cfeb135fd985`
 
 ## Experiment `primary_witness`
 
@@ -47,17 +47,17 @@ Witness SHA-256 `a5284fff2b06d0e899481656957df75d1f031dd4fcebf7341c48be1b976caf3
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion::sn_shape / pantheon_plus_disjoint_sn` | `calibration.pantheon_disjoint` | grant `calibration.pantheon_disjoint` through a reviewed prediction or rule for `pantheon_plus_disjoint_sn` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.linearized_theta_star` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `regime` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `regime` | — |
+| `unproved_assumption` | `regime.linearized_theta_star` | `regime` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `regime` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-0a26685c134b657f578b9098112a45a47fc28b9ef17c1c0fd88c72cf24df61c5`
+- Attempt: `attempt-5393e74de29c074cd167034c77828e6a59217edba819852980273faa6ffd515e`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
 - IR SHA-256: `bd9d84dbd3ede089c30ec6539882881d528ec5fa9ed9d2fcf0958f5a34f447a4`
-- Inputs SHA-256: `0dbde1d2c12063dc3cd4e273784b7e2380b7b78a0287e3234a82715077e1d99a`
+- Inputs SHA-256: `e4ffa3e1dbd78f6774d3738ba9477b0f5727dce672ecea7c036b6360ebada6d0`
 - Body SHA-256: `e99d158863d3a95068982cc4d9f970019dd842cb736a6290bec23d957c41e7b4`
 
 ## Experiment `growth`
@@ -37,9 +37,9 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `little_h`, `mass_ratio`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.growth::growth_desi / desi_dr1_lrg2_fsigma8` | `regime.shapefit_response`, `regime.velocity_index` | grant `regime.shapefit_response`, `regime.velocity_index` through a reviewed prediction or rule for `desi_dr1_lrg2_fsigma8` |
 | `broken_premise` | `std.cosmology.growth::shear_s8 / des_y6_s8` | `regime.s8_reduction` | grant `regime.s8_reduction` through a reviewed prediction or rule for `des_y6_s8` |
-| `unproved_assumption` | `regime.s8_reduction` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.shapefit_response` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.velocity_index` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.s8_reduction` | `regime` | — |
+| `unproved_assumption` | `regime.shapefit_response` | `regime` | — |
+| `unproved_assumption` | `regime.velocity_index` | `regime` | — |
 
 ## Coverage
 

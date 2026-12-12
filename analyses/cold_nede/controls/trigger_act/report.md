@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/cold_nede/trigger_act.plumb`
 
-- Attempt: `attempt-1a5ab821872b11338a7ea864f14f80aa634677670f7df9f1dfb03a6e8364e21c`
+- Attempt: `attempt-d40d7e92ba5aa53859f80777d03275927d2235db0a87974550a5a41bc3fe875a`
 - Target: `analyses/cold_nede/trigger_act.plumb`
 - IR SHA-256: `bb0f80f4f97752c672825407c9f9ab1308e8c545cde2b2721e5b99d29e9f3fb1`
-- Inputs SHA-256: `1314e482a43afd697453e9ed1767d8a76ac56d1697cf8894c3cef9c4968b1f83`
+- Inputs SHA-256: `1d0dd1130519e57afb6f7bf798d7f06c5ef5555301c1cebb329732ba69d4c37b`
 - Body SHA-256: `b6c45f5bfdb82c38478d829b59bd41de1ff5a3125df9b25db812eb6450cc995d`
 
 ## Open Goals
@@ -13,17 +13,17 @@
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `without_response / act_dr6_cmb_only` | `calibration.act_dr6_lite_response` | grant `calibration.act_dr6_lite_response` through a reviewed prediction or rule for `act_dr6_cmb_only` |
-| `unproved_assumption` | `numerics.trigger_bands` | `NumericalApproximation` | state a proposition on `numerics.trigger_bands` (`states ...`) and discharge it with certified_quadrature, ode_residual, ode_enclosure, interval_enclosure, or lean |
-| `unproved_assumption` | `regime.act_dr6_foreground_model` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.lensed_primary_cmb_spectra` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.trigger_direct` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.trigger_full` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.trigger_hmcode` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.trigger_internal` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.trigger_lensing_checks` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.trigger_matching` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.trigger_recfast` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.trigger_simple` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numerics.trigger_bands` | `numerical` | state a proposition on `numerics.trigger_bands` (`states ...`) and discharge it with certified_quadrature, ode_residual, ode_enclosure, interval_enclosure, or lean |
+| `unproved_assumption` | `regime.act_dr6_foreground_model` | `regime` | — |
+| `unproved_assumption` | `regime.lensed_primary_cmb_spectra` | `regime` | — |
+| `unproved_assumption` | `regime.trigger_direct` | `regime` | — |
+| `unproved_assumption` | `regime.trigger_full` | `regime` | — |
+| `unproved_assumption` | `regime.trigger_hmcode` | `regime` | — |
+| `unproved_assumption` | `regime.trigger_internal` | `regime` | — |
+| `unproved_assumption` | `regime.trigger_lensing_checks` | `regime` | — |
+| `unproved_assumption` | `regime.trigger_matching` | `regime` | — |
+| `unproved_assumption` | `regime.trigger_recfast` | `regime` | — |
+| `unproved_assumption` | `regime.trigger_simple` | `regime` | — |
 
 ## Coverage
 

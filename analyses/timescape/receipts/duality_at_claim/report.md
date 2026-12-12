@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-f9c45c507c2314cf94fbb5d7f73e4b0c27bc1399a98ce026b62eb335566f7f06`
+- Attempt: `attempt-d4d7b40c90a85d6c3d20c91494ccafd603ee12124ce8f35fd3cbdf775981169d`
 - Target: `analyses/timescape/candidate.plumb`
 - IR SHA-256: `204a17abea2be3ae233c045f51a8bba956deb9467499b20f2ce93a8bc84296c2`
-- Inputs SHA-256: `461023a07f2ea3008f39cc6abb225ec9642ae7380b002d9e90b212e143c1cd5f`
+- Inputs SHA-256: `3da13ac4d246907b1bd3cd9012ff85f66429343bf21d4987fbbc0a125fe962d9`
 - Body SHA-256: `e56aa019b57182fb9b7d1c54d3d06ffa0ac240a2a08ab894761fd7e14109e89e`
 
 ## Experiment `duality_at_claim`
@@ -38,8 +38,8 @@ Unfixed coordinates `H_bare`, `M_B`, `delay`.
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
-| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

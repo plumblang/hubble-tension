@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-feb18bd3a3e9d122834e2f8a4ba1fd78342074274e745017e293be8b831e8f0c`
+- Attempt: `attempt-e9547b04b93cb40fb9c09ca22204647dc26abaac34c89d3f4c96a2ec6f08cd38`
 - Target: `analyses/late_w0wa/candidate.plumb`
 - IR SHA-256: `ecf13d23d98e034e63294439c596773871f21bc45832a87964254db52323e659`
-- Inputs SHA-256: `3822cb0d791bc64a5b5f6c75a9fb9f364c6ee74622fd1e7a97689eebb17f9c74`
+- Inputs SHA-256: `665ddaa84fc252ee2a115d1d74da5f12ad438e15af4b2712eb97f41782d898a7`
 - Body SHA-256: `1529793c57f908ee44cb9c9aee90ea9ef912dd105ebf63331904b73f5a310e95`
 
 ## Experiment `dovekie_at_claim`
@@ -44,13 +44,13 @@ Unfixed coordinates `M_B`, `delay`, `des_offset`.
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `regime` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `regime` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-51cee92e602c9995fb9c1ba3fa735e9fa919ec2eba93bda2a15ed983166debdd`
+- Attempt: `attempt-49fc6ad53616ba9ea341f7494083d9d1ad9c246ea379d5095d3a3198e6168a5c`
 - Target: `analyses/late_w0wa/candidate.plumb`
 - IR SHA-256: `e50a1048c74c1842f768f6310be3790171b40fec1be410e4b759df370eec71ae`
-- Inputs SHA-256: `49b8546569d79fc32df2f15791721edeef53999611a10c8e2e540c5a279ba107`
+- Inputs SHA-256: `1670a537ab2b175099466d4a668a10527905f558bd42fb5fabd9b1b079faa0e7`
 - Body SHA-256: `c5977fee296d8f2c8eb0efbf3b9f6ec13eb2ff6585a7f1349b2c549107293ac8`
 
 ## Experiment `h0dn_at_claim`
@@ -43,14 +43,14 @@ Unfixed coordinates `M_B`, `delay`.
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.h0dn::h0dn_local / h0dn_v00_h0_mb` | `regime.h0dn_flow_cosmography` | grant `regime.h0dn_flow_cosmography` through a reviewed prediction or rule for `h0dn_v00_h0_mb` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `regime` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `regime` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `regime` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

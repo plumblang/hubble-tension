@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-2f473e4195b7e614e5102f2227d1ad0fcff75473a2e1ac495f8cfbc0cff3e1f2`
+- Attempt: `attempt-46fa41fdf849e52afe72867c1d63b8e4deb9b424946739be37154e04140acda8`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
 - IR SHA-256: `4f65e26a9d04f8e741f6e4f3519611e7ff3959787109d1035462ae6919552c57`
-- Inputs SHA-256: `df4960de331652f622dcac2286f373e268b11af242537fc9185701fd1391a21a`
+- Inputs SHA-256: `83a15ff1b9a078de6e0ba5f0a83b1db8d1f7acfd63ebe70f472480327403ce63`
 - Body SHA-256: `532ab71d7de683dec1ba5831df2874002920d251396f2cca7959269a571b2915`
 
 ## Experiment `dovekie_at_claim`
@@ -48,12 +48,12 @@ Unfixed coordinates `M_B`, `delay`, `des_offset`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.classig_output` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.emg_distance` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.emg_stars` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.classig_output` | `regime` | — |
+| `unproved_assumption` | `regime.cand.emg_distance` | `regime` | — |
+| `unproved_assumption` | `regime.cand.emg_stars` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

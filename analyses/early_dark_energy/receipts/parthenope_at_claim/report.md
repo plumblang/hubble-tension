@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-ab09f586cb85b1699392259afaac8333dc349828465d9f17befb088dc76dbde0`
+- Attempt: `attempt-ffe50a39d09ac8604815bef51b917289c4aabbef989c874af0aa9f974dde8c32`
 - Target: `analyses/early_dark_energy/candidate.plumb`
 - IR SHA-256: `153c2ca623fda2d026860e010cd1c25eda137defa2359d3586385dbe7930ee61`
-- Inputs SHA-256: `17b1754773a1ec08dfa3a59d77612aad4a3a744a6d722d9c0651ea97b4ce348b`
+- Inputs SHA-256: `62ec374cee5af58b1ef9eb69f7cad2590b6a1eb0f3a6e6bf46143f769bb1fb59`
 - Body SHA-256: `a6008869e274b8f5c2df13bfade8be3bfb6126ea8969ddc715e1569cd5030b70`
 
 ## Experiment `parthenope_at_claim`
@@ -49,14 +49,14 @@ Witness SHA-256 `d0ed481e2604e73186caf3d63888c10e8fe871c6b5639ec2d3eb9bed987e91d
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.endpoint_proxy` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.pisanti_2021_standard_fit` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `regime` | — |
+| `unproved_assumption` | `regime.cand.endpoint_proxy` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
+| `unproved_assumption` | `regime.pisanti_2021_standard_fit` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/ide_h_rho_dm/candidate.plumb`
 
-- Attempt: `attempt-c2590528a5686bfa193baceb7feb3cb88e135857cf1e55a505c65b630d06385c`
+- Attempt: `attempt-e010ac95bbb2f6c01267cb0d9f32f6d3cddd04934d47d66de9ef3a12ac6b8ce4`
 - Target: `analyses/ide_h_rho_dm/candidate.plumb`
 - IR SHA-256: `c237689dd345bee2b26e14a6d4d0440d0d04605fc4d380d3b2fe33d53d636e70`
-- Inputs SHA-256: `3f09f4945b5776147bc401bdca0b28a69f169211638968911b4b6be8ef0be62b`
+- Inputs SHA-256: `9705f953fc65abbaeaac1e291793b01cfe8d6ca06502533b47c46024ac9bbf12`
 - Body SHA-256: `f198d79066c7ecf39dc5e383a327638baf0add55c7689769ef409eb660ca9f26`
 
 ## Experiment `primary_witness`
@@ -48,11 +48,11 @@ Witness SHA-256 `b432b782f1a433f161529aaa8f5f98f6a5020f8f5ecec7f7dfc3c97f7626436
 | `broken_premise` | `std.cosmology.expansion::deuterium / cooke_2018_dh` | `calibration.primordial_deuterium_fit` | grant `calibration.primordial_deuterium_fit` through a reviewed prediction or rule for `cooke_2018_dh` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
 | `broken_premise` | `std.cosmology.expansion::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | grant `calibration.primordial_helium_fit` through a reviewed prediction or rule for `aver_2021_yp` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.ide_late_dust` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.ide_late_dust` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

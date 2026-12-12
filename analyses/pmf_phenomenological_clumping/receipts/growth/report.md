@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-7814fd2709890f0b8eef6a745fe239c1082b47c229e5cfd6ac3e5dfaaed3f8a7`
+- Attempt: `attempt-e6643df95bddd99faa33fc5ee4e4d2b65c698fab126dd0088f40314f5b7049c7`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 - IR SHA-256: `188fb03f49ab1724b47452d063b9b421e00c472c07ded897d603dc18faac496d`
-- Inputs SHA-256: `2c9eff1aa94807bcca6a43b62381c87abf583451b3fefee4b7618e33aeaff8b5`
+- Inputs SHA-256: `89ed7a302dd49b6cac246bc8bc0e6e4e0fcf8c4d6c6cda6de95f93a3815c73e3`
 - Body SHA-256: `b52a21c7419054febc50ad5ae5fec071d4caf2ce43bc0f1fb7687b57cfa5160f`
 
 ## Experiment `growth`
@@ -37,9 +37,9 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `clumping`, `delay`, `little_h`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.growth::growth_desi / desi_dr1_lrg2_fsigma8` | `regime.shapefit_response`, `regime.velocity_index` | grant `regime.shapefit_response`, `regime.velocity_index` through a reviewed prediction or rule for `desi_dr1_lrg2_fsigma8` |
 | `broken_premise` | `std.cosmology.growth::shear_s8 / des_y6_s8` | `regime.s8_reduction` | grant `regime.s8_reduction` through a reviewed prediction or rule for `des_y6_s8` |
-| `unproved_assumption` | `regime.s8_reduction` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.shapefit_response` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.velocity_index` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.s8_reduction` | `regime` | — |
+| `unproved_assumption` | `regime.shapefit_response` | `regime` | — |
+| `unproved_assumption` | `regime.velocity_index` | `regime` | — |
 
 ## Coverage
 

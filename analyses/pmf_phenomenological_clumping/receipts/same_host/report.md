@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-2ff4ac754ad0900a162413ba294a3ee7131b14529b131b873880c74ceeddf0e3`
+- Attempt: `attempt-946e2c225026e3dea1a20d04a653f4a479d98ec0d4470e7dbb81eae5948387f1`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 - IR SHA-256: `1e9752beb67375ce87f91d2a8c1ed30fdb73e119a63e093d1db81e9d8225b462`
-- Inputs SHA-256: `fcea9b485a41f80cc59861d28b243e73fefb6701600c495567d6d8b28a3665ee`
+- Inputs SHA-256: `12f4f7cff1a8b43bc096c1a11a0b3c7feb6ed800aea86559ababc6763f664d1b`
 - Body SHA-256: `2e63e86d05a5fbf262f4592270f7d6fe9cfa1fa14c40ac0eab29c480db957051`
 
 ## Experiment `same_host`
@@ -42,7 +42,7 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `clumping`, `delay`, `little_h`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

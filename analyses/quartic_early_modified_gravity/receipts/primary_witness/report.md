@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-7f841ff3f8d821271d49974ed1f7627581b9ce3b7097fef30bfacfd036c39e12`
+- Attempt: `attempt-41f8a16181472d8a01e672fd5160084a0d9e964a2adfdad2d0b6eaf411d9e905`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
 - IR SHA-256: `8836e1202192e64741b76464172bd822030313c2785de1f204bce5a59ed0fdc2`
-- Inputs SHA-256: `0db474a65ec775d4bfc9271924b6fadf00982fecef89498027c917ed7e7e4f1f`
+- Inputs SHA-256: `8461a2dc063ee47276bcc7a7195b92926c554636338aaa26d5862587c8affdc5`
 - Body SHA-256: `badf446ab723ae9a408259acfb47589e775d05afffde1439f5255407d8256799`
 
 ## Experiment `primary_witness`
@@ -59,13 +59,13 @@ Witness SHA-256 `ff4f58c607d64eb5b91ac8e3ca7594e1655487c27e55fe45219132458aea024
 | `broken_premise` | `std.cosmology.expansion::deuterium / cooke_2018_dh` | `calibration.primordial_deuterium_fit` | grant `calibration.primordial_deuterium_fit` through a reviewed prediction or rule for `cooke_2018_dh` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
 | `broken_premise` | `std.cosmology.expansion::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | grant `calibration.primordial_helium_fit` through a reviewed prediction or rule for `aver_2021_yp` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.classig_output` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.emg_distance` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.emg_stars` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.classig_output` | `regime` | — |
+| `unproved_assumption` | `regime.cand.emg_distance` | `regime` | — |
+| `unproved_assumption` | `regime.cand.emg_stars` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

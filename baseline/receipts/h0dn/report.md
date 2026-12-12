@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-92a75663af2f91b16cdfc43f38a12c12bf68eedb35bb88a570d7cf2448819b39`
+- Attempt: `attempt-447bb48d1deaecf9023ceeb3c52a1cb93d2eb107086c0cf896c252c9cee5ed67`
 - Target: `baseline/candidate.plumb`
 - IR SHA-256: `c3ec71adb58cddd344c7358a6331a8762eee2f3449d85509c78cb0cdf07813b7`
-- Inputs SHA-256: `c7f7caf89a8ef7d39d26a377c74cdbf09fc6060f59591d0acac9b1d70155011d`
+- Inputs SHA-256: `2281d9a711e7d4294bbb86a5a108c100727b5d537fbab4ef6a4e47e936253806`
 - Body SHA-256: `dcf96e6b302b0e4084e35915d59f2ce0c965ffae9fd8b866db4a9f23319f1295`
 
 ## Experiment `h0dn`
@@ -38,15 +38,15 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.blackbody_photon_gas` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.hyrec_camb_epochs` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.linearized_theta_star` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.radiation_matter_drag` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.single_momentum_neutrino` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.blackbody_photon_gas` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `regime` | — |
+| `unproved_assumption` | `regime.hyrec_camb_epochs` | `regime` | — |
+| `unproved_assumption` | `regime.linearized_theta_star` | `regime` | — |
+| `unproved_assumption` | `regime.radiation_matter_drag` | `regime` | — |
+| `unproved_assumption` | `regime.single_momentum_neutrino` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

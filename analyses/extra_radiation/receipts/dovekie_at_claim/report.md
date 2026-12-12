@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-0e5080ee93046a1315a53981f56b91351e22bdb768920e1c39461a1cad9259d4`
+- Attempt: `attempt-f9b9c07c303a363ffe4d44b4762d783efc102c096a8e33324ae3fb4d7f70ad34`
 - Target: `analyses/extra_radiation/candidate.plumb`
 - IR SHA-256: `e8a54c2a1d26f84fbf58648cb8020ec3ac8544c9ca07554495a0b610230a57bf`
-- Inputs SHA-256: `ec0fd1bb8cd41f3a10704e637b92767c48f121fa289cb43411ea0dc298f044a6`
+- Inputs SHA-256: `1c60fee49c07585af1e6cc4e1c3138091cbc2f3b9a2b8d86a00411e692a9f402`
 - Body SHA-256: `e7b015bad8864e349b19bc078dc0cfc3fa3c6a87c4219b5558398ae0680bd5d1`
 
 ## Experiment `dovekie_at_claim`
@@ -42,10 +42,10 @@ Unfixed coordinates `M_B`, `delay`, `des_offset`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `regime.r22_kinematic_q0j0` | grant `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.endpoint_proxy` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.endpoint_proxy` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-76113cd91314ba6054a2128ac7931ac002f54fcca9f2550c376a4428fd9b33d0`
+- Attempt: `attempt-176179d76db12e61fee5f171dc21155c78521f04e251803cb720c6c177bb0e72`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 - IR SHA-256: `f4d6f42b1236c5a57ca7c9998b75d32fa65bb2618f9921465428deaa19a2606f`
-- Inputs SHA-256: `d432aef9d34f8fed7e06e51d65b96fb1d14d7eb6f431cf61e2e7b30dd6db410a`
+- Inputs SHA-256: `10defc7acd7a71cb0734a1445b184b2dd5b9fbef878d6d1eef9e9d7e721e4f82`
 - Body SHA-256: `b27d4bcedf8bb8ab46cc70de43a46725d4a6c4fba9352e32daba114d35b198f7`
 
 ## Experiment `same_host_at_claim`
@@ -50,7 +50,7 @@ Unfixed coordinates `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

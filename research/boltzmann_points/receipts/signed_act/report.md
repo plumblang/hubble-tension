@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/signed_act.plumb`
 
-- Attempt: `attempt-f40990f5bd7520b43ac073f6bbe21ca5040b3a8d09c408c183f3b987618362de`
+- Attempt: `attempt-800ef17982c326f3a8c05ff396101d3bc746a46095cb9f8f9cc4e514b8e5fbdf`
 - Target: `analyses/extra_radiation/signed_act.plumb`
 - IR SHA-256: `86e2ba838066ee45757c45e5c985fae5c1dd367bbfac94aa28ed4989b07abccc`
-- Inputs SHA-256: `8db0ac07c9559dc21be3c42c19c3e1136e1758498413d4764a535a1c79267388`
+- Inputs SHA-256: `ed12d1ef4f411bee2475304d81d43fbfe03114a1ab65a187ef617e0e0959f214`
 - Body SHA-256: `87f573d90210e7ace0ed5ae7b47af69d0456b7467290cb6c5a06077705ec4963`
 
 ## External backend point
@@ -22,8 +22,8 @@ camb 1.6.5, T3 backend_evaluated, theory `signed_act`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.act_dr6_foreground_model` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.lensed_primary_cmb_spectra` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.act_dr6_foreground_model` | `regime` | — |
+| `unproved_assumption` | `regime.lensed_primary_cmb_spectra` | `regime` | — |
 
 ## Coverage
 

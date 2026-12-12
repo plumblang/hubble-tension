@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-8654020ce17b218f18496a19c435cea70e84a4bbc1724566fa4e34fc839a9db8`
+- Attempt: `attempt-1afbb28c2c931a9897e582f7425a11df0c76983527b54df226444e4084d010a5`
 - Target: `baseline/candidate.plumb`
 - IR SHA-256: `61d5cf76de563afaf9aaae7bd7bb4add2b4503a98665c1cf1b739e4789781957`
-- Inputs SHA-256: `0d209f3d531161511ab63823c36d9bad6e40c21e6793b8c9e066a4b529ea1162`
+- Inputs SHA-256: `cb10363ab50544a2813f03df5782abc3ee51c72c4ead33cd70d2e1ea8a8e019a`
 - Body SHA-256: `8b1d117213bb1fa42271a0192c384dea941e665b4fed513de5fa58dbef41719e`
 
 ## Experiment `growth`
@@ -42,9 +42,9 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`, `sigma8`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.s8_reduction` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.shapefit_response` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.velocity_index` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.s8_reduction` | `regime` | — |
+| `unproved_assumption` | `regime.shapefit_response` | `regime` | — |
+| `unproved_assumption` | `regime.velocity_index` | `regime` | — |
 
 ## Coverage
 

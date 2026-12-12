@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-48b29c0dde959a98912bdef282353bfb965f95cce7d1f79f0efba5f4a19203f0`
+- Attempt: `attempt-8c8df47969c428b6a1125225c855a7905b9e91e19d6c15eccfb5d91d5cbd52d6`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
 - IR SHA-256: `55c75e35356ad3e4d2892d7098df3b333932dc75141304a7b872c9a48e7468d1`
-- Inputs SHA-256: `b402bcfa0f894a3f84f919877895d6e74a6051f75ad9159a4387ecf5a4a05aab`
+- Inputs SHA-256: `35b720ec3598b46aac9eb32833c752b0e91591c2b1c7d57ffe57523c8b53ee09`
 - Body SHA-256: `8fbfb01b32ddeae28816a1849ef9983e03734b299a96f06cebed04048771b3a3`
 
 ## Experiment `dovekie_at_claim`
@@ -42,11 +42,11 @@ Unfixed coordinates `M_B`, `b`, `delay`, `des_offset`.
 | `broken_premise` | `std.cosmology.expansion.dovekie::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::dovekie_sn / des_dovekie_split_sn` | `calibration.dovekie_split` | grant `calibration.dovekie_split` through a reviewed prediction or rule for `des_dovekie_split_sn` |
 | `broken_premise` | `std.cosmology.expansion.dovekie::shoes_mb / shoes_2022_mb_marginal` | `calibration.shoes_2022_baseline`, `regime.r22_kinematic_q0j0` | grant `calibration.shoes_2022_baseline`, `regime.r22_kinematic_q0j0` through a reviewed prediction or rule for `shoes_2022_mb_marginal` |
-| `unproved_assumption` | `regime.cand.drag_transport` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.exterior_ray` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.cand.shallow_distances` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.cand.drag_transport` | `regime` | — |
+| `unproved_assumption` | `regime.cand.exterior_ray` | `regime` | — |
+| `unproved_assumption` | `regime.cand.shallow_distances` | `regime` | — |
+| `unproved_assumption` | `regime.r22_kinematic_q0j0` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

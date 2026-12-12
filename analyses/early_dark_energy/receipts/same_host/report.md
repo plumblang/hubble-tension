@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-08c5be8886809ebc96d438eda5ca6c1126c128b56325f0c386996c72f0bc52f7`
+- Attempt: `attempt-4e29e6c53b1ae11b8647f63a0815dd2d9e5bfdc446609c049727f1d34f5cf199`
 - Target: `analyses/early_dark_energy/candidate.plumb`
 - IR SHA-256: `29ea250dd3fec66554975c960420ffb5d71177abc3b3bf1df73ec1645449bbd4`
-- Inputs SHA-256: `f2642538268f6c2c377294cc7ce3df562d7082a1d1a78a7748c00abc46200606`
+- Inputs SHA-256: `b925c58ee566470f04baf89bb5763db3bb76cdae6b266052d4cb15ffde6a6d87`
 - Body SHA-256: `71d27949553f8c98ca247c7bc1a2e6bfd52b8a1d0bb34921d9eb2540eb6dfc63`
 
 ## Experiment `same_host`
@@ -39,7 +39,7 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `f_c`, `little_h`, `log_zc`, `the
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

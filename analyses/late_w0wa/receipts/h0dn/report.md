@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-c7d9fc1f25a4d965663d19ea80694ff59595cba2d35bbb37df6f1b91bccfb57b`
+- Attempt: `attempt-2dabc9e24084ca982eb58e07b6a6a7281d9c6aa8adac8dd65f3e5808c317c87e`
 - Target: `analyses/late_w0wa/candidate.plumb`
 - IR SHA-256: `9386de97e97c3d4165efa5c538248d0b7f913167267b7f1dc74687f43ab0e104`
-- Inputs SHA-256: `28bdcc7bf7e5a9f6c38cdf58a735cb143cf0dbbde12e1e6836b6beb1bff06910`
+- Inputs SHA-256: `213694cc181852d8429fc9f1386f230a22d8e266d7ef6977e88731814c1e849d`
 - Body SHA-256: `86819bf538b39964f364f4b1db9df0a4ae804c8d159f8d42de08c4318fa01be1`
 
 ## Experiment `h0dn`
@@ -38,9 +38,9 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `little_h`, `w0`, `wa_fraction`.
 | `broken_premise` | `std.cosmology.expansion.h0dn::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.h0dn::early_cmb / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
 | `broken_premise` | `std.cosmology.expansion.h0dn::h0dn_local / h0dn_v00_h0_mb` | `regime.h0dn_flow_cosmography`, `stat.h0dn_gls`, `stat.h0dn_range_projection` | grant `regime.h0dn_flow_cosmography`, `stat.h0dn_gls`, `stat.h0dn_range_projection` through a reviewed prediction or rule for `h0dn_v00_h0_mb` |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

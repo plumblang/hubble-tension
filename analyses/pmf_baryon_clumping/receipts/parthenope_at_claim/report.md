@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-ca41f2a8ac12994e05ae5bb9c98b5e2b4505e2c4a92f6cf27ac1f8c6cd6662b5`
+- Attempt: `attempt-99c322796ee54f473bc35a6f2c7283f7be285fd98bed8d5660b772ce97557d54`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
 - IR SHA-256: `c3242975058d385898ea83a72ea85595ad614cc3af80529f0e34e9acf0ea7957`
-- Inputs SHA-256: `d6683fe2637b4cb20fb72ef2973edf04908aac991bb9c5027e45e5970513d1d6`
+- Inputs SHA-256: `fea9ca4ab4b6c09715ee5a71bfd523241abedeba6fd26f3c3508143e639137fa`
 - Body SHA-256: `c2cdbdbe90950610c95fd9f827335dd6520e8de7f45b734afebbff21a16f79df`
 
 ## Experiment `parthenope_at_claim`
@@ -47,13 +47,13 @@ Witness SHA-256 `c988645442da9d67f5b87004e2f77b744b211af48d5e1e9c49fcae243a186ee
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.cand.mhd_endpoints` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.pisanti_2021_standard_fit` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.cand.mhd_endpoints` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
+| `unproved_assumption` | `regime.pisanti_2021_standard_fit` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

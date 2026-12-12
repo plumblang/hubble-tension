@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-f4bc2dabc1d221819be516097e2ae2efad450cfad5abe8a369e7054fb5ad726e`
+- Attempt: `attempt-6007fa2caad1394cc6f18187451ddd36cf9c4a673a5bd2bab4ca209d8db5edf7`
 - Target: `analyses/extra_radiation/candidate.plumb`
 - IR SHA-256: `6bb43d2bf502285685d6329f96ef4fed97a97d74413d62a6947b67063d0a1e04`
-- Inputs SHA-256: `6c2ff1849821bc2e06442a6198f83990fb641a748ec9a6dfa1580105efe792e4`
+- Inputs SHA-256: `06dc12fb286620ee3fdebda35de22a29d8ccd3e773c8f31bc4f37ff47eb38a02`
 - Body SHA-256: `3507ccf37f1e840b98730a80c238806c526266d3d68ba470ca45e55495b1ed8c`
 
 ## Experiment `same_host_at_claim`
@@ -48,7 +48,7 @@ Unfixed coordinates `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

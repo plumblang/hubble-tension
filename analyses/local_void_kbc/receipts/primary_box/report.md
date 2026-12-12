@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-f2eae0c50a892f71fe3d089b03b26835741e965b9430c37a70f556717a84279f`
+- Attempt: `attempt-5962750782e013f55b220dd7f7fb66f555ba8d51bd3a42569b0eb61b4def3833`
 - Target: `analyses/local_void_kbc/candidate.plumb`
 - IR SHA-256: `5d650cbef0250d38f5e08bcbfaf6d4022476801e4ccd6f3b54d201f796478b38`
-- Inputs SHA-256: `39d85687875f39717b0369d811d73aaa72e3d0d1081f3c88280d241acfc7c406`
+- Inputs SHA-256: `8a619453cbe0d5c8bdcfdee99eab7e911556242cb2bfc6feaae85312eb6d7144`
 - Body SHA-256: `ac08f289372d5a85cc93d9613a62bb5cc47aa1d460e8d1cf685f5023760d6781`
 
 ## Experiment `primary_box`
@@ -43,9 +43,9 @@ Unfixed coordinates `external`, `radius`, `strength`.
 | `broken_premise` | `std.cosmology.expansion::helium / aver_2021_yp` | `calibration.primordial_helium_fit` | grant `calibration.primordial_helium_fit` through a reviewed prediction or rule for `aver_2021_yp` |
 | `broken_premise` | `std.cosmology.expansion::ladder / pantheon_plus_calibrator_mb` | `calibration.pantheon_cepheid_distances`, `calibration.sn_standardization` | grant `calibration.pantheon_cepheid_distances`, `calibration.sn_standardization` through a reviewed prediction or rule for `pantheon_plus_calibrator_mb` |
 | `broken_premise` | `std.cosmology.expansion::sn_shape / pantheon_plus_disjoint_sn` | `calibration.pantheon_disjoint` | grant `calibration.pantheon_disjoint` through a reviewed prediction or rule for `pantheon_plus_disjoint_sn` |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

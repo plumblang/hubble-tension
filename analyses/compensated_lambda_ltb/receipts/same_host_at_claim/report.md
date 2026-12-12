@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-030148ca44b952fe0343d9bd4a5c4f5367997654afa17d0889ed15ff8963f574`
+- Attempt: `attempt-172d5bc5f11273feecd7197485179cf7a57996e1d383984252f4c0f991734fee`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
 - IR SHA-256: `4c3d0c001edf485a53e24f8befdf39f4eaee855626af33d3ff4ded79c692efe2`
-- Inputs SHA-256: `9436f0a85d12df774242d7c8e3c2ae6431898dc70929fe3ce839acd9a7d46abc`
+- Inputs SHA-256: `630fae9955368b296cdded72a50d1ca0d6547f3d125dc6cf2a15be4c33cabb6f`
 - Body SHA-256: `6f0ed7c707a0aa0b5a1397d037b42586342ebd8a615f8d1a17535c1c51ebb453`
 
 ## Experiment `same_host_at_claim`
@@ -43,7 +43,7 @@ Unfixed coordinates `M_B`, `b`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

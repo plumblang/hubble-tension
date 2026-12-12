@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-2b4687b00baeb3028aeb0065bf384989e8e27db7cd75b9ee614ee2a7ed3d8883`
+- Attempt: `attempt-67b3f21a1f5bd16cc80a4a220855ca81d020bfe6f04d516106beac209d799a55`
 - Target: `analyses/early_dark_energy/candidate.plumb`
 - IR SHA-256: `6f71e1f8ca108e22185d1e7ec1daef90b7ca6b3c41f35a327fb1d707629b5dbd`
-- Inputs SHA-256: `da4fbb8704a2056ec44bf18b0f87026348139e607c9c0c2589f933f6e0178543`
+- Inputs SHA-256: `7c3253e74e9f22d0d280bbccddec93d96c09a0b6a708ced4e40449a485336956`
 - Body SHA-256: `24a7b5b6c3a500ccc59f64f88a0e297662e293c6a4cb6c004856e57d41b55e17`
 
 ## Experiment `shoes_at_claim`
@@ -47,11 +47,11 @@ Unfixed coordinates `M_B`, `delay`.
 | `broken_premise` | `std.cosmology.expansion::clocks / moresco_2020_cc15` | `calibration.cc_bc03`, `regime.stellar_clock` | grant `calibration.cc_bc03`, `regime.stellar_clock` through a reviewed prediction or rule for `moresco_2020_cc15` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
 | `broken_premise` | `std.cosmology.expansion::sn_shape / pantheon_plus_disjoint_sn` | `calibration.pantheon_disjoint` | grant `calibration.pantheon_disjoint` through a reviewed prediction or rule for `pantheon_plus_disjoint_sn` |
-| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

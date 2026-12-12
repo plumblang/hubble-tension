@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-acf5f70176d9864cab04537878d8df0505f38946f3dba8198493dbe6f2161d0e`
+- Attempt: `attempt-4a7370e690748583dbcbf797cb10b73bc98a0a2a9cae2cadd59a4ae835eb5b63`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 - IR SHA-256: `720145b905e01e93657d96c63a9da08dda689185cb4d53b5a2dfe5aa43c156b0`
-- Inputs SHA-256: `81801ab1dfec67c0cffc6032ab66907800f19fd2c4ea2e71a1b6b776ff4477ba`
+- Inputs SHA-256: `14de229ae994f3b13f5f337cae9d1f1add410d7d64a8c0bdf4e4955483d3c06d`
 - Body SHA-256: `ea906b389bf74e1def6143b22ba0bb539ab2cfe31563399d59d50502b00c9533`
 
 ## Experiment `bbn`
@@ -41,7 +41,7 @@ Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`, `log_zt`, `n_ir`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
 
 ## Coverage
 

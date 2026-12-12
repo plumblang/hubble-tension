@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-c654b6bbcda49ef67b461d8aea9c24eafc742ac192c27302d29ea645bb847485`
+- Attempt: `attempt-fc59686916bd930c4360781b26ca5664c66b99861ca344b35974b54d3b35e1ce`
 - Target: `analyses/early_dark_energy/candidate.plumb`
 - IR SHA-256: `fd95ed32e8de6f2c7a695d04412a80ab86e6212a4e15f0608431bc3de91410fe`
-- Inputs SHA-256: `11e482853c122a43068dc89fb896e8cad60e40c87027fb7185b9cd5687965f6f`
+- Inputs SHA-256: `c0b8e0c6a335bd02d9c598990f19c80bd38f7441c6aeba76e41fde19206ae7ec`
 - Body SHA-256: `e57a322315de4bacea2eef4ec146966d51082e87916c2612f22913473a88ad6d`
 
 ## Experiment `same_host_at_claim`
@@ -53,7 +53,7 @@ Unfixed coordinates `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/signed_plik.plumb`
 
-- Attempt: `attempt-0a2067f2340a7bdc8302629e79070c4e3209578852dab26b20c87de7ef75c0ac`
+- Attempt: `attempt-4f07efaf8ae57c54f965500c59b4c4d598776b35a775f7997d205e1f398c3634`
 - Target: `analyses/extra_radiation/signed_plik.plumb`
 - IR SHA-256: `d6de77fd8c6d550be39bea887caeca85bfacd2affd9dcc06fbe17f30635b415b`
-- Inputs SHA-256: `accf20dbe96743ef077c2526756c6e0859aadbc48a511775d128076ece93c52e`
+- Inputs SHA-256: `40a80078f9fec727aa279f06154ab71c874ce9da065e401b1995cb99479a193f`
 - Body SHA-256: `92d1e89dc5b4ceef7b475a3c21396f214e214593cfc16297f11349006133cf11`
 
 ## External backend point
@@ -22,8 +22,8 @@ camb 1.6.5, T3 backend_evaluated, theory `signed_plik`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.plik_lite_foreground_model` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.plik_lite_lensed_spectra` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.plik_lite_foreground_model` | `regime` | — |
+| `unproved_assumption` | `regime.plik_lite_lensed_spectra` | `regime` | — |
 
 ## Coverage
 

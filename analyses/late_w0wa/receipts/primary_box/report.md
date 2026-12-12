@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-b932713534a60594fb42d4f67f9c572bcef6684c7de053495fb4b852a38ae790`
+- Attempt: `attempt-3908d7debf1cdb297c60cdac1c1da13126cf8796658fe96e7b33cce27d69ff22`
 - Target: `analyses/late_w0wa/candidate.plumb`
 - IR SHA-256: `eccd02ed3f4291497b3b859ebe7a2a5aeb984d00aef341c6d421ac3ece19d4ee`
-- Inputs SHA-256: `48cbe3150a58dc365405ffcc38b9db2bc6623f7c1ef4c6fa6ae84586483908fe`
+- Inputs SHA-256: `7efdfff5bd3c5a579b2eb29659baaf5de8cb1f0a1a65d27df722f2f8cac27367`
 - Body SHA-256: `54017472e35e02a1821bce777ccb3241f536e6ada0f5c8a037bf491c540e704a`
 
 ## Experiment `primary_box`
@@ -44,10 +44,10 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `little_h`, `w0`, `wa_fraction`.
 | `missing_prediction` | `std.cosmology.expansion::helium / bbn.helium_mass_fraction` | `bbn.helium_mass_fraction` | predict `bbn.helium_mass_fraction` from `late_w0wa_prior` |
 | `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
-| `unproved_assumption` | `numeric.gl8_quadrature` | `NumericalApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `numeric.gl8_quadrature` | `numerical` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

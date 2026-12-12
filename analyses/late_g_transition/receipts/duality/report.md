@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-df453fb2915b59d65ab811d356dc03eea6f94574fca6e371bbfddc057b2a3938`
+- Attempt: `attempt-ff45aad1d3f36c3b2a1fa4152467850a083f7ac3bc148c298f18a2c8c03b9b90`
 - Target: `analyses/late_g_transition/candidate.plumb`
 - IR SHA-256: `c9513800e1f585c27138d5f28ee4feca18f9593b337c6d70d541e92fdb7cc89b`
-- Inputs SHA-256: `73b5eecb14524700d29e21f2dd1842398d4a8387dfa20f9de85bcc9e9e9fb4c0`
+- Inputs SHA-256: `1067c62ebc3fd3742cad67a7df43c20836e6ba0c1e313850854b1f0b86360d20`
 - Body SHA-256: `fb00eacb1b21f458da4c2c522837be5014034a8485acf95f5d9bc04e4aac9415`
 
 ## Experiment `duality`
@@ -36,9 +36,9 @@ Unfixed coordinates `M_B`, `little_h`, `om`, `prior_g`.
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.duality::duality_tilt / desi_dr2_bao` | `ontology.cold_dark_matter`, `regime.template_near_fiducial` | grant `ontology.cold_dark_matter`, `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
-| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.flat_lcdm_background` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.cand.chandrasekhar_luminosity` | `regime` | — |
+| `unproved_assumption` | `regime.flat_lcdm_background` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

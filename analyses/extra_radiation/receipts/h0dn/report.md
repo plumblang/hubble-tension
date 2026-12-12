@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-c3a9653ca21ee1fe717448082359f983d412a2641e9638c76cd16f2cbb598cc5`
+- Attempt: `attempt-ca6564892abe192e101ea4daf0397f17800283be0d5f4f1d6874e17647f37cea`
 - Target: `analyses/extra_radiation/candidate.plumb`
 - IR SHA-256: `a527d42260dbdc444ff8259784e7f529536eef9a4cbe261339b3989961914a1c`
-- Inputs SHA-256: `7598457de0d98a9c0d627e6dc1faf6dacaca744e11ec41c845fcb2e3bd769446`
+- Inputs SHA-256: `7ebe69feaf34f3ba396d5b28a8109856656e1ccca383f741ed53eeb61b1993a5`
 - Body SHA-256: `617483933445d59acca233af83af4045557a7daa39168b32f262cdd0b70f143e`
 
 ## Experiment `h0dn`
@@ -37,10 +37,10 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `little_h`, `neff`.
 | `broken_premise` | `std.cosmology.expansion.h0dn::bao_desi_dr2 / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion.h0dn::early_cmb / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
 | `broken_premise` | `std.cosmology.expansion.h0dn::h0dn_local / h0dn_v00_h0_mb` | `regime.h0dn_flow_cosmography` | grant `regime.h0dn_flow_cosmography` through a reviewed prediction or rule for `h0dn_v00_h0_mb` |
-| `unproved_assumption` | `regime.cand.endpoint_proxy` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.cand.endpoint_proxy` | `regime` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.h0dn_flow_cosmography` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

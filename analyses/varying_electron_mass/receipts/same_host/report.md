@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-18983e474e179f0f39a11aff1a8d3c945637389112c68f98e3ec805f8345d293`
+- Attempt: `attempt-3391be23c675899d3fb8e1e24ecdbea1687ecaf0c97e33ca3ee2cfe0a12f6700`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
 - IR SHA-256: `1c60e7ef5076e910a4f6a2c8a5e2dbea3391fdf5badce0942f58e9ab4dc8b4ee`
-- Inputs SHA-256: `414b5b283287de7db1f5043d7c006f039c6ec9352ca0b6f60dd3b6c16b1c4dac`
+- Inputs SHA-256: `31002771d1e03894ef190cebf89e52b20ce03989b36639624b35b0d81b463f06`
 - Body SHA-256: `46c1d2d72de270e501ad355dd63f558a2666c52dc5465e2675be0d8e54f9d24b`
 
 ## Experiment `same_host`
@@ -38,7 +38,7 @@ Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `little_h`, `mass_ratio`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.paired_stellar_reduction` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.paired_stellar_reduction` | `regime` | — |
 
 ## Coverage
 

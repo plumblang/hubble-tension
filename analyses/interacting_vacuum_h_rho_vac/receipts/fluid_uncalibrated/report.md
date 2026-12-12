@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-fb3571588f9ac61b96108cc325cbc52e7592abe3ea33edf267c2b38cc2900832`
+- Attempt: `attempt-b7415ecc425e5ffcac046e20941f047caaae673dd9ab0012ec7463a8aba6fe4f`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 - IR SHA-256: `8556595ad54de7841d7f5488c019cf5b2178751cc7b59b9d55c17b17c4600453`
-- Inputs SHA-256: `39eae8a0487e0d054176babd167be61313839c12b70b66dabf883a58925499ff`
+- Inputs SHA-256: `bc3c1d3224d468b7334c1229775430711481574e21ff035c93dfba61a2755231`
 - Body SHA-256: `628f4e91df74a80b5b0c932637172ac33f1c661dfa3ad688eb335c20a9dc8dc7`
 
 ## Experiment `fluid_uncalibrated`
@@ -44,10 +44,10 @@ Unfixed coordinates `M_B`, `delay`.
 | --- | --- | --- | --- |
 | `broken_premise` | `std.cosmology.expansion::bao / desi_dr2_bao` | `regime.template_near_fiducial` | grant `regime.template_near_fiducial` through a reviewed prediction or rule for `desi_dr2_bao` |
 | `broken_premise` | `std.cosmology.expansion::early / planck_pr4_camspec_compressed` | `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` | grant `ontology.standard_bbn_recombination`, `regime.early_cmb_compression` through a reviewed prediction or rule for `planck_pr4_camspec_compressed` |
-| `unproved_assumption` | `regime.early_cmb_compression` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.stellar_clock` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.template_near_fiducial` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.early_cmb_compression` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
+| `unproved_assumption` | `regime.stellar_clock` | `regime` | — |
+| `unproved_assumption` | `regime.template_near_fiducial` | `regime` | — |
 
 ## Coverage
 

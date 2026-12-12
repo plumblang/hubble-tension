@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-1ab95cdebbae551f429c83c4768a36f452f67c3ffd451db0991fb532dfead962`
+- Attempt: `attempt-6cf73ffcee675843086c3edc6a668fa2ded308f5aa6b5f85727b38e8c359c8d1`
 - Target: `analyses/cold_nede/candidate.plumb`
 - IR SHA-256: `fe1ef7e541c91a0c964bcbe46c9ca280af0344d6e0b11468fde4beeba70c36d5`
-- Inputs SHA-256: `7ef121b11614a78bed2af8fb449830dbcff6f8feddc7467b86ae39564e2a83d6`
+- Inputs SHA-256: `d6baa0abcd0fb324644441dfae4292d9c31250319ac4b25efd5f46eb8a84675f`
 - Body SHA-256: `8093e2e9fdb11c9b5962dc454a95c79f39dd95201e0cab1d6b2019d7b0f1d135`
 
 ## Experiment `bbn_at_claim`
@@ -50,8 +50,8 @@ Unfixed coordinates `M_B`, `delay`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.fields_central_rates` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.bbn_equivalent_radiation` | `regime` | — |
+| `unproved_assumption` | `regime.fields_central_rates` | `regime` | — |
 
 ## Coverage
 

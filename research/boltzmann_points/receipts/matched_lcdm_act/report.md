@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/matched_lcdm_act.plumb`
 
-- Attempt: `attempt-0592dad4cf1ba7bf60cecd24a47e6cf28caafc9f0d5015c0047df12cdc212d27`
+- Attempt: `attempt-d969c39f19fbae35a2b4c66c16875d825b45cafc9a6f806ca2bd7259c3dc0677`
 - Target: `baseline/matched_lcdm_act.plumb`
 - IR SHA-256: `d0858906a325af17b57c41724e462366756ed1845c5fd7cd1a2a6aaa553abd5c`
-- Inputs SHA-256: `f4c6752c1e6d48482bd376daab09a9be60b012f138353bfaf6234e75a3540016`
+- Inputs SHA-256: `eef9d73c642a3ec2f063fc391814525a342e3d564be1795e600a0fd2681d2c0e`
 - Body SHA-256: `dc0f9103779e179b62a160534080b1977090ded019dd5bec4160c353942e77bb`
 
 ## External backend point
@@ -22,8 +22,8 @@ camb 1.6.5, T3 backend_evaluated, theory `matched_lcdm_act`.
 
 | Kind | Block / Target | Missing / Kind | Suggested Next Step |
 | --- | --- | --- | --- |
-| `unproved_assumption` | `regime.act_dr6_foreground_model` | `RegimeApproximation` | — |
-| `unproved_assumption` | `regime.lensed_primary_cmb_spectra` | `RegimeApproximation` | — |
+| `unproved_assumption` | `regime.act_dr6_foreground_model` | `regime` | — |
+| `unproved_assumption` | `regime.lensed_primary_cmb_spectra` | `regime` | — |
 
 ## Coverage
 
