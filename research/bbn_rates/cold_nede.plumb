@@ -1,0 +1,244 @@
+-- TriggerCLASS c1fd794f24122522704f41654276a6f7a36e9011, runNEDE_base_wH0.bestfit.
+-- Cooke et al. (2018) Eq. (10) and the September 2024 PRIMAT grid pinned in primat.plumb.
+-- All abundances and widths here are unscaled D/H number ratios.
+import analyses.cold_nede.candidate (cold_nede)
+import research.bbn_rates.absorber_samples (cold_b)
+import research.bbn_rates.primat (
+    lerp,
+    standard_dh,
+    standard_sigma,
+    regime.primat_bbn_history,
+    regime.primat_grid,
+    stat.primat_rate_mc
+)
+import research.bbn_rates.primat_interpolation (
+    cooke_dh,
+    cooke_sigma,
+    standard_spline_dh,
+    standard_spline_sigma,
+    standard_dh_allowance,
+    standard_sigma_allowance,
+    numeric.primat_spline_coefficients
+)
+import std.cosmology.bbn.primordial (
+    bbn.deuterium_ratio,
+    cooke_2018_dh,
+    calibration.primordial_deuterium_fit
+)
+import std.cosmology.bbn.deuterium (
+    bbn.dh_residual,
+    mossa_2020_bbn_baryon_density,
+    regime.mossa_2020_rates,
+    regime.conserved_baryon_photon_ratio
+)
+import std.cosmology.flrw (cosmo.omega_b)
+
+assumption regime.cold_standard_bbn: regime
+    "At the archived density neglect the undecayed Cold NEDE component during BBN and identify three standard neutrinos with PRIMAT DeltaN = 0. No bound on the transfer from the candidate to this BBN history is supplied."
+
+assumption regime.cold_literal_bbn: regime
+    "As a sensitivity only, neglect the undecayed component and map the CMB convention 3.046 minus PRIMAT's 3.044 to constant extra decoupled radiation during BBN. The convention difference does not establish such a component."
+
+def cold_dh = standard_dh(cold_b)
+
+def cold_sigma = standard_sigma(cold_b)
+
+def literal_dn = 3.046 - 3.044
+
+-- Columns 7 and 8 on the next DeltaN row, along Ombh2 from 0.0228 to 0.0230.
+def cold_cell(dn, base, lo, hi) when 0.0228 <= cold_b
+    and cold_b <= 0.023
+    and 0 <= dn
+    and dn <= 0.25 =
+    lerp(dn, 0, 0.25, base, lerp(cold_b, 0.0228, 0.023, lo, hi))
+
+def literal_dh = cold_cell(literal_dn, cold_dh, 2.451313e-5, 2.416392e-5)
+
+def literal_sigma = cold_cell(literal_dn, cold_sigma, 2.738629e-7, 2.715882e-7)
+
+benchmark standard_prediction: bbn.deuterium_ratio = cold_dh +- cold_sigma {
+  derived from benchmark.primat_september_2024_grid, benchmark.luna_mossa_2020_deuterium_burning
+  conditioned on primat_at_fixed_cosmology requires regime.primat_bbn_history,
+      regime.cold_standard_bbn,
+      regime.primat_grid,
+      stat.primat_rate_mc
+}
+
+benchmark literal_prediction: bbn.deuterium_ratio = literal_dh +- literal_sigma {
+  derived from benchmark.primat_september_2024_grid, benchmark.luna_mossa_2020_deuterium_burning
+  conditioned on primat_at_fixed_cosmology requires regime.primat_bbn_history,
+      regime.cold_literal_bbn,
+      regime.primat_grid,
+      stat.primat_rate_mc
+}
+
+inference cooke_minus_standard: bbn.dh_residual {
+  value cooke_2018_dh - standard_prediction
+}
+
+inference cooke_minus_literal: bbn.dh_residual {
+  value cooke_2018_dh - literal_prediction
+}
+
+theory cold_at_bbn extends cold_nede {
+  predict bbn.dh_residual = if b == cold_b then 0 else 1 / 0
+    assuming calibration.primordial_deuterium_fit,
+        regime.primat_bbn_history,
+        regime.primat_grid,
+        stat.primat_rate_mc
+  override predict cosmo.omega_b = b
+    assuming calibration.primordial_deuterium_fit, regime.conserved_baryon_photon_ratio
+}
+
+compare primat_cold: cooke_minus_standard ~ cold_at_bbn
+  at b = cold_b
+  assuming regime.cold_standard_bbn
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare primat_cold_literal: cooke_minus_literal ~ cold_at_bbn
+  at b = cold_b
+  assuming regime.cold_literal_bbn
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare cold_without_transfer: cooke_minus_standard ~ cold_at_bbn
+  at b = cold_b
+  accept chi2 <= 9
+  expect blocked incompatible_conditioning from regime.cold_standard_bbn
+  by consistency_graph
+
+compare cold_literal_without_transfer: cooke_minus_literal ~ cold_at_bbn
+  at b = cold_b
+  assuming regime.cold_standard_bbn
+  accept chi2 <= 9
+  expect blocked incompatible_conditioning from regime.cold_literal_bbn
+  by consistency_graph
+
+-- Pisanti et al. (2021), Eqs. (23)-(25) and Table 3, D-3nu only.
+compare parthenope_cold: mossa_2020_bbn_baryon_density ~ cold_at_bbn
+  at b = cold_b
+  assuming regime.mossa_2020_rates
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare cold_shared_cooke: mossa_2020_bbn_baryon_density, cooke_minus_standard ~ cold_at_bbn
+  at b = cold_b
+  assuming regime.cold_standard_bbn, regime.mossa_2020_rates
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by consistency_graph
+
+-- The remaining checks need only the marginal second moments.
+assumption stat.fixed_dh_marginals: statistical
+    "Hold Cooke's linear D/H width and the fixed-density PRIMAT nuclear and lifetime MC width fixed as standard deviations. Allow any positive semidefinite covariance of these errors, including the two singular limits."
+
+def variance(s, rho) = cooke_sigma^2 + s^2 - 2 * rho * cooke_sigma * s
+
+def score(d, s, rho) = (cooke_dh - d)^2 / variance(s, rho)
+
+def floor_score(d, s) = (cooke_dh - d)^2 / (cooke_sigma + s)^2
+
+claim variance_identity: forall rho in [-1, 1],
+    forall s in [0, cooke_sigma],
+        (cooke_sigma + s)^2 - variance(s, rho) == 2 * cooke_sigma * s * (1 + rho)
+            and variance(s, rho) - (cooke_sigma - s)^2 == 2 * cooke_sigma * s * (1 - rho)
+  expect conditional_result
+  by exact_symbolic
+
+claim cold_floor: 0 < cold_sigma < cooke_sigma
+    and score(cold_dh, cold_sigma, -1) == floor_score(cold_dh, cold_sigma)
+    and 10.564738 < floor_score(cold_dh, cold_sigma) < 10.564739
+  assuming calibration.primordial_deuterium_fit,
+      regime.cold_standard_bbn,
+      regime.primat_bbn_history,
+      regime.primat_grid,
+      stat.fixed_dh_marginals
+  expect conditional_result
+  by exact_rational
+
+claim cold_literal_floor: 0 < literal_sigma < cooke_sigma
+    and score(literal_dh, literal_sigma, -1) == floor_score(literal_dh, literal_sigma)
+    and 10.490374 < floor_score(literal_dh, literal_sigma) < 10.490375
+  assuming calibration.primordial_deuterium_fit,
+      regime.cold_literal_bbn,
+      regime.primat_bbn_history,
+      regime.primat_grid,
+      stat.fixed_dh_marginals
+  expect conditional_result
+  by exact_rational
+
+claim cold_all_rho: forall rho in [-1, 1],
+    variance(cold_sigma, rho) > 0 and score(cold_dh, cold_sigma, rho) > 9
+  assuming calibration.primordial_deuterium_fit,
+      regime.cold_standard_bbn,
+      regime.primat_bbn_history,
+      regime.primat_grid,
+      stat.fixed_dh_marginals
+  expect conditional_result
+  by interval_enclosure
+
+claim cold_literal_all_rho: forall rho in [-1, 1],
+    variance(literal_sigma, rho) > 0 and score(literal_dh, literal_sigma, rho) > 9
+  assuming calibration.primordial_deuterium_fit,
+      regime.cold_literal_bbn,
+      regime.primat_bbn_history,
+      regime.primat_grid,
+      stat.fixed_dh_marginals
+  expect conditional_result
+  by interval_enclosure
+
+-- Separate finite sensitivity to the named spline, never a network error bound.
+claim cold_standard_allowance: forall shift in [-standard_dh_allowance, standard_dh_allowance],
+    forall widen in [-standard_sigma_allowance, standard_sigma_allowance],
+        forall rho in [-1, 1], score(cold_dh + shift, cold_sigma + widen, rho) > 10.552785
+  assuming calibration.primordial_deuterium_fit,
+      regime.cold_standard_bbn,
+      regime.primat_bbn_history,
+      stat.fixed_dh_marginals
+  expect conditional_result
+  by interval_enclosure
+
+def spline_dh = standard_spline_dh(cold_b)
+
+def spline_sigma = standard_spline_sigma(cold_b)
+
+claim cold_standard_spline: abs(spline_dh - cold_dh) <= standard_dh_allowance
+    and abs(spline_sigma - cold_sigma) <= standard_sigma_allowance
+    and 0 < spline_sigma < cooke_sigma
+    and score(spline_dh, spline_sigma, -1) == floor_score(spline_dh, spline_sigma)
+    and 10.570656 < floor_score(spline_dh, spline_sigma) < 10.570657
+  assuming calibration.primordial_deuterium_fit,
+      regime.cold_standard_bbn,
+      regime.primat_bbn_history,
+      stat.fixed_dh_marginals,
+      numeric.primat_spline_coefficients
+  expect conditional_result
+  by exact_rational
+
+-- No extrapolation of the DeltaN = 0 allowance into the positive cell.
+assumption numeric.cold_literal_spline: numerical
+    "check_cold_nede.py reproduces these two point values from the pinned grid with the exact tensor not-a-knot solve in prepare_spline.py at (0.02296635, 0.002)."
+
+def literal_spline_dh =
+    334332592612544868141472150755607789027496977852394045387099933573
+        / 1.4266978033832323917306043340861902570275e70
+
+def literal_spline_sigma =
+    3044002695524087802871078733298357555021071705186170534359984893
+        / 1.141358242706585913384483467268952205622e70
+
+claim cold_literal_spline: 0 < literal_spline_sigma < cooke_sigma
+    and score(literal_spline_dh, literal_spline_sigma, -1)
+        == floor_score(literal_spline_dh, literal_spline_sigma)
+    and 10.49618 < floor_score(literal_spline_dh, literal_spline_sigma) < 10.496181
+  assuming calibration.primordial_deuterium_fit,
+      regime.cold_literal_bbn,
+      regime.primat_bbn_history,
+      stat.fixed_dh_marginals,
+      numeric.cold_literal_spline
+  expect conditional_result
+  by exact_rational

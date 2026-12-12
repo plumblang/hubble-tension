@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate or replay the deuterium comparison receipts and check the PRIMAT spline bound."""
+"""Generate or replay the deuterium comparison receipts and check conditional bounds."""
 import argparse
 import shutil
 import subprocess
@@ -23,23 +23,21 @@ def main():
         parser.error(f"Plumb executable not found: {args.plumb}")
     binary = str(Path(binary).resolve())
     with tempfile.TemporaryDirectory() as workspace:
-        source = (HERE / "primat_interpolation.plumb").relative_to(ROOT)
-        out = Path(workspace) / "primat_interpolation"
-        subprocess.run([binary, "check", source, "--out", out], cwd=ROOT, check=True)
-        receipt = read_json(out / "receipt.json")
-        expectations = receipt["body"]["expectations"]
-        if expectations.keys() != receipt["body"]["findings"].keys() or not all(expectations.values()):
-            raise ValueError("PRIMAT spline expectation failed")
-        for idea in ("early_dark_energy", "varying_electron_mass", "extra_radiation", "absorber_samples"):
+        certificates = ("primat_interpolation", "cold_nede")
+        archived = ("early_dark_energy", "varying_electron_mass", "extra_radiation", "absorber_samples")
+        for idea in certificates + archived:
             source = (HERE / f"{idea}.plumb").relative_to(ROOT)
             out = Path(workspace) / idea
-            subprocess.run([binary, "check", source, "--out", out], cwd=ROOT, check=True)
+            # Keep the original execution mode of the four archived comparisons.
+            flags = ["--offline", "--locked"] if idea in certificates else []
+            subprocess.run([binary, "check", source, *flags, "--out", out], cwd=ROOT, check=True)
             receipt = read_json(out / "receipt.json")
             expectations = receipt["body"]["expectations"]
-            if expectations.keys() != receipt["body"]["findings"].keys() or not all(expectations.values()):
+            if (not expectations or expectations.keys() != receipt["body"]["findings"].keys()
+                    or not all(expectations.values())):
                 raise ValueError(f"comparison expectation failed in {idea}")
-            dest = HERE / "receipts" / idea
-            record_receipt(out, dest, receipt, args.check, binary=binary)
+            if idea in archived:
+                record_receipt(out, HERE / "receipts" / idea, receipt, args.check, binary=binary)
 
 
 if __name__ == "__main__":
