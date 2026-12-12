@@ -126,6 +126,12 @@ For the same 13 DESI ratios, Plumb uses the thermodynamics ruler from each named
 
 The [earlier receipts and executable pins](https://github.com/plumblang/hubble-tension/tree/9b7ef2e8cd173cee581cd4826085513fd7db9b47/research/boltzmann_points/receipts) record 142.498755 and 146.061766 Mpc. The current public CLASS adapter excludes reionization for its optical-depth crossing. Replaying the historical configuration on the new binary gives 146.061765 Mpc. Changing only `reio_parametrization` to `reio_none` gives 146.058847 Mpc. Making the external table paths explicit alone leaves the result at 146.061765 Mpc. This isolates a convention change in the calculation. The published electron-mass ruler is 146.06026 Mpc, within the original allowance of either calculation.
 
+### How precise would template transfer have to be?
+
+At each archived ruler interval, allow all 13 model ratios to shift independently by a common fractional bound. Keep the release covariance, the observation vector and the background model fixed. The [worst-case calculation](desi_transfer/README.md) brackets the largest bound guaranteed to keep χ² at or below 25. The last safe grid points are 0.5922392% for Jhaveri EDE, 0.3137170% for signed radiation, 0.7143936% for varying electron mass and 0.0518473% for the matched ΛCDM control.
+
+These are sufficient tolerances for this cut. At the next grid step there is at least one failing direction. A larger physical shift could still pass along a different direction. The [DESI validation](https://arxiv.org/html/2503.14742v3) tests changes of fiducial cosmology. It supplies no bound on this 13-component response to an injected change of pre-recombination physics. The primary transfer question remains open.
+
 ## Reproduce
 
 From the study root, run the three pairs with Python 3.12, uv, Make and C/C++ compilers. Use a writable cache directory on disk. The script verifies the source archives and data files by SHA-256 and matches the flagship witness coordinates to the published point. Each CLASS pair shares one fresh build. Each CAMB calculation prints the loaded library digest. Use `baseline` to evaluate the same P-ACT-lite ΛCDM point with CAMB and unit calibrations. The ACT input is the production SACC file from LAMBDA, SHA-256 `c887dc9178d81f5e5e0ce76eca0cd3c9f089056630ab78a1cc4bb28ff8751c29`. [Reproduction script and pins](../scripts/spectral_point.py) · [ACT production data](https://lambda.gsfc.nasa.gov/data/act/pspipe/sacc_files/dr6_data_cmbonly.tar.gz)

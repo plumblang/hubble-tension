@@ -1,0 +1,20 @@
+-- One fixed corner. Apply the volume shift once, after forming the unshifted DV.
+theory transfer_$case {
+  def hh = $hh
+  def om = ($wb + $wc + $nu) / hh^2
+  def scale = c / (hh * H100 * ($rd Mpc))
+  def dm(z) = scale * gl8_flat_chi(z, om)
+  def dh(z) = scale / E_flat(z, om)
+  def e = $percent / 100
+  predict bao_ratios assuming regime.low_redshift_flat_matter_lambda,
+      numeric.gl8_quadrature, regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = dm(z) * (1 + ($transverse))
+    bao.d_h_over_r_d(z) = dh(z) * (1 + ($radial))
+    bao.d_v_over_r_d(z) = (z * dm(z)^2 * dh(z))^(1 / 3) * (1 + ($volume))
+  }
+}
+
+compare score_$case: desi_dr2_bao ~ transfer_$case
+  accept chi2 <= $cut
+  expect $expected
+  by gaussian_ldlt
