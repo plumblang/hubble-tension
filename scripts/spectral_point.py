@@ -297,6 +297,9 @@ def pr4_likelihood(cache, work):
 def scan_accuracy(point, control, z, cl, likelihoods, lensing, a_cal, p_cal):
     case = camb_points.LENSING.control if control else camb_points.LENSING
     receipt = read_json(case.receipt)
+    primary = [item.control if control else item for item in (camb_points.ACT, camb_points.PLIK)]
+    spectra = {p.theory: read_json(p.receipt) for p in primary}
+    outside = {p.theory: {} for p in primary}
     for boosts in ((2, 1, 1.2), (2, 1.5, 1.8), (2, 2, 2)):
         other, _, _, _ = camb_spectra(point, z, boosts)
         lens_score = -2 * lensing.log_likelihood({"pp": other["pp"]})
@@ -309,6 +312,17 @@ def scan_accuracy(point, control, z, cl, likelihoods, lensing, a_cal, p_cal):
         print(case.theory, "boosts", boosts, f"max |ΔPP| {shift:.8g}",
               f"after print rounding {key} {float(peak):.8g}",
               f"χ² PR4 {lens_score:.8f} ACT {act:.8f} Plik {plik:.8f}", flush=True)
+        for survey, score in zip(primary, (act, plik), strict=True):
+            fields, inside = camb_points.resolution_scan(
+                survey, spectra[survey.theory], other, score, outside_cells=outside[survey.theory])
+            print(survey.theory, "boosts", boosts, "χ² in receipt", inside,
+                  "outside / total and largest residual beyond print rounding",
+                  ", ".join(f"{key} {row.outside}/{row.count} {row.cell} {float(row.maximum):.8g}"
+                            for key, row in sorted(fields.items())), flush=True)
+    for survey in primary:
+        print(survey.theory, "distinct cells outside at any scanned resolution",
+              ", ".join(f"{key} {len(outside[survey.theory].get(key, set()))}/{end - first}"
+                        for key, (first, end, _) in survey.spectra.items()), flush=True)
 
 
 def check_camb_receipts(point, cl, rd, scores, z, bao_chi2, calibration, control, lensing):
@@ -478,7 +492,7 @@ if __name__ == "__main__":
     parser.add_argument("--check-camb-receipts", action="store_true",
                         help="check the signed radiation pair against the eight native CAMB receipts")
     parser.add_argument("--scan-camb-accuracy", action="store_true",
-                        help="also check lensing at three higher resolution settings and report primary scores")
+                        help="also check lensing and measure primary spectrum and score changes at three higher resolutions")
     args = parser.parse_args()
     if args.scan_camb_accuracy:
         args.check_camb_receipts = True

@@ -91,6 +91,36 @@ class CambPointTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r"outside allowance at tt\[2508\]"):
             camb.compare_reference(case, receipt, reference, 588.38908071)
 
+    def test_scan_distinguishes_a_score_from_a_multipole_bound(self):
+        case = camb.PLIK
+        receipt = read_json(case.receipt)
+        q = receipt["body"]["backend_point"]["quantities"]
+        ref = {
+            field: {ell: float(Fraction(q[f"{field}[{ell}]"]["value"]) * 2725500**2)
+                    for ell in range(first, end)}
+            for field, (first, end, _) in case.spectra.items()
+        }
+        scan, covered = camb.resolution_scan(case, receipt, ref, 588.38908071)
+        self.assertTrue(covered)
+        self.assertEqual({k: (r.count, r.outside) for k, r in scan.items()},
+                         {"tt": (2479, 0), "te": (1967, 0), "ee": (1967, 0)})
+        ref["tt"][2508] += 1
+        ref["te"][30] -= 2
+        missed = {}
+        scan, covered = camb.resolution_scan(case, receipt, ref, 588.38908071, outside_cells=missed)
+        self.assertTrue(covered)
+        self.assertEqual((scan["tt"].outside, scan["tt"].cell), (1, "tt[2508]"))
+        self.assertEqual((scan["te"].outside, scan["te"].cell), (1, "te[30]"))
+        self.assertEqual(scan["ee"].outside, 0)
+        ref["tt"][30] += 3
+        self.assertFalse(camb.resolution_scan(case, receipt, ref, 588.8, outside_cells=missed)[1])
+        self.assertEqual(missed, {"tt": {"tt[2508]", "tt[30]"}, "te": {"te[30]"}})
+        with self.assertRaisesRegex(ValueError, "outside allowance"):
+            camb.compare_reference(case, receipt, ref, 588.38908071)
+        q["te[30]"]["declared_error"] = "1"
+        with self.assertRaisesRegex(ValueError, "invalid multipole"):
+            camb.resolution_scan(case, receipt, ref, 588.38908071)
+
     def test_pr4_checks_dimensionless_pp_including_the_response_tail(self):
         case = camb.LENSING
         receipt = read_json(case.receipt)

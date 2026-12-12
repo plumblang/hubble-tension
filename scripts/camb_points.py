@@ -104,12 +104,9 @@ def check_point(receipt, case):
     return finding
 
 
-def compare_reference(case, receipt, reference, score):
-    """Check all printed cells and one separately calibrated likelihood at this point."""
-    finding = check_point(receipt, case)
-    q = receipt["body"]["backend_point"]["quantities"]
-    maxima = {}
-    for key, row in q.items():
+def reference_residuals(case, receipt, reference):
+    """Compute each absolute difference beyond print rounding in the declared unit."""
+    for key, row in receipt["body"]["backend_point"]["quantities"].items():
         field = key.split("[", 1)[0]
         if case.spectra:
             ell = int(key[len(field) + 1:-1])
@@ -120,7 +117,40 @@ def compare_reference(case, receipt, reference, score):
         else:
             value = Fraction.from_float(float(reference))
         excess = max(0, abs(value - Fraction(row["value"])) - Fraction(row["print_error"]))
-        if excess > Fraction(row["declared_error"]):
+        yield field, key, excess, Fraction(row["declared_error"])
+
+
+class ResponseScan(NamedTuple):
+    count: int
+    outside: int
+    maximum: Fraction
+    cell: str
+
+
+def resolution_scan(case, receipt, reference, score, *, outside_cells=None):
+    """Quantify changes at another resolution without admitting them as a replay."""
+    finding = check_point(receipt, case)
+    scan = {}
+    for field, key, residual, allowance in reference_residuals(case, receipt, reference):
+        if outside_cells is not None and residual > allowance:
+            outside_cells.setdefault(field, set()).add(key)
+        old = scan.get(field, ResponseScan(0, 0, Fraction(0), ""))
+        peak, cell = max((old.maximum, old.cell), (residual, key))
+        scan[field] = ResponseScan(old.count + 1, old.outside + (residual > allowance), peak, cell)
+    chi2 = finding["measures"]["chi2"]
+    measured = Fraction.from_float(float(score))
+    if measured < 0:
+        raise ValueError(f"{case.theory}: invalid chi-square")
+    contained = Fraction(chi2["lo"]) <= measured <= Fraction(chi2["hi"])
+    return scan, contained
+
+
+def compare_reference(case, receipt, reference, score):
+    """Check all printed cells and one separately calibrated likelihood at this point."""
+    finding = check_point(receipt, case)
+    maxima = {}
+    for field, key, excess, allowance in reference_residuals(case, receipt, reference):
+        if excess > allowance:
             raise ValueError(f"{case.theory}: reference outside allowance at {key}")
         maxima[field] = max(maxima.get(field, (0, "")), (excess, key))
     measures = finding["measures"]

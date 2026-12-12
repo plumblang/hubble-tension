@@ -104,7 +104,21 @@ The three numbers are CAMB's `lSampleBoost`, `AccuracyBoost` and `lAccuracyBoost
 
 The largest lensing residual after print rounding was $2.954 \times 10^{-11}$ or less, at $L=8$ in the control. The script checks every lensing value and the released χ² against its receipt at all four settings. This finite scan cannot bound the exact Boltzmann solution or other cosmologies.
 
-All scores stay below their respective cuts. Plik-lite moves outside the fixed-settings intervals for both points. At the highest boosts the control reaches 587.7357, below the receipt's 588.181 lower bound. Keep the primary spectrum error allowances tied to the specified settings. The scan does not establish a converged score difference.
+**All scores stay below their respective cuts.** Three Plik-lite scores leave their fixed-resolution intervals. At (2, 1.5, 1.8) the signed score rises to 588.4534 and the control falls to 587.8061. At (2, 2, 2) the control falls further to 587.7357. All ACT and lensing scores stay inside their intervals.
+
+How many individual spectrum values leave their allowances at least once? The [resolution scan](../scripts/spectral_point.py) compares each value with its own archived centre. It subtracts the print-rounding allowance before testing the declared numerical error. Each field and multipole pair counts once, even if it leaves the interval at several settings.
+
+| Spectrum | Signed radiation | Matched ΛCDM |
+|---|---:|---:|
+| ACT TT | 2,632 / 5,750 | 2,633 / 5,750 |
+| ACT TE | 2,568 / 5,750 | 2,566 / 5,750 |
+| ACT EE | 2,510 / 5,750 | 2,530 / 5,750 |
+| Plik-lite TT | 2,479 / 2,479 | 2,479 / 2,479 |
+| Plik-lite TE | 1,967 / 1,967 | 1,967 / 1,967 |
+| Plik-lite EE | 1,967 / 1,967 | 1,967 / 1,967 |
+| PR4 lensing PP | 0 / 2,493 | 0 / 2,493 |
+
+For TT, TE and EE, divide CAMB's values in µK² by $(2{,}725{,}500)^2$ to compare in the receipt's dimensionless convention. PP is already dimensionless. The full Plik-lite range exceeds the per-cell allowances somewhere in this scan, even though its largest score stays well below 672.755. A score that clears the cut therefore does not validate the numerical error assigned to each input. Keep those allowances tied to the specified solver settings. These four evaluations cannot establish convergence or a uniform bound between settings.
 
 ## Drag-ruler checks in Plumb
 
