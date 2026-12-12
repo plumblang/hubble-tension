@@ -14,6 +14,8 @@ A subdominant scalar field sets the time at which a metastable vacuum decays. Th
 
 Reconstructing the seven Cooke absorbers in log abundance gives χ² = 14.69. Adding J1332+0052 still exceeds 9 at every nonsingular correlation of the two log estimates with fixed marginal errors. Allowing the three deuterium-burning rates to vary in the published seven-system likelihood gives χ² = 3.125. [Absorber and rate checks](../../research/bbn_rates/README.md#which-absorbers-drive-the-fixed-rate-conflicts)
 
+The [September 2024 PRIMAT table](../../research/bbn_rates/README.md#cold-nede-with-unknown-dh-error-correlation) gives a different result at the same baryon density. Even the largest allowed residual variance leaves χ² at least 10.5647 on the standard row and 10.4903 for the literal ΔN = 0.002 offset, against 9. These two conventions test sensitivity to the radiation input. Both calculations assume the tabulated network applies to this expansion history. Neither resolves that transfer or changes the primary audit.
+
 ## Reference calculations
 
 The reference run uses TriggerCLASS to match trigger fluctuations across the transition and compute the total-matter power spectrum. The last column evaluates the candidate's background equations independently with SciPy. The acoustic angles use different epochs, the standard fitted epoch in the candidate and the visibility maximum in TriggerCLASS. [Reproduction script](reference.py) · [TriggerCLASS source](https://github.com/NEDE-Cosmo/TriggerCLASS/tree/c1fd794f24122522704f41654276a6f7a36e9011)
