@@ -88,3 +88,22 @@ Plumb certifies that each piece reproduces the released corners, that the shared
 For every central shift and width change within these allowances, the four PRIMAT points still exceed the χ² budget of 9. The shift enters the residual and the width change enters the denominator beside Cooke's variance. Conservative lower bounds are about 9.16, 16.69, 11.72 and 13.44 in table order. The module also includes a passing comparison at the (0.0224, 0) node, a conflict with a deliberately small 10⁻¹⁰ allowance at ωb = 0.0227, where the spline lies about 9.34 × 10⁻¹⁰ below the linear value, and refusals outside the cells and for a BBN-active electron mass.
 
 The bound concerns interpolation of the published table. How closely the PRIMAT network and its Monte Carlo width follow the spline between nodes remains an open premise. Nodal Monte Carlo sampling error is also unbounded.
+
+## Can a D/H–helium covariance change the conclusion?
+
+**With the D/H marginal and the cut held fixed, adding a helium residual cannot bring a score above 9 back below 9.** Let $x$ and $y$ denote the D/H and helium residuals, $a$ and $b$ their variances, and $r$ their covariance. For a positive-definite residual covariance, $a>0$ and $ab-r^2>0$. Completing the square gives
+
+$$
+Q_{\rm joint}
+=\frac{b x^2-2rxy+a y^2}{ab-r^2}
+=\frac{x^2}{a}+\frac{(a y-r x)^2}{a(ab-r^2)}
+\geq \frac{x^2}{a}.
+$$
+
+The [Plumb check](joint_floor.plumb) proves the numerator identity and nonnegativity of the square. A correlated example attains equality. A singular covariance is refused.
+
+For the marginal $a$, use the PRIMAT nuclear and lifetime variance plus the independent Cooke measurement variance. Allow the central value and the width to vary separately throughout the [spline error bounds](#primat-spline-reference). In the standard radiation row the marginal score exceeds **9.00394 everywhere from $\omega_b=0.0226$ to $0.0230$**, including the shared knot. The lower endpoint with both adverse shifts gives 9.0039423, so a uniform bound of 9.004 would already fail. At the signed-radiation point the bound is **13.44426**.
+
+This comparison concerns the same quadratic budget. A new joint test would need its own calibrated cut. A different D/H marginal, a change in the nuclear network or a failure of the spline premise can change the result. The Cold NEDE calculation above varies the correlation *within* the D/H residual and therefore changes $a$. The identity here varies the cross-covariance *between* residuals while holding $a$ fixed.
+
+Run `plumb check --offline --locked research/bbn_rates/joint_floor.plumb` from the study root.

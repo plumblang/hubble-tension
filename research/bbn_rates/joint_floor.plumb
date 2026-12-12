@@ -1,0 +1,120 @@
+-- Pitrou September 2024 PRIMAT and Cooke et al. (2018), Eq. (10).
+-- The input cells and interpolation error certificates live in primat.plumb
+-- and primat_interpolation.plumb. D/H is an unscaled number ratio.
+import research.bbn_rates.primat (
+    lerp,
+    standard_dh,
+    standard_sigma,
+    deficit_dh,
+    deficit_sigma,
+    regime.primat_bbn_history,
+    stat.primat_rate_mc
+)
+import research.bbn_rates.primat_interpolation (
+    shifted_chi2,
+    standard_dh_allowance,
+    standard_sigma_allowance,
+    deficit_dh_allowance,
+    deficit_sigma_allowance,
+    numeric.primat_spline_coefficients,
+    regime.primat_spline_reference,
+    math.primat_standard_curvature,
+    math.primat_deficit_curvature,
+    math.linear_interpolation_remainder
+)
+import research.bbn_rates.extra_radiation (omega_signed_radiation, neff_act)
+import std.cosmology.bbn.primordial (calibration.primordial_deuterium_fit)
+
+-- D/H residual x, second residual y, marginal variances a,b and covariance r.
+def numerator(x, y, a, b, r) = b * x^2 - 2 * r * x * y + a * y^2
+
+def det(a, b, r) = a * b - r^2
+
+def joint(x, y, a, b, r) when a > 0 and det(a, b, r) > 0 = numerator(x, y, a, b, r) / det(a, b, r)
+
+-- This is the numerator of joint - x^2/a after multiplying by a*det.
+claim joint_gap: forall a in (-inf, inf),
+    forall b in (-inf, inf),
+        forall r in (-inf, inf),
+            forall x in (-inf, inf),
+                forall y in (-inf, inf),
+                    a * numerator(x, y, a, b, r) - x^2 * det(a, b, r) == (a * y - r * x)^2
+  expect conditional_result
+  by exact_symbolic
+
+claim nonnegative_gap: forall t in (-inf, inf), t^2 >= 0
+  expect conditional_result
+  by sos_certificate
+
+-- The extra observation can add zero. Singular covariance is outside this calculation.
+claim strict_improvement: joint(4, 2, 1, 1, 1 / 2) > 16
+  expect conflict exact_witness
+  by exact_rational
+
+claim singular_joint: joint(4, 4, 1, 1, 1) >= 16
+  expect blocked domain_violation
+  by exact_rational
+
+claim standard_low_marginal: forall baryons in [0.0226, 0.0228],
+    forall shift in [-standard_dh_allowance, standard_dh_allowance],
+        forall widen in [-standard_sigma_allowance, standard_sigma_allowance],
+            shifted_chi2(standard_dh(baryons), standard_sigma(baryons), shift, widen) > 9.00394
+  assuming calibration.primordial_deuterium_fit,
+      regime.primat_bbn_history,
+      stat.primat_rate_mc,
+      regime.primat_spline_reference,
+      numeric.primat_spline_coefficients,
+      math.primat_standard_curvature,
+      math.linear_interpolation_remainder
+  expect conditional_result
+  by interval_enclosure
+
+-- Extend the second linear piece continuously to the shared knot.
+-- Evaluating the branch guard on a closed box straddling equality is inconclusive.
+def upper_dh(b) = lerp(b, 0.0228, 0.023, standard_dh(0.0228), standard_dh(0.023))
+
+def upper_sigma(b) = lerp(b, 0.0228, 0.023, standard_sigma(0.0228), standard_sigma(0.023))
+
+claim standard_high_marginal: forall baryons in [0.0228, 0.023],
+    forall shift in [-standard_dh_allowance, standard_dh_allowance],
+        forall widen in [-standard_sigma_allowance, standard_sigma_allowance],
+            shifted_chi2(upper_dh(baryons), upper_sigma(baryons), shift, widen) > 14
+  assuming calibration.primordial_deuterium_fit,
+      regime.primat_bbn_history,
+      stat.primat_rate_mc,
+      regime.primat_spline_reference,
+      numeric.primat_spline_coefficients,
+      math.primat_standard_curvature,
+      math.linear_interpolation_remainder
+  expect conditional_result
+  by interval_enclosure
+
+claim signed_dh_marginal: forall shift in [-deficit_dh_allowance, deficit_dh_allowance],
+    forall widen in [-deficit_sigma_allowance, deficit_sigma_allowance],
+        shifted_chi2(
+            deficit_dh(omega_signed_radiation, neff_act - 3.044),
+            deficit_sigma(omega_signed_radiation, neff_act - 3.044),
+            shift,
+            widen
+        )
+            > 13.44426
+  assuming calibration.primordial_deuterium_fit,
+      regime.primat_bbn_history,
+      stat.primat_rate_mc,
+      regime.primat_spline_reference,
+      numeric.primat_spline_coefficients,
+      math.primat_deficit_curvature,
+      math.linear_interpolation_remainder
+  expect conditional_result
+  by interval_enclosure
+
+-- A larger floor already fails inside the allowed rectangle at the lower end.
+claim tighter_standard_floor: shifted_chi2(
+    standard_dh(0.0226),
+    standard_sigma(0.0226),
+    standard_dh_allowance,
+    standard_sigma_allowance
+)
+    >= 9.004
+  expect conflict exact_witness
+  by exact_rational

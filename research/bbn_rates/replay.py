@@ -23,7 +23,7 @@ def main():
         parser.error(f"Plumb executable not found: {args.plumb}")
     binary = str(Path(binary).resolve())
     with tempfile.TemporaryDirectory() as workspace:
-        certificates = ("primat_interpolation", "cold_nede")
+        certificates = ("primat_interpolation", "cold_nede", "joint_floor")
         archived = ("early_dark_energy", "varying_electron_mass", "extra_radiation", "absorber_samples")
         for idea in certificates + archived:
             source = (HERE / f"{idea}.plumb").relative_to(ROOT)
