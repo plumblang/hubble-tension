@@ -55,7 +55,18 @@ The magnitude convention is m_B = M_B + 25 + 5 log₁₀(D_L/Mpc). The 5 mag coe
 
 ## Reproduce the audits
 
-Run from the repository root with the pinned Plumb build on PATH.
+The candidates use `param`, `override` and named experiments. Use the exact source revision above for the archived study. The published Plumb 0.3.0 binary predates this syntax.
+
+With Rust and Cargo installed, run the following from the study root on macOS or Linux. This builds the revision recorded by the campaign in a temporary directory and puts it first on the current shell’s search path. Your existing installation stays in place.
+
+```sh
+rev=$(awk '/^  PLUMB_REV:/ {print $2}' .github/workflows/campaign.yml)
+prefix=$(mktemp -d)
+cargo install --locked --git https://github.com/plumblang/plumb --rev "$rev" --root "$prefix" plumb
+export PATH="$prefix/bin:$PATH"
+```
+
+With the pinned compiler on your path, verify the workspace and run the 264 audits without rewriting their receipts.
 
 ```sh
 plumb doc std.cosmology.expansion

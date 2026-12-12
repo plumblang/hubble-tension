@@ -22,6 +22,8 @@ jobs:
           git init -q ../plumb
           git -C ../plumb fetch -q --depth 1 https://github.com/plumblang/plumb "$PLUMB_REV"
           git -C ../plumb checkout -q FETCH_HEAD
+          digest=$(sha256sum ../plumb/std/lock.json | cut -d' ' -f1)
+          grep -Fq "standard-library lock SHA-256 **$digest**" README.md
 
       - name: Cache pinned Plumb build
         id: cache
