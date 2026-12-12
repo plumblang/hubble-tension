@@ -1,0 +1,72 @@
+-- H0 World Cup II, arXiv:2607.13283v1, Zenodo 21277319.
+-- SignSwitch/CMB_BAO_SNe/SignSwitch/baseline_BS_switch.bestfit
+-- SHA-256 1c1c624be1d4a0dc4221f833ee324368b175cd33735aed9cdbbf8d5d3facae6f
+-- Quantities below compare the same matter and radiation histories with
+-- opposite vacuum signs. No survey estimator or drag-ruler change enters.
+import analyses.sign_switching_vacuum.candidate (ontology.cand.mirror_vacuum)
+
+assumption regime.switch_density: regime
+    "At fixed redshift the non-vacuum terms are identical on both branches. In H100 squared units they include the stated matter term, with all other terms nonnegative. The positive-branch radial distance c/H is nonincreasing."
+
+assumption math.switch_tail_weight: mathematical
+    "For a positive nonincreasing radial distance, the fraction of its integral from the switch to z is at most (z - zt) / z, since the tail mean cannot exceed the full mean."
+
+def hubble_fraction = 0.6882524
+
+def matter = 0.02238001 + 0.1190285
+
+def transition = 3.447022
+
+def z_limit = 3.75
+
+-- Write H^2/H100^2 = X +/- V. Vacuum fraction u = V / X obeys
+-- V <= h^2 - matter and X >= matter * (1 + zt)^3 for z >= zt.
+def upper_ratio(h, m, t) when m > 0 and h^2 >= m and t >= 0 = (h^2 - m) / (m * (1 + t)^3)
+
+def u_max = upper_ratio(hubble_fraction, matter, transition)
+
+def radial_excess(u) when 0 <= u and u < 1 = sqrt((1 + u) / (1 - u)) - 1
+
+def max_tail(t) when 0 < t and t < z_limit = (z_limit - t) / z_limit
+
+claim switch_domain: 0 < u_max < 1 and 0 < transition < z_limit
+  expect conditional_result
+  by exact_rational
+
+claim switch_radial: forall u in [0, u_max], 0 <= radial_excess(u) < 0.027086
+  assuming ontology.cand.mirror_vacuum, regime.switch_density
+  expect conditional_result
+  by interval_enclosure
+
+claim switch_transverse: forall w in [0, max_tail(transition)],
+    forall excess in [0, 0.027086], 0 <= w * excess < 0.002189
+  assuming ontology.cand.mirror_vacuum, regime.switch_density, math.switch_tail_weight
+  expect conditional_result
+  by interval_enclosure
+
+-- SignSwitch/CMB_BAO_SNe_Mb/SignSwitch/baseline_BSM_switch.bestfit
+-- SHA-256 62abff7c69841cef8b7f6045b5189cd70bb099bddca284168c0ff45293b2c294
+def prior_transition = 2.782456
+
+def prior_u = upper_ratio(0.6949459, 0.02240196 + 0.1190168, prior_transition)
+
+claim prior_radial: forall u in [0, prior_u], 0 <= radial_excess(u) < 0.04567
+  assuming ontology.cand.mirror_vacuum, regime.switch_density
+  expect conditional_result
+  by interval_enclosure
+
+claim prior_transverse: forall w in [0, max_tail(prior_transition)],
+    forall excess in [0, 0.04567], 0 <= w * excess < 0.011784
+  assuming ontology.cand.mirror_vacuum, regime.switch_density, math.switch_tail_weight
+  expect conditional_result
+  by interval_enclosure
+
+-- The relaxed upper envelope need not fit a 2% cap. This tests that envelope,
+-- not the existence of a cosmology saturating it.
+claim tight_radial_envelope: 1 + u_max <= 1.02^2 * (1 - u_max)
+  expect conflict exact_witness
+  by exact_rational
+
+claim nonexpanding_branch: radial_excess(1) > 0
+  expect blocked domain_violation
+  by interval_enclosure

@@ -48,6 +48,26 @@ To reproduce the reference checks, extract the chosen best-fit member from the a
 python reference.py /path/to/class /path/to/baseline_BS_switch.bestfit --camb --std-data /path/to/plumb/std/data
 ```
 
+## How much can the geometry change inside the Lyα window?
+
+The [DESI DR2 Lyα analysis, §II](https://arxiv.org/html/2503.14739v1) uses observed wavelengths from 3,600 to 5,772 Å. The [two archived fits](https://zenodo.org/records/21277319) both put the transition above the effective redshift 2.33 but inside this range. The [continuous bounds](../../research/surrogate_errors/switch_window.plumb) compare each fit with a continuation of its own positive-vacuum branch, at fixed non-vacuum densities, through $z=3.75$.
+
+| Fit | Transition $z_t$ | Maximum fractional increase in $D_H$ | Maximum fractional increase in $D_M$ |
+|---|---:|---:|---:|
+| CMB, BAO and SN | 3.447022 | < 2.7086% | < 0.2189% |
+| Same data with the magnitude prior | 2.782456 | < 4.5670% | < 1.1784% |
+
+Write $H_\pm^2/H_{100}^2=X(z)\pm V$ with $V>0$. Put $m=\omega_b+\omega_c$. Flatness and nonnegative radiation and neutrino terms imply $V\le h^2-m$ and $X(z)\ge m(1+z_t)^3$ for $z\ge z_t$. With $u=V/X$, the fractional increase in $D_H=c/H$ on the negative branch is
+
+$$
+\frac{D_H^-}{D_H^+}-1 = \sqrt{\frac{1+u}{1-u}}-1,
+\qquad 0\le u\le\frac{h^2-m}{m(1+z_t)^3}.
+$$
+
+Below the switch the histories coincide. The transverse change integrates only the tail above $z_t$. Since $D_H^+$ is positive and nonincreasing, its mean on that tail is at most its mean from zero to $z$. The tail therefore contributes at most $(z-z_t)/z$ of the full positive-branch distance. Multiplying the radial bound by this fraction at $z=3.75$ gives the last column. Plumb verifies the bounds over these closed intervals with the density and tail-weight premises visible.
+
+These are distance bounds. They omit changes to the sound horizon. Continuum fitting mixes separations and redshifts through the [survey distortion matrix, Eqs. (3)–(5)](https://arxiv.org/html/2503.14739v1#S3.SS1). Bounding the recovered BAO parameters still requires running the estimator on a model with the switch. The effective-redshift diagnostic stays outside the primary decision.
+
 ## Final scope receipts
 
 | Scope run | Verdict |
