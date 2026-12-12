@@ -1,6 +1,6 @@
 # Plumb Receipt: `analyses/extra_radiation/signed_lensing.plumb`
 
-- Attempt: `attempt-0b97adebbbd09ae5e97fd29aa4879050f5c08b54347fec0d7740fc2593d6fe14`
+- Attempt: `attempt-9f9352259716cdcf13c8eaa6498d22368a3c7bd05fdf3b5026122207f1592ed7`
 - Target: `analyses/extra_radiation/signed_lensing.plumb`
 - IR SHA-256: `27e4520dd9efcfc1b7e44560776e02d1cf9cc31d4361b2ba07060897d0e1f49c`
 - Inputs SHA-256: `306febafaed64ccb6cd35361b0b4b380d663c0f629d1e04157ee5339ec960507`

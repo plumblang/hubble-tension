@@ -1,6 +1,6 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-be43475c88f61d1c6d0e8d2e0e98be93f7d01b7e0ef00a508c985fe1d6d52ea0`
+- Attempt: `attempt-8101d5dbe69462c2324947c0955f39c6ae8bb45a8981054fbdfc025c35ca4373`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 - IR SHA-256: `10a248a82e2ac4b2b8c6e6f67890795b91cdab23968340bf7394dc91fea5822d`
 - Inputs SHA-256: `6b81bce953f7f0f9c590bba40e497cf225cb7cceeb74a6e0d75f8e0c5bcf444a`

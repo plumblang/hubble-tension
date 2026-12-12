@@ -1,6 +1,6 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-16382d61abfb2552d27a5695a417b12ea904397fa96866932f658e4bce2e4fab`
+- Attempt: `attempt-19f7ba2d55976cdf84aae01680e719a8240221c941b5fa0c00f3ceecdc50b563`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
 - IR SHA-256: `1984ffa7e8ede5df9840f9c61966c87ad9a8cffa7fd4738592468fcff7a2ed0c`
 - Inputs SHA-256: `b680d4dbd63c1efcd431b4a154cb1be9972e946d411d61ff49a6735802fc97cc`

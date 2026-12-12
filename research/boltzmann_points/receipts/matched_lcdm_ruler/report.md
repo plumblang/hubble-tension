@@ -1,6 +1,6 @@
 # Plumb Receipt: `baseline/matched_lcdm_ruler.plumb`
 
-- Attempt: `attempt-a89e3d7a919c6760e332db8d6142818281daf573a8cc1d974098b12d97b3f47c`
+- Attempt: `attempt-16585d85abf4bfdb6a4e252e300ca9654a0809ef93a17c3a03805e91ae023823`
 - Target: `baseline/matched_lcdm_ruler.plumb`
 - IR SHA-256: `f33d8710e72b70ad1f2c805a84d03308c063334be20159d274d0a6196fed5189`
 - Inputs SHA-256: `6fbef6a908bc479453927a907d3c52b431afa22819754662d6a03f1ca013342b`

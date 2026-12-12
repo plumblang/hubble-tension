@@ -1,6 +1,6 @@
 # Plumb Receipt: `analyses/early_dark_energy/scalar_point.plumb`
 
-- Attempt: `attempt-0d3164934297e2209d0d746223ebf9337c940fb5863dceccc8c8e3c1c76aae8f`
+- Attempt: `attempt-4861128f532b12000f20cd21a35bb8315dc6a0a607fa8d35b5630edcf8bde50e`
 - Target: `analyses/early_dark_energy/scalar_point.plumb`
 - IR SHA-256: `e72f8e8225551c5924bdfd486813488307760f7a31b0aea6fd69ece3187204fb`
 - Inputs SHA-256: `0d4ae224931fd3610728d5a6fe8bf0c241a5ea60f38e7d5938083ee89cc638ad`

@@ -1,6 +1,6 @@
 # Plumb Receipt: `research/bbn_rates/absorber_samples.plumb`
 
-- Attempt: `attempt-14e323083fd9db286999a71c8cdaa276971970d161fbc15626c49e4c1f37bc84`
+- Attempt: `attempt-648a90e213c19de93b2a6640c237b1d03614a7e1fa0ab382a7159b7101f4d293`
 - Target: `research/bbn_rates/absorber_samples.plumb`
 - IR SHA-256: `82aadd85bc72196f4ad2c3aa117c26c50e0b47ac8f4920c080d79c548077685a`
 - Inputs SHA-256: `a1846934c23a4b7f7db8dd5a76c82a2f709a5897eefefe89356e53f2d14c2b1a`
