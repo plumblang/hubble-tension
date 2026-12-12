@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-2c295e8344e8cbf1cb7e5fd93a66a5e9a846465f0cb4e4810f11bd26fae737d2`
+- Attempt: `attempt-e6e39918a8cbc567ad138af09e0e0c7efbea6faf652edced538f6a65db197c98`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
 - IR SHA-256: `4f65e26a9d04f8e741f6e4f3519611e7ff3959787109d1035462ae6919552c57`
-- Inputs SHA-256: `83a15ff1b9a078de6e0ba5f0a83b1db8d1f7acfd63ebe70f472480327403ce63`
+- Inputs SHA-256: `a22a6519409817f93cbd2ced2afd8a8ebb46b882f2f9623cb8fa6f0d2f63cd52`
 - Body SHA-256: `532ab71d7de683dec1ba5831df2874002920d251396f2cca7959269a571b2915`
 
 ## Experiment `dovekie_at_claim`

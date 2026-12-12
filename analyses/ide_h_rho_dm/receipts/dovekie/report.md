@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/ide_h_rho_dm/candidate.plumb`
 
-- Attempt: `attempt-c3a827d9ed0bfc056a94e27704d93ce025fa53085297c18b03cd3470795ebb37`
+- Attempt: `attempt-9033498ee8b9b55f2fdf489e9dd92765c29b3b6cd66977108059f24a3eeaeb00`
 - Target: `analyses/ide_h_rho_dm/candidate.plumb`
 - IR SHA-256: `beda27ff49ce96eb9c0be5c206d43df8ac163db6bf71ece5930e7ca15d37b11d`
-- Inputs SHA-256: `d53197c0a4276254369da33ad42896f1ac91545d55ccff355d8cb8aaf9dd4037`
+- Inputs SHA-256: `b6a6c176401f650c98b3be903be2c44174afd157e36f4bc2c3913849f7223ebd`
 - Body SHA-256: `ade462e4e357c6f032ab60af65751f007a3b8d38d8e42545773733d07bb8bc67`
 
 ## Experiment `dovekie`

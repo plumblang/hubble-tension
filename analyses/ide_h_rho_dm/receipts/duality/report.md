@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/ide_h_rho_dm/candidate.plumb`
 
-- Attempt: `attempt-63a7881c5e17a38e1eda016e854aac07890c8ce202d5e6f3a4ec327a2ee0eee2`
+- Attempt: `attempt-2ef474d151a7450be587d3ff5621e0736958b6a14596776d35603b53e4ab4f95`
 - Target: `analyses/ide_h_rho_dm/candidate.plumb`
 - IR SHA-256: `09f12061c732c8a0cb1a90f1cc679d2b00b49d40c15021ff9f3fd0324ff4149a`
-- Inputs SHA-256: `0f196a9b741f22d3e3df3cf011eae6df1ff060fe3c773d8608495712dcc3fecc`
+- Inputs SHA-256: `0b40be6d72871ec45646ce08874146723e8d3a742bc6e50008fabe2d2f2c5d2f`
 - Body SHA-256: `6ea761942d2431571ee1401483061f600493bf3cde0346e1b9c98d57f804bb0a`
 
 ## Experiment `duality`

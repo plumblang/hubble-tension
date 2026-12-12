@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-c6f519acfd35116ffd9c9eceb507ee114d3c8ab7914c86f949642f31051734f9`
+- Attempt: `attempt-844b27b1020d730085aeed0b646da0d5e6d1289d8b900d734c795ee5a71dbaf5`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 - IR SHA-256: `8556595ad54de7841d7f5488c019cf5b2178751cc7b59b9d55c17b17c4600453`
-- Inputs SHA-256: `bc3c1d3224d468b7334c1229775430711481574e21ff035c93dfba61a2755231`
+- Inputs SHA-256: `f0588b3d0bdb97cfe27488e4cc5d1f7a720cccf2ae4123756d97b0de595413d0`
 - Body SHA-256: `628f4e91df74a80b5b0c932637172ac33f1c661dfa3ad688eb335c20a9dc8dc7`
 
 ## Experiment `fluid_uncalibrated`

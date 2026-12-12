@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-6ef973e5becf165848fb158d22561e9ac995dde7d266a9ce1f9d6bca2ecdc6bb`
+- Attempt: `attempt-060b61e095aada8100c45cb2b491c0b71246661d40947005185433c019110ba6`
 - Target: `analyses/early_dark_energy/candidate.plumb`
 - IR SHA-256: `8abe30547f560d50ed1a99f4f95290eaa9ddcae32b7211600efbad74be280bd5`
-- Inputs SHA-256: `836f9533af94f21b97a1680e7970368acd57bfea0de05887f33891a4969309ff`
+- Inputs SHA-256: `2f220c6eff796af28184b284606d607b99b52fbb6e4f3e5cbaaad90da477793f`
 - Body SHA-256: `8f0a2c76d1567aedb099f5defa0c716b1b37bb0724e1fbe3d10afe86e439f673`
 
 ## Experiment `duality_at_claim`

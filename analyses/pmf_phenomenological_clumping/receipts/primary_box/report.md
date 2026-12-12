@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-2286ff01bfbce1c90a8af6223143a7ee455b8950703bda888335443058d395f0`
+- Attempt: `attempt-b42060f73c471997ef61593544204253f3f7f28384904a456df2650463e7b3cd`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 - IR SHA-256: `699e8d05533685369e8fff2f0b8b5189f6e5e5aff162fcde1e6517294185ba75`
-- Inputs SHA-256: `f9c10f9be7b92795ad5274bcb8ec8d8614f11eb323823d15baa888cd2d33cddf`
+- Inputs SHA-256: `aad00c5a63af81bc3e046603d40dc84e0949abaee42d59ceb60e0cbfb074b211`
 - Body SHA-256: `878853ba839d3adf9dcd21c2f9410ee6ec19c1eba82e6d0818adcae2e40481d0`
 
 ## Experiment `primary_box`

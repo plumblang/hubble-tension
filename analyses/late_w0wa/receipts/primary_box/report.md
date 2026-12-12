@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-59d011a5bafa70d81d1ad3bbd7753b6d00a9934ec815d4c4de15ee502b7c027b`
+- Attempt: `attempt-467afb6fe0a2fd663b984fd623295539c73d48da59f04977aa2cad16389defa1`
 - Target: `analyses/late_w0wa/candidate.plumb`
 - IR SHA-256: `eccd02ed3f4291497b3b859ebe7a2a5aeb984d00aef341c6d421ac3ece19d4ee`
-- Inputs SHA-256: `7efdfff5bd3c5a579b2eb29659baaf5de8cb1f0a1a65d27df722f2f8cac27367`
+- Inputs SHA-256: `2adaf8889b2369b14b8a77bc912adf80018d9cdb33dbe61feb746982908cdc04`
 - Body SHA-256: `54017472e35e02a1821bce777ccb3241f536e6ada0f5c8a037bf491c540e704a`
 
 ## Experiment `primary_box`

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-60f23289e9576dcf039ef2044709f5d6b820e11a097410329cc1c13b313bb58c`
+- Attempt: `attempt-2144224ecf739d82140ba6ebac64655de524e274482a2bb43294f9a394341e51`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
 - IR SHA-256: `6407ec9888538bb2653a92ff33ba65193cbd32dc5122c9ed5eb6d5dfbd7ad794`
-- Inputs SHA-256: `b57fa955ba1390469b418c16cc783dcc2a0c05d585463e6a5f955f08645a169e`
+- Inputs SHA-256: `358bded8585e8c81bb3a39c136f6761a707b972ab0857ea75f50115427fd5096`
 - Body SHA-256: `7e6155a12757af05fdf99a32162c159adb076c4dd76c020c73d7cc8a0d9b3651`
 
 ## Experiment `primary_box`

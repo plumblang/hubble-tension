@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-f3a5190fad8a056fcfa4481819fdd99f1fd141aa30a5bba1cdfcc77cddd627f2`
+- Attempt: `attempt-b7d7da04f202d779e88fb8b5859305664bb659d6c56987370f7c0008c1b9c3f1`
 - Target: `analyses/timescape/candidate.plumb`
 - IR SHA-256: `954bff79f691ea9ae7a0fcb827004270ac09b2395d5a450582addec09e1d50bc`
-- Inputs SHA-256: `9576e8c34b63e8fc7af5de439081ec5563a7e5238435f6849ff5f37d52e9c6a5`
+- Inputs SHA-256: `02acd730d44b3de0c3ccbd788ecc37975cf6d46cb06fbee836367ac144154402`
 - Body SHA-256: `fd5d96876015c5dd6faa330aa5cb89c30b2c502ac615ce1c7afff89a27b03df6`
 
 ## Experiment `duality`

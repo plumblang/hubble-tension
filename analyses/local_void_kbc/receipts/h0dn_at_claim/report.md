@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-af47c7d4e5c37a81b716dc87a557b9341ff2bc99c09db04a9ff9277b9c3d62b0`
+- Attempt: `attempt-8d13a12c688e83a6d50659c2448aa45977f66d8f487bfc977bcc1af0558f7c82`
 - Target: `analyses/local_void_kbc/candidate.plumb`
 - IR SHA-256: `589016110b17e71a6fd2e5b61a7a56f618623da3e2a1799a8804946276ef4312`
-- Inputs SHA-256: `6053a83f960d74f1fa199d5e6a27009e7ca6e27448eaffbaff829ecd88918d8e`
+- Inputs SHA-256: `ce056ef56ebee6142d3da03bb8dd3ff2e80f9cf9564d64d6af3ead8a679800e9`
 - Body SHA-256: `628a914b64a7396904fc31b26a79674993e691e14cd8f2cd1e7b4c501b73efb0`
 
 ## Experiment `h0dn_at_claim`

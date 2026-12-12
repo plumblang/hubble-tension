@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-45a7ff3ea858e79f5b7b16ec0627d04bee3f81e64db92f9fb1efd97f8a956322`
+- Attempt: `attempt-06b18de04f9d52a47e2dc19979657eef7dd2495bc12a9baa748757abd778ee12`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
 - IR SHA-256: `82841ed8a422b74073903f30e3dbf8b91afdf723c35c0f3f5786b2efffc6b6e5`
-- Inputs SHA-256: `5caf9afd5b7319053a4abf2966f6d416deff4597da366c3f7b5a96b57b1fba4b`
+- Inputs SHA-256: `4f40a307ab96e540a218a3a444bdd8662cbc5e7ac639ed1afe617c8aebce2b01`
 - Body SHA-256: `e5cbc6b252fa2c8e7dd220434c68fdce0e883bfed53db996cae313b648b25daa`
 
 ## Experiment `primary_box`

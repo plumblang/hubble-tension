@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/early_dark_energy/scalar_point.plumb`
 
-- Attempt: `attempt-4861128f532b12000f20cd21a35bb8315dc6a0a607fa8d35b5630edcf8bde50e`
+- Attempt: `attempt-216c6191bb59b035d2b570e992253784cbd32a8488118e30bdd2c79f3d569e7f`
 - Target: `analyses/early_dark_energy/scalar_point.plumb`
 - IR SHA-256: `e72f8e8225551c5924bdfd486813488307760f7a31b0aea6fd69ece3187204fb`
-- Inputs SHA-256: `0d4ae224931fd3610728d5a6fe8bf0c241a5ea60f38e7d5938083ee89cc638ad`
+- Inputs SHA-256: `3c52f9b64076b2b7870c6daba38468a3fceb3a49c293a5e0e1dbfd5cbb8d87ef`
 - Body SHA-256: `70af1a07db11471fa60c64d4b621fa62621168bf123a9ac2ce14c9a4bd27b91b`
 
 ## External backend point

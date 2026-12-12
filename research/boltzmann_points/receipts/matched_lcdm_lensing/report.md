@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/matched_lcdm_lensing.plumb`
 
-- Attempt: `attempt-b31b0e15c6aa650509c12ca00ed1df9f7cddad763adcbe175f0717e56be3a7d3`
+- Attempt: `attempt-1fc4d9ec4b7ea11a3ff7c31173683030a02726575420f28cbbbe8c3561f60c37`
 - Target: `baseline/matched_lcdm_lensing.plumb`
 - IR SHA-256: `ef835fae62ff5b601a6b3db98c2d6aa0b4560f503eef7c2ad34d68b9b9fe2cf2`
-- Inputs SHA-256: `4bb878d8450c05f60a10ee04d65e96dd2dc2272e233e238c4a175a2acb75bb90`
+- Inputs SHA-256: `7ee4ba40f7bc6d9cea9fbb8da9467f3058d029b4d58c5f9dbcdff6234208e5c6`
 - Body SHA-256: `9cb04d6199153a5ae6e7628a8e7e43acd6758c853a16ff92539abe9d288fa3e4`
 
 ## External backend point

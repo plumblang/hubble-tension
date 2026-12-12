@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-bfede21c14e00c0b2acd8a42bc739af3e2fae303c15012b5e815dad2794a95ab`
+- Attempt: `attempt-4ddafb13ed8c0136cc6fcf7e4bc425d2c115548772789e14548d8508c222aa85`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
 - IR SHA-256: `15c8e31c871733a918ecd06aa129e3490c74a4fac4e4c0b360659dc615c050b9`
-- Inputs SHA-256: `4ece9cbb82c657418c9d8d4a0eda867410029a571fc8092157f7f5500e731a89`
+- Inputs SHA-256: `4fa351f307eb26f6560a67a474a8c2aa3974ebb03a1349084251e5b44aa8a7d9`
 - Body SHA-256: `c6206bf3eb519a4c9119f074d1fadf9b5214365b3a98a97b2fbce4662f27597d`
 
 ## Experiment `duality_at_claim`

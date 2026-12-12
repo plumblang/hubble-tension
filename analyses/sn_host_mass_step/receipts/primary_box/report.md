@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-4f6cbbaeaf4c96d2a224fc5e9f81dceb54ec149fd62486f9820fb7ec77946714`
+- Attempt: `attempt-2138d4ab7d807745e471aaac33b674f8ad8b0d8d6255965b31b9a754aa31f5ef`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
 - IR SHA-256: `324c8203f451885f62a6435a703e4e3060a62cbca4da59c5de601f0f945aab81`
-- Inputs SHA-256: `3cee7ab9c43741dae6eb0bc9e81da82742f8ad9840d040ee2726c5834611d403`
+- Inputs SHA-256: `99e568ff516dce2150744ce3927cc58ab6c1070b4ab255c37c85621db89e3676`
 - Body SHA-256: `7a508f58d984ffea10bc3c946c534478c9ce0a118fc50e36b1178fe5f098b3d7`
 
 ## Experiment `primary_box`

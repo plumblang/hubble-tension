@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-13c9ad904def359f2f3fcb728883343d11d2bdb59fac552a7dc4b8f9af5b6391`
+- Attempt: `attempt-05d28bb15e6b53e242a5a43f90dd44ecd599fc7bfc13fd1755e91c4934a4243f`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
 - IR SHA-256: `14039723da5a6afc5bb61190ce9bdcc57fc8e3a0e6914000118a9abae7433c49`
-- Inputs SHA-256: `3060098b8a8f5a06c303350ac9c8fd9c0fb5e188938cd2cd4f970cc95686cb09`
+- Inputs SHA-256: `5ba63e842b086f0a667fc49c662cd3a39db9cafe1a798e78d9602b75324ae071`
 - Body SHA-256: `02e4f2af92ceca061bc0e546d887c4ec223501c11ab49e4ef54531c633ba3674`
 
 ## Experiment `duality`

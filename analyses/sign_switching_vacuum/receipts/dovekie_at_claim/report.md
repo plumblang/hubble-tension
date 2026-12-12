@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-2cd21656c99816ca9beabaa7fcf1428fc37ec77eba4ccbf66142ce0e14ce5ff9`
+- Attempt: `attempt-e0616af81c7c76100945e03614a345ff4e5451e12a2d557de12751a88969c102`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
 - IR SHA-256: `fbcf6c99fc64ea0c02f3c78c4d59c242c42320a27eff45a8b39e4cd660719956`
-- Inputs SHA-256: `350f964cab5126cf1f44e5659646d7bf3c52aa95a8b174341c40b73d5e696d33`
+- Inputs SHA-256: `356575f458012c9413607ffeb92e7407a23c5f67958f2c6a7c22759d747deecb`
 - Body SHA-256: `f30ae6f00d7c2881ba26dc8cf8ebb90395478b1d86663628721a375ae8c8a977`
 
 ## Experiment `dovekie_at_claim`

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-b8347c6f631534e7a3cc51c47d511c5dd30544124b246945716ca751d4d94084`
+- Attempt: `attempt-933d3d3b9ca1fc71dfc0b153a5f9ddf34f751b948e51eafb5df2bafb643ae0e7`
 - Target: `analyses/late_g_transition/candidate.plumb`
 - IR SHA-256: `6508c8c738d8b7c6ae986fc686425ac761a133f2a48d6818acc010509ffe711d`
-- Inputs SHA-256: `74f86c8dae614e6b986a78b95fa7a12c72443730cdb44a73b5632e7808f3e885`
+- Inputs SHA-256: `f11b36185c1c6883d8e74a9bd71eff014b2ae0fcddb8d36b6faca1d760a63eee`
 - Body SHA-256: `cf40cb6ef75fc4142e7af188434718053e7c2c4ba95000ff5966a16c5fdf415c`
 
 ## Experiment `primary_box`

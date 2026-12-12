@@ -1,9 +1,9 @@
 # Plumb Receipt: `baseline/candidate.plumb`
 
-- Attempt: `attempt-52ef19a461462d08808c0c1fd1f6784180b69301d503b81fff0b2e77632d8b92`
+- Attempt: `attempt-2efd418f91cc8e13db7a9fb7937905278c406b60fb27516296b63a5c0c468f7b`
 - Target: `baseline/candidate.plumb`
 - IR SHA-256: `aa8bc2253efe3ecf746e810f2dd0fe67107ee76b8b873a4ea9b523701ead278b`
-- Inputs SHA-256: `5f336f35ead7e5bece1f12289be6d669b9a9eea24a715ef7e453a1a76439e8bc`
+- Inputs SHA-256: `cffab212270f54e9b0e9f35025b407cee00a48d7b180fa2526184f28cf700c01`
 - Body SHA-256: `a453d7eb7d73eb4109af63d0adad301122b6fb5499dd2e8906643aa4c63ec81c`
 
 ## Experiment `primary_box`

@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/signed_lensing.plumb`
 
-- Attempt: `attempt-9f9352259716cdcf13c8eaa6498d22368a3c7bd05fdf3b5026122207f1592ed7`
+- Attempt: `attempt-d90f4d88acb20fb0b878df61ed9549e3d993c03a519adceb3f87af75de15fab3`
 - Target: `analyses/extra_radiation/signed_lensing.plumb`
 - IR SHA-256: `27e4520dd9efcfc1b7e44560776e02d1cf9cc31d4361b2ba07060897d0e1f49c`
-- Inputs SHA-256: `306febafaed64ccb6cd35361b0b4b380d663c0f629d1e04157ee5339ec960507`
+- Inputs SHA-256: `461058c3464f07b082142c0c370f40659d8a0653b67cf865bb57c700d7759e37`
 - Body SHA-256: `eacfac842ee7938aaebba0f1b3f8c3cb63de305cda98d22cfdf81c43cd10249f`
 
 ## External backend point

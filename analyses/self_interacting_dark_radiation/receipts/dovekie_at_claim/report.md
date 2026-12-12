@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-032b09e0c5eebc999d2c0fbab7c0c5bafab5ba5bf6affd5b87cbd294305b8682`
+- Attempt: `attempt-322c77b50a4f91305583b9907f225262094155de351ef1582b463a127d903de6`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
 - IR SHA-256: `72b242bdd7460b69a7de7a86b5b097eaa32de53348767bf4946f8903da264a61`
-- Inputs SHA-256: `e85fc2359cf30dc02684f62e3f9e02fe302ff137df82ac89ff5343d51f423003`
+- Inputs SHA-256: `bb5dbc5c2e3f9f484bfc0db9480c2cb6ca8a583a286c34831c37d8b91de35fab`
 - Body SHA-256: `3f81ffb01e28cd039ec25f0154542d5073df57f0621062394bfbe493da15578a`
 
 ## Experiment `dovekie_at_claim`

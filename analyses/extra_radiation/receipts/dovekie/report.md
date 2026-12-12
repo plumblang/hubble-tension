@@ -1,9 +1,9 @@
 # Plumb Receipt: `analyses/extra_radiation/candidate.plumb`
 
-- Attempt: `attempt-bd939f7bf29a59fc1c2c29c7a529882e57f6a7f9e3f08d094db67e9ec8b7c598`
+- Attempt: `attempt-cad3e61d5b69f76d66d179581a27143031dd5e90e98f5aedee02e7dc5a8cb37c`
 - Target: `analyses/extra_radiation/candidate.plumb`
 - IR SHA-256: `4a8acc8670c6faa56fbf9d93a47c1b5bfba8521211d89c8a0f194551d0822aa1`
-- Inputs SHA-256: `baf6bf1f643c23b5113ec2200777b6e3a7631ba39a69cf5ceb7fe7d994e77663`
+- Inputs SHA-256: `5595ecbe4b3b546bc02a64ae4f44b702fbd57d8ca53376e5119f245117613c6b`
 - Body SHA-256: `a9799174341f1e8a9fdbc0a64a126e320f3f40490577db3c84e4939796c9159f`
 
 ## Experiment `dovekie`

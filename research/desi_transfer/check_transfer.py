@@ -15,26 +15,26 @@ ROOT = HERE.parents[1]
 SCOPE = "baseline.conditional_desi"
 BLOCK = SCOPE + "::bao_desi_dr2"
 GRID = 10**9  # Fractional shift, hence 10^-7 percentage points.
-STUDY_LOCK = "e868fe7afbc1e4afedb2a90d59f324e4b634e1aa1672a30a055c530cfb48173b"
+STUDY_LOCK = "f78c9437a8890466d8653b31864ee8c34662b5cbdb20cf481b1a2a0559d14b58"
 STD_LOCK = "d40d2cebafe3791fdca034af444e29dc9b6d9126cf8ccab3e931b98b1fac0ab9"
 MEAN = "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"
 COV = "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
 # Native input and audit-body SHA-256, independent of the packaging of the compiler.
 POINTS = {
     "jhaveri_scalar": (
-        "0d4ae224931fd3610728d5a6fe8bf0c241a5ea60f38e7d5938083ee89cc638ad",
+        "3c52f9b64076b2b7870c6daba38468a3fceb3a49c293a5e0e1dbfd5cbb8d87ef",
         "70af1a07db11471fa60c64d4b621fa62621168bf123a9ac2ce14c9a4bd27b91b",
     ),
     "signed_ruler": (
-        "fd5dba4f77829f857847735e2a83e2090fe751ea887a5985d085353d70942e01",
+        "db58b51cbd241d7d806ac4f49a218448d469f0db8743c5b12d8889f9172148bd",
         "053bba67c7a4d9dc7dcc8b447c22cb0ea1dd21ff109e04039c2c96f59602e861",
     ),
     "act_mass_ruler": (
-        "d878fe94cfa7b5e3dd01781dc36faa4798ca396c6e065dbb2e3dc46b3e9fd056",
+        "ad918dbbec1b8dfa51a9eb0791b6ea17e686ff7de844e8c7c9fcae96bae25471",
         "d2bf04e28747698ef38be789ed97dc12bcb422d1e3dcf7dc0daabd981f59acfa",
     ),
     "matched_lcdm_ruler": (
-        "6fbef6a908bc479453927a907d3c52b431afa22819754662d6a03f1ca013342b",
+        "465f8451770b5fd8f5aca0ce7a914261115ed46450aceb5413b6903d1037bb80",
         "3df87ca5072d33f28870cca10a447f326c2a070824f1631571d069468670f222",
     ),
 }
