@@ -2,13 +2,13 @@
 -- D/H, sig(D/H)); the release varies nuclear rates and neutron lifetime.
 -- primat_tools f51331aad86fa62ccc912d331d9a44dde149db35, table SHA-256
 -- 6e308488cebdc9850b597d969555aa3406ecbb835a06fcb9c00dac83325234a4.
-assumption regime.primat_bbn_history: RegimeApproximation
+assumption regime.primat_bbn_history: regime
     "Use the 2024 PRIMAT expansion history at BBN with unchanged active-neutrino weak spectra, standard electron mass, T_CMB = 2.7255 K and conserved baryon-to-photon ratio. DeltaN is relative to 3.044."
 
-assumption stat.primat_rate_mc: StatisticalModel
+assumption stat.primat_rate_mc: statistical
     "At fixed baryon density and DeltaN, approximate the PRIMAT D/H prediction by a Gaussian with the tabulated Monte Carlo standard deviation from nuclear rates and neutron lifetime (878.4 ± 0.5 s), independent of Cooke spectroscopy."
 
-assumption regime.primat_grid: RegimeApproximation
+assumption regime.primat_grid: regime
     "Linearly interpolate the released central D/H and its marginal standard deviation separately within the tabulated cells. Between-node interpolation error has no uniform certificate."
 
 def lerp(x, a, b, lo, hi) = lo + (x - a) / (b - a) * (hi - lo)

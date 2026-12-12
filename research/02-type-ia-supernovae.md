@@ -308,16 +308,16 @@ systematics explicit. Syntax beyond the current examples is flagged `-- GAP`.
 -- SH0ES R22 distance ladder, y = L q (arXiv:2112.04510 §2.1, Eq. 6); DataRelease c447f0fe.
 import std.statistics
 
-assumptions RegimeApproximation {
+assumptions regime {
   -- HF rows use D_L = cz[1 + (1-q0)z/2 - (1-q0-3q0^2+j0)z^2/6]/H0 with q0 = -0.55, j0 = 1.
   regime.r22_kinematic_q0j0 "SH0ES HF cosmography (q0 = -0.55, j0 = 1, 0.0233 < z < 0.15)"
   regime.sn_luminosity_universality "Same standardized M_B^0 in Cepheid and Sa-Sd HF hosts"
   regime.bbc_fiducial_lcdm_sims "Bias corrections simulated in flat LCDM (Omega_m = 0.3)"
 }
 
-assumption ontology.carrick15_2mpp: PhysicalOntology "2M++ linear-theory peculiar-velocity flows (beta = 0.431)"
-assumption calibration.pplus_standardization: CalibrationAndInstrument "Shared SALT2-B22 + BS21 + BBC + Fragilistic chain"
-assumption stat.gaussian_ladder: StatisticalModel "Gaussian covariance C including Cepheid background and SN sys"
+assumption ontology.carrick15_2mpp: ontology "2M++ linear-theory peculiar-velocity flows (beta = 0.431)"
+assumption calibration.pplus_standardization: calibration "Shared SALT2-B22 + BS21 + BBC + Fragilistic chain"
+assumption stat.gaussian_ladder: statistical "Gaussian covariance C including Cepheid background and SN sys"
 
 artifact shoes_rows: Axes                -- 3492-row manifest: block, role, host, survey, CID
   from "data/shoes_r22.axes.json"
@@ -386,8 +386,8 @@ with w0waCDM consuming `shoes_ladder` must be `blocked incompatible_conditioning
 import ladder.cepheid_hosts          -- exports inference mu_host : Vector[sn_hosts, mag] with its 37x37 cov
 import std.astronomy.photometry.fragilistic    -- nuisance zp[survey, filter] pooled by symbol
 
-assumption regime.cosmography_low_z: RegimeApproximation "Third-order kinematic D_L expansion for z <= 0.15"
-assumption math.snap_bound: MathematicalPremise "|s0| <= 2 gives O(z^3) remainder <= 2e-4 mag for z <= 0.15"
+assumption regime.cosmography_low_z: regime "Third-order kinematic D_L expansion for z <= 0.15"
+assumption math.snap_bound: mathematical "|s0| <= 2 gives O(z^3) remainder <= 2e-4 mag for z <= 0.15"
 
 artifact pplus_dat: Table
   from "data/Pantheon+SH0ES.dat"

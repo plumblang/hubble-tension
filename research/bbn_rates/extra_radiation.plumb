@@ -41,7 +41,7 @@ def omega_signed_radiation = 0.02235638308
 
 def neff_act = 2.833508707
 
-prediction primat_signed_radiation_dh: bbn.deuterium_ratio = deficit_dh(
+benchmark primat_signed_radiation_dh: bbn.deuterium_ratio = deficit_dh(
     omega_signed_radiation,
     neff_act - 3.044
 ) +- deficit_sigma(omega_signed_radiation, neff_act - 3.044) {
@@ -62,7 +62,7 @@ compare primat_signed_radiation: cooke_minus_signed_radiation ~ act_signed_radia
   by consistency_graph
 
 -- At an exact grid node near the Planck density, the same PRIMAT test clears 9.
-prediction primat_reference_dh: bbn.deuterium_ratio = deficit_dh(
+benchmark primat_reference_dh: bbn.deuterium_ratio = deficit_dh(
     0.0224,
     0
 ) +- deficit_sigma(0.0224, 0) {

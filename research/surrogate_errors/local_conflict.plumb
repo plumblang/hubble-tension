@@ -14,7 +14,7 @@ def cmb_variance(b, m) =
 def cmb_h_upper(pivot, slope, b, m, angle_error) =
     0.672512 + (0.01041027 - pivot + 3 * sqrt(cmb_variance(b, m)) + angle_error) / slope
 
-assumption regime.original_t1_angle_bound: RegimeApproximation
+assumption regime.original_t1_angle_bound: regime
     "The continuous-box original tangent residual is bounded by 0.0000215 relative to flat T1, as certified by certify_theta.py."
 
 claim original_h_ceiling: cmb_h_upper(0.01041037, 0.00299418, -0.03771543, 0.01060092, 0.0000215)

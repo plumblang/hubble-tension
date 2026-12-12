@@ -224,7 +224,7 @@ In the "Type" column, **G** = shared Gaussian nuisance (pool by symbol), **B** =
 8. **Sample selection is chosen on SN properties.** Hosts enter only if they host a well-observed SN Ia (R22 cuts: |c| < 0.15, |x1| < 2; CCHP's own criteria; distance ≲ 23 Mpc for the CCHP JWST sample). The "Cepheids-only" two-rung H0 (Stiskalek+25) uses SN-magnitude selection plus a BORG/Manticore velocity field built with ΛCDM priors. That makes it an `inference ... conditioned on` cold dark matter, and it cannot be a `measurement`. It may *not* be compared against CMB+ΛCDM as if it were independent of ontology.
 9. **Variant scatter used as a systematic.** "Systematics = spread of analysis variants" (R22 0.3, CATS 0.83) is a deterministic model-choice envelope. If it is added in quadrature to statistical variance, Plumb's P0312 must refuse it.
 10. **No cosmology in the anchors themselves.** The maser model is Keplerian with relativistic corrections, DEBs use the SBCR, and Gaia is astrometry. That is good. But rung 3 inherits a cosmographic q0, j0 through a_B (R22 Fits 58–59 move H0 by ≤ 0.6). Keep that assumption at rung 3.
-11. **Blinding.** CCHP report blinded JAGB and TRGB. SH0ES/CATS algorithm variants were explored post hoc. Record this as a `StatisticalModel` assumption (`stat.blinded_analysis`) rather than prose.
+11. **Blinding.** CCHP report blinded JAGB and TRGB. SH0ES/CATS algorithm variants were explored post hoc. Record this as a `statistical` assumption (`stat.blinded_analysis`) rather than prose.
 
 ---
 
@@ -242,7 +242,7 @@ roles anchor {
   distance_modulus_difference: mag "Differential anchor distance modulus"
 }
 
-assumptions RegimeApproximation {
+assumptions regime {
   -- Reid+19 warped, thin Keplerian disk model.
   regime.keplerian_maser_disk "NGC 4258 masers trace a warped Keplerian disk"
   -- R19 geometry.
@@ -250,8 +250,8 @@ assumptions RegimeApproximation {
   regime.smc_core_depth "SMC core Cepheids sit 2 mmag from DEB mean"
 }
 
-assumption calibration.sbcr_late_giants: CalibrationAndInstrument "Late-type giant SBCR (Pietrzynski+19)"
-assumption stat.gaussian_anchor: StatisticalModel
+assumption calibration.sbcr_late_giants: calibration "Late-type giant SBCR (Pietrzynski+19)"
+assumption stat.gaussian_anchor: statistical
 
 -- Anchor errors stay as named nuisances so every rung citing an anchor pools the same symbol.
 nuisance n4258_geom: mag ~ gaussian(sigma = 0.032 mag) assuming regime.keplerian_maser_disk
@@ -280,12 +280,12 @@ inference dmu_lmc_smc: anchor.distance_modulus_difference = -0.500 +- 0.017 mag 
 -- std/ladder/gaia_mw_cepheids.plumb : compare in parallax space; the residual offset is a fitted nuisance.
 import std.ladder.anchors
 
-assumptions CalibrationAndInstrument {
+assumptions calibration {
   calibration.gaia_l21_zp "Lindegren+21 5p/6p parallax zero point"
   calibration.gaia_bright_zp "Common residual offset for G in [6, 11.2]"
 }
 
-assumption stat.gaia_sigma_inflation: StatisticalModel "EDR3 sigma_parallax x 1.22 for G < 13 (Zinn 21)"
+assumption stat.gaia_sigma_inflation: statistical "EDR3 sigma_parallax x 1.22 for G < 13 (Zinn 21)"
 
 artifact r21_axes: Axes
   from "data/r21_mw.axes.json"
@@ -321,12 +321,12 @@ claim mw_zp_identifiable: identifiable mw_plz_model in (M_H1W, gaia_zp_bright) w
 import std.ladder.anchors
 import std.ladder.gaia_mw_cepheids
 
-assumptions RegimeApproximation {
+assumptions regime {
   regime.plz_universal "One PLZ (slope, gamma) across anchors and SN hosts"
   regime.plz_linear_logp "No PL break at P = 10 d"
 }
 
-assumptions CalibrationAndInstrument {
+assumptions calibration {
   calibration.hst_same_system "Anchors and hosts on WFC3 F555W/F814W/F160W"
   calibration.oh_pp04_scale "Host [O/H] on PP04 O3N2; anchors on spectroscopy"
 }
@@ -385,9 +385,9 @@ compare r22_baseline_repro: cepheid_ladder ~ plz_ladder.r22_linear
 import std.ladder.anchors
 import std.ladder.cepheid
 
-assumption regime.trgb_old_blue_rgb: RegimeApproximation "Old metal-poor RGB tip; fixed colour slope per band"
-assumption stat.edge_detector_cchp: StatisticalModel "GLOESS-smoothed LF, Sobel edge, blinded"
-assumption calibration.nircam_vega_sirius: CalibrationAndInstrument
+assumption regime.trgb_old_blue_rgb: regime "Old metal-poor RGB tip; fixed colour slope per band"
+assumption stat.edge_detector_cchp: statistical "GLOESS-smoothed LF, Sobel edge, blinded"
+assumption calibration.nircam_vega_sirius: calibration
 
 nuisance nircam_zp_f090w: mag ~ gaussian(sigma = 0.02 mag) assuming calibration.nircam_vega_sirius   -- size UNVERIFIED
 
@@ -424,7 +424,7 @@ compare ceph_minus_trgb_same_hosts: mu_host_ceph[common], mu_host_trgb_cchp[comm
 10. **Units.** Needed units are `uas`, `dex`, `mag/dex` (period slope per dex of P vs metallicity per dex of [O/H]: same unit but different roles), and `mag/mag` (colour slopes).
 11. **Float32 artifacts at scale.** R22 C is 3492² float32 (48.8 MB). Exact-rational LDLT is infeasible at this size. It needs validated interval or ball arithmetic in floating point, plus a canonical rule for decoding float32 to rationals.
 12. **Supersession across releases.** Gaia DR3 → DR4 (2 December 2026), and SH0ES R22 → JWST-era updates, require std revisions with explicit `supersedes`. The DR4 zp model will change *every* MW-anchor artifact.
-13. **Ingesting published "± sys".** Many inputs come only as "value ± stat ± sys" (Pietrzyński, Reid, Freedman). Treating the sys term as Gaussian should require an explicit `StatisticalModel` assumption (e.g. `stat.published_sys_as_gaussian`) so `plumb trace` exposes it.
+13. **Ingesting published "± sys".** Many inputs come only as "value ± stat ± sys" (Pietrzyński, Reid, Freedman). Treating the sys term as Gaussian should require an explicit `statistical` assumption (e.g. `stat.published_sys_as_gaussian`) so `plumb trace` exposes it.
 
 ---
 

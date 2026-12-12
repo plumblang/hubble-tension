@@ -293,11 +293,11 @@ roles geometry {
   bao_redshift_depth "Redshift separation of the drag ruler"
 }
 
-assumptions PhysicalOntology {
+assumptions ontology {
   ontology.timescape "Two-scale Buchert dust tracker with wall dressing and zero Lambda"
 }
 
-assumptions RegimeApproximation {
+assumptions regime {
   regime.tracker_lightcone "Statistically averaged late-time wall light cone"
   regime.stellar_wall_clock "Selected differential stellar ages trace wall proper time"
   regime.metric_transparency "Metric null propagation with photon number conservation"
@@ -409,12 +409,12 @@ For early data add `timescape_radiation extends timescape_at_redshift`. Using on
 For the GR candidate, the ray solution depends on exterior $(H_{\rm bg},\Omega_{m,\rm bg})$, void profile, observer location and bang-time condition. For HBK20 it depends on early exterior calibration, profile family, seeded size/strength, external field and the observer geometry. A small-redshift linear GR screening function can evaluate $H_{\rm app}/H_{\rm bg}=1-f_g\bar\delta_m/3$ in its limited domain using a quadrature for $\bar\delta_m$. Use the full ray for a flagship result. The GR track can use the following schematic arms. `areal_radius_at`, `longitudinal_hubble_at`, the two `ruler_*_at` operators and the proper-clock and recombination functions stand for defined outputs from the same certified ray and initial conditions. Every observation in a role needs a release-specific declaration.
 
 ~~~plumb
-assumptions PhysicalOntology {
+assumptions ontology {
   ontology.lambda_ltb "GR dust plus Lambda, with specified exterior and common bang time"
   ontology.hbk_outflow "HBK20 exterior and enhanced-gravity outflow prescription"
 }
 
-assumptions RegimeApproximation {
+assumptions regime {
   regime.central_ltb_ray "Regular central past light cone, no shell crossing"
   regime.frozen_dust_ruler "Ruler is carried by the dust, with controlled finite-window error"
   regime.stellar_dust_clock "Selected differential stellar ages trace dust proper time"

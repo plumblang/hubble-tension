@@ -50,7 +50,7 @@ wired in or doesn't cover the ladder case; **in flight** = in an uncommitted wor
 
 Items (`src/syntax/ast.rs:52`): `import`, `assumption <id> : <Kind> "stmt"`, `artifact <n> : Axes|Table|Matrix|LeanCertificate`
 with `sha256/axes/rows/includes` pins, inline `table`, `nuisance n : T ~ gaussian(sigma := …) assuming …`,
-`measurement|inference|prediction n : Scalar[role, unit] | Vector[axes, unit]`, `theory` (`param`, `grants`, `def`),
+`measurement|inference|benchmark n : Scalar[role, unit] | Vector[axes, unit]`, `theory` (`param`, `grants`, `def`),
 top-level `def`, `bridge b : theory -> observable | arm, binder => expr`, `condition`, `claim … := by m`,
 `compare obs, … ~ model [at …] [accept …] [assuming …] [expect …] := by m`, and `scope` (`obligation x after y`, `open`).
 

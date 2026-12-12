@@ -81,7 +81,7 @@ compare varied_rates_cold: mossa_2020_bbn_baryon_density ~ cold_baryon_density
   expect compared
   by consistency_graph
 
-assumption numerics.pisanti_fit_residual: NumericalApproximation
+assumption numerics.pisanti_fit_residual: numerical
     "Use the Appendix B accuracy as a bound on (fit - network) / network for fixed nominal nuclear rates."
 
 def network_log_ratio(b, e) = log10(pisanti_2021_standard_dh(b) / (1 + e))
@@ -111,7 +111,7 @@ claim cold_seven_over_fit_error: forall e in [-pisanti_2021_relative_fit_error, 
   by interval_enclosure
 
 -- Kislitsyn et al. (2024), Table 4. Use only their new J1332 sightline.
-assumption stat.independent_j1332_profile: StatisticalModel
+assumption stat.independent_j1332_profile: statistical
     "Take the J1332 profile and the Cooke common log abundance as independent estimates. This tests zero cross-covariance only."
 
 def eight_mean =
@@ -154,7 +154,7 @@ claim cold_eight_over_fit_error: forall e in [-pisanti_2021_relative_fit_error, 
 -- Keep both marginal variances fixed. For |rho| < 1 the determinant
 -- and contrast variance are positive. Multiply both sides by their
 -- product to enclose the cut without dividing at the singular endpoints.
-assumption stat.j1332_covariance_sensitivity: StatisticalModel
+assumption stat.j1332_covariance_sensitivity: statistical
     "Treat the two published log estimates as a joint Gaussian with fixed marginal errors and unknown correlation. The two singular limits are excluded."
 
 def j1332_cov(rho) = rho * sqrt(cooke_log_variance * j1332_log_variance)

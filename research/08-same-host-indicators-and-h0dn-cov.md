@@ -301,9 +301,9 @@ roles local_ladder {
   standardized_sn_b: mag
 }
 
-assumption stat.host_moduli_gaussian: StatisticalModel
-assumption calibration.n4258_only: CalibrationAndInstrument
-assumption regime.paired_stellar_reduction: RegimeApproximation
+assumption stat.host_moduli_gaussian: statistical
+assumption calibration.n4258_only: calibration
+assumption regime.paired_stellar_reduction: regime
 
 -- Put these symbols in the shared anchor module in the actual graph.
 nuisance ngc4258_geom: mag ~ gaussian(sigma = 0.032 mag)
@@ -364,8 +364,8 @@ Here `M_B0_r24_printed` is the **published** R24 $M_B^0$ column. The exact-diffe
 Use the differential equation in §3.3 as the observable prediction. The scalar arm below shows a full response for a fixed screen-cell and stellar population coefficient. `xp`, `xs` and `xt` are separate in the generic version. A Högås-style cell uses one host-level $x$ for each eligible stellar component and a mass/crossing-dependent $B$. It takes weighted Cepheid star-level magnitude corrections through the same relative PL fit, including anchors.
 
 ```plumb
-assumption ontology.screened_fifth_force: PhysicalOntology
-assumption regime.calibrated_stellar_response: RegimeApproximation
+assumption ontology.screened_fifth_force: ontology
+assumption regime.calibrated_stellar_response: regime
 
 def cepheid_mu_shift(xp, xs, B) =
   2.5 mag * (0.65 * log10(1 + xp) + B * log10(1 + xs))

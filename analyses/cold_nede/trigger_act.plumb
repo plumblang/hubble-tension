@@ -4,10 +4,10 @@
 import analyses.cold_nede.candidate (ontology.cand.cold_nede)
 import std.cosmology.cmb.act_dr6_spectra
 
-assumption ontology.trigger_lcdm: PhysicalOntology
+assumption ontology.trigger_lcdm: ontology
     "Flat Lambda CDM with the archived ACT minimum, N_eff = 3.044 and one 0.06 eV thermal species, with no transition."
 
-assumptions RegimeApproximation {
+assumptions regime {
   regime.trigger_matching
       "Use Junction_tag = 1 to match the density and velocity perturbations at the archived Cold NEDE transition."
   regime.trigger_hmcode
@@ -25,7 +25,7 @@ assumptions RegimeApproximation {
       "Supply the TriggerCLASS H(z) in inverse seconds to every expansion-rate call in the bundled recombination solver."
 }
 
-assumption numerics.trigger_bands: NumericalApproximation
+assumption numerics.trigger_bands: numerical
     "Use the printed TriggerCLASS spectra with the production ACT DR6 windows. The settings probe numerical sensitivity at fixed inputs. They supply no continuous solver-error bound."
 
 artifact trigger_bands: CSV[uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2, uK^2]

@@ -285,11 +285,11 @@ roles cc {
   expansion_rate: km/s/Mpc "Expansion traced by differential stellar ages"
 }
 
-assumptions CalibrationAndInstrument {
+assumptions calibration {
   calibration.cc_bc03 "BC03 differential age calibration with the release selection"
 }
 
-assumptions StatisticalModel {
+assumptions statistical {
   stat.cc_single_row "Published diagonal retained for a single-row replay"
 }
 

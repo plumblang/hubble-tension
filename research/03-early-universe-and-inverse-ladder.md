@@ -129,7 +129,7 @@ directly an H0 systematic.
 
 ## 1. Role in the DAG (nodes and edges with assumptions)
 
-Nodes are `measurement` [M], `inference` [I], `prediction`/derived [D], or `convention` [C].
+Nodes are `measurement` [M], `inference` [I], `benchmark`/derived [D], or `convention` [C].
 
 ```
 [C] CODATA k_B, ħ, c, G ──┐
@@ -410,7 +410,7 @@ in `src/evaluate/claims.rs`. Lines marked `-- GAP:` need new language or kernel 
 import std.cosmology.flrw
 import std.atomic
 
-assumptions PhysicalOntology {
+assumptions ontology {
   ontology.sm_radiation "Photons at T0 plus N_eff = 3.044 SM neutrinos"
   ontology.standard_recombination "Constant alpha, m_e; no energy injection or PMF"
   ontology.sm_bbn "SM BBN with constant eta and no extra radiation"
@@ -420,19 +420,19 @@ assumptions PhysicalOntology {
   ontology.early_dark_energy
 }
 
-assumptions RegimeApproximation {
+assumptions regime {
   regime.flrw_gr
   regime.de_negligible_pre_drag "rho_DE / rho_m < 1e-6 for z > z_d"
   regime.nu_relativistic_pre_drag "sum m_nu <= 0.1 eV"
   regime.primordial_deuterium "Metal-poor absorbers with negligible astration"
 }
 
-assumptions CalibrationAndInstrument {
+assumptions calibration {
   calibration.firas_t0
   calibration.bbn_rate_set "PRyMordial nuclear rate marginalisation"
 }
 
-assumptions StatisticalModel {
+assumptions statistical {
   stat.gaussian_bbn_posterior
   stat.gaussian_early_cmb "Lemos-Lewis / DESI App. A early-CMB compression"
   stat.bao_systematics_folded "DESI systematics folded into statistical covariance"
@@ -570,7 +570,7 @@ claim cmb_h0_cpl_nonidentifiable: forall s in (...), invariant theta_star_pred u
   (never ingested directly).
 - `inference`: ω_b^BBN, θ*, (θ*, ω_b, ω_bc)_CMB, the Planck/ACT/SPT ΛCDM parameter posteriors,
   z_d and z*, DESI BAO ratios (template-conditioned), Ω_m and h r_d.
-- `prediction`/derived: r_d, r*, every H0 from the early side.
+- `benchmark`/derived: r_d, r*, every H0 from the early side.
 - `convention`: N_eff = 3.044 as an SM value, the fiducial r_d = 147.05 Mpc, CAMB r_d definition,
   T₀ = 2.7255 K in the fitting formulas.
 

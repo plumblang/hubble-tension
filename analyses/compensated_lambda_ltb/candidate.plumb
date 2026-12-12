@@ -8,16 +8,16 @@ import std.astronomy.ladder.same_host (
     local_ladder.trgb_host_minus_n4258_correction
 )
 
-assumption ontology.cand.compensated_patch: PhysicalOntology
+assumption ontology.cand.compensated_patch: ontology
     "Central comoving observer, spherical GR dust and Lambda, flat exterior, common bang time, mass proportional to r^3 and the compact P3 curvature profile of Camarena et al., Eqs. (2)-(13)."
 
-assumption regime.cand.exterior_ray: RegimeApproximation
+assumption regime.cand.exterior_ray: regime
     "Outside the matching radius, use the flat dust-Lambda solution with the redshift and area distance transported across the central patch."
 
-assumption regime.cand.shallow_distances: RegimeApproximation
+assumption regime.cand.shallow_distances: regime
     "At the rounded Eq. (21) geometry, interpolate the inner distance between the central Hubble slope and boundary distance using P3. Supernova flow corrections and compression require model-specific transfer."
 
-assumption regime.cand.drag_transport: RegimeApproximation
+assumption regime.cand.drag_transport: regime
     "The exterior dust carries an initially isotropic, comoving ruler. Its effective early matching and DESI template transfer are unqualified."
 
 def void_window(x) = if x <= 0 then 1 else if x >= 1 then 0 else 1 - exp(-(1 - x)^3 / x)

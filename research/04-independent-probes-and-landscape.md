@@ -96,7 +96,7 @@ standardization, F = Hubble-flow kinematics/PV, B = BBN ω_b, C = cosmological m
   (ii) dark sirens use galaxy catalogue redshifts and luminosity weighting.
 - **Main systematics:** detector amplitude calibration (few %, CalibrationAndInstrument, bounded); inclination–
   distance degeneracy (StatisticalModel); population model for spectral sirens (mass-spectrum features — a strong
-  `StatisticalModel` assumption: power-law-only populations give 53.3 at 23%, 2603.06792); catalogue incompleteness;
+  `statistical` assumption: power-law-only populations give 53.3 at 23%, 2603.06792); catalogue incompleteness;
   GR propagation d_L^GW = d_L^EM (PhysicalOntology; GWTC-4/5 report no deviation).
 - **Data:** GWOSC (gwosc.org): strain + posterior samples, HDF5, CC BY 4.0. gwcosmo / icarogw codes on GitHub. GLADE+
   catalogue (glade.elte.hu). Plumb-friendly: per-event H0 likelihood curves would need a non-Gaussian kernel or a
@@ -138,8 +138,8 @@ standardization, F = Hubble-flow kinematics/PV, B = BBN ω_b, C = cosmological m
 ### 2.6 Type II supernovae
 - **Empirical (SCM/PMM) ladder-calibrated:** de Jaeger+2022 (2203.08974): 75.4 +3.8/-3.7 — shares A+P.
 - **Ladder-free tailored EPM:** Vogl+2024 (2411.04968): 74.9 ± 1.9 (stat only; 10 SNe II at 0.01<z<0.04).
-  Depends on radiative transfer (TARDIS) dilution factors and atmosphere physics — a `PhysicalOntology`/
-  `RegimeApproximation` chain completely disjoint from A/P/S. Systematic floor not in the headline: Plumb must refuse
+  Depends on radiative transfer (TARDIS) dilution factors and atmosphere physics — a `ontology`/
+  `regime` chain completely disjoint from A/P/S. Systematic floor not in the headline: Plumb must refuse
   to treat 1.9 as total error (refusal fixture candidate: "stat-only uncertainty presented as total").
 - H0DN variants: +empirical SN II (V04) 73.52; +EPM SN II (V05) 73.72.
 
