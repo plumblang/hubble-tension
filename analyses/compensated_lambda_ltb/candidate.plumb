@@ -23,13 +23,13 @@ assumption regime.cand.drag_transport: RegimeApproximation
 def void_window(x) = if x <= 0 then 1 else if x >= 1 then 0 else 1 - exp(-(1 - x)^3 / x)
 
 theory compensated_lambda_ltb {
-  little_h in [0.6, 0.8]
-  matter_h2 in [0.13, 0.15]
-  b in [0.0214, 0.0234]
-  M_B in [-19.6, -19.1] mag
-  delay in [0.2, 0.4] Gyr
-  central_contrast in [-0.99, 0.99]
-  boundary_redshift in [0, 0.5]
+  param little_h in [0.6, 0.8]
+  param matter_h2 in [0.13, 0.15]
+  param b in [0.0214, 0.0234]
+  param M_B in [-19.6, -19.1] mag
+  param delay in [0.2, 0.4] Gyr
+  param central_contrast in [-0.99, 0.99]
+  param boundary_redshift in [0, 0.5]
   assume ontology.cand.compensated_patch
   def H0: km/s/Mpc = little_h * H100
   def omega_out = matter_h2 / little_h^2
@@ -63,11 +63,11 @@ theory compensated_lambda_ltb_dovekie extends compensated_lambda_ltb {
 -- Eq. (21) gives (delta_L, R_L, Omega_out, H0_out), not (delta0, r_B, z_B).
 -- reference.py reconstructs the following shell and matching constants.
 theory compensated_lambda_ltb_at_claim extends compensated_lambda_ltb {
-  little_h in [0.684, 0.684]
-  def matter_h2 = 0.302 * little_h^2
-  central_contrast in [-0.0439483394, -0.0439483394]
-  boundary_redshift in [0.1501731157, 0.1501731157]
-  predict age.globular_cluster = gl8_flat_age(H0, omega_out) - delay
+  override param little_h in [0.684, 0.684]
+  override def matter_h2 = 0.302 * little_h^2
+  override param central_contrast in [-0.0439483394, -0.0439483394]
+  override param boundary_redshift in [0.1501731157, 0.1501731157]
+  override predict age.globular_cluster = gl8_flat_age(H0, omega_out) - delay
     assuming calibration.cluster_clock, numeric.gl8_quadrature
   def radius_b: Mpc = 635.169034275 Mpc
   def redshift_factor = 0.999998808618
@@ -107,7 +107,7 @@ theory compensated_lambda_ltb_at_claim extends compensated_lambda_ltb {
 }
 
 theory compensated_lambda_ltb_at_claim_dovekie extends compensated_lambda_ltb_at_claim {
-  des_offset in [-1, 1] mag
+  param des_offset in [-1, 1] mag
   predict split assuming regime.cand.shallow_distances {
     sn.dovekie_des_modulus(z) = obs_mu(ray_dl(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)

@@ -122,9 +122,9 @@ compare below_range: desi_dr2_bao ~ sn_host_mass_step
 
 -- Supply a shorter ruler solely as a sensitivity check on this BAO block.
 theory scaled_ruler_control extends sn_host_mass_step {
-  scale in [0.98, 1]
+  param scale in [0.98, 1]
   assume calibration.supplied_ruler
-  def ruler: Mpc = scale * rs(zd)
+  override def ruler: Mpc = scale * rs(zd)
 }
 
 compare template_unverified: desi_dr2_bao ~ scaled_ruler_control
@@ -135,7 +135,7 @@ compare template_unverified: desi_dr2_bao ~ scaled_ruler_control
 
 -- The two passes below condition on transfer of the survey template.
 theory scaled_ruler_with_template extends scaled_ruler_control {
-  predict bao_ratios assuming numeric.gl8_quadrature,
+  override predict bao_ratios assuming numeric.gl8_quadrature,
       regime.template_near_fiducial,
       ontology.cold_dark_matter,
       regime.single_momentum_neutrino,

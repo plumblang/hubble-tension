@@ -4,17 +4,29 @@ import baseline.conditional_desi (regime.low_redshift_flat_matter_lambda)
 import std.cosmology.expansion
 
 theory matched_lcdm_ruler {
-  h in [0.6767354479, 0.6767354479]
-  wb in [0.02249754018, 0.02249754018]
-  wc in [0.1191918509, 0.1191918509]
-  neff in [3.044, 3.044]
-  g_nu in [1.0146666666666666, 1.0146666666666666]
-  wnu in [0.000644866570625114, 0.000644866570625114]
-  helium in [0.2459100771, 0.2459100771]
-  amp in [2.123076565e-9, 2.123076565e-9]
-  tilt in [0.9711681806, 0.9711681806]
-  tau in [0.06013004225, 0.06013004225]
-  ruler: Mpc from camb.drag_horizon(h, wb, wc, neff, g_nu, wnu, helium, amp, tilt, tau, 0.001 Mpc)
+  param h in [0.6767354479, 0.6767354479]
+  param wb in [0.02249754018, 0.02249754018]
+  param wc in [0.1191918509, 0.1191918509]
+  param neff in [3.044, 3.044]
+  param g_nu in [1.0146666666666666, 1.0146666666666666]
+  param wnu in [0.000644866570625114, 0.000644866570625114]
+  param helium in [0.2459100771, 0.2459100771]
+  param amp in [2.123076565e-9, 2.123076565e-9]
+  param tilt in [0.9711681806, 0.9711681806]
+  param tau in [0.06013004225, 0.06013004225]
+  param ruler: Mpc from camb.drag_horizon(
+      h,
+      wb,
+      wc,
+      neff,
+      g_nu,
+      wnu,
+      helium,
+      amp,
+      tilt,
+      tau,
+      0.001 Mpc
+  )
   def matter_fraction = (wb + wc + wnu) / h^2
   def H0: km/s/Mpc = h * H100
   predict bao_ratios assuming regime.low_redshift_flat_matter_lambda,

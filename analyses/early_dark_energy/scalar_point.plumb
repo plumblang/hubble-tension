@@ -4,13 +4,21 @@ import baseline.conditional_desi (regime.low_redshift_flat_matter_lambda)
 import std.cosmology.expansion
 
 theory jhaveri_scalar {
-  h in [0.7087, 0.7087]
-  wb in [0.022606, 0.022606]
-  wc in [0.12736, 0.12736]
-  peak_fraction in [0.09, 0.09]
-  log_zc in [3.54, 3.54]
-  initial_angle in [2.76, 2.76]
-  ruler: Mpc from class_ede.drag_horizon(h, wb, wc, peak_fraction, log_zc, initial_angle, 0.02 Mpc)
+  param h in [0.7087, 0.7087]
+  param wb in [0.022606, 0.022606]
+  param wc in [0.12736, 0.12736]
+  param peak_fraction in [0.09, 0.09]
+  param log_zc in [3.54, 3.54]
+  param initial_angle in [2.76, 2.76]
+  param ruler: Mpc from class_ede.drag_horizon(
+      h,
+      wb,
+      wc,
+      peak_fraction,
+      log_zc,
+      initial_angle,
+      0.02 Mpc
+  )
   def matter_fraction = (wb + wc + flrw_massive_nu(1)) / h^2
   def H0: km/s/Mpc = h * H100
   predict bao_ratios assuming regime.low_redshift_flat_matter_lambda,

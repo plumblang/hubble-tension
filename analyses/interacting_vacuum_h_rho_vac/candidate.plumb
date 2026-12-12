@@ -22,13 +22,13 @@ assumption ontology.cand.interacting_fluid: PhysicalOntology
 -- Both closures reduce to the same two-power Friedmann equation after the
 -- effective dust and equation of state are identified separately for each.
 theory exchange_geometry {
-  little_h in [0.6, 0.8]
-  b in [0.0214, 0.0234]
-  early_matter
-  effective_w
+  param little_h in [0.6, 0.8]
+  param b in [0.0214, 0.0234]
+  param early_matter
+  param effective_w
   def neff = 3.046
-  M_B in [-19.6, -19.1] mag
-  delay in [0.2, 0.4] Gyr
+  param M_B in [-19.6, -19.1] mag
+  param delay in [0.2, 0.4] Gyr
   def H0: km/s/Mpc = little_h * H100
   def radiation = radiation_density(omega_gamma_of(2.7255 K), neff)
   def dark = little_h^2 - early_matter - radiation
@@ -89,11 +89,11 @@ theory exchange_geometry {
 -- Kaeonikhom et al., arXiv:2210.05363v2, Eqs. (2.16)-(2.20).
 -- bc is today's baryon + CDM density; early_matter is the a^-3 coefficient.
 theory interacting_vacuum_h_rho_vac extends exchange_geometry {
-  bc in [0.13, 0.15]
-  beta in [-0.2, 0.2]
+  param bc in [0.13, 0.15]
+  param beta in [-0.2, 0.2]
   def vacuum_today = little_h^2 - bc - radiation
-  def early_matter = bc + beta * vacuum_today / (3 + beta)
-  def effective_w = -1 - beta / 3
+  override def early_matter = bc + beta * vacuum_today / (3 + beta)
+  override def effective_w = -1 - beta / 3
   -- The new background replaces inputs read by the inherited predictions.
   assume ontology.cand.geodesic_vacuum,
       ontology.cold_dark_matter,
@@ -106,7 +106,7 @@ theory interacting_vacuum_h_rho_vac extends exchange_geometry {
 -- Figure 6 (fixed present-day parameters): Table 1 reference cosmology,
 -- positive beta curve. This point is a published benchmark of the background.
 theory interacting_vacuum_h_rho_vac_dovekie extends interacting_vacuum_h_rho_vac {
-  des_offset in [-1, 1] mag
+  param des_offset in [-1, 1] mag
   predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
@@ -116,13 +116,13 @@ theory interacting_vacuum_h_rho_vac_dovekie extends interacting_vacuum_h_rho_vac
 -- World Cup II, Eqs. (14)-(15). The archive samples dimensionless Omega_cdm_eff.
 -- These points use the printed equations and the relativistic-neutrino limit.
 theory interacting_fluid_uncalibrated extends exchange_geometry {
-  little_h in [0.6845064, 0.6845064]
-  b in [0.02240715, 0.02240715]
-  cdm_eff in [0.252351, 0.252351]
-  xi in [-0.0005263423, -0.0005263423]
-  def neff = 3.044005
-  def early_matter = b + little_h^2 * cdm_eff
-  def effective_w = -0.999 + xi / 3
+  override param little_h in [0.6845064, 0.6845064]
+  override param b in [0.02240715, 0.02240715]
+  param cdm_eff in [0.252351, 0.252351]
+  param xi in [-0.0005263423, -0.0005263423]
+  override def neff = 3.044005
+  override def early_matter = b + little_h^2 * cdm_eff
+  override def effective_w = -0.999 + xi / 3
   assume ontology.cand.interacting_fluid,
       ontology.cold_dark_matter,
       calibration.pantheon_disjoint,
@@ -132,13 +132,13 @@ theory interacting_fluid_uncalibrated extends exchange_geometry {
 }
 
 theory interacting_fluid_calibrated extends interacting_fluid_uncalibrated {
-  little_h in [0.6932967, 0.6932967]
-  b in [0.0224221, 0.0224221]
+  override param little_h in [0.6932967, 0.6932967]
+  override param b in [0.0224221, 0.0224221]
   -- Infer today's CDM and fluid densities from the released Omega_m and
   -- thermal neutrino density and pressure. The native Omega_cdm_eff input
   -- fails to reproduce the calibrated background under the printed mapping.
-  def cdm_eff = 0.22723408 + xi * 0.72602419 / (3 * -0.999 + xi)
-  xi in [-0.07794967, -0.07794967]
+  override def cdm_eff = 0.22723408 + xi * 0.72602419 / (3 * -0.999 + xi)
+  override param xi in [-0.07794967, -0.07794967]
 }
 
 -- Registered experiments.

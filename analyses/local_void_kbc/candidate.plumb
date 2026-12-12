@@ -16,9 +16,9 @@ def hbk_mond_ratio(internal, external) =
 def hbk_redshift_factor(a, beta, potential) = sqrt((1 + beta) / (1 - beta)) * exp(potential) / a
 
 theory local_void_kbc {
-  radius in [50, 1030] Mpc
-  strength in [0.00001, 0.01]
-  external in [0, 0.5]
+  param radius in [50, 1030] Mpc
+  param strength in [0.00001, 0.01]
+  param external in [0, 0.5]
   assume ontology.cand.hbk_mond_void
   def background_rate(z): km/s/Mpc = 67.4 km/s/Mpc * E_flat(z, 0.315)
   def dimensionless_seed(r: Mpc) = hbk_seed_deficit(r / radius, strength)

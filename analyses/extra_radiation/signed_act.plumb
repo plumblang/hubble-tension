@@ -3,22 +3,22 @@
 import std.cosmology.cmb.act_dr6_spectra
 
 theory signed_act {
-  h in [0.6686827166, 0.6686827166]
-  wb in [0.02235638308, 0.02235638308]
-  wc in [0.1146573917, 0.1146573917]
-  neff in [2.833508707, 2.833508707]
-  g_nu in [1.0146666666666666, 1.0146666666666666]
-  wnu in [0.0006111246359988895, 0.0006111246359988895]
-  helium in [0.2429672136, 0.2429672136]
-  amp in [2.111899743e-9, 2.111899743e-9]
-  tilt in [0.9653112163, 0.9653112163]
-  tau in [0.06240901977, 0.06240901977]
-  A_act in [1.001939683, 1.001939683]
-  P_act in [1.001371217, 1.001371217]
+  param h in [0.6686827166, 0.6686827166]
+  param wb in [0.02235638308, 0.02235638308]
+  param wc in [0.1146573917, 0.1146573917]
+  param neff in [2.833508707, 2.833508707]
+  param g_nu in [1.0146666666666666, 1.0146666666666666]
+  param wnu in [0.0006111246359988895, 0.0006111246359988895]
+  param helium in [0.2429672136, 0.2429672136]
+  param amp in [2.111899743e-9, 2.111899743e-9]
+  param tilt in [0.9653112163, 0.9653112163]
+  param tau in [0.06240901977, 0.06240901977]
+  param A_act in [1.001939683, 1.001939683]
+  param P_act in [1.001371217, 1.001371217]
   assume regime.lensed_primary_cmb_spectra,
       regime.act_dr6_foreground_model,
       calibration.act_dr6_lite_response
-  tt(l in range(576, 6326)) from camb.lensed_tt(
+  param tt(l in range(576, 6326)) from camb.lensed_tt(
       h,
       wb,
       wc,
@@ -32,7 +32,7 @@ theory signed_act {
       l,
       6e-16
   )
-  te(l in range(576, 6326)) from camb.lensed_te(
+  param te(l in range(576, 6326)) from camb.lensed_te(
       h,
       wb,
       wc,
@@ -46,7 +46,7 @@ theory signed_act {
       l,
       3e-17
   )
-  ee(l in range(576, 6326)) from camb.lensed_ee(
+  param ee(l in range(576, 6326)) from camb.lensed_ee(
       h,
       wb,
       wc,

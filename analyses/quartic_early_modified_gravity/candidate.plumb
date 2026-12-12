@@ -28,13 +28,13 @@ def emg_planck_mass_squared(s, xi) = 1 + xi * s^2
 def emg_quartic_shape(s) = s^4 / 4
 
 theory quartic_early_modified_gravity {
-  little_h in [0.6, 0.8]
-  b in [0.017, 0.027]
-  cdm in [0.09, 0.15]
-  neutrino_mass in [0, 10] eV
-  initial_field in [0.03, 0.9]
-  initial_coupling in [1e-30, 0.2]
-  log_potential_scale in [0.6, 3.5]
+  param little_h in [0.6, 0.8]
+  param b in [0.017, 0.027]
+  param cdm in [0.09, 0.15]
+  param neutrino_mass in [0, 10] eV
+  param initial_field in [0.03, 0.9]
+  param initial_coupling in [1e-30, 0.2]
+  param log_potential_scale in [0.6, 3.5]
   assume ontology.cand.quartic_emg
   def H0: km/s/Mpc = little_h * H100
   def xi = initial_coupling / initial_field^2
@@ -64,15 +64,15 @@ theory quartic_early_modified_gravity_dovekie extends quartic_early_modified_gra
 }
 
 theory quartic_early_modified_gravity_at_claim extends quartic_early_modified_gravity {
-  little_h in [0.6963271, 0.6963271]
-  b in [0.02249288, 0.02249288]
-  cdm in [0.1221721, 0.1221721]
-  neutrino_mass in [0.001031264, 0.001031264] eV
-  initial_field in [0.3522756, 0.3522756]
-  initial_coupling in [0.01403294, 0.01403294]
-  log_potential_scale in [2.530718, 2.530718]
-  M_B in [-19.6, -19.1] mag
-  delay in [0.2, 0.4] Gyr
+  override param little_h in [0.6963271, 0.6963271]
+  override param b in [0.02249288, 0.02249288]
+  override param cdm in [0.1221721, 0.1221721]
+  override param neutrino_mass in [0.001031264, 0.001031264] eV
+  override param initial_field in [0.3522756, 0.3522756]
+  override param initial_coupling in [0.01403294, 0.01403294]
+  override param log_potential_scale in [2.530718, 2.530718]
+  param M_B in [-19.6, -19.1] mag
+  param delay in [0.2, 0.4] Gyr
   -- ClassIG derived columns from the same row, including all neutrino species.
   def omega_m = 0.2989512
   def ruler: Mpc = 145.3118 Mpc
@@ -115,7 +115,7 @@ theory quartic_early_modified_gravity_at_claim extends quartic_early_modified_gr
 }
 
 theory quartic_early_modified_gravity_at_claim_dovekie extends quartic_early_modified_gravity_at_claim {
-  des_offset in [-1, 1] mag
+  param des_offset in [-1, 1] mag
   predict split assuming regime.cand.emg_stars,
       regime.cand.emg_distance,
       numeric.gl8_quadrature,

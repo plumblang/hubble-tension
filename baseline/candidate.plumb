@@ -34,7 +34,7 @@ theory baseline_growth extends flat_lcdm_growth {
 -- The DES release subtracts a common nominal M0. Profile its additive
 -- normalization independently of the R22 absolute-magnitude marginal.
 theory baseline_lcdm_dovekie extends baseline_lcdm {
-  des_offset in [-1, 1] mag
+  param des_offset in [-1, 1] mag
   predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)

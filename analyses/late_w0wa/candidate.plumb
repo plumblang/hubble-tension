@@ -22,11 +22,11 @@ assumption ontology.cand.cpl_dark_energy: PhysicalOntology
 -- The historical rectangle includes early dark-energy domination. Its
 -- standard-epoch ruler and angle are diagnostics. It has no BBN bridge.
 theory late_w0wa {
-  little_h in [0.6, 0.8]
-  b in [0.0214, 0.0234]
-  bc in [0.13, 0.15]
-  M_B in [-19.6, -19.1] mag
-  delay in [0.2, 0.4] Gyr
+  param little_h in [0.6, 0.8]
+  param b in [0.0214, 0.0234]
+  param bc in [0.13, 0.15]
+  param M_B in [-19.6, -19.1] mag
+  param delay in [0.2, 0.4] Gyr
   def H0: km/s/Mpc = little_h * H100
   def baryons = b
   def matter_bc = bc
@@ -45,8 +45,8 @@ theory late_w0wa {
   predict local_ladder.ceph_host_true_minus_gr = 0 mag
   predict local_ladder.ceph_n4258_true_minus_gr = 0 mag
   predict local_ladder.trgb_host_minus_n4258_correction = 0 mag
-  w0 in [-1.5, -0.5]
-  wa in [-2, 1]
+  param w0 in [-1.5, -0.5]
+  param wa in [-2, 1]
   assume ontology.cand.cpl_dark_energy,
       ontology.cold_dark_matter,
       calibration.primordial_deuterium_fit,
@@ -81,12 +81,12 @@ theory late_w0wa {
 
 -- Apply the standard early response only to the source-checked point cosmologies below.
 theory late_w0wa_at_claim extends late_w0wa {
-  little_h in [0.6751241299, 0.6751241299]
-  b in [0.02223616255, 0.02223616255]
-  bc in [0.14127932985, 0.14127932985]
-  w0 in [-0.841069645, -0.841069645]
-  wa in [-0.6038280614, -0.6038280614]
-  predict acoustic assuming numeric.gl8_quadrature,
+  override param little_h in [0.6751241299, 0.6751241299]
+  override param b in [0.02223616255, 0.02223616255]
+  override param bc in [0.14127932985, 0.14127932985]
+  override param w0 in [-0.841069645, -0.841069645]
+  override param wa in [-0.6038280614, -0.6038280614]
+  override predict acoustic assuming numeric.gl8_quadrature,
       regime.early_cmb_compression,
       ontology.standard_bbn_recombination,
       regime.single_momentum_neutrino,
@@ -98,7 +98,7 @@ theory late_w0wa_at_claim extends late_w0wa {
     cosmo.omega_b = baryons
     early.omega_bc = matter_bc
   }
-  predict bao_ratios assuming numeric.gl8_quadrature,
+  override predict bao_ratios assuming numeric.gl8_quadrature,
       regime.template_near_fiducial,
       ontology.cold_dark_matter,
       regime.single_momentum_neutrino,
@@ -119,7 +119,7 @@ theory late_w0wa_at_claim extends late_w0wa {
 -- The DES release subtracts a common nominal M0. Profile its additive
 -- normalization independently of the R22 absolute-magnitude marginal.
 theory late_w0wa_dovekie extends late_w0wa_at_claim {
-  des_offset in [-1, 1] mag
+  param des_offset in [-1, 1] mag
   predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
@@ -127,25 +127,25 @@ theory late_w0wa_dovekie extends late_w0wa_at_claim {
 }
 
 theory late_w0wa_prior extends late_w0wa {
-  w0 in [-3, 1]
-  wa_fraction in [0, 1]
-  def wa = -3 + wa_fraction * (3 + (if w0 < -2 then 2 else -w0))
-  b in [0.005, 0.1]
-  cdm in [0.001, 0.99]
-  def bc = b + cdm
-  little_h in [0.2, 1]
-  predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
+  override param w0 in [-3, 1]
+  param wa_fraction in [0, 1]
+  override def wa = -3 + wa_fraction * (3 + (if w0 < -2 then 2 else -w0))
+  override param b in [0.005, 0.1]
+  param cdm in [0.001, 0.99]
+  override def bc = b + cdm
+  override param little_h in [0.2, 1]
+  override predict sn.pantheon_disjoint_mb(z) = obs_mu(dl_late(z), M_B)
     assuming numeric.gl8_quadrature, calibration.pantheon_disjoint
-  predict cc.bc03_rate(z) = H_late(z)
+  override predict cc.bc03_rate(z) = H_late(z)
     assuming calibration.cc_bc03, regime.stellar_clock
-  predict age.globular_cluster = cosmic_age_gyr - delay
+  override predict age.globular_cluster = cosmic_age_gyr - delay
     assuming numeric.gl8_quadrature, calibration.cluster_clock
 }
 
 theory late_w0wa_dovekie_at_claim extends late_w0wa_dovekie {
-  def light = flrw_light(3.046)
-  def rs(z): Mpc = rd_at_drag(z, baryons, matter_bc, 3.046, 2.7255 K)
-  predict bao_ratios assuming numeric.gl8_quadrature,
+  override def light = flrw_light(3.046)
+  override def rs(z): Mpc = rd_at_drag(z, baryons, matter_bc, 3.046, 2.7255 K)
+  override predict bao_ratios assuming numeric.gl8_quadrature,
       regime.template_near_fiducial,
       ontology.cold_dark_matter,
       regime.single_momentum_neutrino,
@@ -157,15 +157,15 @@ theory late_w0wa_dovekie_at_claim extends late_w0wa_dovekie {
     bao.d_h_over_r_d(z) = c / (H_late(z) * ruler)
     bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1 / 3)
   }
-  little_h in [0.672258638551, 0.672258638551]
-  b in [0.022465349108, 0.022465349108]
-  bc in [0.142010853226, 0.142010853226]
-  w0 in [-0.777274946224, -0.777274946224]
-  wa in [-0.809532967674, -0.809532967674]
+  override param little_h in [0.672258638551, 0.672258638551]
+  override param b in [0.022465349108, 0.022465349108]
+  override param bc in [0.142010853226, 0.142010853226]
+  override param w0 in [-0.777274946224, -0.777274946224]
+  override param wa in [-0.809532967674, -0.809532967674]
 }
 
 theory late_w0wa_prior_dovekie extends late_w0wa_prior {
-  des_offset in [-1, 1] mag
+  param des_offset in [-1, 1] mag
   predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl_late(z), des_offset)
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)

@@ -22,7 +22,7 @@ import research.bbn_rates.primat (
 import analyses.extra_radiation.candidate (extra_radiation)
 
 theory act_signed_radiation extends extra_radiation {
-  predict cosmo.omega_b = b
+  override predict cosmo.omega_b = b
     assuming regime.conserved_baryon_photon_ratio, calibration.primordial_deuterium_fit
   predict bbn.dh_residual = if b == omega_signed_radiation and neff == neff_act then 0 else 1 / 0
     assuming regime.primat_bbn_history,

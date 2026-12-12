@@ -16,10 +16,10 @@ def gstep_ratio(z, prior_g) = if z <= 0.01 then 1 else prior_g
 def gstep_magnitude(ratio): mag = 3.75 mag * log10(ratio)
 
 theory late_g_transition {
-  little_h in [0.6682, 0.679]
-  om in [0.308, 0.3226]
-  prior_g in [0.8, 1]
-  M_B in [-19.6, -19.1] mag
+  param little_h in [0.6682, 0.679]
+  param om in [0.308, 0.3226]
+  param prior_g in [0.8, 1]
+  param M_B in [-19.6, -19.1] mag
   assume ontology.cand.late_g_transition, regime.cand.chandrasekhar_luminosity
   def H0: km/s/Mpc = little_h * H100
   def dl(z): Mpc = (1 + z) * c / H0 * gl8_flat_chi(z, om)
@@ -30,7 +30,7 @@ theory late_g_transition {
 }
 
 theory late_g_transition_dovekie extends late_g_transition {
-  des_offset in [-1, 1] mag
+  param des_offset in [-1, 1] mag
   predict split assuming numeric.gl8_quadrature, calibration.dovekie_split {
     sn.dovekie_des_modulus(z) = obs_mu(dl(z), des_offset + gstep_magnitude(prior_g))
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)

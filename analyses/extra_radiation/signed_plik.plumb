@@ -3,21 +3,21 @@
 import std.cosmology.cmb.plik_lite
 
 theory signed_plik {
-  h in [0.6686827166, 0.6686827166]
-  wb in [0.02235638308, 0.02235638308]
-  wc in [0.1146573917, 0.1146573917]
-  neff in [2.833508707, 2.833508707]
-  g_nu in [1.0146666666666666, 1.0146666666666666]
-  wnu in [0.0006111246359988895, 0.0006111246359988895]
-  helium in [0.2429672136, 0.2429672136]
-  amp in [2.111899743e-9, 2.111899743e-9]
-  tilt in [0.9653112163, 0.9653112163]
-  tau in [0.06240901977, 0.06240901977]
-  A_planck in [1.001939683, 1.001939683]
+  param h in [0.6686827166, 0.6686827166]
+  param wb in [0.02235638308, 0.02235638308]
+  param wc in [0.1146573917, 0.1146573917]
+  param neff in [2.833508707, 2.833508707]
+  param g_nu in [1.0146666666666666, 1.0146666666666666]
+  param wnu in [0.0006111246359988895, 0.0006111246359988895]
+  param helium in [0.2429672136, 0.2429672136]
+  param amp in [2.111899743e-9, 2.111899743e-9]
+  param tilt in [0.9653112163, 0.9653112163]
+  param tau in [0.06240901977, 0.06240901977]
+  param A_planck in [1.001939683, 1.001939683]
   assume regime.plik_lite_lensed_spectra,
       regime.plik_lite_foreground_model,
       calibration.plik_lite_response
-  tt(l in range(30, 2509)) from camb.lensed_tt(
+  param tt(l in range(30, 2509)) from camb.lensed_tt(
       h,
       wb,
       wc,
@@ -31,7 +31,7 @@ theory signed_plik {
       l,
       2e-18
   )
-  te(l in range(30, 1997)) from camb.lensed_te(
+  param te(l in range(30, 1997)) from camb.lensed_te(
       h,
       wb,
       wc,
@@ -45,7 +45,7 @@ theory signed_plik {
       l,
       2e-19
   )
-  ee(l in range(30, 1997)) from camb.lensed_ee(
+  param ee(l in range(30, 1997)) from camb.lensed_ee(
       h,
       wb,
       wc,
