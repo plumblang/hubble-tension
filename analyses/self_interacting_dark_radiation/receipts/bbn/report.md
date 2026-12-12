@@ -1,16 +1,41 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-ae1567b334a720925e37f78e6691bb87b2670009d93863ecdedf1ba34cfd8211`
+- Attempt: `attempt-5be0ab2f33ff7f6806eb1480f81a1d7a5569e7771d5bd5b059d8fcc97f9975d5`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
-- IR SHA-256: `c4cf49e67404afe00e3499500f8ae3f54e7f6a14b87692b24883ccc7916e39a1`
-- Inputs SHA-256: `76362b09e1db5d8f699e4636058916cf5188ca7b24e20ed7e4c2409f1263cc49`
-- Body SHA-256: `e8bf8813f2bb39c32b05e14fd89cca706ca2483f9f8c208276d3575f02ae0a6e`
+- IR SHA-256: `5fdb939eec6395fde73e70d896428c2b824e5b34610de156c4b34dcc1496c883`
+- Inputs SHA-256: `6542701fdd5446d8ae02536ddaef0ca1ff3d9ce610a5cfd9063600bd74be34fb`
+- Body SHA-256: `d36eebf2a6a8b728f5828053b823322679249e55a0d568312ff5c5c92fb8a9d3`
+
+## Experiment `bbn`
+
+Theory `self_interacting_dark_radiation`.
+Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `fluid_neff`, `little_h`.
 
 ## Audit Summary
 
-- Status: `consistent`
-- Next Action: `hold_for_promotion`
-- Complexity: free_parameters=3, numeric_literals=7, dropped_assumptions=2, candidate_assumptions=14, price=12
+- Status: `unaffected`
+- Next Action: `reduce_freedom`
+- empirical `agreement`
+- scope `complete`
+- surplus `no_baseline_conflict`
+- domain `self_interacting_dark_radiation  declared_domain`
+- profiled `b in [0.017, 0.027]`
+- profiled `fluid_neff in [0, 6]`
+- unprobed `little_h, M_B, delay, cdm`
+- witness `verified assignment in std.cosmology.bbn::global_joint`
+- verified `b = 367/16000`
+- verified `fluid_neff = 3/8`
+- unused `cdm`
+- premises `open=1`
+- baseline `flat_lcdm_background  no_baseline_conflict`
+- readers `cdm  []`
+- readers `fluid_neff  [aver_2021_yp, cooke_2018_dh]`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Agreement alone does not establish independent predictive power.
+- Complexity free_parameters=3, numeric_literals=7, dropped_assumptions=2, candidate_assumptions=14, price=12
+- Study admission `within_limits`
+  - std.cosmology.bbn  price <= 12  actual=12  met
+  - std.cosmology.bbn  free_parameters <= 4  actual=3  met
 
 ## Open Goals
 
@@ -41,6 +66,6 @@ Open premises: `regime.fields_central_rates`
 
 ## Findings
 
-  - std.cosmology.bbn::deuterium     COMPARED(chi2.hi=354573264834800954515250554988554224117/5444517870735015415413993718908291383296 dimensionless (~0.065125))  [assumptions=6, ontology=1]
-  - std.cosmology.bbn::global_joint  COMPARED(chi2.hi=564294142887350171883695481569944252191/85070591730234615865843651857942052864 dimensionless (~6.633246))  [assumptions=11, ontology=1]
-  - std.cosmology.bbn::helium        COMPARED(chi2.hi=66810260673812330563465082095744688423046875/805614420296918760987977822599422059403542528 dimensionless (~0.082931))  [assumptions=6, ontology=1]
+  - std.cosmology.bbn::deuterium     COMPARED(chi2.hi=354573264834800954515250554988554224117/5444517870735015415413993718908291383296 dimensionless (~0.065125))  by consistency_graph  [assumptions=6, ontology=1]
+  - std.cosmology.bbn::global_joint  COMPARED(chi2.hi=564294142887350171883695481569944252191/85070591730234615865843651857942052864 dimensionless (~6.633246))  by consistency_graph  [assumptions=11, ontology=1]
+  - std.cosmology.bbn::helium        COMPARED(chi2.hi=66810260673812330563465082095744688423046875/805614420296918760987977822599422059403542528 dimensionless (~0.082931))  by consistency_graph  [assumptions=6, ontology=1]

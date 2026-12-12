@@ -60,8 +60,8 @@ class TriggerACTTest(unittest.TestCase):
         }
         for name, score in scores.items():
             f = findings[name]
-            for key in ("chi2.lo", "chi2.hi"):
-                self.assertAlmostEqual(float(F(f["measures"][key])), score, delta=5.1e-9)
+            for key in ("lo", "hi"):
+                self.assertAlmostEqual(float(F(f["measures"]["chi2"][key])), score, delta=5.1e-9)
             premises = f["assumptions"]["assumptions"]
             self.assertEqual("regime.trigger_matching" in premises, not name.startswith("lcdm_"))
             self.assertEqual("regime.trigger_simple" in premises, name.startswith("simple_"))

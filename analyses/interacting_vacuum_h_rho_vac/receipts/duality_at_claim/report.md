@@ -1,21 +1,37 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-b509718c8367db6dc81e229273fd67222bd0a90869a13579937e4ebd0e86ea85`
+- Attempt: `attempt-124d7a190a7273ef87b1d5bd8b8b2dd7a0d69a706c92d45cf0ca10e02022970c`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
-- IR SHA-256: `9be3621a177b3f278ec4ddd143d653e9d000133bf7fc14377ff8f75e803eefae`
-- Inputs SHA-256: `57cce29dcc9f7399684df0aea30fe7e4ab700e1cbe8c39f77375915e7240091f`
-- Body SHA-256: `5bd8cd19391efce595611b02db9783ef9d92c6c3d98394c95d529c178981bf00`
+- IR SHA-256: `10a248a82e2ac4b2b8c6e6f67890795b91cdab23968340bf7394dc91fea5822d`
+- Inputs SHA-256: `c274b604a62a2adda705afbb31ba5c418487e4ab9ebaf621d7aff5768916a437`
+- Body SHA-256: `b23999656a54728003c2f5dbc14025ab61136cb0c274117297a18cdea7512903`
+
+## Experiment `duality_at_claim`
+
+Theory `interacting_vacuum_h_rho_vac`.
+Unfixed coordinates `M_B`, `delay`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=6, numeric_literals=193, dropped_assumptions=2, candidate_assumptions=14, price=201
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
-- Unused Parameters: M_B, b, bc, beta, delay, little_h
-- Unsatisfied Conditioning: regime.template_near_fiducial
-- Fixed Parameters: `b = 0.02237`, `bc = 0.14237`, `beta = 0.2`, `little_h = 0.6732`
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `interacting_vacuum_h_rho_vac  fixed_slice`
+- fixed `b = 0.02237`
+- fixed `bc = 0.14237`
+- fixed `beta = 0.2`
+- fixed `little_h = 0.6732`
+- unprobed `M_B, delay`
+- unused `M_B, b, bc, beta, delay, little_h`
+- missing premises `regime.template_near_fiducial`
+- premises `open=3`
+- Results are conditional on the recorded premises and apply to this fixed slice only.
+- Complexity free_parameters=6, numeric_literals=193, dropped_assumptions=2, candidate_assumptions=14, price=201
+- Study admission `rejected`
+  - std.cosmology.duality  price <= 12  actual=201  exceeded
+  - std.cosmology.duality  free_parameters <= 4  actual=6  exceeded
 
 ## Open Goals
 
@@ -49,4 +65,4 @@ Open premises: `regime.flat_lcdm_background`, `regime.stellar_clock`, `regime.te
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=14, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  by consistency_graph  [assumptions=14, ontology=2]

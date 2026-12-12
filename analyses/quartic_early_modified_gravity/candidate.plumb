@@ -132,3 +132,63 @@ claim minimal_coupling_recovers_gravity: forall s in [0.03, 0.9], emg_planck_mas
 claim quartic_survives_minimal_coupling: forall s in [0.03, 0.9], emg_quartic_shape(s) > 0
   expect conditional_result
   by interval_enclosure
+
+-- Registered experiments.
+audit primary_box: quartic_early_modified_gravity against std.cosmology.expansion
+
+audit primary_witness: quartic_early_modified_gravity_at_claim against std.cosmology.expansion {
+  published fit world_cup_emg_a
+  witness from "witness.json" sha256
+      "ff4f58c607d64eb5b91ac8e3ca7594e1655487c27e55fe45219132458aea024b"
+  free M_B
+  free delay
+}
+
+audit growth: quartic_early_modified_gravity against std.cosmology.growth
+
+audit growth_at_claim: quartic_early_modified_gravity_at_claim against std.cosmology.growth {
+  published fit world_cup_emg_a
+  free M_B
+  free delay
+}
+
+audit dovekie: quartic_early_modified_gravity_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: quartic_early_modified_gravity_at_claim_dovekie against std.cosmology.expansion.dovekie {
+  published fit world_cup_emg_a
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: quartic_early_modified_gravity against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: quartic_early_modified_gravity_at_claim against std.cosmology.expansion.h0dn {
+  published fit world_cup_emg_a
+  free M_B
+  free delay
+}
+
+audit same_host: quartic_early_modified_gravity against std.cosmology.same_host
+
+audit same_host_at_claim: quartic_early_modified_gravity_at_claim against std.cosmology.same_host {
+  published fit world_cup_emg_a
+  free M_B
+  free delay
+}
+
+audit duality: quartic_early_modified_gravity against std.cosmology.duality
+
+audit duality_at_claim: quartic_early_modified_gravity_at_claim against std.cosmology.duality {
+  published fit world_cup_emg_a
+  free M_B
+  free delay
+}
+
+audit bbn: quartic_early_modified_gravity against std.cosmology.bbn
+
+audit bbn_at_claim: quartic_early_modified_gravity_at_claim against std.cosmology.bbn {
+  published fit world_cup_emg_a
+  free M_B
+  free delay
+}

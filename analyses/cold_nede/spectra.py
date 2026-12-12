@@ -189,7 +189,7 @@ def verify_column(act, name, rows, cl, calibration):
     if name in POINT_FINDINGS:
         receipt = read_json(HERE / "controls/trigger_act/receipt.json")
         measures = receipt["body"]["findings"][POINT_FINDINGS[name]]["measures"]
-        if not Fraction(measures["chi2.lo"]) <= score <= Fraction(measures["chi2.hi"]):
+        if not Fraction(measures["chi2"]["lo"]) <= score <= Fraction(measures["chi2"]["hi"]):
             raise ValueError(f"{name}: release score {score} outside the receipt")
     print(name, f"135 bands match, ACT at A={a}, P={p} with prior {score:.8f}, "
           f"at unit calibration {act.chi_square(cl, 1., 1.):.8f}", flush=True)

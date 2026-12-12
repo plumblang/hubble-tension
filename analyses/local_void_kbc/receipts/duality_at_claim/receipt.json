@@ -1,22 +1,66 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-9cf98e820df6561a2ec8e2d827c6b2ecc7d96536158acb8aa05f51b16720ede8",
-    "timestamp_utc": "unix:1797026539",
+    "attempt_id": "attempt-4bd1267dfe6877a5605528f0e732c7a4ce7a061fd60454edc1eca1ba216b4198",
+    "timestamp_utc": "unix:1797048433",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/local_void_kbc/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "f5bdabd8d1c43a4edde116c2d04bcd33ac4262290494f8e4ceff91db8bc60a0d",
-    "ir_sha256": "ab09995d5cdf361f2a28471729de33ced8d5245158bf10d0d69cf3aa2fd10aac",
-    "body_sha256": "f44f4998a4de7fbba2b15edd82621fcd0e7efddf753b64cb33393688a739524c",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "local_void_kbc",
+      "scope": "std.cosmology.duality",
+      "fix_sha256": "ded208aa348e76588c8457c828c6f4216e9d6409e48b737587413a613e49fc86"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "ac6f662e4f16aba74667008ae74cfa5dc7fd7a10bda9adbe0bd7e4c281534c55",
+    "ir_sha256": "d9a7492f9075ad3903668c70d2adedfebe3e73fb8eafdc438f58c854d0e24db5",
+    "body_sha256": "7fe13dfd1dcb0760d3b6b96ae629af0489fe9d6d1cb534747bab21ba835d507b",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "duality_at_claim",
+        "theory": "local_void_kbc",
+        "free_parameters": []
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "fixed_point",
+        "theory": "local_void_kbc",
+        "fixed": {
+          "external": "0.055",
+          "radius": "228.2 Mpc",
+          "strength": "0.0000376"
+        },
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "external",
+        "radius",
+        "strength"
+      ],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
       "status": "incomplete",
-      "next_action": "escalate_tier",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 3,
         "numeric_literals": 5,
@@ -24,19 +68,27 @@
         "dropped_assumptions": 3,
         "price": 11
       },
-      "unused_parameters": [
-        "external",
-        "radius",
-        "strength"
-      ],
+      "study_admission": {
+        "status": "within_limits",
+        "limits": [
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 11
+          },
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 3
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
-        "ontology.cold_dark_matter"
-      ],
-      "fixed_parameters": {
-        "external": "0.055",
-        "radius": "228.2 Mpc",
-        "strength": "0.0000376"
-      }
+        "ontology.cold_dark_matter",
+        "regime.template_near_fiducial"
+      ]
     },
     "axiom_summary": {
       "counts": {
@@ -88,7 +140,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "ab09995d5cdf361f2a28471729de33ced8d5245158bf10d0d69cf3aa2fd10aac",
+    "ir_sha256": "d9a7492f9075ad3903668c70d2adedfebe3e73fb8eafdc438f58c854d0e24db5",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -119,6 +171,11 @@
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }

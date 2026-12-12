@@ -1,20 +1,33 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-7ec2255c2fac0664177852633c79a1773f7b558244644409f36e675a58d9faac`
+- Attempt: `attempt-9d69406cd8d6e5e7291469b1682ce9586b368337fd4e5b94949a1f7418baa276`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `980578be1f9d42bb1a73889b45641f1570ea64f95483f9e0c885052f4e6f344b`
-- Inputs SHA-256: `c4807746072d60c0dcdc8fc87f1edb7b18ddcbd482c87d18a3aae524f6bfd514`
-- Body SHA-256: `62f89ff8b9ba5ab86af8cd54d9d88f6da3c30b857591bf3572062183653a0d83`
+- IR SHA-256: `e9a28b799dbf58a681135bddb2def3315376b92f94c94ad223c1ea3818fdd4a0`
+- Inputs SHA-256: `b06c45a10ece9e9b6977105ea236c90be16e7f3f0fd42624b8dcb3ee73f2395d`
+- Body SHA-256: `6fd06a3e1ef9f119bcbe393cc5762adfa304419b3318d0138515e0bca2cb1069`
+
+## Experiment `bbn`
+
+Theory `quartic_early_modified_gravity`.
+Unfixed coordinates `b`, `cdm`, `initial_coupling`, `initial_field`, `little_h`, `log_potential_scale`, `neutrino_mass`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=7, numeric_literals=12, dropped_assumptions=5, candidate_assumptions=2, price=24
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
-- Unused Parameters: b, cdm, initial_coupling, initial_field, little_h, log_potential_scale, neutrino_mass
-- Unsatisfied Conditioning: calibration.primordial_deuterium_fit, calibration.primordial_helium_fit
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `quartic_early_modified_gravity  declared_domain`
+- unprobed `little_h, b, cdm, neutrino_mass, initial_field, initial_coupling, log_potential_scale`
+- unused `b, cdm, initial_coupling, initial_field, little_h, log_potential_scale, neutrino_mass`
+- missing premises `calibration.primordial_deuterium_fit, calibration.primordial_helium_fit`
+- premises `open=0`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=7, numeric_literals=12, dropped_assumptions=5, candidate_assumptions=2, price=24
+- Study admission `rejected`
+  - std.cosmology.bbn  price <= 12  actual=24  exceeded
+  - std.cosmology.bbn  free_parameters <= 4  actual=7  exceeded
 
 ## Open Goals
 
@@ -44,5 +57,5 @@
 
 ## Findings
 
-  - std.cosmology.bbn::deuterium     BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  [assumptions=3, ontology=1]
-  - std.cosmology.bbn::helium        BLOCKED(IncompatibleConditioning): `aver_2021_yp` is conditioned on `nebular_helium_fit` requiring `calibration.primordial_helium_fit`, which the model does not grant  [assumptions=3, ontology=1]
+  - std.cosmology.bbn::deuterium     BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  by consistency_graph  [assumptions=3, ontology=1]
+  - std.cosmology.bbn::helium        BLOCKED(IncompatibleConditioning): `aver_2021_yp` is conditioned on `nebular_helium_fit` requiring `calibration.primordial_helium_fit`, which the model does not grant  by consistency_graph  [assumptions=3, ontology=1]

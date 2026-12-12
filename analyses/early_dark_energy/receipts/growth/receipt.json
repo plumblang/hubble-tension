@@ -1,25 +1,79 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-78d6ed79a82627b86c534f22cb43b1adc5a658d68d9320fa446e77d0b3119de1",
-    "timestamp_utc": "unix:1797026529",
+    "attempt_id": "attempt-0472ef46287079f6aa1bf7d16481ce0227b749da1977b0d7406a113b137d6b8c",
+    "timestamp_utc": "unix:1797048422",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/early_dark_energy/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "8feb34e9f62b8adf933a4c24b93036157c6f9e387655bff524c30fafb479eb3d",
-    "ir_sha256": "586200f6515fc315e8286bb865126754193a1e5f8f8af15f4b26a3668f3dd0ef",
-    "body_sha256": "fb155a7438293d4e1c09c8ae2abda5fd112b3ed12398cf5e0655b17275808dfa",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "early_dark_energy",
+      "scope": "std.cosmology.growth"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "f4b2a676998fd1f6b66735e808f3b112823cb533ad73831c2ced8de3a6074c1b",
+    "ir_sha256": "fd11c58ae34dedecab4626ce89b3a64b78e54e6bb3bef8207eb7ee10207a4503",
+    "body_sha256": "d1d1ab41b87c08157b72099b384f90429c2a6625ccadef5b6186682c7124e201",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
+      "experiment": {
+        "name": "growth",
+        "theory": "early_dark_energy",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "bc",
+          "delay",
+          "f_c",
+          "little_h",
+          "log_zc",
+          "theta_i"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "early_dark_energy",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "b",
+          "bc",
+          "M_B",
+          "delay",
+          "f_c",
+          "log_zc",
+          "theta_i"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "f_c",
+        "log_zc",
+        "theta_i"
       ],
-      "next_action": "escalate_tier",
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 3,
         "numeric_literals": 10,
@@ -27,14 +81,26 @@
         "dropped_assumptions": 3,
         "price": 16
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
-      "unused_parameters": [
-        "theta_i"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.growth",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 16
+          },
+          {
+            "scope": "std.cosmology.growth",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 3
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
         "regime.s8_reduction",
+        "regime.shapefit_response",
         "regime.velocity_index"
       ]
     },
@@ -115,7 +181,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "586200f6515fc315e8286bb865126754193a1e5f8f8af15f4b26a3668f3dd0ef",
+    "ir_sha256": "fd11c58ae34dedecab4626ce89b3a64b78e54e6bb3bef8207eb7ee10207a4503",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,

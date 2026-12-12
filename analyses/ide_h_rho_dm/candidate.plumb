@@ -83,3 +83,73 @@ theory ide_h_rho_dm_dovekie extends ide_h_rho_dm {
 claim ide_zero_transfer: ide_cdm(1 / 2, 0.11722, 0) + ide_vacuum(1 / 2, 0.33, 0.11722, 0) == 1.26776
   expect conditional_result
   by interval_enclosure
+
+-- Registered experiments.
+audit primary_box: ide_h_rho_dm against std.cosmology.expansion
+
+audit primary_witness: ide_h_rho_dm against std.cosmology.expansion {
+  fix little_h = 0.6856
+  fix b = 0.02236
+  fix cdm = 0.11722
+  fix delta0 = -0.0005
+  witness from "witness.json" sha256
+      "b432b782f1a433f161529aaa8f5f98f6a5020f8f5ecec7f7dfc3c97f76264369"
+  free M_B
+  free delay
+}
+
+audit growth: ide_h_rho_dm against std.cosmology.growth
+
+audit growth_at_claim: ide_h_rho_dm against std.cosmology.growth {
+  fix little_h = 0.6856
+  fix b = 0.02236
+  fix cdm = 0.11722
+  fix delta0 = -0.0005
+  free M_B
+  free delay
+}
+
+audit dovekie: ide_h_rho_dm_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: ide_h_rho_dm_dovekie against std.cosmology.expansion.dovekie {
+  fix little_h = 0.6856
+  fix b = 0.02236
+  fix cdm = 0.11722
+  fix delta0 = -0.0005
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: ide_h_rho_dm against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: ide_h_rho_dm against std.cosmology.expansion.h0dn {
+  fix little_h = 0.6856
+  fix b = 0.02236
+  fix cdm = 0.11722
+  fix delta0 = -0.0005
+  free M_B
+  free delay
+}
+
+audit same_host: ide_h_rho_dm against std.cosmology.same_host
+
+audit same_host_at_claim: ide_h_rho_dm against std.cosmology.same_host {
+  fix little_h = 0.6856
+  fix b = 0.02236
+  fix cdm = 0.11722
+  fix delta0 = -0.0005
+  free M_B
+  free delay
+}
+
+audit duality: ide_h_rho_dm against std.cosmology.duality
+
+audit duality_at_claim: ide_h_rho_dm against std.cosmology.duality {
+  fix little_h = 0.6856
+  fix b = 0.02236
+  fix cdm = 0.11722
+  fix delta0 = -0.0005
+  free M_B
+  free delay
+}

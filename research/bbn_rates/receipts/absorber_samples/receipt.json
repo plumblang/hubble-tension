@@ -1,14 +1,16 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-c0967c0505e329d623d1b71fe809d08d9af6c041ae1350127a83708631f6e15f",
-    "timestamp_utc": "unix:1797028209",
+    "attempt_id": "attempt-c56a4b8fdc9259c154d8f06a6aef4d53761f5d78fe10f3e3a22305d344fbe01f",
+    "timestamp_utc": "unix:1797048466",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "research/bbn_rates/absorber_samples.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "4877be220447bef6b11468d975a6d10193c9bd5936cbbaa753f14cd7fed7e7c8",
-    "ir_sha256": "c2ce87a4f9cb0f45e8dec752485110608dfd07ba6ad0f8043ec0c7b79efcdf16",
-    "body_sha256": "448052c64aa73c5f6a8fa41b308dbc03ae61a4153c48cb7a02283e58c6b6a38d",
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "b4f5b1ad8b821440ff9403631c41002408ab38214d9b5e30960c0561b2f71c65",
+    "ir_sha256": "82aadd85bc72196f4ad2c3aa117c26c50e0b47ac8f4920c080d79c548077685a",
+    "body_sha256": "f1a0e0cba34801eca62b9ed8e4132e38fd2ab8b7c75455f2dd7f535fdbe1622f",
     "execution": {
       "state": "completed"
     }
@@ -90,7 +92,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "c2ce87a4f9cb0f45e8dec752485110608dfd07ba6ad0f8043ec0c7b79efcdf16",
+    "ir_sha256": "82aadd85bc72196f4ad2c3aa117c26c50e0b47ac8f4920c080d79c548077685a",
     "coverage": {
       "total_obligations": 16,
       "counts": {
@@ -274,8 +276,10 @@
         "active_biases": [],
         "checker_id": "interval_enclosure",
         "measures": {
-          "value.hi": "2869/250",
-          "value.lo": "2869/250"
+          "value": {
+            "lo": "2869/250",
+            "hi": "2869/250"
+          }
         }
       },
       "cold_omissions": {
@@ -402,12 +406,23 @@
         "active_biases": [],
         "checker_id": "interval_enclosure",
         "measures": {
-          "value.hi": "7029/500",
-          "value.lo": "7029/500"
+          "value": {
+            "lo": "7029/500",
+            "hi": "7029/500"
+          }
         }
       },
       "j1332_cold": {
         "obligation_id": "j1332_cold",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9320e0775c19cf95efb201863dc5120deaf741b4a6f29f09ed084e8302a4241d",
+          "data_sha256": "547b4cfeb1ce1165ccec911fbbae9339d7e284c09a5a95630246f64f383982f0",
+          "uncertainty_sha256": "a79e492ede2f68fc30d50803cf74626672d9118ed6c344545b33217895f9559d",
+          "conditions_sha256": "59b5e60a22c3ca06c7f7caea4a1446df803868cdf1673ee129af4131483ec84f"
+        },
         "execution": {
           "state": "completed"
         },
@@ -421,10 +436,14 @@
             "record": {
               "metric": "chi2",
               "conditioning": "j1332_sub_dla(calibration.j1332_profiles,regime.absorber_neutral_ratio)",
-              "observation_sha256": "inline:kislitsyn_2024_j1332",
-              "prediction_sha256": "bridge:log_deuterium_from_ratio(cold_nede_parthenope.bbn.deuterium_ratio)",
-              "axis_sha256": "",
-              "value": "[1994749400047429927/18446744073709551616, 249343675005928741/2305843009213693952]",
+              "observation_sha256": "b5403eef502bf079e6ae66d8723b03324af3d451c392530857384941673815fc",
+              "prediction_sha256": "c8f1041c57bb93b967cffd476dc765f16add7970359765b7e7331ae73b2c2aae",
+              "covariance_sha256": "02a59ee6c8d2a2f4071a757b6bdce95a879d9c85eaa4a313d60b2c94775e5975",
+              "axis_sha256": "8d0da7ff08dc19773b7bc6b446359f848587d83b444dd0386bbd5b1084cd30fe",
+              "value": {
+                "lo": "1994749400047429927/18446744073709551616",
+                "hi": "249343675005928741/2305843009213693952"
+              },
               "unit": "1"
             }
           }
@@ -481,16 +500,31 @@
         "checker_id": "gaussian_ldlt",
         "bridge_id": "log_deuterium_from_ratio(cold_nede_parthenope.bbn.deuterium_ratio)",
         "measures": {
-          "chi2.hi": "249343675005928741/2305843009213693952",
-          "chi2.lo": "1994749400047429927/18446744073709551616",
-          "predicted.hi": "-10646990848820745169/2305843009213693952",
-          "predicted.lo": "-85175926790565961353/18446744073709551616",
-          "residual.hi": "-84924318119586217/18446744073709551616",
-          "residual.lo": "-42462159059793109/9223372036854775808"
+          "chi2": {
+            "lo": "1994749400047429927/18446744073709551616",
+            "hi": "249343675005928741/2305843009213693952"
+          },
+          "predicted": {
+            "lo": "-85175926790565961353/18446744073709551616",
+            "hi": "-10646990848820745169/2305843009213693952"
+          },
+          "residual": {
+            "lo": "-42462159059793109/9223372036854775808",
+            "hi": "-84924318119586217/18446744073709551616"
+          }
         }
       },
       "j1332_poulin": {
         "obligation_id": "j1332_poulin",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9320e0775c19cf95efb201863dc5120deaf741b4a6f29f09ed084e8302a4241d",
+          "data_sha256": "547b4cfeb1ce1165ccec911fbbae9339d7e284c09a5a95630246f64f383982f0",
+          "uncertainty_sha256": "a79e492ede2f68fc30d50803cf74626672d9118ed6c344545b33217895f9559d",
+          "conditions_sha256": "59b5e60a22c3ca06c7f7caea4a1446df803868cdf1673ee129af4131483ec84f"
+        },
         "execution": {
           "state": "completed"
         },
@@ -504,10 +538,14 @@
             "record": {
               "metric": "chi2",
               "conditioning": "j1332_sub_dla(calibration.j1332_profiles,regime.absorber_neutral_ratio)",
-              "observation_sha256": "inline:kislitsyn_2024_j1332",
-              "prediction_sha256": "bridge:log_deuterium_from_ratio(early_dark_energy_shoes_parthenope.bbn.deuterium_ratio)",
-              "axis_sha256": "",
-              "value": "[6368798678858496079/18446744073709551616, 398049917428656005/1152921504606846976]",
+              "observation_sha256": "b5403eef502bf079e6ae66d8723b03324af3d451c392530857384941673815fc",
+              "prediction_sha256": "6beb41abc733da2631d308ce30988837a011355cc1cd514a94bffb18a6bc3efd",
+              "covariance_sha256": "02a59ee6c8d2a2f4071a757b6bdce95a879d9c85eaa4a313d60b2c94775e5975",
+              "axis_sha256": "8d0da7ff08dc19773b7bc6b446359f848587d83b444dd0386bbd5b1084cd30fe",
+              "value": {
+                "lo": "6368798678858496079/18446744073709551616",
+                "hi": "398049917428656005/1152921504606846976"
+              },
               "unit": "1"
             }
           }
@@ -564,12 +602,18 @@
         "checker_id": "gaussian_ldlt",
         "bridge_id": "log_deuterium_from_ratio(early_dark_energy_shoes_parthenope.bbn.deuterium_ratio)",
         "measures": {
-          "chi2.hi": "398049917428656005/1152921504606846976",
-          "chi2.lo": "6368798678858496079/18446744073709551616",
-          "predicted.hi": "-85109105316453825677/18446744073709551616",
-          "predicted.lo": "-42554552658226912839/9223372036854775808",
-          "residual.hi": "-37936448057930473/4611686018427387904",
-          "residual.lo": "-151745792231721893/18446744073709551616"
+          "chi2": {
+            "lo": "6368798678858496079/18446744073709551616",
+            "hi": "398049917428656005/1152921504606846976"
+          },
+          "predicted": {
+            "lo": "-42554552658226912839/9223372036854775808",
+            "hi": "-85109105316453825677/18446744073709551616"
+          },
+          "residual": {
+            "lo": "-151745792231721893/18446744073709551616",
+            "hi": "-37936448057930473/4611686018427387904"
+          }
         }
       },
       "poulin_eight_over_fit_error": {
@@ -656,8 +700,10 @@
         "active_biases": [],
         "checker_id": "interval_enclosure",
         "measures": {
-          "value.hi": "1401/200",
-          "value.lo": "1401/200"
+          "value": {
+            "lo": "1401/200",
+            "hi": "1401/200"
+          }
         }
       },
       "poulin_large_correlation": {
@@ -872,8 +918,10 @@
         "active_biases": [],
         "checker_id": "interval_enclosure",
         "measures": {
-          "value.hi": "1867/200",
-          "value.lo": "1867/200"
+          "value": {
+            "lo": "1867/200",
+            "hi": "1867/200"
+          }
         }
       },
       "poulin_small_correlation": {
@@ -966,6 +1014,15 @@
       },
       "seven_cold": {
         "obligation_id": "seven_cold",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "6bed25c149891e7f13f4aef62ec8f8febe058318318436da815d5cf7c29623f9",
+          "data_sha256": "7616fceaa2cf6a63e2f93934650235cd3ceea819146fec1e16a3799036844d9f",
+          "uncertainty_sha256": "2d17d8dd033f50a240129bf74b4e8d4d1445bd95bdab68d24025f8d60cecb626",
+          "conditions_sha256": "8b6f2b1521c6e7a96b1ecb52064527740f99e9ac0d8f3d07f351ed839689a41c"
+        },
         "execution": {
           "state": "completed"
         },
@@ -1039,16 +1096,31 @@
         "checker_id": "gaussian_ldlt",
         "bridge_id": "log_deuterium_from_ratio(cold_nede_parthenope.bbn.deuterium_ratio)",
         "measures": {
-          "chi2.hi": "270986028451652471581/18446744073709551616",
-          "chi2.lo": "67746507112913117895/4611686018427387904",
-          "predicted.hi": "-10646990848820745169/2305843009213693952",
-          "predicted.lo": "-85175926790565961353/18446744073709551616",
-          "residual.hi": "368942130275039427/18446744073709551616",
-          "residual.lo": "184471065137519713/9223372036854775808"
+          "chi2": {
+            "lo": "67746507112913117895/4611686018427387904",
+            "hi": "270986028451652471581/18446744073709551616"
+          },
+          "predicted": {
+            "lo": "-85175926790565961353/18446744073709551616",
+            "hi": "-10646990848820745169/2305843009213693952"
+          },
+          "residual": {
+            "lo": "184471065137519713/9223372036854775808",
+            "hi": "368942130275039427/18446744073709551616"
+          }
         }
       },
       "seven_poulin": {
         "obligation_id": "seven_poulin",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "6bed25c149891e7f13f4aef62ec8f8febe058318318436da815d5cf7c29623f9",
+          "data_sha256": "7616fceaa2cf6a63e2f93934650235cd3ceea819146fec1e16a3799036844d9f",
+          "uncertainty_sha256": "2d17d8dd033f50a240129bf74b4e8d4d1445bd95bdab68d24025f8d60cecb626",
+          "conditions_sha256": "8b6f2b1521c6e7a96b1ecb52064527740f99e9ac0d8f3d07f351ed839689a41c"
+        },
         "execution": {
           "state": "completed"
         },
@@ -1122,12 +1194,18 @@
         "checker_id": "gaussian_ldlt",
         "bridge_id": "log_deuterium_from_ratio(early_dark_energy_shoes_parthenope.bbn.deuterium_ratio)",
         "measures": {
-          "chi2.hi": "22714398953209670107/2305843009213693952",
-          "chi2.lo": "181715191625677360855/18446744073709551616",
-          "predicted.hi": "-85109105316453825677/18446744073709551616",
-          "predicted.lo": "-42554552658226912839/9223372036854775808",
-          "residual.hi": "37765082020362969/2305843009213693952",
-          "residual.lo": "302120656162903751/18446744073709551616"
+          "chi2": {
+            "lo": "181715191625677360855/18446744073709551616",
+            "hi": "22714398953209670107/2305843009213693952"
+          },
+          "predicted": {
+            "lo": "-42554552658226912839/9223372036854775808",
+            "hi": "-85109105316453825677/18446744073709551616"
+          },
+          "residual": {
+            "lo": "302120656162903751/18446744073709551616",
+            "hi": "37765082020362969/2305843009213693952"
+          }
         }
       },
       "seven_reuse": {
@@ -1228,6 +1306,15 @@
       },
       "varied_rates_cold": {
         "obligation_id": "varied_rates_cold",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ccb9fecbef5be54b95b0457baf75b1f9e0b97bce9311bd868cf210f3c7b2b921",
+          "data_sha256": "6a97a1d5c25e1243ab91f7e72005bda3df7440aa0d1e437726f69423dbbd371f",
+          "uncertainty_sha256": "a9c09c5d41d8f53f6dd072dfcbb50570431cd98162222602028b8168565a89e0",
+          "conditions_sha256": "da56333c5bc4555bec7a14bcc3477e4798078d0c11e883feee2e5db57099dbc5"
+        },
         "execution": {
           "state": "completed"
         },
@@ -1241,9 +1328,10 @@
             "record": {
               "metric": "chi2",
               "conditioning": "mossa_d_three_nu(regime.mossa_2020_rates,regime.conserved_baryon_photon_ratio,calibration.primordial_deuterium_fit)",
-              "observation_sha256": "inline:mossa_2020_bbn_baryon_density",
-              "prediction_sha256": "bridge:cold_baryon_density.cosmo.omega_b",
-              "axis_sha256": "",
+              "observation_sha256": "ab686c0db2b325af2b1f22a18ff3eeab912a469f86b428835d41b809cfbe5308",
+              "prediction_sha256": "52509a35efdc9f404d0727b2c5c4bf939cbeea169f92991b91d1ae99b567aa16",
+              "covariance_sha256": "666e8d46399e740ad1a2a13426ca40aaf2362a5b2c3d44e84e735d54445d8801",
+              "axis_sha256": "597d1cc56a9a9050e948414e24aa4c9066ffa18f25ad61d5d002903824d50590",
               "value": "161976529/51840000",
               "unit": "dimensionless"
             }
@@ -1298,8 +1386,10 @@
           "at.b.fixed": "459327/20000000",
           "at.b.unit": "Dimensionless",
           "chi2": "161976529/51840000",
-          "chi2_min.hi": "161976529/51840000",
-          "chi2_min.lo": "161976529/51840000",
+          "chi2_min": {
+            "lo": "161976529/51840000",
+            "hi": "161976529/51840000"
+          },
           "witness.b": "459327/20000000",
           "witness.b.unit": "Dimensionless"
         }

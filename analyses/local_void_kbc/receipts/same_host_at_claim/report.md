@@ -1,19 +1,34 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-a6ea65aaf21ddfa7061876450bbe5c571674a016c3c8814a435c4cec7cf51dd8`
+- Attempt: `attempt-3aaa483daf31f16c4cf1328ddaac11e8c730734d40e7f35e129572e9667170e5`
 - Target: `analyses/local_void_kbc/candidate.plumb`
-- IR SHA-256: `e320c3955aa6d2bf1d8287d7bac2bb38717ed65ac651ee28a4c78dd22c77b2ff`
-- Inputs SHA-256: `4762b4890ed43deeac57c893ef2d7e4a67dadb5881edc3f826fed1e6bef366b4`
-- Body SHA-256: `117f8e165613e03d98333bbceb6b80f7f8fda7797b472cb300ac7858434a4307`
+- IR SHA-256: `1f653a11d934f6dcdddc6dcd4aad98cef287c95a96dfaa8a54580234912bd962`
+- Inputs SHA-256: `9a45ed53f26602f4f3c0f5029e45d5d23676149ec1e21992c40b29e9d6349ef3`
+- Body SHA-256: `1b1b395e353b9a75f0eb3c24fc0be80e36b21527bb4be47e11fef71f85cbef1d`
+
+## Experiment `same_host_at_claim`
+
+Theory `local_void_kbc`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=3, numeric_literals=5, dropped_assumptions=2, candidate_assumptions=1, price=10
-- Unused Parameters: external, radius, strength
-- Unsatisfied Conditioning: calibration.n4258_only
-- Fixed Parameters: `external = 0.055`, `radius = 228.2 Mpc`, `strength = 0.0000376`
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `local_void_kbc  fixed_point`
+- fixed `external = 0.055`
+- fixed `radius = 228.2 Mpc`
+- fixed `strength = 0.0000376`
+- unused `external, radius, strength`
+- missing premises `calibration.n4258_only, regime.paired_stellar_reduction`
+- premises `open=1`
+- Results are conditional on the recorded premises and apply to this point only.
+- Complexity free_parameters=3, numeric_literals=5, dropped_assumptions=2, candidate_assumptions=1, price=10
+- Study admission `within_limits`
+  - std.cosmology.same_host  price <= 12  actual=10  met
+  - std.cosmology.same_host  free_parameters <= 4  actual=3  met
 
 ## Open Goals
 
@@ -45,4 +60,4 @@ Open premises: `regime.paired_stellar_reduction`
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  [assumptions=10, ontology=1]
+  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  by consistency_graph  [assumptions=10, ontology=1]

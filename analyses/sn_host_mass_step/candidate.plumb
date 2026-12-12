@@ -66,3 +66,74 @@ theory sn_host_mass_step_dovekie extends sn_host_mass_step {
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
 }
+
+-- Registered experiments.
+audit primary_box: sn_host_mass_step against std.cosmology.expansion
+
+audit primary_witness: sn_host_mass_step against std.cosmology.expansion {
+  published fit sn_host_mass_step
+  fix little_h = 0.73264
+  witness from "witness.json" sha256
+      "a5284fff2b06d0e899481656957df75d1f031dd4fcebf7341c48be1b976caf3e"
+  free M_B
+  free b
+  free bc
+  free delay
+}
+
+audit growth: sn_host_mass_step_growth against std.cosmology.growth
+
+audit growth_at_claim: sn_host_mass_step_growth against std.cosmology.growth {
+  published fit sn_host_mass_step
+  fix little_h = 0.73264
+  free M_B
+  free b
+  free bc
+  free delay
+  free sigma8
+}
+
+audit dovekie: sn_host_mass_step_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: sn_host_mass_step_dovekie against std.cosmology.expansion.dovekie {
+  published fit sn_host_mass_step
+  fix little_h = 0.73264
+  free M_B
+  free b
+  free bc
+  free delay
+  free des_offset
+}
+
+audit h0dn: sn_host_mass_step_h0dn against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: sn_host_mass_step_h0dn against std.cosmology.expansion.h0dn {
+  published fit sn_host_mass_step
+  fix little_h = 0.73264
+  free M_B
+  free b
+  free bc
+  free delay
+}
+
+audit same_host: sn_host_mass_step against std.cosmology.same_host
+
+audit same_host_at_claim: sn_host_mass_step against std.cosmology.same_host {
+  published fit sn_host_mass_step
+  fix little_h = 0.73264
+  free M_B
+  free b
+  free bc
+  free delay
+}
+
+audit duality: sn_host_mass_step against std.cosmology.duality
+
+audit duality_at_claim: sn_host_mass_step against std.cosmology.duality {
+  published fit sn_host_mass_step
+  fix little_h = 0.73264
+  free M_B
+  free b
+  free bc
+  free delay
+}

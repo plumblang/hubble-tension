@@ -2,7 +2,7 @@
 
 If residual starlight makes HST Cepheids appear brighter in distant supernova hosts, their inferred distance moduli decrease and the calibrated Hubble constant increases. Mochejska et al. measured optical blends in M31. Stanek & Udalski simulated the effect of worsening angular resolution with LMC Cepheids. The quantitative test here is the later Riess et al. hypothesis for residual brightening *after* the HST photometric corrections. [Mochejska et al., §3 and Table 2](https://arxiv.org/abs/astro-ph/9908293v2) · [Stanek & Udalski, Fig. 3](https://arxiv.org/abs/astro-ph/9909346v1) · [Riess et al. 2024, §3.2 and Fig. 8](https://arxiv.org/abs/2401.04773v1)
 
-**Claim and box.** Write the HST brightening as $b_h=\beta\max(\mu_h-\mu_{4258},0)$ in magnitudes. HST Cepheids measure $\mu_h-b_h$, so the predicted JWST-minus-HST modulus is positive beyond NGC 4258. Riess et al. tune the ramp to $5\log_{10}(73/67.5)=0.170095$ mag at the representative SH0ES modulus 31.7 mag. Their nominal NGC 4258 modulus is 29.397 mag. The benchmark slope is 0.0738582 mag/mag, quoted as approximately 0.07. The study scans from zero to that amplitude. The upper endpoint defines a tension-sized benchmark, with no claim about the prior probability of any slope. The [claim file](claim.json) fixes only the amplitude. Its trial cosmological and supernova coordinates come from the study control. The growth amplitude 0.8 is a trial coordinate within the standard growth box. [Riess et al. 2024, Eq. 2 and Fig. 8](https://arxiv.org/pdf/2401.04773v1) · [Study control](../../baseline/witness.json)
+**Claim and box.** Write the HST brightening as $b_h=\beta\max(\mu_h-\mu_{4258},0)$ in magnitudes. HST Cepheids measure $\mu_h-b_h$, so the predicted JWST-minus-HST modulus is positive beyond NGC 4258. Riess et al. tune the ramp to $5\log_{10}(73/67.5)=0.170095$ mag at the representative SH0ES modulus 31.7 mag. Their nominal NGC 4258 modulus is 29.397 mag. The benchmark slope is 0.0738582 mag/mag, quoted as approximately 0.07. The study scans from zero to that amplitude. The upper endpoint defines a tension-sized benchmark, with no claim about the prior probability of any slope. The [registered `primary_witness` experiment](candidate.plumb) fixes only the amplitude. Its trial cosmological and supernova coordinates come from the study control. The growth amplitude 0.8 is a trial coordinate within the standard growth box. [Riess et al. 2024, Eq. 2 and Fig. 8](https://arxiv.org/pdf/2401.04773v1) · [Study control](../../baseline/witness.json)
 
 **Primary calibration.** Pantheon+ supplies 77 standardized calibrator light curves in 37 Cepheid hosts. Its release includes the Cepheid distances and their uncertainties in the joint covariance. The distances use the Milky Way parallaxes, LMC detached eclipsing binaries and NGC 4258 maser. R22 Table 6 column b gives the host distances with all supernovae removed. For a distance ramp starting at NGC 4258, all three anchors have zero added HST brightening. A fixed additive correction to all Cepheids in one supernova host is exactly its distance column in the Cepheid-only fit. Repeated light curves in the same host therefore inherit the same shift. [Brout et al., Eqs. 14–15 and Appendix C](https://arxiv.org/abs/2202.04077) · [R22, §2.1 and Table 6](https://arxiv.org/pdf/2112.04510v3) · [Release column and covariance definitions](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/README)
 
@@ -87,16 +87,16 @@ python analyses/cepheid_crowding/reference.py --ladder-cache .cache/upstream --p
 |---|---|
 | [primary_box](receipts/primary_box/report.md) | `incomplete` |
 | [primary_witness](receipts/primary_witness/report.md) | `incomplete` |
-| [fixed_pantheon_template](receipts/fixed_pantheon_template/report.md) | `accommodation` |
-| [growth](receipts/growth/report.md) | `consistent` |
-| [growth_at_claim](receipts/growth_at_claim/report.md) | `consistent` |
+| [fixed_pantheon_template](receipts/fixed_pantheon_template/report.md) | `unaffected` |
+| [growth](receipts/growth/report.md) | `unaffected` |
+| [growth_at_claim](receipts/growth_at_claim/report.md) | `unaffected` |
 | [dovekie](receipts/dovekie/report.md) | `incomplete` |
 | [dovekie_at_claim](receipts/dovekie_at_claim/report.md) | `incomplete` |
 | [h0dn](receipts/h0dn/report.md) | `incomplete` |
 | [h0dn_at_claim](receipts/h0dn_at_claim/report.md) | `incomplete` |
 | [same_host](receipts/same_host/report.md) | `incomplete` |
 | [same_host_at_claim](receipts/same_host_at_claim/report.md) | `incomplete` |
-| [duality](receipts/duality/report.md) | `consistent` |
-| [duality_at_claim](receipts/duality_at_claim/report.md) | `consistent` |
+| [duality](receipts/duality/report.md) | `unaffected` |
+| [duality_at_claim](receipts/duality_at_claim/report.md) | `unaffected` |
 
-In `fixed_pantheon_template`, all nine blocks remain `compared` with matching block verdicts. Under strict `--fix`, the fixed crowding `fraction` stays counted in the theory's declared complexity and is read only by the ladder block inside the baseline's proven conflict core, so Plumb's accommodation check returns `accommodation`.
+In `fixed_pantheon_template`, all nine blocks remain `compared`. The unused `sigma8` gives the main label `unaffected`. The fixed crowding `fraction` affects only the ladder block within the baseline’s proven conflict core, so the secondary result is `accommodation`. The growth tests use `sigma8` and leave `fraction` unused. The duality tests use neither parameter.

@@ -42,8 +42,7 @@ Use the release build and embedded standard library pinned in the [study README]
 ```sh
 plumb lock .
 plumb validate .
-plumb audit analyses/timescape/candidate.plumb --scope std.cosmology.expansion \
-  --theory timescape --fix analyses/timescape/claim.json
+plumb audit analyses/timescape/candidate.plumb --case primary_witness --locked
 plumb audit analyses/timescape/candidate.plumb --scope std.cosmology.expansion \
   --theory timescape --witness analyses/timescape/broad_witness.json
 python analyses/timescape/reference.py ../plumb/std --check-receipts

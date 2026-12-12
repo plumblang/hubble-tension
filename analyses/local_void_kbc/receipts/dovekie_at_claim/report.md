@@ -1,21 +1,34 @@
 # Plumb Receipt: `analyses/local_void_kbc/candidate.plumb`
 
-- Attempt: `attempt-e443fb0972891c2b0921ed6ee8a7c7a07f346f539795b1edc4f9746dbc503255`
+- Attempt: `attempt-46967c794e94e4cdbb7a4fd425649c582996ac59a8e317457efe0d0c050a110c`
 - Target: `analyses/local_void_kbc/candidate.plumb`
-- IR SHA-256: `47c739f0c91cf66e45dafa66ed50732bcdf93a60ac02c0faf4964a703da5bd3f`
-- Inputs SHA-256: `3f7b5332f49c6f7a286c338cab929b3fd115b352cbe445b7329a6182d9a827d8`
-- Body SHA-256: `9e9b1b4615f0d9bbb01bfe78a2021f8922f95be63d583900e256c102b2281633`
+- IR SHA-256: `596f7791ac4518f845a50f7ea8d39ad29667e619cd8413c6a0ff326fb1d4849a`
+- Inputs SHA-256: `09af6134ba33942369b9f5f78fe6bee0252ae170c5253b7c2557f86a8d0ed186`
+- Body SHA-256: `8fca31c22c1eb3a9c0fb0e093fe318cc54b50ce9c969f6750146cbadba146ce4`
+
+## Experiment `dovekie_at_claim`
+
+Theory `local_void_kbc_dovekie`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=3, numeric_literals=5, dropped_assumptions=13, candidate_assumptions=1, price=21
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unused Parameters: external, radius, strength
-- Unsatisfied Conditioning: calibration.dovekie_split, calibration.shoes_2022_baseline, ontology.cold_dark_matter
-- Fixed Parameters: `external = 0.055`, `radius = 228.2 Mpc`, `strength = 0.0000376`
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `local_void_kbc_dovekie  fixed_point`
+- fixed `external = 0.055`
+- fixed `radius = 228.2 Mpc`
+- fixed `strength = 0.0000376`
+- unused `external, radius, strength`
+- missing premises `calibration.dovekie_split, calibration.shoes_2022_baseline, calibration.sn_standardization, ontology.cold_dark_matter, regime.r22_kinematic_q0j0, regime.template_near_fiducial`
+- premises `open=2`
+- Results are conditional on the recorded premises and apply to this point only.
+- Complexity free_parameters=3, numeric_literals=5, dropped_assumptions=13, candidate_assumptions=1, price=21
+- Study admission `rejected`
+  - std.cosmology.expansion.dovekie  price <= 12  actual=21  exceeded
+  - std.cosmology.expansion.dovekie  free_parameters <= 4  actual=3  met
 
 ## Open Goals
 
@@ -50,6 +63,6 @@ Open premises: `regime.r22_kinematic_q0j0`, `regime.template_near_fiducial`
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=8, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn BLOCKED(IncompatibleConditioning): `des_dovekie_split_sn` is conditioned on `dovekie_22bin_compression` requiring `calibration.dovekie_split`, which the model does not grant  [assumptions=6, ontology=1]
-  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `calibration.shoes_2022_baseline`, which the model does not grant  [assumptions=12, ontology=1]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  by consistency_graph  [assumptions=8, ontology=2]
+  - std.cosmology.expansion.dovekie::dovekie_sn BLOCKED(IncompatibleConditioning): `des_dovekie_split_sn` is conditioned on `dovekie_22bin_compression` requiring `calibration.dovekie_split`, which the model does not grant  by consistency_graph  [assumptions=6, ontology=1]
+  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `calibration.shoes_2022_baseline`, which the model does not grant  by consistency_graph  [assumptions=12, ontology=1]

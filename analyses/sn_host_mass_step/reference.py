@@ -79,7 +79,7 @@ def check_control_receipt(path, scores):
     ):
         finding = findings[name]
         assert finding["disposition"]["outcome"]["outcome"] == outcome
-        endpoints = [float(Fraction(finding["measures"][key])) for key in ("chi2.lo", "chi2.hi")]
+        endpoints = [float(Fraction(finding["measures"]["chi2"][key])) for key in ("lo", "hi")]
         # Compare 24-node quadrature on source means with the locked decimal
         # means and eight-node rule. Omitting the cross-block moves chi2 by 0.013.
         np.testing.assert_allclose(endpoints, score, rtol=0, atol=1e-6)

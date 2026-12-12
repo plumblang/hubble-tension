@@ -70,3 +70,81 @@ theory extra_radiation_dovekie extends extra_radiation {
 theory additional_radiation extends extra_radiation {
   neff in [3.044, 5]
 }
+
+-- Registered experiments.
+audit primary_box: extra_radiation against std.cosmology.expansion
+
+audit primary_witness: extra_radiation against std.cosmology.expansion {
+  published fit act_neff
+  fix little_h = 0.6686827166
+  fix b = 0.02235638308
+  fix cdm = 0.1146573917
+  fix neff = 2.833508707
+  witness from "witness.json" sha256
+      "530ee53f285d37cd8ae0f332119691b3eadee09382da154bd978f49b05a65e6d"
+  free M_B
+  free delay
+}
+
+audit positive_box: additional_radiation against std.cosmology.expansion
+
+audit growth: extra_radiation against std.cosmology.growth
+
+audit growth_at_claim: extra_radiation against std.cosmology.growth {
+  published fit act_neff
+  fix little_h = 0.6686827166
+  fix b = 0.02235638308
+  fix cdm = 0.1146573917
+  fix neff = 2.833508707
+  free M_B
+  free delay
+}
+
+audit dovekie: extra_radiation_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: extra_radiation_dovekie against std.cosmology.expansion.dovekie {
+  published fit act_neff
+  fix little_h = 0.6686827166
+  fix b = 0.02235638308
+  fix cdm = 0.1146573917
+  fix neff = 2.833508707
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: extra_radiation against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: extra_radiation against std.cosmology.expansion.h0dn {
+  published fit act_neff
+  fix little_h = 0.6686827166
+  fix b = 0.02235638308
+  fix cdm = 0.1146573917
+  fix neff = 2.833508707
+  free M_B
+  free delay
+}
+
+audit same_host: extra_radiation against std.cosmology.same_host
+
+audit same_host_at_claim: extra_radiation against std.cosmology.same_host {
+  published fit act_neff
+  fix little_h = 0.6686827166
+  fix b = 0.02235638308
+  fix cdm = 0.1146573917
+  fix neff = 2.833508707
+  free M_B
+  free delay
+}
+
+audit duality: extra_radiation against std.cosmology.duality
+
+audit duality_at_claim: extra_radiation against std.cosmology.duality {
+  published fit act_neff
+  fix little_h = 0.6686827166
+  fix b = 0.02235638308
+  fix cdm = 0.1146573917
+  fix neff = 2.833508707
+  free M_B
+  free delay
+}

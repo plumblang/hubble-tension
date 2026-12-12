@@ -2,28 +2,83 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "6702e72413c67be8c9f1637f39011cb051152668f9f50be62f61f918736842ee"
+      "78a387c726ffd31b5eb85f53bf8186177211c02d9c4014b7329166838c576ef4"
     ],
-    "attempt_id": "attempt-24ac797c7dfa2a59c60c9f7ee9750349a45f7ccb81aaa194a41a3201e0b00839",
-    "timestamp_utc": "unix:1797026541",
+    "attempt_id": "attempt-a53e1bc4a9ff175611a4083f555bff64213b68fecf186d6dedcf2eb695b4d90e",
+    "timestamp_utc": "unix:1797048434",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/pmf_baryon_clumping/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "107935c47bede6ecf6bebbd342562b04647fe5d47124ccf53dabec7d887a4d61",
-    "ir_sha256": "e5bd8a0f6b203ec6349b4ed2571437bbae0d34e989e425a41ab33d7e25b588db",
-    "body_sha256": "4c7c9047636434238d6da03a2e6d2b4039200617d633edf04cbca6a97a228acb",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "pmf_baryon_clumping_dovekie",
+      "scope": "std.cosmology.expansion.dovekie",
+      "fix_sha256": "b3c75510904fc3f077b29c52e5f754ce63b7669cc3c5577d08158b7f099eaebc"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "19edf5d75bb5b30779ad77cfe7a71346b1d49c6d4a2fdd919c2e4851dd9ef65f",
+    "ir_sha256": "3afa4ff93db0edb7d2b2bed90e47e0b1645950d399d80cb0a71afab9d8534486",
+    "body_sha256": "30b9367a0a505c23cc45bb404fe0e756afd3e0b3ce5c60dfd6fedfde198bc5ce",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "dovekie_at_claim",
+        "theory": "pmf_baryon_clumping_dovekie",
+        "free_parameters": [
+          "M_B",
+          "delay",
+          "des_offset"
+        ],
+        "published_fit": "jedamzik_pmf_shoes_medians"
+      },
+      "empirical": "conflict",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "fixed_slice",
+        "theory": "pmf_baryon_clumping_dovekie",
+        "fixed": {
+          "b": "0.02279",
+          "bc": "0.14199",
+          "little_h": "0.6993",
+          "pmf": "9.6e-16 T"
+        },
+        "singletons": {},
+        "profiled": {
+          "des_offset": {
+            "lo": "-1 mag",
+            "hi": "1 mag"
+          }
+        },
+        "whole_box": {},
+        "unprobed": [
+          "M_B",
+          "delay"
+        ],
+        "constraints": []
+      },
+      "conflicts": [
+        "std.cosmology.expansion.dovekie::dovekie_sn"
+      ],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
       "status": "contradicted",
       "secondary_statuses": [
-        "incomplete",
-        "unaffected"
+        "incomplete"
       ],
-      "next_action": "retire",
+      "next_action": "review_slice",
       "complexity": {
         "free_parameters": 2,
         "numeric_literals": 31,
@@ -31,19 +86,27 @@
         "dropped_assumptions": 6,
         "price": 39
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.expansion.dovekie",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 39
+          },
+          {
+            "scope": "std.cosmology.expansion.dovekie",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 2
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "fixed_parameters": {
-        "b": "0.02279",
-        "bc": "0.14199",
-        "little_h": "0.6993",
-        "pmf": "9.6e-16 T"
-      }
+      ]
     },
     "axiom_summary": {
       "counts": {
@@ -127,7 +190,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "e5bd8a0f6b203ec6349b4ed2571437bbae0d34e989e425a41ab33d7e25b588db",
+    "ir_sha256": "3afa4ff93db0edb7d2b2bed90e47e0b1645950d399d80cb0a71afab9d8534486",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -154,6 +217,11 @@
                 "benchmark.desi_dr2_lrg3_elg1",
                 "benchmark.sdss_desi_lya_forest_volume"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -267,11 +335,25 @@
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "mag"
+          ],
+          "rows_sha256": "db79a8884d48377e963d536a5b0dccd66fc9188862a09d7c610db5d199bb7629",
+          "data_sha256": "26d8e6c59a039b9787fdf1da2fc4771000e1effd4d9cd6d3b71b5b1d0f7b0531",
+          "uncertainty_sha256": "40279ae7feffd2f82317fb707e32c4bf0217e937518bf5f13b7e0b6af61a0ce5",
+          "conditions_sha256": "b6fe0e10c50a479b157c6390797d15a954c04b55f1d1d4acb9956b0c46548db5"
+        },
         "execution": {
           "state": "completed"
         },
@@ -355,15 +437,19 @@
           "at.b.unit": "Dimensionless",
           "at.bc.fixed": "14199/100000",
           "at.bc.unit": "Dimensionless",
-          "at.des_offset.hi": "1",
-          "at.des_offset.lo": "-1",
+          "at.des_offset": {
+            "lo": "-1",
+            "hi": "1"
+          },
           "at.des_offset.unit": "mag",
           "at.little_h.fixed": "6993/10000",
           "at.little_h.unit": "Dimensionless",
           "at.pmf.fixed": "3/3125000000000000",
           "at.pmf.unit": "T",
-          "chi2.hi": "1606176272387440407/35184372088832",
-          "chi2.lo": "553681889246462052015/18446744073709551616",
+          "chi2": {
+            "lo": "553681889246462052015/18446744073709551616",
+            "hi": "1606176272387440407/35184372088832"
+          },
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false",
           "search.margin_recovery": "taylor_model"
@@ -398,6 +484,11 @@
                 "benchmark.sn2012cg_event",
                 "benchmark.sn2012fr_event"
               ],
+              "tables": {
+                "sha256:e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -515,8 +606,10 @@
         "checker_id": "consistency_graph",
         "bridge_id": "flat_lcdm_background.sn.m_b_pantheon_plus",
         "measures": {
-          "at.M_B.hi": "-191/10",
-          "at.M_B.lo": "-98/5",
+          "at.M_B": {
+            "lo": "-98/5",
+            "hi": "-191/10"
+          },
           "at.M_B.unit": "mag",
           "at.b.fixed": "2279/100000",
           "at.b.unit": "Dimensionless",

@@ -38,7 +38,7 @@ The cosmology stays fixed in the at-claim column. The unreported absolute magnit
 | growth | [incomplete](receipts/growth/report.md) | [incomplete](receipts/growth_at_claim/report.md) | DESI velocity and DES shear require perturbations. |
 | dovekie | [incomplete](receipts/dovekie/report.md) | [contradicted](receipts/dovekie_at_claim/report.md) | DR2 template transfer. At the claim, Plumb certifies SN χ² ≥ 27.373 against 27 across the offset range with a Taylor-model enclosure, matching the independent additive-offset fit (27.373). |
 | h0dn | [incomplete](receipts/h0dn/report.md) | [incomplete](receipts/h0dn_at_claim/report.md) | V00 flow cosmography, CMB compression and BAO transfer. |
-| same_host | [unaffected](receipts/same_host/report.md) | [unaffected](receipts/same_host_at_claim/report.md) | Zero host correction gives χ² = 5.060. The initial angle is unused in this scope. The theory exceeds the price limit of 12. |
+| same_host | [unaffected](receipts/same_host/report.md) | [unaffected](receipts/same_host_at_claim/report.md) | Zero host correction gives χ² = 5.060. The test leaves `theta_i`, `log_zc` and `f_c` unused. The theory exceeds the price limit of 12. |
 | duality | [incomplete](receipts/duality/report.md) | [incomplete](receipts/duality_at_claim/report.md) | The flat-ΛCDM reduction requires a verified transfer to this early history. |
 
 In a separate D-only test that propagates nuclear-rate uncertainty, the three-neutrino PArthENoPE likelihood gives χ² = 0.588 (Jhaveri) and 2.086 (Poulin). PRIMAT gives 9.176 and 16.717 at the same points. The Jhaveri crossing is removed by a 2.2% increase in the theoretical width at fixed central abundance. [Nuclear-rate comparisons and receipts](../../research/bbn_rates/README.md)

@@ -52,7 +52,7 @@ def main():
                     mean += wx * wy * cell_mean
                     sigma += wx * wy * cell_sigma
             chi2 = (mean - Fraction("2.527e-5"))**2 / (sigma**2 + Fraction("3e-7")**2)
-            if any(Fraction(measures[f"chi2_min.{side}"]) != chi2 for side in ("lo", "hi")):
+            if any(Fraction(measures["chi2_min"][side]) != chi2 for side in ("lo", "hi")):
                 raise ValueError(f"{name} disagrees with released grid")
             print(f"{name:24}  10^5 D/H = {float(mean * 100000):.8f} "
                   f"+- {float(sigma * 100000):.8f}  chi2 = {float(chi2):.6f}")

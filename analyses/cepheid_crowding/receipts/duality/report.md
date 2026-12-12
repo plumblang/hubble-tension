@@ -1,16 +1,36 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-ee5ff4be611f61729f63c2b8c19d421a06df2d54fe6ea4a414fff5c4e14f56b9`
+- Attempt: `attempt-07131ca312359c2a97955d8ac6e8973a43f6d66c03c3aee42305d7f49d212edc`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `e89bd79050407dde7f168c893705e7af8b059a8936dd04dfba5d98654aad4dd4`
-- Inputs SHA-256: `811a0186e8da0467b65bd6d6cfa9f75cea36695cc0e29477547106ff600c7687`
-- Body SHA-256: `b56406356edb54e97df214afea294a0a4f158007f925b674eac4591d2db6609f`
+- IR SHA-256: `14039723da5a6afc5bb61190ce9bdcc57fc8e3a0e6914000118a9abae7433c49`
+- Inputs SHA-256: `314f44ba95780b4dcb200bc5e58b08d9a6fdc83382618ef351facd92f8941b7b`
+- Body SHA-256: `02e4f2af92ceca061bc0e546d887c4ec223501c11ab49e4ef54531c633ba3674`
+
+## Experiment `duality`
+
+Theory `cepheid_crowding`.
+Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `fraction`, `little_h`, `sigma8`.
 
 ## Audit Summary
 
-- Status: `consistent`
-- Next Action: `hold_for_promotion`
-- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=5, price=5
+- Status: `unaffected`
+- Next Action: `reduce_freedom`
+- empirical `agreement`
+- scope `complete`
+- surplus `no_active_readers`
+- domain `cepheid_crowding  declared_domain`
+- unprobed `little_h, b, bc, M_B, delay, sigma8, fraction`
+- unused `fraction, sigma8`
+- premises `open=2`
+- baseline `flat_lcdm_duality  no_active_readers`
+- readers `fraction  []`
+- readers `sigma8  []`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Agreement alone does not establish independent predictive power.
+- Complexity free_parameters=2, numeric_literals=3, dropped_assumptions=0, candidate_assumptions=5, price=5
+- Study admission `within_limits`
+  - std.cosmology.duality  price <= 12  actual=5  met
+  - std.cosmology.duality  free_parameters <= 4  actual=2  met
 
 ## Open Goals
 
@@ -42,4 +62,4 @@ Open premises: `regime.flat_lcdm_background`, `regime.template_near_fiducial`
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt COMPARED(chi2=841/225 dimensionless)  [assumptions=5, ontology=1]
+  - std.cosmology.duality::duality_tilt COMPARED(chi2=841/225 dimensionless)  by consistency_graph  [assumptions=5, ontology=1]

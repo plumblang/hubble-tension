@@ -1,25 +1,73 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-6c87e2ae74c090443efc503f44d59c430fbc6da2a18beb3dc47b73bb282f2cc2",
-    "timestamp_utc": "unix:1797026538",
+    "attempt_id": "attempt-c6547fbaf722cd08bd7a33bfb8a75b1f925d258aa7c3c8c4ca98dcd034b79ebe",
+    "timestamp_utc": "unix:1797048432",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/late_w0wa/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "ad319208ca06cd70a1a8a110ed88cab261107b23399db168ddd8dc7c6e560ccc",
-    "ir_sha256": "9de3f126e6005ba5a33794d08e7ec2e99c32c6ae2638f2abbe8e7e5cf7e00ab9",
-    "body_sha256": "39a2c0f67be67e5fa6fcbabcf5427d2a71889d123d8933d634803427925f7db3",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "late_w0wa_at_claim",
+      "scope": "std.cosmology.duality"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "fac6c791c9575f0a34978298a4c0c2ba95749e32402e37f5b429e6ad57838373",
+    "ir_sha256": "1bb73ff19219af5a2e813276bd2d8fafe96c83a6e97f786d3fa850411e879260",
+    "body_sha256": "956035d27d74ae967bd337fe7d70ff21bf4cbedcf16010ab361d9155eb1b8d86",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
+      "experiment": {
+        "name": "duality_at_claim",
+        "theory": "late_w0wa_at_claim",
+        "free_parameters": [
+          "M_B",
+          "delay"
+        ],
+        "published_fit": "desi_cpl"
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "late_w0wa_at_claim",
+        "fixed": {},
+        "singletons": {
+          "b": "0.02223616255",
+          "bc": "0.14127932985",
+          "little_h": "0.6751241299",
+          "w0": "-0.841069645",
+          "wa": "-0.6038280614"
+        },
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "M_B",
+          "delay"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "M_B",
+        "delay"
       ],
-      "next_action": "escalate_tier",
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 2,
         "numeric_literals": 17,
@@ -27,13 +75,23 @@
         "dropped_assumptions": 1,
         "price": 20
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
-      "unused_parameters": [
-        "M_B",
-        "delay"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 20
+          },
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 2
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
         "regime.template_near_fiducial"
       ]
@@ -86,7 +144,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "9de3f126e6005ba5a33794d08e7ec2e99c32c6ae2638f2abbe8e7e5cf7e00ab9",
+    "ir_sha256": "1bb73ff19219af5a2e813276bd2d8fafe96c83a6e97f786d3fa850411e879260",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -117,6 +175,11 @@
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }

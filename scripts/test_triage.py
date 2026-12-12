@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -9,6 +10,70 @@ from threading import Event
 from unittest.mock import patch
 
 import triage
+
+
+class ArchiveTest(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.old = Path(temporary.name) / "old"
+        self.new = Path(temporary.name) / "new"
+        self.old.mkdir()
+        self.new.mkdir()
+        self.original = self.old / "report.md"
+        self.updated = self.new / "report.md"
+        self.original.write_bytes(b"# Check\n- Attempt: `original`\nEvidence\n")
+        self.updated.write_bytes(b"# Check\n- Attempt: `current`\nEvidence\n")
+        self.receipt = {"envelope": {"attempt_id": "current"}}
+        self.diff = {
+            "old_attempt_id": "original", "new_attempt_id": "current",
+            "same_body": True, "scientific": [], "policy": [],
+            "provenance": [{"path": "/envelope/compiler_sha256"}],
+            "packaging": [{"path": "/envelope/timestamp_utc"},
+                          {"path": "/envelope/certificate_memo_hits"}],
+        }
+
+    def check(self):
+        with patch.object(triage, "query", return_value=self.diff) as query:
+            triage.record_receipt(self.new, self.old, self.receipt, True, binary="plumb")
+            query.assert_called_once_with("plumb", "diff",
+                                         self.old.resolve() / "receipt.json",
+                                         self.new.resolve() / "receipt.json")
+
+    def test_only_the_validated_binary_and_its_attempt_can_vary(self):
+        self.check()
+        for path in ["build_id", "inputs_sha256", "ir_sha256", "workspace_lock_sha256",
+                     "body_sha256", "target", "predecessor_attempt_id"]:
+            with self.subTest(path=path):
+                self.diff["provenance"].append({"path": f"/envelope/{path}"})
+                with self.assertRaisesRegex(ValueError, "receipt mismatch"):
+                    self.check()
+                self.diff["provenance"].pop()
+        self.diff["provenance"].clear()
+        with self.assertRaisesRegex(ValueError, "receipt mismatch"):
+            self.check()
+
+    def test_scientific_evidence_and_policy_must_match(self):
+        for key in ["scientific", "policy"]:
+            self.diff[key].append({"path": "/body/audit_summary"})
+            with self.assertRaisesRegex(ValueError, "receipt mismatch"):
+                self.check()
+            self.diff[key].clear()
+        self.diff["same_body"] = False
+        with self.assertRaisesRegex(ValueError, "receipt mismatch"):
+            self.check()
+
+    def test_report_and_attempt_must_match_exactly(self):
+        for data in [b"\n- Attempt: `original`\nEvidence\n",
+                     b"# Check\n- Attempt: `forged`\nEvidence\n",
+                     b"# Check\n- Attempt: `current`\nEvidence!\n",
+                     b"# Check\n- Attempt: `current`\n- Attempt: `current`\nEvidence\n"]:
+            self.updated.write_bytes(data)
+            with self.assertRaisesRegex(ValueError, "report mismatch"):
+                self.check()
+        self.receipt["envelope"]["attempt_id"] = "stale"
+        with self.assertRaisesRegex(ValueError, "receipt mismatch"):
+            self.check()
 
 
 class DragPointTest(unittest.TestCase):
@@ -59,7 +124,16 @@ class JointExclusionTest(unittest.TestCase):
         receipt = {
             "envelope": {"body_sha256": "fixture"},
             "body": {
-                "audit_summary": {"status": status, "next_action": "escalate_tier"},
+                "audit_summary": {
+                    "status": status, "next_action": "escalate_tier",
+                    "empirical": "conflict" if status == "contradicted" else "undetermined",
+                    "coverage": "incomplete" if coverage.get("incomplete") else "complete",
+                    "tested_domain": {"kind": "declared_domain"},
+                    "study_admission": {"status": "rejected", "limits": []},
+                    "predictive_surplus": {"status": "not_assessed"},
+                    "unused_parameters": [], "non_identifiable": {},
+                },
+                "axiom_summary": {"counts": {"open_premises": 2}},
                 "coverage": coverage,
                 "findings": {
                     f"{triage.PRIMARY}::{name}": finding for name, finding in findings.items()
@@ -135,9 +209,9 @@ class JointExclusionTest(unittest.TestCase):
                 "outcome": "conflict", "kind": "certified_enclosure", "method": "statistical_comparison",
             }},
             "observed": [{"name": "bao"}],
-            "measures": {"chi2_min.lo": "253229/10000", "chi2_min.hi": "100"},
+            "measures": {"chi2_min": {"lo": "253229/10000", "hi": "100"}},
         }
-        shape = {**conflict, "observed": [{"name": "sn"}], "measures": {"chi2.lo": "301/10"}}
+        shape = {**conflict, "observed": [{"name": "sn"}], "measures": {"chi2": {"lo": "301/10", "hi": "40"}}}
         row, cells = self.build_index({}, "contradicted", {"shape": shape, "bao": conflict})
         self.assertEqual(row["chi2"], "bao ≥ 25.322, sn ≥ 30.100")
         self.assertEqual(cells["χ² certificate on evaluated observations"], row["chi2"])
@@ -147,6 +221,16 @@ class JointExclusionTest(unittest.TestCase):
         joint = {**multi, "measures": {"conditional.observed": "sn", "conditional.chi2.lo": "101/3"}}
         row, _ = self.build_index({}, "contradicted", {"bao": conflict, "global_joint": joint})
         self.assertEqual(row["chi2"], "sn ≥ 33.666 (given the other core budgets)")
+
+    def test_exact_outward_rounding_and_independent_admission(self):
+        compared = {"disposition": {"disposition": "evaluated", "outcome": {
+            "outcome": "compared", "record": {"metric": "chi2", "value": {"lo": "1/3", "hi": "2/3"}},
+        }}}
+        self.assertEqual(triage.chi2(compared), "[0.333, 0.667]")
+        row, cells = self.build_index({"incomplete": 1}, "contradicted", {"control": compared})
+        self.assertEqual(cells["Evidence / coverage"], "conflict / incomplete")
+        self.assertEqual(cells["Admission"], "rejected")
+        self.assertEqual(row["open_premises"], 2)
 
     def test_outside_conflicts_group_repeated_observations_only_within_the_same_fit(self):
         def case(name, fit, symbols, outside):
@@ -279,42 +363,48 @@ class CampaignTest(unittest.TestCase):
         first = triage.AuditCase("primary_box", triage.PRIMARY, "test")
         second = triage.AuditCase("primary_witness", triage.PRIMARY, "test")
         cases = {"baseline": [control], "early_dark_energy": [first, second], "extra_radiation": [first]}
-        findings = {"scope::early": {
-            "disposition": {"outcome": {"outcome": "conflict"}},
-            "observed": [{
-                "name": "cmb",
-                "symbol": "std.cosmology.cmb.early_lcdm.planck_pr4_camspec_compressed",
-                "lineage": {"tags": ["benchmark.planck_pr4_camspec_ttteee"]},
-            }],
-        }}
+        def stub_annotation(binary, row, case, run, control, study_digest):
+            self.assertEqual(control.attempt, "baseline/primary_box")
+            self.assertTrue(run.attempt.endswith(case.name))
+            self.assertTrue(study_digest)
+            row.update(fit_id="demo", fit_source="urn:demo", conflict_lineage=[{
+                "observations": ["lab.cmb"], "unrelated_to_fit_and_control": False,
+                "fit_relation": "shares_fit_inputs", "control_relation": "control_tension",
+                "shared_families": ["planck"],
+            }])
+
         release_control = Event()
 
-        def stub_audit(runner, folder, temporary, check, case):
+        def stub_audit(runner, folder, temporary, check, case, binary):
             if folder.name == "early_dark_energy" and case == second:
                 release_control.set()
             if folder.name == "baseline" and parallel:
                 self.assertTrue(release_control.wait(timeout=5))
             return ({
                 "case": case.name, "status": "contradicted", "cores": [],
+                "empirical": "conflict", "coverage": "incomplete",
+                "domain": "declared_domain",
+                "study_admission": {"status": "not_applicable", "limits": []},
                 "baseline_core": [], "blocked_blocks": [], "conflicting_blocks": [],
                 "joint_excluded": ["overlapping_block"],
                 "receipt": "receipt.json", "chi2": "≥ 10.000",
-            }, findings, {"kind": case.kind, "wall_seconds": 0.5, "cpu_seconds": 0.5})
+            }, triage.Run(temporary, f"{folder.name}/{case.name}"), {"kind": case.kind, "wall_seconds": 0.5, "cpu_seconds": 0.5})
 
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            analyses = [root / "extra_radiation", root / "early_dark_energy"]
+            (root / "study.plumb").write_text("study demo {}")
+            registry = {root / name: entries for name, entries in cases.items()}
             with (
                 patch.object(triage, "ROOT", root),
-                patch.object(triage, "audit_cases", side_effect=lambda folder: cases[folder.name]),
+                patch.object(triage, "annotate", side_effect=stub_annotation),
                 patch.object(triage, "audit", side_effect=stub_audit),
             ):
                 parallel = False
-                serial = triage.audit_campaign("plumb", analyses, root, False, jobs=1)
+                serial = triage.audit_campaign("plumb", registry, root, False, jobs=1, binary="plumb")
                 triage.write_index(serial, check=False)
                 release_control.clear()
                 parallel = True
-                concurrent = triage.audit_campaign("plumb", analyses, root, False, jobs=2)
+                concurrent = triage.audit_campaign("plumb", registry, root, False, jobs=2, binary="plumb")
                 triage.write_index(concurrent, check=True)
 
         self.assertEqual(list(concurrent["analyses"]), ["early_dark_energy", "extra_radiation"])
@@ -412,7 +502,7 @@ class JobsTest(unittest.TestCase):
         ]:
             with self.subTest(options=options):
                 result = subprocess.run(
-                    [sys.executable, triage.__file__, "--plumb", sys.executable, *options],
+                    [sys.executable, triage.__file__, "--plumb", os.environ.get("PLUMB_BIN", "plumb"), *options],
                     capture_output=True, text=True,
                 )
                 self.assertEqual(result.returncode, 2)

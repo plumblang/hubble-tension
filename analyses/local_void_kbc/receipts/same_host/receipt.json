@@ -1,22 +1,69 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-0470a76f834543adc8f993f2b4c52cd43085c15d29643fe2a028615e1b026519",
-    "timestamp_utc": "unix:1797026539",
+    "attempt_id": "attempt-afcd95e23a752a13247dd0e54dfa9b23617dd71b8f89b460c9e79d5553319293",
+    "timestamp_utc": "unix:1797048433",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/local_void_kbc/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "7c3023900c1b22fe257f79b95b6049e285bbb032d5f788fca87cb2789883a33f",
-    "ir_sha256": "edac056148e11707a8089ae524c28e8af3a20c98ec7424e5b39b65042d38de55",
-    "body_sha256": "5662703ced5165ff43d92b4f3a0bc658951a10c99b9885cf52e1541cace1ad75",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "local_void_kbc",
+      "scope": "std.cosmology.same_host"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "e9d751fb27655bf7cd3982e56bc7bf90903a89da7502f2a3bfef85cb323cd752",
+    "ir_sha256": "506624330f40b71e0e7d21a85492f493a8394dc2f3555d1f6183297b4d5fdc33",
+    "body_sha256": "db0513bdc0ec00f6c57eb548bb59bd0407ffc41c55a1a45c908c2aa9673908e8",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "same_host",
+        "theory": "local_void_kbc",
+        "free_parameters": [
+          "external",
+          "radius",
+          "strength"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "local_void_kbc",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "radius",
+          "strength",
+          "external"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "external",
+        "radius",
+        "strength"
+      ],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
       "status": "incomplete",
-      "next_action": "escalate_tier",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 3,
         "numeric_literals": 5,
@@ -24,13 +71,26 @@
         "dropped_assumptions": 2,
         "price": 10
       },
-      "unused_parameters": [
-        "external",
-        "radius",
-        "strength"
-      ],
+      "study_admission": {
+        "status": "within_limits",
+        "limits": [
+          {
+            "scope": "std.cosmology.same_host",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 10
+          },
+          {
+            "scope": "std.cosmology.same_host",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 3
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
-        "calibration.n4258_only"
+        "calibration.n4258_only",
+        "regime.paired_stellar_reduction"
       ]
     },
     "axiom_summary": {
@@ -76,7 +136,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "edac056148e11707a8089ae524c28e8af3a20c98ec7424e5b39b65042d38de55",
+    "ir_sha256": "506624330f40b71e0e7d21a85492f493a8394dc2f3555d1f6183297b4d5fdc33",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
@@ -99,6 +159,12 @@
                 "std.astronomy.ladder.same_host.r22_ceph_host_overlap"
               ],
               "tags": [],
+              "tables": {
+                "sha256:902b537baf2999a5e0a4006aa714c5068f0900d0f9fe8335d215c55e9a32ba11": [
+                  "mu_ceph_r24_printed",
+                  "mu_trgb_f115w"
+                ]
+              },
               "releases": {},
               "objects": {}
             }

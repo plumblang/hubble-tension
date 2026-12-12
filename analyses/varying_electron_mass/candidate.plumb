@@ -73,3 +73,91 @@ theory varying_electron_mass_parthenope extends varying_electron_mass {
   predict bbn.deuterium_ratio = pisanti_2021_standard_dh(baryons)
     assuming regime.pisanti_2021_standard_fit, calibration.primordial_deuterium_fit
 }
+
+-- Registered experiments.
+audit primary_box: varying_electron_mass against std.cosmology.expansion
+
+audit primary_witness: varying_electron_mass against std.cosmology.expansion {
+  published fit act_me
+  fix little_h = 0.6949951035
+  fix b = 0.02269756303
+  fix cdm = 0.1199036898
+  fix mass_ratio = 1.007901667
+  witness from "witness.json" sha256
+      "b956d996694058d6cef6d0bdaf771efc578da22b74756c7bf6f05a0f6a5ac916"
+  free M_B
+  free delay
+}
+
+audit parthenope_at_claim: varying_electron_mass_parthenope against std.cosmology.expansion {
+  published fit act_me
+  fix little_h = 0.6949951035
+  fix b = 0.02269756303
+  fix cdm = 0.1199036898
+  fix mass_ratio = 1.007901667
+  witness from "witness.json" sha256
+      "b956d996694058d6cef6d0bdaf771efc578da22b74756c7bf6f05a0f6a5ac916"
+  free M_B
+  free delay
+}
+
+audit growth: varying_electron_mass against std.cosmology.growth
+
+audit growth_at_claim: varying_electron_mass against std.cosmology.growth {
+  published fit act_me
+  fix little_h = 0.6949951035
+  fix b = 0.02269756303
+  fix cdm = 0.1199036898
+  fix mass_ratio = 1.007901667
+  free M_B
+  free delay
+}
+
+audit dovekie: varying_electron_mass_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: varying_electron_mass_dovekie against std.cosmology.expansion.dovekie {
+  published fit act_me
+  fix little_h = 0.6949951035
+  fix b = 0.02269756303
+  fix cdm = 0.1199036898
+  fix mass_ratio = 1.007901667
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: varying_electron_mass against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: varying_electron_mass against std.cosmology.expansion.h0dn {
+  published fit act_me
+  fix little_h = 0.6949951035
+  fix b = 0.02269756303
+  fix cdm = 0.1199036898
+  fix mass_ratio = 1.007901667
+  free M_B
+  free delay
+}
+
+audit same_host: varying_electron_mass against std.cosmology.same_host
+
+audit same_host_at_claim: varying_electron_mass against std.cosmology.same_host {
+  published fit act_me
+  fix little_h = 0.6949951035
+  fix b = 0.02269756303
+  fix cdm = 0.1199036898
+  fix mass_ratio = 1.007901667
+  free M_B
+  free delay
+}
+
+audit duality: varying_electron_mass against std.cosmology.duality
+
+audit duality_at_claim: varying_electron_mass against std.cosmology.duality {
+  published fit act_me
+  fix little_h = 0.6949951035
+  fix b = 0.02269756303
+  fix cdm = 0.1199036898
+  fix mass_ratio = 1.007901667
+  free M_B
+  free delay
+}

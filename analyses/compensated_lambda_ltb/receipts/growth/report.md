@@ -1,20 +1,33 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-641e490c741b4108c0cfdf2714301b0430030a0191541be85283fea967495de4`
+- Attempt: `attempt-c97024b606a15985f95c980fe9196de681bc65f2ec98f6bd7e2bffca7182014a`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
-- IR SHA-256: `45287a7b49dfbb416029b192459010863d45db21c11a06a4451ab985189f20dc`
-- Inputs SHA-256: `9b63ef8b1bf775c7d38e137bfc4e8a14f36e6d70f0dbfa0ae9119e6440860116`
-- Body SHA-256: `0b4dd3d0ecb02db6df800ec72f6d27168554e48eecfcdcdab54681865da0733c`
+- IR SHA-256: `50bf3f6982f687ea57e8ad6157cfe92ce18559631fd66bc4e6658371b64288ab`
+- Inputs SHA-256: `00a0ce73e5c156e248103bda8222bc53d7dbebb3fc6c508c0d3497423f298602`
+- Body SHA-256: `d07ebe62012626303e6d27b89a8651296213ccbe0dc20a9dbe052d2e1c0478bd`
+
+## Experiment `growth`
+
+Theory `compensated_lambda_ltb`.
+Unfixed coordinates `M_B`, `b`, `boundary_redshift`, `central_contrast`, `delay`, `little_h`, `matter_h2`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=7, numeric_literals=7, dropped_assumptions=3, candidate_assumptions=8, price=17
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
-- Unused Parameters: M_B, b, boundary_redshift, central_contrast, delay, little_h, matter_h2
-- Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `compensated_lambda_ltb  declared_domain`
+- unprobed `little_h, matter_h2, b, M_B, delay, central_contrast, boundary_redshift`
+- unused `M_B, b, boundary_redshift, central_contrast, delay, little_h, matter_h2`
+- missing premises `regime.s8_reduction, regime.shapefit_response, regime.velocity_index`
+- premises `open=3`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=7, numeric_literals=7, dropped_assumptions=3, candidate_assumptions=8, price=17
+- Study admission `rejected`
+  - std.cosmology.growth  price <= 12  actual=17  exceeded
+  - std.cosmology.growth  free_parameters <= 4  actual=7  exceeded
 
 ## Open Goals
 
@@ -49,5 +62,5 @@ Open premises: `regime.s8_reduction`, `regime.shapefit_response`, `regime.veloci
 
 ## Findings
 
-  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  [assumptions=4, ontology=1]
-  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  [assumptions=3, ontology=1]
+  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  by consistency_graph  [assumptions=4, ontology=1]
+  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  by consistency_graph  [assumptions=3, ontology=1]

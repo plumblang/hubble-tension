@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/extra_radiation/signed_ruler.plumb`
 
-- Attempt: `attempt-676152a9fb381dae2dbcad5ebee00f5e9d39980e66034dc80e7c520073af2a39`
+- Attempt: `attempt-a496a8c4079572c351297ed5bf9e05ffb9a5fe9d18ab878d6d104defcb53b13a`
 - Target: `analyses/extra_radiation/signed_ruler.plumb`
-- IR SHA-256: `ef1ded7bc36c13033e6a880afae2292e91758dd4d01a5353ad089d95bb823bb4`
-- Inputs SHA-256: `83a277ada6f2cf5dfe0aaa97a6d87fff65f5d1d9f421d8e523251735929f85a9`
-- Body SHA-256: `642a63217559e3c59114de89af12acb0e9a88e7c72197f27c49a0b452df3bc84`
+- IR SHA-256: `70b1adc585b9d5252c551d860fa7b1b218b041bec020f468b7b74aef4e7d098a`
+- Inputs SHA-256: `d3593e8598bbd9b5b9ddd60e47c95fdcc87d95e6d6e77f986aeec1be10e05992`
+- Body SHA-256: `053bba67c7a4d9dc7dcc8b447c22cb0ea1dd21ff109e04039c2c96f59602e861`
 
 ## External backend point
 
@@ -43,4 +43,4 @@ Open premises: `numeric.gl8_quadrature`, `regime.low_redshift_flat_matter_lambda
 
 ## Findings
 
-  - baseline.conditional_desi::bao_desi_dr2 COMPARED(chi2=[321178917790160424701/18446744073709551616, 20283096021360364011/1152921504606846976] (~[17.411144, 17.592781]))  [assumptions=17, ontology=1]
+  - baseline.conditional_desi::bao_desi_dr2 COMPARED(chi2=[321178917790160424701/18446744073709551616, 20283096021360364011/1152921504606846976] (~[17.411144, 17.592781]))  by bounded_gaussian  [assumptions=17, ontology=1]

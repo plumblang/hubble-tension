@@ -1,22 +1,74 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-ac21b1f6a7303c392acfb0d4caba7ed0506b1eac0dbd45d2de5815f580e427b3",
-    "timestamp_utc": "unix:1797026530",
+    "attempt_id": "attempt-d1c12dba96a9a8f076f1a877f3baf1aef8611da4528ca7da9d73b0444f518f5a",
+    "timestamp_utc": "unix:1797048424",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/extra_radiation/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "d4b734c9ebc90840e046b9f28fabf4e088720c582febaeb2f7e7d28030026222",
-    "ir_sha256": "887031078520a100cd05ef5b5b600da007e06f3d7dceda19bedf673f17e4b711",
-    "body_sha256": "c7e4310f7da2b5ead34c9254dd2e8f74e11d486c728c82fc6ae608c6863a7d43",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "extra_radiation",
+      "scope": "std.cosmology.duality"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "54f59c8ccdec8acae7e9fb8fea27e79688288648f2bd6c640cd805c2580bf3c0",
+    "ir_sha256": "bcf6e44782e2d28301ad51f53ad3ab0b07009ca815aeb630a290aa7d79494b37",
+    "body_sha256": "6b393e27cee1624ffdbdaf8b8ab4f5ff09755cd604b7f4bde8599d6c6d071679",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "duality",
+        "theory": "extra_radiation",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "cdm",
+          "delay",
+          "little_h",
+          "neff"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "extra_radiation",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "b",
+          "M_B",
+          "delay",
+          "neff",
+          "cdm"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "cdm",
+        "neff"
+      ],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
       "status": "incomplete",
-      "next_action": "escalate_tier",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 4,
         "numeric_literals": 5,
@@ -24,8 +76,26 @@
         "dropped_assumptions": 2,
         "price": 11
       },
+      "study_admission": {
+        "status": "within_limits",
+        "limits": [
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 11
+          },
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 4
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
-        "ontology.cold_dark_matter"
+        "ontology.cold_dark_matter",
+        "regime.template_near_fiducial"
       ]
     },
     "axiom_summary": {
@@ -78,7 +148,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "887031078520a100cd05ef5b5b600da007e06f3d7dceda19bedf673f17e4b711",
+    "ir_sha256": "bcf6e44782e2d28301ad51f53ad3ab0b07009ca815aeb630a290aa7d79494b37",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -109,6 +179,11 @@
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }

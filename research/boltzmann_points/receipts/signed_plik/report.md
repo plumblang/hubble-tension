@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/extra_radiation/signed_plik.plumb`
 
-- Attempt: `attempt-b8081a7c3766e320e39accc12e71eaf2b92634c82581fb4e20dfef03203737d0`
+- Attempt: `attempt-0a2067f2340a7bdc8302629e79070c4e3209578852dab26b20c87de7ef75c0ac`
 - Target: `analyses/extra_radiation/signed_plik.plumb`
-- IR SHA-256: `89eefa5cde1cba32888e2dcbf3f710818c3fb3074fed023948b530faba2614db`
-- Inputs SHA-256: `7020e65f6f781921b3424772d9f870c2f844d1e3169117d0b4c63cba3fdc8090`
-- Body SHA-256: `ff0582704629558327a760d6815d31c4823ebf8c05f30af42fe28e19f4ec8626`
+- IR SHA-256: `d6de77fd8c6d550be39bea887caeca85bfacd2affd9dcc06fbe17f30635b415b`
+- Inputs SHA-256: `accf20dbe96743ef077c2526756c6e0859aadbc48a511775d128076ece93c52e`
+- Body SHA-256: `92d1e89dc5b4ceef7b475a3c21396f214e214593cfc16297f11349006133cf11`
 
 ## External backend point
 
@@ -46,4 +46,4 @@ Open premises: `regime.plik_lite_foreground_model`, `regime.plik_lite_lensed_spe
 
 ## Findings
 
-  - std.cosmology.cmb.plik_lite_floor::early COMPARED(chi2=[2587512744138157/4398046511104, 5176055193941029/8796093022208] (~[588.332283, 588.449347]))  [assumptions=6430, ontology=0]
+  - std.cosmology.cmb.plik_lite_floor::early COMPARED(chi2=[2587512744138157/4398046511104, 5176055193941029/8796093022208] (~[588.332283, 588.449347]))  by bounded_gaussian  [assumptions=6430, ontology=0]

@@ -1,20 +1,93 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-2849f9f4232b57d1baaadd37eb084d27e25976e892d4e631824b271e4cf21b55",
-    "timestamp_utc": "unix:1797026553",
+    "attempt_id": "attempt-acf5f70176d9864cab04537878d8df0505f38946f3dba8198493dbe6f2161d0e",
+    "timestamp_utc": "unix:1797048455",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/wess_zumino_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "78d399695d75cc563460cc4fe61d96a8a1beced323df7745751f65f5b7a48c03",
-    "ir_sha256": "28344ee4da4601f31669da9cb3385ae79ae83bf11d2279ac8b744866870709d4",
-    "body_sha256": "5f7d4bd867a9064db2805a78dcd372f89e44444d373cb2772f187f7fe79d8f0a",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "wess_zumino_dark_radiation",
+      "scope": "std.cosmology.bbn"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "81801ab1dfec67c0cffc6032ab66907800f19fd2c4ea2e71a1b6b776ff4477ba",
+    "ir_sha256": "720145b905e01e93657d96c63a9da08dda689185cb4d53b5a2dfe5aa43c156b0",
+    "body_sha256": "ea906b389bf74e1def6143b22ba0bb539ab2cfe31563399d59d50502b00c9533",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "bbn",
+        "theory": "wess_zumino_dark_radiation",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "bc",
+          "delay",
+          "little_h",
+          "log_zt",
+          "n_ir"
+        ]
+      },
+      "empirical": "agreement",
+      "coverage": "complete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "wess_zumino_dark_radiation",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {
+          "b": {
+            "lo": "0.0214",
+            "hi": "0.0234"
+          }
+        },
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "bc",
+          "M_B",
+          "delay",
+          "n_ir",
+          "log_zt"
+        ],
+        "constraints": [],
+        "witness_obligation": "std.cosmology.bbn::global_joint"
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "log_zt",
+        "n_ir"
+      ],
+      "predictive_surplus": {
+        "status": "no_active_readers",
+        "baselines": {
+          "flat_lcdm_background": {
+            "status": "no_active_readers",
+            "readers": {
+              "log_zt": [],
+              "n_ir": []
+            },
+            "unverified_observations": [],
+            "conflict_core": [],
+            "possible_core": [],
+            "accommodated_parameters": [],
+            "inconclusive_parameters": [],
+            "relabeled_assumptions": []
+          }
+        }
+      },
       "status": "unaffected",
       "next_action": "reduce_freedom",
       "complexity": {
@@ -24,9 +97,23 @@
         "dropped_assumptions": 2,
         "price": 28
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ]
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.bbn",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 28
+          },
+          {
+            "scope": "std.cosmology.bbn",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 3
+          }
+        ]
+      }
     },
     "axiom_summary": {
       "counts": {
@@ -49,7 +136,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "28344ee4da4601f31669da9cb3385ae79ae83bf11d2279ac8b744866870709d4",
+    "ir_sha256": "720145b905e01e93657d96c63a9da08dda689185cb4d53b5a2dfe5aa43c156b0",
     "scope_id": "std.cosmology.bbn",
     "coverage": {
       "total_obligations": 3,
@@ -74,6 +161,15 @@
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "0b4df332008d1767c4ff55539407f6d680e1f1f9e8756cbee09f9986519a8e7d",
+          "data_sha256": "86ad7cf255236086c851a15bd08f60fed257e9f377a5bdde6b59b79612cdeef5",
+          "uncertainty_sha256": "ac0cd181511993d18c3009662dd04e44d292c41646958a7b95ec465a7abcbfe3",
+          "conditions_sha256": "10ada82ce0ad372d32aaa73ec9b4b3bd3faa6ff78946b28bbd9a7d9f809d64f2"
+        },
         "execution": {
           "state": "completed"
         },
@@ -87,9 +183,10 @@
             "record": {
               "metric": "chi2.hi",
               "conditioning": "absorber_deuterium_fit(calibration.primordial_deuterium_fit)",
-              "observation_sha256": "inline:cooke_2018_dh",
-              "prediction_sha256": "bridge:wess_zumino_dark_radiation.bbn.deuterium_ratio",
-              "axis_sha256": "",
+              "observation_sha256": "68de0bc8412cd9466a3f8db73cc0b066f4db096dacdb231eebabcdea7df37126",
+              "prediction_sha256": "06d2287404093df60447003e2f78a35ada212f9c2458429d28c84a19c7100e48",
+              "covariance_sha256": "a060b056d59f158ebe8a108c71b8122cf71c38d6e5afa062cfca2df92fc40dd8",
+              "axis_sha256": "4e5629b726b8128bf6f6a921bbe95683f44af6fee57698803fcc679bb7afd4b2",
               "value": "337656741295306246536339486457633670459/340282366920938463463374607431768211456",
               "unit": "dimensionless"
             }
@@ -141,14 +238,20 @@
         "checker_id": "consistency_graph",
         "bridge_id": "wess_zumino_dark_radiation.bbn.deuterium_ratio",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
           "chi2.hi": "337656741295306246536339486457633670459/340282366920938463463374607431768211456",
-          "chi2_min.hi": "342114630290986934101810635042128012147/1361129467683753853853498429727072845824",
-          "chi2_min.lo": "0",
-          "param.b.hi": "236381/10240000",
-          "param.b.lo": "226061/10240000",
+          "chi2_min": {
+            "lo": "0",
+            "hi": "342114630290986934101810635042128012147/1361129467683753853853498429727072845824"
+          },
+          "param.b": {
+            "lo": "226061/10240000",
+            "hi": "236381/10240000"
+          },
           "param.b.unit": "Dimensionless",
           "witness.b": "14/625",
           "witness.b.unit": "Dimensionless"
@@ -180,6 +283,16 @@
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "1",
+            "1"
+          ],
+          "rows_sha256": "b3cf2e52573d9abefef11303502a731ea1106660788af3519a4208ecc3f16963",
+          "data_sha256": "401e3d06037f0c31960eebdb2eb9931028a7a2bf98d5dcbabb2e238e46880c52",
+          "uncertainty_sha256": "d9171ccfaed8199c7a95c19665a88f73eb6de35f26e2a953792c10a639f5b686",
+          "conditions_sha256": "83e4d5747806f3dd380004f90fbd094b3300a4daa43e1cbb1666ebd1aae8e382"
+        },
         "execution": {
           "state": "completed"
         },
@@ -193,9 +306,10 @@
             "record": {
               "metric": "chi2.hi",
               "conditioning": "absorber_deuterium_fit(calibration.primordial_deuterium_fit);nebular_helium_fit(calibration.primordial_helium_fit)",
-              "observation_sha256": "inline:cooke_2018_dh;inline:aver_2021_yp",
-              "prediction_sha256": "bridge:wess_zumino_dark_radiation.bbn.deuterium_ratio,wess_zumino_dark_radiation.bbn.helium_mass_fraction",
-              "axis_sha256": ";",
+              "observation_sha256": "68de0bc8412cd9466a3f8db73cc0b066f4db096dacdb231eebabcdea7df37126;e284443d1752654029a7d79713b49bbc6f96c555bd41f1184675455caf062f2a",
+              "prediction_sha256": "559524a68b85805b2985a54b009f05391e86b32945692b5cddfaf14dd1991da0",
+              "covariance_sha256": "d6990503b5a9f57574a5b805d88d31c33d5687a90e8e4fa2ff9949a483c57951",
+              "axis_sha256": "4e5629b726b8128bf6f6a921bbe95683f44af6fee57698803fcc679bb7afd4b2;5db003795a6c0ff8b87ca4e9f53d09d29f9024747176b06524c632e559a76b83",
               "value": "1677037606537181339547341675460332178365/1361129467683753853853498429727072845824",
               "unit": "dimensionless"
             }
@@ -266,20 +380,28 @@
         "checker_id": "consistency_graph",
         "bridge_id": "wess_zumino_dark_radiation.bbn.deuterium_ratio,wess_zumino_dark_radiation.bbn.helium_mass_fraction",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
           "aver_2021_yp.chi2.hi": "326410641355956353401983729629797496529/1361129467683753853853498429727072845824",
           "chi2.hi": "1677037606537181339547341675460332178365/1361129467683753853853498429727072845824",
-          "chi2_min.hi": "177949471116600457171775318361214382669/340282366920938463463374607431768211456",
-          "chi2_min.lo": "39565991755905556234381620744896298630035222542729/164989833276808962250337858068361637765845509734400",
+          "chi2_min": {
+            "lo": "39565991755905556234381620744896298630035222542729/164989833276808962250337858068361637765845509734400",
+            "hi": "177949471116600457171775318361214382669/340282366920938463463374607431768211456"
+          },
           "cooke_2018_dh.chi2.hi": "337656741295306246536339486457633670459/340282366920938463463374607431768211456",
           "joint.blocks": "std.cosmology.bbn::deuterium,std.cosmology.bbn::helium",
-          "param.b.hi": "236381/10240000",
-          "param.b.lo": "226061/10240000",
+          "param.b": {
+            "lo": "226061/10240000",
+            "hi": "236381/10240000"
+          },
           "param.b.unit": "Dimensionless",
-          "q_dmap.hi": "950298706995062738746855/2417851639229258349412352",
-          "q_dmap.lo": "-50234409906577293940809/302231454903657293676544",
+          "q_dmap": {
+            "lo": "-50234409906577293940809/302231454903657293676544",
+            "hi": "950298706995062738746855/2417851639229258349412352"
+          },
           "witness.b": "14/625",
           "witness.b.unit": "Dimensionless"
         }
@@ -300,6 +422,15 @@
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "4e813ce5ab11952e84b674f53483e19c32eedacae6824295deae2eca10ea1254",
+          "data_sha256": "ee06cdb6bffdb103cf963f4e59931d86a95eebabf9c047d3fa5bad5aa8bed6f9",
+          "uncertainty_sha256": "8606983c05cc2bf4d2e545663b7f0866a28d7a8de30bb40a2c6925953ddcbd56",
+          "conditions_sha256": "734a24cd9f9adbe22ae109ba774f722b0e0307287f7f7fbf0ac36e2cdbbd1afc"
+        },
         "execution": {
           "state": "completed"
         },
@@ -313,9 +444,10 @@
             "record": {
               "metric": "chi2.hi",
               "conditioning": "nebular_helium_fit(calibration.primordial_helium_fit)",
-              "observation_sha256": "inline:aver_2021_yp",
-              "prediction_sha256": "bridge:wess_zumino_dark_radiation.bbn.helium_mass_fraction",
-              "axis_sha256": "",
+              "observation_sha256": "e284443d1752654029a7d79713b49bbc6f96c555bd41f1184675455caf062f2a",
+              "prediction_sha256": "453d415321cf24ef70f327e8ebf35a53cfaefcea1f68ad4262b7bd1a6cd715fb",
+              "covariance_sha256": "5ef23d2955f10e2554481b886d7f386aa83c7aa2925326e3cc2a4e282e6412e4",
+              "axis_sha256": "5db003795a6c0ff8b87ca4e9f53d09d29f9024747176b06524c632e559a76b83",
               "value": "326410641355956353401983729629797496529/1361129467683753853853498429727072845824",
               "unit": "dimensionless"
             }
@@ -367,14 +499,20 @@
         "checker_id": "consistency_graph",
         "bridge_id": "wess_zumino_dark_radiation.bbn.helium_mass_fraction",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
           "chi2.hi": "326410641355956353401983729629797496529/1361129467683753853853498429727072845824",
-          "chi2_min.hi": "421063361602815346142673075888843791279/2722258935367507707706996859454145691648",
-          "chi2_min.lo": "28094448940928575298046725268283894680543428461249/216257266087640617797213546018499967547591419822500",
-          "param.b.hi": "117/5000",
-          "param.b.lo": "107/5000",
+          "chi2_min": {
+            "lo": "28094448940928575298046725268283894680543428461249/216257266087640617797213546018499967547591419822500",
+            "hi": "421063361602815346142673075888843791279/2722258935367507707706996859454145691648"
+          },
+          "param.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "param.b.unit": "Dimensionless",
           "witness.b": "14/625",
           "witness.b.unit": "Dimensionless"

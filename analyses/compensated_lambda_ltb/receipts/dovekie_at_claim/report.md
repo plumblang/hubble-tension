@@ -1,20 +1,37 @@
 # Plumb Receipt: `analyses/compensated_lambda_ltb/candidate.plumb`
 
-- Attempt: `attempt-dd53451218c09a9b083a64c7d58d43722de75dd6925421da4e10d173600beaeb`
+- Attempt: `attempt-48b29c0dde959a98912bdef282353bfb965f95cce7d1f79f0efba5f4a19203f0`
 - Target: `analyses/compensated_lambda_ltb/candidate.plumb`
-- IR SHA-256: `f55c71502eeafda8c3eaff1e5262ce142184e41c2087c36c0a49ed9e2962f8de`
-- Inputs SHA-256: `c50d4d6cbedfa451967c5059e020bb26409a509ed9473bc3fb421493b8ef4c59`
-- Body SHA-256: `367d91144d587efbc97ffe2e39197cda5c5082c1acfd76738d5b03f42df7dbc2`
+- IR SHA-256: `55c75e35356ad3e4d2892d7098df3b333932dc75141304a7b872c9a48e7468d1`
+- Inputs SHA-256: `b402bcfa0f894a3f84f919877895d6e74a6051f75ad9159a4387ecf5a4a05aab`
+- Body SHA-256: `8fbfb01b32ddeae28816a1849ef9983e03734b299a96f06cebed04048771b3a3`
+
+## Experiment `dovekie_at_claim`
+
+Theory `compensated_lambda_ltb_at_claim_dovekie`.
+Published fit `camarena_p3`.
+Unfixed coordinates `M_B`, `b`, `delay`, `des_offset`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=4, numeric_literals=21, dropped_assumptions=11, candidate_assumptions=14, price=36
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unused Parameters: delay
-- Unsatisfied Conditioning: calibration.dovekie_split, calibration.shoes_2022_baseline, regime.template_near_fiducial
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `compensated_lambda_ltb_at_claim_dovekie  declared_domain`
+- singletons `boundary_redshift = 0.1501731157`
+- singletons `central_contrast = -0.0439483394`
+- singletons `little_h = 0.684`
+- unprobed `b, M_B, delay, des_offset`
+- unused `delay`
+- missing premises `calibration.dovekie_split, calibration.shoes_2022_baseline, regime.r22_kinematic_q0j0, regime.template_near_fiducial`
+- premises `open=5`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=4, numeric_literals=21, dropped_assumptions=11, candidate_assumptions=14, price=36
+- Study admission `rejected`
+  - std.cosmology.expansion.dovekie  price <= 12  actual=36  exceeded
+  - std.cosmology.expansion.dovekie  free_parameters <= 4  actual=4  met
 
 ## Open Goals
 
@@ -52,6 +69,6 @@ Open premises: `regime.cand.drag_transport`, `regime.cand.exterior_ray`, `regime
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn BLOCKED(IncompatibleConditioning): `des_dovekie_split_sn` is conditioned on `dovekie_22bin_compression` requiring `calibration.dovekie_split`, which the model does not grant  [assumptions=8, ontology=1]
-  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `calibration.shoes_2022_baseline`, which the model does not grant  [assumptions=11, ontology=1]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  by consistency_graph  [assumptions=10, ontology=2]
+  - std.cosmology.expansion.dovekie::dovekie_sn BLOCKED(IncompatibleConditioning): `des_dovekie_split_sn` is conditioned on `dovekie_22bin_compression` requiring `calibration.dovekie_split`, which the model does not grant  by consistency_graph  [assumptions=8, ontology=1]
+  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `calibration.shoes_2022_baseline`, which the model does not grant  by consistency_graph  [assumptions=11, ontology=1]

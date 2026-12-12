@@ -1,25 +1,71 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-daf08d017635713747c79b06b2242e8fa97440dcf217b9c8a09345cc18118878",
-    "timestamp_utc": "unix:1797026540",
+    "attempt_id": "attempt-4c11dfc63520ce2b78b7a52b8106727cb7575346ec5910e37b3f8c673b24cd3b",
+    "timestamp_utc": "unix:1797048434",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/pmf_baryon_clumping/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "41eee830ab41fe24bfd807197395ecc7b09bd0c2c6d6cc48b7119ade85a13b6a",
-    "ir_sha256": "ecf5a0ae0f6680ed7db1b33c33b26f02a6864ca46f2779322568702977433025",
-    "body_sha256": "4a82cd58e61dedd92d3269aa23073856c121f5537a5250b520bdadb2faa03ff8",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "pmf_baryon_clumping",
+      "scope": "std.cosmology.expansion.h0dn"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "7896901c31b62571705cf62883abeed4ee40fbb8256887272001ab425f136c6f",
+    "ir_sha256": "e01199bc25778542d29d8ae3875f605d38547cb5c8aba7dd34a07bbf53a51d5f",
+    "body_sha256": "e3e86132a55aa0771143b4992d5434bbe708a7ba476730bca058004ef90afcaf",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "h0dn",
+        "theory": "pmf_baryon_clumping",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "bc",
+          "delay",
+          "little_h",
+          "pmf"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "pmf_baryon_clumping",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "b",
+          "bc",
+          "M_B",
+          "delay",
+          "pmf"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
       "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
-      ],
-      "next_action": "escalate_tier",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 1,
         "numeric_literals": 31,
@@ -27,10 +73,25 @@
         "dropped_assumptions": 11,
         "price": 43
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.expansion.h0dn",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 43
+          },
+          {
+            "scope": "std.cosmology.expansion.h0dn",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 1
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
+        "ontology.standard_bbn_recombination",
         "regime.early_cmb_compression",
         "regime.h0dn_flow_cosmography",
         "regime.template_near_fiducial"
@@ -140,7 +201,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "ecf5a0ae0f6680ed7db1b33c33b26f02a6864ca46f2779322568702977433025",
+    "ir_sha256": "e01199bc25778542d29d8ae3875f605d38547cb5c8aba7dd34a07bbf53a51d5f",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
@@ -166,6 +227,11 @@
                 "benchmark.desi_dr2_lrg3_elg1",
                 "benchmark.sdss_desi_lya_forest_volume"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -253,17 +319,25 @@
         "checker_id": "consistency_graph",
         "bridge_id": "pmf_baryon_clumping.bao_ratios",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.bc.hi": "3/20",
-          "at.bc.lo": "13/100",
+          "at.bc": {
+            "lo": "13/100",
+            "hi": "3/20"
+          },
           "at.bc.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
-          "at.pmf.hi": "183/50000000000000000",
-          "at.pmf.lo": "0",
+          "at.pmf": {
+            "lo": "0",
+            "hi": "183/50000000000000000"
+          },
           "at.pmf.unit": "T",
           "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
         }
@@ -282,6 +356,11 @@
                 "benchmark.planck_pr4_camspec_ttteee",
                 "benchmark.planck_pr4_lensing"
               ],
+              "tables": {
+                "sha256:2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -363,17 +442,25 @@
         "checker_id": "consistency_graph",
         "bridge_id": "pmf_baryon_clumping.acoustic",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.bc.hi": "3/20",
-          "at.bc.lo": "13/100",
+          "at.bc": {
+            "lo": "13/100",
+            "hi": "3/20"
+          },
           "at.bc.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
-          "at.pmf.hi": "183/50000000000000000",
-          "at.pmf.lo": "0",
+          "at.pmf": {
+            "lo": "0",
+            "hi": "183/50000000000000000"
+          },
           "at.pmf.unit": "T",
           "conditioning.missing.planck_pr4_camspec_compressed": "ontology.standard_bbn_recombination,regime.early_cmb_compression"
         }
@@ -405,6 +492,11 @@
                 "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn2001ah_event"
               ],
+              "tables": {
+                "sha256:3e0922f41e574fd2a4bccb7286d47d29702edd422e7a0de46dafaf70f459ce23": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -516,11 +608,15 @@
         "checker_id": "consistency_graph",
         "bridge_id": "pmf_baryon_clumping.h0dn.five_log10_h0,flat_lcdm_background.sn.m_b_pantheon_plus",
         "measures": {
-          "at.M_B.hi": "-191/10",
-          "at.M_B.lo": "-98/5",
+          "at.M_B": {
+            "lo": "-98/5",
+            "hi": "-191/10"
+          },
           "at.M_B.unit": "mag",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
           "conditioning.missing.h0dn_v00_h0_mb": "regime.h0dn_flow_cosmography"
         }

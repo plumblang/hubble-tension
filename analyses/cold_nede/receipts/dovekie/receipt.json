@@ -2,27 +2,87 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "6702e72413c67be8c9f1637f39011cb051152668f9f50be62f61f918736842ee"
+      "78a387c726ffd31b5eb85f53bf8186177211c02d9c4014b7329166838c576ef4"
     ],
-    "attempt_id": "attempt-e0325a7e9a8c01dd70749e93aff1bf436404bfd33e136f603994e96a054b9cdb",
-    "timestamp_utc": "unix:1797026527",
+    "attempt_id": "attempt-b7a295c5b8f416947ba58adea44cfbe067b01431e3bab3590e1a3b42f8014c4a",
+    "timestamp_utc": "unix:1797048419",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/cold_nede/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "9bf18e24ce62b48fb32f42daa8d1945b89396b2b5f37c2bd0f1c9c06d9330300",
-    "ir_sha256": "3465384dac6996348c5c78ea2a26333b44cff6051e31feaee345500edd8d2e57",
-    "body_sha256": "51b6bcef7f8e3d8221cea507c5adc9dcc6ffb86cba98c3561ac4feeb226170ba",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "cold_nede_dovekie",
+      "scope": "std.cosmology.expansion.dovekie"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "db4942b0f498c7a6418bd48a75d8eb4d5deb1a03ba8ffbdd67ebbd10fcec0ecb",
+    "ir_sha256": "967f05494c5ce879d0e1b03d4407879e7bf6d627b41bf7d0ecc8a1167b0356c5",
+    "body_sha256": "ceddaab7ea5048b271b5823d6371861c3782c3e7c9de01e6135a382b613e4071",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "dovekie",
+        "theory": "cold_nede_dovekie",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "bc",
+          "delay",
+          "des_offset",
+          "f_nede",
+          "little_h",
+          "log_mass"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "cold_nede_dovekie",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {
+          "bc": {
+            "lo": "0.13",
+            "hi": "0.16"
+          },
+          "des_offset": {
+            "lo": "-1 mag",
+            "hi": "1 mag"
+          },
+          "little_h": {
+            "lo": "0.6",
+            "hi": "0.8"
+          }
+        },
+        "whole_box": {},
+        "unprobed": [
+          "b",
+          "M_B",
+          "delay",
+          "f_nede",
+          "log_mass"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
       "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
-      ],
-      "next_action": "escalate_tier",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 4,
         "numeric_literals": 15,
@@ -30,9 +90,23 @@
         "dropped_assumptions": 6,
         "price": 25
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.expansion.dovekie",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 25
+          },
+          {
+            "scope": "std.cosmology.expansion.dovekie",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 4
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
@@ -127,7 +201,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "3465384dac6996348c5c78ea2a26333b44cff6051e31feaee345500edd8d2e57",
+    "ir_sha256": "967f05494c5ce879d0e1b03d4407879e7bf6d627b41bf7d0ecc8a1167b0356c5",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -154,6 +228,11 @@
                 "benchmark.desi_dr2_lrg3_elg1",
                 "benchmark.sdss_desi_lya_forest_volume"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -253,20 +332,30 @@
         "checker_id": "consistency_graph",
         "bridge_id": "cold_nede.bao_ratios",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.bc.hi": "4/25",
-          "at.bc.lo": "13/100",
+          "at.bc": {
+            "lo": "13/100",
+            "hi": "4/25"
+          },
           "at.bc.unit": "Dimensionless",
-          "at.f_nede.hi": "3/10",
-          "at.f_nede.lo": "1/10000000",
+          "at.f_nede": {
+            "lo": "1/10000000",
+            "hi": "3/10"
+          },
           "at.f_nede.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
-          "at.log_mass.hi": "33/10",
-          "at.log_mass.lo": "13/10",
+          "at.log_mass": {
+            "lo": "13/10",
+            "hi": "33/10"
+          },
           "at.log_mass.unit": "Dimensionless",
           "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
         }
@@ -286,11 +375,25 @@
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "mag"
+          ],
+          "rows_sha256": "db79a8884d48377e963d536a5b0dccd66fc9188862a09d7c610db5d199bb7629",
+          "data_sha256": "26d8e6c59a039b9787fdf1da2fc4771000e1effd4d9cd6d3b71b5b1d0f7b0531",
+          "uncertainty_sha256": "40279ae7feffd2f82317fb707e32c4bf0217e937518bf5f13b7e0b6af61a0ce5",
+          "conditions_sha256": "b6fe0e10c50a479b157c6390797d15a954c04b55f1d1d4acb9956b0c46548db5"
+        },
         "execution": {
           "state": "completed"
         },
@@ -305,10 +408,13 @@
               "metric": "chi2",
               "conditioning": "dovekie_22bin_compression(calibration.dovekie_split)",
               "observation_sha256": "ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7",
-              "prediction_sha256": "bridge:cold_nede_dovekie.split",
-              "covariance_sha256": "eb293621d4d92a499b4b82d137e1b246d8d78312a250812638d4997856a0e87b",
+              "prediction_sha256": "26b01c84f534a36509b5b107d576367f9b1c68960f9bd9ee8cf56be14c75029f",
+              "covariance_sha256": "1cbc0e097fcbc72de9a7d58ee8a6c5158e7b6da26910159d3ef1a9a1ff899f6e",
               "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
-              "value": "[6563353599718187/281474976710656, 3281676799859149/140737488355328]",
+              "value": {
+                "lo": "6563353599718187/281474976710656",
+                "hi": "3281676799859149/140737488355328"
+              },
               "unit": "1"
             }
           }
@@ -371,17 +477,25 @@
         "checker_id": "consistency_graph",
         "bridge_id": "cold_nede_dovekie.split",
         "measures": {
-          "at.bc.hi": "4/25",
-          "at.bc.lo": "13/100",
+          "at.bc": {
+            "lo": "13/100",
+            "hi": "4/25"
+          },
           "at.bc.unit": "Dimensionless",
-          "at.des_offset.hi": "1",
-          "at.des_offset.lo": "-1",
+          "at.des_offset": {
+            "lo": "-1",
+            "hi": "1"
+          },
           "at.des_offset.unit": "mag",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "3281676799859149/140737488355328",
-          "chi2.lo": "6563353599718187/281474976710656",
+          "chi2": {
+            "lo": "6563353599718187/281474976710656",
+            "hi": "3281676799859149/140737488355328"
+          },
           "witness.bc": "144113382260548787/900719925474099200",
           "witness.bc.unit": "Dimensionless",
           "witness.des_offset": "31072777610769/2251799813685248",
@@ -419,6 +533,11 @@
                 "benchmark.sn2012cg_event",
                 "benchmark.sn2012fr_event"
               ],
+              "tables": {
+                "sha256:e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -512,8 +631,10 @@
         "checker_id": "consistency_graph",
         "bridge_id": "flat_lcdm_background.sn.m_b_pantheon_plus",
         "measures": {
-          "at.M_B.hi": "-191/10",
-          "at.M_B.lo": "-98/5",
+          "at.M_B": {
+            "lo": "-98/5",
+            "hi": "-191/10"
+          },
           "at.M_B.unit": "mag",
           "conditioning.missing.shoes_2022_mb_marginal": "regime.r22_kinematic_q0j0"
         }

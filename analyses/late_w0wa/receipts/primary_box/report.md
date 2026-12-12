@@ -1,19 +1,38 @@
 # Plumb Receipt: `analyses/late_w0wa/candidate.plumb`
 
-- Attempt: `attempt-7e97b2574883a0736742bb0b778d38d4415a7886d1a14ff4b726ba46fa55b249`
+- Attempt: `attempt-b932713534a60594fb42d4f67f9c572bcef6684c7de053495fb4b852a38ae790`
 - Target: `analyses/late_w0wa/candidate.plumb`
-- IR SHA-256: `a95e98170ac3009dbe9f8b3e74a35f4713af6145db36aaef938537c1adaf7454`
-- Inputs SHA-256: `b3b61a0008ea2a2763974b1efb8bac5580f9625262a2652541efcd3b22da21b4`
-- Body SHA-256: `9f4b0269b683a724e9f615174606a4bfb5211dc51d87ac275f8bb8ffddf542bf`
+- IR SHA-256: `eccd02ed3f4291497b3b859ebe7a2a5aeb984d00aef341c6d421ac3ece19d4ee`
+- Inputs SHA-256: `48cbe3150a58dc365405ffcc38b9db2bc6623f7c1ef4c6fa6ae84586483908fe`
+- Body SHA-256: `54017472e35e02a1821bce777ccb3241f536e6ada0f5c8a037bf491c540e704a`
+
+## Experiment `primary_box`
+
+Theory `late_w0wa_prior`.
+Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `little_h`, `w0`, `wa_fraction`.
 
 ## Audit Summary
 
 - Status: `incomplete`
 - Next Action: `provide_bridge`
-- Complexity: free_parameters=7, numeric_literals=10, dropped_assumptions=11, candidate_assumptions=12, price=28
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
-- Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `late_w0wa_prior  declared_domain`
+- profiled `M_B in [-19.6 mag, -19.1 mag]`
+- profiled `b in [0.005, 0.1]`
+- profiled `cdm in [0.001, 0.99]`
+- profiled `delay in [0.2 Gyr, 0.4 Gyr]`
+- profiled `little_h in [0.2, 1]`
+- profiled `w0 in [-3, 1]`
+- profiled `wa_fraction in [0, 1]`
+- missing premises `ontology.standard_bbn_recombination, regime.early_cmb_compression, regime.template_near_fiducial`
+- premises `open=4`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=7, numeric_literals=10, dropped_assumptions=11, candidate_assumptions=12, price=28
+- Study admission `rejected`
+  - std.cosmology.expansion  price <= 12  actual=28  exceeded
+  - std.cosmology.expansion  free_parameters <= 4  actual=7  exceeded
 
 ## Open Goals
 
@@ -52,12 +71,12 @@ Open premises: `numeric.gl8_quadrature`, `regime.early_cmb_compression`, `regime
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=239206798076651145004000732719617575897/42535295865117307932921825928971026432 dimensionless (~5.623725))  [assumptions=14, ontology=2]
-  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=12, ontology=2]
-  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=1291829747371552779479224594056243694690387/87112285931760246646623899502532662132736 dimensionless (~14.829478))  [assumptions=13, ontology=2]
-  - std.cosmology.expansion::deuterium BLOCKED(MissingBridge): no prediction maps theory `late_w0wa_prior` onto role `bbn.deuterium_ratio`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=2]
-  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=12, ontology=3]
-  - std.cosmology.expansion::global_joint COMPARED(chi2=[1061761855886906400637/18446744073709551616, 8295014499116456255/144115188075855872] (~[57.558226, 57.558226]))  [assumptions=46, ontology=2]
-  - std.cosmology.expansion::helium  BLOCKED(MissingBridge): no prediction maps theory `late_w0wa_prior` onto role `bbn.helium_mass_fraction`, and no chain of at most 6 rules reaches it  [assumptions=5, ontology=2]
-  - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=13, ontology=2]
-  - std.cosmology.expansion::sn_shape COMPARED(chi2=[4531009999367913/140737488355328, 2265504999683995/70368744177664] (~[32.194762, 32.194762]))  [assumptions=13, ontology=2]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=239206798076651145004000732719617575897/42535295865117307932921825928971026432 dimensionless (~5.623725))  by consistency_graph  [assumptions=14, ontology=2]
+  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  by consistency_graph  [assumptions=12, ontology=2]
+  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=1291829747371552779479224594056243694690387/87112285931760246646623899502532662132736 dimensionless (~14.829478))  by consistency_graph  [assumptions=13, ontology=2]
+  - std.cosmology.expansion::deuterium BLOCKED(MissingBridge): no prediction maps theory `late_w0wa_prior` onto role `bbn.deuterium_ratio`, and no chain of at most 6 rules reaches it  by consistency_graph  [assumptions=5, ontology=2]
+  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  by consistency_graph  [assumptions=12, ontology=3]
+  - std.cosmology.expansion::global_joint COMPARED(chi2=[1061761855886906400637/18446744073709551616, 8295014499116456255/144115188075855872] (~[57.558226, 57.558226]))  by consistency_graph  [assumptions=46, ontology=2]
+  - std.cosmology.expansion::helium  BLOCKED(MissingBridge): no prediction maps theory `late_w0wa_prior` onto role `bbn.helium_mass_fraction`, and no chain of at most 6 rules reaches it  by consistency_graph  [assumptions=5, ontology=2]
+  - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  by consistency_graph  [assumptions=13, ontology=2]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[4531009999367913/140737488355328, 2265504999683995/70368744177664] (~[32.194762, 32.194762]))  by consistency_graph  [assumptions=13, ontology=2]

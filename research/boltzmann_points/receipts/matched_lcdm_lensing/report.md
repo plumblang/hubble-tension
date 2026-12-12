@@ -1,10 +1,10 @@
 # Plumb Receipt: `baseline/matched_lcdm_lensing.plumb`
 
-- Attempt: `attempt-b846d8abf9f87cadd755e92990e7dadd93bddf198cdf9022db671216641bd7da`
+- Attempt: `attempt-4492c639fb1441cdde6bae362afc292e04c0ec061b17124c437ef198678de7a5`
 - Target: `baseline/matched_lcdm_lensing.plumb`
-- IR SHA-256: `58e64d51c7e024b82207457b16c0bccb726e0477eb86fa6db7ad6e45e93124e8`
-- Inputs SHA-256: `a7e3af1994817cb2622e40734e16bf6f36d9af5f76d02683585f4e51bdb195e0`
-- Body SHA-256: `e7ea36d17b99134e12404910a327024082d6087471ebdd2a0881635cd060b3d4`
+- IR SHA-256: `ef835fae62ff5b601a6b3db98c2d6aa0b4560f503eef7c2ad34d68b9b9fe2cf2`
+- Inputs SHA-256: `c2151f032cc55c60fa0bfedbd474b7520dc6d2ce809684a263b9f131894d37c4`
+- Body SHA-256: `9cb04d6199153a5ae6e7628a8e7e43acd6758c853a16ff92539abe9d288fa3e4`
 
 ## External backend point
 
@@ -43,4 +43,4 @@ Open premises: `regime.planck_pr4_lensing_cmbmarged`
 
 ## Findings
 
-  - baseline.pr4_lensing::lensing    COMPARED(chi2=[38422771963831727011/4611686018427387904, 159274234946417041115/18446744073709551616] (~[8.331611, 8.634274]))  [assumptions=2506, ontology=0]
+  - baseline.pr4_lensing::lensing    COMPARED(chi2=[38422771963831727011/4611686018427387904, 159274234946417041115/18446744073709551616] (~[8.331611, 8.634274]))  by bounded_gaussian  [assumptions=2506, ontology=0]

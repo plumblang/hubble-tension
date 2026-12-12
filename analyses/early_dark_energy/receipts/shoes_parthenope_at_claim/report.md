@@ -1,19 +1,42 @@
 # Plumb Receipt: `analyses/early_dark_energy/candidate.plumb`
 
-- Attempt: `attempt-265357e76f4b79afc9628a4a146ba8cc95457a5e08a0b1bde3d497e6e9b03ead`
+- Attempt: `attempt-33afea8069197b7f973826d623d6a8b8c0eb476aeae7a6118e5db45fbac2b37e`
 - Target: `analyses/early_dark_energy/candidate.plumb`
-- IR SHA-256: `b6e6bf1e9eca88544765615fe525afd8427e9930daa947e299ad5efc74a12842`
-- Inputs SHA-256: `bf7db50804732c6f6a81094c70ab4b7dc700061694dbabb543dfd47514dd5216`
-- Body SHA-256: `1bb712461d7d3dc8c47e466e5ebac3a6bc54c7fec9b632c312111c94c3ebd6cc`
+- IR SHA-256: `4f012629e35fd167aefcfd84176adfc97e11c637f632bec14fce61759323b8e9`
+- Inputs SHA-256: `a3e36a777a0ce97e2b534f51ac356cd30d247768d470789561f58d3052a7380a`
+- Body SHA-256: `4b4d09f6d48344fcdd7bb4100fab46302b435eafc78cd1c669fb6ab857443034`
+
+## Experiment `shoes_parthenope_at_claim`
+
+Theory `early_dark_energy_shoes_parthenope`.
+Published fit `poulin`.
+Unfixed coordinates `M_B`, `delay`.
 
 ## Audit Summary
 
 - Status: `contradicted`
-- Next Action: `retire`
-- Complexity: free_parameters=1, numeric_literals=14, dropped_assumptions=15, candidate_assumptions=5, price=30
-- Also: `incomplete`, `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unsatisfied Conditioning: calibration.cc_bc03, calibration.cluster_clock, calibration.pantheon_disjoint, ontology.cold_dark_matter, regime.early_cmb_compression
+- Next Action: `review_conflict`
+- Also: `incomplete`
+- empirical `conflict`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `early_dark_energy_shoes_parthenope  declared_domain`
+- singletons `b = 0.02285`
+- singletons `bc = 0.15505`
+- singletons `f_c = 0.133`
+- singletons `little_h = 0.7249`
+- singletons `log_zc = 3.563`
+- singletons `theta_i = 2.716`
+- profiled `M_B in [-19.6 mag, -19.1 mag]`
+- unprobed `delay`
+- missing premises `calibration.cc_bc03, calibration.cluster_clock, calibration.pantheon_disjoint, ontology.cold_dark_matter, ontology.standard_bbn_recombination, regime.early_cmb_compression, regime.stellar_clock, regime.template_near_fiducial`
+- conflicts `std.cosmology.expansion::deuterium, std.cosmology.expansion::global_joint`
+- premises `open=6`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=1, numeric_literals=14, dropped_assumptions=15, candidate_assumptions=5, price=30
+- Study admission `rejected`
+  - std.cosmology.expansion  price <= 12  actual=30  exceeded
+  - std.cosmology.expansion  free_parameters <= 4  actual=1  met
 
 ## Open Goals
 
@@ -56,10 +79,10 @@ Open premises: `regime.bbn_equivalent_radiation`, `regime.early_cmb_compression`
 
 ## Findings
 
-  - std.cosmology.expansion::age     BLOCKED(IncompatibleConditioning): `valcin_2026_gc_age` is conditioned on `stellar_age` requiring `calibration.cluster_clock`, which the model does not grant  [assumptions=7, ontology=1]
-  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  [assumptions=7, ontology=1]
-  - std.cosmology.expansion::deuterium CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [cooke_2018_dh]; joint chi2 >= 14332221766329581282116830677198155734737528161/1474560000000000000000000000000000000000000000  [assumptions=5, ontology=1]
+  - std.cosmology.expansion::age     BLOCKED(IncompatibleConditioning): `valcin_2026_gc_age` is conditioned on `stellar_age` requiring `calibration.cluster_clock`, which the model does not grant  by consistency_graph  [assumptions=7, ontology=1]
+  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  by consistency_graph  [assumptions=10, ontology=2]
+  - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  by consistency_graph  [assumptions=7, ontology=1]
+  - std.cosmology.expansion::deuterium CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [cooke_2018_dh]; joint chi2 >= 14332221766329581282116830677198155734737528161/1474560000000000000000000000000000000000000000  by consistency_graph  [assumptions=5, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -73,8 +96,8 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - std.cosmology.expansion::deuterium::box.b
 
-  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=9, ontology=2]
-  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [cooke_2018_dh]: cooke_2018_dh exceeds its budget over the remaining parameter domain  [assumptions=20, ontology=1]
+  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  by consistency_graph  [assumptions=9, ontology=2]
+  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [cooke_2018_dh]: cooke_2018_dh exceeds its budget over the remaining parameter domain  by consistency_graph  [assumptions=20, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -88,6 +111,6 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - std.cosmology.expansion::global_joint::box.b
 
-  - std.cosmology.expansion::helium  COMPARED(chi2.hi=202942142237816362588415368834420287301/680564733841876926926749214863536422912 dimensionless (~0.298197))  [assumptions=6, ontology=1]
-  - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=10, ontology=1]
-  - std.cosmology.expansion::sn_shape BLOCKED(IncompatibleConditioning): `pantheon_plus_disjoint_sn` is conditioned on `pp_disjoint_20bin` requiring `calibration.pantheon_disjoint`, which the model does not grant  [assumptions=6, ontology=1]
+  - std.cosmology.expansion::helium  COMPARED(chi2.hi=202942142237816362588415368834420287301/680564733841876926926749214863536422912 dimensionless (~0.298197))  by consistency_graph  [assumptions=6, ontology=1]
+  - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  by consistency_graph  [assumptions=10, ontology=1]
+  - std.cosmology.expansion::sn_shape BLOCKED(IncompatibleConditioning): `pantheon_plus_disjoint_sn` is conditioned on `pp_disjoint_20bin` requiring `calibration.pantheon_disjoint`, which the model does not grant  by consistency_graph  [assumptions=6, ontology=1]

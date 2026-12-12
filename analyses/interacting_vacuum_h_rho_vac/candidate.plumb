@@ -140,3 +140,94 @@ theory interacting_fluid_calibrated extends interacting_fluid_uncalibrated {
   def cdm_eff = 0.22723408 + xi * 0.72602419 / (3 * -0.999 + xi)
   xi in [-0.07794967, -0.07794967]
 }
+
+-- Registered experiments.
+audit primary_box: interacting_vacuum_h_rho_vac against std.cosmology.expansion
+
+audit primary_witness: interacting_vacuum_h_rho_vac against std.cosmology.expansion {
+  fix little_h = 0.6732
+  fix b = 0.02237
+  fix bc = 0.14237
+  fix beta = 0.2
+  witness from "witness.json" sha256
+      "04c27d67b24cbc84fcc67329d610a52e6c3eebe6620556e32a3a3393e88d16d4"
+  free M_B
+  free delay
+}
+
+audit zero_coupling: interacting_vacuum_h_rho_vac against std.cosmology.expansion {
+  fix little_h = 0.6732
+  fix b = 0.02237
+  fix bc = 0.14237
+  fix beta = 0
+  free M_B
+  free delay
+}
+
+audit fluid_uncalibrated: interacting_fluid_uncalibrated against std.cosmology.expansion {
+  published fit worldcup_ide_a
+  free M_B
+  free delay
+}
+
+audit fluid_calibrated: interacting_fluid_calibrated against std.cosmology.expansion {
+  published fit worldcup_ide_ab
+  free M_B
+  free delay
+}
+
+audit growth: interacting_vacuum_h_rho_vac against std.cosmology.growth
+
+audit growth_at_claim: interacting_vacuum_h_rho_vac against std.cosmology.growth {
+  fix little_h = 0.6732
+  fix b = 0.02237
+  fix bc = 0.14237
+  fix beta = 0.2
+  free M_B
+  free delay
+}
+
+audit dovekie: interacting_vacuum_h_rho_vac_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: interacting_vacuum_h_rho_vac_dovekie against std.cosmology.expansion.dovekie {
+  fix little_h = 0.6732
+  fix b = 0.02237
+  fix bc = 0.14237
+  fix beta = 0.2
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: interacting_vacuum_h_rho_vac against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: interacting_vacuum_h_rho_vac against std.cosmology.expansion.h0dn {
+  fix little_h = 0.6732
+  fix b = 0.02237
+  fix bc = 0.14237
+  fix beta = 0.2
+  free M_B
+  free delay
+}
+
+audit same_host: interacting_vacuum_h_rho_vac against std.cosmology.same_host
+
+audit same_host_at_claim: interacting_vacuum_h_rho_vac against std.cosmology.same_host {
+  fix little_h = 0.6732
+  fix b = 0.02237
+  fix bc = 0.14237
+  fix beta = 0.2
+  free M_B
+  free delay
+}
+
+audit duality: interacting_vacuum_h_rho_vac against std.cosmology.duality
+
+audit duality_at_claim: interacting_vacuum_h_rho_vac against std.cosmology.duality {
+  fix little_h = 0.6732
+  fix b = 0.02237
+  fix bc = 0.14237
+  fix beta = 0.2
+  free M_B
+  free delay
+}

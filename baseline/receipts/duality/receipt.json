@@ -1,28 +1,103 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-32cc36856b13212ba4a09b678aed854ad0a7c43bafce5bae2162221c7a0ed873",
-    "timestamp_utc": "unix:1797026522",
+    "attempt_id": "attempt-22b2d0681e0b83a35500d85c0469ebcb595a02d7ab7602f486a11254ac94ddcc",
+    "timestamp_utc": "unix:1797048415",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "baseline/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "6be0187d15b2fc70b6803375acbc4b8a33cf098b235d633961128c8038fc234b",
-    "ir_sha256": "bc9f6c57314759b5efc7aa65b917efd970c8c9c6d48b8242cf7a4aab52979d55",
-    "body_sha256": "230bc968ac47a82caca2138187690f766c7ad049ced752b9055004b8c2c49501",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "baseline_lcdm",
+      "scope": "std.cosmology.duality"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "fc1e6ce269a8df4aca6c20fc4490415fc60c48bc14099f7ae05ce78e043924ab",
+    "ir_sha256": "b3eb4680fd8cb16f620cb2b9edc9918f42f6f77c77280d2ab9a6adea3100b577",
+    "body_sha256": "4c23b4b7b34276266939843ffa010dfd17f2dd1c152c9655b07d9640dbc899dc",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "duality",
+        "theory": "baseline_lcdm",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "bc",
+          "delay",
+          "little_h"
+        ]
+      },
+      "empirical": "agreement",
+      "coverage": "complete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "baseline_lcdm",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "b",
+          "bc",
+          "M_B",
+          "delay"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "no_added_parameters",
+        "baselines": {
+          "flat_lcdm_duality": {
+            "status": "no_added_parameters",
+            "readers": {},
+            "unverified_observations": [],
+            "conflict_core": [],
+            "possible_core": [],
+            "accommodated_parameters": [],
+            "inconclusive_parameters": [],
+            "relabeled_assumptions": []
+          }
+        }
+      },
       "status": "consistent",
-      "next_action": "hold_for_promotion",
+      "next_action": "review_assumptions",
       "complexity": {
         "free_parameters": 0,
         "numeric_literals": 2,
         "candidate_assumptions": 6,
         "dropped_assumptions": 0,
         "price": 2
+      },
+      "study_admission": {
+        "status": "within_limits",
+        "limits": [
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 2
+          },
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 0
+          }
+        ]
       }
     },
     "axiom_summary": {
@@ -53,7 +128,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "bc9f6c57314759b5efc7aa65b917efd970c8c9c6d48b8242cf7a4aab52979d55",
+    "ir_sha256": "b3eb4680fd8cb16f620cb2b9edc9918f42f6f77c77280d2ab9a6adea3100b577",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -84,11 +159,25 @@
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "b50bb68192e25e9fffde992521f1afd421e75edc6365444719c895738bf23dc3",
+          "data_sha256": "6a15e117cd82288f3c3b944a257e8d69f2e84ae4b4777ea9b881de5761b40704",
+          "uncertainty_sha256": "14fa9834853505f4e1a65a98b845e75f9d40f0ea07cc56fa4b99dcbcc2f0850a",
+          "conditions_sha256": "44e8618812f691cf0f34bb25d59c23e960f6bb4c4f2d50eaff6a12b4a64fb866"
+        },
         "execution": {
           "state": "completed"
         },
@@ -102,9 +191,10 @@
             "record": {
               "metric": "chi2",
               "conditioning": "flat_duality_fit(regime.flat_lcdm_background)",
-              "observation_sha256": "inline:artola_2026_duality_tilt",
-              "prediction_sha256": "bridge:baseline_lcdm.propagation.tilt",
-              "axis_sha256": "",
+              "observation_sha256": "489f2ad228633fb3a0aa00fee6f537c40073e14346346da62112fccc216c35f9",
+              "prediction_sha256": "c86ec37ea23850a3f8f1dc1d34f5b54f552229be984dc5bc40d52aa3384d2675",
+              "covariance_sha256": "04f890e671d829b48068822ed6c0576c2cc236030ee3d71a212c71491752ba50",
+              "axis_sha256": "df1004a15437c455250fb1d8937c8015f449f89a693776197b1f6b8c30c2f306",
               "value": "841/225",
               "unit": "dimensionless"
             }
@@ -151,8 +241,10 @@
         "bridge_id": "baseline_lcdm.propagation.tilt",
         "measures": {
           "chi2": "841/225",
-          "chi2_min.hi": "841/225",
-          "chi2_min.lo": "841/225"
+          "chi2_min": {
+            "lo": "841/225",
+            "hi": "841/225"
+          }
         }
       }
     }

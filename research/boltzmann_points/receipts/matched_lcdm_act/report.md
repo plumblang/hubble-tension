@@ -1,10 +1,10 @@
 # Plumb Receipt: `baseline/matched_lcdm_act.plumb`
 
-- Attempt: `attempt-a665ffc4beb21d85fbbe58aedc4587ac9f4e3abb70b0425f02fb2dc0a8e01e77`
+- Attempt: `attempt-0592dad4cf1ba7bf60cecd24a47e6cf28caafc9f0d5015c0047df12cdc212d27`
 - Target: `baseline/matched_lcdm_act.plumb`
-- IR SHA-256: `cb91b9b4b63927e45d863be0e90727e08c240135cab437d626ef9b18414115c0`
-- Inputs SHA-256: `f5932bb831eb56c37554ba0126a7b881ad6c22e94dbbc56bd48f429f1d92eed0`
-- Body SHA-256: `e5b9bd4f13463558b70776270c73b735327b7a1e3f017c741d6956c9e552d1b7`
+- IR SHA-256: `d0858906a325af17b57c41724e462366756ed1845c5fd7cd1a2a6aaa553abd5c`
+- Inputs SHA-256: `f4c6752c1e6d48482bd376daab09a9be60b012f138353bfaf6234e75a3540016`
+- Body SHA-256: `dc0f9103779e179b62a160534080b1977090ded019dd5bec4160c353942e77bb`
 
 ## External backend point
 
@@ -46,4 +46,4 @@ Open premises: `regime.act_dr6_foreground_model`, `regime.lensed_primary_cmb_spe
 
 ## Findings
 
-  - std.cosmology.cmb.act_dr6_floor::early COMPARED(chi2=[1389257144744333/8796093022208, 43721766410535/274877906944] (~[157.940252, 159.05886]))  [assumptions=17268, ontology=0]
+  - std.cosmology.cmb.act_dr6_floor::early COMPARED(chi2=[1389257144744333/8796093022208, 43721766410535/274877906944] (~[157.940252, 159.05886]))  by bounded_gaussian  [assumptions=17268, ontology=0]

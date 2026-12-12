@@ -2,28 +2,92 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "650ce60d8b7c76343110fc6e25cd64415b3eabb0ee15e6ec8b1a8ea46832b66d",
-      "a76cfe1f3617bcc73b5380d22d24da559ddd348cb6c0b21249cad8f0e5dccae4"
+      "1c0f23abf430b3907f3429c9714b582001204062618b8ecc4b91e980dbe0ef45",
+      "a92185c21d0d7edde72696c37fc90f6b0409a1f2a13e2ffa610d968ef9a75148"
     ],
-    "attempt_id": "attempt-4b8f17b3f24466609d4ad474ed559eaa78eeb90fbcaab9998e1e3f1449baf05e",
-    "timestamp_utc": "unix:1797026543",
+    "attempt_id": "attempt-e92be5364bf34d0adc6e5fd8324f443d29c4dfbed10ca8246bf9b90cd8e1d2d9",
+    "timestamp_utc": "unix:1797048444",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/self_interacting_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "0a552cad6c4f39685f117180a3da61a1b2e08176b386f465752771e10cdc7f33",
-    "ir_sha256": "4c56e53754554eb90f865b1055328d10754ba232f46bcfae7d06c94d9facc0ef",
-    "body_sha256": "cbcf4408b8d161e06aef7373f3b6a336090033f74069fbe7cbeb67cde0cc66f0",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "self_interacting_dark_radiation",
+      "scope": "std.cosmology.expansion"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "4bc60030bfdd9e71b58a32e94c56f49fecf2a9cb03c8172d6b64d9558c2b3d6f",
+    "ir_sha256": "994eee373908cccfa63a9841fcd2d8ac7d1a78ce1a2075c2783a84ea7bdada38",
+    "body_sha256": "fe7be88957fa4a645032e0e4f2bb880f8122d016f9d29f624fc7f7306d7142eb",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "primary_box",
+        "theory": "self_interacting_dark_radiation",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "cdm",
+          "delay",
+          "fluid_neff",
+          "little_h"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "self_interacting_dark_radiation",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {
+          "M_B": {
+            "lo": "-19.6 mag",
+            "hi": "-19.1 mag"
+          },
+          "b": {
+            "lo": "0.017",
+            "hi": "0.027"
+          },
+          "cdm": {
+            "lo": "0.09",
+            "hi": "0.15"
+          },
+          "delay": {
+            "lo": "0.2 Gyr",
+            "hi": "0.4 Gyr"
+          },
+          "fluid_neff": {
+            "lo": "0",
+            "hi": "6"
+          },
+          "little_h": {
+            "lo": "0.6",
+            "hi": "0.8"
+          }
+        },
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
       "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
-      ],
-      "next_action": "escalate_tier",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 3,
         "numeric_literals": 7,
@@ -31,10 +95,25 @@
         "dropped_assumptions": 10,
         "price": 20
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.expansion",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 20
+          },
+          {
+            "scope": "std.cosmology.expansion",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 3
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
+        "ontology.standard_bbn_recombination",
         "regime.early_cmb_compression",
         "regime.template_near_fiducial"
       ]
@@ -144,7 +223,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "4c56e53754554eb90f865b1055328d10754ba232f46bcfae7d06c94d9facc0ef",
+    "ir_sha256": "994eee373908cccfa63a9841fcd2d8ac7d1a78ce1a2075c2783a84ea7bdada38",
     "scope_id": "std.cosmology.expansion",
     "coverage": {
       "total_obligations": 9,
@@ -174,6 +253,15 @@
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr"
+          ],
+          "rows_sha256": "15be8a079d264a6272c39bec77aef9dc63620e01e833e7945e59a1af9cc2b045",
+          "data_sha256": "cf989ad7e5df16685a7a9c095fbc5ab181f0942506aa17f72dc042e10288867d",
+          "uncertainty_sha256": "646db97c8260d2de2e88a77c3ae11ad74abcfcc9943a72fe3a4c744dae14893d",
+          "conditions_sha256": "5ba224b9a90c3a82338271c890f2c79a66baa477a29ba762d59f7970bc6a1a73"
+        },
         "execution": {
           "state": "completed"
         },
@@ -187,9 +275,10 @@
             "record": {
               "metric": "chi2.hi",
               "conditioning": "stellar_age(calibration.cluster_clock)",
-              "observation_sha256": "inline:valcin_2026_gc_age",
-              "prediction_sha256": "bridge:self_interacting_dark_radiation.age.globular_cluster",
-              "axis_sha256": "",
+              "observation_sha256": "df017f490683a1d30019ced7d64f4c79eafe884a745c711460314cb0dbcd814e",
+              "prediction_sha256": "6ab3b9bc8824e894862fc835ad1e7119567110e4265c6886efd42986ff00dda3",
+              "covariance_sha256": "38e5b00b19bf76b208223aaaf249e5632a0f0c4eca4b02c07ba84d6f2091cbd7",
+              "axis_sha256": "7fa326b15316e13b9f00bed67d56b6355b3a0908cf5a7e908a2193c2ebe4070b",
               "value": "295632194059450945318520679068099067701/170141183460469231731687303715884105728",
               "unit": "dimensionless"
             }
@@ -266,32 +355,50 @@
         "checker_id": "consistency_graph",
         "bridge_id": "self_interacting_dark_radiation.age.globular_cluster",
         "measures": {
-          "at.b.hi": "27/1000",
-          "at.b.lo": "17/1000",
+          "at.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.cdm.hi": "3/20",
-          "at.cdm.lo": "9/100",
+          "at.cdm": {
+            "lo": "9/100",
+            "hi": "3/20"
+          },
           "at.cdm.unit": "Dimensionless",
-          "at.delay.hi": "2/5",
-          "at.delay.lo": "1/5",
+          "at.delay": {
+            "lo": "1/5",
+            "hi": "2/5"
+          },
           "at.delay.unit": "Gyr",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
           "chi2.hi": "295632194059450945318520679068099067701/170141183460469231731687303715884105728",
-          "chi2_min.hi": "401417184597966760278108207952167738987/10889035741470030830827987437816582766592",
-          "chi2_min.lo": "0",
-          "param.b.hi": "27/1000",
-          "param.b.lo": "17/1000",
+          "chi2_min": {
+            "lo": "0",
+            "hi": "401417184597966760278108207952167738987/10889035741470030830827987437816582766592"
+          },
+          "param.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "param.b.unit": "Dimensionless",
-          "param.cdm.hi": "3/20",
-          "param.cdm.lo": "9/100",
+          "param.cdm": {
+            "lo": "9/100",
+            "hi": "3/20"
+          },
           "param.cdm.unit": "Dimensionless",
-          "param.delay.hi": "2/5",
-          "param.delay.lo": "1/5",
+          "param.delay": {
+            "lo": "1/5",
+            "hi": "2/5"
+          },
           "param.delay.unit": "Gyr",
-          "param.little_h.hi": "4/5",
-          "param.little_h.lo": "3/5",
+          "param.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "param.little_h.unit": "Dimensionless",
           "witness.b": "11/500",
           "witness.b.unit": "Dimensionless",
@@ -318,6 +425,11 @@
                 "benchmark.desi_dr2_lrg3_elg1",
                 "benchmark.sdss_desi_lya_forest_volume"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -411,17 +523,25 @@
         "checker_id": "consistency_graph",
         "bridge_id": "self_interacting_dark_radiation.bao_ratios",
         "measures": {
-          "at.b.hi": "27/1000",
-          "at.b.lo": "17/1000",
+          "at.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.cdm.hi": "3/20",
-          "at.cdm.lo": "9/100",
+          "at.cdm": {
+            "lo": "9/100",
+            "hi": "3/20"
+          },
           "at.cdm.unit": "Dimensionless",
-          "at.fluid_neff.hi": "6",
-          "at.fluid_neff.lo": "0",
+          "at.fluid_neff": {
+            "lo": "0",
+            "hi": "6"
+          },
           "at.fluid_neff.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
           "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
         }
@@ -437,11 +557,25 @@
                 "std.cosmology.chronometers.cc15_sample"
               ],
               "tags": [],
+              "tables": {
+                "sha256:cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "d7c4555f300fc3eb375bd13839ee7db9fa3817d96ff44ac00db39113d7a4609d",
+          "data_sha256": "091afb56124fe5ea2b110bdede5913ab775823848428b375a729bdac55ccb73a",
+          "uncertainty_sha256": "fbce6822102eee5d9f03645c3e9f74b82b92a7911c64632c143c7051ca1d4536",
+          "conditions_sha256": "038e01ef2319fb2cba9e23704b1041c478c1095c73a506310ef4aad1e62bbc08"
+        },
         "execution": {
           "state": "completed"
         },
@@ -456,8 +590,8 @@
               "metric": "chi2.hi",
               "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
               "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
-              "prediction_sha256": "bridge:self_interacting_dark_radiation.cc.bc03_rate",
-              "covariance_sha256": "32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
+              "prediction_sha256": "00be62a3169a12c3cf938f66b682dfe84fb8a40399b36c0ea487233c189912f7",
+              "covariance_sha256": "48cc6ee3b459b4928323094956c6fc8f0aad35cde03fe9cf84c7e196554e931e",
               "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
               "value": "2245740607483019191149825987532468439091305/348449143727040986586495598010130648530944",
               "unit": "dimensionless"
@@ -528,26 +662,40 @@
         "checker_id": "consistency_graph",
         "bridge_id": "self_interacting_dark_radiation.cc.bc03_rate",
         "measures": {
-          "at.b.hi": "27/1000",
-          "at.b.lo": "17/1000",
+          "at.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.cdm.hi": "3/20",
-          "at.cdm.lo": "9/100",
+          "at.cdm": {
+            "lo": "9/100",
+            "hi": "3/20"
+          },
           "at.cdm.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
           "chi2.hi": "2245740607483019191149825987532468439091305/348449143727040986586495598010130648530944",
-          "chi2_min.hi": "17778325410714695132242007911054706993725417/2787593149816327892691964784081045188247552",
-          "chi2_min.lo": "0",
-          "param.b.hi": "27/1000",
-          "param.b.lo": "17/1000",
+          "chi2_min": {
+            "lo": "0",
+            "hi": "17778325410714695132242007911054706993725417/2787593149816327892691964784081045188247552"
+          },
+          "param.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "param.b.unit": "Dimensionless",
-          "param.cdm.hi": "3/20",
-          "param.cdm.lo": "9/100",
+          "param.cdm": {
+            "lo": "9/100",
+            "hi": "3/20"
+          },
           "param.cdm.unit": "Dimensionless",
-          "param.little_h.hi": "4/5",
-          "param.little_h.lo": "3/5",
+          "param.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "param.little_h.unit": "Dimensionless",
           "witness.b": "11/500",
           "witness.b.unit": "Dimensionless",
@@ -571,6 +719,15 @@
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "0b4df332008d1767c4ff55539407f6d680e1f1f9e8756cbee09f9986519a8e7d",
+          "data_sha256": "86ad7cf255236086c851a15bd08f60fed257e9f377a5bdde6b59b79612cdeef5",
+          "uncertainty_sha256": "ac0cd181511993d18c3009662dd04e44d292c41646958a7b95ec465a7abcbfe3",
+          "conditions_sha256": "10ada82ce0ad372d32aaa73ec9b4b3bd3faa6ff78946b28bbd9a7d9f809d64f2"
+        },
         "execution": {
           "state": "completed"
         },
@@ -584,9 +741,10 @@
             "record": {
               "metric": "chi2.hi",
               "conditioning": "absorber_deuterium_fit(calibration.primordial_deuterium_fit)",
-              "observation_sha256": "inline:cooke_2018_dh",
-              "prediction_sha256": "bridge:self_interacting_dark_radiation.bbn.deuterium_ratio",
-              "axis_sha256": "",
+              "observation_sha256": "68de0bc8412cd9466a3f8db73cc0b066f4db096dacdb231eebabcdea7df37126",
+              "prediction_sha256": "a25a3d99dbaf0b9e63e52284b0e6f49dd1e80c01fa47453346997921500644e3",
+              "covariance_sha256": "a060b056d59f158ebe8a108c71b8122cf71c38d6e5afa062cfca2df92fc40dd8",
+              "axis_sha256": "4e5629b726b8128bf6f6a921bbe95683f44af6fee57698803fcc679bb7afd4b2",
               "value": "354573264834800954515250554988554224117/5444517870735015415413993718908291383296",
               "unit": "dimensionless"
             }
@@ -638,20 +796,30 @@
         "checker_id": "consistency_graph",
         "bridge_id": "self_interacting_dark_radiation.bbn.deuterium_ratio",
         "measures": {
-          "at.b.hi": "27/1000",
-          "at.b.lo": "17/1000",
+          "at.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.fluid_neff.hi": "6",
-          "at.fluid_neff.lo": "0",
+          "at.fluid_neff": {
+            "lo": "0",
+            "hi": "6"
+          },
           "at.fluid_neff.unit": "Dimensionless",
           "chi2.hi": "354573264834800954515250554988554224117/5444517870735015415413993718908291383296",
-          "chi2_min.hi": "354573264834800954515250554988554224117/5444517870735015415413993718908291383296",
-          "chi2_min.lo": "0",
-          "param.b.hi": "27/1000",
-          "param.b.lo": "416823342303563228106383/18889465931478580854784000",
+          "chi2_min": {
+            "lo": "0",
+            "hi": "354573264834800954515250554988554224117/5444517870735015415413993718908291383296"
+          },
+          "param.b": {
+            "lo": "416823342303563228106383/18889465931478580854784000",
+            "hi": "27/1000"
+          },
           "param.b.unit": "Dimensionless",
-          "param.fluid_neff.hi": "144299655516592967507229/37778931862957161709568",
-          "param.fluid_neff.lo": "0",
+          "param.fluid_neff": {
+            "lo": "0",
+            "hi": "144299655516592967507229/37778931862957161709568"
+          },
           "param.fluid_neff.unit": "Dimensionless",
           "witness.b": "246193212777510216091/9223372036854775808000",
           "witness.b.unit": "Dimensionless",
@@ -673,6 +841,11 @@
                 "benchmark.planck_pr4_camspec_ttteee",
                 "benchmark.planck_pr4_lensing"
               ],
+              "tables": {
+                "sha256:2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -754,17 +927,25 @@
         "checker_id": "consistency_graph",
         "bridge_id": "self_interacting_dark_radiation.acoustic",
         "measures": {
-          "at.b.hi": "27/1000",
-          "at.b.lo": "17/1000",
+          "at.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.cdm.hi": "3/20",
-          "at.cdm.lo": "9/100",
+          "at.cdm": {
+            "lo": "9/100",
+            "hi": "3/20"
+          },
           "at.cdm.unit": "Dimensionless",
-          "at.fluid_neff.hi": "6",
-          "at.fluid_neff.lo": "0",
+          "at.fluid_neff": {
+            "lo": "0",
+            "hi": "6"
+          },
           "at.fluid_neff.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
           "conditioning.missing.planck_pr4_camspec_compressed": "ontology.standard_bbn_recombination,regime.early_cmb_compression"
         }
@@ -793,6 +974,11 @@
                 "benchmark.sn2012cg_event",
                 "benchmark.sn2012fr_event"
               ],
+              "tables": {
+                "sha256:4080c9fbcdd2ec927fc3d936ff706f72a40ae5a2ba74bd86716eaa30a20093be": [
+                  "value"
+                ]
+              },
               "releases": {
                 "std.astronomy.supernovae.pantheon_plus.pantheon_calibrators_77": null
               },
@@ -811,6 +997,11 @@
                 "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e": [
+                  "value"
+                ]
+              },
               "releases": {
                 "std.astronomy.supernovae.pantheon_plus.pantheon_disjoint_1298": null
               },
@@ -849,6 +1040,11 @@
                 "std.cosmology.chronometers.cc15_sample"
               ],
               "tags": [],
+              "tables": {
+                "sha256:cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -868,6 +1064,20 @@
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "mag",
+            "mag",
+            "1",
+            "1",
+            "km/s/Mpc",
+            "Gyr"
+          ],
+          "rows_sha256": "e89f1f670ef2ee90ce74f9aecc6241c88dfefb775b2dcfa34c521885f34f2189",
+          "data_sha256": "9804464c2503319ba95e90b4a88368d960de7a30aa0832bccba06d410d49264c",
+          "uncertainty_sha256": "890c53736f6c267cddd60f18ba8ba8b1a309c14bb24b590a7ef76443593c676f",
+          "conditions_sha256": "0759d182c6787c6bb2feae881efda0d9a8f36dc28e6d68ace5531c40f0b32a32"
+        },
         "execution": {
           "state": "completed"
         },
@@ -881,11 +1091,14 @@
             "record": {
               "metric": "chi2",
               "conditioning": "pantheon_cepheid_calibration(calibration.pantheon_cepheid_distances,calibration.sn_standardization);pp_disjoint_20bin(calibration.pantheon_disjoint);absorber_deuterium_fit(calibration.primordial_deuterium_fit);nebular_helium_fit(calibration.primordial_helium_fit);differential_clock(calibration.cc_bc03,regime.stellar_clock);stellar_age(calibration.cluster_clock)",
-              "observation_sha256": "4080c9fbcdd2ec927fc3d936ff706f72a40ae5a2ba74bd86716eaa30a20093be;15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e;inline:cooke_2018_dh;inline:aver_2021_yp;cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61;inline:valcin_2026_gc_age",
-              "prediction_sha256": "bridge:flat_lcdm_background.sn.m_b_pantheon_plus,self_interacting_dark_radiation.sn.pantheon_disjoint_mb,self_interacting_dark_radiation.bbn.deuterium_ratio,self_interacting_dark_radiation.bbn.helium_mass_fraction,self_interacting_dark_radiation.cc.bc03_rate,self_interacting_dark_radiation.age.globular_cluster",
-              "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974;bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27;32d3dd72b6cb29b3dab8d48a3f1417100480142cc0adf1d231f1538a119ff52f",
-              "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df;a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704;;;fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa;",
-              "value": "[529639991010071603265/9223372036854775808, 264819995505035801633/4611686018427387904]",
+              "observation_sha256": "4080c9fbcdd2ec927fc3d936ff706f72a40ae5a2ba74bd86716eaa30a20093be;15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e;68de0bc8412cd9466a3f8db73cc0b066f4db096dacdb231eebabcdea7df37126;e284443d1752654029a7d79713b49bbc6f96c555bd41f1184675455caf062f2a;cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61;df017f490683a1d30019ced7d64f4c79eafe884a745c711460314cb0dbcd814e",
+              "prediction_sha256": "bc3ac666cc514187124fb648a5315454118e7f6332c936dcfc64f635a681f88f",
+              "covariance_sha256": "c0db21714aa03b7eb8c69d2d0ff74b92f04d36a1bc7c25a7a533eac8c850d96a",
+              "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df;a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704;4e5629b726b8128bf6f6a921bbe95683f44af6fee57698803fcc679bb7afd4b2;5db003795a6c0ff8b87ca4e9f53d09d29f9024747176b06524c632e559a76b83;fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa;7fa326b15316e13b9f00bed67d56b6355b3a0908cf5a7e908a2193c2ebe4070b",
+              "value": {
+                "lo": "529639991010071603265/9223372036854775808",
+                "hi": "264819995505035801633/4611686018427387904"
+              },
               "unit": "1"
             }
           }
@@ -1176,27 +1389,41 @@
         "checker_id": "consistency_graph",
         "bridge_id": "flat_lcdm_background.sn.m_b_pantheon_plus,self_interacting_dark_radiation.sn.pantheon_disjoint_mb,self_interacting_dark_radiation.bbn.deuterium_ratio,self_interacting_dark_radiation.bbn.helium_mass_fraction,self_interacting_dark_radiation.cc.bc03_rate,self_interacting_dark_radiation.age.globular_cluster",
         "measures": {
-          "at.M_B.hi": "-191/10",
-          "at.M_B.lo": "-98/5",
+          "at.M_B": {
+            "lo": "-98/5",
+            "hi": "-191/10"
+          },
           "at.M_B.unit": "mag",
-          "at.b.hi": "27/1000",
-          "at.b.lo": "17/1000",
+          "at.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.cdm.hi": "3/20",
-          "at.cdm.lo": "9/100",
+          "at.cdm": {
+            "lo": "9/100",
+            "hi": "3/20"
+          },
           "at.cdm.unit": "Dimensionless",
-          "at.delay.hi": "2/5",
-          "at.delay.lo": "1/5",
+          "at.delay": {
+            "lo": "1/5",
+            "hi": "2/5"
+          },
           "at.delay.unit": "Gyr",
-          "at.fluid_neff.hi": "6",
-          "at.fluid_neff.lo": "0",
+          "at.fluid_neff": {
+            "lo": "0",
+            "hi": "6"
+          },
           "at.fluid_neff.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
           "aver_2021_yp.chi2.hi": "383821424091766586927501/1208925819614629174706176",
-          "chi2.hi": "264819995505035801633/4611686018427387904",
-          "chi2.lo": "529639991010071603265/9223372036854775808",
+          "chi2": {
+            "lo": "529639991010071603265/9223372036854775808",
+            "hi": "264819995505035801633/4611686018427387904"
+          },
           "cooke_2018_dh.chi2.hi": "7058207487986825254402955/1208925819614629174706176",
           "joint.blocks": "std.cosmology.expansion::ladder,std.cosmology.expansion::sn_shape,std.cosmology.expansion::deuterium,std.cosmology.expansion::helium,std.cosmology.expansion::clocks,std.cosmology.expansion::age",
           "moresco_2020_cc15.chi2.hi": "1000224778896970174976347/151115727451828646838272",
@@ -1234,6 +1461,15 @@
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "4e813ce5ab11952e84b674f53483e19c32eedacae6824295deae2eca10ea1254",
+          "data_sha256": "ee06cdb6bffdb103cf963f4e59931d86a95eebabf9c047d3fa5bad5aa8bed6f9",
+          "uncertainty_sha256": "8606983c05cc2bf4d2e545663b7f0866a28d7a8de30bb40a2c6925953ddcbd56",
+          "conditions_sha256": "734a24cd9f9adbe22ae109ba774f722b0e0307287f7f7fbf0ac36e2cdbbd1afc"
+        },
         "execution": {
           "state": "completed"
         },
@@ -1247,9 +1483,10 @@
             "record": {
               "metric": "chi2.hi",
               "conditioning": "nebular_helium_fit(calibration.primordial_helium_fit)",
-              "observation_sha256": "inline:aver_2021_yp",
-              "prediction_sha256": "bridge:self_interacting_dark_radiation.bbn.helium_mass_fraction",
-              "axis_sha256": "",
+              "observation_sha256": "e284443d1752654029a7d79713b49bbc6f96c555bd41f1184675455caf062f2a",
+              "prediction_sha256": "ebadcfbdfa21f4b280aa3e6694d0822bf4f9d0c8adb114ae0a3be240b3c0522a",
+              "covariance_sha256": "5ef23d2955f10e2554481b886d7f386aa83c7aa2925326e3cc2a4e282e6412e4",
+              "axis_sha256": "5db003795a6c0ff8b87ca4e9f53d09d29f9024747176b06524c632e559a76b83",
               "value": "66810260673812330563465082095744688423046875/805614420296918760987977822599422059403542528",
               "unit": "dimensionless"
             }
@@ -1301,20 +1538,30 @@
         "checker_id": "consistency_graph",
         "bridge_id": "self_interacting_dark_radiation.bbn.helium_mass_fraction",
         "measures": {
-          "at.b.hi": "27/1000",
-          "at.b.lo": "17/1000",
+          "at.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.fluid_neff.hi": "6",
-          "at.fluid_neff.lo": "0",
+          "at.fluid_neff": {
+            "lo": "0",
+            "hi": "6"
+          },
           "at.fluid_neff.unit": "Dimensionless",
           "chi2.hi": "66810260673812330563465082095744688423046875/805614420296918760987977822599422059403542528",
-          "chi2_min.hi": "66810260673812330563465082095744688423046875/805614420296918760987977822599422059403542528",
-          "chi2_min.lo": "0",
-          "param.b.hi": "27/1000",
-          "param.b.lo": "17/1000",
+          "chi2_min": {
+            "lo": "0",
+            "hi": "66810260673812330563465082095744688423046875/805614420296918760987977822599422059403542528"
+          },
+          "param.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "param.b.unit": "Dimensionless",
-          "param.fluid_neff.hi": "3939/4096",
-          "param.fluid_neff.lo": "0",
+          "param.fluid_neff": {
+            "lo": "0",
+            "hi": "3939/4096"
+          },
           "param.fluid_neff.unit": "Dimensionless",
           "witness.b": "17/1000",
           "witness.b.unit": "Dimensionless",
@@ -1346,6 +1593,11 @@
                 "benchmark.sn2012cg_event",
                 "benchmark.sn2012fr_event"
               ],
+              "tables": {
+                "sha256:4080c9fbcdd2ec927fc3d936ff706f72a40ae5a2ba74bd86716eaa30a20093be": [
+                  "value"
+                ]
+              },
               "releases": {
                 "std.astronomy.supernovae.pantheon_plus.pantheon_calibrators_77": null
               },
@@ -1355,6 +1607,15 @@
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "mag"
+          ],
+          "rows_sha256": "e06367c957c2c355ffbf742d0316b49f86c26c0feef9a3d02655a427d511c227",
+          "data_sha256": "dd8fa4b09e63fba3df08a950af5a25039dd77a7a28519c4377da4ce598dca9bd",
+          "uncertainty_sha256": "250191ee2a898df599a7d7c741125ba9f46642fe641b93cb0b06d3ece445f644",
+          "conditions_sha256": "7a853b4184c92b34c60961cf391bf194f60604eaa05338102ee3c7561ec10957"
+        },
         "execution": {
           "state": "completed"
         },
@@ -1369,10 +1630,13 @@
               "metric": "chi2",
               "conditioning": "pantheon_cepheid_calibration(calibration.pantheon_cepheid_distances,calibration.sn_standardization)",
               "observation_sha256": "4080c9fbcdd2ec927fc3d936ff706f72a40ae5a2ba74bd86716eaa30a20093be",
-              "prediction_sha256": "bridge:flat_lcdm_background.sn.m_b_pantheon_plus",
-              "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974",
+              "prediction_sha256": "09ae1fcf898240909d71f02e1c1494d4d0b0b6aeda263415d149c585d36575a3",
+              "covariance_sha256": "f1f1e0f943e4a01850da7ee042340f9274e029e8a592914e6aa5926898ea9c2d",
               "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df",
-              "value": "[164125396921/9223372036854775808, 328250793843/18446744073709551616]",
+              "value": {
+                "lo": "164125396921/9223372036854775808",
+                "hi": "328250793843/18446744073709551616"
+              },
               "unit": "1"
             }
           }
@@ -1447,11 +1711,15 @@
         "checker_id": "consistency_graph",
         "bridge_id": "flat_lcdm_background.sn.m_b_pantheon_plus",
         "measures": {
-          "at.M_B.hi": "-191/10",
-          "at.M_B.lo": "-98/5",
+          "at.M_B": {
+            "lo": "-98/5",
+            "hi": "-191/10"
+          },
           "at.M_B.unit": "mag",
-          "chi2.hi": "328250793843/18446744073709551616",
-          "chi2.lo": "164125396921/9223372036854775808",
+          "chi2": {
+            "lo": "164125396921/9223372036854775808",
+            "hi": "328250793843/18446744073709551616"
+          },
           "witness.M_B": "-1733785023114437697/90071992547409920",
           "witness.M_B.unit": "mag"
         }
@@ -1469,6 +1737,11 @@
                 "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e": [
+                  "value"
+                ]
+              },
               "releases": {
                 "std.astronomy.supernovae.pantheon_plus.pantheon_disjoint_1298": null
               },
@@ -1478,6 +1751,15 @@
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "mag"
+          ],
+          "rows_sha256": "993d9fd7eded2cd921398620b524bf40c9c63e312ff79d2215d61335b0176a7c",
+          "data_sha256": "43cade01c74686c7fa748918b545c9d4d30933ec53e6a2f4edf6c96a12c541c7",
+          "uncertainty_sha256": "5fe0f2de9ff593b1d9cfafb7adb03a862101760f515ffe30af9a4485d6ae03e8",
+          "conditions_sha256": "3652bcc24eaf1b4a7df7b36643f482e780b91b3a4ceca243a4e059dc1f9a3812"
+        },
         "execution": {
           "state": "completed"
         },
@@ -1492,10 +1774,13 @@
               "metric": "chi2",
               "conditioning": "pp_disjoint_20bin(calibration.pantheon_disjoint)",
               "observation_sha256": "15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e",
-              "prediction_sha256": "bridge:self_interacting_dark_radiation.sn.pantheon_disjoint_mb",
-              "covariance_sha256": "bd971569fe9f5e294d53ab003ea29e865efaacf1d925cac94bee555b06918b27",
+              "prediction_sha256": "a7f1cd3f4d28b142a16b9aa716af4a24d9f0eada473d7570c2f597a0a1999a8c",
+              "covariance_sha256": "d59aae32e2c5b4b3a50a8c49e23e5fc7b51956ea2c2a3411c774ce0e3c7a8d92",
               "axis_sha256": "a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704",
-              "value": "[4093258284251197/140737488355328, 8186516568502535/281474976710656]",
+              "value": {
+                "lo": "4093258284251197/140737488355328",
+                "hi": "8186516568502535/281474976710656"
+              },
               "unit": "1"
             }
           }
@@ -1564,20 +1849,30 @@
         "checker_id": "consistency_graph",
         "bridge_id": "self_interacting_dark_radiation.sn.pantheon_disjoint_mb",
         "measures": {
-          "at.M_B.hi": "-191/10",
-          "at.M_B.lo": "-98/5",
+          "at.M_B": {
+            "lo": "-98/5",
+            "hi": "-191/10"
+          },
           "at.M_B.unit": "mag",
-          "at.b.hi": "27/1000",
-          "at.b.lo": "17/1000",
+          "at.b": {
+            "lo": "17/1000",
+            "hi": "27/1000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.cdm.hi": "3/20",
-          "at.cdm.lo": "9/100",
+          "at.cdm": {
+            "lo": "9/100",
+            "hi": "3/20"
+          },
           "at.cdm.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
-          "chi2.hi": "8186516568502535/281474976710656",
-          "chi2.lo": "4093258284251197/140737488355328",
+          "chi2": {
+            "lo": "4093258284251197/140737488355328",
+            "hi": "8186516568502535/281474976710656"
+          },
           "witness.M_B": "-871370636396012021/45035996273704960",
           "witness.M_B.unit": "mag",
           "witness.b": "121594180246824917/4503599627370496000",

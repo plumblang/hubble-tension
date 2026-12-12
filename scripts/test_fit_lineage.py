@@ -1,112 +1,97 @@
-import json
-import unittest
+"""Exercise the published experiment declarations and the native referee on real receipts."""
+import hashlib
+import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
 
-from fit_lineage import FITS, REVIEWED, classify, dataset_families, point_fit, qualified
-
-
-def observation(module, name, tags=(), origins=(), releases=None, objects=None):
-    return {
-        "name": name, "symbol": f"{module}.{name}",
-        "lineage": {"tags": tags, "origins": origins, "releases": releases or {}, "objects": objects or {}},
-    }
-
-
-def conflict(*members, core=()):
-    return {
-        "disposition": {"outcome": {"outcome": "conflict"}},
-        "observed": list(members),
-        "measures": {"conflict_core": ",".join(core)} if core else {},
-    }
+from triage import ROOT, audit_cases, query, read_json
 
 
 class FitLineageTest(unittest.TestCase):
-    pantheon = "std.astronomy.supernovae.pantheon_plus"
-    shoes = "std.astronomy.supernovae.shoes_2022"
-    mb = observation(
-        pantheon, "pantheon_plus_calibrator_mb",
-        origins=[
-            f"{shoes}.r22_anand_common_events",
-            "std.astronomy.ladder.parallax.ngc4258_maser",
-            "std.astronomy.ladder.parallax.lmc_deb",
-            "std.astronomy.ladder.mw_parallax.riess21_mw_inputs",
-        ],
-        releases={f"{pantheon}.pantheon_calibrators_77": None},
-        objects={f"{pantheon}.pantheon_plus_sn": None},
-    )
-    sn = observation(
-        pantheon, "pantheon_plus_disjoint_sn", tags=["benchmark.des_cid1248677"],
-        releases={f"{pantheon}.pantheon_disjoint_1298": None},
-        objects={f"{pantheon}.pantheon_plus_sn": None},
-    )
-    early = observation(
-        "std.cosmology.cmb.early_lcdm", "planck_pr4_camspec_compressed",
-        tags=[
-            "benchmark.planck_pr3_simall_ee_low_ell",
-            "benchmark.planck_pr4_camspec_ttteee",
-            "benchmark.planck_pr4_lensing",
-        ],
-    )
-    dh = {"name": "cooke_2018_dh", "symbol": "std.cosmology.bbn.primordial.cooke_2018_dh"}
-    control = [[early, mb, sn]]
+    @classmethod
+    def setUpClass(cls):
+        cls.binary = os.environ.get("PLUMB_BIN", "plumb")
+        cls.study = query(cls.binary, "lineage", "study.plumb")
+        index = read_json(ROOT / "triage_report.json")
+        cls.rows = {(name, row["case"]): row
+                    for name, rows in {"baseline": index["baseline"], **index["analyses"]}.items()
+                    for row in rows}
+        cls.control = cls.rows["baseline", "primary_box"]["receipt"]
+        cls.digest = index["study_sha256"]
+        cls.points = {(folder.name, case.name): case.published_fit
+                      for folder in [ROOT / "baseline", *sorted((ROOT / "analyses").iterdir())]
+                      if folder.is_dir() for case in audit_cases(folder, cls.binary)}
+
+    def replay(self, idea, name, *options, study="study.plumb"):
+        row = self.rows[idea, name]
+        return query(self.binary, "lineage", study, "--receipt", row["receipt"],
+                     "--control", self.control, *options)
+
+    def test_study_and_all_registered_receipts_have_the_declared_inputs(self):
+        self.assertEqual(self.study["study_sha256"], self.digest)
+        self.assertEqual(self.digest, hashlib.sha256((ROOT / "study.plumb").read_bytes()).hexdigest())
+        self.assertEqual(self.points.keys(), self.rows.keys())
+        self.assertEqual(len(self.rows), 264)
+        self.assertEqual(sum(fit is not None for fit in self.points.values()), 92)
+        for key, row in self.rows.items():
+            body = read_json(ROOT / row["receipt"])["body"]
+            exp = body["audit_summary"]["experiment"]
+            self.assertEqual(exp["name"], key[1])
+            self.assertEqual(exp["theory"], row["theory"])
+            self.assertEqual(exp.get("published_fit"), self.points[key])
+            self.assertEqual(row["fit_id"], self.points[key])
+
+    def test_registered_audits_cannot_be_relabelled(self):
+        for idea, name in (("early_dark_energy", "primary_witness"), ("baseline", "primary_box")):
+            with self.assertRaisesRegex(ValueError, "must match"):
+                self.replay(idea, name, "--fit", "poulin")
 
     def test_same_source_local_conflict_compared_to_fit_and_control(self):
-        findings = {"std.cosmology.expansion::global_joint": conflict(
-            self.dh, self.mb, self.sn, core=[self.mb["name"], self.sn["name"]],
-        )}
-        for fit, shared in (
-            ("jhaveri", []), ("act_neff", []), ("act_me", []),
-            ("poulin", ["pantheon", "r22"]), ("desi_cpl", ["pantheon"]), ("popovic", ["dovekie"]),
-        ):
-            with self.subTest(fit=fit):
-                result, = classify(findings, "contradicted", fit, self.control)
-                self.assertEqual(result["observations"], [self.mb["symbol"], self.sn["symbol"]])
-                self.assertIs(result["unrelated_to_fit_and_control"], False)
-                self.assertEqual(result["control_relation"], "control_tension")
-                self.assertEqual(result["fit_relation"], "shares_fit_inputs" if shared else "outside_fit")
-                self.assertEqual(result["shared_families"], shared)
+        for idea, shared in (("extra_radiation", []), ("sign_switching_vacuum", ["pantheon"])):
+            result, = self.replay(idea, "primary_witness")["conflict_lineage"]
+            self.assertEqual(result["control_relation"], "control_tension")
+            self.assertEqual(result["fit_relation"], "shares_fit_inputs" if shared else "outside_fit")
+            self.assertIs(result["unrelated_to_fit_and_control"], False)
+            self.assertEqual(result["shared_families"], shared)
 
-    def test_calibrators_share_no_events_with_dovekie(self):
-        findings = {"std.cosmology.expansion::ladder": conflict(self.mb)}
-        result, = classify(findings, "contradicted", "popovic", self.control)
-        self.assertEqual(result["fit_relation"], "outside_fit")
-        self.assertEqual(result["shared_families"], [])
+    def test_calibrators_and_shared_events_have_distinct_dataset_identities(self):
+        groups = self.study["identities"]
+        self.assertNotIn("dovekie", groups["std.astronomy.supernovae.pantheon_plus.pantheon_calibrators_77"])
+        self.assertIn("dovekie", groups["benchmark.sn2001ah_event"])
+        self.assertIn("r22", groups["benchmark.sn2001ah_event"])
+        self.assertEqual(groups["std.cosmology.bbn.primordial.cooke_2018_dh"], ["cooke"])
 
-        full_fit = observation(
-            self.shoes, "shoes_2022_mb_marginal",
-            origins=[f"{self.shoes}.shoes_2022_joint_fit"],
-            tags=["benchmark.sn2001ah_event"],
-        )
-        findings = {"std.cosmology.expansion::ladder": conflict(full_fit)}
-        result, = classify(findings, "contradicted", "popovic", self.control)
-        self.assertEqual(result["fit_relation"], "shares_fit_inputs")
-        self.assertEqual(result["shared_families"], ["dovekie"])
+    def test_incomplete_inventory_cannot_certify_disjointness(self):
+        with TemporaryDirectory() as tmp:
+            partial = Path(tmp) / "partial.plumb"
+            text = (ROOT / "study.plumb").read_text()
+            partial.write_text("\n".join(line for line in text.splitlines()
+                                          if not line.lstrip().startswith("reviewed ")) + "\n")
+            result = self.replay("cold_nede", "parthenope_at_claim", study=partial)
+            self.assertTrue(result["conflict_lineage"])
+            for core in result["conflict_lineage"]:
+                self.assertIsNone(core["unrelated_to_fit_and_control"])
+                self.assertEqual(core["fit_relation"], "unknown")
 
-    def test_direct_cooke_singleton_without_lineage(self):
-        findings = {"scope::abundance": conflict(self.dh)}
-        result, = classify(findings, "contradicted", "poulin", self.control)
-        self.assertIs(result["unrelated_to_fit_and_control"], True)
-        self.assertEqual((result["fit_relation"], result["control_relation"]), ("outside_fit", "outside_control"))
+    def test_conflict_requires_an_identified_core(self):
+        self.assertEqual(self.replay("extra_radiation", "primary_box")["conflict_lineage"], [])
 
-    def test_unknown_observation_or_origin_fails_closed(self):
-        for obs in (
-            observation("new", "joint", origins=[self.dh["symbol"]]),
-            {**self.dh, "lineage": {"origins": ["new.unsourced_input"]}},
-        ):
-            with self.subTest(obs=obs):
-                result, = classify({"scope::new": conflict(obs)}, "contradicted", "poulin", self.control)
-                self.assertIsNone(result["unrelated_to_fit_and_control"])
-                self.assertEqual((result["fit_relation"], result["control_relation"]), ("unknown", "unknown"))
+    def test_repeated_conflicts_match_each_pinned_observation_subset(self):
+        for case in ("primary_witness", "dovekie_at_claim", "h0dn_at_claim"):
+            actual = self.replay("sn_host_mass_step", case)["conflict_lineage"]
+            self.assertEqual(actual, self.rows["sn_host_mass_step", case]["conflict_lineage"])
+            outside = [c["observations"] for c in actual if c["unrelated_to_fit_and_control"]]
+            self.assertEqual(len(outside), 1)
+            self.assertTrue(outside[0][0].endswith(".desi_dr2_bao"))
 
-    def test_unrecorded_members_do_not_certify_a_smaller_core(self):
-        finding = conflict(self.dh, core=[self.dh["name"], "unrecorded"])
-        self.assertEqual(classify({"scope::global_joint": finding}, "contradicted", "act_me", self.control), [])
-        del finding["observed"]
-        self.assertEqual(classify({"scope::global_joint": finding}, "contradicted", "act_me", self.control), [])
-
-    def test_missing_conflict_core_is_not_attributed_to_all_joint_inputs(self):
-        self.assertEqual(classify({"scope::global_joint": conflict(self.mb, self.sn)}, "contradicted", "desi_cpl", self.control), [])
-        self.assertEqual(classify({"scope::dh": conflict(self.dh)}, "incomplete", "poulin", self.control), [])
+    def test_reviewed_observations_covered_in_current_receipts(self):
+        seen = set()
+        for section in ("baseline", "analyses", "research"):
+            for path in (ROOT / section).rglob("receipt.json"):
+                for finding in read_json(path)["body"]["findings"].values():
+                    seen.update(obs["symbol"] for obs in finding.get("observed", []))
+        self.assertEqual(set(self.study["reviewed"]) - seen, set())
 
     def test_published_fit_inventories(self):
         expected = {
@@ -135,45 +120,12 @@ class FitLineageTest(unittest.TestCase):
             },
             "lane_timescape": {"pantheon"},
         }
-        self.assertEqual({key: families for key, (_, families) in FITS.items()}, expected)
-
-    def test_ranked_conflicts_distinguish_shared_inputs_and_comparators(self):
-        helium = observation("std.cosmology.bbn.primordial", "aver_2021_yp",
-                             tags=["benchmark.hebcd_sbs0940_544_2"])
-        sn = observation(self.pantheon, "pantheon_plus_disjoint_sn", tags=["benchmark.sn2006ob_event"])
-        h0dn = observation("std.astronomy.ladder.h0dn", "h0dn_v00_h0_mb",
-                           tags=["benchmark.h0dn_hubble_flow_masers"])
-        for fit, obs, expected in (
-            ("cold_nede", helium, ["aver"]),
-            ("cold_nede", self.dh, []),
-            ("cold_nede", sn, ["pantheon_2017"]),
-            ("cold_nede", self.mb, ["shoes_r19"]),
-            ("sign_switching_vacuum", sn, ["pantheon"]),
-            ("sn_host_mass_step", h0dn, ["h0dn", "pantheon", "r22"]),
-            ("sn_host_mass_step", self.early, []),
-            (None, self.mb, []),
-        ):
-            with self.subTest(fit=fit, observation=obs["name"]):
-                result, = classify({"scope::one": conflict(obs)}, "contradicted", fit, self.control)
-                self.assertEqual(result["shared_families"], expected)
-                relation = "shares_fit_inputs" if expected else "outside_fit"
-                self.assertEqual(result["fit_relation"], relation if fit else "no_published_point")
-
-    def test_reviewed_observations_covered_in_current_receipts(self):
-        root = Path(__file__).resolve().parents[1]
-        seen = set()
-        for section in ("baseline", "analyses", "research"):
-            for path in (root / section).rglob("receipt.json"):
-                findings = json.loads(path.read_text())["body"]["findings"]
-                for finding in findings.values():
-                    for obs in finding.get("observed", ()):
-                        if obs["symbol"] in REVIEWED:
-                            self.assertTrue(dataset_families(obs), (path, obs))
-                            self.assertTrue(qualified(obs), (path, obs))
-                            seen.add(obs["symbol"])
-        self.assertEqual(seen, REVIEWED)
+        self.assertEqual({key: set(fit["datasets"]) for key, fit in self.study["fits"].items()}, expected)
 
     def test_publication_matches_case(self):
+        def point_fit(idea, name):
+            return self.points.get((idea, name))
+
         self.assertEqual(point_fit("late_w0wa", "dovekie_at_claim"), "desi_cpl")
         self.assertEqual(point_fit("late_w0wa", "primary_dovekie_witness"), "popovic")
         self.assertEqual(point_fit("late_w0wa", "dovekie_witness"), "popovic")

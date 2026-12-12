@@ -148,3 +148,55 @@ theory sign_switching_vacuum_at_claim_dovekie extends sign_switching_vacuum_at_c
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
 }
+
+-- Registered experiments.
+audit primary_box: sign_switching_vacuum against std.cosmology.expansion
+
+audit primary_witness: sign_switching_vacuum_at_claim against std.cosmology.expansion {
+  published fit sign_switching_vacuum
+  witness from "witness.json" sha256
+      "8bc43c9503ce14b2c512911cff2201955b7353e4ca52a8738480ed3af9c81bd6"
+  free M_B
+  free delay
+}
+
+audit growth: sign_switching_vacuum against std.cosmology.growth
+
+audit growth_at_claim: sign_switching_vacuum_at_claim against std.cosmology.growth {
+  published fit sign_switching_vacuum
+  free M_B
+  free delay
+}
+
+audit dovekie: sign_switching_vacuum_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: sign_switching_vacuum_at_claim_dovekie against std.cosmology.expansion.dovekie {
+  published fit sign_switching_vacuum
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: sign_switching_vacuum against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: sign_switching_vacuum_at_claim against std.cosmology.expansion.h0dn {
+  published fit sign_switching_vacuum
+  free M_B
+  free delay
+}
+
+audit same_host: sign_switching_vacuum against std.cosmology.same_host
+
+audit same_host_at_claim: sign_switching_vacuum_at_claim against std.cosmology.same_host {
+  published fit sign_switching_vacuum
+  free M_B
+  free delay
+}
+
+audit duality: sign_switching_vacuum against std.cosmology.duality
+
+audit duality_at_claim: sign_switching_vacuum_at_claim against std.cosmology.duality {
+  published fit sign_switching_vacuum
+  free M_B
+  free delay
+}

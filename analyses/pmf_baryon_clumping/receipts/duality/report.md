@@ -1,19 +1,33 @@
 # Plumb Receipt: `analyses/pmf_baryon_clumping/candidate.plumb`
 
-- Attempt: `attempt-42557fcb55e31d919840fdb90f22419ade21411dff26ebe9ae4b20c98f733935`
+- Attempt: `attempt-28684d2e234b1aba2b94bba5fc86300ab9e1b6af9d7cb684b9096d8926187b6b`
 - Target: `analyses/pmf_baryon_clumping/candidate.plumb`
-- IR SHA-256: `edf49022deb1c3040f9c688872d9d4ea44dd73cc0efbd73e614edc8f7c44f944`
-- Inputs SHA-256: `368e4214710df2ce0d954d4fdb6116d2c80f2df71f4526217b0029a230e8c045`
-- Body SHA-256: `50cb93ebfeed1d60e3a0b3d08cbbd512539454000e8b34c629fc1c1c58ebcaef`
+- IR SHA-256: `6e4fb90eb03febab774a0e573203a4b5d1876a17ffbc2b2bff9a7c37956cf277`
+- Inputs SHA-256: `794c0b13ef7e2cc6b6f19d6b4b9181440cfd011b0a7478dae603d165ba09c908`
+- Body SHA-256: `c0f80e334b967ffbf7cd05d5c1fd658624ad977e31a5d7a20d86af219fb91ecd`
+
+## Experiment `duality`
+
+Theory `pmf_baryon_clumping`.
+Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`, `pmf`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=1, numeric_literals=31, dropped_assumptions=1, candidate_assumptions=8, price=33
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unsatisfied Conditioning: ontology.cold_dark_matter
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `pmf_baryon_clumping  declared_domain`
+- unprobed `little_h, b, bc, M_B, delay, pmf`
+- unused `pmf`
+- missing premises `ontology.cold_dark_matter, regime.template_near_fiducial`
+- premises `open=2`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=1, numeric_literals=31, dropped_assumptions=1, candidate_assumptions=8, price=33
+- Study admission `rejected`
+  - std.cosmology.duality  price <= 12  actual=33  exceeded
+  - std.cosmology.duality  free_parameters <= 4  actual=1  met
 
 ## Open Goals
 
@@ -46,4 +60,4 @@ Open premises: `regime.flat_lcdm_background`, `regime.template_near_fiducial`
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=6, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  by consistency_graph  [assumptions=6, ontology=2]

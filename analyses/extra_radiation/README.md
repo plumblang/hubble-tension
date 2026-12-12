@@ -26,7 +26,7 @@ The cosmology stays fixed in the at-claim column. The unreported absolute magnit
 | growth | [incomplete](receipts/growth/report.md) | [incomplete](receipts/growth_at_claim/report.md) | Velocity growth and shear need radiation perturbations. |
 | dovekie | [incomplete](receipts/dovekie/report.md) | [incomplete](receipts/dovekie_at_claim/report.md) | The SN shape admits a normalization (minimum χ² = 25.436). BAO template transfer is open. |
 | h0dn | [incomplete](receipts/h0dn/report.md) | [incomplete](receipts/h0dn_at_claim/report.md) | V00 flow cosmography, CMB compression and BAO transfer. |
-| same_host | [consistent](receipts/same_host/report.md) | [consistent](receipts/same_host_at_claim/report.md) | The predicted host correction is zero. The test is insensitive to N_eff. |
+| same_host | [unaffected](receipts/same_host/report.md) | [unaffected](receipts/same_host_at_claim/report.md) | The predicted host correction is zero. Both `cdm` and `neff` are unused in this comparison. |
 | duality | [incomplete](receipts/duality/report.md) | [incomplete](receipts/duality_at_claim/report.md) | The published tilt fit assumes flat ΛCDM and uses BAO. |
 
 With the signed radiation deficit already present during BBN and standard weak spectra, the PRIMAT rate-and-lifetime marginal gives D/H χ² = 13.469 against 9. The three-neutrino PArthENoPE baryon-density reduction refuses this history. [Nuclear-rate comparisons and receipts](../../research/bbn_rates/README.md)

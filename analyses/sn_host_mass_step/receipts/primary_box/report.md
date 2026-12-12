@@ -1,17 +1,36 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-e392e9e9e1da04516ba28bdf7d44b392a191992bfd8028ed2e46210d19f60d66`
+- Attempt: `attempt-16dcdf7ec8d398e787d768218f0a313642393d71ff45284ee014f59ef38148f7`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `b9c4a4d78187674a65a1417bf11e67fa4fa05159d174fc76342e30030d975784`
-- Inputs SHA-256: `9108859d79a148698f999a26aaac4a9d77946f063675e15682e03ddaef79b642`
-- Body SHA-256: `627bb6dd7ad1a760c197f14421c3b0de9426faca35467770ca89ffae95e76fd4`
+- IR SHA-256: `27109e1771964cacbaced430785a844866c4d1f5b6d17a4d984c54195899d286`
+- Inputs SHA-256: `5df067bf5a11e9210d0b1112c199d3e3275ba3618916a550ebccfeae0c616642`
+- Body SHA-256: `48ed792a503c98d3a6198aa2248c7fbee1dc7f7d588f20abc04b0eb4b4f598e4`
+
+## Experiment `primary_box`
+
+Theory `sn_host_mass_step`.
+Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=0, numeric_literals=2, dropped_assumptions=2, candidate_assumptions=9, price=4
-- Unsatisfied Conditioning: calibration.pantheon_disjoint
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `sn_host_mass_step  declared_domain`
+- profiled `M_B in [-19.6 mag, -19.1 mag]`
+- profiled `b in [0.0214, 0.0234]`
+- profiled `bc in [0.13, 0.15]`
+- profiled `delay in [0.2 Gyr, 0.4 Gyr]`
+- profiled `little_h in [0.6, 0.8]`
+- missing premises `calibration.pantheon_disjoint`
+- premises `open=11`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=0, numeric_literals=2, dropped_assumptions=2, candidate_assumptions=9, price=4
+- Study admission `within_limits`
+  - std.cosmology.expansion  price <= 12  actual=4  met
+  - std.cosmology.expansion  free_parameters <= 4  actual=0  met
 
 ## Open Goals
 
@@ -54,12 +73,12 @@ Open premises: `numeric.gl8_quadrature`, `regime.bbn_equivalent_radiation`, `reg
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=415122067112237335525298757107029637551/340282366920938463463374607431768211456 dimensionless (~1.219934))  [assumptions=8, ontology=0]
-  - std.cosmology.expansion::bao     COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  [assumptions=14, ontology=1]
-  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=4513054360142477497442859862012453711296339/696898287454081973172991196020261297061888 dimensionless (~6.475915))  [assumptions=7, ontology=0]
-  - std.cosmology.expansion::deuterium COMPARED(chi2.hi=337656741295306246536339486457633670459/340282366920938463463374607431768211456 dimensionless (~0.992284))  [assumptions=7, ontology=1]
-  - std.cosmology.expansion::early   COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  [assumptions=13, ontology=1]
-  - std.cosmology.expansion::global_joint COMPARED(chi2=[104066541831387437209/4611686018427387904, 208133083662774874419/9223372036854775808] (~[22.565834, 22.565834]))  [assumptions=50, ontology=2]
-  - std.cosmology.expansion::helium  COMPARED(chi2.hi=326410641355956353401983729629797496529/1361129467683753853853498429727072845824 dimensionless (~0.239809))  [assumptions=6, ontology=0]
-  - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=9, ontology=0]
-  - std.cosmology.expansion::sn_shape BLOCKED(IncompatibleConditioning): `pantheon_plus_disjoint_sn` is conditioned on `pp_disjoint_20bin` requiring `calibration.pantheon_disjoint`, which the model does not grant  [assumptions=9, ontology=0]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=415122067112237335525298757107029637551/340282366920938463463374607431768211456 dimensionless (~1.219934))  by consistency_graph  [assumptions=8, ontology=0]
+  - std.cosmology.expansion::bao     COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  by consistency_graph  [assumptions=14, ontology=1]
+  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=4513054360142477497442859862012453711296339/696898287454081973172991196020261297061888 dimensionless (~6.475915))  by consistency_graph  [assumptions=7, ontology=0]
+  - std.cosmology.expansion::deuterium COMPARED(chi2.hi=337656741295306246536339486457633670459/340282366920938463463374607431768211456 dimensionless (~0.992284))  by consistency_graph  [assumptions=7, ontology=1]
+  - std.cosmology.expansion::early   COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  by consistency_graph  [assumptions=13, ontology=1]
+  - std.cosmology.expansion::global_joint COMPARED(chi2=[104066541831387437209/4611686018427387904, 208133083662774874419/9223372036854775808] (~[22.565834, 22.565834]))  by consistency_graph  [assumptions=50, ontology=2]
+  - std.cosmology.expansion::helium  COMPARED(chi2.hi=326410641355956353401983729629797496529/1361129467683753853853498429727072845824 dimensionless (~0.239809))  by consistency_graph  [assumptions=6, ontology=0]
+  - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  by consistency_graph  [assumptions=9, ontology=0]
+  - std.cosmology.expansion::sn_shape BLOCKED(IncompatibleConditioning): `pantheon_plus_disjoint_sn` is conditioned on `pp_disjoint_20bin` requiring `calibration.pantheon_disjoint`, which the model does not grant  by consistency_graph  [assumptions=9, ontology=0]

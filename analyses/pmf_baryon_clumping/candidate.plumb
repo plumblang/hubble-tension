@@ -78,3 +78,91 @@ theory pmf_baryon_clumping_parthenope extends pmf_baryon_clumping {
   predict bbn.deuterium_ratio = pisanti_2021_standard_dh(baryons)
     assuming regime.pisanti_2021_standard_fit, calibration.primordial_deuterium_fit
 }
+
+-- Registered experiments.
+audit primary_box: pmf_baryon_clumping against std.cosmology.expansion
+
+audit primary_witness: pmf_baryon_clumping against std.cosmology.expansion {
+  published fit jedamzik_pmf_shoes_medians
+  fix little_h = 0.6993
+  fix b = 0.02279
+  fix bc = 0.14199
+  fix pmf = 9.6e-16 T
+  witness from "witness.json" sha256
+      "c988645442da9d67f5b87004e2f77b744b211af48d5e1e9c49fcae243a186ee4"
+  free M_B
+  free delay
+}
+
+audit parthenope_at_claim: pmf_baryon_clumping_parthenope against std.cosmology.expansion {
+  published fit jedamzik_pmf_shoes_medians
+  fix little_h = 0.6993
+  fix b = 0.02279
+  fix bc = 0.14199
+  fix pmf = 9.6e-16 T
+  witness from "witness.json" sha256
+      "c988645442da9d67f5b87004e2f77b744b211af48d5e1e9c49fcae243a186ee4"
+  free M_B
+  free delay
+}
+
+audit growth: pmf_baryon_clumping against std.cosmology.growth
+
+audit growth_at_claim: pmf_baryon_clumping against std.cosmology.growth {
+  published fit jedamzik_pmf_shoes_medians
+  fix little_h = 0.6993
+  fix b = 0.02279
+  fix bc = 0.14199
+  fix pmf = 9.6e-16 T
+  free M_B
+  free delay
+}
+
+audit dovekie: pmf_baryon_clumping_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: pmf_baryon_clumping_dovekie against std.cosmology.expansion.dovekie {
+  published fit jedamzik_pmf_shoes_medians
+  fix little_h = 0.6993
+  fix b = 0.02279
+  fix bc = 0.14199
+  fix pmf = 9.6e-16 T
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: pmf_baryon_clumping against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: pmf_baryon_clumping against std.cosmology.expansion.h0dn {
+  published fit jedamzik_pmf_shoes_medians
+  fix little_h = 0.6993
+  fix b = 0.02279
+  fix bc = 0.14199
+  fix pmf = 9.6e-16 T
+  free M_B
+  free delay
+}
+
+audit same_host: pmf_baryon_clumping against std.cosmology.same_host
+
+audit same_host_at_claim: pmf_baryon_clumping against std.cosmology.same_host {
+  published fit jedamzik_pmf_shoes_medians
+  fix little_h = 0.6993
+  fix b = 0.02279
+  fix bc = 0.14199
+  fix pmf = 9.6e-16 T
+  free M_B
+  free delay
+}
+
+audit duality: pmf_baryon_clumping against std.cosmology.duality
+
+audit duality_at_claim: pmf_baryon_clumping against std.cosmology.duality {
+  published fit jedamzik_pmf_shoes_medians
+  fix little_h = 0.6993
+  fix b = 0.02279
+  fix bc = 0.14199
+  fix pmf = 9.6e-16 T
+  free M_B
+  free delay
+}

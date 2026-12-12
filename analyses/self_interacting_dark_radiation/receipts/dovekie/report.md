@@ -1,19 +1,36 @@
 # Plumb Receipt: `analyses/self_interacting_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-169a1a12ba5d6d44adf55b9b610d0a2fb6128a4f0574322e427471ca26429fc3`
+- Attempt: `attempt-1580403917381f6a790fed486f088effb83a581f370fbf94a7eaae367eaee72b`
 - Target: `analyses/self_interacting_dark_radiation/candidate.plumb`
-- IR SHA-256: `ca1c5eacbc10fc27fd8bffd424a82827fefda606ef0c0c2673a8ab8ce3a86f79`
-- Inputs SHA-256: `436ec3bfd29cb1a28f9de1e9e4f226c45ebe758b7b47f44e626a436c74148ba4`
-- Body SHA-256: `e4522155c1e8b2ab1862dbb7c040c8afebdc3b0508f39974c661aa9b91e933e2`
+- IR SHA-256: `2fc4772609204664f8b7b4046168474ab85b3b0099077d1edbb8d7fb21af7738`
+- Inputs SHA-256: `95d3bada9dcd255da7a4b66981878f38d68c99e80b7ed0eff43dd8be488359eb`
+- Body SHA-256: `7cfd81114b025e55b1ad9b9196c44f19c527429eef9734acece7a79b6d890c62`
+
+## Experiment `dovekie`
+
+Theory `self_interacting_dark_radiation_dovekie`.
+Unfixed coordinates `M_B`, `b`, `cdm`, `delay`, `des_offset`, `fluid_neff`, `little_h`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=4, numeric_literals=7, dropped_assumptions=6, candidate_assumptions=15, price=17
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unsatisfied Conditioning: regime.r22_kinematic_q0j0, regime.template_near_fiducial
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `self_interacting_dark_radiation_dovekie  declared_domain`
+- profiled `b in [0.017, 0.027]`
+- profiled `cdm in [0.09, 0.15]`
+- profiled `des_offset in [-1 mag, 1 mag]`
+- profiled `little_h in [0.6, 0.8]`
+- unprobed `M_B, delay, fluid_neff`
+- missing premises `regime.r22_kinematic_q0j0, regime.template_near_fiducial`
+- premises `open=5`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=4, numeric_literals=7, dropped_assumptions=6, candidate_assumptions=15, price=17
+- Study admission `rejected`
+  - std.cosmology.expansion.dovekie  price <= 12  actual=17  exceeded
+  - std.cosmology.expansion.dovekie  free_parameters <= 4  actual=4  met
 
 ## Open Goals
 
@@ -51,6 +68,6 @@ Open premises: `numeric.gl8_quadrature`, `regime.cand.endpoint_proxy`, `regime.c
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=11, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[6541514019168765/281474976710656, 3270757009584439/140737488355328] (~[23.240126, 23.240126]))  [assumptions=9, ontology=1]
-  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=11, ontology=1]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  by consistency_graph  [assumptions=11, ontology=2]
+  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[6541514019168765/281474976710656, 3270757009584439/140737488355328] (~[23.240126, 23.240126]))  by consistency_graph  [assumptions=9, ontology=1]
+  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  by consistency_graph  [assumptions=11, ontology=1]

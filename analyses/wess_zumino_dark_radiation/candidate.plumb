@@ -108,4 +108,99 @@ theory wess_zumino_dark_radiation_dovekie extends wess_zumino_dark_radiation {
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
 }
+
 -- Aloni Table VIII, same WZDR D+ optimizer column, omega_bc = .022718 + .12880.
+-- Registered experiments.
+audit primary_box: wess_zumino_dark_radiation against std.cosmology.expansion
+
+audit primary_witness: wess_zumino_dark_radiation against std.cosmology.expansion {
+  published fit aloni_wzdr_d_plus
+  fix little_h = 0.714
+  fix b = 0.022718
+  fix bc = 0.151518
+  fix n_ir = 0.59
+  fix log_zt = 4.27
+  witness from "witness.json" sha256
+      "06a440277a20eea0a8c5ee742ba9b2a356859b65e784595188127a0cc6f493a1"
+  free M_B
+  free delay
+}
+
+audit growth: wess_zumino_dark_radiation against std.cosmology.growth
+
+audit growth_at_claim: wess_zumino_dark_radiation against std.cosmology.growth {
+  published fit aloni_wzdr_d_plus
+  fix little_h = 0.714
+  fix b = 0.022718
+  fix bc = 0.151518
+  fix n_ir = 0.59
+  fix log_zt = 4.27
+  free M_B
+  free delay
+}
+
+audit dovekie: wess_zumino_dark_radiation_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: wess_zumino_dark_radiation_dovekie against std.cosmology.expansion.dovekie {
+  published fit aloni_wzdr_d_plus
+  fix little_h = 0.714
+  fix b = 0.022718
+  fix bc = 0.151518
+  fix n_ir = 0.59
+  fix log_zt = 4.27
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: wess_zumino_dark_radiation against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: wess_zumino_dark_radiation against std.cosmology.expansion.h0dn {
+  published fit aloni_wzdr_d_plus
+  fix little_h = 0.714
+  fix b = 0.022718
+  fix bc = 0.151518
+  fix n_ir = 0.59
+  fix log_zt = 4.27
+  free M_B
+  free delay
+}
+
+audit same_host: wess_zumino_dark_radiation against std.cosmology.same_host
+
+audit same_host_at_claim: wess_zumino_dark_radiation against std.cosmology.same_host {
+  published fit aloni_wzdr_d_plus
+  fix little_h = 0.714
+  fix b = 0.022718
+  fix bc = 0.151518
+  fix n_ir = 0.59
+  fix log_zt = 4.27
+  free M_B
+  free delay
+}
+
+audit duality: wess_zumino_dark_radiation against std.cosmology.duality
+
+audit duality_at_claim: wess_zumino_dark_radiation against std.cosmology.duality {
+  published fit aloni_wzdr_d_plus
+  fix little_h = 0.714
+  fix b = 0.022718
+  fix bc = 0.151518
+  fix n_ir = 0.59
+  fix log_zt = 4.27
+  free M_B
+  free delay
+}
+
+audit bbn: wess_zumino_dark_radiation against std.cosmology.bbn
+
+audit bbn_at_claim: wess_zumino_dark_radiation against std.cosmology.bbn {
+  published fit aloni_wzdr_d_plus
+  fix little_h = 0.714
+  fix b = 0.022718
+  fix bc = 0.151518
+  fix n_ir = 0.59
+  fix log_zt = 4.27
+  free M_B
+  free delay
+}

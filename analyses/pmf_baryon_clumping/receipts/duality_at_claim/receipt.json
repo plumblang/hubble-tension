@@ -1,25 +1,72 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-3a3424f2239849aae189e2d83127103544f0727c6688e8db3e2b6b7e27fcf416",
-    "timestamp_utc": "unix:1797026540",
+    "attempt_id": "attempt-3cbe8675ca75dfd3ce2d660dbdd9f5da0c62eba0fc76d83abae56f46209e5691",
+    "timestamp_utc": "unix:1797048435",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/pmf_baryon_clumping/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "6de1120c2261a6e317bfffeef546dfbd03fac51f4fad524c5e36c9ee7587bac0",
-    "ir_sha256": "6e73fee5b341cd414c78af2fc0c2b643674136e6c5c2180fccf090ffd21799bd",
-    "body_sha256": "993017a16ecfd484493cd46b783bc71a98042d839e9e7e75ba9d4f5449c88bfc",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "pmf_baryon_clumping",
+      "scope": "std.cosmology.duality",
+      "fix_sha256": "b3c75510904fc3f077b29c52e5f754ce63b7669cc3c5577d08158b7f099eaebc"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "92c2a1eabb0fdcda200b726f13df60a771482835fff7935310c3b626dc05380f",
+    "ir_sha256": "8bf1e1cd00858184307e9e8d971174a7fc52c77131629e17881d7128f489ef60",
+    "body_sha256": "d3ad53fd19f617e7784e8580405101efd87cd3f0f37ed148c0618d58e30ecd9f",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
+      "experiment": {
+        "name": "duality_at_claim",
+        "theory": "pmf_baryon_clumping",
+        "free_parameters": [
+          "M_B",
+          "delay"
+        ],
+        "published_fit": "jedamzik_pmf_shoes_medians"
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "fixed_slice",
+        "theory": "pmf_baryon_clumping",
+        "fixed": {
+          "b": "0.02279",
+          "bc": "0.14199",
+          "little_h": "0.6993",
+          "pmf": "9.6e-16 T"
+        },
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "M_B",
+          "delay"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "pmf"
       ],
-      "next_action": "escalate_tier",
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 1,
         "numeric_literals": 31,
@@ -27,18 +74,27 @@
         "dropped_assumptions": 1,
         "price": 33
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 33
+          },
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 1
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
-        "ontology.cold_dark_matter"
-      ],
-      "fixed_parameters": {
-        "b": "0.02279",
-        "bc": "0.14199",
-        "little_h": "0.6993",
-        "pmf": "9.6e-16 T"
-      }
+        "ontology.cold_dark_matter",
+        "regime.template_near_fiducial"
+      ]
     },
     "axiom_summary": {
       "counts": {
@@ -90,7 +146,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "6e73fee5b341cd414c78af2fc0c2b643674136e6c5c2180fccf090ffd21799bd",
+    "ir_sha256": "8bf1e1cd00858184307e9e8d971174a7fc52c77131629e17881d7128f489ef60",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -121,6 +177,11 @@
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }

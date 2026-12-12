@@ -2,6 +2,7 @@
 """Audit each idea on the same primary and companion scopes and replay its receipts."""
 import argparse
 import gzip
+import hashlib
 import json
 import os
 import platform
@@ -21,33 +22,14 @@ from queue import Empty, SimpleQueue
 from statistics import median
 from typing import NamedTuple
 
-from fit_lineage import FITS, classify, conflict_sets, point_fit
-
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIMARY = "std.cosmology.expansion"
-COMPANIONS = {
-    "growth": "std.cosmology.growth",
-    "dovekie": "std.cosmology.expansion.dovekie",
-    "h0dn": "std.cosmology.expansion.h0dn",
-    "same_host": "std.cosmology.same_host",
-    "duality": "std.cosmology.duality",
-}
-
-
 # The selection protocol keeps the five earlier studies as exploratory controls.
 EXPLORATORY = {
     "early_dark_energy", "extra_radiation", "varying_electron_mass", "late_w0wa", "screened_fifth_force",
 }
 
-# These point theories add responses that are only supported at the source point.
-SPECIALIZED_POINTS = {
-    "compensated_lambda_ltb", "late_w0wa", "quartic_early_modified_gravity", "sign_switching_vacuum",
-}
-BBN_CASES = {
-    "cold_nede", "quartic_early_modified_gravity", "self_interacting_dark_radiation",
-    "wess_zumino_dark_radiation",
-}
 EARLY_JOBS = [
     ("baseline", "primary_box"),
     ("sn_host_mass_step", "primary_witness"),
@@ -71,50 +53,17 @@ class AuditCase(NamedTuple):
     name: str
     scope: str
     theory: str
-    fix: str | None = None
+    fixed: dict[str, str] | None = None
+    free: tuple[str, ...] = ()
     witness: str | None = None
+    witness_sha256: str | None = None
+    published_fit: str | None = None
 
     @property
     def kind(self):
-        # Specialized `_at_claim` theories pin their coordinates in the theory itself.
-        point = self.fix is not None or self.witness is not None or self.name.endswith("_at_claim")
+        # A latency label only. Specialized point theories fix coordinates in the theory itself.
+        point = bool(self.fixed) or self.witness is not None or self.name.endswith("_at_claim")
         return "point" if point else "box"
-
-
-EXTRA_CASES = {
-    "early_dark_energy": [
-        AuditCase("parthenope_at_claim", PRIMARY, "early_dark_energy_parthenope", "claim.json", "witness.json"),
-        AuditCase("shoes_at_claim", PRIMARY, "early_dark_energy_shoes"),
-        AuditCase("shoes_parthenope_at_claim", PRIMARY, "early_dark_energy_shoes_parthenope"),
-    ],
-    "varying_electron_mass": [
-        AuditCase("parthenope_at_claim", PRIMARY, "varying_electron_mass_parthenope", "claim.json", "witness.json"),
-    ],
-    "extra_radiation": [
-        AuditCase("positive_box", PRIMARY, "additional_radiation"),
-    ],
-    "late_w0wa": [
-        AuditCase("historical_box", PRIMARY, "late_w0wa"),
-        AuditCase("primary_dovekie_witness", PRIMARY, "late_w0wa_dovekie_at_claim",
-                  witness="dovekie_witness.json"),
-        AuditCase("dovekie_witness", COMPANIONS["dovekie"], "late_w0wa_dovekie_at_claim",
-                  witness="dovekie_witness.json"),
-    ],
-    "cepheid_crowding": [
-        AuditCase("fixed_pantheon_template", PRIMARY, "cepheid_crowding_fixed_pantheon_template", "claim.json", "witness.json"),
-    ],
-    "cold_nede": [
-        AuditCase("parthenope_at_claim", PRIMARY, "cold_nede_parthenope", "claim.json", "witness.json"),
-    ],
-    "pmf_baryon_clumping": [
-        AuditCase("parthenope_at_claim", PRIMARY, "pmf_baryon_clumping_parthenope", "claim.json", "witness.json"),
-    ],
-    "interacting_vacuum_h_rho_vac": [
-        AuditCase("zero_coupling", PRIMARY, "interacting_vacuum_h_rho_vac", "zero_coupling_claim.json"),
-        AuditCase("fluid_uncalibrated", PRIMARY, "interacting_fluid_uncalibrated"),
-        AuditCase("fluid_calibrated", PRIMARY, "interacting_fluid_calibrated"),
-    ],
-}
 
 
 def strict_json(text, source):
@@ -135,20 +84,38 @@ def read_json(path):
     return strict_json(path.read_text(), path)
 
 
-def stable(receipt):
-    envelope = dict(receipt["envelope"])
-    envelope.pop("timestamp_utc")
-    envelope.pop("certificate_memo_hits", None)
-    return {**receipt, "envelope": envelope}
+def check_receipt(binary, out, stored, path, receipt):
+    # Rebuilding one source revision for another platform changes the executable
+    # hash and its derived attempt ID. Plumb verifies both IDs and body digests.
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = path
+        if path.suffix == ".gz":
+            archive = Path(tmp) / "receipt.json"
+            with gzip.open(path, "rb") as source, archive.open("wb") as target:
+                shutil.copyfileobj(source, target)
+        diff = query(binary, "diff", archive.resolve(), (out / "receipt.json").resolve())
+    allowed = {"/envelope/timestamp_utc", "/envelope/certificate_memo_hits",
+               "/envelope/compiler_sha256"}
+    changed = {item["path"] for group in ("provenance", "packaging") for item in diff[group]}
+    if (not diff["same_body"] or diff["scientific"] or diff["policy"] or changed - allowed
+            or diff["new_attempt_id"] != receipt["envelope"]["attempt_id"]
+            or (diff["new_attempt_id"] != diff["old_attempt_id"])
+            != ("/envelope/compiler_sha256" in changed)):
+        raise ValueError(f"receipt mismatch: {stored} ({sorted(changed - allowed)})")
+    old = f"- Attempt: `{diff['old_attempt_id']}`\n".encode()
+    new = f"- Attempt: `{diff['new_attempt_id']}`\n".encode()
+    before = (stored / "report.md").read_bytes()
+    after = (out / "report.md").read_bytes()
+    if (before.splitlines(keepends=True).count(old) != 1
+            or after.splitlines(keepends=True).count(new) != 1
+            or before.replace(old, new, 1) != after):
+        raise ValueError(f"report mismatch: {stored}")
 
 
-def record_receipt(out, stored, receipt, check, *, compress=False):
+def record_receipt(out, stored, receipt, check, *, binary, compress=False):
     path = stored / ("receipt.json.gz" if compress else "receipt.json")
     if check:
-        if stable(receipt) != stable(read_json(path)):
-            raise ValueError(f"receipt mismatch: {stored}")
-        if (stored / "report.md").read_bytes() != (out / "report.md").read_bytes():
-            raise ValueError(f"report mismatch: {stored}")
+        check_receipt(binary, out, stored, path, receipt)
     else:
         stored.mkdir(parents=True, exist_ok=True)
         if compress:
@@ -202,10 +169,7 @@ def audit_failure(label, returncode, out, fallback):
 
 def cli_runner(binary, env=None):
     def run(params, out, label):
-        command = [binary, "audit", params["target"], "--theory", params["theory"], "--scope", params["scope"]]
-        for key in ("fix", "witness"):
-            if key in params:
-                command.extend([f"--{key}", params[key]])
+        command = [binary, "audit", params["target"], "--case", params["case"], "--locked"]
         return run_audit(command, out, label, env)
     return run
 
@@ -372,7 +336,7 @@ def check_drag_point(receipt, case):
             or point["backend"] != case.solver or point["executable_sha256"] != case.pin
             or measures.get("trust") != "backend_evaluated" or measures.get("tier") != "T3"
             or finding["disposition"].get("outcome", {}).get("outcome") != "compared"
-            or Fraction(measures["chi2.hi"]) > 25):
+            or Fraction(measures["chi2"]["hi"]) > 25):
         raise ValueError(f"{case.theory}: conditional backend comparison did not reproduce")
     ruler = point["quantities"]["ruler"]
     # Cover both rounding cells, without treating either as statistical noise.
@@ -397,7 +361,7 @@ def boltzmann_points(binary, class_exe, ede_exe, tmp, check):
         receipt, _ = run_audit(cmd, out, target)
         finding = check_drag_point(receipt, case)
         stored = ROOT / "research" / "boltzmann_points" / "receipts" / case.theory
-        record_receipt(out, stored, receipt, check)
+        record_receipt(out, stored, receipt, check, binary=binary)
         print(f"{case.theory} conditional DESI χ² {chi2(finding)}", flush=True)
 
 
@@ -416,9 +380,8 @@ def chi2(finding):
         return outcome.get("outcome", disposition["disposition"])
     record = outcome["record"]
     value = record["value"]
-    if value.startswith("["):
-        low, high = value.strip("[]").split(",")
-        return f"[{endpoint(low.strip(), floor)}, {endpoint(high.strip(), ceil)}]"
+    if isinstance(value, dict):
+        return f"[{endpoint(value['lo'], floor)}, {endpoint(value['hi'], ceil)}]"
     if record["metric"] == "chi2.hi":
         return "≤ " + endpoint(value, ceil)
     return f"≈ {float(Fraction(value)):.3f}"
@@ -435,7 +398,9 @@ def audit_chi2(findings, joint, status):
                     or outcome.get("method") != "statistical_comparison"):
                 continue
             measures = finding.get("measures", {})
-            lower = measures.get("chi2_min.lo", measures.get("chi2.lo"))
+            bound = measures.get("chi2_min", measures.get("chi2"))
+            lower = (bound["lo"] if isinstance(bound, dict) else
+                     measures.get("chi2_min.lo", measures.get("chi2.lo")))
             if lower is not None:
                 bounds.append(f"{observed[0]['name']} ≥ {endpoint(lower, floor)}")
         if bounds:
@@ -465,6 +430,15 @@ def summarize(receipt, stored, name, scope, model):
         "theory": model,
         "scope": scope,
         "status": summary["status"],
+        "secondary_statuses": summary.get("secondary_statuses", []),
+        "empirical": summary["empirical"],
+        "coverage": summary["coverage"],
+        "domain": summary["tested_domain"]["kind"],
+        "study_admission": summary["study_admission"],
+        "surplus": summary["predictive_surplus"]["status"],
+        "open_premises": body["axiom_summary"]["counts"]["open_premises"],
+        "unused_parameters": summary["unused_parameters"],
+        "non_identifiable": summary["non_identifiable"],
         "next_action": summary["next_action"],
         "chi2": audit_chi2(findings, joint, summary["status"]),
         "cores": cores,
@@ -484,80 +458,73 @@ def summarize(receipt, stored, name, scope, model):
     }
 
 
-def audit_cases(folder):
-    control = folder.name == "baseline"
-    theory = "baseline_lcdm" if control else folder.name
-    box = "late_w0wa_prior" if theory == "late_w0wa" else theory
-    has_claim = not control and theory != "screened_fifth_force"
-    specialized = theory in SPECIALIZED_POINTS
-    claim = f"{theory}_at_claim" if specialized else theory
-    fix = "claim.json" if has_claim and not specialized else None
-    cases = [AuditCase("primary_box", PRIMARY, box)]
-    if (folder / "witness.json").is_file():
-        cases.append(AuditCase("primary_witness", PRIMARY, claim, fix, "witness.json"))
-    cases.extend(EXTRA_CASES.get(theory, []))
-    for name, scope in COMPANIONS.items():
-        suffix = ""
-        if name == "dovekie" or (theory == "sn_host_mass_step" and name in {"growth", "h0dn"}):
-            suffix = f"_{name}"
-        model = "baseline_growth" if control and name == "growth" else box + suffix
-        cases.append(AuditCase(name, scope, model))
-        if has_claim:
-            claim_model = claim + suffix
-            if theory == "late_w0wa" and name == "dovekie":
-                claim_model = "late_w0wa_dovekie"
-            cases.append(AuditCase(f"{name}_at_claim", scope, claim_model, fix))
-    if theory in BBN_CASES:
-        cases.extend([
-            AuditCase("bbn", "std.cosmology.bbn", box),
-            AuditCase("bbn_at_claim", "std.cosmology.bbn", claim, fix),
-        ])
-    return cases
+def query(binary, *args):
+    command = [binary, *args, "--json"]
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+    if result.returncode:
+        raise ValueError(f"{args[0]} failed: {result.stderr or result.stdout}")
+    return strict_json(result.stdout, args[0])
 
 
-def audit(runner, folder, temporary, check, case):
-    name, scope, model, fix, witness = case
+def audit_cases(folder, binary=None):
+    target = folder / "candidate.plumb"
+    cases = query(binary or os.environ.get("PLUMB_BIN", "plumb"), "experiments", target)
+    if not cases:
+        raise ValueError(f"{target}: missing named audits")
+    return [AuditCase(**{**case, "free": tuple(case["free"])}) for case in cases]
+
+
+class Run(NamedTuple):
+    path: Path
+    attempt: str
+
+
+def annotate(binary, row, case, run, control, study_digest):
+    command = ["lineage", ROOT / "study.plumb", "--receipt", run.path]
+    if control:
+        command.extend(["--control", control.path])
+    result = query(binary, *command)
+    if (result["receipt_attempt_id"] != run.attempt
+            or result["control_attempt_id"] != (control.attempt if control else None)
+            or result["study_sha256"] != study_digest
+            or result["audit_status"] != row["status"]
+            or result["fit_id"] != case.published_fit):
+        raise ValueError(f"lineage inputs differ from the experiment: {run.path}")
+    row.update({name: result[name] for name in ("fit_source", "fit_id", "conflict_lineage")})
+
+
+def audit(runner, folder, temporary, check, case, binary):
+    name, scope, model = case.name, case.scope, case.theory
     target = folder.relative_to(ROOT) / "candidate.plumb"
     out = temporary / target.parent / name
     out.parent.mkdir(parents=True, exist_ok=True)
     label = f"{target.parent} {name}"
-    params = {"target": str(target), "theory": model, "scope": scope}
-    fixed = {}
-    if fix is not None:
-        path = target.with_name(fix)
-        fixed = read_json(ROOT / path)
-        params["fix"] = str(path)
-    if witness is not None:
-        path = target.with_name(witness)
-        if fixed:
-            # The full witness is also used by point calculations outside triage.
-            seed = read_json(ROOT / path)
-            for key in sorted(fixed.keys() & seed.keys()):
-                if seed.pop(key) != fixed[key]:
-                    raise ValueError(f"{label}: {key} differs between {fix} and {witness}")
-            path = out.with_suffix(".witness.json")
-            path.write_text(json.dumps(seed, sort_keys=True) + "\n")
-        params["witness"] = str(path)
+    params = {"target": str(target), "case": name, "locked": True}
     start = time.monotonic()
     receipt, cpu = runner(params, out, label)
     seconds = time.monotonic() - start
     body = receipt["body"]
     if receipt["envelope"]["execution"]["state"] != "completed" or body["scope_id"] != scope:
         raise ValueError(f"incomplete or mismatched audit: {label}")
-    if body["audit_summary"].get("fixed_parameters", {}) != fixed:
-        raise ValueError(f"fixed parameters differ from claim: {label}")
+    summary = body["audit_summary"]
+    experiment = summary["experiment"]
+    if (experiment["name"] != name or experiment["theory"] != model
+            or experiment.get("published_fit") != case.published_fit
+            or experiment.get("witness_sha256") != case.witness_sha256
+            or summary["tested_domain"]["fixed"] != (case.fixed or {})
+            or (case.free and tuple(experiment["free_parameters"]) != case.free)):
+        raise ValueError(f"receipt differs from the declared experiment: {label}")
     stored = folder / "receipts" / name
-    record_receipt(out, stored, receipt, check)
+    record_receipt(out, stored, receipt, check, binary=binary)
     row = summarize(receipt, stored, name, scope, model)
     print(f"{label}: {row['status']} ({seconds:.3f} s)", flush=True)
     timing = {"kind": case.kind, "wall_seconds": round(seconds, 3),
               "cpu_seconds": None if cpu is None else round(cpu, 3)}
-    return row, body["findings"], timing
+    return row, Run(out / "receipt.json", receipt["envelope"]["attempt_id"]), timing
 
 
-def audit_campaign(runner, analyses, tmp, check, jobs, only=None):
-    folders = [ROOT / "baseline", *sorted(analyses)]
-    cases_by_folder = {folder: audit_cases(folder) for folder in folders}
+def audit_campaign(runner, cases_by_folder, tmp, check, jobs, only=None, *, binary):
+    study_digest = hashlib.sha256((ROOT / "study.plumb").read_bytes()).hexdigest()
     if check:
         for folder, cases in cases_by_folder.items():
             expected = {case.name for case in cases}
@@ -575,25 +542,19 @@ def audit_campaign(runner, analyses, tmp, check, jobs, only=None):
     executor = ThreadPoolExecutor(max_workers=jobs)
     try:
         pending = {
-            (folder, case.name): executor.submit(audit, runner, folder, tmp, check, case)
+            (folder, case.name): executor.submit(audit, runner, folder, tmp, check, case, binary)
             for folder, case in queue
         }
-        reference_cores = []
-        if (ROOT / "baseline", "primary_box") in pending:
-            baseline_row, baseline_findings, _ = pending[ROOT / "baseline", "primary_box"].result()
-            if baseline_row["status"] == "contradicted":
-                reference_cores = list(conflict_sets(baseline_findings).values())
+        baseline = pending.get((ROOT / "baseline", "primary_box"))
+        control = baseline.result()[1] if baseline else None
         rows = {}
         timings = {}
         for folder, cases in cases_by_folder.items():
             idea = folder.name
             rows[idea] = []
             for case in cases:
-                row, findings, timings[f"{idea}/{case.name}"] = pending[folder, case.name].result()
-                fit = point_fit(idea, row["case"])
-                row["fit_source"] = FITS[fit][0] if fit else None
-                row["fit_id"] = fit
-                row["conflict_lineage"] = classify(findings, row["status"], fit, reference_cores)
+                row, run, timings[f"{idea}/{case.name}"] = pending[folder, case.name].result()
+                annotate(binary, row, case, run, control, study_digest)
                 rows[idea].append(row)
     except BaseException:
         executor.shutdown(wait=False, cancel_futures=True)
@@ -606,7 +567,8 @@ def audit_campaign(runner, analyses, tmp, check, jobs, only=None):
         "median_wall_seconds": medians(timings),
         "cases": timings,
     }
-    return {"baseline": rows.pop("baseline", []), "analyses": rows, "latency": latency}
+    return {"study_sha256": study_digest, "baseline": rows.pop("baseline", []),
+            "analyses": rows, "latency": latency}
 
 
 def medians(timings):
@@ -694,19 +656,20 @@ def main():
     if command is None:
         parser.error(f"Plumb executable not found: {args.plumb}")
     binary = str(Path(command).resolve())
-    analyses = [p for p in (ROOT / "analyses").glob("*") if p.is_dir()]
+    analyses = sorted(p for p in (ROOT / "analyses").glob("*") if p.is_dir())
+    registry = {} if args.backend_only else {
+        folder: audit_cases(folder, binary) for folder in [ROOT / "baseline", *analyses]
+    }
+    known = {f"{folder.name}/{case.name}" for folder, cases in registry.items() for case in cases}
     only = None
     if args.only:
         only = set(args.only)
-        known = {f"{folder.name}/{case.name}" for folder in [ROOT / "baseline", *analyses]
-                 for case in audit_cases(folder)}
         if only - known:
             parser.error(f"unknown cases: {sorted(only - known)}")
     recorded = None
     if not (args.warm or args.rebudget or args.backend_only or only):
         recorded = recorded_latency(ROOT / "triage_report.json")
-        expected = {f"{folder.name}/{case.name}" for folder in [ROOT / "baseline", *analyses]
-                    for case in audit_cases(folder)}
+        expected = known
         if expected != set(recorded["cases"]):
             parser.error(f"recorded latencies cover other cases: {sorted(expected ^ set(recorded['cases']))}; "
                          "regenerate with --rebudget")
@@ -720,10 +683,10 @@ def main():
         env = None if args.warm else {**os.environ, "PLUMB_CACHE_DIR": str(tmp / "plumb-cache")}
         if args.serve:
             with ServePool(binary, args.jobs, env, tmp / "serve-logs") as pool:
-                report = audit_campaign(pool, analyses, tmp, args.check, args.jobs, only)
+                report = audit_campaign(pool, registry, tmp, args.check, args.jobs, only, binary=binary)
             print(pool.summary(), flush=True)
         else:
-            report = audit_campaign(cli_runner(binary, env), analyses, tmp, args.check, args.jobs, only)
+            report = audit_campaign(cli_runner(binary, env), registry, tmp, args.check, args.jobs, only, binary=binary)
     failures = []
     if not (args.warm or args.serve or only):
         report_latency(report["latency"])
@@ -779,6 +742,7 @@ def outside_conflicts(analyses):
 
 def write_index(report, check):
     md = ["# Hubble proposal audits", "", "Each scope can choose its own witness. Some companions reuse primary observations, so read their verdicts separately.", "",
+          "Evidence and coverage describe the observations. Admission records the independent study limits. A fixed slice still leaves some parameters free. A declared domain can include unprobed directions. Each linked receipt details the tested coordinates, assumptions and unresolved checks.", "",
           "Joint excluded lists blocks omitted from the joint evaluation because of overlapping data or absorbed shared nuisances.", "",
           "For each certified conflict, the last column compares its observations with the primary control’s certified conflict subsets and the fitted paper data. Outside-fit means the identified observations were absent from that fit. Shared calibration and unregistered covariance can still couple distinct datasets.", ""]
     analyses = report["analyses"]
@@ -791,7 +755,7 @@ def write_index(report, check):
     for title, entries in groups:
         if not entries:
             continue
-        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | χ² certificate on evaluated observations | Blocked blocks | Joint excluded | Conflicting blocks | Conflict core | Conflict lineage |", "|---|---|---|---|---|---|---|---|---|"])
+        md.extend([f"## {title}", "", "| Idea | Audit | Verdict | Evidence / coverage | Domain | Admission | χ² certificate on evaluated observations | Blocked blocks | Joint excluded | Conflicting blocks | Conflict core | Conflict lineage |", "|---|---|---|---|---|---|---|---|---|---|---|---|"])
         for idea, rows in entries.items():
             for row in rows:
                 core = ", ".join(row["cores"]) or ("baseline: " + ", ".join(row["baseline_core"]) if row["baseline_core"] else "—")
@@ -805,7 +769,7 @@ def write_index(report, check):
                         label += ", " + conflict["fit_relation"].replace("_", " ")
                     labels.append(label)
                 lineage = " / ".join(labels) or ("unlocalized" if row["status"] == "contradicted" else "—")
-                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['chi2']} | {blocked} | {joint_excluded} | {conflicts} | {core} | {lineage} |")
+                md.append(f"| {idea} | {row['case']} | [{row['status']}]({row['receipt']}) | {row['empirical']} / {row['coverage']} | {row['domain']} | {row['study_admission']['status']} | {row['chi2']} | {blocked} | {joint_excluded} | {conflicts} | {core} | {lineage} |")
         md.append("")
     for name, content in [("triage_report.json", json.dumps(report, indent=2) + "\n"), ("triage_report.md", "\n".join(md))]:
         path = ROOT / name

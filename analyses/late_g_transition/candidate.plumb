@@ -40,3 +40,61 @@ theory late_g_transition_dovekie extends late_g_transition {
 claim gstep_earlier_is_brighter: gstep_magnitude(gstep_ratio(0.02, 0.88)) < -0.2 mag
   expect conditional_result
   by interval_enclosure
+
+-- Registered experiments.
+audit primary_box: late_g_transition against std.cosmology.expansion
+
+audit primary_witness: late_g_transition against std.cosmology.expansion {
+  fix little_h = 0.6736
+  fix om = 0.3153
+  fix prior_g = 0.88
+  witness from "witness.json" sha256
+      "f7de89f9fbda0057f184899be524a183b53673a9bc0a1572019672da0ccd5373"
+  free M_B
+}
+
+audit growth: late_g_transition against std.cosmology.growth
+
+audit growth_at_claim: late_g_transition against std.cosmology.growth {
+  fix little_h = 0.6736
+  fix om = 0.3153
+  fix prior_g = 0.88
+  free M_B
+}
+
+audit dovekie: late_g_transition_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: late_g_transition_dovekie against std.cosmology.expansion.dovekie {
+  fix little_h = 0.6736
+  fix om = 0.3153
+  fix prior_g = 0.88
+  free M_B
+  free des_offset
+}
+
+audit h0dn: late_g_transition against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: late_g_transition against std.cosmology.expansion.h0dn {
+  fix little_h = 0.6736
+  fix om = 0.3153
+  fix prior_g = 0.88
+  free M_B
+}
+
+audit same_host: late_g_transition against std.cosmology.same_host
+
+audit same_host_at_claim: late_g_transition against std.cosmology.same_host {
+  fix little_h = 0.6736
+  fix om = 0.3153
+  fix prior_g = 0.88
+  free M_B
+}
+
+audit duality: late_g_transition against std.cosmology.duality
+
+audit duality_at_claim: late_g_transition against std.cosmology.duality {
+  fix little_h = 0.6736
+  fix om = 0.3153
+  fix prior_g = 0.88
+  free M_B
+}

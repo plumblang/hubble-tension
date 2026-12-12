@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/cold_nede/trigger_act.plumb`
 
-- Attempt: `attempt-66c73dbbcd56e3a0913627087e4ca2713b294d7ffc79b26050c173356c30e076`
+- Attempt: `attempt-1a5ab821872b11338a7ea864f14f80aa634677670f7df9f1dfb03a6e8364e21c`
 - Target: `analyses/cold_nede/trigger_act.plumb`
-- IR SHA-256: `60498cb18f848f6d6de1a1fd90700bc9c25756e2965d4bf79a4e42ad4df48b7f`
-- Inputs SHA-256: `dd49883511060e9f0e921a8c8d2c5127f0a0c498741628a47f0d89f49ec1459d`
-- Body SHA-256: `18e4704bd5183ceb4caea48b7a5c9616e8398eb896671e664650036f123c7dfc`
+- IR SHA-256: `bb0f80f4f97752c672825407c9f9ab1308e8c545cde2b2721e5b99d29e9f3fb1`
+- Inputs SHA-256: `1314e482a43afd697453e9ed1767d8a76ac56d1697cf8894c3cef9c4968b1f83`
+- Body SHA-256: `b6c45f5bfdb82c38478d829b59bd41de1ff5a3125df9b25db812eb6450cc995d`
 
 ## Open Goals
 
@@ -49,19 +49,19 @@ Open premises: `numerics.trigger_bands`, `regime.act_dr6_foreground_model`, `reg
 
 ## Findings
 
-  - cold_full                        CONFLICT(CertifiedEnclosure): chi2 = [6013916472371291/35184372088832, 375869779523673/2199023255552] lies outside the declared acceptance budget  [assumptions=15, ontology=1]
-  - cold_recfast                     CONFLICT(CertifiedEnclosure): chi2 = [6074742777949103/35184372088832, 1518685694489161/8796093022208] lies outside the declared acceptance budget  [assumptions=14, ontology=1]
-  - direct_floor                     CONDITIONAL(ReviewedAnalytic): the exact rational comparisons hold on the declared inputs  [assumptions=3, ontology=0]
-  - direct_margin                    CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  [assumptions=3, ontology=0]
-  - full_calibrations                CONDITIONAL(ReviewedAnalytic): validated enclosures meet the comparison in every family case  [assumptions=9, ontology=1]
-  - full_internal_calibrations       CONDITIONAL(ReviewedAnalytic): validated enclosures meet the comparison on every cell of the parameter box  [assumptions=9, ontology=1]
-  - full_lensing_controls            CONDITIONAL(ReviewedAnalytic): validated enclosures meet the comparison in every family case  [assumptions=9, ontology=1]
-  - internal_floor                   CONDITIONAL(ReviewedAnalytic): the exact rational comparisons hold on the declared inputs  [assumptions=3, ontology=0]
-  - lcdm_full                        COMPARED(chi2=[5515380620949573/35184372088832, 344711288809803/2199023255552] (~[156.756545, 156.756545]))  [assumptions=11, ontology=1]
-  - lcdm_recfast                     COMPARED(chi2=[5533752651709309/35184372088832, 2766876325858317/17592186044416] (~[157.27871, 157.27871]))  [assumptions=10, ontology=1]
-  - positive_variance                CONDITIONAL(ReviewedAnalytic): the exact rational comparisons hold on the declared inputs  [assumptions=1, ontology=0]
-  - recfast_calibrations             CONDITIONAL(ReviewedAnalytic): validated enclosures meet the comparison in every family case  [assumptions=8, ontology=1]
-  - recfast_lensing_controls         CONDITIONAL(ReviewedAnalytic): validated enclosures meet the comparison in every family case  [assumptions=8, ontology=1]
-  - simple_direct                    COMPARED(chi2=[1437735193378775/8796093022208, 5750940773522077/35184372088832] (~[163.451568, 163.451568]))  [assumptions=12, ontology=1]
-  - simple_internal                  COMPARED(chi2=[2882056063367143/17592186044416, 5764112126741349/35184372088832] (~[163.82592, 163.82592]))  [assumptions=12, ontology=1]
-  - without_response                 BLOCKED(IncompatibleConditioning): `act_dr6_cmb_only` is conditioned on `act_dr6_lensed_spectra` requiring `calibration.act_dr6_lite_response`, which the model does not grant  [assumptions=12, ontology=1]
+  - cold_full                        CONFLICT(CertifiedEnclosure): chi2 = [6013916472371291/35184372088832, 375869779523673/2199023255552] lies outside the declared acceptance budget  by gaussian_ldlt  [assumptions=15, ontology=1]
+  - cold_recfast                     CONFLICT(CertifiedEnclosure): chi2 = [6074742777949103/35184372088832, 1518685694489161/8796093022208] lies outside the declared acceptance budget  by gaussian_ldlt  [assumptions=14, ontology=1]
+  - direct_floor                     CONDITIONAL(ReviewedAnalytic): the exact rational comparisons hold on the declared inputs  by exact_rational  [assumptions=3, ontology=0]
+  - direct_margin                    CONDITIONAL(ReviewedAnalytic): the validated enclosures meet the declared comparison  by interval_enclosure  [assumptions=3, ontology=0]
+  - full_calibrations                CONDITIONAL(ReviewedAnalytic): validated enclosures meet the comparison in every family case  by interval_enclosure  [assumptions=9, ontology=1]
+  - full_internal_calibrations       CONDITIONAL(ReviewedAnalytic): validated enclosures meet the comparison on every cell of the parameter box  by interval_enclosure  [assumptions=9, ontology=1]
+  - full_lensing_controls            CONDITIONAL(ReviewedAnalytic): validated enclosures meet the comparison in every family case  by interval_enclosure  [assumptions=9, ontology=1]
+  - internal_floor                   CONDITIONAL(ReviewedAnalytic): the exact rational comparisons hold on the declared inputs  by exact_rational  [assumptions=3, ontology=0]
+  - lcdm_full                        COMPARED(chi2=[5515380620949573/35184372088832, 344711288809803/2199023255552] (~[156.756545, 156.756545]))  by gaussian_ldlt  [assumptions=11, ontology=1]
+  - lcdm_recfast                     COMPARED(chi2=[5533752651709309/35184372088832, 2766876325858317/17592186044416] (~[157.27871, 157.27871]))  by gaussian_ldlt  [assumptions=10, ontology=1]
+  - positive_variance                CONDITIONAL(ReviewedAnalytic): the exact rational comparisons hold on the declared inputs  by exact_rational  [assumptions=1, ontology=0]
+  - recfast_calibrations             CONDITIONAL(ReviewedAnalytic): validated enclosures meet the comparison in every family case  by interval_enclosure  [assumptions=8, ontology=1]
+  - recfast_lensing_controls         CONDITIONAL(ReviewedAnalytic): validated enclosures meet the comparison in every family case  by interval_enclosure  [assumptions=8, ontology=1]
+  - simple_direct                    COMPARED(chi2=[1437735193378775/8796093022208, 5750940773522077/35184372088832] (~[163.451568, 163.451568]))  by gaussian_ldlt  [assumptions=12, ontology=1]
+  - simple_internal                  COMPARED(chi2=[2882056063367143/17592186044416, 5764112126741349/35184372088832] (~[163.82592, 163.82592]))  by gaussian_ldlt  [assumptions=12, ontology=1]
+  - without_response                 BLOCKED(IncompatibleConditioning): `act_dr6_cmb_only` is conditioned on `act_dr6_lensed_spectra` requiring `calibration.act_dr6_lite_response`, which the model does not grant  by gaussian_ldlt  [assumptions=12, ontology=1]

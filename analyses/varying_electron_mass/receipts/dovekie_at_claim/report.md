@@ -1,20 +1,40 @@
 # Plumb Receipt: `analyses/varying_electron_mass/candidate.plumb`
 
-- Attempt: `attempt-d402347a0668fb8bc5c30d91973001aaeaa24a957842c3a818d7e4d96ec22d0a`
+- Attempt: `attempt-72a328d3bd97d7639f68b095616aef0191a8a5d2ddb1bb087964c4a820228d1f`
 - Target: `analyses/varying_electron_mass/candidate.plumb`
-- IR SHA-256: `7965127dffe0b92130c17025eb70fa3fefd8b27a6ea74d2462d07e2a719e7d23`
-- Inputs SHA-256: `98b1406b4bcdac217b906371c03f4afb9618e6afe2c6c2c17607e89ecc8f59c9`
-- Body SHA-256: `9f6b293eb95c3aad8f1abca9431d5c9adf8104df63fff41a825648308c52978e`
+- IR SHA-256: `8b9df8e271520aec7b123de0b8eec3c52fb550c9086f38ffe08b3d98a9076c61`
+- Inputs SHA-256: `c17719249b8016dc2abd74a0f5a7f93117dfba4c8ff4845be429618bed0fbf17`
+- Body SHA-256: `150599e87074a68580d86dc2b451fd9a0c35f6925d229065f7362f2879a0481f`
+
+## Experiment `dovekie_at_claim`
+
+Theory `varying_electron_mass_dovekie`.
+Published fit `act_me`.
+Unfixed coordinates `M_B`, `delay`, `des_offset`.
 
 ## Audit Summary
 
 - Status: `contradicted`
-- Next Action: `retire`
-- Complexity: free_parameters=4, numeric_literals=10, dropped_assumptions=6, candidate_assumptions=14, price=20
-- Also: `incomplete`, `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unsatisfied Conditioning: regime.r22_kinematic_q0j0, regime.template_near_fiducial
-- Fixed Parameters: `b = 0.02269756303`, `cdm = 0.1199036898`, `little_h = 0.6949951035`, `mass_ratio = 1.007901667`
+- Next Action: `review_slice`
+- Also: `incomplete`
+- empirical `conflict`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `varying_electron_mass_dovekie  fixed_slice`
+- fixed `b = 0.02269756303`
+- fixed `cdm = 0.1199036898`
+- fixed `little_h = 0.6949951035`
+- fixed `mass_ratio = 1.007901667`
+- profiled `des_offset in [-1 mag, 1 mag]`
+- unprobed `M_B, delay`
+- missing premises `regime.r22_kinematic_q0j0, regime.template_near_fiducial`
+- conflicts `std.cosmology.expansion.dovekie::dovekie_sn`
+- premises `open=4`
+- Results are conditional on the recorded premises and apply to this fixed slice only.
+- Complexity free_parameters=4, numeric_literals=10, dropped_assumptions=6, candidate_assumptions=14, price=20
+- Study admission `rejected`
+  - std.cosmology.expansion.dovekie  price <= 12  actual=20  exceeded
+  - std.cosmology.expansion.dovekie  free_parameters <= 4  actual=4  met
 
 ## Open Goals
 
@@ -51,6 +71,6 @@ Open premises: `numeric.gl8_quadrature`, `regime.cand.endpoint_proxy`, `regime.r
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  [assumptions=9, ontology=1]
-  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=15, ontology=1]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  by consistency_graph  [assumptions=10, ontology=2]
+  - std.cosmology.expansion.dovekie::dovekie_sn CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  by consistency_graph  [assumptions=9, ontology=1]
+  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  by consistency_graph  [assumptions=15, ontology=1]

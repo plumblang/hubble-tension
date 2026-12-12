@@ -71,7 +71,7 @@ def check_point(receipt, case):
     if (finding["disposition"].get("outcome", {}).get("outcome") != "compared"
             or tuple(row["name"] for row in finding["observed"]) != case.observations
             or measures.get("trust") != "backend_evaluated" or measures.get("tier") != "T3"
-            or not 0 <= Fraction(measures["chi2.lo"]) <= Fraction(measures["chi2.hi"]) <= Fraction(case.budget)):
+            or not 0 <= Fraction(measures["chi2"]["lo"]) <= Fraction(measures["chi2"]["hi"]) <= Fraction(case.budget)):
         raise ValueError(f"{case.theory}: comparison did not reproduce")
     quantities = point["quantities"]
     if case.spectra:
@@ -124,15 +124,15 @@ def compare_reference(case, receipt, reference, score):
             raise ValueError(f"{case.theory}: reference outside allowance at {key}")
         maxima[field] = max(maxima.get(field, (0, "")), (excess, key))
     measures = finding["measures"]
-    if not Fraction(measures["chi2.lo"]) <= Fraction.from_float(float(score)) <= Fraction(measures["chi2.hi"]):
+    if not Fraction(measures["chi2"]["lo"]) <= Fraction.from_float(float(score)) <= Fraction(measures["chi2"]["hi"]):
         raise ValueError(f"{case.theory}: reference score {score} outside the receipt interval")
     return maxima
 
 
 def difference(point, control):
     a, b = point["measures"], control["measures"]
-    return (Fraction(a["chi2.lo"]) - Fraction(b["chi2.hi"]),
-            Fraction(a["chi2.hi"]) - Fraction(b["chi2.lo"]))
+    return (Fraction(a["chi2"]["lo"]) - Fraction(b["chi2"]["hi"]),
+            Fraction(a["chi2"]["hi"]) - Fraction(b["chi2"]["lo"]))
 
 
 def compare_pair(plumb, case, left, right):
@@ -157,7 +157,7 @@ def replay(plumb, camb, check):
                 pair.append((case, out, receipt, finding))
             compare_pair(plumb, candidate, *(out / "receipt.json" for _, out, _, _ in pair))
             for case, out, receipt, finding in pair:
-                record_receipt(out, case.stored, receipt, check, compress=bool(case.spectra))
+                record_receipt(out, case.stored, receipt, check, binary=plumb, compress=bool(case.spectra))
                 print(f"{case.theory} χ² {chi2(finding)}", flush=True)
             lo, hi = difference(*(finding for _, _, _, finding in pair))
             print(f"point − control Δχ² [{endpoint(lo, floor)}, {endpoint(hi, ceil)}]", flush=True)

@@ -1,20 +1,40 @@
 # Plumb Receipt: `analyses/sign_switching_vacuum/candidate.plumb`
 
-- Attempt: `attempt-3c619e61070109f0f79f01a89b073107990e9ecc023e3609b1bc0f52289661da`
+- Attempt: `attempt-0f154c92428c803b3db8ef3583d6ba2429780e0c95279d1b717a29fa27be3fa0`
 - Target: `analyses/sign_switching_vacuum/candidate.plumb`
-- IR SHA-256: `c84cdd9bb43fd66521a9aceb963765ad88bc52d047af67d58e024b631d8fdb2e`
-- Inputs SHA-256: `91de5a859a4057e0f8296311a6437825d4a864022a544fbcae7ad01807fdab93`
-- Body SHA-256: `ae28b8f197861141a10ce37484530c33617c1278f4db841f60e1f7b77e465801`
+- IR SHA-256: `3838f797c5a645328881834157ae59e1227d72bd7a019b9555121fe0841bd190`
+- Inputs SHA-256: `07ef6e234a655651f033ab3c699a239e6a2d7787cbdeb25fcc73080353b38adb`
+- Body SHA-256: `d7cadf9cb96199d327a06177c2358b4946808b9fd146901073ac51f28633ab04`
+
+## Experiment `h0dn_at_claim`
+
+Theory `sign_switching_vacuum_at_claim`.
+Published fit `sign_switching_vacuum`.
+Unfixed coordinates `M_B`, `delay`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=99, dropped_assumptions=6, candidate_assumptions=23, price=107
+- Next Action: `check_conditioning`
 - Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unused Parameters: delay
-- Unsatisfied Conditioning: regime.h0dn_flow_cosmography, regime.template_near_fiducial
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `sign_switching_vacuum_at_claim  declared_domain`
+- singletons `b = 0.02238001`
+- singletons `cdm = 0.1190285`
+- singletons `little_h = 0.6882524`
+- singletons `mass_coordinate = 0.003143434 eV`
+- singletons `zt = 3.447022`
+- unprobed `M_B, delay`
+- unused `delay`
+- missing premises `regime.h0dn_flow_cosmography, regime.template_near_fiducial`
+- premises `open=9`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=2, numeric_literals=99, dropped_assumptions=6, candidate_assumptions=23, price=107
+- Study admission `rejected`
+  - std.cosmology.expansion.h0dn  price <= 12  actual=107  exceeded
+  - std.cosmology.expansion.h0dn  free_parameters <= 4  actual=2  met
 
 ## Open Goals
 
@@ -56,6 +76,6 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=11, ontology=2]
-  - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2.hi=5762520008528586042656638026529808772787/2722258935367507707706996859454145691648 dimensionless (~2.116816))  [assumptions=17, ontology=3]
-  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=16, ontology=2]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  by consistency_graph  [assumptions=11, ontology=2]
+  - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2.hi=5762520008528586042656638026529808772787/2722258935367507707706996859454145691648 dimensionless (~2.116816))  by consistency_graph  [assumptions=17, ontology=3]
+  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  by consistency_graph  [assumptions=16, ontology=2]

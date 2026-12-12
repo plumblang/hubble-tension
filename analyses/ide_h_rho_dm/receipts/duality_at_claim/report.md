@@ -1,21 +1,37 @@
 # Plumb Receipt: `analyses/ide_h_rho_dm/candidate.plumb`
 
-- Attempt: `attempt-a8e936be757a0f5ae2d363784520f36f4f971ca9af6571f568862aede48f29d3`
+- Attempt: `attempt-8ec50a466a93377e2a805eb606acb5f48a740ee98b19fb5644418ee2da42c406`
 - Target: `analyses/ide_h_rho_dm/candidate.plumb`
-- IR SHA-256: `2a16af1a8c48559ff313b991e1676277d79e2990c69dd11d36971d4e544c361b`
-- Inputs SHA-256: `fdc93cec4b2ce9cfa9c3cb6fc950e8c1550355e3d06c9b4b25cd42814764ed42`
-- Body SHA-256: `fcb4cd3709d227398f8ec75e559ca01bacccdb080fd9a476e6a19534268127e0`
+- IR SHA-256: `f55a0de67e3e73c195451ab7ad239a6d87be9fb84a3c6f6c5c81b1b851d1d848`
+- Inputs SHA-256: `b9a6ebe4401bfe3da4de8e37178d91ca93e8527d73d7f960e843c4d90ec12f26`
+- Body SHA-256: `6e5ef68f86ad8d75f3b3653233aa3c893e2f85c92a10fdc7ce53525769d0cf7a`
+
+## Experiment `duality_at_claim`
+
+Theory `ide_h_rho_dm`.
+Unfixed coordinates `M_B`, `delay`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=6, numeric_literals=82, dropped_assumptions=3, candidate_assumptions=9, price=91
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
-- Unused Parameters: M_B, b, cdm, delay, delta0, little_h
-- Unsatisfied Conditioning: ontology.cold_dark_matter
-- Fixed Parameters: `b = 0.02236`, `cdm = 0.11722`, `delta0 = -0.00050`, `little_h = 0.6856`
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `ide_h_rho_dm  fixed_slice`
+- fixed `b = 0.02236`
+- fixed `cdm = 0.11722`
+- fixed `delta0 = -0.0005`
+- fixed `little_h = 0.6856`
+- unprobed `M_B, delay`
+- unused `M_B, b, cdm, delay, delta0, little_h`
+- missing premises `ontology.cold_dark_matter, regime.template_near_fiducial`
+- premises `open=3`
+- Results are conditional on the recorded premises and apply to this fixed slice only.
+- Complexity free_parameters=6, numeric_literals=82, dropped_assumptions=3, candidate_assumptions=9, price=91
+- Study admission `rejected`
+  - std.cosmology.duality  price <= 12  actual=91  exceeded
+  - std.cosmology.duality  free_parameters <= 4  actual=6  exceeded
 
 ## Open Goals
 
@@ -49,4 +65,4 @@ Open premises: `regime.cand.ide_late_dust`, `regime.flat_lcdm_background`, `regi
 
 ## Findings
 
-  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=11, ontology=2]
+  - std.cosmology.duality::duality_tilt BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  by consistency_graph  [assumptions=11, ontology=2]

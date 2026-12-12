@@ -1,19 +1,36 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-e4a0381cdf7d755197df5ed10d0c7a7750862d49d0887efc0d529ece8441a670`
+- Attempt: `attempt-7990c28a8c95777033e8c6cbb378435124b2ca7392b501a888dcf8ee698f1166`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `275255454356a5e7266c8bb1a59b59ff23758205f638b2941ce82d60f51ba955`
-- Inputs SHA-256: `a4f2e3d996c34466d9efcefe7ad16d1a4f79ba29f1076bd60e7a16b64c8cb0a2`
-- Body SHA-256: `fdfba602d3d2ceed1ff3d015dde4f8c1ba2d4ef652ec1f6dcab2b849bea5b620`
+- IR SHA-256: `9f68ee229d3f9f6db62c60462f4f7d4a95bc62c76bb949bc71400c8eae3b14dd`
+- Inputs SHA-256: `bbb10dee6451b50c413cf655a5b1115357bfbc3eb5a2dcb5dfa56a7b2a6663fe`
+- Body SHA-256: `d445632b9c02cebb8a555f9fb8319dc2b588bcee63f74e2edcac4636e3325c77`
+
+## Experiment `same_host_at_claim`
+
+Theory `late_g_transition`.
+Unfixed coordinates `M_B`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=4, numeric_literals=2, dropped_assumptions=2, candidate_assumptions=4, price=8
-- Unused Parameters: M_B, little_h, om, prior_g
-- Unsatisfied Conditioning: calibration.n4258_only
-- Fixed Parameters: `little_h = 0.6736`, `om = 0.3153`, `prior_g = 0.88`
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `late_g_transition  fixed_slice`
+- fixed `little_h = 0.6736`
+- fixed `om = 0.3153`
+- fixed `prior_g = 0.88`
+- unprobed `M_B`
+- unused `M_B, little_h, om, prior_g`
+- missing premises `calibration.n4258_only, regime.paired_stellar_reduction`
+- premises `open=2`
+- Results are conditional on the recorded premises and apply to this fixed slice only.
+- Complexity free_parameters=4, numeric_literals=2, dropped_assumptions=2, candidate_assumptions=4, price=8
+- Study admission `within_limits`
+  - std.cosmology.same_host  price <= 12  actual=8  met
+  - std.cosmology.same_host  free_parameters <= 4  actual=4  met
 
 ## Open Goals
 
@@ -46,4 +63,4 @@ Open premises: `regime.cand.chandrasekhar_luminosity`, `regime.paired_stellar_re
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  [assumptions=11, ontology=1]
+  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  by consistency_graph  [assumptions=11, ontology=1]

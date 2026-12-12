@@ -49,7 +49,7 @@ def verify(receipt):
                 raise ValueError(f"{check}: {observation} exceeds its budget")
             print(f"{check} {observation}: upper chi2 ~ {float(upper):.8g} (budget {budget})")
 
-    tracked = {name for name in readers if "at.x.hi" in findings[name]["measures"]}
+    tracked = {name for name in readers if "at.x" in findings[name]["measures"] and "hi" in findings[name]["measures"]["at.x"]}
     if tracked != {"reads_ladder", "reads_same_host"}:
         raise ValueError(f"unexpected x readers: {sorted(tracked)}")
     print("x readers: pantheon_plus_calibrator_mb (primary), cchp_r24_ceph_minus_trgb (companion)")

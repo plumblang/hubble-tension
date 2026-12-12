@@ -55,3 +55,91 @@ theory cepheid_crowding_dovekie extends cepheid_crowding {
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
 }
+
+-- Registered experiments.
+audit primary_box: cepheid_crowding against std.cosmology.expansion
+
+audit primary_witness: cepheid_crowding against std.cosmology.expansion {
+  fix fraction = 1
+  witness from "witness.json" sha256
+      "1f3669700cbe783b588d4b9c8739731737d4ea8e9142fd369671f2de9d0fe38e"
+  free M_B
+  free b
+  free bc
+  free delay
+  free little_h
+  free sigma8
+}
+
+audit fixed_pantheon_template: cepheid_crowding_fixed_pantheon_template against std.cosmology.expansion {
+  fix fraction = 1
+  witness from "witness.json" sha256
+      "1f3669700cbe783b588d4b9c8739731737d4ea8e9142fd369671f2de9d0fe38e"
+  free M_B
+  free b
+  free bc
+  free delay
+  free little_h
+  free sigma8
+}
+
+audit growth: cepheid_crowding against std.cosmology.growth
+
+audit growth_at_claim: cepheid_crowding against std.cosmology.growth {
+  fix fraction = 1
+  free M_B
+  free b
+  free bc
+  free delay
+  free little_h
+  free sigma8
+}
+
+audit dovekie: cepheid_crowding_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: cepheid_crowding_dovekie against std.cosmology.expansion.dovekie {
+  fix fraction = 1
+  free M_B
+  free b
+  free bc
+  free delay
+  free des_offset
+  free little_h
+  free sigma8
+}
+
+audit h0dn: cepheid_crowding against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: cepheid_crowding against std.cosmology.expansion.h0dn {
+  fix fraction = 1
+  free M_B
+  free b
+  free bc
+  free delay
+  free little_h
+  free sigma8
+}
+
+audit same_host: cepheid_crowding against std.cosmology.same_host
+
+audit same_host_at_claim: cepheid_crowding against std.cosmology.same_host {
+  fix fraction = 1
+  free M_B
+  free b
+  free bc
+  free delay
+  free little_h
+  free sigma8
+}
+
+audit duality: cepheid_crowding against std.cosmology.duality
+
+audit duality_at_claim: cepheid_crowding against std.cosmology.duality {
+  fix fraction = 1
+  free M_B
+  free b
+  free bc
+  free delay
+  free little_h
+  free sigma8
+}

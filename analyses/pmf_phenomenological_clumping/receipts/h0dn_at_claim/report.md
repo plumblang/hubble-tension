@@ -1,21 +1,37 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-1bad99903f3eb221b0c90ef041382165669e962e6443e8497cca34c2809aef35`
+- Attempt: `attempt-911b865743ecc833a405b54db76ea5871171972045b79e0ff0ca6ffb480ad361`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
-- IR SHA-256: `57d530e258081ba3f85332ac6bdbe2c3f4794215c83313e309488001f384d5af`
-- Inputs SHA-256: `0f1e18ee06de0f29cf75824eede68d6b17b6cd5dcaa5e6ec84c61dc5b3163bf1`
-- Body SHA-256: `ecf7756046c4a360ea2fda23a03aaba9af2494069f7d132e84e1daeadaa9107a`
+- IR SHA-256: `1a6f16a0bbaaba8b63d7a92fd8b189601aca9a8444e86a7102deca1ffa4d8130`
+- Inputs SHA-256: `dfdb701d0c03f66eebb9bd9eb5d34625f000ab3ede545bf46bb8a05b319bd568`
+- Body SHA-256: `96591f1e42ea6f8d3cb6405996351b120c2b0c85bf785a19863f213fbf85764e`
+
+## Experiment `h0dn_at_claim`
+
+Theory `pmf_phenomenological_clumping`.
+Unfixed coordinates `M_B`, `delay`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=6, numeric_literals=11, dropped_assumptions=17, candidate_assumptions=11, price=34
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
-- Unused Parameters: M_B, b, cdm, clumping, delay, little_h
-- Unsatisfied Conditioning: ontology.cold_dark_matter, regime.early_cmb_compression, stat.h0dn_gls
-- Fixed Parameters: `b = 0.02270`, `cdm = 0.1216`, `clumping = 0.61`, `little_h = 0.7103`
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `pmf_phenomenological_clumping  fixed_slice`
+- fixed `b = 0.0227`
+- fixed `cdm = 0.1216`
+- fixed `clumping = 0.61`
+- fixed `little_h = 0.7103`
+- unprobed `M_B, delay`
+- unused `M_B, b, cdm, clumping, delay, little_h`
+- missing premises `ontology.cold_dark_matter, ontology.standard_bbn_recombination, regime.early_cmb_compression, regime.h0dn_flow_cosmography, regime.template_near_fiducial, stat.h0dn_gls, stat.h0dn_range_projection`
+- premises `open=3`
+- Results are conditional on the recorded premises and apply to this fixed slice only.
+- Complexity free_parameters=6, numeric_literals=11, dropped_assumptions=17, candidate_assumptions=11, price=34
+- Study admission `rejected`
+  - std.cosmology.expansion.h0dn  price <= 12  actual=34  exceeded
+  - std.cosmology.expansion.h0dn  free_parameters <= 4  actual=6  exceeded
 
 ## Open Goals
 
@@ -51,6 +67,6 @@ Open premises: `regime.early_cmb_compression`, `regime.h0dn_flow_cosmography`, `
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=9, ontology=2]
-  - std.cosmology.expansion.h0dn::early_cmb BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=8, ontology=2]
-  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  [assumptions=13, ontology=1]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  by consistency_graph  [assumptions=9, ontology=2]
+  - std.cosmology.expansion.h0dn::early_cmb BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  by consistency_graph  [assumptions=8, ontology=2]
+  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  by consistency_graph  [assumptions=13, ontology=1]

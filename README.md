@@ -2,7 +2,9 @@
 
 Each directory in `analyses/` represents one proposed mechanism. Its README identifies the source papers, equations, test point and limits. Its candidate predicts observables under stated assumptions. The [triage report](triage_report.md) links each verdict to the receipt. [Flat ΛCDM](baseline/README.md) is the reference control.
 
-The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **72f02867e2d3859f61a666dd96e12295473f67b4**, with embedded standard-library lock SHA-256 **2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt. The campaign runs 264 audits over the control and 20 analyses, 35 of which certify a conflict.
+The installed Plumb standard library owns the data, axis manifests, covariance, shared errors, model conditioning and scope budgets. This study uses Plumb commit **685b41b52a0291da0cbc3ff0c874eaccfbaef78a**, with embedded standard-library lock SHA-256 **b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3**. The workspace lock pins the local candidates. Each witness audit also binds the supplied point to its receipt. The campaign runs 264 audits over the control and 20 analyses, 35 of which certify a conflict.
+
+Of the 264 audits, 52 establish agreement within the tested domain, 35 establish a conflict and 177 remain undetermined. Of the 35 conflicts, 29 leave other required checks incomplete. The study also checks whether each proposal fits its stated complexity limits. Twenty-eight of the 52 agreements exceed those limits. The [interpretation of the results](research/10-audit-interpretation.md) explains the classification changes and links each affected observation to its report.
 
 ## Literature analyses
 
@@ -62,7 +64,22 @@ plumb validate .
 scripts/triage.py --check
 ```
 
-For one result, run `plumb audit baseline/candidate.plumb --theory baseline_lcdm --scope std.cosmology.expansion`. Add `--witness baseline/witness.json` to propose a common point. A failed point can still lead to a box search. Use `--fix analyses/<idea>/claim.json` to hold the listed coordinates fixed while searching over the remaining parameters. When combining `--fix` and `--witness`, put each coordinate in only one input. Run `scripts/triage.py` to generate the receipts and indexes. Use `--jobs` to set the number of concurrent audits or `--plumb /path/to/plumb` to choose an executable. Each run starts from an empty audit cache and times every audit. `triage_report.json` records the wall and CPU time of a reference run for each audit. A point audit holds a claim or witness fixed; every other audit searches a box. `--check` warns when the median point audit exceeds 1 s or the median box audit exceeds 10 s. It fails when either median exceeds 1.5 times its target or twice its recorded value, or when an audit takes more than three times its recorded wall time and more than 3 s longer. Regeneration keeps the recorded times unless `--rebudget` is given. `--check --warm` reuses the audit cache and skips the latency checks.
+Each candidate declares its experiments. Use the same name to discover a question, run it and examine the result.
+
+```sh
+plumb experiments baseline/candidate.plumb --json
+plumb audit baseline/candidate.plumb --case primary_box --locked
+plumb audit analyses/cold_nede/candidate.plumb --case bbn_at_claim --locked
+plumb lineage study.plumb --json
+```
+
+A `fix` clause restricts the allowed domain. A `free` coordinate can still vary. A pinned witness proposes one assignment. If it fails, Plumb can search within the declared restrictions. See the [Cold NEDE experiments](analyses/cold_nede/candidate.plumb) for a search over a declared box and a separate test at a published slice. The [study](study.plumb) records which data informed each published fit and how observations in a conflict relate to those inputs. A shared data family can indicate overlap without implying identical likelihoods.
+
+Read the empirical result, coverage and study admission separately. A certified conflict can coexist with an untested observation. Agreement in a companion scope can leave the added parameters entirely untested. The [audit review](research/10-audit-interpretation.md) follows the affected cases back to their measurements and limits.
+
+Run `scripts/triage.py` to generate the receipts and indexes. Use `--jobs` to set the number of concurrent audits or `--plumb /path/to/plumb` to choose an executable. Each run starts from an empty audit cache and times every audit. `triage_report.json` records the wall and CPU time of a reference run for each audit. Timing groups distinguish experiments with fixed coordinates or a proposed witness from searches over a box. Read the tested domain in the receipt to determine the extent of an exclusion. `--check` warns when the median point audit exceeds 1 s or the median box audit exceeds 10 s. It fails when either median exceeds 1.5 times its target or twice its recorded value, or when an audit takes more than three times its recorded wall time and more than 3 s longer. Regeneration keeps the recorded times unless `--rebudget` is given. `--check --warm` reuses the audit cache and skips the latency checks.
+
+A campaign recheck compares two independently verified receipts with `plumb diff`. The source build, standard library, workspace lock, inputs, resolved model, execution result and entire scientific body must match. A build for a different platform can have a different executable hash and corresponding attempt ID. Each report must contain its own verified attempt ID and otherwise match byte for byte. Timestamps and certificate cache hits can differ. For an exact local replay of a locked native audit, `plumb replay` also requires the identical executable.
 
 Flat ΛCDM cannot meet the early CMB, Pantheon+ Cepheid-calibrated magnitude and retained supernova shape budgets simultaneously, and the baseline receipt proves that three-observation conflict core minimal. Each pair admits a point inside the original parameter ranges. The screened proposal meets those budgets by shifting the inferred ladder magnitude and is classified as `accommodation` in both primary audits. Both CPL search boxes lack qualified early CMB, BAO and abundance responses across their full domains. See the [baseline omission controls](baseline/core_controls.plumb) and the [study protocol](ROADMAP.md).
 

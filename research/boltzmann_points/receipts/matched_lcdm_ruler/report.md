@@ -1,10 +1,10 @@
 # Plumb Receipt: `baseline/matched_lcdm_ruler.plumb`
 
-- Attempt: `attempt-26d41866ae3cc38a58d1cbfdc08214259f10a37b098c9e8dc6ba187b7e582546`
+- Attempt: `attempt-15811828c7d81c2edd1a2b7692de65e159aa018ae82cd837b7491b0ee382025e`
 - Target: `baseline/matched_lcdm_ruler.plumb`
-- IR SHA-256: `6482409571ec9319ca71634ed16b90fcb4246ad52e56d8ee944059281953319d`
-- Inputs SHA-256: `38dcb0e603878504ca22c27d8ba833a517cf95b2275124c5f28a5f2126cbc3d9`
-- Body SHA-256: `f478a1a3fd09db7c90565b7dbc31b745d0c06849b337bd838f295d23313cc576`
+- IR SHA-256: `f33d8710e72b70ad1f2c805a84d03308c063334be20159d274d0a6196fed5189`
+- Inputs SHA-256: `1a18d783fe8e97807abf30d9e4feb5d4f0aec5ef8443fa24c3abff42e9ccd39e`
+- Body SHA-256: `3df87ca5072d33f28870cca10a447f326c2a070824f1631571d069468670f222`
 
 ## External backend point
 
@@ -43,4 +43,4 @@ Open premises: `numeric.gl8_quadrature`, `regime.low_redshift_flat_matter_lambda
 
 ## Findings
 
-  - baseline.conditional_desi::bao_desi_dr2 COMPARED(chi2=[432707624138781731445/18446744073709551616, 436846240267942560505/18446744073709551616] (~[23.457127, 23.681482]))  [assumptions=17, ontology=1]
+  - baseline.conditional_desi::bao_desi_dr2 COMPARED(chi2=[432707624138781731445/18446744073709551616, 436846240267942560505/18446744073709551616] (~[23.457127, 23.681482]))  by bounded_gaussian  [assumptions=17, ontology=1]

@@ -1,0 +1,205 @@
+-- Compare published point-fit inputs with the observations in each certified conflict core.
+-- Shared families include reduced likelihoods and partial event overlap. They need
+-- not have identical samples, likelihoods or covariance.
+study hubble {
+  datasets [
+      "6df_bao",
+      "act",
+      "aver",
+      "boss_dr12_bao_rsd",
+      "cooke",
+      "des_y3_shear",
+      "des_y6_3x2pt",
+      "des_y6_gold",
+      "desi",
+      "dovekie",
+      "f25_trgb",
+      "firas",
+      "h0dn",
+      "moresco",
+      "pantheon",
+      "pantheon_2017",
+      "planck",
+      "r22",
+      "riess24_jwst_ceph",
+      "sdss_mgs_bao",
+      "shoes_r19",
+      "spt",
+      "spt_ksz",
+      "valcin"
+  ]
+  -- Versioned references identify the paper or chain documenting each selection.
+  source paper_2604_08530v1 pin "https://arxiv.org/html/2604.08530v1"
+  source paper_2505_08051v2 pin "https://arxiv.org/html/2505.08051v2"
+  source paper_2503_14454v2 pin "https://arxiv.org/html/2503.14454v2"
+  source paper_2503_14738v3 pin "https://arxiv.org/html/2503.14738v3"
+  source paper_2511_07517v3 pin "https://arxiv.org/html/2511.07517v3"
+  source paper_2006_06686v3 pin "https://arxiv.org/abs/2006.06686v3"
+  source paper_2607_13283v1 pin "https://arxiv.org/abs/2607.13283v1"
+  source paper_2401_04773v1 pin "https://arxiv.org/abs/2401.04773v1"
+  source paper_2607_24443v2 pin "https://arxiv.org/abs/2607.24443v2"
+  source paper_2503_09599v2 pin "https://arxiv.org/html/2503.09599v2"
+  source paper_2607_13283v1_html pin "https://arxiv.org/html/2607.13283v1"
+  source paper_2205_05422v2 pin "https://arxiv.org/abs/2205.05422v2"
+  source paper_2111_00014v2 pin "https://arxiv.org/abs/2111.00014v2"
+  source paper_2311_01438v2 pin "https://arxiv.org/abs/2311.01438v2"
+  -- Likelihood selections in the linked paper/chain for each point. EDE Table II's
+  -- SN diagnostics did not enter the fit. ACT used DESI Year 1, which shares tracers
+  -- with DR2. A theoretical BBN consistency relation is not an abundance dataset.
+  fit jhaveri from paper_2604_08530v1 uses ["act", "desi", "planck", "spt"]
+  fit poulin from paper_2505_08051v2 uses ["act", "desi", "pantheon", "planck", "r22"]
+  fit act_neff from paper_2503_14454v2 uses ["act", "desi", "planck"]
+  fit act_me from paper_2503_14454v2 uses ["act", "desi", "planck"]
+  fit desi_cpl from paper_2503_14738v3 uses ["act", "desi", "pantheon", "planck"]
+  fit popovic from paper_2511_07517v3 uses ["act", "desi", "dovekie", "planck", "spt"]
+  -- Table I with local H0. TriggerCLASS c1fd794f, montepython_tree/input/
+  -- runNEDE_base_wH0.param:2 enables He. Paper §IV.A uses the Gaussian
+  -- Yp = 0.2449 ± 0.0040 from ref. [108] (arXiv:1503.08146).
+  fit cold_nede from paper_2006_06686v3 uses [
+      "6df_bao",
+      "aver",
+      "boss_dr12_bao_rsd",
+      "pantheon_2017",
+      "planck",
+      "sdss_mgs_bao",
+      "shoes_r19"
+  ]
+  -- CMB_BAO_SNe archive row. Includes ACT+Planck and SPT lensing.
+  -- The separate CMB_BAO_SNe_Mb optimizer uses the absolute SH0ES prior.
+  fit sign_switching_vacuum from paper_2607_13283v1 uses [
+      "act",
+      "desi",
+      "pantheon",
+      "planck",
+      "spt"
+  ]
+  -- Riess 2024 Tables 3–4 record JWST and SH0ES HST Cepheids tied to NGC 4258.
+  -- The benchmark ramp tested against JWST has no published cosmological fit.
+  -- Keep this source for reference and omit a fit ID for that case.
+  fit cepheid_crowding from paper_2401_04773v1 uses ["r22", "riess24_jwst_ceph"]
+  -- Roy Choudhury Table 1 uses the magnitude-only row with H0DN V00, Hoyt-corrected
+  -- Pantheon+ flow magnitudes and the unchanged multi-indicator calibration.
+  fit sn_host_mass_step from paper_2607_24443v2 uses ["f25_trgb", "h0dn", "pantheon", "r22"]
+  -- Jedamzik et al. Table 6 PL+DESI+PP+M_b one-dimensional marginal medians
+  -- reconstruct the vector. The paper reports no joint optimizer for this point.
+  fit jedamzik_pmf_shoes_medians from paper_2503_09599v2 uses ["desi", "pantheon", "planck", "r22"]
+  -- World Cup II interacting-fluid A (uncalibrated) and A+B (SH0ES-calibrated)
+  -- optimizers. The Kaeonikhom Fig. 6 geodesic benchmark and β=0 control are
+  -- controlled predictions and intentionally omit a published fit ID.
+  fit worldcup_ide_a from paper_2607_13283v1_html uses ["act", "desi", "pantheon", "planck", "spt"]
+  fit worldcup_ide_ab from paper_2607_13283v1_html uses [
+      "act",
+      "desi",
+      "pantheon",
+      "planck",
+      "r22",
+      "spt"
+  ]
+  -- Camarena et al. Eq. (21) fixed-P3 full-data fit (Planck 2018, original
+  -- Pantheon, Reid-era R19 M_B, 6dF/MGS/BOSS BAO, chronometers, FIRAS, SPT kSZ).
+  fit camarena_p3 from paper_2205_05422v2 uses [
+      "6df_bao",
+      "boss_dr12_bao_rsd",
+      "firas",
+      "moresco",
+      "pantheon_2017",
+      "planck",
+      "sdss_mgs_bao",
+      "shoes_r19",
+      "spt_ksz"
+  ]
+  -- ACT DR6 P-ACT-LB archived minimum for constant self-interacting dark radiation.
+  fit act_sidr from paper_2503_14454v2 uses ["act", "desi", "planck"]
+  -- World Cup II uncalibrated A optimizer for quartic early modified gravity.
+  fit world_cup_emg_a from paper_2607_13283v1_html uses ["act", "desi", "pantheon", "planck", "spt"]
+  -- Aloni et al. Table VIII D+ optimizer (Planck 2018, BOSS/6dF/MGS BAO,
+  -- original Pantheon, and SH0ES calibration sharing the r22 ladder lineage).
+  fit aloni_wzdr_d_plus from paper_2111_00014v2 uses [
+      "6df_bao",
+      "boss_dr12_bao_rsd",
+      "pantheon_2017",
+      "planck",
+      "r22",
+      "sdss_mgs_bao"
+  ]
+  -- Lane et al. §4.5 and Figs. 1 and 8 frequentist profile-likelihood maximum
+  -- for Pantheon+ (P+1690 at z_CMB >= 0.033).
+  fit lane_timescape from paper_2311_01438v2 uses ["pantheon"]
+  -- Canonical receipt identities. A known catalogue can carry no family by itself.
+  identity benchmark.planck_hfi_high_ell_sky = ["planck"]
+  identity benchmark.planck_pr3_simall_ee_low_ell = ["planck"]
+  identity benchmark.planck_pr4_camspec_ttteee = ["planck"]
+  identity benchmark.planck_pr4_lensing = ["planck"]
+  identity benchmark.desi_dr1_catalog = ["desi"]
+  identity benchmark.desi_bgs_density_field = ["desi"]
+  identity benchmark.desi_dr2_lrg3_elg1 = ["desi"]
+  identity benchmark.sdss_desi_lya_forest_volume = ["desi"]
+  identity std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers = ["desi"]
+  identity std.cosmology.lss.desi_dr2_bao.desi_dr2_bao = ["desi"]
+  identity std.astronomy.supernovae.pantheon_plus.pantheon_disjoint_1298 = ["pantheon"]
+  identity benchmark.pantheon_plus_magnitude_covariance = ["pantheon"]
+  -- The 77 light curves use released SH0ES Cepheid moduli. Some calibrator
+  -- CIDs enter the relative Pantheon+ zHD cut. None enter Dovekie.
+  identity std.astronomy.supernovae.pantheon_plus.pantheon_calibrators_77 = ["pantheon", "r22"]
+  identity std.astronomy.supernovae.pantheon_plus.pantheon_plus_sn = []
+  identity std.astronomy.supernovae.shoes_2022.shoes_2022_joint_fit = ["pantheon", "r22"]
+  identity std.astronomy.supernovae.shoes_2022.riess18_mw_spatial_scan_inputs = ["r22", "shoes_r19"]
+  identity std.astronomy.supernovae.shoes_2022.r22_anand_common_events = ["r22"]
+  identity std.astronomy.supernovae.shoes_2022.sn2013aa_event = ["r22"]
+  identity std.astronomy.supernovae.shoes_2022.sn2017cbv_event = ["r22"]
+  identity std.astronomy.ladder.parallax.ngc4258_maser = ["r22"]
+  -- Riess 2019 and 2022 use the same Pietrzyński et al. LMC DEB anchor.
+  identity std.astronomy.ladder.parallax.lmc_deb = ["r22", "shoes_r19"]
+  identity std.astronomy.ladder.mw_parallax.riess21_mw_inputs = ["r22"]
+  identity benchmark.sn2011fe_event = ["r22"]
+  identity benchmark.sn2012fr_event = ["r22"]
+  identity benchmark.sn2001el_event = ["r22"]
+  identity benchmark.sn2007sr_event = ["r22"]
+  identity benchmark.sn2012cg_event = ["r22"]
+  identity benchmark.sn1981b_event = ["r22"]
+  identity std.astronomy.supernovae.des_dovekie.dovekie_shape_sample = ["dovekie"]
+  identity benchmark.sn2001ah_event = ["dovekie", "r22"]
+  identity benchmark.des_cid1248677 = ["dovekie", "pantheon"]
+  -- Both events are in the original Pantheon distance release.
+  identity benchmark.sn1999dq_event = ["pantheon_2017", "r22"]
+  identity benchmark.sn2006ob_event = ["dovekie", "pantheon", "pantheon_2017"]
+  -- V00 flow uses Pantheon+ and shares CIDs with the Dovekie legacy sample.
+  identity std.astronomy.ladder.h0dn.h0dn_v00_h0_mb = ["dovekie", "h0dn", "pantheon", "r22"]
+  identity std.astronomy.ladder.h0dn.h0dn_shared_sample = ["h0dn"]
+  identity std.astronomy.ladder.h0dn.h0dn_ngc4993_sbf_flow = ["h0dn"]
+  identity benchmark.h0dn_hubble_flow_masers = ["h0dn"]
+  identity benchmark.mcp2020_cgcg074064 = ["h0dn"]
+  identity benchmark.mcp2020_ngc5765b = ["h0dn"]
+  identity benchmark.mcp2020_ngc6264 = ["h0dn"]
+  identity benchmark.mcp2020_ngc6323 = ["h0dn"]
+  identity benchmark.mcp2020_ugc3789 = ["h0dn"]
+  identity benchmark.carrick2015_ngc4993_flow = ["h0dn"]
+  identity std.astronomy.ladder.same_host.r22_ceph_host_overlap = ["r22"]
+  identity std.astronomy.ladder.same_host.f25_trgb_overlap = ["f25_trgb"]
+  identity std.cosmology.bbn.primordial.cooke_2018_dh = ["cooke"]
+  identity benchmark.hebcd_sbs0940_544_2 = ["aver"]
+  identity std.cosmology.chronometers.cc15_sample = ["moresco"]
+  identity std.cosmology.age.valcin_clusters = ["valcin"]
+  identity benchmark.cluster_ngc6397 = ["valcin"]
+  identity std.cosmology.lss.growth.desi_growth_sample = ["desi"]
+  identity benchmark.des_y3_shear_correlations = ["des_y3_shear"]
+  identity benchmark.des_y6_gold_galaxy_catalog = ["des_y6_gold"]
+  identity std.cosmology.lss.lensing.des_y6_s8 = ["des_y6_3x2pt"]
+  -- Each reviewed observation also needs a known family and complete input coverage.
+  -- A new joint reduction may share a second input even if the first is recognized.
+  reviewed std.astronomy.ladder.h0dn.h0dn_v00_h0_mb
+  reviewed std.astronomy.ladder.same_host.cchp_r24_ceph_minus_trgb
+  reviewed std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn
+  reviewed std.astronomy.supernovae.pantheon_plus.pantheon_plus_calibrator_mb
+  reviewed std.astronomy.supernovae.pantheon_plus.pantheon_plus_disjoint_sn
+  reviewed std.astronomy.supernovae.shoes_2022.shoes_2022_mb_marginal
+  reviewed std.cosmology.age.valcin_2026_gc_age
+  reviewed std.cosmology.bbn.primordial.aver_2021_yp
+  reviewed std.cosmology.bbn.primordial.cooke_2018_dh
+  reviewed std.cosmology.chronometers.moresco_2020_cc15
+  reviewed std.cosmology.cmb.early_lcdm.planck_pr4_camspec_compressed
+  reviewed std.cosmology.lss.desi_dr2_bao.desi_dr2_bao
+  reviewed std.cosmology.lss.growth.desi_dr1_lrg2_fsigma8
+  reviewed std.cosmology.lss.lensing.des_y6_s8
+  reviewed std.cosmology.propagation.artola_2026_duality_tilt
+}

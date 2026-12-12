@@ -2,17 +2,19 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "650ce60d8b7c76343110fc6e25cd64415b3eabb0ee15e6ec8b1a8ea46832b66d",
-      "a76cfe1f3617bcc73b5380d22d24da559ddd348cb6c0b21249cad8f0e5dccae4"
+      "1c0f23abf430b3907f3429c9714b582001204062618b8ecc4b91e980dbe0ef45",
+      "a92185c21d0d7edde72696c37fc90f6b0409a1f2a13e2ffa610d968ef9a75148"
     ],
-    "attempt_id": "attempt-83da6984ca0c191ff385d266171eb325bf0c8f83accb0f8a5a71bb24c0c2abeb",
-    "timestamp_utc": "unix:1797026555",
+    "attempt_id": "attempt-4cb5e2401a1bd3462d295c8898c155c83228c461663b43ad8b6e7afd40938da2",
+    "timestamp_utc": "unix:1797048470",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/sn_host_mass_step/hoyt_control.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "866027b79d67f7bc0ad4bd09beef3e41b89caaae86de1df36e45528beefd7f76",
-    "ir_sha256": "2428d4ee02fc534a342094e9c46347e89784cec3e678af6b7bd8c3eedac67a9a",
-    "body_sha256": "7c86f5a56c45462e531f762a2f2427d2ae79ddfc894de8d42d40fde31978217e",
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "6f00b5c9091e05c2101c41f34796c67a87e910f09ce7d2556a92e447fef0ac48",
+    "ir_sha256": "6fe81034b7e879fea8bbed64cac576bd808ee51b3fba7c7252ceec0345147cfe",
+    "body_sha256": "4c9b708d00ac1a3578c3d04df2e570d58d5cbb356d8eb4b1ae254789e0a18c80",
     "execution": {
       "state": "completed"
     }
@@ -39,7 +41,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "2428d4ee02fc534a342094e9c46347e89784cec3e678af6b7bd8c3eedac67a9a",
+    "ir_sha256": "6fe81034b7e879fea8bbed64cac576bd808ee51b3fba7c7252ceec0345147cfe",
     "coverage": {
       "total_obligations": 3,
       "counts": {
@@ -51,6 +53,15 @@
     "findings": {
       "hoyt_calibration_at_point": {
         "obligation_id": "hoyt_calibration_at_point",
+        "comparison_inputs": {
+          "units": [
+            "mag"
+          ],
+          "rows_sha256": "e06367c957c2c355ffbf742d0316b49f86c26c0feef9a3d02655a427d511c227",
+          "data_sha256": "dd8fa4b09e63fba3df08a950af5a25039dd77a7a28519c4377da4ce598dca9bd",
+          "uncertainty_sha256": "250191ee2a898df599a7d7c741125ba9f46642fe641b93cb0b06d3ece445f644",
+          "conditions_sha256": "7a853b4184c92b34c60961cf391bf194f60604eaa05338102ee3c7561ec10957"
+        },
         "execution": {
           "state": "completed"
         },
@@ -65,10 +76,13 @@
               "metric": "chi2",
               "conditioning": "pantheon_cepheid_calibration(calibration.pantheon_cepheid_distances,calibration.sn_standardization)",
               "observation_sha256": "4080c9fbcdd2ec927fc3d936ff706f72a40ae5a2ba74bd86716eaa30a20093be",
-              "prediction_sha256": "bridge:hoyt_ladder_control.sn.m_b_pantheon_plus",
-              "covariance_sha256": "696d9043d18ad454ba3f0a7bf5ba35b0d29705856754d8c2d1d9da22eaf5c974",
+              "prediction_sha256": "bea6996834de03db782d9fa3e8bc69fede5624dd5853d20d34aa4b3b8e857c5a",
+              "covariance_sha256": "f1f1e0f943e4a01850da7ee042340f9274e029e8a592914e6aa5926898ea9c2d",
               "axis_sha256": "76afb77dd0179aa7b1cf543116e0c6f1364b1b44d7e25dc3ea15c836ba77c0df",
-              "value": "[3938041934208755/1152921504606846976, 7876083868417551/2305843009213693952]",
+              "value": {
+                "lo": "3938041934208755/1152921504606846976",
+                "hi": "7876083868417551/2305843009213693952"
+              },
               "unit": "1"
             }
           }
@@ -125,12 +139,24 @@
         "checker_id": "consistency_graph",
         "bridge_id": "hoyt_ladder_control.sn.m_b_pantheon_plus",
         "measures": {
-          "chi2.hi": "7876083868417551/2305843009213693952",
-          "chi2.lo": "3938041934208755/1152921504606846976"
+          "chi2": {
+            "lo": "3938041934208755/1152921504606846976",
+            "hi": "7876083868417551/2305843009213693952"
+          }
         }
       },
       "hoyt_joint_at_point": {
         "obligation_id": "hoyt_joint_at_point",
+        "comparison_inputs": {
+          "units": [
+            "mag",
+            "mag"
+          ],
+          "rows_sha256": "d0ef30dd7d96f31ab9203bb7de396a27330a52f9d1b49db74dcb30c7b0eff2fa",
+          "data_sha256": "ab81412be9ea7acf6ab439cbff4492d3155e1245529735bc05d8521c487e0b5e",
+          "uncertainty_sha256": "52e797637da4421c597dd4f8797e336f9c0134308675354b996cab991a55ba97",
+          "conditions_sha256": "8d4916315f42dfb5d75c71627d0ab2db5abb77c90e704f35436d9cae10a4a39f"
+        },
         "execution": {
           "state": "completed"
         },
@@ -223,14 +249,25 @@
         "checker_id": "consistency_graph",
         "bridge_id": "hoyt_ladder_control.sn.m_b_pantheon_plus,hoyt_ladder_control.sn.pantheon_disjoint_mb",
         "measures": {
-          "chi2.hi": "743919544933203751161/18446744073709551616",
-          "chi2.lo": "743919544933203751159/18446744073709551616",
+          "chi2": {
+            "lo": "743919544933203751159/18446744073709551616",
+            "hi": "743919544933203751161/18446744073709551616"
+          },
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false"
         }
       },
       "hoyt_shape_at_point": {
         "obligation_id": "hoyt_shape_at_point",
+        "comparison_inputs": {
+          "units": [
+            "mag"
+          ],
+          "rows_sha256": "fc067c666b2a5bc435aaa82aca2b3b1a032f1c9fc9520d58e2f3a2aeb9e8935f",
+          "data_sha256": "e3cefbff594a3535f859064c94d2dbc810d5657f9ffa41cb52d5b19a6c471b60",
+          "uncertainty_sha256": "d69731a06b34d8ae7094dd61b56ec26f5fc103b663c6abc5dd7ac8cc7bda3b91",
+          "conditions_sha256": "a9400ece0aa0f8f9b5105a1836b681785822aabcaa26f2d5046691cfef2c89c9"
+        },
         "execution": {
           "state": "completed"
         },
@@ -280,8 +317,10 @@
         "checker_id": "consistency_graph",
         "bridge_id": "hoyt_ladder_control.sn.pantheon_disjoint_mb",
         "measures": {
-          "chi2.hi": "5673391903394525/140737488355328",
-          "chi2.lo": "44323374245269/1099511627776",
+          "chi2": {
+            "lo": "44323374245269/1099511627776",
+            "hi": "5673391903394525/140737488355328"
+          },
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false"
         }

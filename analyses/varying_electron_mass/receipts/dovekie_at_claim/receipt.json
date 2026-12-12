@@ -2,28 +2,83 @@
   "schema_version": "plumb.receipt/v1",
   "envelope": {
     "certificate_memo_hits": [
-      "6702e72413c67be8c9f1637f39011cb051152668f9f50be62f61f918736842ee"
+      "78a387c726ffd31b5eb85f53bf8186177211c02d9c4014b7329166838c576ef4"
     ],
-    "attempt_id": "attempt-d402347a0668fb8bc5c30d91973001aaeaa24a957842c3a818d7e4d96ec22d0a",
-    "timestamp_utc": "unix:1797026553",
+    "attempt_id": "attempt-72a328d3bd97d7639f68b095616aef0191a8a5d2ddb1bb087964c4a820228d1f",
+    "timestamp_utc": "unix:1797048454",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/varying_electron_mass/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "98b1406b4bcdac217b906371c03f4afb9618e6afe2c6c2c17607e89ecc8f59c9",
-    "ir_sha256": "7965127dffe0b92130c17025eb70fa3fefd8b27a6ea74d2462d07e2a719e7d23",
-    "body_sha256": "9f6b293eb95c3aad8f1abca9431d5c9adf8104df63fff41a825648308c52978e",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "varying_electron_mass_dovekie",
+      "scope": "std.cosmology.expansion.dovekie",
+      "fix_sha256": "51af413f1991e8a933b613ab3629bfe09844b4f84defc398fcd259435e0e8429"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "c17719249b8016dc2abd74a0f5a7f93117dfba4c8ff4845be429618bed0fbf17",
+    "ir_sha256": "8b9df8e271520aec7b123de0b8eec3c52fb550c9086f38ffe08b3d98a9076c61",
+    "body_sha256": "150599e87074a68580d86dc2b451fd9a0c35f6925d229065f7362f2879a0481f",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "dovekie_at_claim",
+        "theory": "varying_electron_mass_dovekie",
+        "free_parameters": [
+          "M_B",
+          "delay",
+          "des_offset"
+        ],
+        "published_fit": "act_me"
+      },
+      "empirical": "conflict",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "fixed_slice",
+        "theory": "varying_electron_mass_dovekie",
+        "fixed": {
+          "b": "0.02269756303",
+          "cdm": "0.1199036898",
+          "little_h": "0.6949951035",
+          "mass_ratio": "1.007901667"
+        },
+        "singletons": {},
+        "profiled": {
+          "des_offset": {
+            "lo": "-1 mag",
+            "hi": "1 mag"
+          }
+        },
+        "whole_box": {},
+        "unprobed": [
+          "M_B",
+          "delay"
+        ],
+        "constraints": []
+      },
+      "conflicts": [
+        "std.cosmology.expansion.dovekie::dovekie_sn"
+      ],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
       "status": "contradicted",
       "secondary_statuses": [
-        "incomplete",
-        "unaffected"
+        "incomplete"
       ],
-      "next_action": "retire",
+      "next_action": "review_slice",
       "complexity": {
         "free_parameters": 4,
         "numeric_literals": 10,
@@ -31,19 +86,27 @@
         "dropped_assumptions": 6,
         "price": 20
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.expansion.dovekie",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 20
+          },
+          {
+            "scope": "std.cosmology.expansion.dovekie",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 4
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
         "regime.r22_kinematic_q0j0",
         "regime.template_near_fiducial"
-      ],
-      "fixed_parameters": {
-        "b": "0.02269756303",
-        "cdm": "0.1199036898",
-        "little_h": "0.6949951035",
-        "mass_ratio": "1.007901667"
-      }
+      ]
     },
     "axiom_summary": {
       "counts": {
@@ -127,7 +190,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "7965127dffe0b92130c17025eb70fa3fefd8b27a6ea74d2462d07e2a719e7d23",
+    "ir_sha256": "8b9df8e271520aec7b123de0b8eec3c52fb550c9086f38ffe08b3d98a9076c61",
     "scope_id": "std.cosmology.expansion.dovekie",
     "coverage": {
       "total_obligations": 3,
@@ -154,6 +217,11 @@
                 "benchmark.desi_dr2_lrg3_elg1",
                 "benchmark.sdss_desi_lya_forest_volume"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -267,11 +335,25 @@
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "mag"
+          ],
+          "rows_sha256": "db79a8884d48377e963d536a5b0dccd66fc9188862a09d7c610db5d199bb7629",
+          "data_sha256": "26d8e6c59a039b9787fdf1da2fc4771000e1effd4d9cd6d3b71b5b1d0f7b0531",
+          "uncertainty_sha256": "40279ae7feffd2f82317fb707e32c4bf0217e937518bf5f13b7e0b6af61a0ce5",
+          "conditions_sha256": "b6fe0e10c50a479b157c6390797d15a954c04b55f1d1d4acb9956b0c46548db5"
+        },
         "execution": {
           "state": "completed"
         },
@@ -355,15 +437,19 @@
           "at.b.unit": "Dimensionless",
           "at.cdm.fixed": "599518449/5000000000",
           "at.cdm.unit": "Dimensionless",
-          "at.des_offset.hi": "1",
-          "at.des_offset.lo": "-1",
+          "at.des_offset": {
+            "lo": "-1",
+            "hi": "1"
+          },
           "at.des_offset.unit": "mag",
           "at.little_h.fixed": "1389990207/2000000000",
           "at.little_h.unit": "Dimensionless",
           "at.mass_ratio.fixed": "1007901667/1000000000",
           "at.mass_ratio.unit": "Dimensionless",
-          "chi2.hi": "1638681064524326333/35184372088832",
-          "chi2.lo": "261546555835263187541/9223372036854775808",
+          "chi2": {
+            "lo": "261546555835263187541/9223372036854775808",
+            "hi": "1638681064524326333/35184372088832"
+          },
           "conflict_core.minimal": "unproved",
           "conflict_cores.complete": "false",
           "search.margin_recovery": "taylor_model"
@@ -398,6 +484,11 @@
                 "benchmark.sn2012cg_event",
                 "benchmark.sn2012fr_event"
               ],
+              "tables": {
+                "sha256:e601ef2091faaab7179a6d84b1987c0a3cea538582226d5021cb537181686651": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -515,8 +606,10 @@
         "checker_id": "consistency_graph",
         "bridge_id": "flat_lcdm_background.sn.m_b_pantheon_plus",
         "measures": {
-          "at.M_B.hi": "-191/10",
-          "at.M_B.lo": "-98/5",
+          "at.M_B": {
+            "lo": "-98/5",
+            "hi": "-191/10"
+          },
           "at.M_B.unit": "mag",
           "at.b.fixed": "2269756303/100000000000",
           "at.b.unit": "Dimensionless",

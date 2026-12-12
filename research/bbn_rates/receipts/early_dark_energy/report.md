@@ -1,10 +1,10 @@
 # Plumb Receipt: `research/bbn_rates/early_dark_energy.plumb`
 
-- Attempt: `attempt-9a3e8538a54f31d5786ae69e97ddd64de54486b7167c56ae215988fd358932d2`
+- Attempt: `attempt-a657cfce639f1997333e06b2a5e306f96426689ff06a957f64796596e84daf22`
 - Target: `research/bbn_rates/early_dark_energy.plumb`
-- IR SHA-256: `d995a4d7c30bea43202c2a8faf7387600de8c49581cc231381e552fd72cb852e`
-- Inputs SHA-256: `795c1427a0f53d2e5cfdebdce7a19d6dc6a8d6a9109b3e80089c7b7876c8d29f`
-- Body SHA-256: `04b9b1cb7c7d1b39975a54b1fd18f3d65821fafca5e63405d7bb14d16899f176`
+- IR SHA-256: `8b1e444ddbb096fdeb2f095ef0a6473dc140684dc382fd115459e9622837b85e`
+- Inputs SHA-256: `47acac74c15093b52b4a2372927dca67cab5167c9060a8bf1aea63e1cddca4eb`
+- Body SHA-256: `846644333a4527a4d64d6b88466a4f712650fc3e271fa619bb3a7570a4e9344d`
 
 ## Open Goals
 
@@ -41,9 +41,9 @@ Open premises: `regime.conserved_baryon_photon_ratio`, `regime.mossa_2020_rates`
 
 ## Findings
 
-  - parthenope_jhaveri               COMPARED(chi2=529/900 dimensionless)  [assumptions=6, ontology=1]
-  - parthenope_poulin                COMPARED(chi2=169/81 dimensionless)  [assumptions=7, ontology=1]
-  - primat_jhaveri                   CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [cooke_minus_jhaveri]; joint chi2 >= 1498246258423690000/163273459938922681  [assumptions=7, ontology=1]
+  - parthenope_jhaveri               COMPARED(chi2=529/900 dimensionless)  by consistency_graph  [assumptions=6, ontology=1]
+  - parthenope_poulin                COMPARED(chi2=169/81 dimensionless)  by consistency_graph  [assumptions=7, ontology=1]
+  - primat_jhaveri                   CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [cooke_minus_jhaveri]; joint chi2 >= 1498246258423690000/163273459938922681  by consistency_graph  [assumptions=7, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -61,7 +61,7 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - stat.primat_rate_mc
 
-  - primat_poulin                    CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [cooke_minus_poulin]; joint chi2 >= 4327876739560000/258884077123201  [assumptions=7, ontology=1]
+  - primat_poulin                    CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [cooke_minus_poulin]; joint chi2 >= 4327876739560000/258884077123201  by consistency_graph  [assumptions=7, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -79,4 +79,4 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - stat.primat_rate_mc
 
-  - release_tests_share_cooke        BLOCKED(UnknownDatasetDependence): `mossa_2020_bbn_baryon_density` and `cooke_minus_poulin` both read the literal value of `cooke_2018_dh`, so the joint comparison would count it twice  [assumptions=10, ontology=1]
+  - release_tests_share_cooke        BLOCKED(UnknownDatasetDependence): `mossa_2020_bbn_baryon_density` and `cooke_minus_poulin` both read the literal value of `cooke_2018_dh`, so the joint comparison would count it twice  by consistency_graph  [assumptions=10, ontology=1]

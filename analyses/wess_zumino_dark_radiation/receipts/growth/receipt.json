@@ -1,25 +1,76 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-09df1dc521b09857d641471235fa146a5e8b7136c53b85089c2e03e374d26c14",
-    "timestamp_utc": "unix:1797026552",
+    "attempt_id": "attempt-d450874025b81e5e6f8c4c36f3bd00e59d7ee7230192a425d9e7bf7bb1bd2bfa",
+    "timestamp_utc": "unix:1797048454",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/wess_zumino_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "07288133232e8dfcb84c1eb22f503f6e1d93715413ec334c52ddd33a0c6f2b71",
-    "ir_sha256": "b73023ac8b5d9d63709d6f84acd914204f6eb8069857715097bcd2056634d6b1",
-    "body_sha256": "a8d55b9347248609153f6b4f870ff272740ffbc25b2cea281148043130aea5f9",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "wess_zumino_dark_radiation",
+      "scope": "std.cosmology.growth"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "98a33c95722235ff8db4d481a313ae5fb101a81367ebc2755b3f8043fcc8d365",
+    "ir_sha256": "78079df2dc1977a055ffec2378b4c36495f7ff2cdc221ad3becff0d745cd6921",
+    "body_sha256": "c1e3f8d23e19acece8cdbc35720469a5d1341010007f895cb9b3b954844103db",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
+      "experiment": {
+        "name": "growth",
+        "theory": "wess_zumino_dark_radiation",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "bc",
+          "delay",
+          "little_h",
+          "log_zt",
+          "n_ir"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "wess_zumino_dark_radiation",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "b",
+          "bc",
+          "M_B",
+          "delay",
+          "n_ir",
+          "log_zt"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "log_zt",
+        "n_ir"
       ],
-      "next_action": "escalate_tier",
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 3,
         "numeric_literals": 23,
@@ -27,11 +78,26 @@
         "dropped_assumptions": 3,
         "price": 29
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.growth",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 29
+          },
+          {
+            "scope": "std.cosmology.growth",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 3
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
         "regime.s8_reduction",
+        "regime.shapefit_response",
         "regime.velocity_index"
       ]
     },
@@ -112,7 +178,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "b73023ac8b5d9d63709d6f84acd914204f6eb8069857715097bcd2056634d6b1",
+    "ir_sha256": "78079df2dc1977a055ffec2378b4c36495f7ff2cdc221ad3becff0d745cd6921",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,

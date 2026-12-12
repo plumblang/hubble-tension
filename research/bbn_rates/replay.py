@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from triage import read_json, stable
+from triage import read_json, record_receipt
 
 
 def main():
@@ -39,15 +39,7 @@ def main():
             if expectations.keys() != receipt["body"]["findings"].keys() or not all(expectations.values()):
                 raise ValueError(f"comparison expectation failed in {idea}")
             dest = HERE / "receipts" / idea
-            if args.check:
-                if stable(receipt) != stable(read_json(dest / "receipt.json")):
-                    raise ValueError(f"receipt mismatch in {idea}")
-                if (out / "report.md").read_bytes() != (dest / "report.md").read_bytes():
-                    raise ValueError(f"report mismatch in {idea}")
-            else:
-                dest.mkdir(parents=True, exist_ok=True)
-                for file in ("report.md", "receipt.json"):
-                    shutil.copyfile(out / file, dest / file)
+            record_receipt(out, dest, receipt, args.check, binary=binary)
 
 
 if __name__ == "__main__":

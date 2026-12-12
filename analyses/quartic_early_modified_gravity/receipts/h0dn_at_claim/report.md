@@ -1,20 +1,41 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-235f74dc520752f819c6a65d6ed1d5a728f17f0ca80e9551ca14ffead5200451`
+- Attempt: `attempt-8237abe7797a367e9a5b3c00c6eca9a27fafddc9db83bb13158b119d431718d9`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `fb1c35ac8af06bdb86934b7bd5cd21dda6589e90b246cfdf96f8201ec1fb9e30`
-- Inputs SHA-256: `59551f074011dc2623915294af5b613210b06eefd297acd4e399ab55fab4bdc4`
-- Body SHA-256: `e41fa96213d91e64b01bf0b45da3bd0712d7d9285300f8efd7af6f01441e2899`
+- IR SHA-256: `440321fe3106946dd4598ac5bc3b7c8a21c204de18c7fc1f41d1c86fce7b0567`
+- Inputs SHA-256: `46942eb6ccd8d3b458892018934ddf6a4da443dfb5ba87df7746fa215da0552c`
+- Body SHA-256: `74560c5a351ba37099cd6c49b1f6fe3654c26e2bb3792ae2ae719ca97cf9e545`
+
+## Experiment `h0dn_at_claim`
+
+Theory `quartic_early_modified_gravity_at_claim`.
+Published fit `world_cup_emg_a`.
+Unfixed coordinates `M_B`, `delay`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=27, dropped_assumptions=14, candidate_assumptions=16, price=43
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unused Parameters: delay
-- Unsatisfied Conditioning: regime.early_cmb_compression, regime.h0dn_flow_cosmography, regime.template_near_fiducial
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `quartic_early_modified_gravity_at_claim  declared_domain`
+- singletons `b = 0.02249288`
+- singletons `cdm = 0.1221721`
+- singletons `initial_coupling = 0.01403294`
+- singletons `initial_field = 0.3522756`
+- singletons `little_h = 0.6963271`
+- singletons `log_potential_scale = 2.530718`
+- singletons `neutrino_mass = 0.001031264 eV`
+- unprobed `M_B, delay`
+- unused `delay`
+- missing premises `ontology.standard_bbn_recombination, regime.early_cmb_compression, regime.h0dn_flow_cosmography, regime.template_near_fiducial`
+- premises `open=6`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=2, numeric_literals=27, dropped_assumptions=14, candidate_assumptions=16, price=43
+- Study admission `rejected`
+  - std.cosmology.expansion.h0dn  price <= 12  actual=43  exceeded
+  - std.cosmology.expansion.h0dn  free_parameters <= 4  actual=2  met
 
 ## Open Goals
 
@@ -53,6 +74,6 @@ Open premises: `regime.cand.classig_output`, `regime.cand.emg_distance`, `regime
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=8, ontology=2]
-  - std.cosmology.expansion.h0dn::early_cmb BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=7, ontology=2]
-  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  [assumptions=15, ontology=1]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  by consistency_graph  [assumptions=8, ontology=2]
+  - std.cosmology.expansion.h0dn::early_cmb BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  by consistency_graph  [assumptions=7, ontology=2]
+  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `regime.h0dn_flow_cosmography`, which the model does not grant  by consistency_graph  [assumptions=15, ontology=1]

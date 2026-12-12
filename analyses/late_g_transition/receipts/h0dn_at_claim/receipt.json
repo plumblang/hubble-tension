@@ -1,25 +1,71 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-f446022fdf52d3c8c9473b8bc55731594d5c38314ed5311e6f33eef50cacfca8",
-    "timestamp_utc": "unix:1797026536",
+    "attempt_id": "attempt-e5748d2d5331a500b29000fee1b401f316f532dbf531eae7c8a7752278697348",
+    "timestamp_utc": "unix:1797048430",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/late_g_transition/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "de6b81f5d2b2f39835f4eeffaead37f2f8473a9f68df50bad487246136f01d18",
-    "ir_sha256": "e064a5731f5ae11c86a93ae84f0139df3fc0b4407414161d23f6959f5ccfdd12",
-    "body_sha256": "974e0c7a2bedef5c605b6d44abe1a48a399eab9cc538d4bd7e63a7f0fd49c879",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "late_g_transition",
+      "scope": "std.cosmology.expansion.h0dn",
+      "fix_sha256": "176dc32fdb68507dd7ed370d6f31c265b6b6fa5d23fd9541928015be75f66dab"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "b3f32bd83cff91f109cdce826b9ab5d9890080c1c38f9ac4fdc177674d27a521",
+    "ir_sha256": "aee99292c10d8e43eb6b7366281992d3642346b518fffa838f64df36dd68ba06",
+    "body_sha256": "4121a92ab56b6296ff591cb819bfc30946ef59bc1bf7a1080cc5f170c52e9193",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
+      "experiment": {
+        "name": "h0dn_at_claim",
+        "theory": "late_g_transition",
+        "free_parameters": [
+          "M_B"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "fixed_slice",
+        "theory": "late_g_transition",
+        "fixed": {
+          "little_h": "0.6736",
+          "om": "0.3153",
+          "prior_g": "0.88"
+        },
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "M_B"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "M_B",
+        "little_h",
+        "om",
+        "prior_g"
       ],
-      "next_action": "escalate_tier",
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 4,
         "numeric_literals": 2,
@@ -27,25 +73,32 @@
         "dropped_assumptions": 17,
         "price": 23
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
-      "unused_parameters": [
-        "M_B",
-        "little_h",
-        "om",
-        "prior_g"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.expansion.h0dn",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 23
+          },
+          {
+            "scope": "std.cosmology.expansion.h0dn",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 4
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
         "ontology.cold_dark_matter",
+        "ontology.standard_bbn_recombination",
         "regime.early_cmb_compression",
-        "stat.h0dn_gls"
-      ],
-      "fixed_parameters": {
-        "little_h": "0.6736",
-        "om": "0.3153",
-        "prior_g": "0.88"
-      }
+        "regime.h0dn_flow_cosmography",
+        "regime.template_near_fiducial",
+        "stat.h0dn_gls",
+        "stat.h0dn_range_projection"
+      ]
     },
     "axiom_summary": {
       "counts": {
@@ -157,7 +210,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "e064a5731f5ae11c86a93ae84f0139df3fc0b4407414161d23f6959f5ccfdd12",
+    "ir_sha256": "aee99292c10d8e43eb6b7366281992d3642346b518fffa838f64df36dd68ba06",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
@@ -183,6 +236,11 @@
                 "benchmark.desi_dr2_lrg3_elg1",
                 "benchmark.sdss_desi_lya_forest_volume"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -280,6 +338,11 @@
                 "benchmark.planck_pr4_camspec_ttteee",
                 "benchmark.planck_pr4_lensing"
               ],
+              "tables": {
+                "sha256:2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -384,6 +447,11 @@
                 "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn2001ah_event"
               ],
+              "tables": {
+                "sha256:3e0922f41e574fd2a4bccb7286d47d29702edd422e7a0de46dafaf70f459ce23": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }

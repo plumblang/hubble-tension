@@ -89,7 +89,11 @@ class ScreenedControlsTest(unittest.TestCase):
         summary = body["audit_summary"]
         self.assertEqual(summary["status"], "incomplete")
         self.assertEqual(summary["complexity"]["price"], 13)
-        self.assertEqual(summary["exceeded_limits"], ["limit price <= 12"])
+        self.assertEqual(summary["study_admission"]["status"], "rejected")
+        self.assertIn(("price", 12, 13), {
+            (limit["metric"], limit["maximum"], limit["actual"])
+            for limit in summary["study_admission"]["limits"]
+        })
         missing, = (g["missing_premises"] for g in body["open_goals"] if g["kind"] == "broken_premise")
         self.assertCountEqual(missing, ["regime.h0dn_flow_cosmography", "stat.h0dn_gls", "stat.h0dn_range_projection"])
 
@@ -110,8 +114,8 @@ class ScreenedControlsTest(unittest.TestCase):
         for name, (rho, x) in controls.items():
             with self.subTest(control=name):
                 score = host_score(rows, rho, x)
-                for key in ("chi2_min.lo", "chi2_min.hi"):
-                    bound = Fraction(findings[name]["measures"][key])
+                for key in ("lo", "hi"):
+                    bound = Fraction(findings[name]["measures"]["chi2_min"][key])
                     self.assertAlmostEqual(float(bound), score, delta=1e-9)
 
     def test_alternate_primary_changes_only_enhancement(self):
@@ -124,7 +128,7 @@ class ScreenedControlsTest(unittest.TestCase):
                    "--theory", "screened_fifth_force", "--scope", scope, "--fix", str(fixed)]
         receipt, _ = run_audit(command, self.tmp / "alternate", ANALYSIS)
         body = receipt["body"]
-        self.assertEqual(body["audit_summary"]["fixed_parameters"], point)
+        self.assertEqual(body["audit_summary"]["tested_domain"]["fixed"], point)
         self.assertEqual(body["audit_summary"]["status"], "accommodation")
         joint = body["findings"][f"{scope}::global_joint"]
         self.assertEqual(joint["disposition"]["outcome"]["outcome"], "compared")

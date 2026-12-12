@@ -1,19 +1,36 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-ffbd14dbcf266c563a3bc819f03993936a4883a5233bd502c7996bd4cf9d54ab`
+- Attempt: `attempt-7ed36c82e3d97cc5ff1adeab9716fe23eb84e4612521b7805840681424eb1e7d`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `997dad4b7970c5d4916370f7dfb10a88baf13cf86908feea65cec6d6ddec25bf`
-- Inputs SHA-256: `eacc3fdaf16d91f10ef28b73f769f56bae56985fdd83cf624b53fb407b994edb`
-- Body SHA-256: `55f5c6ceb8f8f61bbfc52b6618f3cc188dc1cb736e7b199a7a31912a2181083f`
+- IR SHA-256: `f0f7908524a1744588e330a37af597025d5c33f5ced593bb16e151bd0b89c4d4`
+- Inputs SHA-256: `ef908edf1860a9f05c13f13ffa6353432cc0bc7adf1c3a059e41b641453be0ad`
+- Body SHA-256: `201be7d305b329404699400ce08c0edb6d83ed956ddf9a77638a861726751635`
+
+## Experiment `growth_at_claim`
+
+Theory `late_g_transition`.
+Unfixed coordinates `M_B`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=4, numeric_literals=2, dropped_assumptions=3, candidate_assumptions=4, price=9
-- Unused Parameters: M_B, little_h, om, prior_g
-- Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index
-- Fixed Parameters: `little_h = 0.6736`, `om = 0.3153`, `prior_g = 0.88`
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `late_g_transition  fixed_slice`
+- fixed `little_h = 0.6736`
+- fixed `om = 0.3153`
+- fixed `prior_g = 0.88`
+- unprobed `M_B`
+- unused `M_B, little_h, om, prior_g`
+- missing premises `regime.s8_reduction, regime.shapefit_response, regime.velocity_index`
+- premises `open=4`
+- Results are conditional on the recorded premises and apply to this fixed slice only.
+- Complexity free_parameters=4, numeric_literals=2, dropped_assumptions=3, candidate_assumptions=4, price=9
+- Study admission `within_limits`
+  - std.cosmology.growth  price <= 12  actual=9  met
+  - std.cosmology.growth  free_parameters <= 4  actual=4  met
 
 ## Open Goals
 
@@ -49,5 +66,5 @@ Open premises: `regime.cand.chandrasekhar_luminosity`, `regime.s8_reduction`, `r
 
 ## Findings
 
-  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  [assumptions=8, ontology=1]
-  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  [assumptions=7, ontology=1]
+  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  by consistency_graph  [assumptions=8, ontology=1]
+  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  by consistency_graph  [assumptions=7, ontology=1]

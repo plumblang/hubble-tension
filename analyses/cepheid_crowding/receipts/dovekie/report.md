@@ -1,17 +1,38 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-d6317dc133308ea8da487753de8a0ee4e2dcb85a407474a490c07ad6cb2af577`
+- Attempt: `attempt-b445fd11d6cd2c3a541a76a5e048395df535a8daad702061e8155292a425bef8`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `4732f081c531d05ce3d3fba332ddc789f95e23ffc1fcda69d3093f0991a5ef98`
-- Inputs SHA-256: `b62e94c8731985865d1420ed51598d37f30eeed99acbb5ce2d182b3d9c0213f8`
-- Body SHA-256: `d632225a42818cd55386de30a2f0fc4b4e6c6ff12f0646203c4838d882189e6d`
+- IR SHA-256: `6be9712500da89b03a2c3a56f9822f440976f7578fca771b9b84a6595fd5ff25`
+- Inputs SHA-256: `8657b535791a44708b1d2d1179ae7e275bdd82323b9f4fc8c65eb1dccd41f83e`
+- Body SHA-256: `b4a4e720aeff3d25bfe06fd0ca0e59e5e89e69a29c48acc1b430db96b9a65e2d`
+
+## Experiment `dovekie`
+
+Theory `cepheid_crowding_dovekie`.
+Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `des_offset`, `fraction`, `little_h`, `sigma8`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=3, numeric_literals=3, dropped_assumptions=1, candidate_assumptions=8, price=7
-- Unsatisfied Conditioning: regime.r22_kinematic_q0j0
+- Next Action: `check_conditioning`
+- Also: `unaffected`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `cepheid_crowding_dovekie  declared_domain`
+- profiled `b in [0.0214, 0.0234]`
+- profiled `bc in [0.13, 0.15]`
+- profiled `des_offset in [-1 mag, 1 mag]`
+- profiled `little_h in [0.6, 0.8]`
+- unprobed `M_B, delay, sigma8, fraction`
+- unused `sigma8`
+- missing premises `regime.r22_kinematic_q0j0`
+- premises `open=8`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=3, numeric_literals=3, dropped_assumptions=1, candidate_assumptions=8, price=7
+- Study admission `within_limits`
+  - std.cosmology.expansion.dovekie  price <= 12  actual=7  met
+  - std.cosmology.expansion.dovekie  free_parameters <= 4  actual=3  met
 
 ## Open Goals
 
@@ -51,7 +72,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  [assumptions=13, ontology=1]
-  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[7280231092508345/281474976710656, 3640115546254233/140737488355328] (~[25.864577, 25.864577]))  [assumptions=6, ontology=0]
-  - std.cosmology.expansion.dovekie::global_joint COMPARED(chi2=[692077115158726308453/18446744073709551616, 346038557579367053619/9223372036854775808] (~[37.517576, 37.517576]))  [assumptions=21, ontology=1]
-  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=11, ontology=0]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  by consistency_graph  [assumptions=13, ontology=1]
+  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[7280231092508345/281474976710656, 3640115546254233/140737488355328] (~[25.864577, 25.864577]))  by consistency_graph  [assumptions=6, ontology=0]
+  - std.cosmology.expansion.dovekie::global_joint COMPARED(chi2=[692077115158726308453/18446744073709551616, 346038557579367053619/9223372036854775808] (~[37.517576, 37.517576]))  by consistency_graph  [assumptions=21, ontology=1]
+  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  by consistency_graph  [assumptions=11, ontology=0]

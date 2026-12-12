@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/hoyt_control.plumb`
 
-- Attempt: `attempt-83da6984ca0c191ff385d266171eb325bf0c8f83accb0f8a5a71bb24c0c2abeb`
+- Attempt: `attempt-4cb5e2401a1bd3462d295c8898c155c83228c461663b43ad8b6e7afd40938da2`
 - Target: `analyses/sn_host_mass_step/hoyt_control.plumb`
-- IR SHA-256: `2428d4ee02fc534a342094e9c46347e89784cec3e678af6b7bd8c3eedac67a9a`
-- Inputs SHA-256: `866027b79d67f7bc0ad4bd09beef3e41b89caaae86de1df36e45528beefd7f76`
-- Body SHA-256: `7c86f5a56c45462e531f762a2f2427d2ae79ddfc894de8d42d40fde31978217e`
+- IR SHA-256: `6fe81034b7e879fea8bbed64cac576bd808ee51b3fba7c7252ceec0345147cfe`
+- Inputs SHA-256: `6f00b5c9091e05c2101c41f34796c67a87e910f09ce7d2556a92e447fef0ac48`
+- Body SHA-256: `4c9b708d00ac1a3578c3d04df2e570d58d5cbb356d8eb4b1ae254789e0a18c80`
 
 ## Open Goals
 
@@ -36,6 +36,6 @@ Open premises: `numeric.gl8_quadrature`
 
 ## Findings
 
-  - hoyt_calibration_at_point        COMPARED(chi2=[3938041934208755/1152921504606846976, 7876083868417551/2305843009213693952] (~[0.003416, 0.003416]))  [assumptions=7, ontology=0]
-  - hoyt_joint_at_point              CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  [assumptions=11, ontology=0]
-  - hoyt_shape_at_point              CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  [assumptions=4, ontology=0]
+  - hoyt_calibration_at_point        COMPARED(chi2=[3938041934208755/1152921504606846976, 7876083868417551/2305843009213693952] (~[0.003416, 0.003416]))  by consistency_graph  [assumptions=7, ontology=0]
+  - hoyt_joint_at_point              CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  by consistency_graph  [assumptions=11, ontology=0]
+  - hoyt_shape_at_point              CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  by consistency_graph  [assumptions=4, ontology=0]

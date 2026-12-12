@@ -1,19 +1,35 @@
 # Plumb Receipt: `analyses/late_g_transition/candidate.plumb`
 
-- Attempt: `attempt-61b0597a1078bf53cd73e290478984f4e985635f3d407b04183d693fcf64c53b`
+- Attempt: `attempt-c54391af877fa9d668dd60145014102e5bb1ce30d809836d66d570a6a9a3ec96`
 - Target: `analyses/late_g_transition/candidate.plumb`
-- IR SHA-256: `3571080855d03f7a17a347646b94a8d82c7c666750d7c3eac40b3c13df6d34d2`
-- Inputs SHA-256: `2fa275ec86cefd8877e6c35f148a8606145fc488a3e8b590dfd1e135e62c5f40`
-- Body SHA-256: `a6081d37d1480e119b79a98696645c847f15ff46784cc3900d50f561ae25452b`
+- IR SHA-256: `6508c8c738d8b7c6ae986fc686425ac761a133f2a48d6818acc010509ffe711d`
+- Inputs SHA-256: `8accf5657e7d48f13e604bff8c79cb4b0440707f23f9c3cd818c8b06577a7d47`
+- Body SHA-256: `cf40cb6ef75fc4142e7af188434718053e7c2c4ba95000ff5966a16c5fdf415c`
+
+## Experiment `primary_box`
+
+Theory `late_g_transition`.
+Unfixed coordinates `M_B`, `little_h`, `om`, `prior_g`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=4, numeric_literals=2, dropped_assumptions=20, candidate_assumptions=4, price=26
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unsatisfied Conditioning: calibration.cc_bc03, calibration.cluster_clock, calibration.pantheon_cepheid_distances, calibration.primordial_deuterium_fit, calibration.primordial_helium_fit, ontology.cold_dark_matter, regime.early_cmb_compression
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `late_g_transition  declared_domain`
+- profiled `M_B in [-19.6 mag, -19.1 mag]`
+- profiled `little_h in [0.6682, 0.679]`
+- profiled `om in [0.308, 0.3226]`
+- profiled `prior_g in [0.8, 1]`
+- missing premises `calibration.cc_bc03, calibration.cluster_clock, calibration.pantheon_cepheid_distances, calibration.primordial_deuterium_fit, calibration.primordial_helium_fit, calibration.sn_standardization, ontology.cold_dark_matter, ontology.standard_bbn_recombination, regime.early_cmb_compression, regime.stellar_clock, regime.template_near_fiducial`
+- premises `open=5`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=4, numeric_literals=2, dropped_assumptions=20, candidate_assumptions=4, price=26
+- Study admission `rejected`
+  - std.cosmology.expansion  price <= 12  actual=26  exceeded
+  - std.cosmology.expansion  free_parameters <= 4  actual=4  met
 
 ## Open Goals
 
@@ -56,11 +72,11 @@ Open premises: `numeric.gl8_quadrature`, `regime.cand.chandrasekhar_luminosity`,
 
 ## Findings
 
-  - std.cosmology.expansion::age     BLOCKED(IncompatibleConditioning): `valcin_2026_gc_age` is conditioned on `stellar_age` requiring `calibration.cluster_clock`, which the model does not grant  [assumptions=5, ontology=1]
-  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=6, ontology=2]
-  - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  [assumptions=6, ontology=1]
-  - std.cosmology.expansion::deuterium BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  [assumptions=4, ontology=1]
-  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=5, ontology=2]
-  - std.cosmology.expansion::helium  BLOCKED(IncompatibleConditioning): `aver_2021_yp` is conditioned on `nebular_helium_fit` requiring `calibration.primordial_helium_fit`, which the model does not grant  [assumptions=4, ontology=1]
-  - std.cosmology.expansion::ladder  BLOCKED(IncompatibleConditioning): `pantheon_plus_calibrator_mb` is conditioned on `pantheon_cepheid_calibration` requiring `calibration.pantheon_cepheid_distances`, which the model does not grant  [assumptions=9, ontology=1]
-  - std.cosmology.expansion::sn_shape COMPARED(chi2=[8363886628848263/281474976710656, 1045485828606051/35184372088832] (~[29.714494, 29.714494]))  [assumptions=9, ontology=1]
+  - std.cosmology.expansion::age     BLOCKED(IncompatibleConditioning): `valcin_2026_gc_age` is conditioned on `stellar_age` requiring `calibration.cluster_clock`, which the model does not grant  by consistency_graph  [assumptions=5, ontology=1]
+  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  by consistency_graph  [assumptions=6, ontology=2]
+  - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  by consistency_graph  [assumptions=6, ontology=1]
+  - std.cosmology.expansion::deuterium BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  by consistency_graph  [assumptions=4, ontology=1]
+  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  by consistency_graph  [assumptions=5, ontology=2]
+  - std.cosmology.expansion::helium  BLOCKED(IncompatibleConditioning): `aver_2021_yp` is conditioned on `nebular_helium_fit` requiring `calibration.primordial_helium_fit`, which the model does not grant  by consistency_graph  [assumptions=4, ontology=1]
+  - std.cosmology.expansion::ladder  BLOCKED(IncompatibleConditioning): `pantheon_plus_calibrator_mb` is conditioned on `pantheon_cepheid_calibration` requiring `calibration.pantheon_cepheid_distances`, which the model does not grant  by consistency_graph  [assumptions=9, ontology=1]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[8363886628848263/281474976710656, 1045485828606051/35184372088832] (~[29.714494, 29.714494]))  by consistency_graph  [assumptions=9, ontology=1]

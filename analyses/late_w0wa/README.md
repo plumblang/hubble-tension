@@ -24,5 +24,5 @@ The cosmology stays fixed in the at-claim column. The unreported absolute magnit
 | growth | [incomplete](receipts/growth/report.md) | [incomplete](receipts/growth_at_claim/report.md) | DESI velocity and DES shear require a perturbation prescription. |
 | dovekie | [incomplete](receipts/dovekie/report.md) | [incomplete](receipts/dovekie_at_claim/report.md) | Wide-prior BAO transfer is open. At the DESI MAP the SN and BAO blocks pass together. The R22 marginal requires its fixed flow cosmography. The separate Dovekie chain witness is described above. |
 | h0dn | [incomplete](receipts/h0dn/report.md) | [incomplete](receipts/h0dn_at_claim/report.md) | Broad box lacks the CMB, BAO and V00 grants. The DESI point still lacks the fixed flow cosmography. |
-| same_host | [unaffected](receipts/same_host/report.md) | [unaffected](receipts/same_host_at_claim/report.md) | The host contrast has χ² = 5.060. The price exceeds 12 in both cases. |
+| same_host | [unaffected](receipts/same_host/report.md) | [unaffected](receipts/same_host_at_claim/report.md) | The host contrast has χ² = 5.060. Both tests leave `M_B` and `delay` unused and exceed the price limit of 12. |
 | duality | [incomplete](receipts/duality/report.md) | [incomplete](receipts/duality_at_claim/report.md) | The published tilt fit fixes flat ΛCDM. |

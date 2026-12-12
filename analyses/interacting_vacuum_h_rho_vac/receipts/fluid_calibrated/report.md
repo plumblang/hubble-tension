@@ -1,19 +1,39 @@
 # Plumb Receipt: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
 
-- Attempt: `attempt-a4736192a1aab4b9486e288a572eb8ce7b5c687645965695026114c6acfce2f5`
+- Attempt: `attempt-49f23dd7b2964bb4e35ed26635424e3b31e0e26913ecb171b5276767ec035162`
 - Target: `analyses/interacting_vacuum_h_rho_vac/candidate.plumb`
-- IR SHA-256: `87a0d9d65d59e1a5da252d63d7fe792a71050d37653c860171b8d9259ce07764`
-- Inputs SHA-256: `ffb17950f09839e5355e42fdcf30ef0b42c08b0051ccb5c31df59be6c5941012`
-- Body SHA-256: `ad6af3153826a1a164b03cd64f38468b1114a7b750685f4732c8c5fe0a4049e4`
+- IR SHA-256: `97ed7446a369337b0ce995b2ef564406f844f5eefc8c7d57a672cdd55c85d997`
+- Inputs SHA-256: `e0dfe18092758c7ebc883623bef508964d1149f609b9f265726b995339292a97`
+- Body SHA-256: `758db4df2a6e7c99d767511e795be721dcef2b0ef1f5e524f4f001008c2871e0`
+
+## Experiment `fluid_calibrated`
+
+Theory `interacting_fluid_calibrated`.
+Published fit `worldcup_ide_ab`.
+Unfixed coordinates `M_B`, `delay`.
 
 ## Audit Summary
 
 - Status: `contradicted`
-- Next Action: `retire`
-- Complexity: free_parameters=2, numeric_literals=257, dropped_assumptions=11, candidate_assumptions=14, price=270
-- Also: `incomplete`, `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
+- Next Action: `review_conflict`
+- Also: `incomplete`
+- empirical `conflict`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `interacting_fluid_calibrated  declared_domain`
+- singletons `b = 0.0224221`
+- singletons `little_h = 0.6932967`
+- singletons `xi = -0.07794967`
+- profiled `M_B in [-19.6 mag, -19.1 mag]`
+- profiled `delay in [0.2 Gyr, 0.4 Gyr]`
+- missing premises `ontology.standard_bbn_recombination, regime.early_cmb_compression, regime.template_near_fiducial`
+- conflicts `std.cosmology.expansion::global_joint`
+- premises `open=4`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=2, numeric_literals=257, dropped_assumptions=11, candidate_assumptions=14, price=270
+- Study admission `rejected`
+  - std.cosmology.expansion  price <= 12  actual=270  exceeded
+  - std.cosmology.expansion  free_parameters <= 4  actual=2  met
 
 ## Open Goals
 
@@ -51,12 +71,12 @@ Open premises: `regime.early_cmb_compression`, `regime.fields_central_rates`, `r
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=150134163672896684406943086777172573363/340282366920938463463374607431768211456 dimensionless (~0.441205))  [assumptions=12, ontology=2]
-  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=12, ontology=2]
-  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=141766706987361303055524303053174022455274099/22300745198530623141535718272648361505980416 dimensionless (~6.357039))  [assumptions=11, ontology=2]
-  - std.cosmology.expansion::deuterium COMPARED(chi2.hi=252849822399694921137278726129432943079/340282366920938463463374607431768211456 dimensionless (~0.743059))  [assumptions=10, ontology=2]
-  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=9, ontology=3]
-  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn]: pantheon_plus_disjoint_sn exceeds its budget over the remaining parameter domain  [assumptions=41, ontology=2]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=150134163672896684406943086777172573363/340282366920938463463374607431768211456 dimensionless (~0.441205))  by consistency_graph  [assumptions=12, ontology=2]
+  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  by consistency_graph  [assumptions=12, ontology=2]
+  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=141766706987361303055524303053174022455274099/22300745198530623141535718272648361505980416 dimensionless (~6.357039))  by consistency_graph  [assumptions=11, ontology=2]
+  - std.cosmology.expansion::deuterium COMPARED(chi2.hi=252849822399694921137278726129432943079/340282366920938463463374607431768211456 dimensionless (~0.743059))  by consistency_graph  [assumptions=10, ontology=2]
+  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  by consistency_graph  [assumptions=9, ontology=3]
+  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [pantheon_plus_calibrator_mb,pantheon_plus_disjoint_sn]: pantheon_plus_disjoint_sn exceeds its budget over the remaining parameter domain  by consistency_graph  [assumptions=41, ontology=2]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -98,6 +118,6 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - std.cosmology.expansion::global_joint::box.xi
 
-  - std.cosmology.expansion::helium  COMPARED(chi2.hi=330145621504853074064701654217281531263/1361129467683753853853498429727072845824 dimensionless (~0.242553))  [assumptions=10, ontology=2]
-  - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  [assumptions=15, ontology=2]
-  - std.cosmology.expansion::sn_shape COMPARED(chi2=[162525340362489/4398046511104, 5200810891599737/140737488355328] (~[36.953984, 36.953984]))  [assumptions=11, ontology=2]
+  - std.cosmology.expansion::helium  COMPARED(chi2.hi=330145621504853074064701654217281531263/1361129467683753853853498429727072845824 dimensionless (~0.242553))  by consistency_graph  [assumptions=10, ontology=2]
+  - std.cosmology.expansion::ladder  COMPARED(chi2=[164125396921/9223372036854775808, 328250793843/18446744073709551616] (~[1.7795e-8, 1.7795e-8]))  by consistency_graph  [assumptions=15, ontology=2]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[162525340362489/4398046511104, 5200810891599737/140737488355328] (~[36.953984, 36.953984]))  by consistency_graph  [assumptions=11, ontology=2]

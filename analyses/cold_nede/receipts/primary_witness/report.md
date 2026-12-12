@@ -1,20 +1,42 @@
 # Plumb Receipt: `analyses/cold_nede/candidate.plumb`
 
-- Attempt: `attempt-cdaff72afebd86637e0a74af2e3d39c66563b5c0d7288c5c5ad46ae05e81b6c3`
+- Attempt: `attempt-9ccf7150eda4b8101374fd81696c6b6dd2796c794453bc5df27ab44a021d2096`
 - Target: `analyses/cold_nede/candidate.plumb`
-- IR SHA-256: `1ffde31b313940c9a75c95a883f79af5b10995b8933d08aff2def74054d9845f`
-- Inputs SHA-256: `e961dede06b52d896348bcafb769232393579d3b1deb57dd66e654015e1d2fac`
-- Body SHA-256: `b9df9575319278024611b2a12f6ae36f460de8d0ebcb9cf684f69d0569e133ee`
+- IR SHA-256: `4931a4f8e78080c643d062b397cd43f5e4b3b2ccfc415206de7f1ddb5a263931`
+- Inputs SHA-256: `7b11fde9b96873a25c663dccf8596fb9381e68717ec7f3af6a446002cc41f275`
+- Body SHA-256: `849b4cc8426f5e9181f933b56cf22737abf29b14830252f43d3ee7c44dd0f30f`
+
+## Experiment `primary_witness`
+
+Theory `cold_nede`.
+Published fit `cold_nede`.
+Unfixed coordinates `M_B`, `delay`.
+Witness SHA-256 `6dde9c0f4ae09cc1ac9d94334ba0228542682469095daefcf7cb086d9535eb98`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=3, numeric_literals=15, dropped_assumptions=9, candidate_assumptions=13, price=27
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unsatisfied Conditioning: regime.early_cmb_compression, regime.template_near_fiducial
-- Fixed Parameters: `b = 0.02296635`, `bc = 0.15353455`, `f_nede = 0.1296225`, `little_h = 0.7146053`, `log_mass = 2.574423`
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `cold_nede  fixed_slice`
+- fixed `b = 0.02296635`
+- fixed `bc = 0.15353455`
+- fixed `f_nede = 0.1296225`
+- fixed `little_h = 0.7146053`
+- fixed `log_mass = 2.574423`
+- profiled `M_B in [-19.6 mag, -19.1 mag]`
+- profiled `delay in [0.2 Gyr, 0.4 Gyr]`
+- proposed `M_B = -19.31561664 mag`
+- proposed `delay = 0.2 Gyr`
+- missing premises `ontology.standard_bbn_recombination, regime.early_cmb_compression, regime.template_near_fiducial`
+- premises `open=8`
+- Results are conditional on the recorded premises and apply to this fixed slice only.
+- Complexity free_parameters=3, numeric_literals=15, dropped_assumptions=9, candidate_assumptions=13, price=27
+- Study admission `rejected`
+  - std.cosmology.expansion  price <= 12  actual=27  exceeded
+  - std.cosmology.expansion  free_parameters <= 4  actual=3  met
 
 ## Open Goals
 
@@ -55,12 +77,12 @@ Open premises: `numeric.gl8_quadrature`, `regime.bbn_equivalent_radiation`, `reg
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=140160993094117634335151026831178536223/21267647932558653966460912964485513216 dimensionless (~6.590338))  [assumptions=13, ontology=1]
-  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  [assumptions=14, ontology=2]
-  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=1189054966114767624401506925446967130896729/174224571863520493293247799005065324265472 dimensionless (~6.824841))  [assumptions=13, ontology=1]
-  - std.cosmology.expansion::deuterium COMPARED(chi2.hi=464144877595969240508332691035020439811/85070591730234615865843651857942052864 dimensionless (~5.455997))  [assumptions=11, ontology=1]
-  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=12, ontology=2]
-  - std.cosmology.expansion::global_joint COMPARED(chi2=[1030019304637803897103/18446744073709551616, 1030019304637803897105/18446744073709551616] (~[55.837458, 55.837458]))  [assumptions=73, ontology=1]
-  - std.cosmology.expansion::helium  COMPARED(chi2.hi=33170363326843916749394410486697633430933416433289/105593493297157735840216229163751448170141126230016 dimensionless (~0.314133))  [assumptions=12, ontology=1]
-  - std.cosmology.expansion::ladder  COMPARED(chi2=[1382968076660467/281474976710656, 5531872306641899/1125899906842624] (~[4.91329, 4.91329]))  [assumptions=16, ontology=1]
-  - std.cosmology.expansion::sn_shape COMPARED(chi2=[4546304426139631/140737488355328, 2273152213069855/70368744177664] (~[32.303436, 32.303436]))  [assumptions=12, ontology=1]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=140160993094117634335151026831178536223/21267647932558653966460912964485513216 dimensionless (~6.590338))  by consistency_graph  [assumptions=13, ontology=1]
+  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `regime.template_near_fiducial`, which the model does not grant  by consistency_graph  [assumptions=14, ontology=2]
+  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=1189054966114767624401506925446967130896729/174224571863520493293247799005065324265472 dimensionless (~6.824841))  by consistency_graph  [assumptions=13, ontology=1]
+  - std.cosmology.expansion::deuterium COMPARED(chi2.hi=464144877595969240508332691035020439811/85070591730234615865843651857942052864 dimensionless (~5.455997))  by consistency_graph  [assumptions=11, ontology=1]
+  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  by consistency_graph  [assumptions=12, ontology=2]
+  - std.cosmology.expansion::global_joint COMPARED(chi2=[1030019304637803897103/18446744073709551616, 1030019304637803897105/18446744073709551616] (~[55.837458, 55.837458]))  by consistency_graph  [assumptions=73, ontology=1]
+  - std.cosmology.expansion::helium  COMPARED(chi2.hi=33170363326843916749394410486697633430933416433289/105593493297157735840216229163751448170141126230016 dimensionless (~0.314133))  by consistency_graph  [assumptions=12, ontology=1]
+  - std.cosmology.expansion::ladder  COMPARED(chi2=[1382968076660467/281474976710656, 5531872306641899/1125899906842624] (~[4.91329, 4.91329]))  by consistency_graph  [assumptions=16, ontology=1]
+  - std.cosmology.expansion::sn_shape COMPARED(chi2=[4546304426139631/140737488355328, 2273152213069855/70368744177664] (~[32.303436, 32.303436]))  by consistency_graph  [assumptions=12, ontology=1]

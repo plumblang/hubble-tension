@@ -1,20 +1,39 @@
 # Plumb Receipt: `analyses/wess_zumino_dark_radiation/candidate.plumb`
 
-- Attempt: `attempt-dc1723ddc02c96deaf8aaedfe825f411dd730cc23bae4e124fa213ff93fd644b`
+- Attempt: `attempt-c4e65fd57f165ab66544c8348fb20fce7f4f7e4412a08ab996ab541f724d370a`
 - Target: `analyses/wess_zumino_dark_radiation/candidate.plumb`
-- IR SHA-256: `79c86f2d6537973a2f8dbc6e695ea8329e972326514eb0e2c032159eed54c368`
-- Inputs SHA-256: `3f5f3d1ff66f7b44a5ec3d53c9014acc18d814a607444be72056c9923aad09a6`
-- Body SHA-256: `7c2de1b36f12ffacdf97a43d2f14dca3e4d97425e46c0a372845c9c60a5946ac`
+- IR SHA-256: `0c41f390a668d9d3b8fa95c912d175585d767ea417ac92cdca69eb9873e02056`
+- Inputs SHA-256: `1aa1b7f1fbe219c264c58006e0f26b42d9f28c76acc778f2d0933515d1feb9de`
+- Body SHA-256: `b56cd4bb826b648fb3b4afe20e89592bfa150df19c599507c98f4bd7924ef188`
+
+## Experiment `growth_at_claim`
+
+Theory `wess_zumino_dark_radiation`.
+Published fit `aloni_wzdr_d_plus`.
+Unfixed coordinates `M_B`, `delay`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=3, numeric_literals=23, dropped_assumptions=3, candidate_assumptions=15, price=29
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index
-- Fixed Parameters: `b = 0.022718`, `bc = 0.151518`, `little_h = 0.714`, `log_zt = 4.27`, `n_ir = 0.59`
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `wess_zumino_dark_radiation  fixed_slice`
+- fixed `b = 0.022718`
+- fixed `bc = 0.151518`
+- fixed `little_h = 0.714`
+- fixed `log_zt = 4.27`
+- fixed `n_ir = 0.59`
+- unprobed `M_B, delay`
+- unused `log_zt, n_ir`
+- missing premises `regime.s8_reduction, regime.shapefit_response, regime.velocity_index`
+- premises `open=3`
+- Results are conditional on the recorded premises and apply to this fixed slice only.
+- Complexity free_parameters=3, numeric_literals=23, dropped_assumptions=3, candidate_assumptions=15, price=29
+- Study admission `rejected`
+  - std.cosmology.growth  price <= 12  actual=29  exceeded
+  - std.cosmology.growth  free_parameters <= 4  actual=3  met
 
 ## Open Goals
 
@@ -49,5 +68,5 @@ Open premises: `regime.s8_reduction`, `regime.shapefit_response`, `regime.veloci
 
 ## Findings
 
-  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  [assumptions=10, ontology=2]
-  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  [assumptions=9, ontology=2]
+  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  by consistency_graph  [assumptions=10, ontology=2]
+  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  by consistency_graph  [assumptions=9, ontology=2]

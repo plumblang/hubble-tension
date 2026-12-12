@@ -1,17 +1,36 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-17da4fb34d9ac92d816e7012f80d119f5943bbbde448305a00340ea5bc5d1304`
+- Attempt: `attempt-7c1934452a39ddcf4bf4a8532f08f8745cb8361ace4b1c3fdc2701ae4aab474b`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
-- IR SHA-256: `bcf0c21bd31d330cde75180603bd91f3094a388d30aae0de6770e408b5e9575c`
-- Inputs SHA-256: `9817c2a01219ab46fbc6c2af517d0043b6ff41d9f6606fc45474e45cac8073c1`
-- Body SHA-256: `494db4914a45034a5f4e737319dffedc3dd1430da6ba1302c98007b41c08966f`
+- IR SHA-256: `3e36802772b4037ce2e596acbb0b5ee59f9d9810d9b0194cabc492d37ce4c4f0`
+- Inputs SHA-256: `802d47b5506dc396167ec68e74de2c8493e84e127860c0673e242404608dbe8a`
+- Body SHA-256: `69554bd73acf3e036d5133777bb433057e7e115a0df09e0737fbe903a967e16b`
+
+## Experiment `dovekie`
+
+Theory `screened_fifth_force_dovekie`.
+Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `des_offset`, `little_h`, `x`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=6, dropped_assumptions=1, candidate_assumptions=9, price=9
-- Unsatisfied Conditioning: regime.r22_kinematic_q0j0
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `screened_fifth_force_dovekie  declared_domain`
+- profiled `b in [0.0214, 0.0234]`
+- profiled `bc in [0.13, 0.15]`
+- profiled `des_offset in [-1 mag, 1 mag]`
+- profiled `little_h in [0.6, 0.8]`
+- unprobed `M_B, delay, x`
+- missing premises `regime.r22_kinematic_q0j0`
+- premises `open=7`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=2, numeric_literals=6, dropped_assumptions=1, candidate_assumptions=9, price=9
+- Study admission `within_limits`
+  - std.cosmology.expansion.dovekie  price <= 12  actual=9  met
+  - std.cosmology.expansion.dovekie  free_parameters <= 4  actual=2  met
 
 ## Open Goals
 
@@ -50,7 +69,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.dovekie::bao_desi_dr2 COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  [assumptions=14, ontology=2]
-  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[7280231092508345/281474976710656, 3640115546254233/140737488355328] (~[25.864577, 25.864577]))  [assumptions=7, ontology=1]
-  - std.cosmology.expansion.dovekie::global_joint COMPARED(chi2=[692077115158726308453/18446744073709551616, 346038557579367053619/9223372036854775808] (~[37.517576, 37.517576]))  [assumptions=22, ontology=2]
-  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  [assumptions=12, ontology=1]
+  - std.cosmology.expansion.dovekie::bao_desi_dr2 COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  by consistency_graph  [assumptions=14, ontology=2]
+  - std.cosmology.expansion.dovekie::dovekie_sn COMPARED(chi2=[7280231092508345/281474976710656, 3640115546254233/140737488355328] (~[25.864577, 25.864577]))  by consistency_graph  [assumptions=7, ontology=1]
+  - std.cosmology.expansion.dovekie::global_joint COMPARED(chi2=[692077115158726308453/18446744073709551616, 346038557579367053619/9223372036854775808] (~[37.517576, 37.517576]))  by consistency_graph  [assumptions=22, ontology=2]
+  - std.cosmology.expansion.dovekie::shoes_mb BLOCKED(IncompatibleConditioning): `shoes_2022_mb_marginal` is conditioned on `r22_full_fit_marginal` requiring `regime.r22_kinematic_q0j0`, which the model does not grant  by consistency_graph  [assumptions=12, ontology=1]

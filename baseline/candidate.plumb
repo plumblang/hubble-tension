@@ -40,3 +40,26 @@ theory baseline_lcdm_dovekie extends baseline_lcdm {
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
 }
+
+-- Registered experiments.
+audit primary_box: baseline_lcdm against std.cosmology.expansion
+
+audit primary_witness: baseline_lcdm against std.cosmology.expansion {
+  witness from "witness.json" sha256
+      "3decd86becd107d43821e0d9881414a1a1043b4102af185bf849546247a1239f"
+  free M_B
+  free b
+  free bc
+  free delay
+  free little_h
+}
+
+audit growth: baseline_growth against std.cosmology.growth
+
+audit dovekie: baseline_lcdm_dovekie against std.cosmology.expansion.dovekie
+
+audit h0dn: baseline_lcdm against std.cosmology.expansion.h0dn
+
+audit same_host: baseline_lcdm against std.cosmology.same_host
+
+audit duality: baseline_lcdm against std.cosmology.duality

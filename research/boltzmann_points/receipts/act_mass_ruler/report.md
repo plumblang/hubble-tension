@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/varying_electron_mass/drag_point.plumb`
 
-- Attempt: `attempt-490fed6364c786296a2f49a7c653fd45807d4525154e43e0d05ce939ea46dc5d`
+- Attempt: `attempt-d85de80d6f5e1503b86c524bce85e801fc2875571c2becc8aae4d7c8f496a9f4`
 - Target: `analyses/varying_electron_mass/drag_point.plumb`
-- IR SHA-256: `f1f88b454f915f0c95b7844557e54ca52d8be5da61777e7bb503456680edf202`
-- Inputs SHA-256: `313ebb757405e46223aa9be1e596f09da4dfb8758abf6ad94b38af8013579fe2`
-- Body SHA-256: `fec62629ff5930a990d8a934392ec093017bcffc043ad755f6c4fe671d87a1e1`
+- IR SHA-256: `8e6dfece8a64af528d95dc67fdd30880d5093eedbf18c474fbf164fc83499585`
+- Inputs SHA-256: `70e0b560406b9541702b27e6f4dbedbf5e8267bf1490201c95de6a3549dad620`
+- Body SHA-256: `d2bf04e28747698ef38be789ed97dc12bcb422d1e3dcf7dc0daabd981f59acfa`
 
 ## External backend point
 
@@ -43,4 +43,4 @@ Open premises: `numeric.gl8_quadrature`, `regime.low_redshift_flat_matter_lambda
 
 ## Findings
 
-  - baseline.conditional_desi::bao_desi_dr2 COMPARED(chi2=[47901749006657254507/4611686018427387904, 192456367234233113041/18446744073709551616] (~[10.387036, 10.433081]))  [assumptions=10, ontology=1]
+  - baseline.conditional_desi::bao_desi_dr2 COMPARED(chi2=[47901749006657254507/4611686018427387904, 192456367234233113041/18446744073709551616] (~[10.387036, 10.433081]))  by bounded_gaussian  [assumptions=10, ontology=1]

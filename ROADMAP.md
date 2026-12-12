@@ -12,15 +12,18 @@ Plumb owns the observational backbone and its uncertainty model. This repository
 
 ## 2. Verdict vocabulary
 
-Audits against a frozen, lockfile-pinned scope return a deterministic receipt (`plumb.receipt/v1` + `plumb.audit_body/v1`).
+Read the scientific fields of `body.audit_summary` separately. The empirical result says whether the evidence supports agreement, conflict or neither within the tested domain. Coverage records whether all required checks ran. A certified conflict can coexist with missing data. Study admission applies the price and free-parameter limits independently. The [campaign interpretation](research/10-audit-interpretation.md) gives counts and worked examples.
 
-- **`Contradicted` (`contradicted`):** Certified universal lower bound $\inf_{\theta,\delta}\chi^2 > B$ over the declared parameter and systematic box (or a violated per-block budget), with bounded MARCO minimal conflict core(s) and assumption ledger. Final for that box; widening the box registers a new candidate.
-- **`Incomplete` (`incomplete`):** At least one required scope observation is blocked (`IncompatibleConditioning` → `escalate_tier` with `unsatisfied_conditioning`, or `MissingBridge` → `provide_bridge`), unassessed, or excluded from `global_joint` due to overlap (`joint.excluded`). Never a survivor.
-- **`Consistent` (`consistent`):** Full coverage of the executable scope with **one shared witness** $\theta^*$ in the declared boxes satisfying **every pre-registered per-block $\chi^2$ budget** (and declared partition-tension $Q_{\mathrm{DMAP}}$ where applicable). A single global $\chi^2$ budget is disallowed because well-fit rows dilute a real single-probe pull.
-- **`Accommodation` (`accommodation`):** Passes `Consistent`, but fails **predictive surplus**: at least one candidate-added parameter is read only by observations inside the baseline's conflict core(s). Reported via `audit_summary.accommodation` (`parameters`, `conflict_core`, `relabeled_assumptions`) with `next_action: reduce_freedom`—preventing single-knob ladder-to-CMB fudges from looking like genuine survivors.
-- **`SystematicsLimited` (`systematics_limited`):** Conflict disappears only inside declared deterministic `bounded` systematic intervals.
-- **`Unaffected` (`unaffected`):** Exceeds declared scope complexity limits (`price` / `free_parameters`) or contains unused/non-identifiable parameters.
-- **`Unresolved` (`unresolved`):** Search or numerical precision ran out—never treated as a pass (`next_action: supply_witness`).
+| Summary label | Meaning |
+|---|---|
+| `contradicted` | A required test fails. For empirical exclusion, inspect the certified bound and the domain it covers. A failed independent control need not establish a conflict for the candidate. |
+| `incomplete` | A required test lacks admissible evidence or falls outside the joint analysis. |
+| `consistent` | The required checks pass with complete coverage and compatible parameter assignments, including any joint budgets. |
+| `accommodation` | An added parameter responds only to observations in the certified baseline conflict core. Inspect the refit and reader evidence. |
+| `systematics_limited` | Allowed deterministic systematic shifts can change a budget decision. |
+| `unaffected` | The test leaves added freedom unused or identifies a degeneracy. Inspect the individual readers and secondary labels. |
+| `unresolved` | The calculation could not certify a result within its numerical or search limits. |
+
 - Static refusals exit with code 2 before audit receipt emission. The campaign uses `plumb audit --json` to report the diagnostic code, message and source position when available.
 
 **Explicitly deferred (not needed for literature triage):**

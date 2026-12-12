@@ -1,25 +1,77 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-5e6199e4bb585325c7222b73b65586d951496a0de37d2cd8f902867f5358570d",
-    "timestamp_utc": "unix:1797026529",
+    "attempt_id": "attempt-33626e81a52d0eb410fb3bbcbd019c5ceea65bef5c0518e2267c6ef65c53f5cf",
+    "timestamp_utc": "unix:1797048422",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/early_dark_energy/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "002e26187bf78de953a4432a4405ab14d9d77b2c8fbb60dde2bf9427d81723ca",
-    "ir_sha256": "94b37f3191ce62ee4cfb9fa1205007006563cc2901e7d040a67b5bea2a3a0875",
-    "body_sha256": "ded0edc79f2fc4b927cdf5d0ad05298e6474f4d4703ca61b7db340fee5f87166",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "early_dark_energy",
+      "scope": "std.cosmology.expansion.h0dn"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "2483076033da3bc01fea2e7838deb1ad576c15e9a1f2467f30877ce98466c365",
+    "ir_sha256": "050f251fc302e91a80417c28782c2103b09b23b0360a42f16efeb61274c9915e",
+    "body_sha256": "ff8488bce736e827cae6828b682c3796812708191b32ccbb623d18ce94ee8cae",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
+      "experiment": {
+        "name": "h0dn",
+        "theory": "early_dark_energy",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "bc",
+          "delay",
+          "f_c",
+          "little_h",
+          "log_zc",
+          "theta_i"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "early_dark_energy",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "b",
+          "bc",
+          "M_B",
+          "delay",
+          "f_c",
+          "log_zc",
+          "theta_i"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "theta_i"
       ],
-      "next_action": "escalate_tier",
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 3,
         "numeric_literals": 10,
@@ -27,13 +79,25 @@
         "dropped_assumptions": 11,
         "price": 24
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
-      "unused_parameters": [
-        "theta_i"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.expansion.h0dn",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 24
+          },
+          {
+            "scope": "std.cosmology.expansion.h0dn",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 3
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
+        "ontology.standard_bbn_recombination",
         "regime.early_cmb_compression",
         "regime.h0dn_flow_cosmography",
         "regime.template_near_fiducial"
@@ -143,7 +207,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "94b37f3191ce62ee4cfb9fa1205007006563cc2901e7d040a67b5bea2a3a0875",
+    "ir_sha256": "050f251fc302e91a80417c28782c2103b09b23b0360a42f16efeb61274c9915e",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 3,
@@ -169,6 +233,11 @@
                 "benchmark.desi_dr2_lrg3_elg1",
                 "benchmark.sdss_desi_lya_forest_volume"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -262,20 +331,30 @@
         "checker_id": "consistency_graph",
         "bridge_id": "early_dark_energy.bao_ratios",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.bc.hi": "3/20",
-          "at.bc.lo": "13/100",
+          "at.bc": {
+            "lo": "13/100",
+            "hi": "3/20"
+          },
           "at.bc.unit": "Dimensionless",
-          "at.f_c.hi": "3/10",
-          "at.f_c.lo": "0",
+          "at.f_c": {
+            "lo": "0",
+            "hi": "3/10"
+          },
           "at.f_c.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
-          "at.log_zc.hi": "43/10",
-          "at.log_zc.lo": "3",
+          "at.log_zc": {
+            "lo": "3",
+            "hi": "43/10"
+          },
           "at.log_zc.unit": "Dimensionless",
           "conditioning.missing.desi_dr2_bao": "regime.template_near_fiducial"
         }
@@ -294,6 +373,11 @@
                 "benchmark.planck_pr4_camspec_ttteee",
                 "benchmark.planck_pr4_lensing"
               ],
+              "tables": {
+                "sha256:2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -381,20 +465,30 @@
         "checker_id": "consistency_graph",
         "bridge_id": "early_dark_energy.acoustic",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.bc.hi": "3/20",
-          "at.bc.lo": "13/100",
+          "at.bc": {
+            "lo": "13/100",
+            "hi": "3/20"
+          },
           "at.bc.unit": "Dimensionless",
-          "at.f_c.hi": "3/10",
-          "at.f_c.lo": "0",
+          "at.f_c": {
+            "lo": "0",
+            "hi": "3/10"
+          },
           "at.f_c.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
-          "at.log_zc.hi": "43/10",
-          "at.log_zc.lo": "3",
+          "at.log_zc": {
+            "lo": "3",
+            "hi": "43/10"
+          },
           "at.log_zc.unit": "Dimensionless",
           "conditioning.missing.planck_pr4_camspec_compressed": "ontology.standard_bbn_recombination,regime.early_cmb_compression"
         }
@@ -426,6 +520,11 @@
                 "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn2001ah_event"
               ],
+              "tables": {
+                "sha256:3e0922f41e574fd2a4bccb7286d47d29702edd422e7a0de46dafaf70f459ce23": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -537,11 +636,15 @@
         "checker_id": "consistency_graph",
         "bridge_id": "early_dark_energy.h0dn.five_log10_h0,flat_lcdm_background.sn.m_b_pantheon_plus",
         "measures": {
-          "at.M_B.hi": "-191/10",
-          "at.M_B.lo": "-98/5",
+          "at.M_B": {
+            "lo": "-98/5",
+            "hi": "-191/10"
+          },
           "at.M_B.unit": "mag",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
           "conditioning.missing.h0dn_v00_h0_mb": "regime.h0dn_flow_cosmography"
         }

@@ -97,3 +97,65 @@ theory timescape_dovekie extends timescape_calibration {
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
 }
+
+-- Registered experiments.
+audit primary_box: timescape against std.cosmology.expansion
+
+audit primary_witness: timescape against std.cosmology.expansion {
+  published fit lane_timescape
+  fix F = 0.675
+  witness from "witness.json" sha256
+      "46b0b9e9091d82204425eeffd3d6b5f5df6f9d95300962da5ec0dcc6849b1c61"
+  free H_bare
+  free M_B
+  free delay
+}
+
+audit growth: timescape against std.cosmology.growth
+
+audit growth_at_claim: timescape against std.cosmology.growth {
+  published fit lane_timescape
+  fix F = 0.675
+  free H_bare
+  free M_B
+  free delay
+}
+
+audit dovekie: timescape_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: timescape_dovekie against std.cosmology.expansion.dovekie {
+  published fit lane_timescape
+  fix F = 0.675
+  free M_B
+  free des_offset
+}
+
+audit h0dn: timescape against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: timescape against std.cosmology.expansion.h0dn {
+  published fit lane_timescape
+  fix F = 0.675
+  free H_bare
+  free M_B
+  free delay
+}
+
+audit same_host: timescape against std.cosmology.same_host
+
+audit same_host_at_claim: timescape against std.cosmology.same_host {
+  published fit lane_timescape
+  fix F = 0.675
+  free H_bare
+  free M_B
+  free delay
+}
+
+audit duality: timescape against std.cosmology.duality
+
+audit duality_at_claim: timescape against std.cosmology.duality {
+  published fit lane_timescape
+  fix F = 0.675
+  free H_bare
+  free M_B
+  free delay
+}

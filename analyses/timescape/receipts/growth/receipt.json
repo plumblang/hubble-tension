@@ -1,25 +1,72 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-2496710bc037a3038d44cf05dce4f3bc707a8602a18b39036709e4c045eb596a",
-    "timestamp_utc": "unix:1797026549",
+    "attempt_id": "attempt-fa2b32b3fd7b2a731654b6f51711a2002ce1969c50a1f97a6ecb4b479a43b5b1",
+    "timestamp_utc": "unix:1797048451",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/timescape/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "93e2c8605926efd48ebf255f229e886bc9952640c6087c83069563b77c6a53c5",
-    "ir_sha256": "1d5647bb401425a22bc40a03ad3c58d9c2b90c3ed92666f617185704d25633da",
-    "body_sha256": "1bad95e937d280052b26e7e151017c5a80bee0063f0ffd89b923cf476daf85c3",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "timescape",
+      "scope": "std.cosmology.growth"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "b2ccd4e45e8645e8b8eac3f8acca9edb158c55cd9a505d67b1bf91eeb2a90c8f",
+    "ir_sha256": "dcacf8117f8e689268e75ea0b860b283ee6ae958330fb5f1f1f4aa723f5d67c7",
+    "body_sha256": "b6ddba165895ba840ec31ee612541dde2b27e0edddd193df2c7726e12a9f7221",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
+      "experiment": {
+        "name": "growth",
+        "theory": "timescape",
+        "free_parameters": [
+          "F",
+          "H_bare",
+          "M_B",
+          "delay"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "timescape",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "F",
+          "M_B",
+          "H_bare",
+          "delay"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "F",
+        "H_bare",
+        "M_B",
+        "delay"
       ],
-      "next_action": "escalate_tier",
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 4,
         "numeric_literals": 21,
@@ -27,17 +74,26 @@
         "dropped_assumptions": 3,
         "price": 28
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
-      "unused_parameters": [
-        "F",
-        "H_bare",
-        "M_B",
-        "delay"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.growth",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 28
+          },
+          {
+            "scope": "std.cosmology.growth",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 4
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
         "regime.s8_reduction",
+        "regime.shapefit_response",
         "regime.velocity_index"
       ]
     },
@@ -118,7 +174,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "1d5647bb401425a22bc40a03ad3c58d9c2b90c3ed92666f617185704d25633da",
+    "ir_sha256": "dcacf8117f8e689268e75ea0b860b283ee6ae958330fb5f1f1f4aa723f5d67c7",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,

@@ -1,22 +1,72 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-644f31428b811e6b944967fc9797d8a1cb5cd48d9dd38555a0fd86801db5983a",
-    "timestamp_utc": "unix:1797026536",
+    "attempt_id": "attempt-47dc6317746c95321c73d00d4012cc750830943ae0cbbf78d14f22fc11b51750",
+    "timestamp_utc": "unix:1797048430",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/late_g_transition/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "36dfdac81111eee17db707a6363b446ff080fe262a07769b7da5b18538654b4b",
-    "ir_sha256": "0f838727ea5b931de115bf71562b8b706639b4b3f8cc2f1dfc15fe21f7ffa350",
-    "body_sha256": "45696e3bd8e1b4cf8026a16f8630decd97d2453f55f438d692c73df6cc27714c",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "late_g_transition",
+      "scope": "std.cosmology.same_host"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "32f5a4cfd2ab1f0dabb90d84dd10694123816e13b340bc64cc47c38b1af41896",
+    "ir_sha256": "b41bec2d97f43f562451fb4cb8c86e1f1d1729f8c1e4e1f10635369dae6e17e7",
+    "body_sha256": "a4f2c6280b39ec7fbf147f5e9d6d6716e3d36a1dc87138bef2ec3d2bc3f30fc0",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "same_host",
+        "theory": "late_g_transition",
+        "free_parameters": [
+          "M_B",
+          "little_h",
+          "om",
+          "prior_g"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "late_g_transition",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "om",
+          "prior_g",
+          "M_B"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "M_B",
+        "little_h",
+        "om",
+        "prior_g"
+      ],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
       "status": "incomplete",
-      "next_action": "escalate_tier",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 4,
         "numeric_literals": 2,
@@ -24,14 +74,26 @@
         "dropped_assumptions": 2,
         "price": 8
       },
-      "unused_parameters": [
-        "M_B",
-        "little_h",
-        "om",
-        "prior_g"
-      ],
+      "study_admission": {
+        "status": "within_limits",
+        "limits": [
+          {
+            "scope": "std.cosmology.same_host",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 8
+          },
+          {
+            "scope": "std.cosmology.same_host",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 4
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
-        "calibration.n4258_only"
+        "calibration.n4258_only",
+        "regime.paired_stellar_reduction"
       ]
     },
     "axiom_summary": {
@@ -84,7 +146,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "0f838727ea5b931de115bf71562b8b706639b4b3f8cc2f1dfc15fe21f7ffa350",
+    "ir_sha256": "b41bec2d97f43f562451fb4cb8c86e1f1d1729f8c1e4e1f10635369dae6e17e7",
     "scope_id": "std.cosmology.same_host",
     "coverage": {
       "total_obligations": 1,
@@ -107,6 +169,12 @@
                 "std.astronomy.ladder.same_host.r22_ceph_host_overlap"
               ],
               "tags": [],
+              "tables": {
+                "sha256:902b537baf2999a5e0a4006aa714c5068f0900d0f9fe8335d215c55e9a32ba11": [
+                  "mu_ceph_r24_printed",
+                  "mu_trgb_f115w"
+                ]
+              },
               "releases": {},
               "objects": {}
             }

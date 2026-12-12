@@ -1,20 +1,33 @@
 # Plumb Receipt: `analyses/pmf_phenomenological_clumping/candidate.plumb`
 
-- Attempt: `attempt-2012d04fb41528d8497794cd8e2f2a3b70760894ef4e9e3130f383c53a68e81c`
+- Attempt: `attempt-7814fd2709890f0b8eef6a745fe239c1082b47c229e5cfd6ac3e5dfaaed3f8a7`
 - Target: `analyses/pmf_phenomenological_clumping/candidate.plumb`
-- IR SHA-256: `cc1469c5ef9895b5ad3e53ebed9d7602ab1b204f39602b40a8ec3f36aeba103c`
-- Inputs SHA-256: `7b2a4158e3b280cd9444aa1aad3d419f5bfe257b249d98300981f62055e944c0`
-- Body SHA-256: `5e1d6b1d9d6af2af1a4233c468346c74d6bc21f307394e470f746bcb5a37f870`
+- IR SHA-256: `188fb03f49ab1724b47452d063b9b421e00c472c07ded897d603dc18faac496d`
+- Inputs SHA-256: `2c9eff1aa94807bcca6a43b62381c87abf583451b3fefee4b7618e33aeaff8b5`
+- Body SHA-256: `b52a21c7419054febc50ad5ae5fec071d4caf2ce43bc0f1fb7687b57cfa5160f`
+
+## Experiment `growth`
+
+Theory `pmf_phenomenological_clumping`.
+Unfixed coordinates `M_B`, `b`, `cdm`, `clumping`, `delay`, `little_h`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=6, numeric_literals=11, dropped_assumptions=3, candidate_assumptions=11, price=20
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12, limit free_parameters <= 4
-- Unused Parameters: M_B, b, cdm, clumping, delay, little_h
-- Unsatisfied Conditioning: regime.s8_reduction, regime.velocity_index
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `pmf_phenomenological_clumping  declared_domain`
+- unprobed `little_h, b, cdm, clumping, M_B, delay`
+- unused `M_B, b, cdm, clumping, delay, little_h`
+- missing premises `regime.s8_reduction, regime.shapefit_response, regime.velocity_index`
+- premises `open=3`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=6, numeric_literals=11, dropped_assumptions=3, candidate_assumptions=11, price=20
+- Study admission `rejected`
+  - std.cosmology.growth  price <= 12  actual=20  exceeded
+  - std.cosmology.growth  free_parameters <= 4  actual=6  exceeded
 
 ## Open Goals
 
@@ -49,5 +62,5 @@ Open premises: `regime.s8_reduction`, `regime.shapefit_response`, `regime.veloci
 
 ## Findings
 
-  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  [assumptions=4, ontology=1]
-  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  [assumptions=3, ontology=1]
+  - std.cosmology.growth::growth_desi BLOCKED(IncompatibleConditioning): `desi_dr1_lrg2_fsigma8` is conditioned on `desi_lrg2_shape_reduction` requiring `regime.velocity_index`, which the model does not grant  by consistency_graph  [assumptions=4, ontology=1]
+  - std.cosmology.growth::shear_s8   BLOCKED(IncompatibleConditioning): `des_y6_s8` is conditioned on `des_y6_s8_reduction` requiring `regime.s8_reduction`, which the model does not grant  by consistency_graph  [assumptions=3, ontology=1]

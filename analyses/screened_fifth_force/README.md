@@ -27,7 +27,7 @@ In the flat ΛCDM baseline box, imposing both the early CMB and calibrator limit
 | Early CMB, retained shape | 0.001839, 30.273083 |
 | Calibrator, retained shape | 3.377170, 35.279671 |
 
-The primary calibrator is the only primary prediction that reads $x$. The other seven comparisons omit the enhancement from their search coordinates, including the retained diagram with its unchanged magnitude prediction. The [same-host companion](receipts/same_host/report.md) also reads $x$ through the Cepheid and TRGB responses and has its own passing witness. The controls check that changing $x$ changes the budget outcome for each of these two observations. Growth and H0DN still require their own physical transfers.
+The primary calibrator is the only primary prediction that reads $x$. The other seven comparisons omit the enhancement from their search coordinates, including the retained diagram with its unchanged magnitude prediction. The [same-host companion](receipts/same_host/report.md) also reads $x$ through the Cepheid and TRGB responses and has its own passing witness. The controls check that changing $x$ changes the budget outcome for each of these two observations. Growth and H0DN still require their own physical transfers. The [duality check](receipts/duality/report.md) agrees with the observations and leaves $x$ unused, giving the label `unaffected`.
 
 Under the published host error model, the [GR control](../../baseline/receipts/same_host/report.md) gives χ² = 5.059710. The separate paired-host search finds $x = 7/320$ with χ² ≤ 7.851700. Both clear 18. The same-host verdict is `consistent`, so this comparison alone gives no need for a stellar correction. The primary witness and the covariance sensitivity exercise below use a different $x$.
 

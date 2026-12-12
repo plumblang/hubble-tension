@@ -1,20 +1,42 @@
 # Plumb Receipt: `analyses/timescape/candidate.plumb`
 
-- Attempt: `attempt-3b698ecd256a7afd11ed3a7678ee5a0f404524124dcabb072466df5fb968fba4`
+- Attempt: `attempt-2f3aa59eb6e067d36912c1304fbe93ca5d62a550456a5164be74a50a11974d20`
 - Target: `analyses/timescape/candidate.plumb`
-- IR SHA-256: `53f4639ec7a5c385f70799cd9d7214671b0972e801e91d628c583f710b98cbe8`
-- Inputs SHA-256: `d6cb5508c758c7e64874de97c2a4148ce33aa51226b89c3c0d771c25ed61a7ec`
-- Body SHA-256: `6fb46558d95185f62cedb044dbabf61b3e3adc3ee00321c61bbfec1bdd71672c`
+- IR SHA-256: `3d82de035bbde78d2b8a47dfb8862683cc6aee5d195a13ea5a92aefa5bb15888`
+- Inputs SHA-256: `4c332ddb3db5d102da541e19c63256e9c7268941505f30617a2250d320acc3c9`
+- Body SHA-256: `1ec797ff45ebdc952bd5f72bbb9af94fa7d21c1edae8f3c54105c4104e10606d`
+
+## Experiment `primary_witness`
+
+Theory `timescape`.
+Published fit `lane_timescape`.
+Unfixed coordinates `H_bare`, `M_B`, `delay`.
+Witness SHA-256 `46b0b9e9091d82204425eeffd3d6b5f5df6f9d95300962da5ec0dcc6849b1c61`.
 
 ## Audit Summary
 
 - Status: `contradicted`
-- Next Action: `retire`
-- Complexity: free_parameters=4, numeric_literals=21, dropped_assumptions=17, candidate_assumptions=6, price=42
-- Also: `incomplete`, `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unsatisfied Conditioning: calibration.cc_bc03, calibration.primordial_deuterium_fit, calibration.primordial_helium_fit, ontology.cold_dark_matter, regime.early_cmb_compression
-- Fixed Parameters: `F = 0.675`
+- Next Action: `review_slice`
+- Also: `incomplete`
+- empirical `conflict`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `timescape  fixed_slice`
+- fixed `F = 0.675`
+- profiled `H_bare in [40 km/s/Mpc, 65 km/s/Mpc]`
+- profiled `M_B in [-19.8 mag, -18.8 mag]`
+- profiled `delay in [0.2 Gyr, 0.4 Gyr]`
+- proposed `H_bare = 59.2317789971 km/s/Mpc`
+- proposed `M_B = -19.2415332419 mag`
+- proposed `delay = 0.3 Gyr`
+- missing premises `calibration.cc_bc03, calibration.primordial_deuterium_fit, calibration.primordial_helium_fit, ontology.cold_dark_matter, ontology.standard_bbn_recombination, regime.early_cmb_compression, regime.stellar_clock, regime.template_near_fiducial`
+- conflicts `std.cosmology.expansion::global_joint, std.cosmology.expansion::sn_shape`
+- premises `open=3`
+- Results are conditional on the recorded premises and apply to this fixed slice only.
+- Complexity free_parameters=4, numeric_literals=21, dropped_assumptions=17, candidate_assumptions=6, price=42
+- Study admission `rejected`
+  - std.cosmology.expansion  price <= 12  actual=42  exceeded
+  - std.cosmology.expansion  free_parameters <= 4  actual=4  met
 
 ## Open Goals
 
@@ -54,12 +76,12 @@ Open premises: `regime.early_cmb_compression`, `regime.stellar_clock`, `regime.t
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=287360544608071418463164531314117975057/170141183460469231731687303715884105728 dimensionless (~1.688953))  [assumptions=8, ontology=1]
-  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  [assumptions=9, ontology=2]
-  - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  [assumptions=9, ontology=1]
-  - std.cosmology.expansion::deuterium BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  [assumptions=7, ontology=1]
-  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  [assumptions=8, ontology=2]
-  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  [assumptions=30, ontology=1]
-  - std.cosmology.expansion::helium  BLOCKED(IncompatibleConditioning): `aver_2021_yp` is conditioned on `nebular_helium_fit` requiring `calibration.primordial_helium_fit`, which the model does not grant  [assumptions=7, ontology=1]
-  - std.cosmology.expansion::ladder  COMPARED(chi2=[8592916934932619/144115188075855872, 4296458467466331/72057594037927936] (~[0.059625, 0.059625]))  [assumptions=13, ontology=1]
-  - std.cosmology.expansion::sn_shape CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  [assumptions=7, ontology=1]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=287360544608071418463164531314117975057/170141183460469231731687303715884105728 dimensionless (~1.688953))  by consistency_graph  [assumptions=8, ontology=1]
+  - std.cosmology.expansion::bao     BLOCKED(IncompatibleConditioning): `desi_dr2_bao` is conditioned on `fiducial_lcdm_template` requiring `ontology.cold_dark_matter`, which the model does not grant  by consistency_graph  [assumptions=9, ontology=2]
+  - std.cosmology.expansion::clocks  BLOCKED(IncompatibleConditioning): `moresco_2020_cc15` is conditioned on `differential_clock` requiring `calibration.cc_bc03`, which the model does not grant  by consistency_graph  [assumptions=9, ontology=1]
+  - std.cosmology.expansion::deuterium BLOCKED(IncompatibleConditioning): `cooke_2018_dh` is conditioned on `absorber_deuterium_fit` requiring `calibration.primordial_deuterium_fit`, which the model does not grant  by consistency_graph  [assumptions=7, ontology=1]
+  - std.cosmology.expansion::early   BLOCKED(IncompatibleConditioning): `planck_pr4_camspec_compressed` is conditioned on `early_lcdm` requiring `regime.early_cmb_compression`, which the model does not grant  by consistency_graph  [assumptions=8, ontology=2]
+  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  by consistency_graph  [assumptions=30, ontology=1]
+  - std.cosmology.expansion::helium  BLOCKED(IncompatibleConditioning): `aver_2021_yp` is conditioned on `nebular_helium_fit` requiring `calibration.primordial_helium_fit`, which the model does not grant  by consistency_graph  [assumptions=7, ontology=1]
+  - std.cosmology.expansion::ladder  COMPARED(chi2=[8592916934932619/144115188075855872, 4296458467466331/72057594037927936] (~[0.059625, 0.059625]))  by consistency_graph  [assumptions=13, ontology=1]
+  - std.cosmology.expansion::sn_shape CONFLICT(CertifiedEnclosure): a certified block lower bound exceeds its budget throughout the parameter domain  by consistency_graph  [assumptions=7, ontology=1]

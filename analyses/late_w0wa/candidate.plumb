@@ -171,3 +171,75 @@ theory late_w0wa_prior_dovekie extends late_w0wa_prior {
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
 }
+
+-- Registered experiments.
+audit primary_box: late_w0wa_prior against std.cosmology.expansion
+
+audit primary_witness: late_w0wa_at_claim against std.cosmology.expansion {
+  published fit desi_cpl
+  witness from "witness.json" sha256
+      "779c4083f54bdb0e9e00215d354c60a2f3c9b2af35d0d169d20ff2458986cb20"
+  free M_B
+  free delay
+}
+
+audit historical_box: late_w0wa against std.cosmology.expansion
+
+audit primary_dovekie_witness: late_w0wa_dovekie_at_claim against std.cosmology.expansion {
+  published fit popovic
+  witness from "dovekie_witness.json" sha256
+      "e8d16efc240a91df81a5cc4a7b7b800d7e53fbd14d92fa8591a224e433da3a93"
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit dovekie_witness: late_w0wa_dovekie_at_claim against std.cosmology.expansion.dovekie {
+  published fit popovic
+  witness from "dovekie_witness.json" sha256
+      "e8d16efc240a91df81a5cc4a7b7b800d7e53fbd14d92fa8591a224e433da3a93"
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit growth: late_w0wa_prior against std.cosmology.growth
+
+audit growth_at_claim: late_w0wa_at_claim against std.cosmology.growth {
+  published fit desi_cpl
+  free M_B
+  free delay
+}
+
+audit dovekie: late_w0wa_prior_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: late_w0wa_dovekie against std.cosmology.expansion.dovekie {
+  published fit desi_cpl
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: late_w0wa_prior against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: late_w0wa_at_claim against std.cosmology.expansion.h0dn {
+  published fit desi_cpl
+  free M_B
+  free delay
+}
+
+audit same_host: late_w0wa_prior against std.cosmology.same_host
+
+audit same_host_at_claim: late_w0wa_at_claim against std.cosmology.same_host {
+  published fit desi_cpl
+  free M_B
+  free delay
+}
+
+audit duality: late_w0wa_prior against std.cosmology.duality
+
+audit duality_at_claim: late_w0wa_at_claim against std.cosmology.duality {
+  published fit desi_cpl
+  free M_B
+  free delay
+}

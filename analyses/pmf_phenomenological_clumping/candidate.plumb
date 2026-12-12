@@ -65,3 +65,73 @@ claim m1_baryon_conservation: 0.1 * m1_low_fraction(0.61)
     == 1
   expect conditional_result
   by interval_enclosure
+
+-- Registered experiments.
+audit primary_box: pmf_phenomenological_clumping against std.cosmology.expansion
+
+audit primary_witness: pmf_phenomenological_clumping against std.cosmology.expansion {
+  fix little_h = 0.7103
+  fix b = 0.0227
+  fix cdm = 0.1216
+  fix clumping = 0.61
+  witness from "witness.json" sha256
+      "40b567bc56a32f11438d24c2c581d551eaac21957e59fe8df569313e6ec4f350"
+  free M_B
+  free delay
+}
+
+audit growth: pmf_phenomenological_clumping against std.cosmology.growth
+
+audit growth_at_claim: pmf_phenomenological_clumping against std.cosmology.growth {
+  fix little_h = 0.7103
+  fix b = 0.0227
+  fix cdm = 0.1216
+  fix clumping = 0.61
+  free M_B
+  free delay
+}
+
+audit dovekie: pmf_phenomenological_clumping_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: pmf_phenomenological_clumping_dovekie against std.cosmology.expansion.dovekie {
+  fix little_h = 0.7103
+  fix b = 0.0227
+  fix cdm = 0.1216
+  fix clumping = 0.61
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: pmf_phenomenological_clumping against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: pmf_phenomenological_clumping against std.cosmology.expansion.h0dn {
+  fix little_h = 0.7103
+  fix b = 0.0227
+  fix cdm = 0.1216
+  fix clumping = 0.61
+  free M_B
+  free delay
+}
+
+audit same_host: pmf_phenomenological_clumping against std.cosmology.same_host
+
+audit same_host_at_claim: pmf_phenomenological_clumping against std.cosmology.same_host {
+  fix little_h = 0.7103
+  fix b = 0.0227
+  fix cdm = 0.1216
+  fix clumping = 0.61
+  free M_B
+  free delay
+}
+
+audit duality: pmf_phenomenological_clumping against std.cosmology.duality
+
+audit duality_at_claim: pmf_phenomenological_clumping against std.cosmology.duality {
+  fix little_h = 0.7103
+  fix b = 0.0227
+  fix cdm = 0.1216
+  fix clumping = 0.61
+  free M_B
+  free delay
+}

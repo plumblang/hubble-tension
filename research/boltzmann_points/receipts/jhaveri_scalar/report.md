@@ -1,10 +1,10 @@
 # Plumb Receipt: `analyses/early_dark_energy/scalar_point.plumb`
 
-- Attempt: `attempt-9692699ac2a694268f9f0b4d01eb7c869219b965784f60a06432fa0d8de1a49f`
+- Attempt: `attempt-8b38b6c8dbde41a0ec9a52cc917c1197304028db9979d0698fd128a825e66fc2`
 - Target: `analyses/early_dark_energy/scalar_point.plumb`
-- IR SHA-256: `c7194d94c182720de1ef523a3abdce4d0183fbbc638a89852f891212b28ddebb`
-- Inputs SHA-256: `12e8182003f6f9f64904704383b20a7814f4c09c70828536aeaa9e165f229148`
-- Body SHA-256: `513f7d68cdae9deac8dc171216f033ec1b852fd772e681221223802164c3db6f`
+- IR SHA-256: `e72f8e8225551c5924bdfd486813488307760f7a31b0aea6fd69ece3187204fb`
+- Inputs SHA-256: `487c030fd65686fd7d8f5445a8e2891140405c089cbe8265ec0c1f8124392c9f`
+- Body SHA-256: `70af1a07db11471fa60c64d4b621fa62621168bf123a9ac2ce14c9a4bd27b91b`
 
 ## External backend point
 
@@ -43,4 +43,4 @@ Open premises: `numeric.gl8_quadrature`, `regime.low_redshift_flat_matter_lambda
 
 ## Findings
 
-  - baseline.conditional_desi::bao_desi_dr2 COMPARED(chi2=[108633016762249533763/9223372036854775808, 226357139094935300669/18446744073709551616] (~[11.778015, 12.270845]))  [assumptions=13, ontology=1]
+  - baseline.conditional_desi::bao_desi_dr2 COMPARED(chi2=[108633016762249533763/9223372036854775808, 226357139094935300669/18446744073709551616] (~[11.778015, 12.270845]))  by bounded_gaussian  [assumptions=13, ontology=1]

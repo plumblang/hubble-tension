@@ -1,25 +1,74 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-eb1b2e9c7a721b1a2a330418e39f187935e921bf809a0ec3fc5ea79611e67c52",
-    "timestamp_utc": "unix:1797026544",
+    "attempt_id": "attempt-6ec09d552dd5f2ab094cdea391e4e570e454b83347302bce5d81b55ad8be7b53",
+    "timestamp_utc": "unix:1797048444",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/self_interacting_dark_radiation/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "a5c4f62525add2a0eecdf25f18e1d52e0c5f37f986aa58052ec75e89707550f8",
-    "ir_sha256": "04b9fb99e83d752a257b16557a287171f416a9afc263298937940c4c9f0c4460",
-    "body_sha256": "37865a323bdeb2b0e525b8a9a1d2dd412812532ae43e44788f2605b0c29c75d5",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "self_interacting_dark_radiation",
+      "scope": "std.cosmology.growth"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "f2fee38bee05c1a35277df0080527724188c70eddbd01a97bc87c87386554d1b",
+    "ir_sha256": "428dd75c84ebd8eadfd7578a52ab79584e2350e5e8c22ab6b57675f63d31d920",
+    "body_sha256": "ef53b13baed5d940fe7f79e45b6b4f5c44dbbb339455c20a58e00085ffb1880f",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
+      "experiment": {
+        "name": "growth",
+        "theory": "self_interacting_dark_radiation",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "cdm",
+          "delay",
+          "fluid_neff",
+          "little_h"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "self_interacting_dark_radiation",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "b",
+          "M_B",
+          "delay",
+          "fluid_neff",
+          "cdm"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "cdm",
+        "fluid_neff"
       ],
-      "next_action": "escalate_tier",
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 3,
         "numeric_literals": 7,
@@ -27,11 +76,26 @@
         "dropped_assumptions": 3,
         "price": 13
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.growth",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 13
+          },
+          {
+            "scope": "std.cosmology.growth",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 3
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
         "regime.s8_reduction",
+        "regime.shapefit_response",
         "regime.velocity_index"
       ]
     },
@@ -112,7 +176,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "04b9fb99e83d752a257b16557a287171f416a9afc263298937940c4c9f0c4460",
+    "ir_sha256": "428dd75c84ebd8eadfd7578a52ab79584e2350e5e8c22ab6b57675f63d31d920",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,

@@ -308,10 +308,12 @@ def receipt_finding(case, block):
 def check_receipt(case, block, chi2_ref):
     finding = receipt_finding(case, block)
     measures = finding["measures"]
-    assert "chi2.lo" in measures or "chi2.hi" in measures, finding["disposition"]
-    if "chi2.lo" in measures:
-        assert float(Fraction(measures["chi2.lo"])) - 1e-7 <= chi2_ref
-    if "chi2.hi" in measures:
+    if "chi2" in measures:
+        interval = measures["chi2"]
+        assert float(Fraction(interval["lo"])) - 1e-7 <= chi2_ref
+        assert chi2_ref <= float(Fraction(interval["hi"])) + 1e-7
+    else:
+        assert "chi2.hi" in measures, finding["disposition"]
         assert chi2_ref <= float(Fraction(measures["chi2.hi"])) + 1e-7
 
 

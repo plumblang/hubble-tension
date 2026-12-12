@@ -1,20 +1,41 @@
 # Plumb Receipt: `analyses/quartic_early_modified_gravity/candidate.plumb`
 
-- Attempt: `attempt-9d4b068818e6af7091114816712b9e50198ec8e7d85322f6bf6de7938bfb9636`
+- Attempt: `attempt-3207b20196df2154301a2cfe6a6885787961187aa8978cd31278fea720803a38`
 - Target: `analyses/quartic_early_modified_gravity/candidate.plumb`
-- IR SHA-256: `8b12f20abafda85f6ef20e1e266c5234e988788d998834b4dca47c3c69074164`
-- Inputs SHA-256: `7e4c8a57480ccb778eef50f0da2be4e02c562110b9dc8888df42394f9642a113`
-- Body SHA-256: `6c7e092a66ba543424ca563c7a07fcff6c792f864507ff4236b7fdbcb4fff022`
+- IR SHA-256: `326b34f7d5676ab0c164d26f449ff086ec6cdeff9eb2216729781535d64e7b7d`
+- Inputs SHA-256: `1df9f400dc83cbb42b36ee8f45d417c742c64b43ae205f29749fda0bfab3941f`
+- Body SHA-256: `6769481c86a6ee7830f578bae2245c9f1cec74982519f349bd0a3565793932ed`
+
+## Experiment `same_host_at_claim`
+
+Theory `quartic_early_modified_gravity_at_claim`.
+Published fit `world_cup_emg_a`.
+Unfixed coordinates `M_B`, `delay`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=27, dropped_assumptions=2, candidate_assumptions=16, price=31
-- Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unused Parameters: M_B, delay
-- Unsatisfied Conditioning: calibration.n4258_only
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `quartic_early_modified_gravity_at_claim  declared_domain`
+- singletons `b = 0.02249288`
+- singletons `cdm = 0.1221721`
+- singletons `initial_coupling = 0.01403294`
+- singletons `initial_field = 0.3522756`
+- singletons `little_h = 0.6963271`
+- singletons `log_potential_scale = 2.530718`
+- singletons `neutrino_mass = 0.001031264 eV`
+- unprobed `M_B, delay`
+- unused `M_B, delay`
+- missing premises `calibration.n4258_only, regime.paired_stellar_reduction`
+- premises `open=1`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=2, numeric_literals=27, dropped_assumptions=2, candidate_assumptions=16, price=31
+- Study admission `rejected`
+  - std.cosmology.same_host  price <= 12  actual=31  exceeded
+  - std.cosmology.same_host  free_parameters <= 4  actual=2  met
 
 ## Open Goals
 
@@ -46,4 +67,4 @@ Open premises: `regime.paired_stellar_reduction`
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  [assumptions=7, ontology=1]
+  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  by consistency_graph  [assumptions=7, ontology=1]

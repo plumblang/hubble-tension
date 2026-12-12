@@ -1,36 +1,66 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-1fd02db49956ac0c54dc0e31d22279baa87fa6ae64b60a5da708522db9bb033c",
-    "timestamp_utc": "unix:1797026546",
+    "attempt_id": "attempt-d046c67cb02e887eeacd3d58b42a9f37c35972105f82a31b16fd4863ea9b6bf0",
+    "timestamp_utc": "unix:1797048446",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/sign_switching_vacuum/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "70f54ed9fdbb0a8bf488ae30afb3404c2f9ae5e96b956ba5b01bde1d14e08063",
-    "ir_sha256": "cff081f2cea6c69c9f6a6baf3982a3deafcef6d78d8158660d79397086870261",
-    "body_sha256": "7e872d69e5fef71fc21e035c55c510c7e5d5c2fcccf83c8cd253fcdd864a1ff5",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "sign_switching_vacuum",
+      "scope": "std.cosmology.growth"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "624139ee5e1243eefbfcb6c2a34c5e87a023483f0e39c67a947869e0a916dc06",
+    "ir_sha256": "459575bf5b8c71d9dadff82dd607e1494b395216c828f24952faa545f2a56c61",
+    "body_sha256": "45437ed8fff40b052b035d131f3fd4314e801a2848fb1686f9bf219a8105d7af",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
-      ],
-      "next_action": "escalate_tier",
-      "complexity": {
-        "free_parameters": 7,
-        "numeric_literals": 97,
-        "candidate_assumptions": 11,
-        "dropped_assumptions": 3,
-        "price": 107
+      "experiment": {
+        "name": "growth",
+        "theory": "sign_switching_vacuum",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "cdm",
+          "delay",
+          "little_h",
+          "mass_coordinate",
+          "zt"
+        ]
       },
-      "exceeded_limits": [
-        "limit price <= 12",
-        "limit free_parameters <= 4"
-      ],
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "sign_switching_vacuum",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "b",
+          "cdm",
+          "mass_coordinate",
+          "zt",
+          "M_B",
+          "delay"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
       "unused_parameters": [
         "M_B",
         "b",
@@ -40,8 +70,39 @@
         "mass_coordinate",
         "zt"
       ],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
+      "complexity": {
+        "free_parameters": 7,
+        "numeric_literals": 97,
+        "candidate_assumptions": 11,
+        "dropped_assumptions": 3,
+        "price": 107
+      },
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.growth",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 107
+          },
+          {
+            "scope": "std.cosmology.growth",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 7
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
         "regime.s8_reduction",
+        "regime.shapefit_response",
         "regime.velocity_index"
       ]
     },
@@ -129,7 +190,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "cff081f2cea6c69c9f6a6baf3982a3deafcef6d78d8158660d79397086870261",
+    "ir_sha256": "459575bf5b8c71d9dadff82dd607e1494b395216c828f24952faa545f2a56c61",
     "scope_id": "std.cosmology.growth",
     "coverage": {
       "total_obligations": 2,

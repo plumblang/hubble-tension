@@ -32,3 +32,54 @@ theory local_void_kbc_dovekie extends local_void_kbc {
 claim hbk_redshift_without_void: hbk_redshift_factor(1 / 2, 0, 0) == 2
   expect conditional_result
   by interval_enclosure
+
+-- Registered experiments.
+audit primary_box: local_void_kbc against std.cosmology.expansion
+
+audit primary_witness: local_void_kbc against std.cosmology.expansion {
+  fix radius = 228.2 Mpc
+  fix strength = 0.0000376
+  fix external = 0.055
+  witness from "witness.json" sha256
+      "22d235de0ead1f9f774027669612d8c2cbd6a6cbaf9c0a527b2caff28b26522e"
+}
+
+audit growth: local_void_kbc against std.cosmology.growth
+
+audit growth_at_claim: local_void_kbc against std.cosmology.growth {
+  fix radius = 228.2 Mpc
+  fix strength = 0.0000376
+  fix external = 0.055
+}
+
+audit dovekie: local_void_kbc_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: local_void_kbc_dovekie against std.cosmology.expansion.dovekie {
+  fix radius = 228.2 Mpc
+  fix strength = 0.0000376
+  fix external = 0.055
+}
+
+audit h0dn: local_void_kbc against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: local_void_kbc against std.cosmology.expansion.h0dn {
+  fix radius = 228.2 Mpc
+  fix strength = 0.0000376
+  fix external = 0.055
+}
+
+audit same_host: local_void_kbc against std.cosmology.same_host
+
+audit same_host_at_claim: local_void_kbc against std.cosmology.same_host {
+  fix radius = 228.2 Mpc
+  fix strength = 0.0000376
+  fix external = 0.055
+}
+
+audit duality: local_void_kbc against std.cosmology.duality
+
+audit duality_at_claim: local_void_kbc against std.cosmology.duality {
+  fix radius = 228.2 Mpc
+  fix strength = 0.0000376
+  fix external = 0.055
+}

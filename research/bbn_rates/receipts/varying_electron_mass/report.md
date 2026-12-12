@@ -1,10 +1,10 @@
 # Plumb Receipt: `research/bbn_rates/varying_electron_mass.plumb`
 
-- Attempt: `attempt-68782c587227543c94840bfa9f26e3671cdfabd230301808419eb5a5f833194d`
+- Attempt: `attempt-b6f7053dd5e1c6f2b3fabe8647354c36bdb6ccfd4c3af972923d5479cad4686e`
 - Target: `research/bbn_rates/varying_electron_mass.plumb`
-- IR SHA-256: `cb698269002b0113729c478dd07c41783dde9c13721464572d819551d1d71557`
-- Inputs SHA-256: `b48c5a682cc46fc8b9253fd01594462e00c4bd3f01b86dca164be765627bdc82`
-- Body SHA-256: `7a7f18dd5f9517d7b1ad2039cc0e0a52872a4d77fba9073930c7a82cadd73254`
+- IR SHA-256: `12af82084ede3ab5ef9a8e28f53c3e8a5402468481ba217c59fdabb3a4856a2d`
+- Inputs SHA-256: `3151cb5443e386c08ac9f85cf0160d949966664055ec722f85ee53302f425376`
+- Body SHA-256: `3429e1f57931a73ea095a516f9f0b9c0893407c3893cde76ccd6fbd04f6ee98e`
 
 ## Open Goals
 
@@ -39,8 +39,8 @@ Open premises: `regime.conserved_baryon_photon_ratio`, `regime.mossa_2020_rates`
 
 ## Findings
 
-  - parthenope_post_bbn_mass         COMPARED(chi2=150113978914201/144000000000000 dimensionless (~1.042458))  [assumptions=6, ontology=1]
-  - primat_post_bbn_mass             CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [cooke_minus_post_bbn_mass]; joint chi2 >= 76459495388914560691285690000/6508775832706258113100360681  [assumptions=7, ontology=1]
+  - parthenope_post_bbn_mass         COMPARED(chi2=150113978914201/144000000000000 dimensionless (~1.042458))  by consistency_graph  [assumptions=6, ontology=1]
+  - primat_post_bbn_mass             CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [cooke_minus_post_bbn_mass]; joint chi2 >= 76459495388914560691285690000/6508775832706258113100360681  by consistency_graph  [assumptions=7, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 

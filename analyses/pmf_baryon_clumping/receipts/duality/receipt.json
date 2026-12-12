@@ -1,25 +1,73 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-42557fcb55e31d919840fdb90f22419ade21411dff26ebe9ae4b20c98f733935",
-    "timestamp_utc": "unix:1797026540",
+    "attempt_id": "attempt-28684d2e234b1aba2b94bba5fc86300ab9e1b6af9d7cb684b9096d8926187b6b",
+    "timestamp_utc": "unix:1797048434",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/pmf_baryon_clumping/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "368e4214710df2ce0d954d4fdb6116d2c80f2df71f4526217b0029a230e8c045",
-    "ir_sha256": "edf49022deb1c3040f9c688872d9d4ea44dd73cc0efbd73e614edc8f7c44f944",
-    "body_sha256": "50cb93ebfeed1d60e3a0b3d08cbbd512539454000e8b34c629fc1c1c58ebcaef",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "pmf_baryon_clumping",
+      "scope": "std.cosmology.duality"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "794c0b13ef7e2cc6b6f19d6b4b9181440cfd011b0a7478dae603d165ba09c908",
+    "ir_sha256": "6e4fb90eb03febab774a0e573203a4b5d1876a17ffbc2b2bff9a7c37956cf277",
+    "body_sha256": "c0f80e334b967ffbf7cd05d5c1fd658624ad977e31a5d7a20d86af219fb91ecd",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
-      "status": "incomplete",
-      "secondary_statuses": [
-        "unaffected"
+      "experiment": {
+        "name": "duality",
+        "theory": "pmf_baryon_clumping",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "bc",
+          "delay",
+          "little_h",
+          "pmf"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "pmf_baryon_clumping",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [
+          "little_h",
+          "b",
+          "bc",
+          "M_B",
+          "delay",
+          "pmf"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "pmf"
       ],
-      "next_action": "escalate_tier",
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 1,
         "numeric_literals": 31,
@@ -27,11 +75,26 @@
         "dropped_assumptions": 1,
         "price": 33
       },
-      "exceeded_limits": [
-        "limit price <= 12"
-      ],
+      "study_admission": {
+        "status": "rejected",
+        "limits": [
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 33
+          },
+          {
+            "scope": "std.cosmology.duality",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 1
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
-        "ontology.cold_dark_matter"
+        "ontology.cold_dark_matter",
+        "regime.template_near_fiducial"
       ]
     },
     "axiom_summary": {
@@ -84,7 +147,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "edf49022deb1c3040f9c688872d9d4ea44dd73cc0efbd73e614edc8f7c44f944",
+    "ir_sha256": "6e4fb90eb03febab774a0e573203a4b5d1876a17ffbc2b2bff9a7c37956cf277",
     "scope_id": "std.cosmology.duality",
     "coverage": {
       "total_obligations": 1,
@@ -115,6 +178,11 @@
                 "benchmark.sn2001ah_event",
                 "benchmark.sn2006ob_event"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }

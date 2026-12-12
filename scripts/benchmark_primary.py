@@ -15,10 +15,8 @@ from triage import ROOT, read_json
 
 def measure(binary, row, out):
     folder = (ROOT / row["receipt"]).parents[2].relative_to(ROOT)
-    args = [binary, "audit", str(folder / "candidate.plumb"), "--scope", row["scope"],
-            "--theory", row["theory"], "--out", str(out)]
-    if row["case"] == "primary_witness":
-        args.extend(["--witness", str(folder / "witness.json")])
+    args = [binary, "audit", str(folder / "candidate.plumb"), "--case", row["case"],
+            "--locked", "--out", str(out)]
     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     start = time.monotonic()
     subprocess.run(args, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)

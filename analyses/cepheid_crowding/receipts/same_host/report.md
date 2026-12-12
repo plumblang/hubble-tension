@@ -1,17 +1,33 @@
 # Plumb Receipt: `analyses/cepheid_crowding/candidate.plumb`
 
-- Attempt: `attempt-27a24d3231b64493326ab61a356f8223818653a2e82177dc37fd50a35be098ca`
+- Attempt: `attempt-6235de70afaffe378c753d78b5d626488186e60694a9f983ac6adbcc11817ee7`
 - Target: `analyses/cepheid_crowding/candidate.plumb`
-- IR SHA-256: `bfeb1593602e1088afd159920cfd4a8f514e8a5e60cd9e524cb5a59f5200584a`
-- Inputs SHA-256: `46e7390124e6a863294c3aab95eb7b7b44c8143c1b2a8b6c5ac5392c870b74db`
-- Body SHA-256: `1467c8fa880d5d72cde50b5130a8fddc23effe471746a42fc4d442248815adc3`
+- IR SHA-256: `4e3a485f9ce8b75f2f6325746a881fdb76495c8510f83b83ac34c2af513ead84`
+- Inputs SHA-256: `2b71fa17f555b2bbbb48b4a9fca17ac2eca0aa6806998b7c40c0df7601169652`
+- Body SHA-256: `0c02d6102dd89e5baccf29d907cf91d7a6575ea0df084b2c9287a25e4c978aa4`
+
+## Experiment `same_host`
+
+Theory `cepheid_crowding`.
+Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `fraction`, `little_h`, `sigma8`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=2, numeric_literals=3, dropped_assumptions=2, candidate_assumptions=5, price=7
-- Unsatisfied Conditioning: calibration.n4258_only
+- Next Action: `check_conditioning`
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `cepheid_crowding  declared_domain`
+- unprobed `little_h, b, bc, M_B, delay, sigma8, fraction`
+- unused `fraction, sigma8`
+- missing premises `calibration.n4258_only, regime.paired_stellar_reduction`
+- premises `open=1`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=2, numeric_literals=3, dropped_assumptions=2, candidate_assumptions=5, price=7
+- Study admission `within_limits`
+  - std.cosmology.same_host  price <= 12  actual=7  met
+  - std.cosmology.same_host  free_parameters <= 4  actual=2  met
 
 ## Open Goals
 
@@ -43,4 +59,4 @@ Open premises: `regime.paired_stellar_reduction`
 
 ## Findings
 
-  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  [assumptions=6, ontology=0]
+  - std.cosmology.same_host::paired_hosts BLOCKED(IncompatibleConditioning): `cchp_r24_ceph_minus_trgb` is conditioned on `matched_host_reduction` requiring `calibration.n4258_only`, which the model does not grant  by consistency_graph  [assumptions=6, ontology=0]

@@ -1,22 +1,89 @@
 {
   "schema_version": "plumb.receipt/v1",
   "envelope": {
-    "attempt_id": "attempt-66f5fabbc04a5bd40e6bbeebf27ad4d083bda5d43d69230bd162dc0569f47f28",
-    "timestamp_utc": "unix:1797026526",
+    "attempt_id": "attempt-c2ba99ebf40feaefc753478b6e1ef5bed552ff066b9a7d50c5ce8190c8e7b2ae",
+    "timestamp_utc": "unix:1797048418",
     "plumb_version": "0.3.0",
+    "build_id": "0.3.0:1b15097faadcd396d80c90c7a9119eb206d1ff267085c22dc0ebdc0995e5745a",
+    "compiler_sha256": "034093953cd988a875d620d009e41124aa6b0a3b0a7bf701f1fb56549b806d96",
     "target": "analyses/cepheid_crowding/candidate.plumb",
-    "std_lock_sha256": "2920a53be2552084eda0c6b71edce10a018d5af69db54a77972ea07bfd15fbc9",
-    "inputs_sha256": "eccaeb0ea57d31ef0bc94ecc7356bb3c64dd16e68f1bc52498a0cd740b08e14a",
-    "ir_sha256": "78bb896534defddce94d743378fca23779fb2553f23895bf1bbc7cee577cb2bf",
-    "body_sha256": "a66db237269e5567fffde9f495d128e0ad54c12efdfdca773aa11084e7e1430e",
+    "workspace_lock_sha256": "3c58a9dde4ba8077d37af047d7540dc34018ff61f18fa3c9e803fb0fb83b5e1c",
+    "audit": {
+      "theory": "cepheid_crowding",
+      "scope": "std.cosmology.expansion.h0dn"
+    },
+    "std_lock_sha256": "b763e6036b5e7898073b03fef632a483ee5a3982693a324d96415206fc2ca1b3",
+    "inputs_sha256": "0f51d0ddd3e9ce2845b6e323cec3eec3e158b33b0a8e106423d47a00a1f210eb",
+    "ir_sha256": "2c5e66f66ce4f7ef976c807503bb5d60e38d54995c3a8ae12657b436027c6746",
+    "body_sha256": "6bb90d5118ad13cef686f29ae0d4613a175166495f5ab5ce55a8cdbf9e65f355",
     "execution": {
       "state": "completed"
     }
   },
   "body": {
     "audit_summary": {
+      "experiment": {
+        "name": "h0dn",
+        "theory": "cepheid_crowding",
+        "free_parameters": [
+          "M_B",
+          "b",
+          "bc",
+          "delay",
+          "fraction",
+          "little_h",
+          "sigma8"
+        ]
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "cepheid_crowding",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {
+          "b": {
+            "lo": "0.0214",
+            "hi": "0.0234"
+          },
+          "bc": {
+            "lo": "0.13",
+            "hi": "0.15"
+          },
+          "little_h": {
+            "lo": "0.6",
+            "hi": "0.8"
+          }
+        },
+        "whole_box": {},
+        "unprobed": [
+          "M_B",
+          "delay",
+          "sigma8",
+          "fraction"
+        ],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [
+        "fraction",
+        "sigma8"
+      ],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
       "status": "incomplete",
-      "next_action": "escalate_tier",
+      "secondary_statuses": [
+        "unaffected"
+      ],
+      "next_action": "check_conditioning",
       "complexity": {
         "free_parameters": 2,
         "numeric_literals": 3,
@@ -24,8 +91,27 @@
         "dropped_assumptions": 6,
         "price": 11
       },
+      "study_admission": {
+        "status": "within_limits",
+        "limits": [
+          {
+            "scope": "std.cosmology.expansion.h0dn",
+            "metric": "price",
+            "maximum": 12,
+            "actual": 11
+          },
+          {
+            "scope": "std.cosmology.expansion.h0dn",
+            "metric": "free_parameters",
+            "maximum": 4,
+            "actual": 2
+          }
+        ]
+      },
       "unsatisfied_conditioning": [
-        "stat.h0dn_gls"
+        "regime.h0dn_flow_cosmography",
+        "stat.h0dn_gls",
+        "stat.h0dn_range_projection"
       ]
     },
     "axiom_summary": {
@@ -129,7 +215,7 @@
       }
     ],
     "schema_version": "plumb.audit_body/v1",
-    "ir_sha256": "78bb896534defddce94d743378fca23779fb2553f23895bf1bbc7cee577cb2bf",
+    "ir_sha256": "2c5e66f66ce4f7ef976c807503bb5d60e38d54995c3a8ae12657b436027c6746",
     "scope_id": "std.cosmology.expansion.h0dn",
     "coverage": {
       "total_obligations": 4,
@@ -156,11 +242,25 @@
                 "benchmark.desi_dr2_lrg3_elg1",
                 "benchmark.sdss_desi_lya_forest_volume"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "aba6c7d493cf97134a763b1e617195f27f08dfb066d5e7d2048faa1fa25d7eab",
+          "data_sha256": "a86e35c054e4ef5444278bf01d0008a9e5df3c9cade46f7e6b43dc6de9db7819",
+          "uncertainty_sha256": "868bf3e892caeba7b30a141c9a3159895b3181c866214b59a5810f7b72d32191",
+          "conditions_sha256": "0753cc7e319e47e02d03714958c32906fbb4043fa9346a022cba752fe59cf86d"
+        },
         "execution": {
           "state": "completed"
         },
@@ -175,8 +275,8 @@
               "metric": "chi2.hi",
               "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
               "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
-              "prediction_sha256": "bridge:flat_lcdm_background.bao_ratios",
-              "covariance_sha256": "591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
+              "prediction_sha256": "678d2ab26b60c8f632508bd8afdbcb6d0eb964d25d1e4e839fe6b9461f5ae51e",
+              "covariance_sha256": "d8195dbbfbd98e6810395c7db82a905c1476dc49b27cd57fb773e8916cffe62f",
               "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
               "value": "64693528673579362409683986556064236777/2658455991569831745807614120560689152",
               "unit": "dimensionless"
@@ -271,26 +371,40 @@
         "checker_id": "consistency_graph",
         "bridge_id": "flat_lcdm_background.bao_ratios",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.bc.hi": "3/20",
-          "at.bc.lo": "13/100",
+          "at.bc": {
+            "lo": "13/100",
+            "hi": "3/20"
+          },
           "at.bc.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
           "chi2.hi": "64693528673579362409683986556064236777/2658455991569831745807614120560689152",
-          "chi2_min.hi": "64693528673579362409683986556064236777/2658455991569831745807614120560689152",
-          "chi2_min.lo": "0",
-          "param.b.hi": "117/5000",
-          "param.b.lo": "107/5000",
+          "chi2_min": {
+            "lo": "0",
+            "hi": "64693528673579362409683986556064236777/2658455991569831745807614120560689152"
+          },
+          "param.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "param.b.unit": "Dimensionless",
-          "param.bc.hi": "3/20",
-          "param.bc.lo": "13/100",
+          "param.bc": {
+            "lo": "13/100",
+            "hi": "3/20"
+          },
           "param.bc.unit": "Dimensionless",
-          "param.little_h.hi": "4/5",
-          "param.little_h.lo": "3/5",
+          "param.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "param.little_h.unit": "Dimensionless",
           "witness.b": "14/625",
           "witness.b.unit": "Dimensionless",
@@ -314,11 +428,25 @@
                 "benchmark.planck_pr4_camspec_ttteee",
                 "benchmark.planck_pr4_lensing"
               ],
+              "tables": {
+                "sha256:2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "fd9e0278a05cb46e4157b5db6144ee742d49c9a430e85244aaf350343e8604c1",
+          "data_sha256": "a9b0b2b32459f1b403497d372e08033fbe59ad1cb3e3b522e6e9300fa72a2bea",
+          "uncertainty_sha256": "1d76f0e05993b8f9a397dfc9672833050271e5b0360f843fb9f048a8c78a5456",
+          "conditions_sha256": "04e6c814847377ee60f933365b49ebff217268a14f38508e24747561222cf922"
+        },
         "execution": {
           "state": "completed"
         },
@@ -333,8 +461,8 @@
               "metric": "chi2",
               "conditioning": "early_lcdm(regime.early_cmb_compression,ontology.standard_bbn_recombination)",
               "observation_sha256": "2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1",
-              "prediction_sha256": "bridge:flat_lcdm_background.acoustic",
-              "covariance_sha256": "7ecd2222545ed32fa8244c1f9d6b957130bc971b25ea550058b27f534a1ed860",
+              "prediction_sha256": "1e5aed17e0966a67b091979bd9eb1573f08503064dc18678a39fe4ff2f73194d",
+              "covariance_sha256": "50c84ad3b06a33bd298149b326d204535a293966ae9b85f167c1cdb8785d4c6b",
               "axis_sha256": "b06d926109f99500f6883daef43c98519a9fbc4df3773e4d689268fd0cf2ffd9",
               "value": "31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000",
               "unit": "dimensionless"
@@ -423,26 +551,40 @@
         "checker_id": "consistency_graph",
         "bridge_id": "flat_lcdm_background.acoustic",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.bc.hi": "3/20",
-          "at.bc.lo": "13/100",
+          "at.bc": {
+            "lo": "13/100",
+            "hi": "3/20"
+          },
           "at.bc.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
           "chi2": "31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000",
-          "chi2_min.hi": "31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000",
-          "chi2_min.lo": "0",
-          "param.b.hi": "229/10000",
-          "param.b.lo": "433/20000",
+          "chi2_min": {
+            "lo": "0",
+            "hi": "31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000"
+          },
+          "param.b": {
+            "lo": "433/20000",
+            "hi": "229/10000"
+          },
           "param.b.unit": "Dimensionless",
-          "param.bc.hi": "3/20",
-          "param.bc.lo": "27/200",
+          "param.bc": {
+            "lo": "27/200",
+            "hi": "3/20"
+          },
           "param.bc.unit": "Dimensionless",
-          "param.little_h.hi": "7/10",
-          "param.little_h.lo": "13/20",
+          "param.little_h": {
+            "lo": "13/20",
+            "hi": "7/10"
+          },
           "param.little_h.unit": "Dimensionless",
           "witness.b": "256536880023836153499/11529215046068469760000",
           "witness.b.unit": "Dimensionless",
@@ -466,6 +608,11 @@
                 "benchmark.planck_pr4_camspec_ttteee",
                 "benchmark.planck_pr4_lensing"
               ],
+              "tables": {
+                "sha256:2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
@@ -482,11 +629,26 @@
                 "benchmark.desi_dr2_lrg3_elg1",
                 "benchmark.sdss_desi_lya_forest_volume"
               ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }
           }
         ],
+        "comparison_inputs": {
+          "units": [
+            "1",
+            "1"
+          ],
+          "rows_sha256": "57c67ebb475bec8db67fdfe676b58ec4a5bd9aa37e659a5a932f217f08300194",
+          "data_sha256": "7edb32de0c0ad4d2ce21057d99f1ec7155330ea35d0cb5ee7c7d1a3f1eb249ba",
+          "uncertainty_sha256": "f03c2d2a74ef3c36c842ddc585da48dd3750422e09e5bf2eda90d52d3383bb0e",
+          "conditions_sha256": "bf34e32ceda97468f661ac4652a63134ec798d950dc87f2c6e4adb28cf680d67"
+        },
         "execution": {
           "state": "completed"
         },
@@ -501,8 +663,8 @@
               "metric": "chi2.hi",
               "conditioning": "early_lcdm(regime.early_cmb_compression,ontology.standard_bbn_recombination);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
               "observation_sha256": "2d19aece86de10817c123516785648b6d49a3f54eb6d2757c646abb1f13a18e1;fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
-              "prediction_sha256": "bridge:flat_lcdm_background.acoustic,flat_lcdm_background.bao_ratios",
-              "covariance_sha256": "7ecd2222545ed32fa8244c1f9d6b957130bc971b25ea550058b27f534a1ed860;591a363ec6938992b8000cca4a320e441ee330232ea2c454c96cfa6e6bf5674e",
+              "prediction_sha256": "0c0fe7091d6be8ae9fff6cfebdec05d526ee8f6346f72ec3e41d68c8f83b3975",
+              "covariance_sha256": "f275d080cdf1855c096ffe8cc39e928bef59c0e4ccf3bf9b2c919e53ebd6d10c",
               "axis_sha256": "b06d926109f99500f6883daef43c98519a9fbc4df3773e4d689268fd0cf2ffd9;8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
               "value": "5042782719043955443215984187167782847/332306998946228968225951765070086144",
               "unit": "dimensionless"
@@ -652,32 +814,48 @@
         "checker_id": "consistency_graph",
         "bridge_id": "flat_lcdm_background.acoustic,flat_lcdm_background.bao_ratios",
         "measures": {
-          "at.b.hi": "117/5000",
-          "at.b.lo": "107/5000",
+          "at.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "at.b.unit": "Dimensionless",
-          "at.bc.hi": "3/20",
-          "at.bc.lo": "13/100",
+          "at.bc": {
+            "lo": "13/100",
+            "hi": "3/20"
+          },
           "at.bc.unit": "Dimensionless",
-          "at.little_h.hi": "4/5",
-          "at.little_h.lo": "3/5",
+          "at.little_h": {
+            "lo": "3/5",
+            "hi": "4/5"
+          },
           "at.little_h.unit": "Dimensionless",
           "chi2.hi": "5042782719043955443215984187167782847/332306998946228968225951765070086144",
-          "chi2_min.hi": "5042782719043955443215984187167782847/332306998946228968225951765070086144",
-          "chi2_min.lo": "0",
+          "chi2_min": {
+            "lo": "0",
+            "hi": "5042782719043955443215984187167782847/332306998946228968225951765070086144"
+          },
           "desi_dr2_bao.chi2.hi": "118920986619459235396585408287408621801/10633823966279326983230456482242756608",
           "joint.blocks": "std.cosmology.expansion.h0dn::early_cmb,std.cosmology.expansion.h0dn::bao_desi_dr2",
-          "param.b.hi": "117/5000",
-          "param.b.lo": "107/5000",
+          "param.b": {
+            "lo": "107/5000",
+            "hi": "117/5000"
+          },
           "param.b.unit": "Dimensionless",
-          "param.bc.hi": "3/20",
-          "param.bc.lo": "13/100",
+          "param.bc": {
+            "lo": "13/100",
+            "hi": "3/20"
+          },
           "param.bc.unit": "Dimensionless",
-          "param.little_h.hi": "7/10",
-          "param.little_h.lo": "3/5",
+          "param.little_h": {
+            "lo": "3/5",
+            "hi": "7/10"
+          },
           "param.little_h.unit": "Dimensionless",
           "planck_pr4_camspec_compressed.chi2.hi": "9987970342225125473431114177290878657747121450010642424852518777260497011831/2502124182446594835972630898282263043435036621114703872000000000000000000000",
-          "q_dmap.hi": "2293192082581279211452049/151115727451828646838272",
-          "q_dmap.lo": "-29477378400076610282232305/1208925819614629174706176",
+          "q_dmap": {
+            "lo": "-29477378400076610282232305/1208925819614629174706176",
+            "hi": "2293192082581279211452049/151115727451828646838272"
+          },
           "witness.b": "1008772073608804479/45035996273704960000",
           "witness.b.unit": "Dimensionless",
           "witness.bc": "125806291104907749/900719925474099200",
@@ -713,6 +891,11 @@
                 "benchmark.pantheon_plus_magnitude_covariance",
                 "benchmark.sn2001ah_event"
               ],
+              "tables": {
+                "sha256:3e0922f41e574fd2a4bccb7286d47d29702edd422e7a0de46dafaf70f459ce23": [
+                  "value"
+                ]
+              },
               "releases": {},
               "objects": {}
             }

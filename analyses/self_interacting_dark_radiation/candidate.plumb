@@ -75,4 +75,92 @@ theory self_interacting_dark_radiation_dovekie extends self_interacting_dark_rad
     sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
   }
 }
+
 -- Released P-ACT-LB SIDR .minimum, uncalibrated by local supernovae.
+-- Registered experiments.
+audit primary_box: self_interacting_dark_radiation against std.cosmology.expansion
+
+audit primary_witness: self_interacting_dark_radiation against std.cosmology.expansion {
+  published fit act_sidr
+  fix little_h = 0.684357927
+  fix b = 0.02259426168
+  fix cdm = 0.1181630366
+  fix fluid_neff = 0.02281103436
+  witness from "witness.json" sha256
+      "2f0d69c2926a48ffc71ed36622322720005b99778e7cf4e17a9cf4ac96ed3758"
+  free M_B
+  free delay
+}
+
+audit growth: self_interacting_dark_radiation against std.cosmology.growth
+
+audit growth_at_claim: self_interacting_dark_radiation against std.cosmology.growth {
+  published fit act_sidr
+  fix little_h = 0.684357927
+  fix b = 0.02259426168
+  fix cdm = 0.1181630366
+  fix fluid_neff = 0.02281103436
+  free M_B
+  free delay
+}
+
+audit dovekie: self_interacting_dark_radiation_dovekie against std.cosmology.expansion.dovekie
+
+audit dovekie_at_claim: self_interacting_dark_radiation_dovekie against std.cosmology.expansion.dovekie {
+  published fit act_sidr
+  fix little_h = 0.684357927
+  fix b = 0.02259426168
+  fix cdm = 0.1181630366
+  fix fluid_neff = 0.02281103436
+  free M_B
+  free delay
+  free des_offset
+}
+
+audit h0dn: self_interacting_dark_radiation against std.cosmology.expansion.h0dn
+
+audit h0dn_at_claim: self_interacting_dark_radiation against std.cosmology.expansion.h0dn {
+  published fit act_sidr
+  fix little_h = 0.684357927
+  fix b = 0.02259426168
+  fix cdm = 0.1181630366
+  fix fluid_neff = 0.02281103436
+  free M_B
+  free delay
+}
+
+audit same_host: self_interacting_dark_radiation against std.cosmology.same_host
+
+audit same_host_at_claim: self_interacting_dark_radiation against std.cosmology.same_host {
+  published fit act_sidr
+  fix little_h = 0.684357927
+  fix b = 0.02259426168
+  fix cdm = 0.1181630366
+  fix fluid_neff = 0.02281103436
+  free M_B
+  free delay
+}
+
+audit duality: self_interacting_dark_radiation against std.cosmology.duality
+
+audit duality_at_claim: self_interacting_dark_radiation against std.cosmology.duality {
+  published fit act_sidr
+  fix little_h = 0.684357927
+  fix b = 0.02259426168
+  fix cdm = 0.1181630366
+  fix fluid_neff = 0.02281103436
+  free M_B
+  free delay
+}
+
+audit bbn: self_interacting_dark_radiation against std.cosmology.bbn
+
+audit bbn_at_claim: self_interacting_dark_radiation against std.cosmology.bbn {
+  published fit act_sidr
+  fix little_h = 0.684357927
+  fix b = 0.02259426168
+  fix cdm = 0.1181630366
+  fix fluid_neff = 0.02281103436
+  free M_B
+  free delay
+}

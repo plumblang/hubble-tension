@@ -1,19 +1,44 @@
 # Plumb Receipt: `analyses/sn_host_mass_step/candidate.plumb`
 
-- Attempt: `attempt-3d56f286e30aa91491d658886a11fc50e51c2015b0a7a52be30816c2ceaffeac`
+- Attempt: `attempt-b17e3c0738f56b49fc7a4daee86f793a869198cc192311d9e7087e273e9c03da`
 - Target: `analyses/sn_host_mass_step/candidate.plumb`
-- IR SHA-256: `45fb87ce1103c9142df2d82f9950983d0388be83f75473eafc884330aa693129`
-- Inputs SHA-256: `93d6ec1663c83c5154feea6c0960d41794110f3a7bba65fc9943d33442711dc7`
-- Body SHA-256: `24c1b9bd23d03226ff73e8d7297869353c6efb94753e7cdac479615353c8b435`
+- IR SHA-256: `c751510d865453069da839bb034948455a0950c16a580d1db0f8404fffe80837`
+- Inputs SHA-256: `e04c86300e2d449722c3eefb905c950e0935b8fb4487e95c29699657f6a2bfbc`
+- Body SHA-256: `3716db34c516347f8774d9a8b80f0b7d0cef2b13254f14c6f3b439343112e4df`
+
+## Experiment `primary_witness`
+
+Theory `sn_host_mass_step`.
+Published fit `sn_host_mass_step`.
+Unfixed coordinates `M_B`, `b`, `bc`, `delay`.
+Witness SHA-256 `a5284fff2b06d0e899481656957df75d1f031dd4fcebf7341c48be1b976caf3e`.
 
 ## Audit Summary
 
 - Status: `contradicted`
-- Next Action: `retire`
-- Complexity: free_parameters=0, numeric_literals=2, dropped_assumptions=2, candidate_assumptions=9, price=4
+- Next Action: `review_slice`
 - Also: `incomplete`
-- Unsatisfied Conditioning: calibration.pantheon_disjoint
-- Fixed Parameters: `little_h = 0.73264`
+- empirical `conflict`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `sn_host_mass_step  fixed_slice`
+- fixed `little_h = 0.73264`
+- profiled `M_B in [-19.6 mag, -19.1 mag]`
+- profiled `b in [0.0214, 0.0234]`
+- profiled `bc in [0.13, 0.15]`
+- profiled `delay in [0.2 Gyr, 0.4 Gyr]`
+- proposed `M_B = -19.250644038628 mag`
+- proposed `b = 0.022389`
+- proposed `bc = 0.13983`
+- proposed `delay = 0.25 Gyr`
+- missing premises `calibration.pantheon_disjoint`
+- conflicts `std.cosmology.expansion::bao, std.cosmology.expansion::early, std.cosmology.expansion::global_joint`
+- premises `open=11`
+- Results are conditional on the recorded premises and apply to this fixed slice only.
+- Complexity free_parameters=0, numeric_literals=2, dropped_assumptions=2, candidate_assumptions=9, price=4
+- Study admission `within_limits`
+  - std.cosmology.expansion  price <= 12  actual=4  met
+  - std.cosmology.expansion  free_parameters <= 4  actual=0  met
 
 ## Open Goals
 
@@ -57,8 +82,8 @@ Open premises: `numeric.gl8_quadrature`, `regime.bbn_equivalent_radiation`, `reg
 
 ## Findings
 
-  - std.cosmology.expansion::age     COMPARED(chi2.hi=168499298227468348307235936604332413529/42535295865117307932921825928971026432 dimensionless (~3.961399))  [assumptions=10, ontology=0]
-  - std.cosmology.expansion::bao     CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 67318082083559399206682696255985211995/2658455991569831745807614120560689152  [assumptions=16, ontology=1]
+  - std.cosmology.expansion::age     COMPARED(chi2.hi=168499298227468348307235936604332413529/42535295865117307932921825928971026432 dimensionless (~3.961399))  by consistency_graph  [assumptions=10, ontology=0]
+  - std.cosmology.expansion::bao     CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [desi_dr2_bao]; joint chi2 >= 67318082083559399206682696255985211995/2658455991569831745807614120560689152  by consistency_graph  [assumptions=16, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -90,9 +115,9 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - std.cosmology.expansion::bao::box.little_h
 
-  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=20698525633600565133400998632528842979734015/2787593149816327892691964784081045188247552 dimensionless (~7.425232))  [assumptions=10, ontology=0]
-  - std.cosmology.expansion::deuterium COMPARED(chi2.hi=384524593647604221505693963306815358681/340282366920938463463374607431768211456 dimensionless (~1.130016))  [assumptions=11, ontology=1]
-  - std.cosmology.expansion::early   CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [planck_pr4_camspec_compressed]; joint chi2 >= 67683656021466029000528103792118395283097346307724921772465938104554356156469968289/655916841683280156681209354199305563258234240005492931821568000000000000000000000  [assumptions=15, ontology=1]
+  - std.cosmology.expansion::clocks  COMPARED(chi2.hi=20698525633600565133400998632528842979734015/2787593149816327892691964784081045188247552 dimensionless (~7.425232))  by consistency_graph  [assumptions=10, ontology=0]
+  - std.cosmology.expansion::deuterium COMPARED(chi2.hi=384524593647604221505693963306815358681/340282366920938463463374607431768211456 dimensionless (~1.130016))  by consistency_graph  [assumptions=11, ontology=1]
+  - std.cosmology.expansion::early   CONFLICT(CertifiedEnclosure): no shared assignment satisfies the declared budgets for core [planck_pr4_camspec_compressed]; joint chi2 >= 67683656021466029000528103792118395283097346307724921772465938104554356156469968289/655916841683280156681209354199305563258234240005492931821568000000000000000000000  by consistency_graph  [assumptions=15, ontology=1]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -122,7 +147,7 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 - std.cosmology.expansion::early::box.little_h
 
-  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [planck_pr4_camspec_compressed]: the budget projections on b are disjoint  [assumptions=71, ontology=2]
+  - std.cosmology.expansion::global_joint CONFLICT(CertifiedEnclosure): core [planck_pr4_camspec_compressed]: the budget projections on b are disjoint  by consistency_graph  [assumptions=71, ontology=2]
 
 Minimal assumption sets intersecting every detected conflict core. Relaxing a set still requires a new consistency check.
 
@@ -154,6 +179,6 @@ Minimal assumption sets intersecting every detected conflict core. Relaxing a se
 
 Conflict core enumeration is incomplete.
 
-  - std.cosmology.expansion::helium  COMPARED(chi2.hi=324558208603815608030919166601677354793/1361129467683753853853498429727072845824 dimensionless (~0.238448))  [assumptions=10, ontology=0]
-  - std.cosmology.expansion::ladder  COMPARED(chi2=[3938041934208755/1152921504606846976, 7876083868417551/2305843009213693952] (~[0.003416, 0.003416]))  [assumptions=13, ontology=0]
-  - std.cosmology.expansion::sn_shape BLOCKED(IncompatibleConditioning): `pantheon_plus_disjoint_sn` is conditioned on `pp_disjoint_20bin` requiring `calibration.pantheon_disjoint`, which the model does not grant  [assumptions=11, ontology=0]
+  - std.cosmology.expansion::helium  COMPARED(chi2.hi=324558208603815608030919166601677354793/1361129467683753853853498429727072845824 dimensionless (~0.238448))  by consistency_graph  [assumptions=10, ontology=0]
+  - std.cosmology.expansion::ladder  COMPARED(chi2=[3938041934208755/1152921504606846976, 7876083868417551/2305843009213693952] (~[0.003416, 0.003416]))  by consistency_graph  [assumptions=13, ontology=0]
+  - std.cosmology.expansion::sn_shape BLOCKED(IncompatibleConditioning): `pantheon_plus_disjoint_sn` is conditioned on `pp_disjoint_20bin` requiring `calibration.pantheon_disjoint`, which the model does not grant  by consistency_graph  [assumptions=11, ontology=0]

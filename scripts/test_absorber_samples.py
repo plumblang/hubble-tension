@@ -40,8 +40,8 @@ class AbsorberSamplesTest(unittest.TestCase):
             self.assertEqual(findings[name + "_omissions"]["measures"]["enclosure.certified_boxes"], "7")
             for sample, score in (("seven_", seven), ("j1332_", single)):
                 measures = findings[sample + name]["measures"]
-                for key in ("chi2.lo", "chi2.hi"):
-                    self.assertAlmostEqual(float(Fraction(measures[key])), score, delta=5e-8)
+                for key in ("lo", "hi"):
+                    self.assertAlmostEqual(float(Fraction(measures["chi2"][key])), score, delta=5e-8)
         varied = Fraction(findings["varied_rates_cold"]["measures"]["chi2"])
         self.assertEqual(varied, ((Fraction("0.02296635") - Fraction("0.02233")) / Fraction("0.00036"))**2)
         for claim in ("cold_all_correlations", "poulin_small_correlation", "poulin_large_correlation"):

@@ -1,19 +1,37 @@
 # Plumb Receipt: `analyses/screened_fifth_force/candidate.plumb`
 
-- Attempt: `attempt-b52058f7dfe248314c1cc648d9ddf6aceffe1983c44b73c640792b89458a4f22`
+- Attempt: `attempt-7a24ac3b0a6f6060cca5da959cd0ccdfa1fad1ee334ebb283919000a582faa8a`
 - Target: `analyses/screened_fifth_force/candidate.plumb`
-- IR SHA-256: `f1d9395c83635530d936546b12d49ff083562769a521501806cd7f408bf30b83`
-- Inputs SHA-256: `c05fb3d427d40e424bd010f6ac245d275043bc0f542b39b5ac2e1109eeff47f5`
-- Body SHA-256: `f07a41fba2ed2c8c0d11d73c56979830711e06756752f72f26dc9b2f6a52979c`
+- IR SHA-256: `eb844197dfa10eaf79d60fe00ce396f3b16a1af8d471068b0f0ab0ed2bfef2c5`
+- Inputs SHA-256: `1cbbe0c25b1ff24763655004820368efb5ae4305be587b8bb936cdaa6ef377ac`
+- Body SHA-256: `be043549e6a6709a928f1e9b09d7bd625886654d311287bffd23a0d876b08a59`
+
+## Experiment `h0dn`
+
+Theory `screened_fifth_force`.
+Unfixed coordinates `M_B`, `b`, `bc`, `delay`, `little_h`, `x`.
 
 ## Audit Summary
 
 - Status: `incomplete`
-- Next Action: `escalate_tier`
-- Complexity: free_parameters=1, numeric_literals=6, dropped_assumptions=6, candidate_assumptions=7, price=13
+- Next Action: `check_conditioning`
 - Also: `unaffected`
-- Limits Exceeded: limit price <= 12
-- Unsatisfied Conditioning: stat.h0dn_gls
+- empirical `undetermined`
+- scope `incomplete`
+- surplus `not_assessed`
+- domain `screened_fifth_force  declared_domain`
+- profiled `b in [0.0214, 0.0234]`
+- profiled `bc in [0.13, 0.15]`
+- profiled `little_h in [0.6, 0.8]`
+- unprobed `M_B, delay, x`
+- unused `x`
+- missing premises `regime.h0dn_flow_cosmography, stat.h0dn_gls, stat.h0dn_range_projection`
+- premises `open=9`
+- Results are conditional on the recorded premises and apply to the declared domain.
+- Complexity free_parameters=1, numeric_literals=6, dropped_assumptions=6, candidate_assumptions=7, price=13
+- Study admission `rejected`
+  - std.cosmology.expansion.h0dn  price <= 12  actual=13  exceeded
+  - std.cosmology.expansion.h0dn  free_parameters <= 4  actual=1  met
 
 ## Open Goals
 
@@ -54,7 +72,7 @@ Open premises: `numeric.gl8_quadrature`, `regime.blackbody_photon_gas`, `regime.
 
 ## Findings
 
-  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  [assumptions=14, ontology=2]
-  - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  [assumptions=13, ontology=2]
-  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=5042782719043955443215984187167782847/332306998946228968225951765070086144 dimensionless (~15.175072))  [assumptions=23, ontology=3]
-  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  [assumptions=9, ontology=1]
+  - std.cosmology.expansion.h0dn::bao_desi_dr2 COMPARED(chi2.hi=64693528673579362409683986556064236777/2658455991569831745807614120560689152 dimensionless (~24.335001))  by consistency_graph  [assumptions=14, ontology=2]
+  - std.cosmology.expansion.h0dn::early_cmb COMPARED(chi2=31559520470409281040324506574983413177605220603458625922256706674852371991660039/655916841683280156681209354199305563258234240005492931821568000000000000000000000 dimensionless (~0.048115))  by consistency_graph  [assumptions=13, ontology=2]
+  - std.cosmology.expansion.h0dn::global_joint COMPARED(chi2.hi=5042782719043955443215984187167782847/332306998946228968225951765070086144 dimensionless (~15.175072))  by consistency_graph  [assumptions=23, ontology=3]
+  - std.cosmology.expansion.h0dn::h0dn_local BLOCKED(IncompatibleConditioning): `h0dn_v00_h0_mb` is conditioned on `h0dn_v00_h0_mb_proj` requiring `stat.h0dn_gls`, which the model does not grant  by consistency_graph  [assumptions=9, ontology=1]
