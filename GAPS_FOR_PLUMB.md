@@ -23,7 +23,14 @@ Both current CPL rectangles lack a uniform early response. Consistency budget pr
 
 ## Numerical integration and complexity
 
-The primary audit latency targets are at most 1 second at a supplied point and a median of at most 10 seconds over boxes. [Study targets](ROADMAP.md#6-per-candidate-latency-targets) The full 264-case campaign was measured with the Plumb `0.3.0` (`e11e07c9`) release build on an 11-core Apple M3 Pro with 4 parallel audits. The per-case medians were 0.112 s over the fixed-point and witness audits and 0.109 s over the box audits. Every box audit met 10 s; the slowest was `ide_h_rho_dm` `primary_box` at 1.99 s. Seven point audits exceeded 1 s, led by `sn_host_mass_step` `dovekie_at_claim` (2.45 s), `ide_h_rho_dm` `dovekie_at_claim` (1.93 s), and `sn_host_mass_step` `primary_witness` (1.93 s) and `h0dn_at_claim` (1.71 s). The CI gate keeps the per-case budgets recorded on its ubuntu runner at Plumb `d982f6ac`, with medians of 0.968 s and 0.704 s.
+The [T1 targets](ROADMAP.md#6-per-candidate-latency-targets) are at most 1 second for a warm witness and a median of at most 10 seconds for a box. On 12 December 2026 the optimized Plumb build `4c304336` ran all 264 audits on an 11-core Apple M3 Pro. The table gives per-case wall times, including output. The study has 130 fixed-point or witness audits and 134 box audits.
+
+| Execution | Median point | Points over 1 s | Median box | Slowest box |
+|---|---:|---:|---:|---:|
+| Fresh CLI, four workers | 0.293 s | 9 | 0.284 s | 2.477 s |
+| Warm `plumb serve`, three workers | 0.035 s | 1 | 0.035 s | 2.552 s |
+
+The slowest fresh point was `sn_host_mass_step/dovekie_at_claim` at 3.086 s. The warm exception was `ide_h_rho_dm/dovekie_at_claim` at 2.549 s. Each run reproduced the same results. The warm worker test reused prior results and shared the machine with other verification work. These are measurements of the two workflows under load. The campaign keeps its separate Ubuntu regression budgets.
 
 The CPL GL8 weights and nodes live in the standard cosmology library. The candidate's own constants and physical freedoms still enter its price. As a control, moving the same two quadrature coefficients from a library function into a candidate function increases its charged literal count from zero to two. The historical CPL price fell from 194 to 8 at the original encoding. The current DESI MAP clears the compressed CMB cut and conflicts on the R22–Pantheon+ shared magnitude. The wider prior includes early histories beyond the calibrated compression.
 
