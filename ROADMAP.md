@@ -36,7 +36,7 @@ Read the scientific fields of `body.audit_summary` separately. The empirical res
 | Tier | Hubble-flagship inputs | Role |
 | --- | --- | --- |
 | **T0** | Published scalars with explicit conditioning: $H_0$, $M_B$, $a_B$, BAO $h\cdot r_d$, Planck $r_d$, BBN $\omega_b$, H0DN Table 4. | Sanity checks, structural scaling kills, quick routing. |
-| **T1** | Correlated compressed likelihoods: DESI DR2 13-row BAO + covariance, early-$\Lambda$CDM $(\theta_*, \omega_b, \omega_{bc})$ 3×3 block, Cooke D/H and Aver helium with explicit central-rate BBN responses, SH0ES-excised Pantheon+ magnitudes, the R22 full-fit magnitude marginal and analytic drag ruler, correlated chronometers, globular-cluster age. | **Primary triage backbone** (`std.cosmology.expansion`). |
+| **T1** | Correlated compressed likelihoods: DESI DR2 13-row BAO + covariance, early-$\Lambda$CDM $(\theta_*, \omega_b, \omega_{bc})$ 3×3 block, Cooke D/H and Aver helium with explicit central-rate BBN responses, the Pantheon+ calibrator and SH0ES-excised shape bins with their signed cross-covariance, the analytic drag ruler, correlated chronometers, globular-cluster age. | **Primary triage backbone** (`std.cosmology.expansion`). |
 | **T2** | Byte-pinned primary data vectors: SH0ES R22 FITS $y, L, C$ ($3492\times 47$), Pantheon+ (1701 SNe), DES-Dovekie, H0DN covariances. | Native re-derivation (`M1`), baseline tier coherence, finalist deep-checks. |
 | **T3** | Optional versioned external backends (CLASS/CAMB Boltzmann codes; full Planck, ACT, SPT TT/TE/EE likelihoods) behind versioned pins and code-discrepancy bounds. | Optional depth for finalists only. Always tagged **backend-evaluated**, never kernel-certified. |
 
@@ -67,7 +67,7 @@ The primary scope is `std.cosmology.expansion`. Each listed budget is an executa
 
 | Block | Observations and budgets |
 |---|---|
-| ladder | R22 full-fit $M_B$ marginal, 9. Its variance is the magnitude diagonal of the published projection. |
+| ladder | Pantheon+ $M_B$ from 77 calibrator light curves, 9. The joint fit retains the signed cross-covariance with the 20 shape bins from the same release. The Dovekie companion uses the separate R22 magnitude marginal. |
 | sn_shape | 20-bin SH0ES-excised Pantheon+ magnitudes, 40. |
 | bao | DESI DR2 13-row distance ratios, 25. |
 | early | Early CMB Gaussian, Cooke D/H (Fields central rates in the baseline), Aver helium, 9 each. |
