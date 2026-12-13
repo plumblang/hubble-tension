@@ -12,9 +12,9 @@ from cepheids import release_rows
 from inputs import ANCHOR, HERE, evidence, require
 
 
-def inside(h, sky):
-    require(h["CTYPE1"] == "RA---TAN-SIP" and "CPDIS1" not in h, "unexpected WCS")
-    w = WCS(h, fix=False)
+def inside(h, sky, key=" "):
+    require(h["CTYPE1" + key.strip()] == "RA---TAN-SIP" and "CPDIS1" not in h, "unexpected WCS")
+    w = WCS(h, key=key, fix=False)
     scale = proj_plane_pixel_scales(w)*3600
     size = np.array([h["NAXIS1"], h["NAXIS2"]])
     # Do not extrapolate distortion polynomials far outside a chip.
@@ -38,6 +38,7 @@ def recheck(raw, ir, optical, jwst, out, headers):
         logs = {r["host"]: r for r in csv.DictReader(f)}
     positions = {key: np.array([(s.ra, s.dec) for s in group]) for key, group in stars.items()}
     ir_entries, ir_seconds = defaultdict(list), defaultdict(float)
+    alternatives = defaultdict(list)
     cal = defaultdict(set)
     ir_hit, jw_hit = defaultdict(list), defaultdict(list)
     for r in ir:
@@ -47,18 +48,25 @@ def recheck(raw, ir, optical, jwst, out, headers):
             cal["IR"].add((p["CAL_VER"], p["CRDS_CTX"]))
             ir_seconds[host, p["PROPOSID"]] += p["EXPTIME"]
             ir_entries[host].append((root, p["PROPOSID"], inside(h, positions[host])))
+            if host == ANCHOR:
+                require(h["WCSNAMEA"] == "IDC_w3m18525i", "unexpected alternate anchor WCS")
+                alternatives[p["PROPOSID"] == 16198].append(inside(h, positions[host], key="A"))
     for r in optical:
         for root in r["roots"].split("+"):
             p, _ = headers(raw, root + "_flc.fits")
             cal["optical"].add((p["CAL_VER"], p["CRDS_CTX"]))
     old, new = [np.max([a for _, pid, a in ir_entries[ANCHOR] if (pid == 16198) == flag], axis=0)
                 for flag in (False, True)]
+    alt_old, alt_new = [np.max(alternatives[flag], axis=0) for flag in (False, True)]
+    print(f"NGC 4258 outside 11570+15640: {sum(old < 0)} current, {sum(alt_old < 0)} alternate, "
+          f"{sum((old < 0) & (alt_old < 0))} both")
     only_new = []
     for i in np.flatnonzero(old < 0):
         require(new[i] >= 0, f"no coverage {stars[ANCHOR][i].name}")
         roots = [root for root, pid, a in ir_entries[ANCHOR] if pid == 16198 and a[i] >= 0]
         only_new.append(dict(equation0=stars[ANCHOR][i].index, id=stars[ANCHOR][i].name,
                              old_margin_arcsec=f"{old[i]:.3f}", new_margin_arcsec=f"{new[i]:.3f}",
+                             alt_old_arcsec=f"{alt_old[i]:.3f}", alt_new_arcsec=f"{alt_new[i]:.3f}",
                              roots="+".join(roots)))
     evidence("anchor_coverage.csv", only_new, out)
     records, expanded = [], []

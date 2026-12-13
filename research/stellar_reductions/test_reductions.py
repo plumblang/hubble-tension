@@ -9,11 +9,47 @@ from archive import exposure_time, hst_name, read_pins
 from cepheids import Star, candidates, periodogram
 from inputs import HERE, HOSTS, verify
 from ladder import covariance_modes, gls
+from pixels import aperture_weights, spectrum
+from registration import translate
 from recheck import contrast_covariance, host_rows, scores, screened
 from tips import common_extra_error, null_weights
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_registration_sign_and_partial_overlap(self):
+        rng = np.random.default_rng(42)
+        grid = rng.normal(size=(121, 121))
+        y, x = np.indices(grid.shape)
+        ref = (x > 12) & (x < 105) & (y > 12) & (y < 105)
+        xy = np.column_stack((x[ref], y[ref]))
+        target = 2*np.roll(grid, (-4, 9), axis=(0, 1)) + 7
+        shift, peak, other, n = translate(grid[ref], xy, target, (60, 60), limit=12, width=60)
+        self.assertEqual(shift, (9, -4))
+        self.assertAlmostEqual(peak, 1)
+        self.assertLess(other, peak)
+        self.assertEqual(n, len(xy))
+        with self.assertRaisesRegex(ValueError, "insufficient field"):
+            translate(grid[ref][:100], xy[:100], target, (60, 60), limit=12, width=60)
+
+    def test_aperture_and_period_limits(self):
+        good = np.array([True, True, False, True, True])
+        a = aperture_weights(np.array([.1, .2, .15, .27, .7]), good)
+        np.testing.assert_array_equal(a, [1, 1, 0, -1, -1])
+        self.assertEqual(a @ np.full(5, 23.), 0)
+        with self.assertRaisesRegex(ValueError, "missing source"):
+            aperture_weights(np.ones(5), good)
+        t = 75*np.linspace(0, 1, 18)**1.37
+        y = 10 + np.cos(2*np.pi*t/8.63)
+        periods = np.array([8.63, 23.])
+        best, _, test = spectrum(t, y, periods)
+        self.assertLess(abs(best-8.63), .002)
+        self.assertGreater(test[0], test[1])
+        for bad in (np.zeros(len(t)), t[:4]):
+            with self.assertRaisesRegex(ValueError, "distinct epochs"):
+                spectrum(bad, y[:len(bad)], periods)
+        with self.assertRaisesRegex(ValueError, "work limit"):
+            spectrum(t, y, periods, work=1)
+
     def test_pinned_inventory(self):
         names = read_pins()
         self.assertEqual(len(names), 1646)

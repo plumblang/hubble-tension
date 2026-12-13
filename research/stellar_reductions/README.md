@@ -546,3 +546,97 @@ This demonstrates sky overlap **before** any halo, colour, completeness
 or quality selection. A position on silicon does not establish a
 detection, a common source, an accepted RGB star, a shared noise draw
 or an error correlation. The images use different detectors and epochs.
+
+## Detector test of the two ambiguous pairs
+
+Run `python3 -B research/stellar_reductions/pixels.py "$raw" --fetch`
+independently of the full archive command. This adds 133 MB of FLTs
+and 110 MB of FLC ranges. [The manifest](pixel_ranges.csv) hashes
+the eight complete infrared images and each inclusive optical byte range.
+An open end runs to EOF. [The extraction](pixels.py) uses the [WFC3
+file layout](https://hst-docs.stsci.edu/wfc3dhb/chapter-2-wfc3-data-structure/2-2-wfc3-file-structure),
+including both distortion lookups and the SIP solution. The two pairs were
+selected by the preceding catalogue comparison. This is a targeted
+development check on the same imaging.
+
+### Optical signal before template fitting
+
+For each of 12 GO 16198 visits the two F350LP pointings place one pair
+each on UVIS1. Read 49 rows of SCI, ERR and DQ around each primary
+catalogue position, including IEBI05B7Q. All 24 exposures last 785 s.
+Match surrounding structure to the first image using the relative WCS
+and a local translation. Exclude the central 12 reference pixels in
+radius from that fit. Take the brightest pixel in a 13 × 13 window in
+the median registered stack. Its offset from the projected first
+catalogue row is (−3,+2) or (−2,+1) pixels. This locates a feature
+without choosing a period. It cannot resolve which ID labels the light.
+
+[Epoch fluxes](epoch_flux.csv) are sums within 2 pixels of that fixed
+registered position, subtracting the median of unflagged pixels 5–9
+pixels away. Detector coordinates start at zero. Time is EXPSTART in
+MJD. ERR gives only the root sum of squared source pixel errors. It
+excludes sky estimation, crowding, position and calibration uncertainty.
+The main extraction retains every date and reports [flagged source
+pixels](https://hst-docs.stsci.edu/wfc3ihb/appendix-e-reduction-and-calibration-of-wfc3-data/e-2-the-stsci-reduction-and-calibration-pipeline).
+A second calculation excludes dates with any nonzero source DQ.
+
+| Pair of R22 equations | Yuan and H15 periods (d) | F350LP peak (d) | Leave one date out (d) | Seven unflagged dates (d) |
+|---|---|---:|---|---:|
+| 2489, 2582 | 8.626 and 8.610 | 8.613 | 8.595–8.632 | 8.577 |
+| 2508, 2586 | 18.656 and 18.533 | 18.818 | 18.650–19.373 | 5.446 |
+
+[The period scan](apertures.csv) uses an unweighted sinusoid with a
+floating mean, uniformly spaced frequencies from 1/75 to 1/5 per day and
+at least 512 steps per inverse time span. Power is the fraction of variance
+removed. The table also gives results for radii of 1.5, 2.5 and 3 pixels.
+Leave-one-out ranges condition on the common registration and centroid.
+The short-period feature survives changes in aperture. The longer one
+is sensitive to masking and individual dates. In 68.05 days the two
+catalogue periods in each pair separate by only **0.0147 and 0.0242
+cycles**. These data do not distinguish them reliably. Neither the grid
+spacing nor the leave-one-out range is a period error bar.
+
+### Absolute registration matters
+
+In [the F160W test](shared_pixels.csv) project each pair of published
+positions into four FLTs, keeping pixels with DQ zero. A 0.20 arcsec
+source disk and the 0.24–0.80 arcsec sky annulus give linear weights
+$w=1_{\rm disk}-(n_{\rm disk}/n_{\rm sky})1_{\rm sky}$.
+The first pair is separated by 2.078 pixels and shares 0–2 good
+source pixels. The second is separated by 1.211 pixels and shares 2–5.
+Assuming independent pixels with the released ERR variances $D$, the
+last column is $w_1^TDw_2/\sqrt{(w_1^TDw_1)(w_2^TDw_2)}$. It can be
+negative through the sky subtraction. These are geometric aperture
+examples. In particular, the first pair has **negative net flux** at
+the nominal coordinates. It would be unsafe to identify these pixels
+with the actual catalogue measurement.
+
+To test this, [register the two filters](registration.py) using 801
+UVIS rows from the first epoch. Exclude the central 22 IR pixels in
+radius and correlate clipped, smoothed local structure out to 160 IR
+pixels, searching integer translations up to 150 pixels per axis.
+Recompute the means and variances on each overlap of at least 5,000
+pixels. [All four visit 97 images](registered_pixels.csv) give the
+same displacement **(+44,−55)** in IR pixels from the current WCS
+prediction, about 9 arcsec. The two half-fields separately agree within
+one pixel per axis. The normalized correlation is 0.305–0.320, with
+no peak above 0.073 outside 4 pixels of the maximum. All four visit
+98 images give (0,0). Using the shifted optical peak, visit 97 recovers
+positive flux in every frame, 0.136–0.271 electrons/s with the mean
+sky and 1.025–1.188 with the median sky. This large dependence on sky
+choice is measurable in the same detector data.
+
+As a footprint sensitivity check, reproject all 443 positions through
+the alternate `A` WCS, `IDC_w3m18525i`, in all 92 anchor FLTs. It leaves
+27 outside GO 11570 plus 15640, including the same 25 as the active
+solution. The [coverage table](anchor_coverage.csv) gives the best
+signed margin for both. The measured local displacement does not
+supply an absolute sky frame or a uniform shift for other pointings.
+
+No drizzled master, PSF fit, local artificial-star recovery, cosmic-ray
+model, pixel-area calibration, phase correction or absolute flux scale
+from the original team is reconstructed here. One light curve in the
+neighbourhood and similar published periods motivate auditing duplicate
+photometry. They do not prove a duplicate star or identify the pixels
+used in the original reduction. The example aperture correlations cannot
+be assigned to the SH0ES equations. All four equations remain in the fit.
