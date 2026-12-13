@@ -1,0 +1,65 @@
+-- All light curves, including repeated events. The release indices and host
+-- names in the row IDs bind the table and both axes of STAT+SYS.
+import std.astronomy.supernovae.pantheon_plus (pantheon_calibrators_77, calibration.pantheon_cepheid_distances, pantheon_plus_calibrator_mb)
+import std.astronomy.supernovae.shoes_2022 (calibration.sn_standardization, r22_anand_common_events)
+import std.astronomy.ladder.parallax (ngc4258_maser, lmc_deb)
+import std.astronomy.ladder.mw_parallax (riess21_mw_inputs)
+import std.astronomy.supernovae (sn.m_b_pantheon_plus)
+
+assumption stat.calibrators: statistical
+    "Use the full symmetrized marginal STAT+SYS block of the 77 Pantheon+ calibrator rows as fixed Gaussian covariance."
+assumption regime.assignment: regime
+    "$assignment"
+assumption regime.retained: regime
+    "Hold sample, distance fits, slopes, colours, standardized SN luminosities and covariance fixed. Subtract true minus published Cepheid modulus in every curve of the host."
+assumption regime.response: regime
+    "Use the approximate common Cepheid coefficient 11.25 in magnitudes. Hold the force fraction fixed in each comparison and fit."
+assumption ontology.threshold: ontology
+    "Use one field and threshold per example, MW, LMC and NGC 4258 screened. Take the specified endpoint placements in the scaled marginal boxes. No joint probability is assigned."
+
+roles curve {
+  adjusted: mag
+  absolute: mag
+}
+
+artifact curves: Axes from "data/curves.json" rows 77
+artifact parameter: Axes from "data/parameter.json" rows 1
+artifact design: FITS from "data/design.fits" axes parameter, curves
+artifact values: CSV[mag,mag,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/values.csv" axes curves rows 77
+artifact covariance: FITS from "data/${order}.fits" axes curves, curves
+
+def shift(x): mag when 0 <= x <= 0.15 = 11.25 mag * log10(1 + x)
+def binary(p, cut, x): mag = if p < cut then shift(x) else 0 mag
+-- Realized log fields in dex from the specified corners of Table I.
+def unshifted = 0 mag
+def uniform = shift(0.032)
+def sharp(p): mag = binary(p, -8.05972, 0.03555758158895572)
+def weak(a): mag = binary(a, -14.87818, 0.09491082847878762)
+def first(k): mag = binary(k, -55.57729704, 0.14917814325088674)
+def wide(k): mag = binary(k, -55.52938224, 0.14261640133258036)
+
+claim threshold_equality: wide(-55.52938224) == 0 mag
+  assuming ontology.threshold
+  expect conditional_result
+  by exact_rational
+claim wide_is_uniform: wide(-55.53) == wide(-55.52)
+  assuming ontology.threshold, regime.response
+  expect conflict certified_enclosure
+  by interval_enclosure
+claim outside_grid: shift(0.151) > 0 mag
+  expect blocked domain_violation
+  by interval_enclosure
+
+$checks
+-- The released intercept and its input rows reuse the very same data.
+theory overlap_control {
+  predict curve.adjusted = -19.408 mag
+    assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization,
+        regime.assignment, regime.retained
+  predict sn.m_b_pantheon_plus = -19.408 mag
+    assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization
+}
+compare reused_summary: rows_unshifted, pantheon_plus_calibrator_mb ~ overlap_control
+  expect blocked unknown_dataset_dependence
+  by gaussian_ldlt

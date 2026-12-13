@@ -1,0 +1,25 @@
+inference rows_${name}: Vector[curves, mag] {
+  value values["m_b_corr"] - values["CEPH_DIST"] - $correction
+  noise gaussian(cov = covariance) assuming stat.calibrators
+  derived from pantheon_calibrators_77, ngc4258_maser, lmc_deb, riess21_mw_inputs,
+      r22_anand_common_events, benchmark.pantheon_plus_magnitude_covariance
+  conditioned on fixed_correction requires calibration.pantheon_cepheid_distances,
+      calibration.sn_standardization, regime.assignment, regime.retained$extra
+}
+
+fit profile_${name}: rows_${name} ~ linear(design) as q
+  assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization,
+      regime.assignment, regime.retained$extra
+  emit (intercept: curve.absolute = q["intercept"])
+  expect compared
+  by validated_gls
+
+theory point_${name} {
+  predict curve.adjusted = -19.408 mag
+    assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization,
+        regime.assignment, regime.retained$extra
+}
+
+compare fixed_${name}: rows_${name} ~ point_${name}
+  expect compared
+  by gaussian_ldlt
