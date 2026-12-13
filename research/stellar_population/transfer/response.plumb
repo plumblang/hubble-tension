@@ -1,13 +1,15 @@
 import std.cosmology.expansion
-
 import law
 
 theory response extends flat_lcdm_background {
   param eta in [-1, 1]
-  assume regime.cand.fixed_light_curves, regime.cand.linear_response, stat.cand.independent_remainder
+  assume regime.cand.fixed_light_curves,
+      regime.cand.linear_response,
+      stat.cand.independent_remainder
   override predict sn.m_b_pantheon_plus = M_B + transfer(eta)
     assuming calibration.pantheon_cepheid_distances,
-      calibration.shoes_2022_baseline, calibration.sn_standardization
+        calibration.shoes_2022_baseline,
+        calibration.sn_standardization
 }
 
 audit lower: response against std.cosmology.expansion {

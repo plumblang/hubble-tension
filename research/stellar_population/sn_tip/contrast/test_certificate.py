@@ -70,7 +70,7 @@ def main():
     args = parser.parse_args()
     if args.pp is None:
         parser.error("pass --pp or set PP_INPUTS")
-    files, primal, _ = extract.render(args.pp)
+    files, primal, _ = extract.render(args.pp, args.plumb[0])
     for name, value in files.items():
         if (extract.HERE / name).read_bytes() != value.encode():
             raise AssertionError(f"regeneration differs: {name}")
@@ -103,12 +103,10 @@ def main():
             if not all(body["expectations"].values()):
                 raise AssertionError("baseline expectation failure")
             original = (folder / "contrast.plumb").read_text()
-            old = f"if i == 1 then {primal[0]} else"
+            old = f"{primal[0].numerator} / {primal[0].denominator}"
             if original.count(old) != 1:
                 raise AssertionError("exact first weight missing")
-            (folder / "contrast.plumb").write_text(
-                original.replace(old, f"if i == 1 then {rounded} else")
-            )
+            (folder / "contrast.plumb").write_text(original.replace(old, rounded))
             call(plumb, folder, "lock", ".")
             code, body = check_receipt(plumb, folder, "rounded_weight")
             if (

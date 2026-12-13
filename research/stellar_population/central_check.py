@@ -16,7 +16,7 @@ import injection as inj
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE / "central"
 REDUCTIONS = HERE.parent / "stellar_reductions"
-LOCK = "08c67db855b2ce3e0b04542c95425c5074d755f18814c410c788f677c6ae7df8"
+LOCK = "7fab368840c43246b01ac7f3d1b9a053b7671120229fde69741b40d531920d9b"
 PINS = {
     "pairs.csv": "c1c106c7d5988dde365fbc0f81b2c61f009e686a6cf0673f959661e22b4faf57",
     "cepheid_fits.csv": "fdbeb4f250fba270043c8e77bc679370bad2f05583435b51266dbd9d6e630be2",

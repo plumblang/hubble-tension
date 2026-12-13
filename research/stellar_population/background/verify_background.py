@@ -17,7 +17,7 @@ import attachment as at  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 from central_check import digest, read, require  # noqa: E402
 
-LOCK = "14f1832868afd21a1fa5bbead5973b6ba3403f35b03a8ca19d2e8db817bb5615"
+LOCK = "a0fb07014cbe2afb076dbd1d8c3bc6aa712dd980e5011f733ea102366223d8c8"
 TEMPLATE = "0881d84debc45885185980673c1dd263cb0e700cbfb15b57a809e74ec61f9ebb"
 DOMAINS = "3f7b870e42cbabe7cff132e57b7d1ef3259f0897fa35c7e5e9195188531a8d53"
 NATIVE = "aa1eb7450b5068cc5f26b4aedce5c82d1006319e4e7d78c9a9697d96fa46e104"

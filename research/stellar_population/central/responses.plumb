@@ -1,78 +1,107 @@
 import law
 import std.astronomy.ladder.same_host (paired_axes)
 
-role injection.host: Dimensionless
-artifact hosts: Axes from "data/hosts.json" rows 37
-artifact transfer: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
-    layout table labels "id" from "data/transfer.csv" axes hosts rows 37
+role injection.host
 
-def reconstructed = sum(r in transfer, r["weight"]*r["response"])
-def differential = sum(r in transfer, r["panel"]*r["response"]) / 0.901507155160
+artifact hosts: Axes
+  from "data/hosts.json"
+  rows 37
 
-claim field_count:
-  sum(r in transfer, responds(r["potential"])) == 28 and
-  sum(r in transfer, responds(r["potential"])*r["stars"]) == 1555 and
-  sum(r in transfer, r["stars"]) == 2150 and
-  on(1)+on(2)+on(3)+on(4)+on(5)+on(6)+on(7)+on(8)+on(9)+on(10) == 4 and
-  on(3)*on(5)*on(9)*on(10) == 1
+artifact transfer: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table
+  labels "id"
+  from "data/transfer.csv"
+  axes hosts
+  rows 37
+
+def reconstructed = sum(r in transfer, r["weight"] * r["response"])
+
+def differential = sum(r in transfer, r["panel"] * r["response"]) / 0.90150715516
+
+claim field_count: sum(r in transfer, responds(r["potential"])) == 28
+    and sum(r in transfer, responds(r["potential"]) * r["stars"]) == 1555
+    and sum(r in transfer, r["stars"]) == 2150
+    and on(1) + on(2) + on(3) + on(4) + on(5) + on(6) + on(7) + on(8) + on(9) + on(10) == 4
+    and on(3) * on(5) * on(9) * on(10) == 1
   assuming ontology.cand.central_screen
   expect conditional_result
   by exact_rational
-claim tabulated_projection:
-  abs(reconstructed - coefficient) < 0.0000000001 and
-  sum(r in transfer, if r["index"] > 0 then 1 else 0) == 10 and
-  sum(r in transfer, if r["index"] == 0 then 0 else
-        if relative(r["index"]) == r["relative"] and on(r["index"]) == responds(r["potential"]) then 1 else 0) == 10
+
+claim tabulated_projection: abs(reconstructed - coefficient) < 1e-10
+    and sum(r in transfer, if r["index"] > 0 then 1 else 0) == 10
+    and sum(
+        r in transfer,
+        if r["index"] == 0 then
+            0
+        else if relative(r["index"]) == r["relative"]
+            and on(r["index"]) == responds(r["potential"]) then
+            1
+        else
+            0
+    )
+        == 10
   assuming regime.cand.fixed_projection, ontology.cand.central_screen
   expect conditional_result
   by exact_rational
-claim calibrator:
-  abs(coefficient*gain(enhancement) - 0.048 mag) < 0.00000000001 mag and
-  abs(differential*gain(enhancement) - 0.06219818378 mag) < 0.00000000001 mag
+
+claim calibrator: abs(coefficient * gain(enhancement) - 0.048 mag) < 1e-11 mag
+    and abs(differential * gain(enhancement) - 0.06219818378 mag) < 1e-11 mag
   assuming regime.cand.fixed_projection, ontology.cand.central_screen
   expect conditional_result
   by interval_enclosure
-claim changed_reduction:
-  abs((coefficient-joint_response)*gain(enhancement)) <= 0.0026 mag
+
+claim changed_reduction: abs((coefficient - joint_response) * gain(enhancement)) <= 0.0026 mag
   assuming regime.cand.fixed_projection, regime.cand.scalar_swap
   expect conflict certified_enclosure
   by interval_enclosure
-claim out_of_grid:
-  gain(0.16) > 0 mag
+
+claim out_of_grid: gain(0.16) > 0 mag
   expect blocked domain_violation
   by interval_enclosure
 
-claim matched_step:
-  sum(r in transfer, r["weight"]*responds(r["potential"])) == weight and
-  abs(common-step_offset) < 0.000000000001 mag and
-  abs(common*weight - 0.048 mag) < 0.000000000001 mag
+claim matched_step: sum(r in transfer, r["weight"] * responds(r["potential"])) == weight
+    and abs(common - step_offset) < 1e-12 mag
+    and abs(common * weight - 0.048 mag) < 1e-12 mag
   assuming regime.cand.representative, ontology.cand.central_screen
   expect conditional_result
   by interval_enclosure
 
 assumption stat.cand.fixed_noise: statistical
-  "Conditional design at the ten printed hosts. Use independent host errors and two independent 0.025 mag zero points, common to all ten differences. Treat the two predictions and the covariance as known."
-artifact widths: CSV[Dimensionless,mag,mag]
-    layout table labels "id" from "data/widths.csv" axes paired_axes rows 10
+    "Conditional design at the ten printed hosts. Use independent host errors and two independent 0.025 mag zero points, common to all ten differences. Treat the two predictions and the covariance as known."
+
+artifact widths: CSV[Dimensionless, mag, mag]
+  layout table
+  labels "id"
+  from "data/widths.csv"
+  axes paired_axes
+  rows 10
 
 def inverse_noise = sum(r in widths, (1 mag)^2 / (r["a"]^2 + r["b"]^2))
-def active_noise = sum(r in widths, on(r["h"])*(1 mag)^2 / (r["a"]^2 + r["b"]^2))
-def common_variance = 2*0.025^2
-def information = active_noise - common_variance * active_noise^2 / (1 + common_variance*inverse_noise)
-def distance_squared = (tip(enhancement)/(1 mag))^2 * information
 
-claim tip_information:
-  0.08814623^2 < distance_squared and distance_squared < 0.08814624^2
-  assuming stat.cand.fixed_noise, ontology.cand.central_screen, ontology.cand.common_stellar_state,
-    regime.cand.tip_transfer, regime.cand.achromatic_tip, calibration.cand.same_pattern
+def active_noise = sum(r in widths, on(r["h"]) * (1 mag)^2 / (r["a"]^2 + r["b"]^2))
+
+def common_variance = 2 * 0.025^2
+
+def information =
+    active_noise - common_variance * active_noise^2 / (1 + common_variance * inverse_noise)
+
+def distance_squared = (tip(enhancement) / 1 mag)^2 * information
+
+claim tip_information: 0.08814623^2 < distance_squared and distance_squared < 0.08814624^2
+  assuming stat.cand.fixed_noise,
+      ontology.cand.central_screen,
+      ontology.cand.common_stellar_state,
+      regime.cand.tip_transfer,
+      regime.cand.achromatic_tip,
+      calibration.cand.same_pattern
   expect conditional_result
   by interval_enclosure
-claim ignore_shared_anchor:
-  information == active_noise
+
+claim ignore_shared_anchor: information == active_noise
   assuming stat.cand.fixed_noise
   expect conflict certified_enclosure
   by interval_enclosure
-claim outside_host_panel:
-  on(11) == 0
+
+claim outside_host_panel: on(11) == 0
   expect blocked domain_violation
   by interval_enclosure

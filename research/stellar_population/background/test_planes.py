@@ -52,7 +52,11 @@ class Planes(unittest.TestCase):
             x = np.array([get("h"), get("m")])
             y = np.array([float(i["mag"]) for i in bins])
             marks = [
-                F(i) for i in module.split("def w = [")[1].split("]")[0].split(",")
+                F(i)
+                for i in module.split("def w =", 1)[1]
+                .split("[", 1)[1]
+                .split("]", 1)[0]
+                .split(",")
             ]
             self.assertEqual(sum(marks), -1)
             self.assertLess(sum(map(abs, marks)), F("1.8"))

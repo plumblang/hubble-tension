@@ -1,118 +1,188 @@
 -- Exact arithmetic on previously used Pantheon+ and JWST tip rows.
-role contrast.host: Dimensionless
-role contrast.curve: Dimensionless
+role contrast.host
+
+role contrast.curve
+
 assumption regime.fixed_rows: regime
-  "Keep the ten paired hosts, 19 corrected curves, published three-decimal colours, and both filter assignments fixed."
+    "Keep the ten paired hosts, 19 corrected curves, published three-decimal colours, and both filter assignments fixed."
+
 assumption stat.independent_tips: statistical
-  "For the tip-only floor, take the ten printed centroid errors as independent and omit all SN error and cross-covariance."
-artifact host_axes: Axes from "data/hosts.json" rows 10
-artifact curve_axes: Axes from "data/curves.json" rows 19
-artifact hosts: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,mag,mag]
-  layout table labels "id" from "data/hosts.csv" axes host_axes rows 10
-  producer from "extract.py" sha256 "a2d36c8cd607376d0463251d972597412bc94a3c55aa0e98b918bef3fb232595"
+    "For the tip-only floor, take the ten printed centroid errors as independent and omit all SN error and cross-covariance."
+
+artifact host_axes: Axes
+  from "data/hosts.json"
+  rows 10
+
+artifact curve_axes: Axes
+  from "data/curves.json"
+  rows 19
+
+artifact hosts: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, mag, mag]
+  layout table
+  labels "id"
+  from "data/hosts.csv"
+  axes host_axes
+  rows 10
+  producer from "extract.py" sha256
+      "85b32a31462777b37e08db4d501cf349ab5f0c86231a8988844620d176832856"
   input "source/tips" sha256 "928841f293b9147671157c36ce258e82154ee8c519c18b91515fb672d13d7380"
-  input "source/calibration" sha256 "5e6dfdb3895fef4b00c4187802c4a087b0928b1dbe9b924eefc3ed8d7f227a2a"
+  input "source/calibration" sha256
+      "5e6dfdb3895fef4b00c4187802c4a087b0928b1dbe9b924eefc3ed8d7f227a2a"
   input "source/injection" sha256 "43c1212af265a7e0894269821f81b9457648ba6966b21daaba577f2241bbb8d6"
-artifact curves: CSV[Dimensionless,Dimensionless,Dimensionless,mag]
-  layout table labels "id" from "data/curves.csv" axes curve_axes rows 19
-  producer from "extract.py" sha256 "a2d36c8cd607376d0463251d972597412bc94a3c55aa0e98b918bef3fb232595"
+
+artifact curves: CSV[Dimensionless, Dimensionless, Dimensionless, mag]
+  layout table
+  labels "id"
+  from "data/curves.csv"
+  axes curve_axes
+  rows 19
+  producer from "extract.py" sha256
+      "85b32a31462777b37e08db4d501cf349ab5f0c86231a8988844620d176832856"
   input "source/pairs" sha256 "c1c106c7d5988dde365fbc0f81b2c61f009e686a6cf0673f959661e22b4faf57"
   input "source/events" sha256 "7f13e307a77262c32bd9fcbb8792f227e706cce15e75763d8cdea498f363bb00"
   input "source/curves" sha256 "3b2ae296d2e31e9850e689bb1afdc2d89d78a3705006156f9b799eacafbbc6c6"
   input "source/pantheon" sha256 "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8"
 
 def weight(i) when 1 <= i and i <= 10 =
-    if i == 1 then -3514035878254707540095/10033582844633519412917 else
-    if i == 2 then -345210506003046867388/10033582844633519412917 else
-    if i == 3 then 1218600752313969093760/10033582844633519412917 else
-    if i == 4 then -63104447278261747081/771814064971809185609 else
-    if i == 5 then 1880237567588959741600/10033582844633519412917 else
-    if i == 6 then -3254936028632277819997/10033582844633519412917 else
-    if i == 7 then -1049521308563042236692/10033582844633519412917 else
-    if i == 8 then -1049521308563042236692/10033582844633519412917 else
-    if i == 9 then 2371187337912840800770/10033582844633519412917 else
-    if i == 10 then 4563557186817749776787/10033582844633519412917 else
-    1/0
+    if i == 1 then
+        -3514035878254707540095 / 10033582844633519412917
+    else if i == 2 then
+        -345210506003046867388 / 10033582844633519412917
+    else if i == 3 then
+        1.21860075231396909376e21 / 10033582844633519412917
+    else if i == 4 then
+        -63104447278261747081 / 771814064971809185609
+    else if i == 5 then
+        1.8802375675889597416e21 / 10033582844633519412917
+    else if i == 6 then
+        -3254936028632277819997 / 10033582844633519412917
+    else if i == 7 then
+        -1049521308563042236692 / 10033582844633519412917
+    else if i == 8 then
+        -1049521308563042236692 / 10033582844633519412917
+    else if i == 9 then
+        2.37118733791284080077e21 / 10033582844633519412917
+    else if i == 10 then
+        4563557186817749776787 / 10033582844633519412917
+    else
+        1 / 0
+
 def dual(i) when 1 <= i and i <= 5 =
-    if i == 1 then -3762277446087639708254713/2508395711158379853229250000 else
-    if i == 2 then 229115068277374091061/250839571115837985322925 else
-    if i == 3 then -66917067405892850872637/2508395711158379853229250000 else
-    if i == 4 then -17252340392446608860741/62709892778959496330731250 else
-    if i == 5 then 2981091254762871683517763/2508395711158379853229250000 else
-    1/0
+    if i == 1 then
+        -3762277446087639708254713 / 2.50839571115837985322925e27
+    else if i == 2 then
+        229115068277374091061 / 250839571115837985322925
+    else if i == 3 then
+        -66917067405892850872637 / 2.50839571115837985322925e27
+    else if i == 4 then
+        -17252340392446608860741 / 6.270989277895949633073125e25
+    else if i == 5 then
+        2981091254762871683517763 / 2.50839571115837985322925e27
+    else
+        1 / 0
 
 def curve_count(h) = sum(c in curves, if c["host"] == h then 1 else 0)
-def event_count(e) = sum(c in curves, if c["event"] == e then 1 else 0)
-def sn_mean(h) when 1 <= h and h <= 10 =
-  sum(c in curves, if c["host"] == h then c["mb"] / curve_count(h) else 0 mag)
-def apparent_contrast = sum(h in hosts, weight(h["index"])*(sn_mean(h["index"])-h["tip"]))
-def tip_variance = sum(h in hosts, weight(h["index"])^2*h["sigma"]^2)
 
-claim source_layout:
-  sum(h in hosts, h["index"]) == 55 and
-  sum(c in curves, 1) == 19 and
-  curve_count(1) == 2 and curve_count(2) == 2 and
-  curve_count(3) == 2 and curve_count(4) == 1 and
-  curve_count(5) == 2 and curve_count(6) == 2 and
-  curve_count(7) == 1 and curve_count(8) == 1 and
-  curve_count(9) == 4 and curve_count(10) == 2 and
-  event_count(9) == 2 and event_count(11) == 2
+def event_count(e) = sum(c in curves, if c["event"] == e then 1 else 0)
+
+def sn_mean(h) when 1 <= h and h <= 10 =
+    sum(c in curves, if c["host"] == h then c["mb"] / curve_count(h) else 0 mag)
+
+def apparent_contrast = sum(h in hosts, weight(h["index"]) * (sn_mean(h["index"]) - h["tip"]))
+
+def tip_variance = sum(h in hosts, weight(h["index"])^2 * h["sigma"]^2)
+
+claim source_layout: sum(h in hosts, h["index"]) == 55
+    and sum(c in curves, 1) == 19
+    and curve_count(1) == 2
+    and curve_count(2) == 2
+    and curve_count(3) == 2
+    and curve_count(4) == 1
+    and curve_count(5) == 2
+    and curve_count(6) == 2
+    and curve_count(7) == 1
+    and curve_count(8) == 1
+    and curve_count(9) == 4
+    and curve_count(10) == 2
+    and event_count(9) == 2
+    and event_count(11) == 2
   assuming regime.fixed_rows
   expect conditional_result
   by exact_rational
-claim masks:
-  sum(h in hosts, h["response"]) == 4 and
-  sum(h in hosts, if h["response"] == 0 or h["response"] == 1 then 1 else 0) == 10 and
-  sum(h in hosts, if h["index"] == 3 or h["index"] == 5 or
-      h["index"] == 9 or h["index"] == 10 then h["response"] else 0) == 4 and
-  sum(h in hosts, h["actual"]) == 3 and
-  sum(h in hosts, if h["actual"] == 0 or h["actual"] == 1 then 1 else 0) == 10 and
-  sum(h in hosts, if h["index"] == 1 or h["index"] == 7 or
-      h["index"] == 10 then h["actual"] else 0) == 3 and
-  sum(h in hosts, h["plotted"]) == 3 and
-  sum(h in hosts, if h["plotted"] == 0 or h["plotted"] == 1 then 1 else 0) == 10 and
-  sum(h in hosts, if h["index"] == 1 or h["index"] == 8 or
-      h["index"] == 10 then h["plotted"] else 0) == 3
+
+claim masks: sum(h in hosts, h["response"]) == 4
+    and sum(h in hosts, if h["response"] == 0 or h["response"] == 1 then 1 else 0) == 10
+    and sum(
+        h in hosts,
+        if h["index"] == 3 or h["index"] == 5 or h["index"] == 9 or h["index"] == 10 then
+            h["response"]
+        else
+            0
+    )
+        == 4
+    and sum(h in hosts, h["actual"]) == 3
+    and sum(h in hosts, if h["actual"] == 0 or h["actual"] == 1 then 1 else 0) == 10
+    and sum(
+        h in hosts,
+        if h["index"] == 1 or h["index"] == 7 or h["index"] == 10 then h["actual"] else 0
+    )
+        == 3
+    and sum(h in hosts, h["plotted"]) == 3
+    and sum(h in hosts, if h["plotted"] == 0 or h["plotted"] == 1 then 1 else 0) == 10
+    and sum(
+        h in hosts,
+        if h["index"] == 1 or h["index"] == 8 or h["index"] == 10 then h["plotted"] else 0
+    )
+        == 3
   assuming regime.fixed_rows
   expect conditional_result
   by exact_rational
-claim nuisance_moments:
-  sum(h in hosts, weight(h["index"])) == 0 and
-  sum(h in hosts, weight(h["index"])*h["colour"]) == 0 and
-  sum(h in hosts, weight(h["index"])*h["actual"]) == 0 and
-  sum(h in hosts, weight(h["index"])*h["plotted"]) == 0 and
-  sum(h in hosts, weight(h["index"])*h["response"]) == 1
+
+claim nuisance_moments: sum(h in hosts, weight(h["index"])) == 0
+    and sum(h in hosts, weight(h["index"]) * h["colour"]) == 0
+    and sum(h in hosts, weight(h["index"]) * h["actual"]) == 0
+    and sum(h in hosts, weight(h["index"]) * h["plotted"]) == 0
+    and sum(h in hosts, weight(h["index"]) * h["response"]) == 1
   assuming regime.fixed_rows
   expect conditional_result
   by exact_rational
-claim minimum_variance_kkt:
-  sum(h in hosts, if h["sigma"]^2*weight(h["index"])/(1 mag)^2 ==
-      dual(1)+dual(2)*h["colour"]+dual(3)*h["actual"]+
-      dual(4)*h["plotted"]+dual(5)*h["response"] then 1 else 0) == 10 and
-  sum(h in hosts, if h["sigma"] > 0 mag then 1 else 0) == 10 and
-  tip_variance/(1 mag)^2 == dual(5)
+
+claim minimum_variance_kkt: sum(
+    h in hosts,
+    if h["sigma"]^2 * weight(h["index"]) / (1 mag)^2
+        == dual(1)
+            + dual(2) * h["colour"]
+            + dual(3) * h["actual"]
+            + dual(4) * h["plotted"]
+            + dual(5) * h["response"] then
+        1
+    else
+        0
+)
+    == 10
+    and sum(h in hosts, if h["sigma"] > 0 mag then 1 else 0) == 10
+    and tip_variance / (1 mag)^2 == dual(5)
   assuming regime.fixed_rows
   expect conditional_result
   by exact_rational
-claim signed_apparent_value:
-  apparent_contrast > 0.02947478984 mag and
-  apparent_contrast < 0.02947478985 mag and
-  -sum(h in hosts, weight(h["index"])*h["response"])*(1 mag) == -1 mag
+
+claim signed_apparent_value: apparent_contrast > 0.02947478984 mag
+    and apparent_contrast < 0.02947478985 mag
+    and -sum(h in hosts, weight(h["index"]) * h["response"]) * 1 mag == -1 mag
   assuming regime.fixed_rows
   expect conditional_result
   by exact_rational
-claim optimistic_tip_floor:
-  tip_variance > (0.03447383 mag)^2 and
-  tip_variance < (0.03447385 mag)^2
+
+claim optimistic_tip_floor: tip_variance > (0.03447383 mag)^2 and tip_variance < (0.03447385 mag)^2
   assuming regime.fixed_rows, stat.independent_tips
   expect conditional_result
   by exact_rational
-claim too_small_tip_variance:
-  tip_variance <= (0.03 mag)^2
+
+claim too_small_tip_variance: tip_variance <= (0.03 mag)^2
   assuming regime.fixed_rows, stat.independent_tips
   expect conflict exact_witness
   by exact_rational
-claim missing_host_refusal:
-  sn_mean(11) > 0 mag
+
+claim missing_host_refusal: sn_mean(11) > 0 mag
   expect blocked domain_violation
   by exact_rational

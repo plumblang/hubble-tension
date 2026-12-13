@@ -8,6 +8,8 @@ import io
 import json
 import os
 from pathlib import Path
+import subprocess
+import tempfile
 
 
 HERE = Path(__file__).absolute().parent
@@ -355,7 +357,16 @@ claim missing_host_refusal:
 """
 
 
-def render(pp):
+def formatted_module(primal, dual, plumb):
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp) / "contrast.plumb"
+        path.write_text(module_text(primal, dual))
+        subprocess.run([plumb, "--offline", "fmt", path], check=True)
+        return path.read_text()
+
+
+def render(pp, plumb=None):
+    plumb = plumb or os.environ.get("PLUMB_BIN", "plumb")
     hosts, curves = extract(pp)
     primal, dual = weights(hosts)
     files = {
@@ -366,7 +377,7 @@ def render(pp):
         "data/curves.csv": csv_text(("id", "index", "host", "event", "mb"), curves),
         "data/hosts.json": axis_text("hosts", [h[0] for h in hosts]),
         "data/curves.json": axis_text("curves", [c[0] for c in curves]),
-        "contrast.plumb": module_text(primal, dual),
+        "contrast.plumb": formatted_module(primal, dual, plumb),
     }
     return files, primal, dual
 

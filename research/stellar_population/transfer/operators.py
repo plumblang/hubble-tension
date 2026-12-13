@@ -19,7 +19,7 @@ import central_check as c  # noqa: E402
 import crosswalk as cw  # noqa: E402
 import injection as inj  # noqa: E402
 
-LOCK = "f3dd11751f8cb4764fdaf8bed4f048ac02a3ab60f00ce3d20019422d1529c9bd"
+LOCK = "6677cc7ed86671ca94d284368206102c40dbe13df4e04c0db7931ea7478daa1a"
 GAIN = 0.013016833994011608
 MB = -19.3843203
 SCALE = 0.95

@@ -1,65 +1,121 @@
 import std.math.quadrature
 
 assumptions regime {
-  regime.fixed_shape "Retain the twenty stated supernova bins with the fixed GL8 flat background, and use only their marginal score limit of 40."
-  regime.linear_cmb "Use the encoded three-coordinate affine acoustic-angle compression at score at most 9."
+  regime.fixed_shape
+      "Retain the twenty stated supernova bins with the fixed GL8 flat background, and use only their marginal score limit of 40."
+  regime.linear_cmb
+      "Use the encoded three-coordinate affine acoustic-angle compression at score at most 9."
 }
+
 assumption math.supporting_plane: mathematical
-  "Use Cauchy-Schwarz for each positive definite covariance, and the directional second derivative bound and Taylor inequality derived alongside this module."
+    "Use Cauchy-Schwarz for each positive definite covariance, and the directional second derivative bound and Taylor inequality derived alongside this module."
 
 -- Project the acoustic ellipsoid onto (h, bc). The tabulated angle differs from the pivot.
 def theta_h = 0.002994150913
+
 def theta_b = -0.03771310251
+
 def theta_bc = 0.010601193032
-def h0 = 0.672512 + (0.01041027-0.0104102693761)/theta_h
+
+def h0 = 0.672512 + (0.01041027 - 0.0104102693761) / theta_h
+
 def bc0 = 0.14207901
+
 def tt = 6.6209942e-12
+
 def tb = 1.24442058e-10
+
 def tm = -1.19287532e-09
+
 def bb = 2.13441666e-8
+
 def bm = -9.40008323e-8
+
 def mm = 1.48841714e-6
-def vh = (tt + theta_b^2*bb + theta_bc^2*mm -
-  2*theta_b*tb - 2*theta_bc*tm + 2*theta_b*theta_bc*bm) / theta_h^2
-def vc = (tm - theta_b*bm - theta_bc*mm)/theta_h
-def determinant = vh*mm-vc^2
+
+def vh =
+    (
+        tt
+            + theta_b^2 * bb
+            + theta_bc^2 * mm
+            - 2 * theta_b * tb
+            - 2 * theta_bc * tm
+            + 2 * theta_b * theta_bc * bm
+    )
+        / theta_h^2
+
+def vc = (tm - theta_b * bm - theta_bc * mm) / theta_h
+
+def determinant = vh * mm - vc^2
+
 def k = 0.001
-def dual_h(h,m) = (mm*(h-h0) - vc*(m-bc0))/determinant
-def dual_m(h,m) = (vh*(m-bc0) - vc*(h-h0))/determinant
-def radius2(h,m) = (h-h0)*dual_h(h,m)+(m-bc0)*dual_m(h,m)
-def variance(u,v) = u^2*vh + 2*u*v*vc + v^2*mm
+
+def dual_h(h, m) = (mm * (h - h0) - vc * (m - bc0)) / determinant
+
+def dual_m(h, m) = (vh * (m - bc0) - vc * (h - h0)) / determinant
+
+def radius2(h, m) = (h - h0) * dual_h(h, m) + (m - bc0) * dual_m(h, m)
+
+def variance(u, v) = u^2 * vh + 2 * u * v * vc + v^2 * mm
 
 -- Signed support of the ball after subtracting k times its quadratic form.
-def ceiling(h,m,y,u,v) =
-  y-u*(h-h0)-v*(m-bc0)+k/2*(9+radius2(h,m))+
-  3*sqrt(variance(u-k*dual_h(h,m),v-k*dual_m(h,m))) + 0.044*1e-7
+def ceiling(h, m, y, u, v) =
+    y
+        - u * (h - h0)
+        - v * (m - bc0)
+        + k / 2 * (9 + radius2(h, m))
+        + 3 * sqrt(variance(u - k * dual_h(h, m), v - k * dual_m(h, m)))
+        + 0.044 * 1e-7
 
-def kernel(z,t) = (1+z*(1+t)/2)^3 - 1
-def inv(z,t,h,m) = 1/sqrt(h^2 + (m)*kernel(z,t))
-def d(z,h,m) = sum(q in gauss_legendre_8, q["weight"]*inv(z,q["node"],h,m))
-def modulus(z,h,m) = 25 + 5*log10(2997.92458*z*(1+z)/2*d(z,h,m))
-def dh(z,h,m) = -5*h/ln(10) *
-  sum(q in gauss_legendre_8, q["weight"]*inv(z,q["node"],h,m)^3) / d(z,h,m)
-def dc(z,h,m) = -2.5/ln(10) *
-  sum(q in gauss_legendre_8, q["weight"]*kernel(z,q["node"])*inv(z,q["node"],h,m)^3) / d(z,h,m)
+def kernel(z, t) = (1 + z * (1 + t) / 2)^3 - 1
 
-claim projected_domain:
-  tt > 0 and tt*bb > tb^2 and tt*bb*mm+2*tb*tm*bm-tt*bm^2-bb*tm^2-mm*tb^2 > 0 and
-  vh > 0 and determinant > 0 and vh < 0.00592^2 and mm < 0.001221^2 and
-  h0-3*0.00592 > 0.654 and bc0-3*0.001221 > 0.138 and
-  6*(0.00592+0.001221) < 0.044
+def inv(z, t, h, m) = 1 / sqrt(h^2 + m * kernel(z, t))
+
+def d(z, h, m) = sum(q in gauss_legendre_8, q["weight"] * inv(z, q["node"], h, m))
+
+def modulus(z, h, m) = 25 + 5 * log10(2997.92458 * z * (1 + z) / 2 * d(z, h, m))
+
+def dh(z, h, m) =
+    -5
+        * h
+        / ln(10)
+        * sum(q in gauss_legendre_8, q["weight"] * inv(z, q["node"], h, m)^3)
+        / d(z, h, m)
+
+def dc(z, h, m) =
+    -2.5
+        / ln(10)
+        * sum(q in gauss_legendre_8, q["weight"] * kernel(z, q["node"]) * inv(z, q["node"], h, m)^3)
+        / d(z, h, m)
+
+claim projected_domain: tt > 0
+    and tt * bb > tb^2
+    and tt * bb * mm + 2 * tb * tm * bm - tt * bm^2 - bb * tm^2 - mm * tb^2 > 0
+    and vh > 0
+    and determinant > 0
+    and vh < 0.00592^2
+    and mm < 0.001221^2
+    and h0 - 3 * 0.00592 > 0.654
+    and bc0 - 3 * 0.001221 > 0.138
+    and 6 * (0.00592 + 0.001221) < 0.044
   assuming regime.linear_cmb
   expect conditional_result
   by exact_rational
-claim curvature:
-  2*0.00592/0.654 < 0.0182 and 0.001221/0.138 < 0.0182 and
-  5/ln(10)*1.8*3/4*0.0182^2 < k and
-  sum(q in gauss_legendre_8, if q["weight"] > 0 and q["node"] > -1 and q["node"] < 1 then 1 else 0) == 8
+
+claim curvature: 2 * 0.00592 / 0.654 < 0.0182
+    and 0.001221 / 0.138 < 0.0182
+    and 5 / ln(10) * 1.8 * 3 / 4 * 0.0182^2 < k
+    and sum(
+        q in gauss_legendre_8,
+        if q["weight"] > 0 and q["node"] > -1 and q["node"] < 1 then 1 else 0
+    )
+        == 8
   assuming regime.fixed_shape, regime.linear_cmb, math.supporting_plane
   expect conditional_result
   by interval_enclosure
-def least_correction(mean,v,lim) when v > 0 = mean-lim-3*sqrt(v)
-claim missing_variance:
-  least_correction(-19.25,0,-19.38) > 0
+
+def least_correction(mean, v, lim) when v > 0 = mean - lim - 3 * sqrt(v)
+
+claim missing_variance: least_correction(-19.25, 0, -19.38) > 0
   expect blocked domain_violation
   by interval_enclosure
