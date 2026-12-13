@@ -116,6 +116,11 @@ calibration correction under the Pantheon+ transfer gives 0.04538 mag
 in the joint R22 fit. The overlapping datasets cannot be scored as
 independent evidence.
 
+[Comparing the 37 distances to the published calibration](CROSSWALK.md)
+recovers the R22 uncertainties to their printed precision. The actual
+Pantheon+ distances are 0.60–1.21 millimagnitudes lower. Rounding and a
+single offset cannot fully account for these differences.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
