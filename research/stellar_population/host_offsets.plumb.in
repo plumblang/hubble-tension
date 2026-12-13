@@ -1,0 +1,105 @@
+-- Rows use zero-based R22 indices. The scaled periods and abundances have 37 fractional bits.
+role offsets.design: Dimensionless
+assumption regime.design: regime
+    "At fixed membership compare the individual means using the same true abundances under both hypotheses. Each galaxy has a common offset bounded by 0.015 dex. Extra star-specific changes are separately bounded by eta. All LMC coordinates remain one atom. The LMC and N4258 are screened."
+assumption calibration.curve: calibration
+    "Each hypothesis has free shared linear slopes, an additional common K-Lipschitz abundance curve of unrestricted height and at most 0.003 mag other bias per host. The stellar response coefficient is at least 4.11."
+assumption regime.cover: regime
+    "An external exact computation checks each bracketing cover, response order and projected old sensitivity. Mass is the sum of positive upper coefficients. Metal and cost are weighted cover radii for equality and for finite discrepancy. Price is the finite discrepancy coefficient. All four entries are rounded upwards. Rows cover the two field widths, all fifteen fields and the applicable assignments."
+
+assumption regime.no_spread: regime
+    "Every offset applies to its whole host, with eta zero."
+assumption calibration.smooth: calibration
+    "Take K at most 1/30 mag per dex under each explanation."
+assumption regime.equality: regime
+    "Consider exact agreement of the two stellar mean vectors. Their maximum absolute difference rho is zero."
+assumption regime.scatter: regime
+    "Allow an arbitrary extra change per non-LMC star up to the indicated scatter in dex. The largest tested scatter is 0.015 dex."
+
+artifact anchors_axis: Axes from "data/anchors_axis.json" rows 8
+artifact bounds_axis: Axes from "data/bounds_axis.json" rows 420
+artifact anchors: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/anchors.csv" axes anchors_axis rows 8
+artifact bounds: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/bounds.csv" axes bounds_axis rows 420
+
+def grid = 137438953472
+def p(n) = sum(i in anchors, if i["row"] == n then i["logp"] else 0)/grid
+def k(n) = sum(i in anchors, if i["row"] == n then i["colour"] else 0)/100
+def z(n) = sum(i in anchors, if i["row"] == n then i["metal"] else 0)/grid
+def det(a,b,c,d) = abs((p(a)-p(b))*(k(c)-k(d))-(k(a)-k(b))*(p(c)-p(d)))
+def bias = 0.003
+def error = 0.000000000002
+def price(a,b) = 2+2.17*abs(p(a)-p(b))+2.57*abs(k(a)-k(b))
+def lack(t,m) = 4.11*(t-error)-4*bias*m
+def rho(n,t) = if n == 1027 then (if t == 0.0427 then 0.01118326 else if t == 0.01424 then 0.00021698 else if t == 0.048 then 0.01330511 else 0.00033866) else (if t == 0.0427 then 0.01131448 else if t == 0.01424 then 0.00022850 else if t == 0.048 then 0.01344912 else 0.00035534)
+def steepness(n,t) = if n == 1027 then (if t == 0.0427 then 2.75212 else if t == 0.01424 then 0.15983 else if t == 0.048 then 3.24333 else 0.19961) else (if t == 0.0427 then 11.88576 else if t == 0.01424 then 0.69156 else if t == 0.048 then 14.00714 else 0.86741)
+def scatter(n,t) = if t >= 0.0427 then 0.015 else if n == 1027 then (if t == 0.01424 then 0.00240538 else 0.00360786) else (if t == 0.01424 then 0.00243348 else 0.00363597)
+def spread(n,t) = if t == 0.048 then (if n == 1027 then 0.00970878 else 0.00981235) else (if n == 1027 then 0.00791079 else 0.00800520)
+def near(t,m) when m > 0 = (4.11*t/m-4*bias)/2
+def count(n,t) = sum(i in bounds, if i["stars"] == n and i["target"] == t then 1 else 0)
+
+claim anchor_prices:
+    z(3095) == z(3110) and z(3095) == z(3125) and
+    z(3061) == z(3123) and z(3111) == z(3123) and
+    2*(abs(k(3095)-k(3110))+abs(k(3095)-k(3125))) < 2.17*det(3095,3110,3095,3125) and
+    2*(abs(p(3061)-p(3123))+abs(p(3111)-p(3123))) < 2.57*det(3061,3123,3111,3123) and
+    price(2444,2523) < 13*(abs(z(2444)-z(2523))-0.03)
+  assuming regime.design, calibration.curve
+  expect conditional_result
+  by exact_rational
+claim samples:
+    count(1027,0.0427) == 30 and count(2662,0.0427) == 30 and
+    count(1027,0.01424) == 120 and count(2662,0.01424) == 120 and
+    count(1027,0.048) == 30 and count(2662,0.048) == 30 and
+    count(1027,0.0146) == 30 and count(2662,0.0146) == 30
+  assuming regime.cover
+  expect conditional_result
+  by exact_rational
+claim outward_inputs:
+    sum(i in bounds, if i["mass"] > 0 and i["price"] > 0 and 0 < i["metal"] <= i["cost"] then 1 else 0) == 420
+  assuming regime.cover
+  expect conditional_result
+  by exact_rational
+claim calibration_cap:
+    sum(i in bounds, if lack(if i["target"] >= 0.0427 then 0.01388781 else 0.01351962,i["mass"]) > i["metal"]/15 then 1 else 0) == 420
+  assuming regime.design, calibration.curve, regime.cover, regime.no_spread, calibration.smooth, regime.equality
+  expect conditional_result
+  by exact_rational
+claim finite_discrepancy:
+    sum(i in bounds, if lack(i["target"],i["mass"]) > i["cost"]/15+rho(i["stars"],i["target"])*i["price"] then 1 else 0) == 420
+  assuming regime.design, calibration.curve, regime.cover, regime.no_spread, calibration.smooth
+  expect conditional_result
+  by exact_rational
+claim required_slope:
+    sum(i in bounds, if lack(i["target"],i["mass"]) > 2*steepness(i["stars"],i["target"])*i["metal"] then 1 else 0) == 420
+  assuming regime.design, calibration.curve, regime.cover, regime.no_spread, regime.equality
+  expect conditional_result
+  by exact_rational
+claim required_scatter:
+    sum(i in bounds, if lack(i["target"],i["mass"]) > (i["metal"]+4*i["mass"]*scatter(i["stars"],i["target"]))/15 then 1 else 0) == 420
+  assuming regime.design, calibration.curve, regime.cover, regime.scatter, calibration.smooth, regime.equality
+  expect conditional_result
+  by exact_rational
+claim positional_with_spread:
+    sum(i in bounds, if i["target"] >= 0.0427 and lack(i["target"],i["mass"]) >
+        (i["cost"]+4*i["mass"]*0.015)/15 + spread(i["stars"],i["target"])*(i["price"]+26*0.015*i["mass"])
+        then 1 else 0) == 120
+  assuming regime.design, calibration.curve, regime.cover, regime.scatter, calibration.smooth
+  expect conditional_result
+  by exact_rational
+claim constant_control:
+    0 < near(0.0146,4.61591116) < near(0.0146,4.61591115) < 0.0005 and
+    0 < near(0.048,4.74158881) < near(0.048,4.74158880) < 0.014804
+  assuming regime.design, calibration.curve, regime.cover, regime.no_spread, calibration.smooth
+  expect conditional_result
+  by exact_rational
+claim exact_match_possible:
+    sum(i in bounds, if i["target"] == 0.01424 and lack(i["target"],i["mass"]) <= i["metal"]/15 then 1 else 0) > 0
+  assuming regime.design, calibration.curve, regime.cover, regime.no_spread, calibration.smooth, regime.equality
+  expect conflict exact_witness
+  by exact_rational
+claim missing_old_response: near(0.0146,0) < 0.0005
+  assuming regime.design
+  expect blocked domain_violation
+  by exact_rational

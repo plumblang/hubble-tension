@@ -295,15 +295,161 @@ ordering, grid construction, integer indexing and the dual fit argument.
 No measurement of either the slope limit or a real stellar error is
 implied.
 
+## A common error in one galaxy is different
+
+Does the construction survive an error shared by all the stars in a
+host? Take the same two panels. Allow an unknown abundance offset
+$\delta_h$ up to 0.015 dex in either direction for **each** host,
+including the LMC. In this experiment a curve can have any height,
+but its slope magnitude is bounded by $K$ mag/dex. It need only be
+Lipschitz. Both explanations use the same true fresh abundances
+$z'_i=z_i+\delta_h$. As before, each has its own function, affine
+slopes and host errors up to $B=0.003$ mag. The old fit stays fixed.
+
+At $K=1/30$ the two full vectors **cannot coincide**, even at the
+weakest required old shift. Under equality, the old fit could hide
+less than 0.013888 mag in positional order and less than 0.013520 mag
+over the alternative assignments. The respective required shifts
+exceed 0.0427 and 0.01424 mag. In contrast, the preceding individual
+displacements at the same $K$ achieve exact equality for the 0.0146 mag
+example. The distinction is the pattern of the permitted errors.
+
+Write $\rho$ for the largest absolute difference between the two
+conditional stellar means at corresponding rows. The [bounds](host_offsets.csv)
+below apply across the 15 fields and both widths. Each lower limit on
+$K$ is necessary for equality under common offsets. The lower limits
+on $\rho$ instead impose $K=1/30$. The upper limits on the minimum
+$\rho$ use example pairs at the two stated shifts.
+
+| Old shift in mag | Required $K$, 1,027 stars | Required $K$, 2,662 stars | $\rho$ in mag, 1,027 stars | $\rho$ in mag, 2,662 stars |
+|---|---:|---:|---:|---:|
+| Positional floor 0.0427 | >2.75212 | >11.88576 | >0.01118326 | >0.01131448 |
+| Alternative floor 0.01424 | >0.15983 | >0.69156 | >0.00021698 | >0.00022850 |
+| Positional example 0.048 | >3.24333 | >14.00714 | (0.01330511, 0.014804) | (0.01344912, 0.014804) |
+| q00 example 0.0146 | >0.19961 | >0.86741 | (0.00033866, 0.000500) | (0.00035534, 0.000500) |
+
+The two floor rows use necessary bounds from the primary checks. They
+make no assertion that equality at the stated floor passes. For the
+example upper limits take the 32-host response above, zero abundance
+errors and no nonlinear calibration term. Write $A=4.11C/W$ for the
+common fresh brightening using the corresponding maximum old coefficient
+$W$. Give the rival an intercept $A/2$. In responding hosts set the
+force bias to $-B$ and the rival bias to $+B$. Reverse the signs in
+screened hosts. Every absolute mean difference is $(A-4B)/2$.
+
+### Why the bound holds between sampled values
+
+Allow the additional stress $z'_i=z_i+\delta_h+\epsilon_i$, with
+$|\epsilon_i|\le\eta\le0.015$ dex, keeping the LMC as a single atom.
+There is no extra spread in the table above. This stress can represent
+a bounded gradient error about a galaxy's offset without specifying
+a radial law. No empirical error bound is inferred.
+
+Differences within the LMC remove the common abundance and host
+contributions. Each difference of two row discrepancies is bounded by
+$2\rho$. Invert the two by two system from pairs (3095, 3110) and
+(3095, 3125) for the period coefficient. Use (3061, 3123) and
+(3111, 3123) for the colour coefficient. The differences in the two
+models' slopes obey $|\Delta\beta_p|<2.17\rho$ and
+$|\Delta\beta_k|<2.57\rho$ for positive $\rho$, with both differences
+zero at equality. For NGC 4258 rows 2444 and 2523 the abundance
+difference shrinks by at most 0.03 dex. The same subtraction then gives
+$|\Delta\beta_z|\le 2K+13\rho$. This retains the slope uncertainty
+when comparing nearly equal vectors.
+
+For any measured host $h$ and screened control $j$, let
+$t=\delta_h-\delta_j\in[-0.03,0.03]$. A star pair with assigned
+abundance difference $x=z_j-z_h$ has signed true difference $t-x$
+before adding the individual errors. Keep pairs satisfying
+$2.17|\Delta p|+2.57|\Delta k|\le u$. If $t$ lies between consecutive
+values $a,b$ of $x$, mix the two pairs with weights
+$(b-t)/(b-a)$ and $(t-a)/(b-a)$. Their mean signed abundance
+difference is zero. This removes the entire affine abundance slope.
+The mean **absolute** difference is
+
+$
+2(t-a)(b-t)/(b-a)\ \le\ (b-a)/2 .
+$
+
+Thus only the two nonlinear functions pay for the gap, at $2K$ per dex.
+Outside the hull the nearest endpoint pays $4K+13\rho$ per dex,
+including the affine slope. Let $E$ be the greatest such exterior
+distance over the allowed $t$, and let $d$ be the maximum of $2E$ and
+half the largest adjacent gap intersecting the interval. The bound also
+holds with just one available pair by using the exterior distance.
+For every permitted relative shift,
+
+$
+4.11g_h\ \le\ 4B+2Kd+(2+u+13E)\rho+(4K+13\rho)\,2\eta .
+$
+
+The last term follows from the added displacement of either star.
+The bound uses the lower response coefficient separately in each
+pair. It needs no common response coefficient and no assumption on
+which pair brackets the true shift. This is a proof about all the
+rows. It does not prescribe choosing a pair from measured residuals.
+
+[The calculation](host_offsets.py) tries several limits $u$ and each of
+the four controls. A bound on $g_j$ also bounds $g_h$ whenever field
+ordering forces $g_h\le g_j$. Every possibly active host is bounded
+through at least one of the nine targets. Those nine each admit
+$d<0.022$ and $2+u+13E<13$ simultaneously. For $K\le15$ with
+$\rho=\eta=0$, or at $K=1/30$ with $\rho,\eta\le0.015$, the displayed
+inequality therefore implies $g_h<1$, as needed for the old influence
+error bound. These ranges contain all tested thresholds.
+
+Multiply by the positive old coefficients and sum. With $M$ their
+sum, and $D,R$ their weighted sums of $d,2+u+13E$, respectively,
+
+$
+4.11(C-2\times10^{-12})\ \le\
+4BM+2KD+R\rho+(4K+13\rho)\,2\eta M.
+$
+
+Any choice of valid bounds proves an inequality. At zero discrepancy
+choose the smallest $d$ for each host. For a finite discrepancy start
+at $\rho=0$, derive a lower limit and select a new set of inequalities
+at that limit until none improves it. Only the last set is needed to
+check the bound. Round each aggregate upwards at $10^{-10}$. No
+claim of sharpness follows from this optimization.
+
+At $K=1/30$, even allowing residual errors about the host offsets,
+exact coincidence in the q00 example requires $\eta>0.00360786$ dex
+for the smaller panel and $\eta>0.00363597$ dex for the larger.
+Over the alternative family at its lower limit the corresponding
+requirements are 0.00240538 and 0.00243348 dex. In positional order
+even $\eta=0.015$ is insufficient throughout the required range.
+Retaining the product term in the last inequality, the discrepancy
+at $C=0.048$ exceeds 0.00970878 and 0.00981235 mag respectively
+even at this maximum scatter. For $C>0.0427$ the corresponding floors
+are 0.00791079 and 0.00800520 mag. At $C=0.0146$ in q00 the alternating
+grid above already gives agreement at this scatter with $\delta_h=0$.
+
+These statements condition on using the **same true abundances** in
+the two proposed models. If two fits can adopt different true host
+offsets consistent with the data, the shared-coordinate separation
+does not by itself distinguish those fits.
+
+The [native checks](host_offsets.plumb.in) verify the anchor prices,
+aggregate inequalities for all 420 cases and upper example arithmetic.
+They rely on the external bracketing construction, the old projection
+and field assignments. [The tests](test_host_offsets.py) also solve
+the unaggregated programs over the individual host strengths.
+
+An observed vector within $\eta_y$ magnitudes of each predicted vector
+in every coordinate requires $2\eta_y\ge\rho$. This deterministic
+separation does not give a probability of distinguishing the two
+explanations in noisy data.
+
 ## Reproduce
 
 Use the [pinned inputs and compiler](README.md#sources-and-replay).
 Run from this directory with a fresh output directory.
 
 ~~~sh
-python -B -m unittest -v test_coincidence test_abundance_errors
+python -B -m unittest -v test_coincidence test_abundance_errors test_host_offsets
 work=$(mktemp -d)
-for name in coincidence abundance_errors
+for name in coincidence abundance_errors host_offsets
 do
   python -B "$name.py" "$R22_INPUTS" "$PP_INPUTS" "$work/$name" --source "$PLUMB_SOURCE"
   python -B "$name.py" "$R22_INPUTS" "$PP_INPUTS" "$work/$name" --source "$PLUMB_SOURCE" --replay
