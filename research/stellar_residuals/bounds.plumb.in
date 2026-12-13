@@ -1,0 +1,41 @@
+
+-- Wide case. Vectors in release-table order contain ones, 1e5 (y + 19),
+-- the responder indicator and two integer contrasts constant within host.
+role curve.item "One direction on the 77 calibrator rows"
+artifact components: Axes from "data/components.json" rows 5
+artifact t: CSV from "data/${order}_vectors.csv" axes components, curves layout matrix
+
+assumption regime.mapping: regime
+    "At fixed assignments for mixed-host ties, only permutations within a host remain. The assignment classes, equal-host means, indicator and full-curve responding weight are checked externally."
+assumption regime.rematch: regime
+    "Separately retune the common step to the benchmark divided by the responding weight of this order. This does not transfer the published primary verdict."
+
+claim step_bounds: wide(-55.53) > $fixed_step mag and
+    shift(0.032) > $matched_step mag * $w_hi and
+    shift(0.032) < shift(0.15) * $w_lo
+  assuming ontology.threshold, regime.response, regime.mapping, regime.rematch
+  expect conditional_result
+  by interval_enclosure
+
+-- z'1 = 0 removes the intercept. With z'd < 0 and positive residual
+-- at a lower step, its square bounds the numerator from below.
+def fixed_z = t[3]
+def fixed_gap = dot(fixed_z, t[1]) / 100000 - $fixed_step * dot(fixed_z, t[2])
+def fixed_variance = dot(fixed_z, matvec(covariance, fixed_z))
+claim fixed_contrast:
+    dot(fixed_z, t[0]) == 0 and dot(fixed_z, t[2]) < 0 and fixed_gap > 0 and
+    fixed_variance > 0 and fixed_gap^2 > $fixed_lower * fixed_variance
+  assuming ontology.threshold, regime.assignment, regime.mapping,
+      regime.retained, regime.response, stat.calibrators
+  expect conditional_result
+  by exact_rational
+def rematched_z = t[4]
+def rematched_gap = dot(rematched_z, t[1]) / 100000 - $matched_step * dot(rematched_z, t[2])
+def rematched_variance = dot(rematched_z, matvec(covariance, rematched_z))
+claim rematched_contrast:
+    dot(rematched_z, t[0]) == 0 and dot(rematched_z, t[2]) < 0 and rematched_gap > 0 and
+    rematched_variance > 0 and rematched_gap^2 > $matched_lower * rematched_variance
+  assuming ontology.threshold, regime.assignment, regime.mapping, regime.rematch,
+      regime.retained, regime.response, stat.calibrators
+  expect conditional_result
+  by exact_rational

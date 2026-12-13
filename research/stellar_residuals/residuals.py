@@ -22,11 +22,11 @@ from catalogue import (
     decimal,
     load,
     profile_table,
-    profiles,
     source,
     standard,
 )
 from metric import M_B, brightening
+from orders import CLAIMS, analyze, contrast_table, order_table, wide_bounds
 from run import DEFAULT_SOURCE, execute, use_data
 from stage import axis
 from study import BACKGROUND, BUDGETS, LADDER
@@ -66,7 +66,7 @@ def module(order, assignment):
     )
 
 
-def stage(work, data):
+def stage(work, data, orders):
     work.mkdir(parents=True)
     folder = work / "data"
     folder.mkdir()
@@ -91,16 +91,31 @@ def stage(work, data):
                 ]
             )
     fits.writeto(folder / "design.fits", np.ones((1, len(tags)), dtype=">f8"))
-    fits.writeto(folder / "positional.fits", data.cov.astype(">f8"))
-    (work / "positional.plumb").write_text(
-        module("positional", "Attach both covariance axes by release position.")
+    axis(
+        folder,
+        "components",
+        ["ones", "scaled_y", "active", "fixed", "matched"],
+        "curve.item",
+        "Dimensionless",
     )
+    for tag, order in orders.items():
+        fits.writeto(folder / f"{tag}.fits", order.cov.astype(">f8"))
+        placement = (
+            "Attach both covariance axes by release position."
+            if tag == "positional"
+            else (
+                f"Use the candidate covariance on both axes with mixed ties 11/12 and 84/85 flipped according to bits {tag[1:]}. This representative order is a sensitivity test."
+            )
+        )
+        (work / f"{tag}.plumb").write_text(
+            module(tag, placement) + wide_bounds(data, order, folder)
+        )
 
 
-def verify_workspace(binary, work, data, replay):
+def verify_workspace(binary, work, data, orders, replay):
     with TemporaryDirectory() as tmp:
         staged = Path(tmp) / "expected" if replay else work
-        stage(staged, data)
+        stage(staged, data, orders)
         shutil.copyfile(HERE / "reviewed.lock", staged / "plumb.lock")
         if replay:
             for path in staged.rglob("*"):
@@ -139,7 +154,12 @@ def enclosed(native, bounds):
 
 
 def verify_profiles(body, estimates):
-    names = {"threshold_equality", "wide_is_uniform", "outside_grid", "reused_summary"}
+    names = CLAIMS | {
+        "threshold_equality",
+        "wide_is_uniform",
+        "outside_grid",
+        "reused_summary",
+    }
     names.update(
         f"{kind}_{name}" for name in estimates for kind in ("profile", "fixed")
     )
@@ -311,8 +331,9 @@ def checked_table(name, text):
 def run(binary, root, inputs, work, replay):
     use_data(root)
     data = load(inputs, root)
-    verify_workspace(binary, work, data, replay)
-    estimates = profiles(data)
+    orders = analyze(inputs, data)
+    verify_workspace(binary, work, data, orders, replay)
+    estimates = orders["positional"].full
     table = io.StringIO()
     profile_table(data, estimates, table)
     checked_table("profiles.csv", table.getvalue())
@@ -324,8 +345,11 @@ def run(binary, root, inputs, work, replay):
     else:
         with report.open("x", newline="") as stream:
             stream.write(rows)
-    body = record(binary, work, replay, "positional", "positional.plumb")["body"]
-    verify_profiles(body, estimates)
+    for tag, order in orders.items():
+        body = record(binary, work, replay, tag, f"{tag}.plumb")["body"]
+        verify_profiles(body, order.full)
+    checked_table("orders.csv", order_table(orders))
+    checked_table("contrast.csv", contrast_table(data, orders))
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
     writer.writerow(

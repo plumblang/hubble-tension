@@ -1,5 +1,6 @@
 """One-intercept GLS over exact rational inputs, with an interval for the step."""
 
+from copy import copy
 from dataclasses import dataclass
 from decimal import Decimal, localcontext
 from fractions import Fraction as F
@@ -110,6 +111,15 @@ class Metric:
         self.projected = raw // det
         if not np.array_equal(self.projected * det, raw) or np.any(self.projected @ u):
             raise ValueError("invalid intercept projection")
+
+    def permuted(self, indices):
+        if sorted(indices) != list(range(len(self.numerator))):
+            raise ValueError("expected a permutation of all rows")
+        result = copy(self)
+        result.matrix = self.matrix[np.ix_(indices, indices)]
+        result.projected = self.projected[np.ix_(indices, indices)]
+        result.numerator = self.numerator[indices]
+        return result
 
     def response(self, y, mask):
         v, scale = integers(y)

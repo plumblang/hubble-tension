@@ -73,6 +73,59 @@ test would need an outcome-independent choice of model, ordering,
 selection and decision rule, the selection response and a joint covariance
 or genuinely independent sample. These calculations change no verdict.
 
+## What survives a change of row order?
+
+The positional control follows the [released likelihood](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/5_COSMOLOGY/cosmosis_likelihoods/Pantheon%2BSH0ES_cosmosis_likelihood.py#L33-L113).
+The [alternative](../pantheon_axes/README.md#how-much-of-the-map-is-identified)
+attaches both covariance axes within equal printed redshifts, subject
+to both plotted errors and a continuous nonnegative extra calibrator
+error. Plotting errors enter only this identity test. The candidate
+`q00` and the other permitted maps are sensitivity calculations. The
+historical attachment is unconfirmed.
+
+The [enumeration](orders.py) recovers 10 singletons, 17 pairs, seven
+triples and three quadruples of calibrator slots, with all within-tie
+permutations allowed, giving $(2!)^{17}(3!)^7(4!)^3=507{,}227{,}047{,}723{,}008$
+maps. Only two pairs mix hosts. The two bits after `q` flip rows 11/12
+and 84/85 relative to the [candidate](../pantheon_axes/candidate-order.csv),
+counting from zero. The [results](orders.csv) give $Q$ for each
+representative assignment. Fixed here holds $x$ at its published value.
+Rematching sets $a=C/(w^Td)$ for the **77-row** weights of the new order.
+Use the uniform benchmark for sharp, first and wide, and the original
+positional sharp weight times $11.25\log_{10}(1.016)$ for weak. First
+cannot reach the benchmark at the cap in any alternative order.
+
+For every allowed map in one orientation, let $H$ average the curves
+of each host with equal weights and let $K=HVH^T$. Both $Hr$ and $K$
+are invariant under every remaining permutation. For any intercept $m$,
+$e=r-m1$ satisfies
+
+$$
+e^TV^{-1}e\ \ge\ (He)^TK^{-1}(He).
+$$
+
+Subtract $VH^TK^{-1}He$ from $e$. Its squared $V^{-1}$ norm is exactly
+the difference. Minimizing each side separately proves the 37-host
+lower bound on $Q$. This step loses information within hosts.
+
+* For wide, subtract the mean of the 28 screened host means from the
+  mean of the nine responding ones. The [observed contrast](contrast.csv)
+  is +0.060383 mag with standard deviation 0.065155 positional and
+  0.064516 for every alternative. The fixed step is 0.651380 mag.
+* The 37-host bound is **162.782736** positional. Across all alternatives
+  it is at least **160.851069** for the same step. Rematching requires
+  0.679571 mag and raises the common lower bound to **173.056273**.
+  The original primary verdict applies only to the positional point.
+
+[Plumb](bounds.plumb.in) checks these six-decimal lower bounds directly
+on $V$. For each one Python supplies an integer vector $z$, constant
+within each host, derived by rounding and centering the lifted host
+contrast. For $z^T1=0$, Cauchy–Schwarz gives
+$Q\ge(z^Tr)^2/(z^TVz)$. Plumb verifies centering, the signs needed for
+outward rounding and each squared inequality. The correspondence of
+these vectors to the release, completeness of the maps and the linear
+algebra argument remain external checks.
+
 ## Reproduce
 
 From this directory use Python 3.12 with NumPy, SciPy and Astropy and

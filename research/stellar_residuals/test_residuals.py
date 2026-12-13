@@ -15,8 +15,9 @@ from astropy.io import fits
 import numpy as np
 from scipy.linalg import cholesky, solve_triangular
 
-from catalogue import HERE, SCREEN, STEPS, load, profile_table, profiles
+from catalogue import HERE, SCREEN, STEPS, load, profile_table
 from metric import Metric, brightening
+from orders import analyze, contrast_table, order_table, rematch, targets
 from residuals import (
     DEFAULT_SOURCE,
     enclosed,
@@ -138,8 +139,10 @@ class Calibrators(unittest.TestCase):
         inputs = Path(os.environ["PP_INPUTS"])
         source = Path(os.environ.get("PLUMB_SOURCE", DEFAULT_SOURCE))
         cls.data = load(inputs, source)
-        cls.results = profiles(cls.data)
+        cls.orders = analyze(inputs, cls.data)
+        cls.results = cls.orders["positional"].full
         cls.indices, cls.labels, cls.y, release = raw(inputs)
+        cls.release = release
         block = release[np.ix_(cls.indices, cls.indices)]
         cls.cov = (block + block.T) * 0.5
 
@@ -194,22 +197,172 @@ class Calibrators(unittest.TestCase):
         self.assertEqual(self.results["uniform"].curvature, 0)
         self.assertEqual(self.results["uniform"].weight, 1)
 
+    def test_allowed_ties(self):
+        from itertools import islice, permutations, product
+        from collections import defaultdict
+        from math import prod
+
+        directory = Path(os.environ["PP_INPUTS"])
+        with (directory / "Pantheon+SH0ES.dat").open() as stream:
+            rows = list(csv.DictReader(stream, delimiter=" ", skipinitialspace=True))
+        n = len(rows)
+        groups = defaultdict(list)
+        for i, row in enumerate(rows):
+            groups[D(row["zHD"])].append(i)
+
+        def diagonal(name):
+            with (directory / f"Pantheon+SH0ES_{name}.cov").open() as stream:
+                self.assertEqual(int(next(stream)), n)
+                return [D(line.strip()) for line in islice(stream, 0, None, n + 1)]
+
+        total, stat = diagonal("STAT+SYS"), diagonal("STATONLY")
+        with (SCREEN.parent / "pantheon_axes/candidate-order.csv").open() as stream:
+            q = [int(row["covariance_index"]) for row in csv.DictReader(stream)]
+
+        def bounds(column):
+            x = D(column)
+            half = D(5) * D(10) ** (x.adjusted() - 6)
+            return (x - half) ** 2, (x + half) ** 2
+
+        def possible(i, j):
+            a, b = bounds(rows[i]["m_b_corr_err_DIAG"])
+            c, d = bounds(rows[i]["MU_SH0ES_ERR_DIAG"])
+            lo = max(a, c - D(".027") ** 2) - total[j]
+            hi = min(b, d - D(".027") ** 2) - total[j]
+            return hi >= max(lo, 0) if i in self.indices else lo <= stat[j] <= hi
+
+        counts = []
+        represented = set()
+        for g in groups.values():
+            valid = [
+                p for p in permutations(g) if all(possible(i, j) for i, j in zip(g, p))
+            ]
+            self.assertIn(tuple(q[i] for i in g), valid)
+            cal = [i for i in g if i in self.indices]
+            expected = {p for p in permutations([q[i] for i in cal])}
+            self.assertEqual(
+                {tuple(j for i, j in zip(g, p) if i in cal) for p in valid}, expected
+            )
+            self.assertEqual(len(valid), len(expected))
+            self.assertTrue(
+                all(i in cal or q[i] == j for p in valid for i, j in zip(g, p))
+            )
+            if cal:
+                represented.add(tuple(self.indices.index(i) for i in cal))
+            counts.append(len(valid))
+        self.assertEqual(prod(counts), 507227047723008)
+        base = np.array([q[i] for i in self.indices])
+        for bits in product((0, 1), repeat=2):
+            order = self.orders["q" + "".join(map(str, bits))]
+            p = base.copy()
+            ties = set(map(tuple, order.groups))
+            for bit, i in zip(bits, (11, 84)):
+                a, b = map(self.indices.index, (i, i + 1))
+                ties.add((a, b))
+                if bit:
+                    p[a], p[b] = p[b], p[a]
+            self.assertEqual(ties, represented)
+            block = self.release[np.ix_(p, p)]
+            np.testing.assert_array_equal(order.cov, (block + block.T) / 2)
+
+    def test_host_projection_and_rematching(self):
+        self.assertEqual(order_table(self.orders), (HERE / "orders.csv").read_text())
+        self.assertEqual(
+            contrast_table(self.data, self.orders), (HERE / "contrast.csv").read_text()
+        )
+        labels = sorted(set(self.labels))
+        H = np.array(
+            [
+                [float(h == k) / self.labels.count(h) for h in self.labels]
+                for k in labels
+            ]
+        )
+        expected = masks(self.labels)
+        goals = targets(self.orders["positional"])
+        for tag, order in self.orders.items():
+            k = H @ order.cov @ H.T
+            np.testing.assert_allclose(
+                np.array(order.projection.cov, float), k, rtol=0, atol=2e-15
+            )
+            w = np.linalg.solve(order.cov, np.ones(77))
+            w /= w.sum()
+            self.assertTrue(np.all(H @ w > 0))
+            for case, active in expected.items():
+                with self.subTest(order=tag, case=case):
+                    d = np.isin(self.labels, list(active))
+                    step = 11.25 * np.log10(1 + float(STEPS[case]))
+                    amplitudes = [step]
+                    if case in goals:
+                        optimum = rematch(goals[case], order.full[case].weight)
+                        required = float(goals[case][0]) / (w @ d)
+                        self.assertEqual(
+                            optimum is None, case == "first" and tag != "positional"
+                        )
+                        self.assertEqual(
+                            optimum is None, required > 11.25 * np.log10(1.15)
+                        )
+                        if optimum:
+                            self.assertAlmostEqual(
+                                float(optimum[0]), required, places=13
+                            )
+                            amplitudes.append(required)
+                    for a in amplitudes:
+                        corrected = self.y - d * a
+                        fit = whiten(corrected, order.cov)
+                        host = whiten(H @ corrected, k)
+                        for est, ref in [
+                            (order.full[case], fit),
+                            (order.means[case], host),
+                        ]:
+                            scores = est.scores((F(float(a)),) * 2)
+                            np.testing.assert_allclose(
+                                [
+                                    float(scores.mean[0]),
+                                    float(est.variance),
+                                    float(scores.profile[0]),
+                                    float(scores.fixed[0]),
+                                ],
+                                ref,
+                                atol=1e-9,
+                                rtol=0,
+                            )
+                        self.assertLessEqual(host[2], fit[2])
+            for group in order.groups:
+                self.assertTrue(
+                    all(np.array_equal(H[:, i], H[:, group[0]]) for i in group)
+                )
+            z = order.projection.witness(self.labels, expected["wide"], F(".65"))
+            self.assertEqual(sum(z), 0)
+            for group in order.groups:
+                self.assertEqual(len({z[i] for i in group}), 1)
+            # Contrast uses one mean per host, irrespective of how many curves it has.
+            direction = (
+                np.array([1 / 9 if h in expected["wide"] else -1 / 28 for h in labels])
+                @ H
+            )
+            obs, var = order.projection.contrast(expected["wide"])
+            self.assertAlmostEqual(float(obs), direction @ self.y, places=13)
+            self.assertAlmostEqual(
+                float(var), direction @ order.cov @ direction, places=14
+            )
+            self.assertAlmostEqual(float(obs), 0.060382612433862434, places=14)
+
     def test_replay_checks_fresh_values_and_lock(self):
         with tempfile.TemporaryDirectory() as d:
             work = Path(d) / "study"
-            stage(work, self.data)
+            stage(work, self.data, self.orders)
             np.testing.assert_array_equal(
                 fits.getdata(work / "data/positional.fits"), self.cov
             )
             lock = work / "plumb.lock"
             lock.write_bytes(b"{}")
             with self.assertRaisesRegex(ValueError, "plumb.lock"):
-                verify_workspace("", work, self.data, True)
+                verify_workspace("", work, self.data, self.orders, True)
             lock.write_bytes((HERE / "reviewed.lock").read_bytes())
             with (work / "data/values.csv").open("a") as f:
                 f.write("\n")
             with self.assertRaisesRegex(ValueError, "values.csv"):
-                verify_workspace("", work, self.data, True)
+                verify_workspace("", work, self.data, self.orders, True)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 
-from metric import Metric, brightening
+from metric import brightening
 
 HERE = Path(__file__).resolve().parent
 SCREEN = HERE.parent / "pantheon_screening"
@@ -96,11 +96,6 @@ def load(directory, root):
 
 def exact(cov):
     return np.array([[F(float(e)) for e in row] for row in cov], dtype=object)
-
-
-def profiles(data):
-    metric = Metric(exact(data.cov))
-    return {name: metric.response(data.y, data.mask(name)) for name in STEPS}
 
 
 def decimal(value, places):
