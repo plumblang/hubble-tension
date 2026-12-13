@@ -1,0 +1,66 @@
+-- Rows identify stars by zero-based R22 indices. The data contain no fluxes.
+role coincidence.design: Dimensionless
+assumption regime.fixed: regime
+    "At fixed membership compare the entire vector of conditional means. Use the same assigned abundance for each star under both explanations. N4258 is screened. Its same-abundance pairs share a host offset, an intercept and an abundance correction within each explanation."
+assumption calibration.common_curve: calibration
+    "Each explanation has free common period, colour and linear abundance slopes, an additional common function of that abundance, and at most 0.003 mag of other bias per host. A common ordinate has to agree at every occurrence of the same abundance."
+assumption regime.bounds: regime
+    "An external rational calculation bounds the old calibration shift for each row under a stated upper limit on the absolute value of each additional function. The integer tick is that limit in hundred-millionths of a magnitude. The bounds include numerical influence error. The field domains, optimizations and existence witnesses are checked separately."
+
+artifact ties_axis: Axes from "data/ties_axis.json" rows 6
+artifact trials_axis: Axes from "data/trials_axis.json" rows 270
+artifact ties: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/ties.csv" axes ties_axis rows 6
+artifact trials: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/trials.csv" axes trials_axis rows 270
+
+def z(n) = sum(i in ties, if i["row"] == n then i["metal"] else 0)
+def p(n) = sum(i in ties, if i["row"] == n then i["logp"] else 0)
+def k(n) = sum(i in ties, if i["row"] == n then i["colour"] else 0)
+def det = (p(2225)-p(2380))*(k(2352)-k(2374)) - (p(2352)-p(2374))*(k(2225)-k(2380))
+def other_bias = 0.003
+def count(n,c,t) = sum(i in trials, if i["stars"] == n and i["need"] == c and i["tick"] == t then 1 else 0)
+def slope(amplitude,strength) when strength > 0 = amplitude/strength
+
+claim equal_abundance_pairs:
+    z(2225) == z(2380) and z(2352) == z(2374) and abs(det) > 0
+  assuming regime.fixed, calibration.common_curve
+  expect conditional_result
+  by exact_rational
+claim cross_host_tie:
+    z(1173) == z(2471) and 0.0146*4.11/4.61591116 > 4*other_bias
+  assuming regime.fixed, calibration.common_curve
+  expect conditional_result
+  by exact_rational
+claim common_step_hidden_at_the_tie:
+    0.0146*4.11/4.61591116 <= 4*other_bias
+  assuming regime.fixed, calibration.common_curve
+  expect conflict exact_witness
+  by exact_rational
+claim outward_bounds:
+    sum(i in trials, if i["upper"] > 0 and i["upper"] < i["need"] then 1 else 0) == 270
+  assuming regime.fixed, calibration.common_curve, regime.bounds
+  expect conditional_result
+  by exact_rational
+claim necessary_corrections:
+    count(1027,0.0427,1272492) == 15 and count(2662,0.0427,7113971) == 15 and
+    count(1027,0.01424,35080) == 60 and count(2662,0.01424,118739) == 60
+  assuming regime.fixed, calibration.common_curve, regime.bounds
+  expect conditional_result
+  by exact_rational
+claim positional_cases:
+    count(1027,0.048,1511906) == 15 and count(1027,0.048,1506212) == 15 and
+    count(2662,0.048,9571389) == 15 and count(2662,0.048,8376750) == 15
+  assuming regime.fixed, calibration.common_curve, regime.bounds
+  expect conditional_result
+  by exact_rational
+claim alternative_cases:
+    count(1027,0.0146,61171) == 15 and count(1027,0.0146,51634) == 15 and
+    count(2662,0.0146,239569) == 30
+  assuming regime.fixed, calibration.common_curve, regime.bounds
+  expect conditional_result
+  by exact_rational
+claim screened_slope: slope(0,0) == 4.11
+  assuming regime.fixed
+  expect blocked domain_violation
+  by exact_rational

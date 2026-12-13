@@ -44,6 +44,12 @@ below its fixed-sample bound. Fourteen such entrants can reverse the
 sign. The calculation also gives a sufficient bound in terms of the
 change in selected weights and the range of the missing stars' residuals.
 
+[Using the individual stellar measurements](COINCIDENCE.md) instead of
+a few summaries exposes a different constraint. Equal assigned
+metallicities link NGC 4258 to a target host. A common calibration
+curve must agree at the linked stars. The result depends on how
+accurately these catalogue assignments represent the physical inputs.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
