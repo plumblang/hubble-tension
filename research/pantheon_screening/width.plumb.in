@@ -1,0 +1,74 @@
+role width.entry "A host field threshold or a constant control set"
+artifact field_rows: Axes from "data/widths.json" rows 555
+artifact fields: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,
+                    Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/widths.csv" axes field_rows rows 555
+
+artifact segments: Axes from "data/states.json" rows 60
+artifact states: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,
+                    Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/states.csv" axes segments rows 60
+
+assumption regime.width: regime
+    "Expand each quoted lower and upper log-field half width linearly by the same factor from 1 through 1.51. Keep the three anchors screened and a common threshold. No probability is assigned to this scale."
+assumption stat.conditional: statistical
+    "At fixed catalogue membership and host-constant response, assume Gaussian errors and either the published or the proposed covariance assignment. Use the externally checked fit and quantile bounds."
+
+-- Each ratio is (host centre - anchor centre) over the sum of the
+-- lower host and upper anchor half widths. Retain equality as screened.
+def transition(a,b,c,d,e,f) when b > 0 and d > 0 and f > 0 = max(a/b, max(c/d,e/f))
+claim all_transitions: sum(r in fields,
+    (r["num"] / r["den"] - transition(r["a"],r["b"],r["c"],r["d"],r["e"],r["f"]))^2) == 0
+  assuming regime.width
+  expect conditional_result
+  by exact_rational
+claim no_width: transition(1,0,1,1,1,1) > 0
+  assuming regime.width
+  expect blocked domain_violation
+  by interval_enclosure
+
+def still_below(d,v,z,benchmark) =
+    if d < benchmark then (if z^2 * v < (benchmark-d)^2 then 1 else 0) else 0
+
+def first95 = 59377 / 39387
+def first99 = 72231 / 50092
+
+-- The first segment starts at 1 inclusive. Later ones start strictly
+-- above the recorded transition and end at the next transition inclusive.
+claim both_orders_before_95: sum(r in states,
+    if r["num"] / r["den"] < first95 then
+        2 - still_below(r["dh"], r["vh"], 1.644854, 0.1538965945)
+          - still_below(r["ah"], r["wh"], 1.644854, 0.1538965945)
+    else 0) == 0
+  assuming regime.width, stat.conditional
+  expect conditional_result
+  by exact_rational
+claim both_orders_after_95: sum(r in states,
+    if r["num"] / r["den"] == first95 then
+        2 - still_below(r["dl"],r["vl"],1.644853,0.1538965946)
+          - still_below(r["al"],r["wl"],1.644853,0.1538965946)
+    else 0) == 2
+  assuming regime.width, stat.conditional
+  expect conditional_result
+  by exact_rational
+claim published_before_99: sum(r in states,
+    if r["num"] / r["den"] < first99 then
+        1 - still_below(r["dh"],r["vh"],2.326348,0.1538965945)
+    else 0) == 0
+  assuming regime.width, stat.conditional
+  expect conditional_result
+  by exact_rational
+claim published_after_99: sum(r in states,
+    if r["num"] / r["den"] == first99 then
+        1 - still_below(r["dl"],r["vl"],2.326347,0.1538965946)
+    else 0) == 1
+  assuming regime.width, stat.conditional
+  expect conditional_result
+  by exact_rational
+claim alternative_starts_below_99: sum(r in states,
+    if r["num"] == r["den"] then
+        1 - still_below(r["al"],r["wl"],2.326347,0.1538965946)
+    else 0) == 0
+  assuming regime.width, stat.conditional
+  expect conflict exact_witness
+  by exact_rational

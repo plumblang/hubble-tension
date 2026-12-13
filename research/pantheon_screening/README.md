@@ -205,3 +205,42 @@ python -B reduction.py "$PP_INPUTS" "$R22_INPUTS"
 The [comparison of R22 operators](reduction.py) is an external numerical
 cross-check. Plumb verifies the 17 intercepts separately for each Pantheon+
 assignment. Neither version supplies a covariance between R22 and Pantheon+.
+
+## How much wider could the field box be?
+
+Multiply each quoted half-width in log field by the same $\lambda$
+between 1 and 1.51. This stress test introduces no probabilities.
+For host and anchor medians $m_h,m_a$, the host is forced to be
+screened while
+
+$$
+ \lambda \le \max_a
+ {m_h-m_a \over (m_h-l_h)+(u_a-m_a)} .
+$$
+
+All denominators are positive for these data. Equality retains the host.
+[Exact enumeration](field_width.py) gives 45 transitions in this range
+and 60 distinct segments across the 15 choices. Within each segment
+the retained set is constant. Evaluate every one because the endpoints
+need not move monotonically as hosts leave.
+
+- At 95%, the first endpoint reaching the benchmark is immediately
+  above $\lambda=59377/39387=1.50752786\ldots$ in **both** orders. NGC 3447
+  ceases to be guaranteed for acceleration at 1.4 Mpc. NGC 4639 and
+  NGC 7329 remain. The endpoints for that rule become 0.207450 and
+  0.202835 mag respectively.
+- At 99%, the corresponding positional transition is immediately
+  above $72231/50092=1.44196678\ldots$, when NGC 4536 leaves the same
+  rule. The alternative order already permits the benchmark at 1.
+
+The [native checks](width.plumb.in) verify the 555 transition ratios
+and the decision on either side using outward bounds for both
+assignments. Python computes the segments, exact GLS contrasts and
+Gaussian quantile brackets. These are sensitivity boundaries for
+recomputing the statistic at fixed width. They supply no joint coverage
+for the published field estimates.
+
+```sh
+python -B field_width.py "$PP_INPUTS" "$PP_INPUTS/width"
+python -B field_width.py --replay "$PP_INPUTS" "$PP_INPUTS/width"
+```
