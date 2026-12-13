@@ -8,7 +8,7 @@ from scipy.integrate import quad
 from scipy.special import ndtr
 
 from calibration_figures import anchored_residual, line_stats, markers
-from calibration_points import linear, match
+from calibration_points import compare_external, linear, match
 from colour_fit import difference, posterior, sep_distance
 from inputs import HERE, HOSTS
 from ladder import gls, without_rows
@@ -89,6 +89,20 @@ class PublishedFigures(unittest.TestCase):
         self.assertAlmostEqual(float(lines["figure9_at_mean_k", "combined"]["chi2"]), 7.766900, places=6)
         with self.assertRaisesRegex(ValueError, "degrees of freedom"):
             line_stats("test", "F356W", k[:2], y[:2], s[:2])
+
+    def test_six_external_distances_and_print_precision(self):
+        with (HERE/"tips.csv").open() as f:
+            merged = {r["host"]: (r["T814"], r["s814"]) for r in csv.DictReader(f)}
+        with (HERE/"calibration_points.csv").open() as f:
+            ceph, s = np.array([[r["C_R22a"], r["sC_R22a"]] for r in csv.DictReader(f)
+                                if r["field"] in HOSTS], float).T
+        residuals, mean, median, sd, limits = compare_external(ceph, s, merged)
+        np.testing.assert_allclose(residuals, [.113, .019, -.065, -.144, -.122, .089], atol=1.e-12, rtol=0)
+        np.testing.assert_allclose([mean, median, sd, *limits], [.015936565, -.023, .099061709, -.0285, -.0175],
+                                   atol=1.e-9, rtol=0)
+        merged["N5643"] = ("⋯", "⋯")
+        with self.assertRaisesRegex(ValueError, "six common"):
+            compare_external(ceph, s, merged)
 
 
 class ColourFit(unittest.TestCase):

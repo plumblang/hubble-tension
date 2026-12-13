@@ -104,6 +104,9 @@ def read(raw, fields):
         require(all(fragment in text for fragment in ("bootstrapping", "0.078 mag", "0.014 mag",
                                                       "reduced χ2 of 0.25", "reduced χ2 = 1.4")),
                 "separate colour fit descriptions")
+    for text in (preprint_page, page(j, 12)):
+        require(all(fragment in text for fragment in ("agree to 0.001", "0.003 mag", "weighted average and median",
+                                                      "dispersion equal to 0.09 mag")), "six-host HST comparison")
     inventory = HERE/"mast_jwst.csv"
     verify(inventory, "97e8ec6cfed6f4ba44c7b7e86a0a16ce5d5baae3a0861411c66daf6345e9af8e")
     with inventory.open() as stream:
@@ -180,3 +183,14 @@ def external(papers, merged):
     values = np.array([row(h) for h in HOSTS]+[(29.397, .032, 0., np.nan, np.nan)]*3)
     require(sum((values[:, 2] > 0) & (values[:, 2] < 1)) == 6, "HST reference set")
     return values.T
+
+
+def compare_external(ceph, error, merged):
+    both = [i for i, h in enumerate(HOSTS) if merged[h][0] != "⋯"]
+    require(len(both) == 6, "six common HST hosts required")
+    tip, s = np.array([merged[FIELDS[i]][:2] for i in both], float).T
+    r = ceph[both]-tip
+    weight = 1/(error[both]**2+s**2)
+    # Median is monotone in each input. Only the two printed precisions enter this interval.
+    limits = np.median(r)+np.array([-1, 1])*(.0005+.005)
+    return r, np.average(r, weights=weight), np.median(r), np.std(r), limits

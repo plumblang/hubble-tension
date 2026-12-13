@@ -1906,6 +1906,30 @@ of [the original measurement](https://arxiv.org/pdf/2101.12232v2#page=1)
 in quadrature for this numerical check gives 30.5422. The response
 calculations retain the printed 0.08. This identifies a close numerical
 match, without determining the exact treatment of shared systematics.
+With Figure 8 ordinates and the [Figure 9 calibration](#which-calibration-rounds-to-table-5),
+these two external moduli give N5643 distances of 30.64494 and 30.64313
+mag respectively, against 30.643 in Table 5. The H21 quadrature is a
+numerical trial only. It does not establish a statistical model for a
+shared systematic.
+
+The [six-host check](calibration_points.py) subtracts the journal's
+[F814W column](tips.csv) from [R22 column a](calibration_points.csv)
+once per host. For M101, N1365, N4038, N4424, N4536 and N5643 the
+differences are +0.113, +0.019, −0.065, −0.144, −0.122 and +0.089 mag.
+Weights $1/(s_C^2+s_{814}^2)$ using the printed errors give a mean of
+**+0.01594 mag**. The unweighted median is **−0.023 mag** and population
+SD 0.09906 mag. Allowing every printed distance half a last digit
+(0.0005 and 0.005 mag) places the median in [−0.0285, −0.0175] mag,
+since the median is monotone in each difference. This interval covers
+rounding alone.
+
+Section 4.2.1 of the [preprint](https://arxiv.org/pdf/2503.11769v1#page=16)
+and [journal](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=12)
+gives agreement of 0.001 mag in the weighted average and 0.003 mag
+in the median, with dispersion 0.09 mag. The six printed pairs above
+do not give that median in either direction. The choice of Cepheid
+column, zero points and weights matters. This comparison does not
+identify the exact inputs or covariance used for those summaries.
 
 Another check is the implied subtraction
 $\sqrt{\sigma_{\rm ext}^2+\sigma_{\rm tip}^2-\sigma_{\rm bar}^2}$.

@@ -7,7 +7,7 @@ from scipy.optimize import brentq
 from scipy.special import ndtr
 
 import calibration_figures
-from calibration_points import colour_groups, external, identify, linear, read
+from calibration_points import colour_groups, compare_external, external, identify, linear, read
 from inputs import ARXIV, HOSTS, evidence, page, require
 from ladder import r22_table6
 from tips import FIELDS, read_tables
@@ -74,10 +74,13 @@ def display(rows):
     return [{k: entry(v) for k, v in r.items()} for r in rows]
 
 
-def table5(points, medians, z, archive, printed_m, trial_mu, final, out):
+def table5(points, medians, z, archive, printed_m, mu, h21, final, out):
     n = len(HOSTS)
     k, y, s, plotted = points.T
     beta, _, offset = medians
+    j = FIELDS.index("N5643")
+    trial_mu = mu.copy()
+    trial_mu[j] = h21
     m = y+trial_mu
     require(max(abs(m-printed_m)) < .0005, "trial apparent magnitudes outside Table 2 rounding")
     d = difference(n, s[n:])
@@ -107,6 +110,10 @@ def table5(points, medians, z, archive, printed_m, trial_mu, final, out):
     results["fig16_hom_mmag"] = 1000*alt
     printed_slope = 29.397+d@(m+.863*(k+.042*archive))-printed[:, 1]
     require(max(abs(printed_slope)) < .0005, "Table 3 rounded calibration vs Table 5")
+    for ext, matches in ((mu, False), (trial_mu, True)):
+        value = 29.397+d[j]@(y+ext-beta*(k+offset*archive))
+        require((abs(value-printed[j, 1]) < .0005) == matches, "N5643 external distance propagation")
+        print(f"N5643 external {ext[j]:.8f} gives homogenized {value:.8f} mag")
     plus = 29.397+d@(printed_m+beta*(k+offset*archive))-printed[:, 1]
     results["plus_hom_mmag"] = 1000*plus
     rms = np.sqrt(np.mean((z-(printed[:, 1]-trial_mu[:n]))**2))
@@ -183,15 +190,17 @@ def recheck(raw, fields, pairs, shift, out):
     papers, _ = r22_table6(raw)
     _, _, final, merged, _ = read_tables(raw)
     mu, sem, eps, ceph, ec = external(papers, merged)
+    r, mean, median, sd, limits = compare_external(ceph, ec, merged)
+    np.testing.assert_allclose(r, [.113, .019, -.065, -.144, -.122, .089], atol=1.e-12, rtol=0)
+    print(f"R22 Table 6a minus F814W: weighted mean {mean:.8f}, median {median:.6f}, "
+          f"population SD {sd:.8f}, median rounding interval {limits} mag")
     implied = np.sqrt(sem**2+s**2-err**2)
     require("NGC 5643, we find µ0 = 30.48 ± 0.03(stat) ± 0.07(sys)" in page(raw/"H21.pdf", 1),
             "H21 error split")
     j = FIELDS.index("N5643")
     h21 = np.average([ceph[j], 30.48], weights=[ec[j]**-2, 1/(.03**2+.07**2)])
     print(f"N5643 external modulus with H21 quadrature {h21:.7f} vs read off {m[j]-y[j]:.7f}")
-    trial_mu = mu.copy()
-    trial_mu[j] = h21
-    table5(native, red, z, filt, m, trial_mu, final, out)
+    table5(native, red, z, filt, m, mu, h21, final, out)
     d = difference(n, s[n:])
     sep = sep_distance(m, k, filt, err, n)
     alt = sep_distance(m, k, fig, err, n)
