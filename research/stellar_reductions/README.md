@@ -25,7 +25,7 @@ interpretation requires information beyond these ten differences.
 | Printed distances and uncertainties | [Row identities](#what-the-subtraction-keeps), [tip reconstruction](#trgb-from-the-measured-edge), [H0DN network](#what-changes-with-the-geometric-anchor) | Anchor error convention, colour calibration and host dependence |
 | Cepheid period and luminosity | [Source rows](#cepheids-from-the-final-catalogue-back-to-repeated-photometry), [optical calibration](#optical-and-chemical-calibration-of-the-anchor), [selection](#older-host-selection-and-the-period-correction) | Missing rejected stars, blending trials, actual one-anchor fit and host approximation |
 | Primary overlap | [SH0ES fit](#distance-fit-from-the-shoes-equations), [SN crosswalk](#where-the-paired-data-re-enter-the-primary-calibration) | Missing signed cross-covariance with the actual paired reduction |
-| Exposures and counts | [Archive](#telescope-archive-and-footprint-check), [HST image remeasurement](#detector-test-of-the-two-ambiguous-pairs) | Astrometry, sample identity and epoch corrections |
+| Exposures and counts | [Archive](#telescope-archive-and-footprint-check), [two source ambiguities](#detector-test-of-the-two-ambiguous-pairs), [HST infrared apertures](#what-can-be-recovered-from-hst-infrared-pixels) | Astrometry, sample identity, crowding and epoch corrections |
 | Red giant selection and flux | [Earlier anchor photometry](#two-anchor-edges-from-earlier-photometry), [archive catalogues](#can-the-archive-catalogues-recover-the-tip-samples), [JWST image remeasurement](#two-band-photometry-on-the-jwst-images) | Missing final PSF fits, precise masks and selection response |
 
 ## Recheck
@@ -1320,3 +1320,115 @@ standardized differences from the plotted centres of +0.0030 and
 +0.0345 mag. The inferred break cannot by itself recover the
 published sample. The original source IDs, per-filter masks,
 radius calculation and quality flags remain necessary.
+
+## What can be recovered from HST infrared pixels
+
+[Forced F160W photometry](ir_photometry.csv) preserves all 1,357 R22 equations.
+Of these, **698 host and 132 anchor rows** have at least one usable measurement.
+Across the [eleven fields](ir_hosts.csv), the median signed flux ratio at the
+registered position exceeds all three misplaced controls on each common sample.
+**212 of 830** stars have a nonpositive median ratio. Filtering these away or
+taking the mean of the positive magnitudes would change the estimand.
+
+Run `python3 -B research/stellar_reductions/infrared.py "$raw" --fetch` with
+the mosaic dependencies. The [reader](ir_frames.py) checks [SHA-256 digests](ir_inputs.csv)
+of bytes 0–10,342,079 inclusive for all 200 [MAST](https://mast.stsci.edu/api/v0/_services.html)
+F160W FLTs, 2.07 GB in total. These include the SCI, ERR and DQ extensions and,
+in 65 cases, one block of the next header. The other inputs are the F115W
+mosaics and source lists above, R22 Table 2 and its covariance, H16 Table 3
+and the calibrations below. Omit `--fetch` for offline replay. With `--out`
+the script adds `ir_exposures.csv` with zero-based positions, the expected
+rate, sky levels and signed rates per projected star and exposure. The
+[numerical controls](test_ir.py) cover registration, field distortion, flux
+sign, the area map, sky clipping and missing measurements.
+
+### Position before brightness
+
+1. [Stack](ir_registration.py) normalized high-pass F115W stamps within 70
+   mosaic pixels of catalogue predictions, retaining stamps with over 20%
+   coverage. [The offsets](ir_stacks.csv) are in pixels to **add** to the
+   predicted positions. H16 local standards give a check independent of the
+   R22 Cepheid list in eight hosts. Their two disjoint halves agree to within
+   1.5 pixels, and their full peak is within two pixels of the Cepheid peak.
+   This also works for N4424 with only seven Cepheids and 34 standards.
+2. N4536 has the older coordinate discrepancy above. For it, N4258 Inner
+   and Outer separately, and N5643, use the translation estimated from the
+   opposite alternating half of the Cepheid list. The N5643 coordinates
+   have four decimal places, a half step of 0.18 arcsec in declination.
+   Smooth the stack by another five mosaic pixels there. This affects the
+   group translation and cannot unround an individual star.
+3. [Register the FLTs](ir_alignment.csv) against the F115W source field
+   after excluding references within one arcsec of the catalogue and
+   adjusted positions. Use the field with most references on the detector.
+   Cross-correlate a bilinear map of the remaining positions with a
+   high-pass image of good pixels. Search ±90 pixels. The two halves must
+   agree to within 1.5 pixels and the peak must be interior, at least
+   six background standard deviations high and two above the best point
+   more than five pixels away. These are exploratory registration checks.
+   The reported heights are descriptive, with many correlated trials.
+   **136 frames** pass. Eight M101 and 56 N4258 frames lack 40 reference
+   stars. These include N4258 visit 97, tested separately above.
+4. Require a finite F115W centre after translation. There are 512 rows
+   outside this tie, two with no aligned detector and 13 with no good
+   small aperture. Of 8,474 projected positions, 6,935 have a usable
+   0.13 arcsec aperture. The sky ties and aperture counts use a different
+   definition of coverage than the individual exposure footprints.
+
+### Rate and sky
+
+The [calibration](https://www.stsci.edu/hst/instrumentation/wfc3/data-analysis/photometric-calibration/ir-photometric-calibration)
+uses the 2024 F160W row normalized to spaces and one line feed, at MJD
+55008 and radius 6 arcsec. Its hash is pinned separately from the changing
+HTML. The CALWF3 3.7.3 images use `8ch15233i_imp.fits` and
+`4ac1921li_pfl.fits`. For a star with tabulated Vega magnitude H, compare
+against $q=10^{0.4(Z-H)}$ electrons per second, where
+$Z=24.667-2.5\log_{10}\!\left(\frac{\mathrm{PHOTFLAM}}{1.9370\times10^{-20}}\right)$
+uses the inverse sensitivity in the exposure header.
+The epoch zero points range from 24.65942 to 24.66692 mag.
+
+Use the local WCS Jacobian to map angular circles to detector ellipses.
+Integrate with fractional pixel areas. The measurement is
+$\sum_p A_p\,\mathrm{PAM}_p(S_p-B)/\mathrm{EE}$, with the
+[IR area map](https://www.stsci.edu/hst/instrumentation/wfc3/data-analysis/pixel-area-maps)
+and [encircled energies](https://www.stsci.edu/hst/instrumentation/wfc3/data-analysis/photometric-calibration/ir-encircled-energy)
+0.494, 0.736 and 0.833 at radii 0.13, 0.26 and 0.39 arcsec.
+Require finite SCI and positive finite ERR, no DQ bits in the aperture and
+at least 200 good sky pixels with centres in the 1.2–2.0 arcsec annulus.
+Use the mean B of the native rates. Repeat with the median and with
+pixels at or above 2.5 times the central pixel removed from the mean.
+
+[The comparison](infrared.py) takes the median of signed rate divided by
+q over frames per star, then reports quantiles over stars. The controls
+use the same epochs with all four apertures usable, at the registered and
+published unshifted positions and ±24 detector columns from the registered
+centre. Changes of aperture or sky use differences on matched exposures.
+The lower third in frame-relative mean sky within each galaxy gives an
+additional diagnostic. Switching to median sky adds 0.123 to 0.779 of the
+expected rate at the host median. R22 [Appendix B](https://arxiv.org/pdf/2112.04510v3#page=59)
+uses its own stacked images, precise optical centroids, PSF correction,
+0.11 arcsec radius, clipped mean and low surface brightness selection.
+Native FLT apertures also respond to pixel phase and focus. No correction
+for pulsation phase or [count-rate nonlinearity](https://hst-docs.stsci.edu/wfc3dhb/chapter-7-wfc3-ir-sources-of-error/7-7-count-rate-non-linearity)
+has been fitted here. The ratios cannot calibrate a distance bias.
+
+### A pixel check of the covariance interpretation
+
+If the local loading $\ell$ is 20% of a magnitude correction, the implied
+$c=\ell/0.20$ lands within $3.14\times10^{-7}$ mag of an integer mmag
+for **every** equation. The sign convention above gives one negative
+value, −0.032 mag for N2442 ID 189255. If the correction removes additive
+light from a source with corrected flux q, the implied subtracted rate is
+$q(10^{0.4c}-1)$. This last conversion is conditional on that flux model.
+
+Compare this rate with the directly measured annulus mean, the mean minus
+the full frame median and the mean minus the annulus median. In each case
+take medians over epochs, then correlate ranks within each galaxy. The
+`given_q` columns first regress both ranks on the rank of q and a constant.
+For the annulus mean these partial correlations range from +0.445 to
++0.877. For N4258 the coefficient changes from +0.761 to −0.108 when
+subtracting the full frame median, which also removes real differences
+between its fields. The local mean minus median gives +0.615 there.
+The spatial association supports a background-dependent component.
+Neither its absolute size nor the adopted 20% uncertainty follows from
+these ranks. The original artificial-star recovery and rejected positions
+would be needed to test the size and response of the correction.

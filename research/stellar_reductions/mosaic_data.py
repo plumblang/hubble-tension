@@ -22,7 +22,7 @@ PINS = "562c6679174e8ac3b31d07ceb180b60eecee50d9f932e068936d0b7486a22e77"
 CHUNK = 24_000_000
 
 
-def sources(raw, fetch):
+def sources(raw, fetch, short_only=False):
     field = index("mast_jwst.csv")
     tips = index("tip_fields.csv")
     ecsv = index("aperture_inputs.csv", "product")
@@ -61,8 +61,9 @@ def sources(raw, fetch):
         require(cache.stat().st_size == size, f"mosaic size {name}")
         verify(cache, r["sha256"])
 
+    selected = [r["SW_product"]+"_i2d.fits" for r in field.values()] if short_only else products
     with ThreadPoolExecutor(4) as pool:
-        list(pool.map(download, products))
+        list(pool.map(download, selected))
     return field, tips
 
 
