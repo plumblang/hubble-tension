@@ -168,16 +168,146 @@ curve differences, host offsets and affine differences by the required
 over achieved shift to reach exactly $C$. The scaling preserves the
 order and strictly decreases any positive upper allowance.
 
+## What survives uncertainty in the abundance assignments?
+
+**The way the uncertainty is shared matters.** Here the old calibration
+operator stays fixed. The proposed new stars have common true
+coordinates $z'_i$ in the two competing explanations, including in
+the linear term and the calibration curve. The answers below change
+if the two models can assign different abundances to one star.
+
+### The source of the equalities
+
+[R22 `3.5, Eq. 9 and Appendix C](https://arxiv.org/pdf/2112.04510v3#page=21)
+infer abundances in external hosts from strong emission lines in H II
+regions and the stellar positions within their galaxies. The
+calibration of the line ratios introduces a shared uncertainty. The
+star-by-star assignments also depend on a fitted gradient in each
+galaxy. A shared shift of the diagnostic scale and separate errors in
+these gradients have different effects. R22 adopts a common LMC value
+of $-0.29\pm0.02$ dex from spectroscopy (`4.3). The sample mean alone
+does not determine each star's true abundance.
+
+The [release checks](test_abundance_errors.py) find 46 shared FITS values
+linking 38 pairs of distinct hosts. All 2,593 non-LMC values $z$ reproduce
+bit for bit as
+
+$$
+\operatorname{binary32}\left(j/10^5+8.69-\operatorname{binary32}(8.69)\right),
+\qquad j=\operatorname{round}(10^5 z).
+$$
+
+This reconstructs a numerical pattern, without identifying the original
+writer. Rounding to Table 2 precision (0.01 dex) reproduces all 2,662
+entries. There are 523 host pairs with at least one equal printed
+number. Comparing literal strings instead gives 521 because the table
+uses both `-0.00` and `0.00`. A common shift of 0.05 dex on all
+external strong-line hosts preserves all 38
+FITS links. Moving only NGC 4258 by 0.000005 dex removes all eight
+of its links, including two of the four in the smaller design.
+
+[Hoffmann et al. `5.3 and Table 8](https://arxiv.org/pdf/1607.08658#page=14)
+give earlier host-gradient fits, including uncertainty in the NGC 4258
+intercept. That older scale uses one value each for NGC 5917 and NGC
+7250. The later FITS coordinates span 0.04912 and 0.07300 dex in those
+same hosts. A single conversion of the earlier constants cannot recover
+the later assignments. A calibrated uncertainty analysis needs the
+updated gradients, their joint errors and variation of individual
+stars around the gradients.
+
+### A sharp stress test with bounded slope
+
+Vary each fresh $z'_i$ by at most $D=0.015$ dex independently of other
+stars, except that all 69 LMC stars retain their one assigned value.
+This is a stipulated tolerance. We do not derive it from a reported
+standard deviation. For **both sample sizes and both field widths**,
+the minimum $H$ allowing equality of all stellar means is
+
+| Case | Lower and upper bounds on $H$ in mag | Sufficient slope limit per curve in mag/dex |
+|---|---:|---:|
+| Positional $C=0.048$ | (0.00740157676, 0.00740157679) | 1 |
+| q00 $C=0.0146$ | (0.00024995423, 0.00024995424) | 1/30 |
+
+The lower bounds hold even for an arbitrary bounded function. The
+witnesses satisfy $|f(z)-f(y)|\le K|z-y|$ with the displayed $K$ under
+each hypothesis. They are adversarial assignments coupled to the
+screening pattern. A different question is whether a common galaxy
+gradient could produce these displacements.
+
+**Lower bound.** Three screened LMC rows (3061, 3062, 3063) have
+independent period and colour differences. Thus the corresponding
+slopes must still agree. For every target, its highest assigned $z$
+minus $D$ exceeds the LMC coordinate, and its lowest assigned $z$
+plus $D$ is less than the highest NGC 4639 value minus $D$. Whatever
+the perturbation, one can take convex averages of that host and of
+screened controls with equal mean $z'$. The intercept and linear
+abundance slope cancel. Equality of the star-by-star means would then
+require $4.11g_h\le4B+4H$ for that host.
+
+Every host that can respond is one of the nine targets or has strength
+no larger than some target. Write $M$ for the largest old shift per
+unit maximum strength. The upper old coefficient of each host is
+positive, so summing over all eligible hosts bounds $M$. The potential
+field at 0.4 Mpc attains the largest sum on 32 hosts. The old
+influence calculation gives $4.74158880<M<4.74158881$ in positional order
+and $4.61591115<M<4.61591116$ for q00. The latter upper endpoint covers
+the other three remapped host assignments too. Thus
+
+$$
+H \ \ge\ H_*=\max\{0,\ 4.11 C/(4M)-B\}.
+$$
+
+**Construction.** Give the 32 hosts strength $C/M$, use the maximizing
+old population and set every fresh coefficient to 4.11. The fresh
+response is $A=4.11 C/M$ on 1,982 stars and zero on 680. In the
+smaller sample the counts are 476 and 551. Set $u_i$ to one for a
+responding star and zero otherwise, with $s_i=2u_i-1$. Give the rival
+intercept $A/2$. Let the force and rival have host errors $-s_iB$ and
+$+s_iB$ and curve values $-s_iH_*$ and $+s_iH_*$ respectively. Both
+cases here have $H_*>0$. For every star,
+
+$$
+u_iA-s_i(B+H_*)=A/2+s_i(B+H_*).
+$$
+
+To realize those curve values, set
+$z'_i=z_{\rm LMC}+D(2m_i+u_i)$ using the nearest allowed integer
+$m_i$. This moves no point by more than $D$ and keeps the LMC fixed.
+Interpolate linearly between alternating values on successive grid
+points. The required slope magnitude is $2H_*/D$. The construction
+uses 41 distinct abundances for the larger sample. It gives exact
+equality of the entire mean vector, including every screened star.
+
+With no slope limit even tiny host-wide shifts can have the same effect.
+Add $j/2^{45}$ dex to each non-LMC host, with distinct integers
+$j=1,\ldots,38$. The offsets are smaller than the $2^{-37}$-dex
+coordinate grid and remove every cross-host tie. Interpolating a common
+curve through the resulting values is then possible. Its slope can
+be extremely large. Continuity by itself offers no protection.
+
+The [calculation](abundance_errors.py) checks all 150 field, width and
+weight assignments, including the upper and attaining old coefficients,
+both sample memberships, the control hulls and the constructed curve.
+[Plumb](abundance_errors.plumb.in) checks the selected anchor rank,
+2,662 coordinate displacements, layer caps, heights, slope budgets
+and equality for each response state. It relies on Python for field
+ordering, grid construction, integer indexing and the dual fit argument.
+No measurement of either the slope limit or a real stellar error is
+implied.
+
 ## Reproduce
 
 Use the [pinned inputs and compiler](README.md#sources-and-replay).
 Run from this directory with a fresh output directory.
 
 ~~~sh
-python -B -m unittest -v test_coincidence
+python -B -m unittest -v test_coincidence test_abundance_errors
 work=$(mktemp -d)
-python -B coincidence.py "$R22_INPUTS" "$PP_INPUTS" "$work" --source "$PLUMB_SOURCE"
-python -B coincidence.py "$R22_INPUTS" "$PP_INPUTS" "$work" --source "$PLUMB_SOURCE" --replay
+for name in coincidence abundance_errors
+do
+  python -B "$name.py" "$R22_INPUTS" "$PP_INPUTS" "$work/$name" --source "$PLUMB_SOURCE"
+  python -B "$name.py" "$R22_INPUTS" "$PP_INPUTS" "$work/$name" --source "$PLUMB_SOURCE" --replay
+done
 ~~~
 
 [The summary](coincidence.csv) identifies each attaining field. The

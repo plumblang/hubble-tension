@@ -1,0 +1,81 @@
+-- A design counterexample. No flux or new distance is an input.
+role abundance.design: Dimensionless
+assumption regime.design: regime
+    "Use the same true fresh abundances under both explanations. Each is within 0.015 dex of the assigned value. The LMC stars share a fixed abundance. The artificial grid alternates responding and screened hosts, with cells indexed by integers. This construction allows a separate perturbation of each star."
+assumption calibration.curve: calibration
+    "Allow free global affine slopes, 0.003 mag of host bias per explanation and a common curve bounded by H on each side. The two curves may have opposite signs. The stellar coefficient in the fresh responding sample is 4.11."
+assumption regime.screening: regime
+    "All nine targets respond in the attaining 32-host example. Each old cap in units of 10^-8 is an external upper bound on the magnitude shift divided by maximum strength. An independent calculation checks the response order, old fit, lower attainability bounds and intersections of abundance ranges."
+
+artifact stars_axis: Axes from "data/stars_axis.json" rows 2662
+artifact layers_axis: Axes from "data/layers_axis.json" rows 150
+artifact stars: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/stars.csv" axes stars_axis rows 2662
+artifact layers: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/layers.csv" axes layers_axis rows 150
+
+def unit = 137438953472
+def atom = -39857295360
+def step = 0.015
+def bias = 0.003
+def intercept(s) = s/2
+def required(s) = s/4-bias
+def shift(c,v) when v > 0 = c*4.11/v
+def sign(u) = 2*u-1
+def force(s,u) = u*s-sign(u)*(bias+required(s))
+def rival(s,u) = intercept(s)+sign(u)*(bias+required(s))
+def p(n) = sum(i in stars, if i["row"] == n then i["logp"] else 0)
+def k(n) = sum(i in stars, if i["row"] == n then i["colour"] else 0)
+def det = (p(3062)-p(3061))*(k(3063)-k(3061)) - (p(3063)-p(3061))*(k(3062)-k(3061))
+def pub = shift(0.048,4.74158880)
+def alt = shift(0.0146,4.61591115)
+
+claim anchor_rank:
+    sum(i in stars, if i["lmc"] == 1 and i["cell"] == 0 and i["active"] == 0 and i["metal"] == atom then 1 else 0) == 69 and abs(det) > 0
+  assuming regime.design, regime.screening
+  expect conditional_result
+  by exact_rational
+claim permitted_shifts:
+    (let a = atom in let u = unit in let d = step in
+    sum(i in stars, if abs((i["metal"]-a)/u-d*(2*i["cell"]+i["active"])) <= d then 1 else 0)) == 2662
+  assuming regime.design
+  expect conditional_result
+  by exact_rational
+claim old_ceilings:
+    sum(i in layers, if i["mapped"] == 0 and 0 < i["cap"] <= 474158881 then 1 else 0) == 30 and
+    sum(i in layers, if i["mapped"] == 1 and 0 < i["cap"] <= 461591116 then 1 else 0) == 120
+  assuming regime.screening
+  expect conditional_result
+  by exact_rational
+claim sharp_brackets:
+    0.00740157676 < required(shift(0.048,4.74158881)) < required(pub) < 0.00740157679 and
+    0.00024995423 < required(shift(0.0146,4.61591116)) < required(alt) < 0.00024995424
+  assuming regime.design, calibration.curve, regime.screening
+  expect conditional_result
+  by exact_rational
+claim Lipschitz_control:
+    2*required(pub) < step and 2*required(alt) < step/30
+  assuming regime.design, calibration.curve, regime.screening
+  expect conditional_result
+  by exact_rational
+claim all_means:
+    sum(i in stars, if i["active"] == 1 then 1 else 0) == 1982 and
+    sum(i in stars, if i["active"] == 0 then 1 else 0) == 680 and
+    force(pub,0) == rival(pub,0) and force(pub,1) == rival(pub,1) and
+    force(alt,0) == rival(alt,0) and force(alt,1) == rival(alt,1)
+  assuming regime.design, calibration.curve, regime.screening
+  expect conditional_result
+  by exact_rational
+claim separated_despite_curve: force(alt,1) > rival(alt,1)
+  assuming regime.design, calibration.curve, regime.screening
+  expect conflict exact_witness
+  by exact_rational
+claim bias_only:
+    4*bias >= shift(0.0146,4.61591116)
+  assuming calibration.curve, regime.screening
+  expect conflict exact_witness
+  by exact_rational
+claim no_old_response: shift(0.0146,0) > 0
+  assuming regime.screening
+  expect blocked domain_violation
+  by exact_rational
