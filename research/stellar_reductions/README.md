@@ -1969,3 +1969,50 @@ introduced only at the final R24 modulus has no such feedback.
 The fixed-centroid colour projection above removes both terms in R by
 construction when built from the same colours. Its larger noise, common
 zero points and dependence on the observed sample remain.
+
+### Propagating the shared SH0ES equations
+
+The previous calculation injects a common change into the R22 host
+column used by the colour fit. A further check asks how the *same*
+released equations enter the direct Cepheid distance, this fitted
+colour term and the R22 supernova calibration.
+
+[Remove each host's SN rows](exclude_host.csv) from the full R22 GLS
+fit, using the released design to identify **all** its measurements.
+For design X, covariance V, full operator K and
+$P=V^{-1}(I-XK)$, the retained-data operator on the original axes is
+$K-K_{:,J}(P_{J,J})^{-1}P_{J,:}$ for the excluded set J.
+This follows by fitting one unrestricted offset per removed datum
+and eliminating those offsets. It assigns exactly zero loading to
+the excluded rows. The [calculation](ladder.py) checks this against
+a direct refit after removing all four N5643 measurements and on
+[synthetic correlated inputs](test_calibration.py).
+
+These fits differ from R22 Table 6a by −0.02326 to +0.00508 mag.
+Leaving out the host in the calibrator-only fit also misses Table 6a.
+The paper labels column a an approximation. The operator that made
+those numbers is missing even though the printed values reproduce
+the colour-fit inputs closely.
+
+For this fixed alternative only, stack the ten full fits with each
+host's SN data removed into U, retaining the distance row for that
+host. Use $K_C$ from the N4258-only, no-SN relative Cepheid fit.
+The R22 part of the linearized paired estimator is then
+
+$$
+Z=K_C-R_{:,\rm hosts}\operatorname{diag}(\epsilon_{\rm hosts})U .
+$$
+
+[The propagation table](shared_calibration.csv) reports the response
+to a unit shift in the Cepheid W observations of **all 37 SN hosts**,
+the square roots of the diagonal of $ZVZ^T$, and the signed covariance
+$ZVk^T$ with each R22 $M_B$ estimator k. At fixed membership the
+common shift changes every U output by exactly one. Including the
+plotted colour fit changes the paired mean's covariance with the
+calibrator-only $M_B$ from −0.00027638 to −0.00007458 mag². The
+individual cross terms for N3972, N4639 and N7250 even change sign.
+This calculation holds the I-band, F115W and explicit external maser
+inputs fixed. It includes the maser row *inside* the R22 equations.
+It is a partial response of a specified alternative. It supplies
+neither the paired-data covariance nor a joint score with the primary
+Pantheon+ calibration.

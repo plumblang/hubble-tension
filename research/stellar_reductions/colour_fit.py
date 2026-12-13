@@ -122,7 +122,7 @@ def fit_results(k, y, sigma, use, filt, d, w, eps, shift, label):
                                           slope_response=1-r[i]@eps))
         row["response"] = (row["plus"]-row["minus"])/.002
         comparisons.append(row)
-    return first, rows, comparisons, hosts
+    return first, rows, comparisons, hosts, r[:, :n]*eps[:n]
 
 
 def recheck(raw, fields, pairs, shift, out):
@@ -162,8 +162,10 @@ def recheck(raw, fields, pairs, shift, out):
     w = np.array([1/(float(r["a"])**2+float(r["b"])**2) for r in pairs])
     w /= w.sum()
     fits, responses, medians, hosts = [], [], [], []
+    feedback = {}
     for label, selection in (("plotted", fig), ("archive", filt)):
-        summary, load, post, changes = fit_results(k, y, err, selection, filt, d, w, eps, shift, label)
+        summary, load, post, changes, feedback[label] = fit_results(k, y, err, selection, filt, d, w,
+                                                                  eps, shift, label)
         fits.append(summary)
         responses.extend(load)
         medians.extend(post)
@@ -172,3 +174,4 @@ def recheck(raw, fields, pairs, shift, out):
     for filename, records in (("calibration_fits", fits), ("colour_response", responses),
                               ("colour_posterior", medians), ("colour_transfer", hosts)):
         evidence(filename+".csv", display(records), out)
+    return feedback

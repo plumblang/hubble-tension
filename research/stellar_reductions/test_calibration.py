@@ -8,6 +8,7 @@ from scipy.special import ndtr
 
 from calibration_points import linear, match
 from colour_fit import difference, posterior, sep_distance
+from ladder import gls, without_rows
 
 
 class ColourFit(unittest.TestCase):
@@ -16,6 +17,22 @@ class ColourFit(unittest.TestCase):
         self.q = np.array([True, False, False, True, True, False, True, False])
         self.y = -4.-.80*(self.x+.05*self.q)+np.linspace(-.01, .01, len(self.x))
         self.s = np.array([.02, .014, .03, .04, .02, .025, .04, .015])
+
+    def test_correlated_row_deletions(self):
+        x = np.column_stack((np.ones(len(self.x)), self.x, self.q))
+        idx = np.arange(len(x))
+        v = np.diag(self.s**2)+np.outer(self.s, self.s)+np.eye(len(x))*.001
+        op = gls(self.y, x, v, idx)[1]
+        cols = np.array([1, 0, 2])
+        blocks = [np.array([6, 0]), np.array([4]), np.array([3, 5])]
+        test = without_rows(x, v, op, cols, blocks)
+        for i, cut in enumerate(blocks):
+            trial = gls(self.y, x, v, np.delete(idx, cut))[1][cols[i]]
+            np.testing.assert_allclose(trial, test[i], rtol=0, atol=1.e-12)
+        with self.assertRaisesRegex(ValueError, "repeated"):
+            without_rows(x, v, op, cols, [blocks[0], blocks[1], blocks[0]])
+        with self.assertRaisesRegex(ValueError, "loses identification"):
+            without_rows(x, v, op, cols[:1], [idx[self.q]])
 
     def test_graphical_join_needs_a_bijection(self):
         np.testing.assert_array_equal(match(np.array([1., 2.]), np.array([2.01, 1.]), .02), [1, 0])

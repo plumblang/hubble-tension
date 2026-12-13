@@ -151,7 +151,72 @@ def r22_table6(raw):
     return papers, events
 
 
-def shoes(raw, by_host, order, observed, shared, pairs, out):
+def without_rows(x, v, k, cols, excluded):
+    """Return one GLS row per deletion, with the original input axes and zeros on excluded data."""
+    ids = np.unique(np.concatenate(excluded))
+    require(len(excluded) == len(cols) and len(ids) == sum(map(len, excluded))
+            and all(len(a) for a in excluded) and ids.min() >= 0 and ids.max() < len(x),
+            "missing or repeated excluded row")
+    # Construct only the needed rows of P = V^-1 (I - X K_full).
+    block = np.zeros((len(x), len(ids)))
+    block[ids, np.arange(len(ids))] = 1.
+    direct = cho_solve(cho_factor(v), block).T
+    p = direct-(direct@x)@k
+    out = []
+    for row, cut in zip(k[cols], excluded, strict=True):
+        source = p[np.searchsorted(ids, cut)]
+        h = source[:, cut]
+        require(np.linalg.eigvalsh(h).min() > 1.e-10, "host deletion loses identification")
+        fitted = row-row[cut]@np.linalg.solve(h, source)
+        np.testing.assert_allclose(fitted[cut], 0., atol=1e-12)
+        out.append(fitted)
+    return np.array(out)
+
+
+def calibration_overlap(y, design, cov, fit, cols, papers, rel, feedback, pairs, out):
+    cut = [np.flatnonzero(design[3130:3207, j])+3130 for j in cols]
+    operators = {}
+    for label, n in (("full", len(y)), ("calibrator", 3215)):
+        base = fit[label][1][:, :n]
+        op = without_rows(design[:n], cov[:n, :n], base, cols, cut)
+        np.testing.assert_allclose(op@design[:n], base[cols]@design[:n], atol=1.e-10, rtol=0)
+        operators[label] = np.pad(op, ((0, 0), (0, len(y)-n)))
+    leave = operators["full"]
+    # Check the four-row removal against a direct marginal refit of the reduced data.
+    j = list(HOSTS).index("N5643")
+    reduced = np.delete(np.arange(len(y)), cut[j])
+    alternate = gls(y, design, cov, reduced)[1][cols[j]]
+    np.testing.assert_allclose(leave[j], alternate, atol=1.e-10, rtol=0)
+    noise = np.sqrt(np.diag(leave@cov@leave.T))
+    direct, partial = (operators[tag]@y for tag in ("full", "calibrator"))
+    meta = []
+    for i, h in enumerate(HOSTS):
+        mu, s = map(float, papers[h, HOSTS[h][0]][5:7])
+        meta.append(dict(host=h, removed="+".join(map(str, cut[i])), T6a=f"{mu:.3f}", s_T6a=f"{s:.3f}",
+                         full_excluding=f"{direct[i]:.8f}", s_full=f"{noise[i]:.8f}",
+                         diff_mmag=f"{1000*(direct[i]-mu):.5f}", cal_excluding=f"{partial[i]:.8f}"))
+    evidence("exclude_host.csv", meta, out)
+    w = np.array([1/(float(r["a"])**2+float(r["b"])**2) for r in pairs])
+    w /= w.sum()
+    common = np.zeros(len(y))
+    common[:3130] = design[:3130, :37].sum(1)
+    np.testing.assert_allclose(leave@common, 1., rtol=0, atol=1.e-10)
+    records = []
+    paths = {"direct": rel, **{name: rel-g@leave for name, g in feedback.items()}}
+    for tag, op in paths.items():
+        op = np.vstack((op, w@op))
+        var = op@cov
+        spread = np.sqrt(np.diag(var@op.T))
+        full = var@fit["full"][1][42]
+        cal = var@fit["calibrator"][1][42]
+        response = op@common
+        for i, h in enumerate((*HOSTS, "paired_mean")):
+            records.append(dict(path=tag, host=h, by_37_hosts=f"{response[i]:.8f}", s_R22=f"{spread[i]:.9f}",
+                                cross_cal=f"{cal[i]:.11f}", cross_full=f"{full[i]:.11f}"))
+    evidence("shared_calibration.csv", records, out)
+
+
+def shoes(raw, by_host, order, observed, shared, pairs, out, feedback):
     y, design, cov = [fits.getdata(raw/f).astype(float) for f in (Y, L, C)]
     design = design.T
     require((y.shape, design.shape, cov.shape) == ((3492,), (3492, 47), (3492, 3492)), "FITS axes")
@@ -204,6 +269,7 @@ def shoes(raw, by_host, order, observed, shared, pairs, out):
                             s_rel=f"{np.sqrt(vrel[i,i]):.7f}", cross_R22_cal_MB=f"{cross[i]:.10f}",
                             dMB_by_host_W=f"{km[42] @ lc[i]:.8f}"))
     evidence("cepheid_fits.csv", details, out)
+    calibration_overlap(y, design, cov, fit, cols, papers, rel, feedback, pairs, out)
     evidence("relative_cov.csv", [dict(host=h, **{a: f"{v:.10f}" for a, v in zip(HOSTS, row, strict=True)})
                                   for h, row in zip(HOSTS, vrel, strict=True)], out)
     print(f"R22 fixed selections: MB response to N4258 W = {km[42] @ lc[-1]:.9f}. "
@@ -264,8 +330,8 @@ def pantheon(raw, papers, out):
     return mean, var, cross, project @ cov[np.ix_(keep, keep)] @ project.T
 
 
-def recheck(raw, by_host, order, observed, shared, pairs, out, std):
-    fits_all, papers = shoes(raw, by_host, order, observed, shared, pairs, out)
+def recheck(raw, by_host, order, observed, shared, pairs, out, std, feedback):
+    fits_all, papers = shoes(raw, by_host, order, observed, shared, pairs, out, feedback)
     mean, var, cross, shape = pantheon(raw, papers, out)
     data = std / "data"
     files = ["pantheon_calibrator_mean.json", "pantheon_calibrator_cov.csv",
