@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 import cepheids
+import ladder
 import tips
 
 from inputs import (ANCHOR, CANDIDATE, HOSTS, NETWORK, PAIRS, STUDY, check_reference, evidence,
@@ -219,7 +220,9 @@ def main():
         prepare(args.raw, tips.SOURCES, args.fetch)
         tips.recheck(args.raw, rows, args.out)
         prepare(args.raw, cepheids.SOURCES, args.fetch)
-        cepheids.recheck(args.raw, args.out)
+        by_host, order, observed, shared, _ = cepheids.recheck(args.raw, args.out)
+        prepare(args.raw, ladder.SOURCES, args.fetch)
+        ladder.recheck(args.raw, by_host, order, observed, shared, rows, args.out, args.std)
 
 
 if __name__ == "__main__":

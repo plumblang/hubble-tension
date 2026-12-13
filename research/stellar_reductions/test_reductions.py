@@ -7,6 +7,7 @@ import numpy as np
 
 from cepheids import Star, candidates, periodogram
 from inputs import HERE, HOSTS, verify
+from ladder import covariance_modes, gls
 from recheck import contrast_covariance, host_rows, scores, screened
 from tips import common_extra_error, null_weights
 
@@ -93,6 +94,32 @@ class PairedTests(unittest.TestCase):
             periodogram(t, b, y, e, limit=2)
         with self.assertRaisesRegex(ValueError, "magnitude error"):
             periodogram(t, b, y, -e)
+
+    def test_covariance_modes_and_additional_shared_photometry(self):
+        labels = np.repeat(["M", "N", "A"], 4)
+        z = np.linspace(.002, .024, 12)
+        z[6:10] *= -1
+        h = np.linspace(.05, .25, 12)
+        cov = np.eye(12)*.01 + np.outer(z, z) + (labels[:, None] == labels)*np.outer(h, h)
+        common, local, noise, *_ = covariance_modes(cov, labels)
+        np.testing.assert_allclose(common, z)
+        np.testing.assert_allclose(local, h)
+        np.testing.assert_allclose(noise, .1)
+        same_photo = np.zeros(12)
+        same_photo[[2, 8]] = .03
+        with self.assertRaisesRegex(ValueError, "extra covariance"):
+            covariance_modes(cov + np.outer(same_photo, same_photo), labels)
+
+    def test_linear_response_and_repeated_rows(self):
+        obs = np.array([3., 1., 3., 4.])
+        a = np.array([[1., 1.], [1., 0.], [1., 0.], [1., 1.]])
+        cov = np.eye(4) + .1
+        p, op, v, _, _ = gls(obs, a, cov, np.arange(4))
+        np.testing.assert_allclose(p, [2., 1.5])
+        np.testing.assert_allclose(v, [[.6, -.5], [-.5, 1.]])
+        np.testing.assert_allclose(op @ (obs + a @ [.1, -.2]), [2.1, 1.3])
+        with self.assertRaisesRegex(ValueError, "repeated release"):
+            gls(obs, a, cov, np.array([0, 0, 1, 2]))
 
 
 if __name__ == "__main__":

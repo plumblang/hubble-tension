@@ -16,7 +16,7 @@ conditional checks of fixed predictions. No scores are added across scopes.
 
 ## Recheck
 
-From the Hubble repository root, use Python 3.11+, NumPy, Astropy, curl and Poppler's
+From the Hubble repository root, use Python 3.11+, NumPy, SciPy, Astropy, curl and Poppler's
 `pdftotext`. Put the source cache outside the checkout. The first command
 downloads missing files, verifies their SHA-256 digests **before** extraction
 and checks the tracked CSVs. Use `--pairs-only` for the first table alone. Omit `--fetch` for offline replay. To export a
@@ -331,3 +331,139 @@ study uses only one of the Cepheid calibrations. To transfer between them
 we need the anchor-specific fit responses, clipping and weight changes,
 and their induced covariance across host and anchor. The data contrasts
 themselves do not estimate this covariance.
+
+## Distance fit from the SH0ES equations
+
+[The numerical replay](ladder.py) reads the [November 2021 FITS matrices
+released with R22](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/SH0ES_Data/README.md)
+and solves GLS by Cholesky whitening and QR. It retains all rows in
+each specified selection, including other hosts needed to estimate
+shared parameters. Only the ten developmental targets are compared.
+
+### Check the map before fitting
+
+With $p=\log_{10}(P/{\rm day})-1$ and
+$W=F160W-0.386(F555W-F814W)$ in mag, the Cepheid response vector is
+
+$$y_i=W_i+3.285p_i+1_{\rm N4258}(-29.398+\kappa).$$
+
+The release fits the correction to an initial slope −3.285. Design
+columns 41 and 43 contain $p$ and [O/H]. Host indicators occupy columns
+0–36, the N4258 modulus adjustment 37 and the common absolute magnitude 38.
+The script checks every possible in-field assignment of the periods,
+abundances and resulting W against the machine table. All **1,357**
+match uniquely at four significant figures in P, 0.005 dex and
+$0.005(1+0.386)$ mag. Allowing one common anchor term, intersection of
+the W rounding intervals gives $\kappa\in[0.009097,0.010088]$ mag.
+A count-rate correction is plausible. This comparison alone cannot
+identify the term. Across **all 443** anchor stars the observed periods
+selected above divided by $10^{1+p}$ minus one range from 0.001494234
+to 0.001494608. This independently checks the rest-frame convention.
+
+[The covariance check](covariance_modes.csv) uses the off-diagonal entries
+of the released matrix $V$ in mag². On these rows it admits the form
+
+$$V_{ij}=s_i^2\,1_{i=j}+g_i g_j+1_{h_i=h_j}\ell_i\ell_j.$$
+
+For three rows in different hosts $g_i^2=V_{ij}V_{ik}/V_{jk}$. Recover
+the remaining signed loadings by cross products, subtract them and use
+the same construction on triples within each host. The sign of each
+whole vector is arbitrary. The code fixes the first global reference and
+one large loading per host positive. The largest off-diagonal residuals
+are $1.09\times10^{-10}$ across hosts and $2.57\times10^{-8}$ within hosts
+in mag², consistent with FITS single precision. All residual variances
+are positive. Exporting with `--out` also produces `row_loadings.csv`.
+
+This structure agrees with [R22 Eqs. 8–9](https://arxiv.org/pdf/2112.04510v3#page=20),
+where the global term is a metallicity-scale difference times its fitted
+luminosity coefficient and the local term is 20% of the crowding
+correction. The CSV's implied median background correction divides
+the latter loading by 0.20. The factorization recovers products, without
+establishing the physical cause or recovering injection trials. **111**
+tabulated errors differ from $\sqrt{V_{ii}}$ by more than 0.005 mag,
+so a diagonal reconstructed from the printed errors would change the fit.
+For the two ambiguous Yuan matches in line order the FITS correlations
+are only +0.01162 and +0.01790. The same two terms reproduce those entries.
+An additional duplicated-photometry covariance is absent in this model.
+The test suite injects such a term to check that the reconstruction fails.
+
+### What the fit can reproduce
+
+[Fit statistics](fits.csv) and [host estimates](cepheid_fits.csv) use
+zero-based inclusive endpoints in the following table.
+
+| Fit | Rows in release order | Purpose |
+|---|---|---|
+| All anchors, no SN | 0–3129, 3207–3214 | Compare with the last distance column in [R22 Table 6](https://arxiv.org/pdf/2112.04510v3#page=30) |
+| N4258, no SN | 0–3129, 3209–3213 | Isolate one geometric anchor at fixed sample |
+| Calibrator | 0–3214 | Check R22 calibrator-only $M_B$ and shared terms |
+| Full | 0–3491 | Check R22 joint $M_B$ |
+| N4258 with SN | Full minus 3207, 3208, 3214 | Test whether simply deleting the other anchor constraints recovers fit 10 |
+
+The two MW absolute Cepheid constraints are in rows 3207–3208. LMC
+geometry is in 3214 and N4258 geometry in 3213 (0.032391 mag). Rows
+3209–3212 constrain the metallicity coefficient, a numerical parameter,
+the ground-to-HST zero point and slope correction respectively. The
+single-anchor refits retain other stellar samples for the common
+relation, with their distance parameters free. All-anchor distances
+agree with the ten Table 6 host distances within 0.00051 mag. The
+N4258-only, no-SN result differs from R24 by **−15.87 to +20.08 mmag**.
+The one-anchor joint refit has 3,442 degrees of freedom versus 3,454 in
+[R22 Table 5, fit 10](https://arxiv.org/pdf/2112.04510v3#page=28).
+[R24 footnote 2](https://arxiv.org/pdf/2408.11770v2#page=4) describes a
+host-dependent approximation to that variant. Releasing its accepted
+and rejected equations, the fitted calibration terms, recomputed
+covariance and host approximation operator would close this gap.
+Reusing the baseline mask cannot do that.
+
+[The relative covariance](relative_cov.csv) is in mag², in host order.
+It is for the fixed-selection N4258 no-SN refit alone. Write its
+host-minus-anchor linear operator as $K$ and the R22 calibrator-only
+absolute-magnitude row as $k$. The reported matrices are $KVK^T$ and
+the host table's signed $KVk^T$. All ten cross terms are negative. The
+direct geometric column cancels. Adding one mag to all Cepheid W in
+a host changes its relative distance by +1 mag and the other nine by
+zero. Adding it to the anchor changes all ten by −1 mag. A common shift
+of the ten host samples has response −0.281869 in R22 calibrator $M_B$,
+while the anchor sample has +0.199577. These are exact linear responses
+at the released design, weights and membership. Varying periods,
+metallicity or selection can change that operator.
+
+## Where the paired data re-enter the primary calibration
+
+[The SN crosswalk](calibrators.csv) follows all eleven events through
+R22 Table 6 and the [H0DN calibration
+rows](https://github.com/StefCas789/H0DN/blob/cc0a4b9f36e65470d514f254a3c5cffa463fbd94/data/sn1a_calib.dat)
+to **19 of 77** [Pantheon+ calibrator light
+curves](https://github.com/PantheonPlusSH0ES/DataRelease/tree/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR).
+The R22 FITS data identify host blocks via the design, with no individual
+SN manifest. Only the Pantheon+ release attaches CID and survey to
+each light curve. The signed GLS weights sum to **0.2483543** over
+these ten hosts, including the negative 2013dy weight in survey 56.
+A uniform +1 mag change in just their `CEPH_DIST` entries therefore
+changes the primary magnitude by −0.2483543 mag at fixed covariance.
+
+Using the symmetrized released STAT+SYS matrix, set
+$w=V_{cc}^{-1}1/(1^TV_{cc}^{-1}1)$. The primary estimator
+$w^T(m_b^{\rm corr}-{\rm CEPH\_DIST})$ gives **−19.2488845401 mag**
+and variance 0.00090635267135 mag². The fixed primary witness gives
+marginal χ² 0.03005073 on this one coordinate. The distinct R22
+FITS reductions give −19.2518073718 (calibrator) and −19.2529171120
+(full). These alternatives are not independent measurements.
+
+The script removes all 281 flagged CIDs from the shape selection and
+requires $z_{\rm HD}>0.01$, leaving 1,298 light curves of 1,228 events.
+None of the eleven remain. For the [published 20-bin
+selection](https://github.com/plumblang/plumb/blob/47478289c30abf580aaac6f5341c92248062901a/reductions/pantheon_plus/prepare.py),
+write $P$ for the GLS binning operator. All 20 signed cross terms
+$w^TV_{cs}P^T$ and the full binned covariance agree with std.
+This checks the primary calibration and its connection to the shape
+sample, without rescoring the rest of the primary witness.
+
+For a joint analysis we would also need
+$\operatorname{Cov}(d,m_b^{\rm corr}-{\rm CEPH\_DIST})w$ and
+$\operatorname{Cov}(d,m_{b,\rm retained}^{\rm corr})P^T$.
+Neither the primary's two-block covariance nor $KVk^T$ supplies these.
+They require the common stellar, anchor, photometric and SN calibration
+responses for the actual releases. The signs in $d=C-T-0.001$ apply
+to every shared term. A common sample label cannot determine a value.
