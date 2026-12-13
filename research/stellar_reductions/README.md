@@ -212,7 +212,7 @@ the machine release contains 3,130. Six selected stars exceed the upper
 100 d implied by [H0DN A.2.1](https://eprints.whiterose.ac.uk/id/eprint/240623/1/aa57993-25.pdf).
 They are N2442 105969, N4038 5006, 16265, 8342 and N5643 266712,
 101584. N4038 8342 at 121.1 d also exceeds the 120 d description in
-[R22 §4](https://arxiv.org/pdf/2112.04510v3#page=26). All stay in the
+[R22 §4](https://arxiv.org/pdf/2112.04510v3#page=25). All stay in the
 released operator. The precise fit-10 membership cannot be inferred
 from these summaries.
 
@@ -237,7 +237,7 @@ estimating the translation gives a maximum residual of 0.081 arcsec.
 All 38 periods agree to 2%. A registered star map is still needed.
 
 [R22 Sections 3.4–3.5](https://arxiv.org/pdf/2112.04510v3#page=19) and
-[§6.1](https://arxiv.org/pdf/2112.04510v3#page=37) require a host
+[§6.1](https://arxiv.org/pdf/2112.04510v3#page=38) require a host
 completeness cut, F814W−F160W within 0.8 mag of the host median and
 iterative rejection of the worst global outlier beyond 3.3σ in the
 baseline. Short monitoring removes M101 periods above 35 d. Variants
@@ -306,3 +306,28 @@ H15 lists 51.629 d and its phase column follows that choice. R22 retains
 sampling tests for competing periodicities. Adjudication needs the source
 registration, template fit and phase-dependent photometric corrections.
 This calculation replaces no periods or distances.
+
+## What changes with the geometric anchor
+
+[The same ten Cepheid host errors recur](anchor_reuse.csv) with N4258,
+LMC, MW and SMC. The [baseline network](https://github.com/StefCas789/H0DN/blob/cc0a4b9f36e65470d514f254a3c5cffa463fbd94/h0_constrainer/configs/config.ini#L37)
+excludes SMC. In the [released covariance construction](https://github.com/StefCas789/H0DN/blob/cc0a4b9f36e65470d514f254a3c5cffa463fbd94/h0_constrainer/h0_constrainer/equations.py#L335-L377)
+one error follows a host, method and source across anchors, another follows
+the geometric anchor, and a third follows the method, anchor and source.
+This is a stipulated noise model. We reconstruct its 40-row submatrix
+from the ten hosts, three Cepheid calibrations and one TRGB calibration.
+Its N4258 subtraction retains $0.025^2 + 0.035^2$ mag² in common.
+The study substitutes the F25 zero-point budget described above.
+
+The 30 Cepheid rows have rank 12. For $A$ equal to LMC or MW, every
+$(C_{i,N4258}-C_{i,A})-(C_{M101,N4258}-C_{M101,A})$ cancels both the
+model distances and all noise loadings. Yet 15 of 18 such data contrasts
+are nonzero. N1365 gives −51 and −50 mmag. N4536 gives +22 and +23 mmag.
+Four values printed to 0.001 mag could explain at most 2 mmag by rounding.
+These rows cannot be treated as exact observations of that singular
+Gaussian model. The [full network replay](https://github.com/plumblang/plumb/tree/47478289c30abf580aaac6f5341c92248062901a/reductions/h0dn)
+uses a range projection, which discards this information. The ten-pair
+study uses only one of the Cepheid calibrations. To transfer between them
+we need the anchor-specific fit responses, clipping and weight changes,
+and their induced covariance across host and anchor. The data contrasts
+themselves do not estimate this covariance.

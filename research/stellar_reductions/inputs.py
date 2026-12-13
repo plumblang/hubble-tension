@@ -21,6 +21,14 @@ PAIRS = {
     "anchors.dat": (H0DN + "anchors.dat", "de5f22badce85b772343cc2f0f260790a06480753075a7c6dc3ecb4dbc9b52e7"),
 }
 ANCHOR = "N4258"
+NETWORK = {
+    "sn1a_calib.dat": (H0DN + "sn1a_calib.dat",
+                       "653317c0763677bbc96cb15eed355e13c65e94078da93d317ddab86e9a399768"),
+    "config.ini": (H0DN.split("/data/")[0] + "/h0_constrainer/configs/config.ini",
+                   "c8746e9777a345fbc4e73f996d9b611c557f12623a9d2aafd7456bb3676c3c0b"),
+    "equations.py": (H0DN.split("/data/")[0] + "/h0_constrainer/h0_constrainer/equations.py",
+                     "1b4f8f81cd6f75cc241156ae1dbb80199cf4e58ab5752a0d5e4d2e9dff367236"),
+}
 HOSTS = {
     "M101": ("2011fe",),
     "N1365": ("2012fr",),

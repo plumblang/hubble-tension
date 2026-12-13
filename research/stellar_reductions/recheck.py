@@ -12,7 +12,7 @@ import numpy as np
 import cepheids
 import tips
 
-from inputs import (ANCHOR, CANDIDATE, HOSTS, PAIRS, STUDY, check_reference, evidence,
+from inputs import (ANCHOR, CANDIDATE, HOSTS, NETWORK, PAIRS, STUDY, check_reference, evidence,
                     page, prepare, read_json, require, unique, verify)
 
 
@@ -58,7 +58,7 @@ def host_data(raw, method, source, anchor=ANCHOR):
     rows = []
     for n, line in enumerate((raw / "host_data.dat").read_text().splitlines(), 1):
         cols = line.partition("#")[0].split()
-        if cols[3:6] == [method, anchor, source] and cols[0] in (*HOSTS, ANCHOR):
+        if cols[3:6] == [method, anchor, source] and cols[0] in (*HOSTS, anchor):
             rows.append((cols[0], (n, D(cols[1]), D(cols[2]))))
     return unique(rows)
 
@@ -104,6 +104,54 @@ def compare_reference(rows, std):
                 f"axis mismatch {h}")
         expected = dict(zip(data["columns"], (str(r[k]) for k in cols), strict=True))
         require(v == dict(label=h, values=expected), f"std mismatch {h}")
+
+
+def network(raw, pairs, out):
+    """Rebuild the overlapping H0DN block. Retain the null-space data too."""
+    config = (raw / "config.ini").read_text()
+    require("host_exclude_list = *jagb*, *mira*, b25, SMC" in config.splitlines(), "H0DN selection")
+    anchors = (ANCHOR, "LMC", "MW")
+    tables = {a: host_data(raw, "ceph_hst", "R22", a) for a in (*anchors, "SMC")}
+    geo = unique((t[0], float(t[2])) for l in (raw / "anchors.dat").read_text().splitlines()
+                 if (t := l.split()) and t[0] in anchors)
+    tip = host_data(raw, "trgb_jwst", "CCHP")
+    n = len(HOSTS)
+    # Factor columns: host measurement (shared between anchors), geometry, method/anchor.
+    hms = np.diag([float(r["a"]) for r in pairs] + [float(r["b"]) for r in pairs])
+    factor = np.zeros((4*n, 2*n+3+4))
+    data = []
+    for j, a in enumerate((*anchors, ANCHOR)):
+        table = tables[a] if j < 3 else tip
+        method = 0 if j < 3 else n
+        for i, h in enumerate(HOSTS):
+            ii = j*n+i
+            data.append(table[h][1])
+            require(float(table[h][2]) == hms[method+i, method+i], f"host-error reuse {a} {h}")
+            factor[ii, method+i] = hms[method+i, method+i]
+            factor[ii, 2*n+anchors.index(a)] = geo[a]
+            factor[ii, 2*n+3+j] = float(table[a][2])
+    require(np.linalg.matrix_rank(factor[:3*n]) == n+2, "three-anchor Cepheid rank")
+    pair = np.c_[np.eye(n), np.zeros((n, 2*n)), -np.eye(n)]
+    load = pair @ factor
+    require(not load[:, 2*n:2*n+3].any(), "non-cancelling direct geometry")
+    np.testing.assert_allclose(load @ load.T, np.diag(np.sum(hms.diagonal().reshape(2, n)**2, axis=0))
+                               + .025**2 + .035**2, rtol=0, atol=1e-17)
+    result = []
+    for i, h in enumerate(HOSTS):
+        row = dict(host=h)
+        for j, a in enumerate(tables):
+            line, mu, _ = tables[a][h]
+            row.update({a+"_line": line, a+"_mu": mu})
+            if j in (1, 2):
+                indices = [i, j*n+i, 0, j*n]
+                signs = [1, -1, -1, 1]
+                np.testing.assert_allclose(signs @ factor[indices], 0, rtol=0, atol=1e-17)
+                row[a+"_rectangle_mmag"] = int(1000*sum(s*data[k] for s,k in zip(signs, indices, strict=True)))
+        result.append(row)
+    evidence("anchor_reuse.csv", result, out)
+    tests = [r[a+"_rectangle_mmag"] for r in result[1:] for a in anchors[1:]]
+    print(f"H0DN ten-host block: {np.count_nonzero(tests)}/18 nonzero null contrasts, "
+          f"max={max(map(abs, tests))} mmag")
 
 
 def contrast_covariance(a, b, geometry, cz, tz, rho):
@@ -166,6 +214,8 @@ def main():
     for x, score in chi2.items():
         print(f"x={x}, T-C response={screened(x):.9f} mag, paired chi2={score:.9f}")
     if not args.pairs_only:
+        prepare(args.raw, NETWORK, args.fetch)
+        network(args.raw, rows, args.out)
         prepare(args.raw, tips.SOURCES, args.fetch)
         tips.recheck(args.raw, rows, args.out)
         prepare(args.raw, cepheids.SOURCES, args.fetch)
