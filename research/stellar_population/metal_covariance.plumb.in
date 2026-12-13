@@ -1,0 +1,58 @@
+-- One row per Cepheid. The signed edge integers equal 2^57 times covariance in mag^2.
+role metal.grid: Dimensionless
+assumption regime.assignment: regime
+    "Use the first 2593 R22 equations in release order. External checks bind host and pivot identities, binary32 FITS values and all 3132319 between-host cells. Row indices start at zero."
+assumption calibration.factor: calibration
+    "Only one term contributes between hosts. Its ideal edge is 4 times 10^-12 times the product of two signed nonzero integer steps. Allow relative error up to 10^-7 per edge. Select positive loadings at pivot rows 0, 1200 and 2006. This is a grid and rounding hypothesis."
+assumption regime.scope: regime
+    "The grid is for describing covariance. This supplies no likelihood for the stars' true abundances, no absolute choice of scale or sign and no evidence that one diagnostic is physically correct."
+
+artifact mode_axis: Axes from "data/mode_axis.json" rows 2593
+artifact mode: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/mode.csv" axes mode_axis rows 2593
+
+def eps = 1/10000000
+def radius(u,v,x) when x > 0 = 500000^2*u*v/(2^57*x)
+def lower(u,v,x) = radius(u,v,x)*(1-eps)/(1+eps)^2
+
+claim base_grid:
+    sum(i in mode, if -0.5 < (100000*i["metal"]/137438953472 + 869000 - i["base"]) < 0.5
+        then 1 else 0) == 2593
+  assuming regime.assignment, regime.scope
+  expect conditional_result
+  by exact_rational
+claim signs:
+    sum(i in mode, if i["edge1"]*i["step"] > 0 and i["edge2"]*i["step"] > 0 and
+        i["bridge"] > 0 and i["first"] < i["second"] then 1 else 0) == 2593
+  assuming regime.assignment, calibration.factor
+  expect conditional_result
+  by exact_rational
+claim lower_cells:
+    sum(i in mode, if (abs(i["step"])-0.5)^2 < radius(i["edge1"],i["edge2"],i["bridge"])*0.9999999/1.0000001^2
+        then 1 else 0) == 2593
+  assuming regime.assignment, calibration.factor
+  expect conditional_result
+  by exact_rational
+claim upper_cells:
+    sum(i in mode, if radius(i["edge1"],i["edge2"],i["bridge"])*1.0000001/0.9999999^2 < (abs(i["step"])+0.5)^2
+        then 1 else 0) == 2593
+  assuming regime.assignment, calibration.factor
+  expect conditional_result
+  by exact_rational
+claim orientation:
+    sum(i in mode, if i["step"] < 0 then 1 else 0) == 418 and
+    sum(i in mode, i["step"]) == 13163008 and
+    0.05076 < 13163008/(2593*100000) < 0.05077
+  assuming regime.assignment, calibration.factor, regime.scope
+  expect conditional_result
+  by exact_rational
+claim wrong_pivot:
+    lower(20039067500544,138982952271872,89676190842880) <= 7339^2
+  assuming regime.assignment, calibration.factor
+  expect conflict exact_witness
+  by exact_rational
+claim missing_edge:
+    radius(20039067500544,138982952271872,0) > 0
+  assuming regime.assignment, calibration.factor
+  expect blocked domain_violation
+  by exact_rational

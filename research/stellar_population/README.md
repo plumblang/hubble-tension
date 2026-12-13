@@ -60,11 +60,15 @@ and 0.003 mag of other host bias. Even with the assigned abundances
 held fixed, [all 2,662 stars at the released covariance](FULL_INFORMATION.md)
 give a power ceiling of 0.5740% at size 0.005 in that example.
 
-[Two independent abundance contrasts](SPECTROSCOPY.md) can cancel a
-common linear abundance slope before the brightness data are opened.
+[Two abundance contrasts measured before photometry](SPECTROSCOPY.md)
+can cancel a common linear abundance slope.
 The two contrasts use the same stars and can have correlated errors.
 Even then the weak example needs each contrast accurate to better
 than 0.0025 dex for guaranteed separation under the stated bias bounds.
+
+[Reconstruct the shared abundance calibration](CALIBRATION.md) from
+all 3,132,319 between-host covariance entries for 2,593 Cepheids. The
+precise numerical match leaves the physical abundance errors open.
 
 ## The premise that changes
 

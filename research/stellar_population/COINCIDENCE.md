@@ -184,14 +184,15 @@ if the two models can assign different abundances to one star.
 
 ### The source of the equalities
 
-[R22 `3.5, Eq. 9 and Appendix C](https://arxiv.org/pdf/2112.04510v3#page=21)
+[R22 Section 3.5, Eq. 9 and Appendix C](https://arxiv.org/pdf/2112.04510v3#page=21)
 infer abundances in external hosts from strong emission lines in H II
 regions and the stellar positions within their galaxies. The
-calibration of the line ratios introduces a shared uncertainty. The
-star-by-star assignments also depend on a fitted gradient in each
+calibration of the line ratios introduces a shared uncertainty. [One recovered loading per star](CALIBRATION.md) reproduces all
+between-galaxy entries of the released covariance in the 38 external
+hosts. The star-by-star assignments also depend on a fitted gradient in each
 galaxy. A shared shift of the diagnostic scale and separate errors in
 these gradients have different effects. R22 adopts a common LMC value
-of $-0.29\pm0.02$ dex from spectroscopy (`4.3). The sample mean alone
+of $-0.29\pm0.02$ dex from spectroscopy (Section 4.3). The sample mean alone
 does not determine each star's true abundance.
 
 The [release checks](test_abundance_errors.py) find 46 shared FITS values
@@ -212,7 +213,7 @@ external strong-line hosts preserves all 38
 FITS links. Moving only NGC 4258 by 0.000005 dex removes all eight
 of its links, including two of the four in the smaller design.
 
-[Hoffmann et al. `5.3 and Table 8](https://arxiv.org/pdf/1607.08658#page=14)
+[Hoffmann et al. Section 5.3 and Table 8](https://arxiv.org/pdf/1607.08658#page=14)
 give earlier host-gradient fits, including uncertainty in the NGC 4258
 intercept. That older scale uses one value each for NGC 5917 and NGC
 7250. The later FITS coordinates span 0.04912 and 0.07300 dex in those
