@@ -1,0 +1,104 @@
+-- Magnitude differences are numerical values in mag, assigned abundances in dex.
+role affine.design: Dimensionless
+assumption regime.design: regime
+    "Use all 515 fixed design rows. Target galaxies occupy codes 1 to 9. Two screened controls occupy 10 and 11. The periods are log10(P/10 d), the colours are in hundredths and the periods and abundances use 37 fractional bits. Each sign multiplies an absolute integer weight divided by one common denominator."
+assumption calibration.affine: calibration
+    "Each explanation has a free common intercept, period and colour slopes and an affine abundance term on its true coordinates. Each may separately fit any abundance errors bounded in magnitude by D, with slope at most 0.2 mag per dex for the abundance illustration. Other host biases are at most 0.003 mag in each direction per hypothesis. The design has no additional nonlinear term."
+assumption regime.layers: regime
+    "External rational checks group all monotone field layers by their nine target indicators. An upper entry bounds the layer's old calibration coefficient, allowing independent stellar coefficients from 4.11 through 5.17. The all-on 32-host example attains the largest coefficient W, between the supplied bounds, with fresh coefficient 4.11. The alternative family includes the q00 assignment."
+assumption stat.noise: statistical
+    "Hold the abundances fixed (D=0) for the numerical noise thresholds. Use centered Gaussian measurement errors with arbitrary correlations and each marginal standard deviation at most sigma. The sum of one-sided 0.995 and 0.9 normal quantiles is between 3.85738086 and 3.85738088. The test and converse arguments are external."
+
+artifact stars_axis: Axes from "data/stars_axis.json" rows 515
+artifact layers_axis: Axes from "data/layers_axis.json" rows 704
+artifact stars: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/stars.csv" axes stars_axis rows 515
+artifact layers: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/layers.csv" axes layers_axis rows 704
+
+def norm = 24270468095771303408474855977833747645201980121360000
+def share(h) = 100*sum(r in stars, if r["host"] == h then r["numerator"] else 0)/norm
+def bias = 0.003
+def signal(c,w) when w > 0 = 4.11*c/w
+def gap(a) = a-4*bias
+def critical(a) = gap(a)/(4*0.2)
+def force_mean(s,a) = (1+s)*a/2-s*bias-s*0.2*critical(a)
+def rival_mean(s,a) = a/2+s*bias+s*0.2*critical(a)
+def p_lo = signal(0.048,4.74158881)
+def p_hi = signal(0.048,4.74158880)
+def q_lo = signal(0.0146,4.61591116)
+def q_hi = signal(0.0146,4.61591115)
+
+claim all_positive:
+    sum(i in stars, if i["denominator"] == norm and 0 < 30*i["numerator"] <= norm and
+        i["sign"] == (if i["host"] < 10 then 1 else -1) then 1 else 0) == 515
+  assuming regime.design
+  expect conditional_result
+  by exact_rational
+claim target_and_control:
+    share(1) == 3 and share(2) == 22 and share(3) == 3 and share(4) == 20 and share(5) == 7 and
+    share(6) == 22 and share(7) == 9 and share(8) == 8 and share(9) == 6 and
+    share(10) == 20 and share(11) == 80
+  assuming regime.design
+  expect conditional_result
+  by exact_rational
+claim affine_balance:
+    sum(i in stars, i["sign"]*i["numerator"]) == 0 and
+    sum(i in stars, i["sign"]*i["numerator"]*i["period"]) == 0 and
+    sum(i in stars, i["sign"]*i["numerator"]*i["colour"]) == 0 and
+    sum(i in stars, i["sign"]*i["numerator"]*i["metal"]) == 0
+  assuming regime.design, calibration.affine
+  expect conditional_result
+  by exact_rational
+claim independent_noise:
+    0.22900276^2*norm^2 < sum(i in stars, i["numerator"]^2) < 0.22900277^2*norm^2
+  assuming regime.design
+  expect conditional_result
+  by exact_rational
+claim active_shares:
+    sum(r in layers, if r["share"] == 3*r["a"]+22*r["b"]+3*r["c"]+20*r["d"]+7*r["e"]+22*r["f"]+9*r["g"]+8*r["h"]+6*r["i"] and
+        0 < r["share"] <= 100 and r["upper"] > 0 then 1 else 0) == 704
+  assuming regime.design, regime.layers
+  expect conditional_result
+  by exact_rational
+claim proper_subsets:
+    sum(r in layers, if r["mapped"] == 0 and r["share"] < 100 and 100*r["upper"] < (r["share"]-0.9)*4.74158880 then 1 else 0) == 351 and
+    sum(r in layers, if r["mapped"] == 1 and r["share"] < 100 and 100*r["upper"] < (r["share"]-0.9)*4.61591115 then 1 else 0) == 351
+  assuming regime.design, regime.layers
+  expect conditional_result
+  by exact_rational
+claim common_step:
+    sum(r in layers, if r["mapped"] == 0 and r["share"] == 100 and 4.74158880 < r["upper"] < 4.74158881 then 1 else 0) == 1 and
+    sum(r in layers, if r["mapped"] == 1 and r["share"] == 100 and 4.61591115 < r["upper"] < 4.61591116 then 1 else 0) == 1
+  assuming regime.layers
+  expect conditional_result
+  by exact_rational
+claim positive_signal:
+    signal(0.0427,4.74158881) > 0.03701227 and signal(0.01424,4.61591116) > 0.01267927 and
+    0.0416063070 < p_lo < p_hi < 0.0416063072 and 0.0129998169 < q_lo < q_hi < 0.0129998170
+  assuming regime.design, regime.layers
+  expect conditional_result
+  by exact_rational
+claim abundance_boundary:
+    0.0012497711 < critical(q_lo) < critical(q_hi) < 0.0012497712 and
+    0.0370078838 < critical(p_lo) < critical(p_hi) < 0.0370078840 and
+    force_mean(1,q_lo) == rival_mean(1,q_lo) and force_mean(-1,q_lo) == rival_mean(-1,q_lo) and
+    force_mean(1,q_hi) == rival_mean(1,q_hi) and force_mean(-1,q_hi) == rival_mean(-1,q_hi)
+  assuming regime.design, regime.layers, calibration.affine
+  expect conditional_result
+  by exact_rational
+claim precision:
+    2*0.0038376178*3.85738088 < gap(p_lo) and 2*0.0038376179*3.85738086 > gap(p_hi) and
+    2*0.0001295978*3.85738088 < gap(q_lo) and 2*0.0001295980*3.85738086 > gap(q_hi)
+  assuming regime.design, regime.layers, calibration.affine, stat.noise
+  expect conditional_result
+  by exact_rational
+claim guaranteed_without_abundance_control:
+    gap(q_hi) > 4*0.2*0.00125
+  assuming regime.design, regime.layers, calibration.affine
+  expect conflict exact_witness
+  by exact_rational
+claim undefined_gain: signal(0.048,0) > 0
+  assuming regime.layers
+  expect blocked domain_violation
+  by exact_rational

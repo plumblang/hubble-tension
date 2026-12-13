@@ -50,6 +50,16 @@ metallicities link NGC 4258 to a target host. A common calibration
 curve must agree at the linked stars. The result depends on how
 accurately these catalogue assignments represent the physical inputs.
 
+[A different weighting of the original 515 stars](AFFINE.md) gives
+every star positive weight on its side. With an affine calibration
+law, it reaches the sharp precision limit under arbitrary Gaussian
+correlations at fixed correction. If each explanation fits an unknown
+abundance offset in each host, even 0.00125 dex per fit can make all
+515 means identical in the weak example with a slope of 0.2 mag/dex
+and 0.003 mag of other host bias. Even with the assigned abundances
+held fixed, [all 2,662 stars at the released covariance](FULL_INFORMATION.md)
+give a power ceiling of 0.5740% at size 0.005 in that example.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with

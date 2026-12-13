@@ -15,6 +15,12 @@ property of a catalogue design. They give no evidence that the stars
 have exactly equal chemical abundances or that either calibration
 error is present.
 
+Throughout this calculation both models evaluate their calibration
+functions at the same underlying abundances. If the observations leave
+room for [a separate nuisance fit under each model](AFFINE.md), even
+affine functions can agree on the full 515-star design in a weak
+example. The two questions require different nuisance assumptions.
+
 ## What is observed
 
 Imagine remeasuring the same stellar populations and their host
