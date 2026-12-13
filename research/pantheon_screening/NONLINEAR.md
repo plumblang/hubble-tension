@@ -130,7 +130,8 @@ comes from `1000000001`, giving power **above 0.15246796**.
 
 **Why larger signals are covered.** The full acceptance region is an
 intersection of half-spaces. Its Gaussian probability $p(s)$ is log-concave
-along each ray by Prékopa's marginal theorem. Indeed the density with
+along each ray by [Prékopa's marginal theorem](https://arxiv.org/pdf/1404.5886#page=13).
+Indeed the density with
 affine mean times the indicator of this convex region is jointly
 log-concave in the observation and $s$. We have
 $p(\ell_u)<0.848<0.995\le p(0)$. For $s>\ell_u$,

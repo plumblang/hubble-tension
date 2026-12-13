@@ -85,7 +85,9 @@ must work for that pair.
 The smallest $D_u$ is 1.667955 to rounding, for the pattern with only
 NGC 7250 responding among the ten. At five repetitions even that
 optimal test has power below 87.572%. This proves the exact integer
-threshold of six. At one repetition the upper limit is 18.20%.
+threshold of six. At one repetition this gives a ceiling of 18.20%.
+Using [four alternatives](NONLINEAR.md) gives a sharper ceiling of
+15.4829% and a different test guarantees at least 15.2467%.
 For any one fixed signed linear contrast the best worst-case separation
 is between 1.2744059 and 1.2744061 per vector. Nine repetitions fall
 short and ten suffice. Allowing different linear weights by repetition

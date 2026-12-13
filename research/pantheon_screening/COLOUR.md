@@ -8,8 +8,9 @@ Cepheid calibration error predicts zero. Giving each filter its own
 free slope destroys this guarantee for any single signed linear contrast.
 
 The most sensitive such contrast using all ten hosts has **9.66% worst-case
-power** at size 0.005 in a specified Gaussian experiment. Even a general
-test cannot guarantee 18.20%. These are limits on a hypothetical repetition
+power** at size 0.005 in a specified Gaussian experiment. For an
+[unrestricted test](NONLINEAR.md) the best worst-case power lies
+between 15.2467% and 15.4829%. These are limits on a hypothetical repetition
 of a fixed design. The existing galaxies were used for development.
 
 ## Measurement model
@@ -222,6 +223,8 @@ colours in the weights and application. Physical colour errors remain.
   simple Gaussian means has power below **18.1974%**. The unrestricted
   test must handle this pair too. This ceiling does not apply to a
   different experiment with external constraints on the colour law.
+  [Four alternatives](NONLINEAR.md#upper-bound-for-every-test) give
+  the tighter 15.4829% ceiling stated above.
 
 ### Why two free slopes break the signed test
 
@@ -231,8 +234,10 @@ give $c_{\rm M101}=-(0.138/0.026)c_{7250}$. The pattern with NGC 7250
 alone requires $c_{7250}>0$. The pattern with NGC 7250 and M101 alone
 then has negative response. Both occur in the enumeration before any
 paired outcome cuts. This rules out a single uniformly signed linear
-contrast against that larger nuisance class. A two-sided or nonlinear
-procedure is a different question.
+contrast against that larger nuisance class. [Several directions
+together](PRECISION.md#how-much-does-missing-covariance-cost) still
+attain 90% guaranteed power at the precision of 50 independent
+ten-host vectors under the diagonal working covariance.
 
 ## Reproduction
 
