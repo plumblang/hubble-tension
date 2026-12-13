@@ -67,7 +67,10 @@ A prespecified Gaussian experiment would have 76 residual degrees of
 freedom after fitting the intercept and 77 at a fixed point.
 
 The paired distances reuse observations. The primary also retains a
-cross-covariance with the SN shape bins. Adding these diagnostics to
+cross-covariance with the SN shape bins. The [joint calculation](../stellar_joint/README.md)
+restores that block and conditions the 76 residual contrasts on the
+retained 21 coordinates. The wide example still scores 147.863 above
+the uniform shift in this conditional term. Adding the marginal scores to
 either score as independent evidence would double count data. A new
 test would need an outcome-independent choice of model, ordering,
 selection and decision rule, the selection response and a joint covariance

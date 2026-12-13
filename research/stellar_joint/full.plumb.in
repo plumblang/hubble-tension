@@ -1,0 +1,47 @@
+import std.cosmology.lcdm (flat_lcdm_background)
+import std.cosmology.flrw (cosmo.redshift)
+import std.astronomy.supernovae.pantheon_plus (pantheon_calibrators_77, pantheon_disjoint_1298, sn.pantheon_disjoint_mb, calibration.pantheon_cepheid_distances, calibration.pantheon_disjoint)
+import std.astronomy.supernovae.shoes_2022 (calibration.shoes_2022_baseline, calibration.sn_standardization, r22_anand_common_events)
+import std.astronomy.ladder.parallax (ngc4258_maser, lmc_deb)
+import std.astronomy.ladder.mw_parallax (riess21_mw_inputs)
+
+role joint.indicator: Dimensionless
+role joint.calibrator(d: joint.indicator): mag
+
+assumption regime.joint_projection: regime
+    "Use the pinned Pantheon+ table, fixed disjoint selection, marginal GLS shape operator, and symmetrized same-release STAT+SYS covariance with both axes attached by $assignment. The 77 calibrator rows and 20 shape coordinates have one joint Gaussian law."
+assumption regime.fixed_response: regime
+    "At the original fixed campaign point hold host membership, selection, Cepheid fits, SN standardization, covariance, and expansion prediction fixed. Apply 11.25 log10(1+x) mag to each responding host."
+assumption stat.joint_gaussian: statistical
+    "Treat the 77 calibrator magnitudes and 20 projected shape coordinates as one Gaussian vector with the original same-release cross covariance."
+
+artifact coordinates: Axes from "data/axes.json" rows 97
+artifact values: CSV[mag] layout table labels "id" from "data/values.csv" axes coordinates rows 97
+artifact covariance: FITS from "data/covariance.fits" axes coordinates, coordinates
+
+inference joint_observation: Vector[coordinates, mag] {
+  value values["value"]
+  noise gaussian(cov = covariance) assuming stat.joint_gaussian
+  derived from pantheon_calibrators_77, pantheon_disjoint_1298,
+      ngc4258_maser, lmc_deb, riess21_mw_inputs, r22_anand_common_events,
+      benchmark.pantheon_plus_magnitude_covariance,
+      benchmark.des_cid1248677, benchmark.sn2006ob_event
+  conditioned on fixed_joint_projection requires calibration.pantheon_cepheid_distances,
+      calibration.pantheon_disjoint, calibration.sn_standardization,
+      regime.joint_projection, regime.fixed_response
+}
+
+theory fixed_case extends flat_lcdm_background {
+  param x in [0, 0.15]
+  assume regime.joint_projection, regime.fixed_response
+  predict joint.calibrator(d) = M_B + d * 11.25 mag * log10(1+x)
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.shoes_2022_baseline, calibration.sn_standardization,
+        regime.fixed_response
+}
+
+compare full: joint_observation ~ fixed_case
+  at little_h = 0.6834, b = 0.02238, bc = 0.1398,
+      M_B = -19.408 mag, delay = 0.25 Gyr, x = $x
+  expect compared
+  by gaussian_ldlt
