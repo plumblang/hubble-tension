@@ -223,6 +223,43 @@ class Study(unittest.TestCase):
         with self.assertRaises(ValueError):
             upper_bound((s, x, v), beta, np.zeros(1), 3, Fraction(0))
 
+    def test_within_host_sensitivity(self):
+        trials, _ = experiments(self.data)
+        amplitude = TARGET / -(self.fits["calibrator"].weight @ trials["existing"][0])
+        s, x, v = trials["host_dependence"]
+        rows = x[3215:] / 100
+        metric = v[3215:, 3215:] / 10000
+        np.testing.assert_array_equal(v[3215:, :3215], 0)
+        np.testing.assert_array_equal(rows[:, 42], 1)
+        hosts = rows[:, :37].argmax(axis=1)
+        np.testing.assert_array_equal(np.diag(metric), 0.01)
+        np.testing.assert_array_equal(
+            metric - np.diag(np.diag(metric)),
+            0.0001 * ((hosts[:, None] == hosts) & ~np.eye(len(hosts), dtype=bool)),
+        )
+        for n in (31, 32, 33):
+            trial = gls(s, x, v, np.arange(3215 + n))
+            self.assertEqual(bool(amplitude * trial.chi2**0.5 > LIMIT), n == 33)
+        # A simple exact two-host check of the integer allocation bound.
+        original = (np.zeros(1), np.zeros((1, 46)), np.eye(1))
+        beta = np.zeros(46)
+        beta[:2] = [1, 0.75]
+        rho = Fraction(1, 2)
+        for n in (0, 1, 2, 5, 9):
+            score = upper_bound(original, beta, np.zeros(1), n, Fraction(1), rho)
+
+            def information(k):
+                return Fraction(100 * k) / (1 + (k - 1) * rho)
+
+            exact = max(
+                information(k) + Fraction(9, 16) * information(n - k)
+                for k in range(n + 1)
+            )
+            self.assertEqual(score, exact)
+        for invalid in (Fraction(-1, 5), Fraction(1), 0.01):
+            with self.assertRaises(ValueError):
+                upper_bound(original, beta, np.zeros(1), 2, Fraction(1), invalid)
+
 
 if __name__ == "__main__":
     unittest.main()

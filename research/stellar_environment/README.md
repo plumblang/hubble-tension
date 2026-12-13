@@ -163,6 +163,10 @@ amplitude at $A=C/0.88170611\simeq0.1745441$ mag using the original fit.
 Do not rescale the signal when changing the design. This is a fixed-direction
 experiment, separate from the worst-case question. A size-0.005 test needs
 $D\ge \Phi^{-1}(0.995)+\Phi^{-1}(0.90)\simeq3.857381$ for 90% power.
+With unit step $s$ and its fitted residual $r=s-X\hat b$, reject for
+$-r^TV^{-1}y/\sqrt{r^TV^{-1}r}>\Phi^{-1}(0.995)$. The minus sign follows
+from brightening. Since $r^TV^{-1}X=0$, the statistic is standard Gaussian
+under any fitted null and has mean $D$ under the alternative.
 
 Even perfectly measured Cepheids in these hosts leave power below **82.58%**
 with the present supernova information. Shift each affected host's distance
@@ -202,10 +206,24 @@ $$
  Q(r) \le 2u^Tr-u^TVu+\|S(r-Vu)\|^2/m.
 $$
 
-Exact integer products certify the upper bound. Three [native GLS
+**Sensitivity to dependence.** Give the extra events in each host pairwise
+correlation 0.01 while keeping distinct hosts independent and the new data
+independent of the old. Now even 32 events give less than 89.994% power
+under any allocation. Adding one extra event in M101 and one in NGC 7329
+to the 31 above gives 33 and exceeds 90.14%. To check necessity, a block
+of $j$ events with equicorrelation $\rho$ has mean variance
+$0.01[1+(j-1)\rho]/j$. Use $f(j)=j/[1+(j-1)\rho]$, with $f(0)=0$.
+Replace the last term of the upper bound by the sum of the $n$ largest
+increments $100(a_hb)^2[f(j)-f(j-1)]$ over hosts and $1\le j\le n$.
+This covers every allocation, since its added information sums exactly
+$n$ such terms at the proposed $b$. The 1% correlation is a stress test.
+
+Exact integer products certify the upper bounds. Four [native GLS
 fits](design.plumb.in) enclose the original response, the intercept fit
-and the feasible 31-event design. The extra rows are scaled by ten so their
-variances are exactly one. A diagnostic cut of 488 on the unit-step score
+and both feasible designs. Extra rows are scaled by ten for independent
+errors and 100 for correlated errors, making the new covariances integral.
+Synthetic coefficients stay inside the diagnostic fit.
+A diagnostic cut of 488 on the unit-step score
 checks the expected conflict. The power proof separately uses the fitted
 amplitude enclosure and rational Gaussian integrals.
 
@@ -257,7 +275,7 @@ It requires less than $10^{-7}$ mag error for each fit individually.
 
 From the study root use the [same dependencies and Plumb source](../cepheid_response/README.md#reproduce).
 The two extra files contain published stellar identifiers and field data.
-The two generated workspaces together require about 450 MB.
+The two generated workspaces together require about 500 MB.
 
 ```sh
 base=research/stellar_environment

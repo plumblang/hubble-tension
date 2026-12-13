@@ -57,7 +57,11 @@ def experiments(data):
     extra = np.repeat(rows, [EXTRA.get(label, 0) for label in labels], axis=0)
     if len(extra) != 31:
         raise ValueError("unexpected design size")
-    # Multiply each extra equation by ten. Unit variance is exact in FITS.
+    # Multipliers 10 and 100 make both added covariance blocks exact in FITS.
+    related = np.vstack(
+        [extra, rows[labels.index("M101")], rows[labels.index("N7329")]]
+    )
+    same = related[:, :37] @ related[:, :37].T
     return {
         "existing": (stars, x, cov),
         "perfect_cepheids": (
@@ -69,6 +73,11 @@ def experiments(data):
             np.r_[stars, np.zeros(31)],
             np.vstack((x, 10 * extra)),
             block_diag(cov, np.eye(31)),
+        ),
+        "host_dependence": (
+            np.r_[stars, np.zeros(33)],
+            np.vstack((x, 100 * related)),
+            block_diag(cov, 99 * np.eye(33) + same),
         ),
     }, rows
 
@@ -90,7 +99,7 @@ def prepare(study, work, trials):
         if key == "perfect_cepheids":
             columns = [params[42]]
             labels = axes[3130:3207]
-        elif key == "additional":
+        elif key in {"additional", "host_dependence"}:
             for i, row in enumerate(x[3215:]):
                 label = f"synthetic_{i:02d}_host_{np.argmax(row[:37]):02d}"
                 labels.append(dict(axes[0], id=label))
@@ -106,11 +115,17 @@ def prepare(study, work, trials):
             fits.writeto(folder / f"{key}_{letter}.fits", image)
         text = template.substitute(
             mask=key,
+            noise={
+                "existing": "No extra data are used.",
+                "perfect_cepheids": "Allow one common intercept on the supernova equations after absorbing all stellar shifts into host distances.",
+                "additional": "An extra standardized supernova independently constrains its host modulus plus M_B with sigma 0.1 mag.",
+                "host_dependence": "Each new supernova has sigma 0.1 mag on host modulus plus M_B. New events in one host have pairwise correlation 0.01. New events in different hosts are independent and new events are independent of all original rows.",
+            }[key],
             n=len(signal),
             columns=x.shape[1],
             budget=488,
             expected="conflict certified_enclosure"
-            if key == "additional"
+            if key in {"additional", "host_dependence"}
             else "compared",
         )
         (work / f"{key}.plumb").write_text(text)
@@ -130,7 +145,7 @@ def numerical(trials):
     return answers
 
 
-def propose(original, channels, n):
+def propose(original, channels, n, rho=0):
     """Propose a nuisance vector for an upper bound valid at every allocation."""
     s, x, v = original
     lower = cholesky(v, lower=True)
@@ -140,15 +155,17 @@ def propose(original, channels, n):
     rhs = a.T @ z
 
     def nuisance(weights):
+        counts = weights / (1 + rho * (weights - 1))
         return np.linalg.solve(
-            normal_matrix + 100 * channels.T @ (channels * weights[:, None]), rhs
+            normal_matrix + 100 * channels.T @ (channels * counts[:, None]), rhs
         )
 
     def cost(weights):
         beta = nuisance(weights)
         diff = z - a @ beta
         grad = 100 * (channels @ beta) ** 2
-        return -(diff @ diff + weights @ grad), -grad
+        scale = 1 + rho * (weights - 1)
+        return -(diff @ diff + (weights / scale) @ grad), -grad * (1 - rho) / scale**2
 
     # Optimize in approximate magnitudes to keep numerical scales modest.
     def scaled(weights):
@@ -171,10 +188,15 @@ def propose(original, channels, n):
     return beta, u
 
 
-def upper_bound(original, beta, precision_residual, n, floor):
+def upper_bound(original, beta, precision_residual, n, floor, rho=F(0)):
     """Bound Q(s-X beta) and the most informative n future rows with integer products."""
     s, x, v = original
-    if n < 0 or floor <= 0 or not np.isin(s, (0, 1)).all():
+    if (
+        n < 0
+        or floor <= 0
+        or not np.isin(s, (0, 1)).all()
+        or not (isinstance(rho, F) and 0 <= rho < 1)
+    ):
         raise ValueError("invalid design certificate inputs")
     for array in (x, v):
         np.testing.assert_array_equal(array.astype(np.float32), array)
@@ -191,8 +213,15 @@ def upper_bound(original, beta, precision_residual, n, floor):
         power = -((math.frexp(float(row[i]))[1] - 1) // 2)
         error += ((r - vu) << max(0, power)) ** 2
     current = F(centre, scale << 96) + F(error, scale**2) / floor
-    maximum = max((b[i] + b[42]) ** 2 for i in range(37))
-    return current + F(n * 100 * maximum, 1 << 192)
+    # A host with j equicorrelated observations carries j/(1+(j-1)rho)
+    # independent observations' worth of information along its common mean.
+    effective = [F(j) / (1 + (j - 1) * rho) for j in range(n + 1)]
+    increments = [
+        F(100 * (b[i] + b[42]) ** 2, 1 << 192) * (right - left)
+        for i in range(37)
+        for left, right in zip(effective, effective[1:])
+    ]
+    return current + sum(sorted(increments, reverse=True)[:n])
 
 
 def guarantee(estimates, trials, channels, directory):
@@ -231,15 +260,26 @@ def guarantee(estimates, trials, channels, directory):
         and normal(F("3.51349") - F("2.575829"))[1] < F("0.8258")
     ):
         raise ValueError("Cepheid-only ceiling not verified")
+    beta, u = propose(original, channels, 32, rho=0.01)
+    related = upper_bound(original, beta, u, 32, floor, rho=F(1, 100))
+    if not (
+        amax**2 * related < F("3.85702") ** 2
+        and normal(F("3.85702") - F("2.575829"))[1] < F("0.89994")
+        and amin**2 * bounds["host_dependence"][1][0] > F("3.86552") ** 2
+        and normal(F("3.86552") - F("2.575830"))[0] > F("0.90140")
+    ):
+        raise ValueError("within-host correlation sensitivity not established")
     amp = TARGET / -estimates["existing"][0]
     print(f"Step {amp:.9f} mag from effective weight {-estimates['existing'][0]:.9f}")
     for key, value in [
         *((k, v[1]) for k, v in estimates.items()),
         ("any_30_ceiling", float(upper)),
+        ("related_32_ceiling", float(related)),
     ]:
         dist = amp * np.sqrt(value)
         print(f"{key:18} D={dist:.7f} power={ndtr(dist - ndtri(0.995)):.8f}")
     print(f"Verified maximum for 30 below {LIMIT:.8f} and witness for 31 above it.")
+    print("At 1% correlation among new events in each host, the minimum is 33.")
 
 
 def run(binary, source, directory, study, workspace, replay):
