@@ -5,11 +5,13 @@ import unittest
 from fractions import Fraction as Q
 from itertools import product
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 from scipy.special import spherical_jn
 
 import cmb
+import coupling as c
 import margins
 import recovery as r
 import replay
@@ -34,6 +36,22 @@ class Physics(unittest.TestCase):
         self.assertAlmostEqual(radius, 140.73532346, delta=1e-6)
         self.assertGreater(s.fluid(dict(params, fEDE=0.), z)[1], radius)
 
+    def test_peak_from_densities(self):
+        def sample(zc, fraction):
+            def values(a, vars):
+                self.assertEqual(vars, ["tot", "de"])
+                z = 1/a-1
+                tot = 1+z
+                return dict(tot=tot, de=tot*fraction*np.exp(-((z-zc)/100)**2))
+            return SimpleNamespace(get_background_densities=values)
+
+        z, f = s.camb_peak(sample(10**3.54, .09))
+        self.assertAlmostEqual(z, round(10**3.54, 1))
+        self.assertAlmostEqual(f, .09, places=7)
+        for history in (sample(3300, .09), sample(10**3.54, .1), sample(5000, .09)):
+            with self.assertRaisesRegex(ValueError, "missed scalar peak"):
+                s.camb_peak(history)
+
     def test_growth(self):
         k = np.geomspace(.001, 1., 9)
         spectra = k[None, :] * (1 + np.array(s.Z_PK)[:, None])**-1.6
@@ -49,6 +67,25 @@ class Physics(unittest.TestCase):
             group[1, 0] += 2
         a, pa, p, pp = cmb.separation(m, ref)
         self.assertTrue(0 < pa < a and 0 < pp < p)
+
+    def test_polarization_convention(self):
+        y = np.array([3., 1., -2.])
+        diag = np.array([2., .3, 5.])
+        unit = np.array([3.2, 1.5, 2.5])
+        projected = y, np.diag(diag), unit[:, None]
+
+        def score(likes, cl, gain, pol):
+            tt, te, ee = unit/gain**2
+            act = [tt, te/pol, ee/pol**(1 if likes == "wrong" else 2)]
+            plik = [tt, te, ee]
+            return dict(act=sum((act-y)**2/diag), plik=sum((plik-y)**2/diag))
+
+        with (patch.object(cmb, "act", return_value=projected),
+              patch.object(cmb, "plik", return_value=projected),
+              patch.dict("sys.modules", {"spectral_point": SimpleNamespace(cmb_scores=score)})):
+            cmb.check_scores(None, "correct", None)
+            with self.assertRaisesRegex(ValueError, "CMB release disagreement"):
+                cmb.check_scores(None, "wrong", None)
 
     def test_shell_primitives(self):
         k = np.array([.0005, .001, .005, .01, .1, .2, 1.2, 2.4])
@@ -100,6 +137,17 @@ class Recovery(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "bad mock"):
                 e.fit(truth, data[:-1])
 
+    def test_wrong_acoustic_pattern(self):
+        for i in (0, 1):
+            # Keep the declared distances and ruler fixed. Change the oscillations themselves.
+            source = toy(i)
+            source.w = lambda k: source.nw(k)*.07*np.sin(101*k)*np.exp(-12*k*k)
+            e = r.Experiment(self.g, toy(i))
+            fit = e.fit(*e.inject(source))
+            np.testing.assert_array_equal(fit.truth, [1., 1.])
+            self.assertAlmostEqual(fit.fitted[0], 100/101, delta=1e-4)
+            self.assertTrue(fit.flagged(i == 0))
+
     def test_native_mapping_and_volume(self):
         e, m = self.exp, toy()
         m.lin.h *= 1.02
@@ -126,6 +174,40 @@ class Recovery(unittest.TestCase):
         fits.pop("LRG2")
         with self.assertRaisesRegex(ValueError, "missing or reordered"):
             replay.calibrated(fits, (0., 0.))
+
+
+class Coupling(unittest.TestCase):
+    def test_long_mode_cancellation(self):
+        k, mu, nu, phi = .15, .55, .8, .3
+        for p in (1e-7, 1e-8):
+            q = np.sqrt(k**2+p**2-2*k*p*nu)
+            args = (k, mu, p, q, nu, phi, np.ones(2), 2., .8, 2., .8)
+            # Shifted uniform and galaxy densities cancel the matched 1/p term.
+            self.assertLess(abs(c.kernel(*args, 15.)), 10.)
+            self.assertGreater(abs(c.kernel(*args, 1e11)), 1e5)
+
+    def test_isolate_quadratic_bias(self):
+        # The even part of the +1 and -1 runs minus b2=0 is a scalar convolution.
+        # Integrate directly over both sides of the triangle without the half-space trick.
+        k = .135
+        source = SimpleNamespace(nw=lambda x: 0*x, w=lambda x: np.exp(-50*x*x))
+        args = (np.array([.99, 1.03]), 1.5, .8, 1.6, .9, 15.)
+        terms = c.Quadrature(True).integral(k, .32, source, args)
+        observed = .5*(terms[3]+terms[4])-terms[0]
+        u, w = np.polynomial.legendre.leggauss(90)
+        u, w = (u+1)/2, w/2
+
+        def radial(x):
+            return x*source.w(x)*np.exp(-(x/.35)**4)
+
+        integral = 0.
+        for lo, hi in ((.0001, k-.0001), (k-.0001, k+.0001), (k+.0001, .9)):
+            p = (lo + u*(hi-lo))[:, None]
+            q0 = np.maximum(abs(p-k), .0001)
+            q = q0 + u*(p+k-q0)
+            integral += (hi-lo) * (w @ (radial(p)*(p+k-q0)*radial(q)) @ w)
+        expected = integral / (8*np.pi**2*k)
+        self.assertAlmostEqual(observed/expected, 1., places=9)
 
 
 class ConditionalBounds(unittest.TestCase):
@@ -166,9 +248,24 @@ class ConditionalBounds(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate|missing"):
                 margins.hull(broken)
 
+    def test_extension(self):
+        with (s.HERE / "shifts.csv").open() as f:
+            box = margins.hull(list(csv.reader(f))[1:])
+        with (s.HERE / "coupling.csv").open() as f:
+            rows = list(csv.reader(f))
+        new = margins.extend(box, iter(rows))
+        self.assertTrue(all(c <= a <= b <= d for (a, b), (c, d) in zip(box, new, strict=True)))
+        self.assertEqual([i for i in range(len(new)) if box[i] != new[i]], [0, 2, 4, 6, 8, 10])
+        for bad in (rows[:-1], rows+[rows[-1]]):
+            with self.assertRaisesRegex(ValueError, "duplicate|missing"):
+                margins.extend(box, iter(bad))
+
     def test_brackets(self):
-        with (s.HERE / "margins.csv").open() as f:
-            results = list(csv.DictReader(f))
+        for name in ("margins", "extended"):
+            with (s.HERE / (name+".csv")).open() as f:
+                self.check_bracket(list(csv.DictReader(f)))
+
+    def check_bracket(self, results):
         self.assertEqual(len(results), 12)
         for mode in ("lya", "all"):
             rows = [row for row in results if row["extra"] == mode]

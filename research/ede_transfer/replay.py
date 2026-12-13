@@ -52,6 +52,10 @@ def response(run, models, params, obs, cov, noise):
             for mode in modes:
                 truth, data = test.inject(source, mode)
                 fit = test.fit(truth, data)
+                if (run, name, mode) == ("base", "ede", "full"):
+                    for axis, label in enumerate(("iso", "AP")[:test.n]):
+                        print(tracer[0], label, "target", f"{truth[axis]:.7f}",
+                              "fit", f"{fit.fitted[axis]:.7f}", "shift %", f"{100*fit.shift[axis]:.5f}")
                 if name == "fid":
                     s.require(np.max(abs(fit.shift)) < 1e-5, "failed fiducial self-recovery")
                     wrong = r.Fit(truth/[1.01, 1], fit.fitted, fit.cost)
