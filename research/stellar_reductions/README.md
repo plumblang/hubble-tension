@@ -1212,3 +1212,111 @@ dependence, extinction, true blends, rejected detections and a
 forward reduction through the original exposures, masks, fitting,
 calibration and selection with joint errors. No correction from
 these experiments is added to the working covariance.
+
+## Relating the plotted tips to earlier source rows
+
+[Hoyt's electronic Figure 7 set](https://content.cld.iop.org/journals/0004-637X/1002/1/11/revision1/apjae29ebfigset7.tar.gz)
+contains the two-dimensional edge measurements and the apparent
+colour–magnitude diagrams of the same 13 fields. The [article](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb#apjae29ebf7)
+displays M101. The [preprint](https://arxiv.org/pdf/2503.11769v1#page=13)
+illustrates N4424. The supplementary JPEGs contain no sky coordinates
+or identifiers. They allow a check on the corrections and on which
+earlier photometry appears in the two N4258 disk panels.
+
+Run `python3 -B research/stellar_reductions/cmd_matches.py "$raw" --fetch`
+and `python3 -B research/stellar_reductions/test_cmd.py`. This check
+uses Pillow (tested with 13.0.0), the pinned figure set, the preprint
+and the earlier [Lee et al. release](https://zenodo.org/records/14502265).
+The decoding, axis calibration and [ellipse measurement](cmd_figures.py)
+use the high-resolution members only.
+
+### What changes between plot and table
+
+Locate the frame lines, check the magnitude tick spacing and fit the
+red dashed ellipse in the left and centre panels in magnitude units.
+Use a general conic as the starting point and minimize its implicit
+residual divided by the gradient norm with a soft absolute loss.
+This avoids assuming Table 2's axes or slope. The [measured
+semiaxes](cmd_ellipses.csv) agree with Table 2 within 0.0009 mag.
+Separate fits to the two drawings agree in each centre coordinate
+within 0.00034 mag. A plot pixel spans about 0.0024 mag in colour
+and 0.003 mag in F115W. The displayed digits permit numerical replay.
+Agreement between repeated renderings does not bound the systematic
+error in digitizing the plot.
+
+Fit the difference between the plotted and extinction-corrected
+centres as a multiple of the printed $E(B-V)$ through the origin,
+using the ten hosts and no anchors. The factors are 0.7933 in colour
+and 0.8834 in F115W, with residuals below 0.0012 mag for the hosts.
+For N4258 Halo and Inner the F115W residual is below 0.0008 mag.
+For Outer the plotted F115W centre **24.17705** minus Table 2's
+24.155 leaves an additional **+0.00968 mag** after this empirical
+adjustment. The colour residual is −0.00044 mag. The fit pools
+both long-wave filters. It is a check on the published reductions,
+not an extinction law. We need the original unrounded centres, input
+reddenings, filter coefficients and any field-specific corrections to
+explain the difference. With the published weights, changing just
+that anchor magnitude by +0.00968 would shift each T by −0.00266 mag.
+No such change is applied.
+
+### Does the earlier photometry appear in the final CMD?
+
+The [association check](cmd_matches.py) projects the earlier
+catalogue's F115W and F115W−LW values directly onto the right-hand
+plot axes. These are simultaneous matches in two *apparent magnitudes*.
+The cross-check is independent of the drawn sky outlines. Photometry
+alone cannot identify a star. Indeed, after rounding each source
+band to the displayed catalogue precision, different positions can
+have identical magnitudes. The key in [the candidate table](cmd_candidates.csv)
+is the field plus the original index. Plot coordinates are relative
+to the upper-left frame centre in pixels.
+
+* Restrict to the panel interior away from the legend. Identify
+  compact eight-connected blue marks with blue minus red above
+  35 on the 0–255 scale, a 4–7 pixel extent on each axis and
+  14–38 pixels. Match the intensity-weighted centre to a single
+  catalogue row closer than 0.95 pixel with the next row farther
+  than two pixels. The [counts](cmd_associations.csv) are 108
+  of 288 in Inner and 200 of 256 in Outer, against 13–22 and
+  5–13 after shifting by 12 pixels in eight directions. This is
+  evidence of shared inputs. The shifted samples diagnose accidental
+  proximity, without assigning a probability to a particular ID.
+* To examine denser regions, use **all** earlier positions projecting
+  into the plot interior within one arcmin of the tabulated cut in
+  elliptical radius. At 16 evenly spaced positions on a plot circle
+  of radius 1.9 pixels, require a bilinearly interpolated blue excess
+  above 0.15 of full scale. Subtract the mean of the same indicator
+  for the eight displaced locations. This local contrast probes
+  coincidence above unrelated symbols and the crowded background.
+  An occluded mark can fail, and a blend or curve can pass.
+  The optional `--out` export gives all 16,267 probes in `cmd_rows.csv`.
+* In the 0.1 arcmin **inside** the printed disk boundary, [the
+  observed and displaced hit fractions](cmd_radial_bins.csv)
+  are 0.838 versus 0.341 in Inner and 0.863 versus 0.619 in Outer.
+  From 0.5 to 1 arcmin inside, the differences fall below 0.003
+  in absolute value. A literal application of the tabulated mask
+  would exclude both intervals.
+
+Sort the local contrasts by elliptical radius. For a single split
+choose the largest $p(1-p)(\bar v_1-\bar v_2)^2$ over divisions with
+at least 10% of the sample on each side. Here $p$ is the fraction
+below the split. [The strongest transitions](cmd_transitions.csv)
+are at **7.699 and 8.941 arcmin**, compared with **8.07 and 9.34**
+in Table 1. The two ID parities and the two brightness ranges
+split at 24.15 mag give transitions within 0.015 arcmin of the
+full-sample estimates. The gnomonic projection gives 7.699 and
+8.953. Using the literal angle north of east on the same stars
+reduces the between-group variance in both fields. Changing the
+colour threshold to 0.10 or 0.20 gives the same split to four decimals.
+These are exploratory checks using shared data. They are sensitive to
+the chosen centre, angular convention, catalogue and other cuts.
+
+Finally, [remeasure the earlier photometry](cmd_edges.csv) with the
+**apparent** Figure 7 ellipses, avoiding the foreground correction
+altogether. The printed radius gives 96 and 320 stars, versus 130
+and 339 in the paper. Replacing it with the empirical transition
+gives 145 and 440. The alternate projected gradient then gives
+standardized differences from the plotted centres of +0.0030 and
++0.0345 mag. The inferred break cannot by itself recover the
+published sample. The original source IDs, per-filter masks,
+radius calculation and quality flags remain necessary.
