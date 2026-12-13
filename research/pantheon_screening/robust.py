@@ -60,6 +60,12 @@ def integers(h):
     return tuple(i // divisor for i in result)
 
 
+def fixed_slope_input(z, beta):
+    """Return z + beta*k in magnitudes, in the locked ten-host order."""
+    k, _, _ = rep.read_data()
+    return [v + beta * F(c, 1000) for v, c in zip(z, k, strict=True)]
+
+
 def basis(order, k, q):
     if order not in SLOPES:
         raise ValueError("unknown calibration")

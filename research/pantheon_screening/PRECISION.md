@@ -140,8 +140,16 @@ of the ten measurements.
 three error models. Each entry is an **exact minimum number of independent
 ten-host vectors** for 90% guaranteed power at size 0.005. Keep the same
 45 alternative patterns and minimum amplitudes throughout. Each row
-fits separate offsets for the two filters. In the first row subtract
-the externally known slope times colour before testing.
+fits separate offsets for the two filters. For the first row use
+$z^\star=z+\beta k$ in place of $z$ in every score, with $\beta$
+known externally. The [calibration convention](COLOUR.md#measurement-model)
+is $d=z+\alpha+\beta k+\gamma q$, so the coefficient of colour
+in the null mean of $z$ is **minus** $\beta$. For example, at
+$\beta=-0.863$ the input to the scores is $z-0.863k$. Reversing the
+sign gives a null rejection probability of 63.37% for the NGC 7250
+singleton score alone in the five-vector diagonal design. The
+certificates use centred means throughout. With unknown slopes use
+$z$ directly and cancel the colour columns in each score.
 
 | Colour slope | Independent indicators and hosts | Unknown dependence within hosts | Arbitrary dependence within a vector |
 |---|---:|---:|---:|

@@ -71,6 +71,25 @@ class Designs(unittest.TestCase):
             self.assertLess(float(p.size), 0.005)
             self.assertLess(float(p.ceiling), 0.9)
 
+    def test_fixed_slope_recentres_the_null(self):
+        beta = F("-0.863")
+        x = self.design["common"]
+        z = [F("0.12") - beta * F(str(k)) - int(q) * F("0.04") for _, q, k in x]
+        corrected = r.fixed_slope_input(z, beta)
+        for model in r.NOISE:
+            proof = self.proofs["fixed", model]
+            for h in proof.cuts:
+                self.assertEqual(r.dot(h, corrected), 0)
+        with self.assertRaises(ValueError):
+            r.fixed_slope_input(z[:-1], beta)
+
+        p = self.proofs["fixed", "diagonal"]
+        h = p.rules["0000000001"].h
+        wrong = r.fixed_slope_input(z, -beta)
+        sd = np.linalg.norm(np.array(h, float) * np.hypot(self.a, self.b))
+        mean = -np.sqrt(p.count) * float(r.dot(h, wrong)) / sd
+        self.assertAlmostEqual(ndtr(mean - float(p.cuts[h])), 0.6337, places=4)
+
     def test_error_covariances_in_twenty_dimensions(self):
         # Construct the individual errors before differencing, including
         # a positive definite part that prevents singular witnesses.
