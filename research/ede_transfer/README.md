@@ -41,3 +41,16 @@ observation in this experiment.
   zero-Lyα-shift counterfactual and the remaining room before χ² reaches 25.
   This exercise cannot validate the covariance, infer a confidence region,
   or change the [frozen primary](../../analyses/early_dark_energy/receipts/primary_witness/report.md).
+
+### Additional sensitivity checks
+
+After the first mean fits, two checks challenge the assumptions behind them.
+An independent sine-transform split omits the drag radius from the smoothing
+algorithm. For an exploratory noise test, use 32 pairs of opposite Gaussian
+draws per tracer with NumPy PCG64 seed 260408530 plus tracer index. Fit an
+exact-template injection at the EDE dilations and the full EDE injection
+using identical white normals. Give the latter its own Gaussian covariance
+and repeat with the fixed template covariance. Keep the estimator weights
+fixed. Report differences, sampling variation and failed or boundary fits
+separately. These draws test local recovery under an idealized noise law.
+They supply no survey calibration or acceptance rule.
