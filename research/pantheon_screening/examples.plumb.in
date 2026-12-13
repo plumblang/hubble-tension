@@ -1,0 +1,91 @@
+-- Fixed binary steps under the positional Pantheon+ reduction. In each
+-- example set the threshold to the NGC 7250 upper field, put the anchors
+-- and all specified screened hosts at their upper fields and the remaining
+-- hosts at their lower fields. Host row identities are verified externally.
+import std.cosmology.expansion
+import std.cosmology.same_host
+
+assumption regime.cand.fixed_indicator: regime
+    "At fixed catalogue membership, colour relation, distance fits, covariance and SN physics, each responding host has the same Cepheid and tip corrections. The anchors stay screened."
+
+def cepheid(x): mag when 0 <= x <= 0.15 = 11.25 mag * log10(1+x)
+def tip(x): mag when 0 <= x <= 0.15 =
+    2.5 mag * log10((1 - 0.04663 * (1+x)^8.389) / (1 - 0.04663))
+
+assumption ontology.cand.weak_fields: ontology
+    "Use 50 Mpc acceleration in the printed box. All ten paired hosts remain screened. Seven other hosts respond."
+
+theory weak_step extends flat_lcdm_background {
+  param x in [0, 0.15]
+  assume ontology.cand.weak_fields, regime.cand.fixed_indicator
+  override predict sn.m_b_pantheon_plus = M_B + 0.15781930357333576 * cepheid(x)
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.shoes_2022_baseline, calibration.sn_standardization
+  predict local_ladder.ceph_minus_trgb(h) = 0 mag
+    assuming calibration.n4258_only, regime.paired_stellar_reduction
+}
+
+audit weak_primary: weak_step against std.cosmology.expansion {
+  fix little_h = 0.6834
+  fix b = 0.02238
+  fix bc = 0.1398
+  fix M_B = -19.408 mag
+  fix delay = 0.25 Gyr
+  fix x = 0.09491082847878762
+}
+
+audit weak_paired: weak_step against std.cosmology.same_host {
+  fix x = 0.09491082847878762
+}
+
+assumption ontology.cand.first_fields: ontology
+    "Use 0.4 Mpc curvature and scale both field half-widths by 1.024. Keep NGC 7250 screened. Eight hosts respond, including NGC 5643 alone among the paired hosts."
+
+theory first_step extends flat_lcdm_background {
+  param x in [0, 0.15]
+  assume ontology.cand.first_fields, regime.cand.fixed_indicator
+  override predict sn.m_b_pantheon_plus = M_B + 0.22653247121888256 * cepheid(x)
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.shoes_2022_baseline, calibration.sn_standardization
+  predict local_ladder.ceph_minus_trgb(h) = if h == 9 then tip(x) - cepheid(x) else 0 mag
+    assuming calibration.n4258_only, regime.paired_stellar_reduction
+}
+
+audit first_primary: first_step against std.cosmology.expansion {
+  fix little_h = 0.6834
+  fix b = 0.02238
+  fix bc = 0.1398
+  fix M_B = -19.408 mag
+  fix delay = 0.25 Gyr
+  fix x = 0.14917814325088674
+}
+
+audit first_paired: first_step against std.cosmology.same_host {
+  fix x = 0.14917814325088674
+}
+
+assumption ontology.cand.wide_fields: ontology
+    "Use 0.4 Mpc curvature and scale both field half-widths by 1.144. Keep all ten paired hosts screened. Nine other hosts respond."
+
+theory wide_step extends flat_lcdm_background {
+  param x in [0, 0.15]
+  assume ontology.cand.wide_fields, regime.cand.fixed_indicator
+  override predict sn.m_b_pantheon_plus = M_B + 0.23626235052681355 * cepheid(x)
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.shoes_2022_baseline, calibration.sn_standardization
+  predict local_ladder.ceph_minus_trgb(h) = 0 mag
+    assuming calibration.n4258_only, regime.paired_stellar_reduction
+}
+
+audit wide_primary: wide_step against std.cosmology.expansion {
+  fix little_h = 0.6834
+  fix b = 0.02238
+  fix bc = 0.1398
+  fix M_B = -19.408 mag
+  fix delay = 0.25 Gyr
+  fix x = 0.14261640133258036
+}
+
+audit wide_paired: wide_step against std.cosmology.same_host {
+  fix x = 0.14261640133258036
+}

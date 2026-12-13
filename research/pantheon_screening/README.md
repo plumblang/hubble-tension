@@ -10,6 +10,11 @@ at the original field width. No physical exclusion follows. These are
 development data.
 The candidate, acceptance budgets and archived campaign remain unchanged.
 
+The [galaxy-specific calculation](TARGETS.md) asks which host must
+respond if the mechanism supplies the benchmark shift. Under an
+explicit response cap it singles out NGC 7250. A smaller shift can
+pass the primary budgets while leaving all ten paired galaxies screened.
+
 ## Measure the shift in the actual calibration
 
 Take the 77 `IS_CALIBRATOR` rows of

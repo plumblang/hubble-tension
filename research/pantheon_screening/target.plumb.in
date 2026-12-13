@@ -1,0 +1,120 @@
+-- Printed field bounds in units of 0.00001 dex. The target is NGC 7250.
+role screen.order "One host and one field rule"
+role screen.limit "One field rule and one host weight assignment"
+artifact positions: Axes from "data/orders.json" rows 555
+artifact orders: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/orders.csv" axes positions rows 555
+artifact choices: Axes from "data/bounds.json" rows 75
+artifact bounds: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/bounds.csv" axes choices rows 75
+
+assumption ontology.field_order: ontology
+    "One of 15 log fields and a common threshold. Responses vanish at or above the threshold. Screen the MW, LMC and NGC 4258."
+assumption regime.field_box: regime
+    "Use the printed marginal ranges as a box. Scale both half-widths by lambda about each median. No joint coverage is asserted."
+assumption regime.host_weights: regime
+    "Assume one host-constant shift per Cepheid modulus at fixed selection and SN luminosity. Use positive normalized host weights. The exact GLS reductions and exhaustive host assignments are checked externally."
+assumption regime.capped: regime
+    "The individual brightening in magnitudes is between zero and 11.25 log10(1.15). Require a weighted mean of 11.25 log10(1.032)."
+assumption ontology.monotone: ontology
+    "Brightening is a nonincreasing function of the selected field, common to all hosts."
+assumption ontology.step: ontology
+    "Every host below threshold has the same positive Cepheid brightening. Its tip has nonpositive true minus inferred correction at fixed colour and selection."
+assumption stat.paired: statistical
+    "Use the original paired covariance and cut. NGC 5643 has difference -0.091 mag and marginal variance 0.009772 square mag."
+
+def brighter(x): mag when 0 <= x <= 0.15 = 11.25 mag * log10(1 + x)
+def tip(x): mag when 0 <= x <= 0.15 =
+    2.5 mag * log10((1 - 0.04663 * (1 + x)^8.389) / (1 - 0.04663))
+claim benchmark: 0.1538965945 mag < brighter(0.032) < 0.1538965946 mag
+  expect conditional_result
+  by interval_enclosure
+claim host_cap: 0.6828507039 mag < brighter(0.15) < 0.6828507040 mag
+  expect conditional_result
+  by interval_enclosure
+claim outside_cap: brighter(0.16) > 0 mag
+  expect blocked domain_violation
+  by interval_enclosure
+
+def flag(low,cap) = if low < cap then 1 else 0
+-- group 2 is the target itself. Equality stays screened even at a breakpoint.
+def eligible(g,lo,mid,base,hi,width) =
+    if g == 2 then 0 else flag(mid - base, width * (mid - lo + hi - base))
+def after_crossing(g,lo,mid,base,hi,width) =
+    if g == 2 then 0 else if mid - lo + hi - base > 0 then
+    (if mid - base <= width * (mid - lo + hi - base) then 1 else 0)
+    else flag(mid,base)
+claim field_membership: sum(r in orders,
+    (r["active"] - flag(r["low"],r["cap"]))^2 +
+    (r["below"] - eligible(r["group"],r["low"],r["center"],r["base"],r["high"],1))^2) == 0
+  assuming ontology.field_order, regime.field_box
+  expect conditional_result
+  by exact_rational
+claim first_transition: sum(r in orders,
+    (r["pre"] - eligible(r["group"],r["low"],r["center"],r["base"],r["high"],59195/57833))^2 +
+    (r["post"] - after_crossing(r["group"],r["low"],r["center"],r["base"],r["high"],59195/57833))^2) == 0
+  assuming ontology.field_order, regime.field_box
+  expect conditional_result
+  by exact_rational
+claim second_transition: sum(r in orders,
+    (r["wide"] - eligible(r["group"],r["low"],r["center"],r["base"],r["high"],79746/69725))^2) == 0
+  assuming ontology.field_order, regime.field_box
+  expect conditional_result
+  by exact_rational
+-- No other paired host except NGC 5643 may respond while the target is screened.
+claim remaining_pairs: sum(r in orders, if r["group"] == 1 then r["wide"] else 0) == 0
+  assuming ontology.field_order, regime.field_box
+  expect conditional_result
+  by exact_rational
+
+-- All coefficients below are dimensionless. Numerical shifts are in mag.
+claim inactive_target: sum(r in bounds,
+    flag(r["below_hi"] * 0.6828507040,0.130756)) == 75
+  assuming ontology.field_order, regime.field_box, regime.host_weights, regime.capped
+  expect conditional_result
+  by exact_rational
+claim monotone_minimum: sum(r in bounds,
+    flag(r["below_hi"] * (0.6828507040 - 0.036844) + r["active_hi"] * 0.036844,0.1538965945)) == 75
+  assuming ontology.field_order, regime.field_box, regime.host_weights, regime.capped, ontology.monotone
+  expect conditional_result
+  by exact_rational
+claim binary_minimum: sum(r in bounds,
+    flag(r["active_hi"] * 0.17071034,0.1538965945)) == 75
+  assuming ontology.field_order, regime.field_box, regime.host_weights, regime.capped, ontology.step
+  expect conditional_result
+  by exact_rational
+claim binary_tip: brighter(0.03555758) < 0.17071034 mag and
+    tip(0.03555758) - brighter(0.03555758) < -0.188949 mag
+  assuming ontology.step
+  expect conditional_result
+  by interval_enclosure
+
+claim insufficient_until_crossing: sum(r in bounds,
+    flag(r["pre_hi"] * 0.6828507040,0.1538965945)) == 75
+  assuming ontology.field_order, regime.field_box, regime.host_weights, regime.capped
+  expect conditional_result
+  by exact_rational
+claim screened_past_crossing: sum(r in bounds,
+    flag(0.1538965946, r["post_lo"] * 0.6828507039)) == 0
+  assuming ontology.field_order, regime.field_box, regime.host_weights, regime.capped
+  expect conflict exact_witness
+  by exact_rational
+claim too_few_unpaired: sum(r in bounds,
+    flag(r["zero_hi"] * 0.6828507040,0.1538965945)) == 75
+  assuming ontology.field_order, regime.field_box, regime.host_weights, regime.capped
+  expect conditional_result
+  by exact_rational
+claim required_step: sum(r in bounds,
+    flag(r["wide_hi"] * 0.56,0.1538965945)) == 75
+  assuming ontology.field_order, regime.field_box, regime.host_weights, regime.capped, ontology.step
+  expect conditional_result
+  by exact_rational
+claim single_host_conflict: (0.56 - 0.091)^2 > 18 * 0.009772
+  assuming ontology.step, stat.paired
+  expect conditional_result
+  by exact_rational
+claim hidden_past_crossing: sum(r in bounds,
+    flag(0.1538965946, r["beyond_lo"] * 0.6828507039)) > 0
+  assuming ontology.field_order, regime.field_box, regime.host_weights, regime.capped
+  expect conditional_result
+  by exact_rational
