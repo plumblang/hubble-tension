@@ -173,11 +173,17 @@ def contrast_covariance(a, b, geometry, cz, tz, rho):
     return difference @ host @ difference.T + common @ common.T
 
 
-def screened(x):
+def inferred_shifts(x):
+    """Changes to inferred moduli have the opposite sign from true-minus-inferred corrections."""
     require(0 <= x <= 0.35, "screened model domain")
-    c = 11.25 * log10(1 + x)
-    t = 2.5 * log10((1 - 0.04663 * (1 + x)**8.389) / (1 - 0.04663))
-    return t - c
+    c = -11.25 * log10(1 + x)
+    t = -2.5 * log10((1 - 0.04663 * (1 + x)**8.389) / (1 - 0.04663))
+    return c, t
+
+
+def screened(x):
+    c, t = inferred_shifts(x)
+    return c - t
 
 
 def scores(rows, anchor, rho=0.0):
@@ -228,7 +234,7 @@ def main():
         prepare(args.raw, cepheids.SOURCES, args.fetch)
         prepare(args.raw, colour_fit.SOURCES, args.fetch)
         primary = float(read_json(CANDIDATE / "witness.json")["x"])
-        feedback = colour_fit.recheck(args.raw, fields, rows, screened(primary), args.out)
+        feedback = colour_fit.recheck(args.raw, fields, rows, inferred_shifts(primary), args.out)
         by_host, order, observed, shared, _ = cepheids.recheck(args.raw, args.out)
         prepare(args.raw, optical.SOURCES, args.fetch)
         optical.recheck(args.raw, by_host, args.out)

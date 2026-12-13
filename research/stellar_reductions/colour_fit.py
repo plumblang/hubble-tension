@@ -124,7 +124,7 @@ def table5(points, medians, z, archive, printed_m, mu, h21, final, out):
     evidence("table5_check.csv", display(rows), out)
 
 
-def fit_results(k, y, sigma, use, filt, d, w, eps, shift, label):
+def fit_results(k, y, sigma, use, filt, d, w, eps, shifts, label):
     n = len(w)
     x = np.column_stack((np.ones(len(k)), k, use))
     applied = d@np.column_stack((np.ones(len(k)), k, filt))
@@ -143,6 +143,13 @@ def fit_results(k, y, sigma, use, filt, d, w, eps, shift, label):
     rows = [dict(group=label, source=h, mean=projection[j],
                  **dict(zip(HOSTS, r[:, j], strict=True))) for j, h in enumerate(FIELDS)]
     print(f"{label} fit β={theta[1]:.6f}, γ={theta[2]:.6f}, differential response {first['response']:.6f}")
+    dc, dt = shifts
+    shift = dc-dt
+    # Unchanged anchors. Holding F814W fixed removes its contribution to the host external distance.
+    fixed_814 = np.zeros_like(eps)
+    fixed_814[:n] = dt-eps[:n]*dc
+    cases = (("plus", .001, -.001*eps), ("minus", -.001, .001*eps), ("fixed_x", shift, -shift*eps),
+             ("reverse", -shift, shift*eps), ("fixed_814", shift, fixed_814))
     comparisons, hosts = [], []
     for lo, hi in ((-.5, .5), (-.15, .20), (-1., 1.), (0., .5)):
         p = posterior(k, y, sigma, use, lo, hi)
@@ -156,14 +163,18 @@ def fit_results(k, y, sigma, use, filt, d, w, eps, shift, label):
         row.update(pivot=pivot.mean(), chi=np.sum((residual/sigma)**2), sd_population=np.std(residual),
                    sd_sample=np.std(residual, ddof=1),
                    term=p.beta[1]*(w@d@(k+p.delta[1]*filt)))
-        # A perturbation t = change(C) - change(T) changes the calibration
-        # ordinate by -eps*t if the two tip bands respond equally.
-        for key, t in (("plus", .001), ("minus", -.001), ("fixed_x", shift)):
-            varied = posterior(k, y-eps*t, sigma, use, lo, hi)
-            original = p.beta[1]*(d@(k+p.delta[1]*filt))
+        original = p.beta[1]*(d@(k+p.delta[1]*filt))
+        for key, t, dy in cases:
+            varied = posterior(k, y+dy, sigma, use, lo, hi)
+            if key in ("fixed_x", "reverse", "fixed_814"):
+                check = posterior(k, y+dy, sigma, use, lo, hi, bins=8192)
+                np.testing.assert_allclose([varied.beta, varied.delta], [check.beta, check.delta],
+                                           atol=1.e-6, rtol=0)
             changed = varied.beta[1]*(d@(k+varied.delta[1]*filt))
             adjustment = t+changed-original
             row[key] = w@adjustment
+            if key == "reverse":
+                row.update(reverse_beta=varied.beta[1], reverse_delta=varied.delta[1])
             if key == "fixed_x":
                 row.update(shifted_beta=varied.beta[1], shifted_delta=varied.delta[1])
                 if lo == -.5:
@@ -176,7 +187,7 @@ def fit_results(k, y, sigma, use, filt, d, w, eps, shift, label):
     return first, rows, comparisons, hosts, (r, eps[:n])
 
 
-def recheck(raw, fields, pairs, shift, out):
+def recheck(raw, fields, pairs, shifts, out):
     n = len(HOSTS)
     points, products = read(raw, fields)
     k, y, err, flags = points.T
@@ -222,7 +233,7 @@ def recheck(raw, fields, pairs, shift, out):
     feedback = {}
     for label, selection in (("plotted", fig), ("archive", filt)):
         summary, load, post, changes, feedback[label] = fit_results(k, y, err, selection, filt, d, w,
-                                                                  eps, shift, label)
+                                                                  eps, shifts, label)
         fits.append(summary)
         responses.extend(load)
         medians.extend(post)

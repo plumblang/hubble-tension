@@ -2183,6 +2183,28 @@ mag. With the plotted groups the slope median moves to −1.49943 and
 the [host changes](colour_transfer.csv) range from −0.13933 to −0.01354.
 The slope and residual shape retain information lost from the mean.
 
+Two [controls](colour_posterior.csv) keep these weights, colours and
+anchor inputs fixed. Both refit the medians. An [adaptive integration
+check](test_calibration.py) repeats the first prior from the exported
+field values and checks the local response with a 0.00001 mag step.
+
+* Reverse the signs of both injected shifts (`reverse`). The changes
+  become **+0.09304** and **+0.08903** mag. The forward and reverse
+  changes sum to −4.60 and −0.97 mmag, respectively. A fixed linear
+  fit would give zero. In reverse the median slopes approach zero
+  (−0.158 and −0.153), reducing the leverage on the horizontal offset.
+  Across the four prior intervals the reverse response ranges from
+  +0.08907 to +0.10115 mag for the plotted groups. Reversing the
+  injection is a check of the estimator, with no change to physical $x$.
+* Hold F814W fixed (`fixed_814`). At $x=0.032$ the [inferred
+  changes](recheck.py) are $\Delta C=-0.153897$ and
+  $\Delta T=+0.016181$ mag. Assign $\Delta T$ to F115W and its long
+  filter equally to preserve the measured colour. Now the host
+  ordinates change by $\Delta T-\epsilon\Delta C$ and the direct
+  contrast still changes by $t$. The refitted means move by
+  **−0.09170** and **−0.08406** mag. The [stellar calculations](#from-stellar-calculations-to-measured-bands)
+  do not fix the relative responses of these bands.
+
 These are **changes to the data passed through a reconstructed estimator**.
 They cannot replace the frozen prediction. The CCHP and SH0ES anchors,
 external weights, shared errors, relative band response, stellar

@@ -5,6 +5,7 @@ import unittest
 
 import numpy as np
 from scipy.integrate import quad
+from scipy.optimize import brentq
 from scipy.special import ndtr
 
 from calibration_figures import anchored_residual, line_stats, markers
@@ -12,7 +13,26 @@ from calibration_points import compare_external, linear, match
 from colour_fit import difference, posterior, sep_distance
 from inputs import HERE, HOSTS
 from ladder import calibration_paths, gls, without_rows
+from recheck import inferred_shifts
 from tips import FIELDS
+
+
+def adaptive_cdf(k, y, s, q, lo, hi):
+    """Whiten and refit at each abscissa, independently of the centred analytic grid."""
+    g = y/s
+
+    def density(z, slope):
+        a = np.column_stack((np.ones(len(k)), k+z*q))/s[:, None]
+        cov = np.linalg.inv(a.T@a)
+        theta = np.linalg.lstsq(a, g, rcond=None)[0]
+        p = np.sqrt(np.linalg.det(cov))*np.exp(-.5*np.sum((g-a@theta)**2))
+        return p if slope is None else p*ndtr((slope-theta[1])/np.sqrt(cov[1, 1]))
+
+    def mass(upper=hi, slope=None):
+        return quad(density, lo, upper, args=(slope,), epsabs=1.e-15)[0]
+
+    normal = mass()
+    return lambda upper=hi, slope=None: mass(upper, slope)/normal
 
 
 class PublishedFigures(unittest.TestCase):
@@ -179,23 +199,47 @@ class ColourFit(unittest.TestCase):
 
     def test_direct_gaussian_quadrature(self):
         result = posterior(self.x, self.y, self.s, self.q, -.35, .45)
-        # Refit a two-parameter regression at each abscissa. Integrate with
-        # adaptive quadrature independently of the centred analytic grid.
-        def density(z, slope=None):
-            a = np.column_stack((np.ones(len(self.x)), self.x+z*self.q))/self.s[:, None]
-            g = self.y/self.s
-            cov = np.linalg.inv(a.T@a)
-            theta = np.linalg.lstsq(a, g, rcond=None)[0]
-            p = np.sqrt(np.linalg.det(cov))*np.exp(-.5*np.sum((g-a@theta)**2))
-            return p if slope is None else p*ndtr((slope-theta[1])/np.sqrt(cov[1, 1]))
-
-        def mass(upper=.45, slope=None):
-            return quad(density, -.35, upper, args=(slope,), epsabs=1.e-13)[0]
-
-        normal = mass()
+        cdf = adaptive_cdf(self.x, self.y, self.s, self.q, -.35, .45)
         for p, b, delta in zip((.16, .5, .84), result.beta, result.delta, strict=True):
-            self.assertAlmostEqual(mass(slope=b)/normal, p, places=6)
-            self.assertAlmostEqual(mass(upper=delta)/normal, p, places=6)
+            self.assertAlmostEqual(cdf(slope=b), p, places=6)
+            self.assertAlmostEqual(cdf(upper=delta), p, places=6)
+
+    def test_refitting_after_signed_and_band_dependent_shifts(self):
+        with (HERE/"calibration_points.csv").open() as f:
+            points = list(csv.DictReader(f))
+        with (HERE/"tip_fields.csv").open() as f:
+            anchor_s = np.array([r["s_tip"] for r in csv.DictReader(f) if r["field"] not in HOSTS], float)
+        with (HERE/"pairs.csv").open() as f:
+            w = np.array([1/(float(r["a"])**2+float(r["b"])**2) for r in csv.DictReader(f)])
+        with (HERE/"colour_posterior.csv").open() as f:
+            records = {r["group"]: r for r in csv.DictReader(f) if float(r["lower"]) == -.5}
+        k, y, s, eps = np.array([[r[c] for c in ("colour", "M115", "s_bar", "eps")] for r in points], float).T
+        applied = np.array([r["LW"] == "F444W" for r in points])
+        n = len(w)
+        dc, dt = inferred_shifts(.032)
+        np.testing.assert_allclose([dc, dt], [-.1538965945, .0161809891], rtol=0, atol=1.e-10)
+        for group, col in (("plotted", "plotted_LW"), ("archive", "LW")):
+            q = np.array([r[col] == "F444W" for r in points])
+
+            def refit(c, t, i, prefix=None):
+                shifted = y.copy()
+                shifted[:n] += t-(eps[:n]*c+(1-eps[:n])*i)
+                cdf = adaptive_cdf(k, shifted, s, q, -.5, .5)
+                b = brentq(lambda z: cdf(slope=z)-.5, -4., 2.)
+                d = brentq(lambda z: cdf(upper=z)-.5, -.5, .5)
+                if prefix:
+                    self.assertAlmostEqual(b, float(records[group][prefix+"_beta"]), places=6)
+                    self.assertAlmostEqual(d, float(records[group][prefix+"_delta"]), places=6)
+                x = k+d*applied
+                return c-t+b*(np.average(x[:n], weights=w)-np.average(x[n:], weights=anchor_s**-2))
+
+            ref = refit(0., 0., 0.)
+            for key, c, t, i, prefix in (("fixed_x", dc, dt, dt, "shifted"), ("reverse", -dc, -dt, -dt, "reverse"),
+                                         ("fixed_814", dc, dt, 0., None)):
+                self.assertAlmostEqual(refit(c, t, i, prefix)-ref, float(records[group][key]), places=7)
+            h = 1.e-5
+            derivative = (refit(h, 0., 0.)-refit(-h, 0., 0.))/(2*h)
+            self.assertAlmostEqual(derivative, float(records[group]["response"]), delta=2.e-6)
 
     def test_confounded_or_unbounded(self):
         with self.assertRaisesRegex(ValueError, "confounded"):
