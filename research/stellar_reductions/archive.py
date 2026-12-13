@@ -17,6 +17,7 @@ from astropy.time import Time
 from cepheids import SOURCES, lines
 from footprints import recheck
 from inputs import ANCHOR, HERE, HOSTS, evidence, prepare, read_json, require, unique, verify
+from tips import SOURCES as TIP_SOURCES
 
 API = "https://mast.stsci.edu/api/v0"
 CAOM = "obsid,obs_id,proposal_id,target_name,obs_collection,filters,t_exptime,instrument_name,t_min,calib_level"
@@ -280,6 +281,7 @@ def main():
     pins = read_pins()
     prepare(args.raw, {k: SOURCES[k] for k in ("y22_t1.txt", "table2.tex", "R22_orig19_NIR.out",
                                               "optical_wes_R22_for19fromR16.dat")}, args.fetch)
+    prepare(args.raw, {"Hoyt.pdf": TIP_SOURCES["Hoyt.pdf"]}, args.fetch)
     download(args.raw, args.fetch, pins)
     seen, logs = set(), []
     for name, function in (("hst_ir", ir), ("hst_optical", optical_log), ("jwst", jwst)):

@@ -7,6 +7,7 @@ import numpy as np
 
 from archive import exposure_time, hst_name, read_pins
 from cepheids import Star, candidates, periodogram
+from edges import edge_1d, edge_2d, ell_radius, in_ellipse
 from inputs import HERE, HOSTS, verify
 from ladder import covariance_modes, gls
 from optical import gradient, pl_fit, radius, z94
@@ -14,6 +15,32 @@ from pixels import aperture_weights, spectrum
 from registration import translate
 from recheck import contrast_covariance, host_rows, scores, screened
 from tips import common_extra_error, null_weights
+
+
+class EdgeTests(unittest.TestCase):
+    def test_synthetic_tip_shift_and_limits(self):
+        rng = np.random.default_rng(945)
+        c = rng.normal(1.5, .08, 25000)
+        m = 24.2-.5*(c-1.5)+rng.uniform(0., .9, len(c))
+        p = edge_2d(m, c, .055, 97.)
+        common = edge_2d(m+.05, c, .055, 97.)
+        self.assertAlmostEqual(common[1]-p[1], .05, places=3)
+        self.assertLess(p[4], 0)
+        self.assertLess(abs(edge_1d(m, c, .055, 1.5, -.5)-24.2), .01)
+        with self.assertRaisesRegex(ValueError, "no positive"):
+            edge_2d(m+4, c, .055, 97.)
+        with self.assertRaisesRegex(ValueError, "work limit"):
+            edge_2d(m, c, .055, 97., step=1.e-9)
+
+    def test_disk_axes_and_tilted_ellipse(self):
+        sky = np.array([[30., 30.+1/60], [30.+1/(60*np.cos(np.radians(30))), 30.]])
+        disk = ["02:00:00", "+30:00:00", "2", "1", "0"]
+        np.testing.assert_allclose(ell_radius(sky, disk), [1, 2])
+        np.testing.assert_allclose(ell_radius(sky, disk, True), [2, 1])
+        params = dict(m115=24., colour=1.5, field_slope=-1, ellipse_a=.2, ellipse_b=.05)
+        keep, offset = in_ellipse(np.array([23.9, 24.1]), np.array([1.6, 1.6]), params)
+        np.testing.assert_array_equal(keep, [True, False])
+        self.assertGreater(offset[1], 0)
 
 
 class OpticalTests(unittest.TestCase):

@@ -27,11 +27,15 @@ def table(text, fields, count):
     return result
 
 
+def read_masks(raw):
+    masks = page(raw / "Hoyt.pdf", 8).replace("N4038/9b", "N4038")
+    masks = masks.replace("N4258-Inner", "N4258-In").replace("N4258-Outer", "N4258-Out")
+    return table(re.sub(r"(N\d{4})[ac]\b", r"\1", masks), FIELDS, 12)
+
+
 def read_tables(raw):
     pre, journal = raw / "Hoyt.pdf", raw / "Hoyt-j.pdf"
-    masks = page(pre, 8).replace("N4038/9b", "N4038")
-    masks = masks.replace("N4258-Inner", "N4258-In").replace("N4258-Outer", "N4258-Out")
-    masks = table(re.sub(r"(N\d{4})[ac]\b", r"\1", masks), FIELDS, 12)
+    masks = read_masks(raw)
     tips = table(page(pre, 14), FIELDS, 12)
     final = table(page(pre, 20), HOSTS, 10)
     merged = table(page(journal, 20), HOSTS, 9)

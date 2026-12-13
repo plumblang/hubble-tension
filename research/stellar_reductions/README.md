@@ -186,7 +186,8 @@ we still need its exact per-star two-band photometry, flags and artificial
 star recovery, spatial polygons before and after revision, processing and
 aperture corrections, extinction coefficients, grid and contour selections
 and the joint centroid and colour covariance. Centroids are the earliest
-stage numerically replayed here.
+common stage reproduced for all 13 fields. A [separate catalogue check](#two-anchor-edges-from-earlier-photometry)
+goes deeper in two fields.
 
 ## Cepheids from the final catalogue back to repeated photometry
 
@@ -472,7 +473,7 @@ to every shared term. A common sample label cannot determine a value.
 
 Run `python3 -B research/stellar_reductions/archive.py "$raw" --fetch`
 separately. This makes roughly 1,650 [MAST requests](https://mast.stsci.edu/api/v0/_services.html)
-and stores about 100 MB. Omit `--fetch` for offline replay. Add `--out`
+and stores about 100 MB beyond the paper inputs. Omit `--fetch` for offline replay. Add `--out`
 with an empty directory to export the per-equation coverage and root
 lists as `geometric_coverage.csv`. The [archive query](archive.py) checks
 pagination and the selected metadata against the tracked tables. The API
@@ -736,3 +737,104 @@ on that coordinate gives −0.07269 mag/dex with fixed-weight standard
 error 0.18595. [Yuan §4.2](https://arxiv.org/pdf/2203.06681v1#page=8)
 gives −0.07 ± 0.18. Neither this conditional regression nor its error
 propagates the abundance gradient fit or a change to the stellar sample.
+
+## Two anchor edges from earlier photometry
+
+The [CCHP catalogue released by Lee et al.](https://zenodo.org/records/14502265)
+for JAGB contains DOLPHOT F115W and F356W or F444W measurements. [This
+check](edges.py) uses the May 2024 archive at commit
+`2199e797c1d238f5a646ab935d116b84418c7e88` for coverage and the already
+examined anchor tips only. It does not derive a JAGB distance.
+
+[All ten host catalogues](colour_coverage.csv) are restricted to red
+sources. F115W−F356W starts at 2.3 mag and F115W−F444W at 2.4 mag.
+Even subtracting the full $0.86\,E(B-V)$ in colour and allowing the
+entire published semimajor axis in the red direction leaves a minimum
+gap of 0.3685 mag across hosts. This assumes a nonnegative long-wave
+extinction and the stated photometric system. None of these ten files
+contains the stars needed for Hoyt's tip contour.
+
+**The anchor is different.** Its 131,005 rows include the RGB colour
+range. The F444W and F356W partitions have 60,984 and 70,021 distinct
+sky positions. Their first 60,984 integer index values are shared
+between partitions. Joining on those values alone would alias two
+different fields. Use filter and coordinate, with the original file
+and row preserved. The ranges in the [catalogue](colour_coverage.csv)
+fall inside the rectangular [bounds of the long-wave detectors](anchor_bounds.csv)
+for observations 055 and 004 respectively. Neither overlaps the 003
+halo catalogue footprint. These bounds use all vertices of the SCI
+`S_REGION` polygons and provide a field identification only.
+
+### Spatial selection
+
+From [Hoyt Table 1](https://arxiv.org/pdf/2503.11769v1#page=8)
+compute the semi-major axis $r=\sqrt{u^2+(av/b)^2}$ for each
+position. Here $(u,v)$ are angular offsets along the two ellipse axes.
+The main calculation interprets 150° from north towards east.
+[The text](https://arxiv.org/pdf/2503.11769v1#page=12) says north
+of east. Taking that literally puts **every** outer-field star outside
+9.34 arcmin, at odds with the published 10th percentile of 8.34.
+The first interpretation gives an outer-field 10th percentile of
+7.89 arcmin. Neither partition matches all the published percentiles.
+Different source detection and quality cuts are plausible.
+
+[The footprint table](footprints.csv) also projects the SH0ES positions
+through these selections. In eight hosts with numerical ellipse cuts,
+495 Cepheid positions have simultaneous geometric coverage in both JWST
+filters, of which 28 are outside the nominal disk and 51 outside under
+the other angle convention. The inner and outer anchor fields give
+zero each in the main calculation versus nine and 30 respectively in
+the alternative. The two manual host masks and unrestricted halo
+have blank columns. This is a geometric test on the available coordinates.
+The registration test above shows why it cannot settle source sharing.
+
+### What the luminosity function supports
+
+Restrict the two anchor partitions to $r\ge8.07$ and $r\ge9.34$
+arcmin. Subtract 0.01204 mag from F115W. Keep the instrumental colour
+difference unchanged for the main diagnostic and subtract the same
+0.01204 mag from it as a sensitivity case. Exact band corrections for
+this catalogue are needed. Applying the published ellipse centres, axes
+and slopes to the main selection gives 89 and 287 candidate stars,
+against the published 130 and 339. With the colour shift it gives 98
+and 303. These differences preclude claiming the same selected sample.
+
+[Independent edge estimates](edges.csv) use the already seen tip
+neighbourhood of 23.8–24.6 mag and 1–2 mag in colour. Smooth a
+two-dimensional histogram with a Gaussian of the published bandwidth
+(0.040 or 0.055 mag) on each axis. If $g_m,g_c$ are the derivatives
+towards fainter magnitude and redder colour, use the positive vertical
+gradient times its vertical direction cosine,
+$\max(g_m,0)^2/\sqrt{g_m^2+g_c^2}$. The formula is finite for a
+purely vertical gradient. The value in a flat cell is zero. This is
+an explicit alternative to the inverse horizontal gradient in
+[Hoyt §4.1](https://arxiv.org/pdf/2503.11769v1#page=15). The exact
+regularization, percentile domain and fit code are missing.
+
+Take the eight-connected region around the maximum above the published
+97.5th or 97th percentile. Estimate its centroid and equivalent uniform
+ellipse by area moments. The 0.005 mag grid gives the following.
+
+| Field | Earlier catalogue (colour, F115W) | Hoyt (colour, F115W) | Difference after applying the published slope |
+|---|---|---|---:|
+| Inner | (1.50489, 24.17745) | (1.472, 24.185) | +0.02084 mag |
+| Outer | (1.58470, 24.17354) | (1.554, 24.155) | +0.04504 mag |
+
+Halving the grid spacing moves those standardized differences by less
+than 0.0003 mag. The outer-field slope is −3.01 compared with −1.08
+in the original reduction. Omitting its disk cut gives a +0.105 mag
+standardized difference. The vertical-only, colour and angle variants
+are retained alongside both results. A separate one-dimensional
+smoothed luminosity function locates its largest rising edge at 24.181
+and 24.177 mag. Rectifying each star to the published field colour with
+the common −0.863 slope **before** differentiating gives 24.271 and
+24.280. These are estimator sensitivities on an already selected
+catalogue. The alternative results share the same data and cannot
+serve as further independent constraints or error estimates.
+
+The synthetic control translates a sloped population by 0.05 mag in
+both bands and checks that the fitted edge follows at fixed membership.
+It tests the estimator after detection. Synthetic stars must still be
+inserted into the original images, recovered with the exact two-band
+pipeline, matched, filtered and refit to measure completeness or
+transfer under changes in population, colour, crowding or detection.

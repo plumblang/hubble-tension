@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 import cepheids
+import edges
 import ladder
 import optical
 import tips
@@ -219,7 +220,9 @@ def main():
         prepare(args.raw, NETWORK, args.fetch)
         network(args.raw, rows, args.out)
         prepare(args.raw, tips.SOURCES, args.fetch)
-        tips.recheck(args.raw, rows, args.out)
+        fields = tips.recheck(args.raw, rows, args.out)
+        prepare(args.raw, edges.SOURCES, args.fetch)
+        edges.recheck(args.raw, fields, args.out)
         prepare(args.raw, cepheids.SOURCES, args.fetch)
         by_host, order, observed, shared, _ = cepheids.recheck(args.raw, args.out)
         prepare(args.raw, optical.SOURCES, args.fetch)
