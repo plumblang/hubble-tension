@@ -94,6 +94,12 @@ published-point DR2 values and a two-box LRG2 pilot were known.
 
 ## Results
 
+The [larger volume test](VOLUMES.md) reruns the same calculation with
+108 paired phases across all six tracers and 972 additional quasar pairs.
+The original −4.53% quasar transverse estimate becomes −0.030% across
+1,080 separate phases. The halves disagree in sign. Treat the results
+below as development diagnostics.
+
 [results.csv](results.csv) gives every tracer, pre/post state and raw/control
 variate estimate with fit refusals, paired jackknife standard errors and
 half-sample values. Read the full signed coordinate vector and its errors.
@@ -213,8 +219,8 @@ weights, survey boundary, true random catalogue, pair-counted Landy–Szalay
 estimator, released window, official iterative reconstruction, official
 BAO posterior fit, or cross-tracer/post-reconstruction covariance response.
 It uses the original fitter and cannot independently validate its modeling
-choices. The QSO sample may need much larger total volume. Lyα requires a
-separate absorption, continuum and reconstruction treatment. It therefore
+choices. The [extra QSO volume](VOLUMES.md) tests sampling at fixed resolution.
+Lyα requires a separate absorption, continuum and reconstruction treatment. It therefore
 cannot validate the 13-coordinate DESI transfer, assign a physical shift
 box, or turn the EDE primary audit into a completed verdict.
 
