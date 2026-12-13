@@ -20,9 +20,18 @@ predicts $d=\Delta_T-\Delta_C$. A constant differential zero point
 has exactly the same ten-component response. A mechanism-specific
 interpretation requires information beyond these ten differences.
 
+**The two indicators also enter the same fit.** The F115W colour
+slope was trained on HST distances including Cepheids. In a
+[fixed-sample perturbation](#how-much-of-a-common-shift-survives),
+refitting the colour relation returns −0.09763 mag for a −0.17008 mag
+input. This illustrates a change to the measurement process, with
+explicit assumptions about the shared stellar inputs. The scores above
+remain those of the published-distance comparison.
+
 | What can be checked | Evidence | What still conditions the answer |
 |---|---|---|
 | Printed distances and uncertainties | [Row identities](#what-the-subtraction-keeps), [tip reconstruction](#trgb-from-the-measured-edge), [H0DN network](#what-changes-with-the-geometric-anchor) | Anchor error convention, colour calibration and host dependence |
+| Joint colour calibration | [Figure 8 filter assignment](#recovering-the-colour-fit-from-figure-8), [signed response](#how-much-of-a-common-shift-survives) | Which filters entered the sampler, intercept and slope priors, covariance between HST and JWST inputs |
 | Cepheid period and luminosity | [Source rows](#cepheids-from-the-final-catalogue-back-to-repeated-photometry), [optical calibration](#optical-and-chemical-calibration-of-the-anchor), [selection](#older-host-selection-and-the-period-correction) | Missing rejected stars, blending trials, actual one-anchor fit and host approximation |
 | Primary overlap | [SH0ES fit](#distance-fit-from-the-sh0es-equations), [SN crosswalk](#where-the-paired-data-re-enter-the-primary-calibration) | Missing signed cross-covariance with the actual paired reduction |
 | Exposures and counts | [Archive](#telescope-archive-and-footprint-check), [two source ambiguities](#detector-test-of-the-two-ambiguous-pairs), [HST infrared apertures](#what-can-be-recovered-from-hst-infrared-pixels) | Astrometry, sample identity, crowding and epoch corrections |
@@ -33,7 +42,7 @@ interpretation requires information beyond these ten differences.
 ## Recheck
 
 From the Hubble repository root, use Python 3.11+, NumPy, SciPy, Astropy, curl and Poppler's
-`pdftotext`. Put the source cache outside the checkout. The first command
+`pdftotext` and `pdftocairo`. Put the source cache outside the checkout. The first command
 downloads missing files, verifies their SHA-256 digests **before** extraction
 and checks the tracked CSVs. Use `--pairs-only` for the first table alone. Omit `--fetch` for offline replay. To export a
 second copy use `--out` with an empty directory.
@@ -153,7 +162,9 @@ discarded. The last four columns in the host table are the six overlapping
 I-band results and the Cepheid comparison column of the [journal Table
 6](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=20).
 The latter is an approximate rescaling of R22. Its values differ from R24.
-Exact slope-fit inputs, weights, priors and posterior draws remain needed.
+The [calibration replay](#recovering-the-colour-fit-from-figure-8) below
+recovers the plotted inputs, errors and separate fits. Exact slope-fit
+inputs, weights, priors and posterior draws remain needed.
 The flat residual check in [Fig. 16](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=28)
 does not establish independence. Even a weighted straight-line fit enforces
 $X^TWr=0$ on its own residuals while its slope depends on the input errors.
@@ -1778,3 +1789,183 @@ This is evidence that the variable light locates an IR signal. Even at
 PSF fitting, individual centroids, artificial-star corrections and
 the accepted and rejected source lists remain necessary to propagate
 a changed population through the actual measurement.
+
+## Recovering the colour fit from Figure 8
+
+The [preprint figure and Table 3](https://arxiv.org/pdf/2503.11769v1#page=16)
+and [journal Figure 8](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=13)
+expose both axes of the calibration before the intercept is discarded.
+This lets us test the filter assignment, input distances, fit weights and
+the effect of re-estimating the slope.
+
+[Read](calibration_points.py) the five labelled colour ticks and four
+absolute magnitude ticks on both sides of each vector plot. Match bars
+to markers, associate the five open triangles with the filled triangles
+by height and measure the horizontal displacement, 0.041952 mag.
+Circles give the eight F356W points. The two publications give the
+same [13 coordinates and vertical bar half-widths](calibration_points.csv)
+within 0.000023 mag. They reproduce the same graph. This agreement
+checks extraction precision only.
+
+### Which distance entered the slope calibration?
+
+Each unshifted colour has a unique Table 2 match within 0.00052 mag,
+allowing for the last printed decimal and plotting precision. A second
+check follows from $M=m-\mu_{\rm ext}$. Despite the plus sign in
+preprint Eq. 6, the plotted absolute magnitudes are negative. Subtract
+the graphical M from each Table 2 apparent magnitude. All three anchor
+points recover 29.397 within 0.0004 mag.
+
+For each host take [R22 Table 6, column a](https://arxiv.org/pdf/2112.04510v3#page=30),
+the approximate Cepheid distance excluding the SN data of *that host*.
+Combine it by inverse variance with the HST F814W distance in
+[Hoyt's journal Table 6](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=20)
+where one exists. Keep the four other R22 distances unchanged.
+The resulting external moduli agree with the graph within 0.0005 mag
+in **nine hosts**. For N5643 the graph implies 30.5420 versus
+30.5440 using 30.48 ± 0.08. Combining the 0.03 and 0.07 mag components
+of [the original measurement](https://arxiv.org/pdf/2101.12232v2#page=1)
+in quadrature for this numerical check gives 30.5422. The response
+calculations retain the printed 0.08. This identifies a close numerical
+match, without determining the exact treatment of shared systematics.
+
+Another check is the implied subtraction
+$\sqrt{\sigma_{\rm ext}^2+\sigma_{\rm tip}^2-\sigma_{\rm bar}^2}$.
+Use the external error from that weighted average and 0.032 for
+each anchor field. The implied value is **0.03117–0.03294 mag** over
+all 13 points. This resembles removing the geometry once per bar.
+It cannot by itself justify an error decomposition. For M101 the
+combined external error of 0.02792 is already smaller than 0.032
+and the plotted 0.03659 bar is narrower than the 0.040 tip error.
+The common calibration and its covariance must be specified.
+
+### A filter discrepancy at two hosts
+
+| Field | Unshifted colour | MAST observation, long filter | Figure 8 marker | Table 5 filter |
+|---|---:|---|---|---|
+| N4536 | 1.384655 | 21, F444W | Blue circle, F356W | F444W |
+| N4639 | 1.365686 | 22, F356W | Red triangle, F444W | F356W |
+
+The [archive products](mast_jwst.csv) and [separate-filter distances](https://arxiv.org/pdf/2503.11769v1#page=20)
+agree on the filters. N4536's earlier [direct study](https://doi.org/10.3847/1538-4357/ad7952)
+also identifies F444W. The plotted grouping has consequences beyond the
+legend. Regress M on unshifted colour with an intercept and weights
+equal to inverse squared bar lengths, using **half** the full vertical
+span as the error. The [separate fits](calibration_fits.csv) give
+
+| Grouping | F356W slope | χ² | Sample SD | F444W slope | χ² | Sample SD |
+|---|---:|---:|---:|---:|---:|---:|
+| Figure 8 | −0.88924 | 7.0410 | 0.08340 | −0.94398 | 0.6495 | 0.01529 |
+| MAST and Table 5 | −0.90803 | 7.1087 | 0.08680 | −0.97984 | 0.6685 | 0.01744 |
+
+Only the plotted grouping among all 1,287 ways to choose five of thirteen
+points rounds to **all six** corresponding numbers in preprint Table 3.
+The next closest grouping differs by at least 30 last-place units on one
+entry. The line slopes read directly from the plot are −0.88902
+and −0.94402. Using the population standard deviations instead gives
+0.0780 and 0.0137, explaining the smaller dispersions in the text.
+The two printed host colour pivots 1.428 and 1.330 agree with the
+archive grouping, which gives 1.42756 and 1.33044. The plotted groups
+give 1.43027 and 1.32412.
+
+Use the published separate slopes, measured colours and the corresponding
+anchor fields, weighted by the plotted anchor errors. Applying the
+**archive filters** recovers all ten separate distances within 0.00076 mag.
+Applying the **plotted filters** misses N4536 and N4639 by approximately
+−0.026 and +0.025 mag. Thus the grouping used in the published
+separate fits and the grouping used to apply those slopes differ.
+The archive assignments also give the successful homogenized distance
+replay at the top. The underlying row-to-filter join in the calibration
+code is needed to diagnose the cause and confirm how the posterior
+was obtained.
+
+### Reconstructing the homogenized calibration
+
+The [numerical check](colour_fit.py) uses the graph's ordinates $y=M$,
+unshifted colours $k$, indicator $q=1$ for F444W, and vertical errors
+$s$. Regressing on $(1,k,q)$ gives an unconstrained slope and
+$\gamma=\beta\delta$. This differs from a posterior with a distribution
+flat in the horizontal offset $\delta$.
+
+To check the latter, assume independent Gaussian vertical errors for
+the fit only, fixed colours, flat intercept and slope, and a uniform
+offset between −0.5 and +0.5 mag. These are explicit reconstruction
+choices. With $x=k+q\delta$, subtract weighted means and form the
+weighted sums $S_{xx}$ and $S_{xy}$ using $s^{-2}$. The conditional
+slope is normal with mean $S_{xy}/S_{xx}$ and variance $1/S_{xx}$.
+The marginal density of $\delta$ within the chosen limits is proportional
+to $\exp[S_{xy}^2/(2S_{xx})]/\sqrt{S_{xx}}$. An unbounded flat offset
+would give a nonintegrable tail proportional to $1/|\delta|$.
+The [integral](colour_posterior.csv) uses 16,384 midpoint cells,
+rechecks the quantiles at half resolution and has an independent
+[adaptive quadrature test](test_calibration.py).
+
+* The plotted grouping gives a median slope of −0.86224 with central
+  68% interval [−1.06728,−0.65476], and a median offset of 0.04211
+  with interval [0.01191,0.07258]. Fitting the intercept at these
+  medians yields χ² 7.768 and residual population SD 0.06387.
+  Compare −0.863 ± 0.206, 0.042 ± 0.030, 7.77 and 0.064 in
+  [Hoyt `4.2.3–4.2.4](https://arxiv.org/pdf/2503.11769v1#page=17).
+* The archive grouping gives −0.88967 and 0.04145. Applying both
+  reconstructions to the same Table 5 filter assignments changes
+  the paired mean by **+0.00272 mag**. The posterior table also
+  varies the prior interval. Restricting the offset to positive
+  values changes both medians.
+
+These are checks of one plausible likelihood. Graphical agreement
+does not determine the authors' priors, error correlations or sampler.
+
+### How much of a common shift survives?
+
+Even after the intercept is discarded, the fitted colour relation
+can move with the calibrating Cepheids. Let D subtract the weighted
+anchor mean from each host. Write $X_f=(1,k,q_f)$ for the slope-fit
+design and $X_a$ for the archive-filter design used to apply it.
+Let $B=(X_f^TWX_f)^{-1}X_f^TW$ for the unconstrained linear fit
+above, with diagonal $W_{ii}=s_i^{-2}$. At fixed colours and weights
+the differential of the measured contrast is
+
+$$
+\delta d=\delta C-D\delta m+R(\delta m-\delta\mu_{\rm ext}),
+\qquad R=DX_a B.
+$$
+
+Here $\delta C$ is the change in the *relative* Cepheid estimator.
+The [signed matrix](colour_response.csv) lists sources down the rows
+and output hosts across the columns, i.e. $R^T$. A common external
+distance change across all 13 entries cancels. For the plotted
+grouping the paired mean responds by −0.77369 to a unit change in
+just the ten external host distances, and +0.77369 to the same
+change in the three anchor entries. A physical disturbance can enter
+several of these terms at once. For example, the common geometry
+loading is zero if it enters every external modulus identically.
+
+For a concrete stress test, keep detection, membership, errors and
+colours fixed. Let a uniform change in the measured Cepheid modulus
+apply equally to R24 and the R22 inputs to this fit. Let both the
+F814W and F115W tips in the hosts undergo the same change, with
+unchanged anchors. Denote the Cepheid change minus the tip change by
+$t$. The fit ordinates then move by $-\epsilon t$, where $\epsilon$
+is the external Cepheid weight in the [input table](calibration_points.csv),
+zero for the three anchor fields. The direct signal $t$ becomes
+$(1-R\epsilon)t$ per host for the unconstrained fit. The weighted
+mean response is **0.58741** with the plotted grouping, 0.54419 with
+the archive grouping.
+
+Re-estimating the two posterior medians instead, the central difference
+at ±0.001 mag gives a mean response of 0.56161 or 0.51439 respectively.
+Injecting the already examined $t=-0.170078$ mag into this fixed sample
+gives [mean changes](colour_posterior.csv) **−0.09763** and **−0.09000**
+mag. With the plotted groups the slope median moves to −1.49943 and
+the [host changes](colour_transfer.csv) range from −0.13933 to −0.01354.
+The slope and residual shape retain information lost from the mean.
+
+These are **changes to the data passed through a reconstructed estimator**.
+They cannot replace the frozen prediction. The CCHP and SH0ES anchors,
+external weights, shared errors, relative band response, stellar
+colours and host selection could all respond differently. A calibration
+shift that acts on the same inputs can give the same output. A change
+introduced only at the final R24 modulus has no such feedback.
+The fixed-centroid colour projection above removes both terms in R by
+construction when built from the same colours. Its larger noise, common
+zero points and dependence on the observed sample remain.

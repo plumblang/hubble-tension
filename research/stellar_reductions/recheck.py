@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 import cepheids
+import colour_fit
 import edges
 import ladder
 import optical
@@ -225,6 +226,9 @@ def main():
         prepare(args.raw, edges.SOURCES, args.fetch)
         edges.recheck(args.raw, fields, args.out)
         prepare(args.raw, cepheids.SOURCES, args.fetch)
+        prepare(args.raw, colour_fit.SOURCES, args.fetch)
+        primary = float(read_json(CANDIDATE / "witness.json")["x"])
+        colour_fit.recheck(args.raw, fields, rows, screened(primary), args.out)
         by_host, order, observed, shared, _ = cepheids.recheck(args.raw, args.out)
         prepare(args.raw, optical.SOURCES, args.fetch)
         optical.recheck(args.raw, by_host, args.out)

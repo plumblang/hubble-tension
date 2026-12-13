@@ -24,12 +24,16 @@ def path(p):
     return xy
 
 
-def panels(pdf, page):
+def page_svg(pdf, page):
     with TemporaryDirectory() as work:
         svg = Path(work)/"page.svg"
         subprocess.run(["pdftocairo", "-svg", "-f", str(page), "-l", str(page), pdf, svg],
                        check=True, timeout=30)
-        root = ElementTree.parse(svg)
+        return ElementTree.parse(svg)
+
+
+def panels(pdf, page):
+    root = page_svg(pdf, page)
     panels = []
     for group in root.iter():
         if not group.get("id", "").startswith("source-"):

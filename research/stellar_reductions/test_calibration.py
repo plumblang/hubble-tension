@@ -1,0 +1,79 @@
+"""Independent checks of the filter assignment, integration and signed response."""
+
+import unittest
+
+import numpy as np
+from scipy.integrate import quad
+from scipy.special import ndtr
+
+from calibration_points import linear, match
+from colour_fit import difference, posterior, sep_distance
+
+
+class ColourFit(unittest.TestCase):
+    def setUp(self):
+        self.x = np.array([1.2, 1.33, 1.43, 1.37, 1.44, 1.25, 1.39, 1.50])
+        self.q = np.array([True, False, False, True, True, False, True, False])
+        self.y = -4.-.80*(self.x+.05*self.q)+np.linspace(-.01, .01, len(self.x))
+        self.s = np.array([.02, .014, .03, .04, .02, .025, .04, .015])
+
+    def test_graphical_join_needs_a_bijection(self):
+        np.testing.assert_array_equal(match(np.array([1., 2.]), np.array([2.01, 1.]), .02), [1, 0])
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            match(np.array([1., 1.]), np.array([1., 2.]), .02)
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            match(np.array([1., 1.01]), np.array([1., 1.01]), .02)
+
+    def test_direct_gaussian_quadrature(self):
+        result = posterior(self.x, self.y, self.s, self.q, -.35, .45)
+        # Refit a two-parameter regression at each abscissa. Integrate with
+        # adaptive quadrature independently of the centred analytic grid.
+        def density(z, slope=None):
+            a = np.column_stack((np.ones(len(self.x)), self.x+z*self.q))/self.s[:, None]
+            g = self.y/self.s
+            cov = np.linalg.inv(a.T@a)
+            theta = np.linalg.lstsq(a, g, rcond=None)[0]
+            p = np.sqrt(np.linalg.det(cov))*np.exp(-.5*np.sum((g-a@theta)**2))
+            return p if slope is None else p*ndtr((slope-theta[1])/np.sqrt(cov[1, 1]))
+
+        def mass(upper=.45, slope=None):
+            return quad(density, -.35, upper, args=(slope,), epsabs=1.e-13)[0]
+
+        normal = mass()
+        for p, b, delta in zip((.16, .5, .84), result.beta, result.delta, strict=True):
+            self.assertAlmostEqual(mass(slope=b)/normal, p, places=6)
+            self.assertAlmostEqual(mass(upper=delta)/normal, p, places=6)
+
+    def test_confounded_or_unbounded(self):
+        with self.assertRaisesRegex(ValueError, "confounded"):
+            posterior(self.q*1., self.y, self.s, self.q)
+        for kwargs in ({"hi": np.inf}, {"bins": 100000}, {"lo": 1.}):
+            with self.assertRaisesRegex(ValueError, "posterior domain"):
+                posterior(self.x, self.y, self.s, self.q, **kwargs)
+        with self.assertRaisesRegex(ValueError, "missing band"):
+            sep_distance(self.y, self.x, self.q, self.s, 7)
+
+    def test_signed_perturbations_and_anchor_cancellation(self):
+        d = difference(5, self.s[-3:])
+        x = np.column_stack((np.ones(len(self.x)), self.x, self.q))
+        grouped = x.copy()
+        grouped[[1, 3], 2] = grouped[[3, 1], 2]
+        _, op, _, _ = linear(grouped, self.y, self.s)
+        r = d@x@op
+
+        def check(m, external):
+            beta = np.linalg.lstsq(grouped/self.s[:, None], (m-external)/self.s, rcond=None)[0]
+            return d@(x@beta-m)
+
+        ref = check(self.y, np.zeros(len(x)))
+        for v in np.eye(len(x)):
+            np.testing.assert_allclose(check(self.y, v)-ref, -r@v, atol=1e-12)
+            np.testing.assert_allclose(check(self.y+v, np.zeros(len(x)))-ref, (r-d)@v, atol=1e-12)
+        np.testing.assert_allclose(r.sum(1), 0., atol=1e-12)
+        self.assertAlmostEqual(float(np.linalg.norm(d@np.ones(len(x)))), 0.)
+        with self.assertRaisesRegex(ValueError, "singular"):
+            linear(x[:, [1, 1]], self.y, self.s)
+
+
+if __name__ == "__main__":
+    unittest.main()
