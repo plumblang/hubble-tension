@@ -1,0 +1,92 @@
+-- One of three optimizations on the externally reconstructed R22 design.
+role contrast.design: Dimensionless
+assumption regime.panel: regime
+    "Hold the identified stars, log period, colour, abundance and signed integer calibration loadings fixed. Externally verify row, host, count and loading identities. Host indices 1 through 9 are targets. Remaining hosts are screened controls."
+assumption calibration.design: calibration
+    "Match affine moments with positive weights. Each star receives at least one twentieth of its host's uniform weight. $description"
+assumption regime.linear: regime
+    "The dual sums use equality multipliers and the price of each active floor or cap. Weak duality and the relation between these identities and a global optimum are external mathematical arguments."
+
+artifact stars_axis: Axes from "data/stars_axis.json" rows $n
+artifact stars: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/stars.csv" axes stars_axis rows $n
+
+def norm = $norm
+def denom = $denom
+def cap = $cap
+def amount(h) = sum(a in stars, if a["host"] == h then a["weight"] else 0)
+def share(h) = $share
+def price(h) = $price
+def floor_price(h) = $shift
+def number(h) = $numbers
+def positive(h) = sum(a in stars, if a["host"] == h and a["price"] > 0 then a["price"] else 0)
+def count_rows(h) = sum(a in stars, if a["host"] == h then 1 else 0)
+def negative = sum(a in stars, if a["price"] < 0 then a["price"] else 0)
+def exposure = sum(i in stars, i["weight"]*i["sign"]*i["offset"])/norm
+def charge = (3*price(1)+22*price(2)+3*price(3)+20*price(4)+7*price(5)+
+    22*price(6)+9*price(7)+8*price(8)+6*price(9)+$control)/(100*denom)
+def optimum = $objective
+
+claim group_sizes:
+    $groups
+  assuming regime.panel
+  expect conditional_result
+  by exact_rational
+claim prescribed_shares:
+    $shares and
+    100*share(1) == 3*norm and 100*share(2) == 22*norm and 100*share(3) == 3*norm and
+    100*share(4) == 20*norm and 100*share(5) == 7*norm and 100*share(6) == 22*norm and
+    100*share(7) == 9*norm and 100*share(8) == 8*norm and 100*share(9) == 6*norm and
+    $control_shares
+  assuming regime.panel, calibration.design
+  expect conditional_result
+  by exact_rational
+claim limits:
+    sum(i in stars, if i["sign"] == (if i["host"] <= 9 then 1 else -1) and
+        i["count"] == number(i["host"]) and i["share"] == share(i["host"]) and
+        0 < i["share"] <= 20*i["count"]*i["weight"] and i["weight"] <= cap*norm
+        then 1 else 0) == $n
+  assuming regime.panel, calibration.design
+  expect conditional_result
+  by exact_rational
+claim matched_moments:
+    sum(i in stars, i["weight"]*i["sign"]*i["period"]) == 0 and
+    sum(i in stars, i["weight"]*i["sign"]*i["colour"]) == 0 and
+    sum(i in stars, i["weight"]*i["sign"]*i["metal"]) == 0 and
+    $exposure
+  assuming regime.panel, calibration.design
+  expect conditional_result
+  by exact_rational
+claim prices:
+    sum(i in stars, if i["price"] == ($goal)*denom - price(i["host"]) +
+        floor_price(i["host"]) - i["sign"]*(($period)*i["period"] + ($colour)*i["colour"] +
+        ($metal)*i["metal"] + ($offset)*i["offset"]) then 1 else 0) == $n
+  assuming regime.panel, calibration.design, regime.linear
+  expect conditional_result
+  by exact_rational
+claim lower_prices:
+    $floors
+  assuming regime.panel, calibration.design, regime.linear
+  expect conditional_result
+  by exact_rational
+claim complementary:
+    sum(i in stars, if (i["price"] <= 0 or 20*i["count"]*i["weight"] == i["share"]) and
+        (i["price"] >= 0 or i["weight"] == cap*norm) then 1 else 0) == $n
+  assuming regime.panel, calibration.design, regime.linear
+  expect conditional_result
+  by exact_rational
+claim equal_bounds:
+    $bound and $interval
+  assuming regime.panel, calibration.design, regime.linear
+  expect conditional_result
+  by exact_rational
+claim cheaper:
+    optimum <= $rejected
+  assuming regime.panel, calibration.design, regime.linear
+  expect conflict exact_witness
+  by exact_rational
+def ratio(x,y) when y > 0 = x/y
+claim empty_group: ratio(0,0) == 0
+  assuming regime.panel, calibration.design
+  expect blocked domain_violation
+  by exact_rational

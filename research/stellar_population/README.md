@@ -69,6 +69,9 @@ than 0.0025 dex for guaranteed separation under the stated bias bounds.
 [Reconstruct the shared abundance calibration](CALIBRATION.md) from
 all 3,132,319 between-host covariance entries for 2,593 Cepheids. The
 precise numerical match leaves the physical abundance errors open.
+[Cancelling this term](CALIBRATION.md#can-the-same-stars-cancel-this-term)
+while keeping the original limit on individual weights calls for at
+least 17.43% from the added NGC 4258 control, to the precision shown.
 
 ## The premise that changes
 
