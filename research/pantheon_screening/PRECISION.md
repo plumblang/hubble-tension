@@ -15,8 +15,8 @@ establishes that additional exposures would give independent errors.
 ## What is fixed
 
 Use the [45 possible binary patterns](colour_patterns.csv) and
-[common colour-slope model](COLOUR.md) at the specified 0.15390 mag
-benchmark. Keep hypotheses, membership, physical assignment, colours,
+[common colour-slope model](COLOUR.md) at the exact benchmark
+$11.25\log_{10}(1.032)$ mag. Keep hypotheses, membership, physical assignment, colours,
 filter identities, selection and the measurement process fixed. The
 calibration and uniform-bias coefficients can vary freely. No paired
 outcome or fit to individual light curves restricts the 45 patterns.
@@ -31,7 +31,9 @@ that pattern. The bound is attained by placing the largest possible
 weight below threshold. The two sides can use different $b$.
 
 The [host errors](../stellar_reductions/pairs.csv) $a_i,b_i$ are
-used here as design scales. Apart from common terms in the span
+used here as design scales. The tip errors refer to reduced distances.
+Applying them to the apparent tip at fixed colour is an extra assumption.
+Apart from common terms in the span
 of $X$, assume independent Gaussian host errors with variance
 $a_i^2+b_i^2$. This assumption is unverified for the original
 measurements. The colour reduction, host covariance, environmental
@@ -93,7 +95,8 @@ weights minimize variance for any given sum of coefficients.
 ## What if errors are shared?
 
 Suppose only the two scales in each host are known, with arbitrary
-correlation between its two distance indicators. Use
+correlation between its two distance indicators. Retain Gaussian
+differences and independent complete vectors. Use
 $V_{ii}=(a_i+b_i)^2$, the greatest possible variance of a difference.
 Keep hosts independent after projecting out the same common terms.
 The true variance of every standardized statistic is now at most one.
@@ -101,6 +104,7 @@ The cutoffs and $g$ in this test are positive, so smaller variance can
 only reduce the null tail and increase the true-pattern power. Perfect
 anticorrelation attains the upper noise model. This gives another exact
 integer threshold, **ten**. It does not cover arbitrary cross-host errors.
+The variance bound alone would not justify using normal tails.
 
 | Variance retained per host | Smallest $D_u$ | Minimum complete vectors | $g$ | Power lower bound | Ceiling one vector earlier |
 |---|---:|---:|---:|---:|---:|
@@ -119,7 +123,8 @@ experiment.
 **Correlation between repetitions** has a different effect.
 For known covariance $V$ within every repetition and $\rho V$ between
 any distinct pair, the information multiplier is
-$n_{\rm eff}=n/[1+(n-1)\rho]$. The mean carries all information about
+$n_{\rm eff}=n/[1+(n-1)\rho]$. Use this value in place of $n$ in
+**both the statistic and its cutoff**. The mean carries all information about
 a repeated common signal. The other directions in repetition space have
 zero signal. With $\rho=0.016$, six vectors still suffice at $g=1.282$.
 At $\rho=0.025$ every test of six vectors falls short. For $\rho\ge0.187$
@@ -133,16 +138,25 @@ Run the following with the [same inputs and binaries](README.md#reproduction).
 The workspace must start empty. The scripts use no prospective outcomes.
 
 ~~~sh
+python -B repeats.py --design-only
 export PP_INPUTS PLUMB_SOURCE
 python -B -m unittest -v test_repeats test_colour
 python -B repeats.py "$PP_INPUTS" "$WORK" --plumb "$PLUMB" --source "$PLUMB_SOURCE"
 python -B repeats.py "$PP_INPUTS" "$WORK" --plumb "$PLUMB" --source "$PLUMB_SOURCE" --replay
 ~~~
 
-[The runner](repeats.py) first verifies the [contrast](colour.py) and
-its amplitude brackets. Then it constructs the score directions using
-rational projection. The function named **tests** returns each direction,
-information and threshold. The [locked module](repeats.plumb.in) checks
+The first command reads only the pinned [design columns](design_inputs.csv)
+and [pattern table](colour_patterns.csv) for the calculation. Neither
+contains any observed distance or difference. The full [runner](repeats.py)
+also verifies the extraction, [historical contrasts](colour.py) and
+amplitude brackets before constructing the directions by rational
+projection. Use `tests(tag, effective, g)` to obtain the exact directions,
+information and cutoffs under one noise model. The same tag now selects
+the variance and distance brackets, and the constructor checks the
+false-alarm budget. Pairing the within-host brackets with the diagonal
+metric would give a single null rejection probability above 4.975%
+in the six-vector test. The locked calculations always used matching
+models. The [locked module](repeats.plumb.in) checks
 all 180 distance brackets from integer sufficient statistics, including
 the unit conversion for inverse squared millimagnitudes. Within each
 filter first subtract the weighted means of the step and colour. Then

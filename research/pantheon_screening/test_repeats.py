@@ -4,6 +4,7 @@ import csv
 from fractions import Fraction as F
 import io
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from scipy.special import ndtr, ndtri
@@ -24,7 +25,7 @@ class Designs(unittest.TestCase):
     def test_all_projected_distances(self):
         for tag, (n, g, hardest) in r.DESIGNS.items():
             group = self.designs[tag]
-            detectors = r.tests(group, tag, n, g)
+            detectors = r.tests(tag, n, g)
             s = self.sd[tag]
             h = self.x / s[:, None]
             tail = []
@@ -59,7 +60,7 @@ class Designs(unittest.TestCase):
         s = self.sd["within"]
         np.testing.assert_allclose(s, a + b, atol=1.0e-15, rtol=0)
         n, g, _ = r.DESIGNS["within"]
-        tests = r.tests(self.designs["within"], "within", n, g)
+        tests = r.tests("within", n, g)
         for mask, (direction, info, _) in tests.items():
             v = np.array(direction, dtype=float)
             for rho in (-1, 0, 1, np.linspace(-0.9, 0.9, 10)):
@@ -73,7 +74,7 @@ class Designs(unittest.TestCase):
         rng = np.random.default_rng(20261213)
         for tag in ("current", "within"):
             n, g, _ = r.DESIGNS[tag]
-            tests = r.tests(self.designs[tag], tag, n, g)
+            tests = r.tests(tag, n, g)
             s = self.sd[tag]
             z = np.stack(
                 [np.array(c, float) / np.sqrt(float(i)) for c, i, _ in tests.values()]
@@ -95,6 +96,38 @@ class Designs(unittest.TestCase):
             direct = np.linalg.solve(v, np.ones(n)).sum()
             self.assertAlmostEqual(direct, n / (1 + (n - 1) * rho), places=9)
 
+    def test_test_constructor_binds_noise_and_size(self):
+        n, g, _ = r.DESIGNS["current"]
+        wrong = float(r.bracket(n * self.designs["within"][r.SINGLE][0] ** 2)[0] - g)
+        self.assertGreater(ndtr(-wrong), 0.04975)
+        with self.assertRaises(TypeError):
+            r.tests(self.designs["within"], "current", n, g)
+        with self.assertRaisesRegex(ValueError, "false-alarm"):
+            r.tests("current", n, F("1.55"))
+        with self.assertRaisesRegex(ValueError, "false-alarm"):
+            r.tests("within", n, g)
+        with self.assertRaisesRegex(ValueError, "positive"):
+            r.tests("current", 0, g)
+        with self.assertRaisesRegex(ValueError, "unknown"):
+            r.tests("other", n, g)
+        self.assertEqual(len(r.tests("current", 1, F("-1.1221"))), 45)
+
+    def test_design_needs_no_measured_differences(self):
+        r.verify_inputs()
+
+        def redacted(path, sha):
+            self.assertIn(path.name, {"design_inputs.csv", "colour_patterns.csv"})
+            return r.colour.source(path, sha)
+
+        with (
+            patch.object(r, "source", redacted),
+            patch.object(
+                r.colour, "hosts", side_effect=AssertionError("read outcomes")
+            ),
+        ):
+            self.assertEqual(self.info, r.cases(r.pattern_table())[1])
+            self.assertEqual(len(r.tests("within", 10, F("1.3075"))), 45)
+
     def test_reject_invalid_designs(self):
         k, q, v = r.read_data()
         with self.assertRaisesRegex(ValueError, "variation"):
@@ -106,7 +139,7 @@ class Designs(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "threshold"):
             r.budget(self.designs["current"], 1, F("2"))
         with self.assertRaisesRegex(ValueError, "nonnegative"):
-            r.tests(self.designs["within"], "within", 1, F("-1"))
+            r.tests("within", 1, F("-1"))
         with self.assertRaisesRegex(ValueError, "precision"):
             r.millimags(".0009")
 

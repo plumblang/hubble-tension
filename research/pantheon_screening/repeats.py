@@ -23,6 +23,8 @@ from colour import (
 
 SINGLE = "0000000001"
 LARGEST = "1010101011"
+INPUTS = "83ff693ca0c639bee96b1d94bf7287993753b7becaf2f759d6c46c09f89b4486"
+PATTERNS = "fca5e772f89d8c0b7ccf582794473cba8c4e07fec610f401ef30d3151b1d3554"
 # repeat count, common power quantile, least separated feasible example.
 DESIGNS = {
     "current": (6, F("1.4477"), SINGLE),
@@ -41,18 +43,31 @@ def millimags(x):
     return int(y)
 
 
+def pattern_table():
+    return "\n".join(source(HERE / "colour_patterns.csv", PATTERNS)) + "\n"
+
+
+def verify_inputs():
+    parent = HERE.parent / "stellar_reductions"
+    pairs = csv.DictReader(source(parent / "pairs.csv", colour.PAIRS))
+    tips = list(csv.DictReader(source(parent / "tip_fields.csv", colour.TIPS)))[:10]
+    extracted = []
+    for pair, tip in zip(pairs, tips, strict=True):
+        if pair["host"] != tip["field"]:
+            raise ValueError("inconsistent design order")
+        extracted.append([pair["host"], pair["a"], pair["b"], tip["colour"], tip["LW"]])
+    if packed("host a b colour LW", extracted).splitlines() != source(
+        HERE / "design_inputs.csv", INPUTS
+    ):
+        raise ValueError("design inputs differ from the stellar reductions")
+
+
 def read_data():
-    rows = list(
-        csv.DictReader(
-            source(HERE.parent / "stellar_reductions/pairs.csv", colour.PAIRS)
-        )
-    )
-    names = [r["host"] for r in rows]
-    records = colour.hosts(names)
+    rows = list(csv.DictReader(source(HERE / "design_inputs.csv", INPUTS)))
     a = [millimags(r["a"]) for r in rows]
     b = [millimags(r["b"]) for r in rows]
-    k = [millimags(r["k"]) for r in records.values()]
-    q = [r["q"] for r in records.values()]
+    k = [millimags(r["colour"]) for r in rows]
+    q = [("F356W", "F444W").index(r["LW"]) for r in rows]
     if min(a + b) <= 0:
         raise ValueError("missing host error")
     return (
@@ -174,11 +189,23 @@ def budget(group, effective, g):
     return sum(cdf(-z)[1] for z in cutoffs), cdf(g)[0]
 
 
-def tests(group, tag, effective, g):
-    """Return each exact direction, its variance for one repeat and the cutoff."""
+def tests(tag, effective, g):
+    """Construct size-controlled tests for one bound noise model."""
+    if (
+        not isinstance(effective, (int, F))
+        or effective <= 0
+        or not isinstance(g, (int, F))
+    ):
+        raise ValueError(
+            "need a positive rational information multiplier and rational margin"
+        )
+    if tag not in DESIGNS:
+        raise ValueError("unknown design")
     if tag == "within" and g < 0:
         raise ValueError("the variance bound needs a nonnegative power margin")
-    budget(group, effective, g)
+    group = cases(pattern_table())[0][tag]
+    if budget(group, effective, F(g))[0] > SIZE:
+        raise ValueError("test exceeds the false-alarm budget")
     k, q, noise = read_data()
     return {
         mask: (direction, info, bracket(effective * lo**2)[0] - g)
@@ -251,7 +278,11 @@ def run(binary, root, directory, workspace, replay):
     # before using them to calibrate the tests.
     colour.run(binary, root, directory, workspace / "contrast", replay)
     work = workspace / "directions"
-    designs, text = cases((workspace / "contrast/data/masks.csv").read_text())
+    verify_inputs()
+    patterns = pattern_table()
+    if patterns != (workspace / "contrast/data/masks.csv").read_text():
+        raise ValueError("design differs from the verified pattern table")
+    designs, text = cases(patterns)
     verify(designs)
     stage(work, text, replay)
     reviewed = HERE / "repeats.lock"
@@ -278,9 +309,21 @@ if __name__ == "__main__":
     p.add_argument("--plumb", default="plumb")
     p.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     p.add_argument("--replay", action="store_true")
-    p.add_argument("inputs", type=Path)
-    p.add_argument("workspace", type=Path)
+    p.add_argument(
+        "--design-only",
+        action="store_true",
+        help="use only the pinned design and response brackets",
+    )
+    p.add_argument("inputs", type=Path, nargs="?")
+    p.add_argument("workspace", type=Path, nargs="?")
     args = p.parse_args()
+    if args.design_only:
+        if args.replay or args.inputs or args.workspace:
+            p.error("run --design-only without a workspace, inputs or --replay")
+        verify(cases(pattern_table())[0])
+        raise SystemExit
+    if not args.inputs or not args.workspace:
+        p.error("supply inputs and a workspace or use --design-only")
     binary = shutil.which(args.plumb)
     if not binary:
         raise SystemExit("Supply Plumb with --plumb")
