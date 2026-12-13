@@ -1,0 +1,52 @@
+-- Each candidate pairs one printed row with one covariance row at the
+-- same printed redshift. Variances use 1e-8 mag^2, squared bounds 1/(4e12) mag^2.
+role order.edge "Table and covariance indices, both zero-based"
+artifact labels: Axes from "data/pairs.json" rows 2335
+artifact pairs: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless,
+                    Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table labels "id" from "data/pairs.csv" axes labels rows 2335
+
+assumption regime.ties: regime
+    "Consider every bijection that stays inside each printed zHD tie. The supplied candidate maps table positions to positions on both covariance axes."
+
+assumption regime.plot: regime
+    "Assume six significant digits for m_b_corr_err_DIAG. Its square is modeled as the released total diagonal plus the statistical diagonal outside the calibrators or an unknown square on a 0.0001 mag grid for calibrators. Use this relation for identification alone."
+
+def first_grid(low,v,k) =
+    if k < 0 then 0 else if 40000 * (v + k^2) < low then 0 else
+        if k == 0 then 1 else if 40000 * (v + (k-1)^2) < low then 1 else 0
+def matches(low,high,v,s,k,cal) =
+    if cal == 1 then (if 40000 * (v + k^2) <= high then 1 else 0)
+    else (if low <= 40000 * (v+s) <= high then 1 else 0)
+
+-- The CSV carries integer grid indices. Checking the first feasible one
+-- suffices because the variance is increasing on nonnegative integers.
+claim first_square: sum(r in pairs,
+    first_grid(r["low"], r["v"], r["k"])) == 2335
+  assuming regime.ties, regime.plot
+  expect conditional_result
+  by exact_rational
+
+-- Python verifies that the marked entries form a bijection on 1,701 rows.
+-- A zero sum rules out every unmarked edge, even in a five-row tie.
+claim only_proposed_edges: sum(r in pairs,
+    (r["proposed"] - matches(r["low"], r["high"], r["v"], r["s"], r["k"], r["cal"]))^2) == 0
+  assuming regime.ties, regime.plot
+  expect conditional_result
+  by exact_rational
+
+def positional_misses = sum(r in pairs, r["same"] *
+    (1 - matches(r["low"], r["high"], r["v"], r["s"], r["k"], r["cal"])))
+claim count_mismatches: positional_misses == 80
+  assuming regime.ties, regime.plot
+  expect conditional_result
+  by exact_rational
+claim published_order_matches: positional_misses == 0
+  assuming regime.ties, regime.plot
+  expect conflict exact_witness
+  by exact_rational
+
+def checked_grid(v,k) when k >= 0 = 40000 * (v + k^2)
+claim negative_uncertainty: checked_grid(1,-1) > 0
+  expect blocked domain_violation
+  by interval_enclosure
