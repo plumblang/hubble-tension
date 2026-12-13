@@ -60,6 +60,12 @@ and 0.003 mag of other host bias. Even with the assigned abundances
 held fixed, [all 2,662 stars at the released covariance](FULL_INFORMATION.md)
 give a power ceiling of 0.5740% at size 0.005 in that example.
 
+[Two independent abundance contrasts](SPECTROSCOPY.md) can cancel a
+common linear abundance slope before the brightness data are opened.
+The two contrasts use the same stars and can have correlated errors.
+Even then the weak example needs each contrast accurate to better
+than 0.0025 dex for guaranteed separation under the stated bias bounds.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with

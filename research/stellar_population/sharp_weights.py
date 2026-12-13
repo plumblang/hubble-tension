@@ -43,12 +43,14 @@ def system(panel):
     return stars, a, b, lower
 
 
-def proposal(a, b, low):
+def proposal(a, b, low, cap=CAP):
     matrix = np.asarray(a, float)
-    matrix[-3:] /= np.array([UNIT, 100, UNIT])[:, None]
-    target = np.asarray(b, float)
+    scale = np.array([UNIT, 100, UNIT])
+    matrix[-3:] /= scale[:, None]
+    target = np.array(b, float)
+    target[-3:] /= scale
     floor = np.asarray(low, float)
-    high = float(CAP)
+    high = float(cap)
 
     def dual(theta):
         x = matrix.T @ theta
@@ -66,26 +68,26 @@ def proposal(a, b, low):
     return x <= floor, x >= high
 
 
-def recover(a, b, low, left, right):
+def recover(a, b, low, left, right, cap=CAP):
     require(
         a.shape == (14, 515) and left.shape == right.shape == low.shape == (515,),
         "wrong dimensions",
     )
     require(
-        not np.any(left & right) and min(low) > 0 and max(low) < CAP,
+        not np.any(left & right) and min(low) > 0 and max(low) < cap,
         "invalid active set",
     )
     free = ~(left | right)
     af = a[:, free]
-    residual = b - a[:, left] @ low[left] - CAP * a[:, right].sum(axis=1)
+    residual = b - a[:, left] @ low[left] - cap * a[:, right].sum(axis=1)
     price = c.exact_solve(af @ af.T, residual)
     x = a.T @ price
     values = np.array(
-        [min(CAP, max(q, w)) for q, w in zip(x, low, strict=True)], dtype=object
+        [min(cap, max(q, w)) for q, w in zip(x, low, strict=True)], dtype=object
     )
     require(all(a @ values == b), "uncertified weights")
     require(
-        all((x <= low) == left) and all((x >= CAP) == right), "uncertified multipliers"
+        all((x <= low) == left) and all((x >= cap) == right), "uncertified multipliers"
     )
     return values, price
 

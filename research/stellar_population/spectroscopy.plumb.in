@@ -1,0 +1,108 @@
+-- Log periods and abundances in units of 2^-37, colours in hundredths.
+role spectroscopy.design: Dimensionless
+assumption regime.panel: regime
+    "The 515 specified stars, periods and colours stay fixed. Only stars in host codes 1 through 9 can respond. The released abundances are design coordinates. Each true value is within 0.015 dex for the sign guarantee."
+assumption calibration.spectra: calibration
+    "Before seeing brightness outcomes, measure the two signed abundance means on one common positive affine scale. Bound their remaining errors in true dex. Stellar calibration is affine in period, colour and true abundance with abundance coefficient at most 0.2 mag per dex in magnitude for the numerical stress."
+assumption regime.response: regime
+    "Use the same host shares and signed old-fit transfer as in the separate affine calculation. At C=0.0146 mag the 32-host example has 4.61591115 < W < 4.61591116. Each fit allows 0.003 mag of other bias per host. The stellar coefficients may differ between studies."
+assumption stat.conditional: statistical
+    "Conditional on the spectra, photometric noise is centered Gaussian. For the random spectroscopy example independent stellar errors are centered Gaussian in abundance, independent of photometry. External rational integration verifies the supplied normal quantile brackets. The power and necessity proofs are external."
+
+artifact stars_axis: Axes from "data/stars_axis.json" rows 515
+artifact stars: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/stars.csv" axes stars_axis rows 515
+
+def left_den = 57860964088481845775219833825077014631825517706960571120000
+def right_den = 1995859644801760244489531817326698390224481789320000
+def lower(h) = 100*sum(r in stars, if r["host"] == h then r["left"] else 0)/left_den
+def upper(h) = 100*sum(r in stars, if r["host"] == h then r["right"] else 0)/right_den
+def mix(l,r) when l < 0 and r > 0 = -l/(r-l)
+def average(l,r,t) = (1-t)*l + t*r
+def amp(w) when w > 0 = 4.11*0.0146/w
+def low = amp(4.61591116)
+def high = amp(4.61591115)
+def gap(a,e) = a-4*0.003-2*0.2*e
+def limit(a) = (a-4*0.003)/(2*0.2)
+def zsum = 3.93934039
+
+claim positive:
+    sum(i in stars, if 0 < 20*i["left"] <= left_den and
+        0 < 20*i["right"] <= right_den and
+        i["sign"] == (if i["host"] < 10 then 1 else -1) then 1 else 0) == 515
+  assuming regime.panel
+  expect conditional_result
+  by exact_rational
+claim left_shares:
+    lower(1) == 3 and lower(2) == 22 and lower(3) == 3 and lower(4) == 20 and lower(5) == 7 and
+    lower(6) == 22 and lower(7) == 9 and lower(8) == 8 and lower(9) == 6 and
+    lower(10) == 20 and lower(11) == 80
+  assuming regime.panel
+  expect conditional_result
+  by exact_rational
+claim right_shares:
+    upper(1) == 3 and upper(2) == 22 and upper(3) == 3 and upper(4) == 20 and upper(5) == 7 and
+    upper(6) == 22 and upper(7) == 9 and upper(8) == 8 and upper(9) == 6 and
+    upper(10) == 20 and upper(11) == 80
+  assuming regime.panel
+  expect conditional_result
+  by exact_rational
+claim left_moments:
+    sum(i in stars, i["sign"]*i["left"]*i["period"]) == 0 and
+    sum(i in stars, i["sign"]*i["left"]*i["colour"]) == 0 and
+    25*sum(i in stars, i["sign"]*i["left"]*i["metal"]) == -137438953472*left_den
+  assuming regime.panel
+  expect conditional_result
+  by exact_rational
+claim right_moments:
+    sum(i in stars, i["sign"]*i["right"]*i["period"]) == 0 and
+    sum(i in stars, i["sign"]*i["right"]*i["colour"]) == 0 and
+    25*sum(i in stars, i["sign"]*i["right"]*i["metal"]) == 137438953472*right_den
+  assuming regime.panel
+  expect conditional_result
+  by exact_rational
+claim weight_norms:
+    0.18886632^2*left_den^2 < sum(i in stars, i["left"]^2) < 0.18886633^2*left_den^2 and
+    0.27207927^2*right_den^2 < sum(i in stars, i["right"]^2) < 0.27207928^2*right_den^2
+  assuming regime.panel
+  expect conditional_result
+  by exact_rational
+claim interpolation:
+    2*0.015+0.0025 < 0.04 and
+    mix(-0.027,0.053) == 27/80 and
+    average(-0.027,0.053,mix(-0.027,0.053)) == 0 and
+    average(-0.028,0.052,mix(-0.027,0.053)) == -0.001
+  assuming regime.panel, calibration.spectra
+  expect conditional_result
+  by exact_rational
+claim boundary:
+    0.0024995422 < limit(low) < limit(high) < 0.0024995424 and
+    gap(low,limit(low)) == 0 and gap(high,limit(high)) == 0 and
+    0.0005998169 < gap(low,0.001) < gap(high,0.001) < 0.0005998170
+  assuming regime.panel, calibration.spectra, regime.response
+  expect conditional_result
+  by exact_rational
+claim precision:
+    2*0.0000777492*3.85738088 < gap(low,0.001) and
+    2*0.0000777493*3.85738086 > gap(high,0.001)
+  assuming regime.panel, calibration.spectra, regime.response, stat.conditional
+  expect conditional_result
+  by exact_rational
+claim two_spectral_errors:
+    4*(1-0.99975) == 0.001 and
+    3.48075641*0.27207928*0.0010559 < 0.001 and
+    2.65206981 + 1.28727057 < zsum and
+    2*zsum*0.00007613 < gap(low,0.001) and
+    0.27207928*zsum*0.00055962 < gap(low,0.001)
+  assuming regime.panel, calibration.spectra, regime.response, stat.conditional
+  expect conditional_result
+  by exact_rational
+claim enough_at_lower_precision:
+    gap(high,0.0025) > 0
+  assuming regime.panel, calibration.spectra, regime.response
+  expect conflict exact_witness
+  by exact_rational
+claim unbracketed: mix(0.001,0.05) >= 0
+  assuming regime.panel, calibration.spectra
+  expect blocked domain_violation
+  by exact_rational
