@@ -9,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
+import tips
+
 from inputs import (ANCHOR, CANDIDATE, HOSTS, PAIRS, STUDY, check_reference, evidence,
                     page, prepare, read_json, require, unique, verify)
 
@@ -148,6 +150,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("raw", type=Path, help="directory for the source releases")
     parser.add_argument("--fetch", action="store_true", help="retrieve missing pinned sources")
+    parser.add_argument("--pairs-only", action="store_true", help="only compare the two papers and H0DN to std")
     parser.add_argument("--std", type=Path, default=STUDY.parent / "plumb/std")
     parser.add_argument("--out", type=Path, help="write new CSV files here instead of checking tracked evidence")
     args = parser.parse_args()
@@ -161,6 +164,9 @@ def main():
     print(f"C-T = {mean:.9f} mag, working SE = {se:.9f} mag")
     for x, score in chi2.items():
         print(f"x={x}, T-C response={screened(x):.9f} mag, paired chi2={score:.9f}")
+    if not args.pairs_only:
+        prepare(args.raw, tips.SOURCES, args.fetch)
+        tips.recheck(args.raw, rows, args.out)
 
 
 if __name__ == "__main__":

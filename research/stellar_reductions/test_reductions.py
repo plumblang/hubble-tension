@@ -7,6 +7,7 @@ import numpy as np
 
 from inputs import HERE, HOSTS, verify
 from recheck import contrast_covariance, host_rows, scores, screened
+from tips import common_extra_error, null_weights
 
 
 class PairedTests(unittest.TestCase):
@@ -51,6 +52,23 @@ class PairedTests(unittest.TestCase):
             screened(.351)
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             verify(HERE / "pairs.csv", "0" * 64)
+
+    def test_slope_and_colour_shift_cancel_jointly_at_fixed_centroids(self):
+        x = np.array([-.10, -.21, -.05, -.13])
+        filt = np.array([1., 0., 0., 1.]) - .725
+        u = null_weights(np.array([1., 2., 3., 1.]), x, filt)
+        self.assertLess(min(u), 0)
+        for beta, shift in [(-.86, .042), (.3, -.10), (0., .08)]:
+            self.assertAlmostEqual(u @ (.18 + beta*(x + shift*filt)), .18)
+        with self.assertRaisesRegex(ValueError, "unidentified"):
+            null_weights(np.ones(4), x, np.ones(4))
+
+    def test_rounded_uncertainty_budget(self):
+        lo, hi = common_extra_error([[.03, .04]], [.05])
+        self.assertEqual(lo, 0)
+        self.assertLess(hi, .02)
+        with self.assertRaisesRegex(ValueError, "no single"):
+            common_extra_error([[.03, .04], [.03, .04]], [.05, .07])
 
 
 if __name__ == "__main__":

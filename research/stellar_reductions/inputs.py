@@ -7,7 +7,6 @@ import json
 import subprocess
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.request import urlopen
 
 
 HERE = Path(__file__).resolve().parent
@@ -55,10 +54,9 @@ def prepare(raw, sources, fetch):
         if not dest.exists() and fetch:
             print(f"Fetching {name}", flush=True)
             with NamedTemporaryFile(dir=raw) as tmp:
-                with urlopen(url, timeout=120) as source:
-                    while block := source.read(1024 * 1024):
-                        tmp.write(block)
-                tmp.flush()
+                subprocess.run(["curl", "--fail", "--location", "--silent", "--show-error",
+                                "--proto", "=https", "--max-time", "180", "--retry", "2", url],
+                               stdout=tmp, check=True, timeout=550)
                 staged = Path(tmp.name)
                 verify(staged, digest)
                 dest.hardlink_to(staged)
