@@ -1997,6 +1997,46 @@ above using rounded Table 2 tip uncertainties gives slightly different
 weights. Agreement with a plotted quantity does not establish how the
 final distances were produced or whether they are independent of HST.
 
+### Which calibration rounds to Table 5?
+
+For a [higher precision comparison](table5_check.csv), form trial apparent
+magnitudes $m=y+\mu_{\rm ext}$ from Figure 8 and the external distances
+above. **Only for this check**, use 30.542193 mag for N5643, from the H21
+quadrature calculation. All 13 trial magnitudes round to Table 2. They
+are reconstructed values, with no independent measurement of the
+unrounded inputs. Use the same Figure 8 anchor weights throughout.
+
+Read the red median lines in [Figure 9](https://arxiv.org/pdf/2503.11769v1#page=17)
+against each panel's ticks. The slope is −0.862924 and offset 0.041953 mag.
+For the separate distances use the preprint Table 3 slopes and the
+corresponding anchor fields. For both prescriptions subtract the slope
+times the host-minus-anchor colour. Compute the **colour term only**
+in Eq. 9 as $s_\beta |c_i-\langle c\rangle_{\rm hosts}|$, using the
+arithmetic mean within each colour system and the printed slope errors.
+With archive filters, all 40 values round to [Table 5](https://arxiv.org/pdf/2503.11769v1#page=20).
+The largest absolute differences in millimagnitudes are
+
+| Quantity | Separate | Homogenized |
+|---|---:|---:|
+| Distance modulus | 0.492 | 0.475 |
+| Colour error | 0.457 | 0.389 |
+
+The rounded slope −0.863 and offset 0.042 also reproduce all ten
+homogenized distances at this precision. The last digits are not
+identified. Applying the Figure 8 groups instead gives homogenized
+differences of −36.58 and +36.61 mmag for N4536 and N4639. With
+archive filters and the Figure 16 calibration (−0.880, 0.080), **none**
+of the ten distances round to Table 5. Differences range from −27.86
+to +7.24 mmag. Comparing the Figure 16 ordinates directly with Table 5
+minus the trial external distances gives an RMS of 0.15059 mag.
+
+Columns ending in `_mmag` give reconstruction minus publication.
+The `plus_hom_mmag` control uses the *printed* Table 2 magnitudes,
+Figure 9 medians and a plus sign before the negative slope times
+host-minus-anchor colour. It gives +44.78 to +401.78 mmag. None of
+these comparisons calibrates the total uncertainty or changes the
+paired estimator.
+
 ### Reconstructing the homogenized calibration
 
 The [numerical check](colour_fit.py) uses the graph's ordinates $y=M$,

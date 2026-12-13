@@ -67,6 +67,22 @@ def figure8(stream, colours):
     return np.column_stack((k, m, s, np.arange(len(raw)) >= len(blue)))[order], offset
 
 
+def figure9(stream):
+    # Slope, intercept and offset have respectively three, two and one vertical red lines.
+    lines = re.findall(r"1 0 0 RG /DeviceRGB cs\n([.\d]+) [.\d]+ m\n\1 [.\d]+ l", stream)
+    positions, counts = np.unique(np.array(lines, float), return_counts=True)
+    np.testing.assert_array_equal(counts, [3, 2, 1])
+    groups = np.split(np.unique(ticks(stream)[0]), [4, 8])
+    scales = ([-1.6, -1.2, -.8, -.4], [-5.20, -5.15, -5.10, -5.05], [-.15, 0., .15])
+    medians = []
+    for pos, pixels, values in zip(positions, groups, scales, strict=True):
+        scale = np.polyfit(pixels, values, 1)
+        np.testing.assert_allclose(np.polyval(scale, pixels), values, atol=1.e-8, rtol=0)
+        medians.append(np.polyval(scale, pos))
+    np.testing.assert_allclose(medians, [-.863, -5.117, .042], atol=.0005, rtol=0)
+    return medians
+
+
 def figure16(stream, errors):
     xt, yt = ticks(stream)
     x = axis(xt, [1.30, 1.35, 1.40, 1.45, 1.50])
@@ -96,6 +112,8 @@ def recheck(raw, fields, svg, archive, out):
     points, offsets = figure8(fig[8], np.array([float(r["colour"]) for r in fields]))
     np.testing.assert_allclose(points, svg, atol=SVG_PRECISION, rtol=0)
     k, m, s, plotted = points.T
+    medians = figure9(fig[9])
+    np.testing.assert_allclose(offsets, medians[2], atol=1.e-8, rtol=0)
     x, z, half = figure16(fig[16], s[:n])
     colour = k+.080*archive
     np.testing.assert_allclose(x, colour[:n], atol=1.e-8, rtol=0)
@@ -122,3 +140,4 @@ def recheck(raw, fields, svg, archive, out):
                          external_minus_tip_080=f"{predicted[i]:.10f}")
         rows.append(entry)
     evidence("calibration_figures.csv", rows, out)
+    return points, medians, z

@@ -74,6 +74,49 @@ def display(rows):
     return [{k: entry(v) for k, v in r.items()} for r in rows]
 
 
+def table5(points, medians, z, archive, printed_m, trial_mu, final, out):
+    n = len(HOSTS)
+    k, y, s, plotted = points.T
+    beta, _, offset = medians
+    m = y+trial_mu
+    require(max(abs(m-printed_m)) < .0005, "trial apparent magnitudes outside Table 2 rounding")
+    d = difference(n, s[n:])
+    # Separate and homogenized distances and their two colour-error terms, all in mag.
+    printed = np.array([[final[h][i] for i in (1, 2, 5, 6)] for h in HOSTS], float)
+    results = {}
+    for name, q in (("archive", archive), ("plotted", plotted.astype(bool))):
+        sep = sep_distance(m, k, q, s, n)
+        colour = k+offset*q
+        hom = 29.397+d@(m-beta*colour)
+        sep_err = np.zeros(n)
+        for group, se in ((~q[:n], .281), (q[:n], .148)):
+            c = k[:n][group]
+            sep_err[group] = se*abs(c-c.mean())
+        hom_err = .206*abs(colour[:n]-colour[:n].mean())
+        diff = np.column_stack((sep, hom, sep_err, hom_err))-printed
+        if name == "archive":
+            require(np.max(abs(diff)) < .0005, "archive reconstruction outside Table 5 rounding")
+        else:
+            np.testing.assert_array_equal(abs(diff[:, :2]) >= .0005,
+                                          np.repeat((q != archive)[:n, None], 2, axis=1))
+        for label, delta in zip(("sep", "hom", "s_col_sep", "s_col_hom"), diff.T, strict=True):
+            results[f"{name}_{label}_mmag"] = 1000*delta
+    alt = 29.397+d@(m+.880*(k+.080*archive))-printed[:, 1]
+    np.testing.assert_allclose(alt, trial_mu[:n]-z-printed[:, 1], atol=1.e-8, rtol=0)
+    require(min(abs(alt)) > .005, "Figure 16 comparison with Table 5")
+    results["fig16_hom_mmag"] = 1000*alt
+    printed_slope = 29.397+d@(m+.863*(k+.042*archive))-printed[:, 1]
+    require(max(abs(printed_slope)) < .0005, "Table 3 rounded calibration vs Table 5")
+    plus = 29.397+d@(printed_m+beta*(k+offset*archive))-printed[:, 1]
+    results["plus_hom_mmag"] = 1000*plus
+    rms = np.sqrt(np.mean((z-(printed[:, 1]-trial_mu[:n]))**2))
+    print(f"Figure 16 vs Table 5 minus external RMS {rms:.8f} mag. "
+          f"Figure 16 calibration minus Table 5 [{min(alt):+.7f}, {max(alt):+.7f}] mag")
+    rows = [dict(host=h, trial_ext=trial_mu[i], trial_m=m[i], **{a: v[i] for a, v in results.items()})
+            for i, h in enumerate(HOSTS)]
+    evidence("table5_check.csv", display(rows), out)
+
+
 def fit_results(k, y, sigma, use, filt, d, w, eps, shift, label):
     n = len(w)
     x = np.column_stack((np.ones(len(k)), k, use))
@@ -135,7 +178,7 @@ def recheck(raw, fields, pairs, shift, out):
     require([h for h, changed in zip(FIELDS, fig != filt, strict=True) if changed] == ["N4536", "N4639"],
             "unexpected filter grouping")
     identify(k, y, err, fig)
-    calibration_figures.recheck(raw, fields, points, filt, out)
+    native, red, z = calibration_figures.recheck(raw, fields, points, filt, out)
     m, s = [np.array([float(r[a]) for r in fields]) for a in ("m115", "s_tip")]
     papers, _ = r22_table6(raw)
     _, _, final, merged, _ = read_tables(raw)
@@ -146,6 +189,9 @@ def recheck(raw, fields, pairs, shift, out):
     j = FIELDS.index("N5643")
     h21 = np.average([ceph[j], 30.48], weights=[ec[j]**-2, 1/(.03**2+.07**2)])
     print(f"N5643 external modulus with H21 quadrature {h21:.7f} vs read off {m[j]-y[j]:.7f}")
+    trial_mu = mu.copy()
+    trial_mu[j] = h21
+    table5(native, red, z, filt, m, trial_mu, final, out)
     d = difference(n, s[n:])
     sep = sep_distance(m, k, filt, err, n)
     alt = sep_distance(m, k, fig, err, n)

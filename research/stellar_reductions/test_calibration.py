@@ -50,6 +50,23 @@ class PublishedFigures(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "anchor"):
             anchored_residual(np.ones(3), np.ones(3), np.ones(3), 3, -.880)
 
+    def test_table5_calibration_and_figure16_sign_are_distinct(self):
+        with (HERE/"table5_check.csv").open() as f:
+            trial = list(csv.DictReader(f))
+        with (HERE/"tips.csv").open() as f:
+            published = list(csv.DictReader(f))
+        self.assertEqual(tuple(r["host"] for r in trial), tuple(HOSTS))
+        for r, p, g in zip(trial, published, self.rows[:len(HOSTS)], strict=True):
+            self.assertEqual(r["host"], p["host"])
+            for col in ("sep", "hom", "s_col_sep", "s_col_hom"):
+                self.assertLess(abs(float(r[f"archive_{col}_mmag"])), .5)
+            self.assertEqual(abs(float(r["plotted_hom_mmag"])) > 36, g["LW"] != g["plotted_LW"])
+            self.assertGreater(float(r["plus_hom_mmag"]), 44)
+            # Reconstruct the alternative modulus from the marker and external distance alone.
+            trial_tip = float(r["trial_ext"])-float(g["z16"])
+            self.assertAlmostEqual(trial_tip-float(p["T"]), float(r["fig16_hom_mmag"])/1000, places=7)
+            self.assertGreater(abs(trial_tip-float(p["T"])), .005)
+
 
 class ColourFit(unittest.TestCase):
     def setUp(self):
