@@ -16,7 +16,13 @@ Of the 264 audits, 52 establish agreement within the tested domain, 35 establish
 | [Late evolving dark energy](analyses/late_w0wa/README.md) | DESI full-CMB MAP and DES-Dovekie highest-posterior chain sample | Both primary points conflict on the Pantheon+ Cepheid calibration and retained supernova distances. The Dovekie sample meets the individual observational budgets. Its shared R22 supernova leaves the joint audit incomplete. |
 | [Screened fifth force](analyses/screened_fifth_force/README.md) | Reconstructed stellar-response witness | Both primary audits return `accommodation` with baseline core minimality proved. The point meets all eight observational budgets. |
 
-Outside the campaign, the [matched Cepheid calibration test](research/stellar_calibration/README.md) asks which paired distances can distinguish screened gravity from a host calibration error.
+### What could distinguish the explanations?
+
+These research calculations leave the campaign verdicts unchanged.
+
+- [Matched Cepheid calibration](research/stellar_calibration/README.md) shows why the same eight observations admit a host calibration error and a stellar force.
+- [Stellar periods](research/cepheid_response/README.md) tests how much of a period-dependent correction survives a fit to 2,150 host Cepheids. [Environmental controls](research/stellar_environment/README.md) identifies which galaxies must stay screened under a specified family of field rules and bounds the power of that comparison.
+- [Early dark energy](research/ede_transfer/README.md) follows the change in expansion through spectra and synthetic distance measurements. The transfer to the actual survey remains open.
 
 Each of the four literature cosmologies has a primary audit with its cosmological coordinates pinned and the unreported study nuisances free. The paper's mechanism range is also audited. Its acoustic-angle prior generally does not project to a rectangular H₀ box; each analysis specifies its projected or restricted domain. A contradiction at a published point applies only to that cosmology and the stated calibrations.
 
