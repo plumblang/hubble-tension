@@ -39,6 +39,54 @@ remain those of the published-distance comparison.
 | Red giant selection and flux | [Earlier anchor photometry](#two-anchor-edges-from-earlier-photometry), [archive catalogues](#can-the-archive-catalogues-recover-the-tip-samples), [JWST image remeasurement](#two-band-photometry-on-the-jwst-images) | Missing final PSF fits, precise masks and selection response |
 | Stellar response | [Published simulation points and propagation through the Cepheid fit](#from-stellar-calculations-to-measured-bands) | Mass and evolutionary phase, screening profile, calibration and unmeasured band response |
 
+## What would make the comparison decisive?
+
+The deepest common distance comparison supported here is the **printed
+R24 Cepheid estimator against the measured F115W tip centroids** at
+fixed selection and calibration. The tip calculation recovers all ten
+F25 distances to 0.00101 mag. Earlier stellar observations test parts
+of each reduction. They do not determine the selection probability under
+a different luminosity law. The first changed observable can be *period
+or flux*, well before calculating the host modulus.
+
+The following products would let the two paths meet earlier. A common
+star, exposure or calibration needs the same identifier across products.
+
+1. **Cepheids.** Supply the actual R22 Table 6a and R24 one-anchor
+   equation masks, weights and host approximation operators. Link
+   accepted and rejected candidates to precise centroids, exposure
+   IDs, time series, rest-frame corrections, phases, colour and crowding
+   corrections, and recoveries in the original artificial-star tests.
+   These control which variable was measured and how the fitted relation
+   moves when periods, flux or local backgrounds change.
+2. **Tips.** Supply the two-band PSF catalogue before cuts, object
+   flags, image calibration, extinction coefficients, both sets of sky
+   masks before and after unblinding, detection and artificial-star
+   records, and exact density, contour and centroid code. Include the
+   Figure 8 input IDs and filters, external distance covariance, fitted
+   likelihood, priors and draws. These identify changes to the edge,
+   the fitted colour correction and the shared anchor.
+3. **Joint errors.** On the ten-host axis provide
+   $V_{CC}, V_{TT}, V_{CT}$ after the same reductions, including the
+   two indicator zero points. The contrast covariance is
+   $V_{CC}+V_{TT}-V_{CT}-V_{CT}^T$. Also supply the signed cross terms
+   with the [primary magnitude and 20 shape bins](#where-the-paired-data-re-enter-the-primary-calibration),
+   or the common latent variables and estimator responses needed to
+   compute them. Keep deterministic approximation errors separate.
+   [Propagation through a fixed alternative](#propagating-the-shared-sh0es-equations)
+   shows that even the signs of individual cross terms can change.
+4. **Physical discrimination.** Specify the force profile and predicted
+   responses of the observed populations, bands and anchors before
+   testing an environmental or indicator difference. Apply the same
+   calibration fit and source selection to each physical scenario.
+   A free relative zero point can absorb a uniform signal. Independent
+   calibration or an advance prediction with a distinct pattern across
+   the observed quantities is needed to separate those explanations.
+
+The checks below use only previously examined observations and
+diagnostic perturbations. They do not assign a joint likelihood,
+certify a continuous transfer interval or change a study verdict.
+
 ## Recheck
 
 From the Hubble repository root, use Python 3.11+, NumPy, SciPy, Astropy, curl and Poppler's
@@ -61,6 +109,34 @@ and [study](https://github.com/plumblang/hubble-tension/tree/938a9417a24a2e31608
 share the checked inputs with Plumb `85cec044` and Hubble `bc80711d`.
 The script checks the std lock digest, used files, [candidate](../../analyses/screened_fifth_force/candidate.plumb)
 and witness. It calculates from release data before reading the paired artifact.
+
+For the complete replay also install SEP, Shapely and Pillow, and
+include Poppler's `pdfimages` on PATH. The image steps make thousands
+of archive requests and the full cache occupies about **11 GB**.
+The [software versions](#two-band-photometry-on-the-jwst-images)
+and [Pillow version](#relating-the-plotted-tips-to-earlier-source-rows)
+matter for exact output comparisons. From the repository root, reuse
+`$raw` above. Remove `--fetch` throughout for an offline check.
+
+```sh
+(
+  set -e
+  audit=research/stellar_reductions
+  python3 -B -m unittest discover -s "$audit" -p 'test_*.py'
+  for step in recheck stellar_response archive pixels apertures mosaics cmd_matches infrared uvis5643
+  do
+    python3 -B "$audit/$step.py" "$raw" --fetch
+  done
+)
+```
+
+The checks compare the CSV evidence byte for byte. `--out` writes
+new evidence and additional detailed rows instead. It never replaces
+existing files. Live archive query responses are checked for complete
+pagination and the selected records are reconciled to pinned inputs.
+Individual file hashes cover the bytes specified in each section.
+An archive reprocessing or mismatched reference requires checking
+what changed before drawing a scientific conclusion.
 
 ## What the subtraction keeps
 
