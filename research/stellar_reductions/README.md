@@ -467,3 +467,82 @@ Neither the primary's two-block covariance nor $KVk^T$ supplies these.
 They require the common stellar, anchor, photometric and SN calibration
 responses for the actual releases. The signs in $d=C-T-0.001$ apply
 to every shared term. A common sample label cannot determine a value.
+
+## Telescope archive and footprint check
+
+Run `python3 -B research/stellar_reductions/archive.py "$raw" --fetch`
+separately. This makes roughly 1,650 [MAST requests](https://mast.stsci.edu/api/v0/_services.html)
+and stores about 100 MB. Omit `--fetch` for offline replay. Add `--out`
+with an empty directory to export the per-equation coverage and root
+lists as `geometric_coverage.csv`. The [archive query](archive.py) checks
+pagination and the selected metadata against the tracked tables. The API
+is live and can reorder rows or add products. [SHA-256 pins](detectors.csv)
+identify each **complete** association FITS file and **bytes 0 through
+57,599 inclusive** of each detector product. These prefixes span the
+primary and first science headers. A prefix hash covers only that byte
+range. For example, [this association](https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/iebi05020_asn.fits)
+and [this detector](https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/iebi05b7q_flc.fits)
+come from the same observation. MAST may reprocess products under
+unchanged filenames. A hash failure needs a separate provenance check.
+
+### What the observation IDs resolve
+
+* **Optical.** All 98 distinct Yuan Table 1 dataset IDs, bands and dates
+  match [the archive](mast_hst_optical.csv). Read the [association
+  members](https://hst-docs.stsci.edu/acsdhb/chapter-2-acs-data-structure/2-1-types-of-acs-files)
+  of 74 associations and 24 standalone exposures. There are **172**
+  distinct FLC files. The archive parent-product query alone returns 171.
+  IEBI05020 includes IEBI05B7Q as well as IEBI05B3Q. The [FLC
+  header](https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/iebi05b7q_flc.fits)
+  supplies the missing 785 s in F350LP. Association totals agree with
+  the archive in every case. The last column counts sets of members with
+  the listed duration and count for **each** log row. The two JEBI13
+  associations each have both exposures counted for both fields.
+  JEBI10010 contains two 640 s F555W exposures at different pointings.
+  F4's entry takes both, F3's can take either on time alone. For the other
+  21 repeated IDs, each field lists one of two equal-duration exposures.
+  Repeated association names alone neither establish shared pixels nor
+  identify which exposure measured a star. The two coordinate pairs when
+  present are SCI,1 CRVALs in degrees, in member order.
+* **F160W.** [The HST inventory](mast_hst_ir.csv) covers GO 11570, 11577,
+  12880, 13646, 13647, 15145, 15640 and 16198 for these targets. It gives
+  200 unique CALWF3 FLTs in 66 visit groups. Raw products and HAP copies of
+  the same exposures are excluded. [The time totals](footprints.csv) for
+  eight hosts agree with R22 Table 1 within 1 s using just its stated
+  programs. N5643 requires a further 1,005.873 s from GO 15640 to
+  reconstruct 9,052 s to that precision. N4424 has five 905.872 s visits.
+  Four explain the published 3,623 s within 1 s. All nine positions hit
+  all five visits, so the geometry does not resolve the choice.
+* **NGC 4258.** GO 11570 and 15640 give 40,234.707 s, including the redo of
+  field 13. Only 11570 is listed for this anchor in R22 Table 1. The
+  listed 2020-01-02 date is the first 15640 visit. The [25 positions](anchor_coverage.csv)
+  outside **every** one of those frames are inside GO 16198 visit 13
+  (six rows) or 14 (19 rows). Of those 25, 21 lie more than 1 nominal
+  arcsec beyond the earlier boundaries and 18 more than 5 arcsec.
+  Including the three GO 16198 visits adds 8,135.234 s and covers all
+  443 positions. This makes GO 16198 a specific candidate for the missing
+  coverage. Exact registered coordinates and the original frame list per
+  star are still needed.
+* **JWST.** The [GO 1995 NIRCam list](mast_jwst.csv) joins the
+  [archive release](https://doi.org/10.17909/nz7r-mq84) by observation and
+  target to all 13 fields and both filters. Each of 120 exposure roots
+  has eight F115W and two long-wave detector products. Counting exposure
+  time once per root recovers both filter totals for all 26 mosaics.
+  All 1,200 current CAL headers specify pipeline 3.0.0 and
+  `jwst_1584.pmap`. The F25 context was `jwst_1149.pmap`. The HST FLTs
+  specify CALWF3 3.7.3 and the FLCs CALACS 10.4.1 or CALWF3 3.8.0.
+  These processing versions postdate the respective measurements.
+
+[The footprint calculation](footprints.py) maps the published Table 2
+positions through the current SCI tangent-plane and SIP distortion
+solutions to zero-based detector coordinates, with edges half a pixel
+outside the first and last centres. The inset uses the reference
+pixel scale on each axis. Of 914 host positions, 697 fall on both JWST
+filters in at least one simultaneous exposure and 687 remain with a
+nominal 1 arcsec inset. Of 443 anchor positions, 132 fall on both,
+102 in the inner and 30 in the outer observation. None falls in the
+halo pointing. HST figures repeat for the three anchor pointings.
+This demonstrates sky overlap **before** any halo, colour, completeness
+or quality selection. A position on silicon does not establish a
+detection, a common source, an accepted RGB star, a shared noise draw
+or an error correlation. The images use different detectors and epochs.

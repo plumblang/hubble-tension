@@ -5,11 +5,33 @@ import unittest
 
 import numpy as np
 
+from archive import exposure_time, hst_name, read_pins
 from cepheids import Star, candidates, periodogram
 from inputs import HERE, HOSTS, verify
 from ladder import covariance_modes, gls
 from recheck import contrast_covariance, host_rows, scores, screened
 from tips import common_extra_error, null_weights
+
+
+class ArchiveTests(unittest.TestCase):
+    def test_pinned_inventory(self):
+        names = read_pins()
+        self.assertEqual(len(names), 1646)
+        for suffix, total in (("_asn", 74), ("_flc", 172), ("_flt", 200), ("_cal", 1200)):
+            self.assertEqual(sum(name.endswith(suffix + ".fits") for name in names), total)
+        self.assertEqual(hst_name("MESSIER-106-13-COPY-REDO"), "N4258")
+        self.assertEqual(hst_name("NGC4038-39-JH-1"), "N4038")
+        self.assertIsNone(hst_name("N1015"))
+
+    def test_simultaneous_exposures(self):
+        rows = [dict(detector=f"NRC{m}{c}", filter="F356W" if c == "LONG" else "F115W", effexptm=25)
+                for m in "AB" for c in ("1", "2", "3", "4", "LONG")]
+        self.assertEqual(exposure_time(rows, "F356W"), 25)
+        for bad in (rows[:-1], rows + [rows[0]], rows[:-1] + [dict(rows[-1], effexptm=10)]):
+            with self.assertRaises(ValueError):
+                exposure_time(bad, "F356W")
+        with self.assertRaises(ValueError):
+            exposure_time(rows, "F444W")
 
 
 class PairedTests(unittest.TestCase):
