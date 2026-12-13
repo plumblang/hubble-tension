@@ -33,7 +33,7 @@ def period_interval(observed, logp):
 
 def selection(raw, h, earlier, now, match, path):
     t4 = re.sub(r"\^[ab]\s+", " ", (raw / "h16_t4.txt").read_text())
-    rows = [t[1:] for l in t4.splitlines() if (t := l.split()) and t[0] == h]
+    rows = [t[1:] for line in t4.splitlines() if (t := line.split()) and t[0] == h]
     require(len(rows) == 1, f"missing or repeated H16 selection {h}")
     init, blue, red, color, wi, p, passed, drop_i, no_h, drop_h, ni, nh = (
         0 if s == "..." else int(s) for s in rows[0])
@@ -66,7 +66,7 @@ def recheck(raw, by_host, out):
     _, _, _, optical = release_rows(raw)
     design = fits.getdata(raw / L).T
     refs = page(raw / "A19.pdf", 5).replace("NGC ", "N").replace("M 101", "M101")
-    zobs = unique((t[0], float(t[4]) / 1000) for l in refs.splitlines() if (t := l.split()) and t[0] in FIELDS)
+    zobs = unique((t[0], float(t[4]) / 1000) for line in refs.splitlines() if (t := line.split()) and t[0] in FIELDS)
     cids = {s: h for h in HOSTS for s in HOSTS[h]}
     hel = {h: set() for h in FIELDS}
     header, *data = (raw / DATA).read_text().splitlines()

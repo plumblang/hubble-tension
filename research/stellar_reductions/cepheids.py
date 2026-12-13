@@ -104,14 +104,14 @@ def release_rows(raw):
 
 def previous(raw):
     h16, yuan = defaultdict(list), []
-    for i, l in lines(raw / "h16_t5.txt"):
-        h = l[:5].strip()
+    for i, line in lines(raw / "h16_t5.txt"):
+        h = line[:5].strip()
         if h in FIELDS:
-            h16[h].append(Star(i, l[26:34].strip(), float(l[6:15]), float(l[16:25]),
-                               float(l[35:41]), float(l[42:48])-float(l[53:59]), l[88:90].strip()))
-    for i, l in lines(raw / "y22_t2.txt"):
-        if l.startswith("J"):
-            t = l.split()
+            h16[h].append(Star(i, line[26:34].strip(), float(line[6:15]), float(line[16:25]),
+                               float(line[35:41]), float(line[42:48])-float(line[53:59]), line[88:90].strip()))
+    for i, line in lines(raw / "y22_t2.txt"):
+        if line.startswith("J"):
+            t = line.split()
             yuan.append(Star(i, t[0], float(t[2]), float(t[3]), float(t[1]), float(t[4])-float(t[6])))
     require(len(yuan) == len({s.name for s in yuan}) == 669, "Yuan Table 2 completeness")
     return h16, yuan
@@ -152,20 +152,20 @@ def hst_log(raw, out):
 
 
 def host_table(raw, by_host, ids, optical, h16, out):
-    obs = unique((t[0], t[-5:]) for l in page(raw / "R22.pdf", 8).splitlines()
-                 if (t := l.split()) and t[0] in FIELDS)
-    counts = unique((t[0], t[1:4]) for l in page(raw / "R22.pdf", 22).splitlines()
-                    if (t := l.split()) and t[0] in FIELDS)
-    pmin = unique((t[0], t[1]) for _, l in lines(raw / "H16_t6.txt")
-                  if (t := l.split()) and t[0] in FIELDS)
+    obs = unique((t[0], t[-5:]) for line in page(raw / "R22.pdf", 8).splitlines()
+                 if (t := line.split()) and t[0] in FIELDS)
+    counts = unique((t[0], t[1:4]) for line in page(raw / "R22.pdf", 22).splitlines()
+                    if (t := line.split()) and t[0] in FIELDS)
+    pmin = unique((t[0], t[1]) for _, line in lines(raw / "H16_t6.txt")
+                  if (t := line.split()) and t[0] in FIELDS)
     logs, hii = defaultdict(list), Counter()
-    for _, l in lines(raw / "h16_t1.txt"):
-        h = l[:9].strip().split("-")[0]
+    for _, line in lines(raw / "h16_t1.txt"):
+        h = line[:9].strip().split("-")[0]
         if h in FIELDS:
-            logs[h].append(l[10:15].strip())
-    for _, l in lines(raw / "h16_t7.txt"):
-        if l[:5].strip() in FIELDS and l[6:10].strip().startswith("H"):
-            hii[l[:5].strip()] += 1
+            logs[h].append(line[10:15].strip())
+    for _, line in lines(raw / "h16_t7.txt"):
+        if line[:5].strip() in FIELDS and line[6:10].strip().startswith("H"):
+            hii[line[:5].strip()] += 1
     rows = []
     for h in FIELDS:
         stars, old = by_host[h], h16[h]
@@ -251,11 +251,11 @@ def shared_yuan(stars, yuan, ids):
 
 
 def earlier_anchor(raw, stars, ids, h16, out):
-    macri = unique((l[:4], (i, l)) for i, l in lines(raw / "h15_t6.txt")
-                   if l.startswith("C") and l[1:4].isdigit())
+    macri = unique((line[:4], (i, line)) for i, line in lines(raw / "h15_t6.txt")
+                   if line.startswith("C") and line[1:4].isdigit())
     faus = unique((f"F{int(t[0]):02d}", t) for n in (23, 24)
-                  for l in page(raw / "F15.pdf", n).splitlines()
-                  if (t := l.split()) and t[0].isdigit() and len(t) in (4, 12))
+                  for line in page(raw / "F15.pdf", n).splitlines()
+                  if (t := line.split()) and t[0].isdigit() and len(t) in (4, 12))
     hoff = unique((s.name, s) for s in h16)
     old = [s for s in stars if s.index >= 2574]
     curves = defaultdict(list)
@@ -267,8 +267,8 @@ def earlier_anchor(raw, stars, ids, h16, out):
             require(key not in seen, f"repeated photometry {key}")
             seen.add(key)
             curves[obj].append((i, float(t), b, float(m), float(e)/1000, float(phase)/1000))
-    log = {datetime.strptime(l[:11], "%Y %b %d").date().isoformat()
-           for _, l in lines(raw / "h15_t1.txt") if l.startswith("20")}
+    log = {datetime.strptime(line[:11], "%Y %b %d").date().isoformat()
+           for _, line in lines(raw / "h15_t1.txt") if line.startswith("20")}
     # Table 8's numerical time origin differs from the literal MJD definition in its header.
     dates = {d[:10] for d in Time([2450000+float(t) for _, t, _ in seen], format="jd").iso}
     require(dates == log, "H15 times vs Table 1 log")

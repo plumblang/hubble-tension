@@ -138,11 +138,11 @@ def gls(y, design, cov, idx):
 
 def r22_table6(raw):
     t6 = page(raw/"R22.pdf", 30)
-    papers = unique(((t[1], t[2]), t) for l in t6.splitlines()
-                    if len(t := l.split()) == 12 and t[1] in HOSTS)
-    events = unique(((t[1], t[2]), (i, t)) for i, l in
+    papers = unique(((t[1], t[2]), t) for line in t6.splitlines()
+                    if len(t := line.split()) == 12 and t[1] in HOSTS)
+    events = unique(((t[1], t[2]), (i, t)) for i, line in
                     enumerate((raw/"sn1a_calib.dat").read_text().splitlines(), 1)
-                    if len(t := l.split()) == 5 and t[1] in HOSTS)
+                    if len(t := line.split()) == 5 and t[1] in HOSTS)
     require(papers.keys() == events.keys() == {(h, sn) for h in HOSTS for sn in HOSTS[h]}, "R22 SN axes")
     for key, t in papers.items():
         tab = events[key][1]

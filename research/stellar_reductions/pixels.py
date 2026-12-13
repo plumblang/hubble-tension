@@ -248,8 +248,8 @@ def time_series(raw, groups, stars, ir_rows, out):
         links = unique((int(r["equation0"]), r) for r in csv.DictReader(f))
     epochs, results, alignments = [], [], []
     y22 = (raw / "y22_t2.txt").read_text().splitlines()
-    h15 = unique((l[:4], l.split()) for l in (raw / "h15_t6.txt").read_text().splitlines()
-                 if l.startswith("C") and l[1:4].isdigit())
+    h15 = unique((line[:4], line.split()) for line in (raw / "h15_t6.txt").read_text().splitlines()
+                 if line.startswith("C") and line[1:4].isdigit())
     for pair, group in zip(PAIRS, groups, strict=True):
         i, j = pair
         root = links[i]["yuan_line"]

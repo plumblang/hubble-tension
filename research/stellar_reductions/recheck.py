@@ -73,7 +73,7 @@ def extract(raw):
     require(list(dict.fromkeys(row[0] for row in t_events)) == list(HOSTS), "F25 axis order")
     hc = host_data(raw, "ceph_hst", "R22")
     ht = host_data(raw, "trgb_jwst", "CCHP")
-    anchors = [l.split() for l in (raw / "anchors.dat").read_text().splitlines()]
+    anchors = [line.split() for line in (raw / "anchors.dat").read_text().splitlines()]
     require([r for r in anchors if r[:1] == [ANCHOR]] == [[ANCHOR, "0", str(geom)]], "H0DN geometry")
     require((cref, tref, geom, cz, tz) == tuple(map(D, ("29.398", "29.397", ".032", ".025", ".025"))),
             "published reference constants")
@@ -116,8 +116,8 @@ def network(raw, pairs, out):
     require("host_exclude_list = *jagb*, *mira*, b25, SMC" in config.splitlines(), "H0DN selection")
     anchors = (ANCHOR, "LMC", "MW")
     tables = {a: host_data(raw, "ceph_hst", "R22", a) for a in (*anchors, "SMC")}
-    geo = unique((t[0], float(t[2])) for l in (raw / "anchors.dat").read_text().splitlines()
-                 if (t := l.split()) and t[0] in anchors)
+    geo = unique((t[0], float(t[2])) for line in (raw / "anchors.dat").read_text().splitlines()
+                 if (t := line.split()) and t[0] in anchors)
     tip = host_data(raw, "trgb_jwst", "CCHP")
     n = len(HOSTS)
     # Factor columns: host measurement (shared between anchors), geometry, method/anchor.
