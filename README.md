@@ -22,7 +22,7 @@ These research calculations leave the campaign verdicts unchanged.
 
 - [Matched Cepheid calibration](research/stellar_calibration/README.md) shows why the same eight observations admit a host calibration error and a stellar force.
 - [Stellar periods](research/cepheid_response/README.md) tests how much of a period-dependent correction survives a fit to 2,150 host Cepheids. [Environmental controls](research/stellar_environment/README.md) identifies which galaxies must stay screened under a specified family of field rules and bounds the power of that comparison.
-- [Pantheon+ row identity](research/pantheon_axes/README.md) tests the alignment of the light curves and covariance. The [calibrator comparison](research/pantheon_screening/README.md) shows which conclusions depend on that alignment.
+- [Pantheon+ row identity](research/pantheon_axes/README.md) tests the alignment of the light curves and covariance. The [calibrator comparison](research/pantheon_screening/README.md) depends on that alignment. The [primary campaign decisions](research/pantheon_impact/README.md) survive both tested orders.
 - [Early dark energy](research/ede_transfer/README.md) follows the change in expansion through spectra and synthetic distance measurements. The transfer to the actual survey remains open.
 
 Each of the four literature cosmologies has a primary audit with its cosmological coordinates pinned and the unreported study nuisances free. The paper's mechanism range is also audited. Its acoustic-angle prior generally does not project to a rectangular H₀ box; each analysis specifies its projected or restricted domain. A contradiction at a published point applies only to that cosmology and the stated calibrations.
