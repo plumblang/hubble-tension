@@ -124,6 +124,10 @@ class ModeWeightsTests(unittest.TestCase):
         flag = np.asarray(p.groups == 11, float)
         self.assertAlmostEqual(float(cert[2]), -u @ flag, places=14)
         self.assertEqual(int(sum(flag)), 443)
+        ordered = sorted(x for x, g in zip(cert[0], p.groups, strict=True) if g == 11)
+        self.assertEqual(ordered.count(cert[2] / (20 * 443)), 438)
+        self.assertEqual(ordered.count(F(1, 30)), 4)
+        self.assertEqual(sum(ordered[-5:]) / cert[2], 1 - F(438, 20 * 443))
         self.assertTrue(0.005645 < abs(u @ flag) * 0.032391 < 0.005646)
         self.assertGreater(abs(u @ flag) * 0.032391, 0.000999817)
 

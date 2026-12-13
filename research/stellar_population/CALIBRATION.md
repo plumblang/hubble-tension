@@ -143,9 +143,9 @@ Keep all nine target shares and all three affine balances. Require each
 $x_i$ to be at least $p_h/(20 n_h)$ with $p_h$ the total weight of its
 host and $n_h$ the number of its stars. The exposure of interest is
 
-$
+$$
  E=\sum_i w_i k_i/10^5 \quad\text{dex}.
-$
+$$
 
 Zero exposure fixes the ideal grid moment. For the two separately
 rounded quotients the difference from this ideal contrast is at most
@@ -164,7 +164,10 @@ the other within-host weights are optimized for that purpose. A cap
 of $1/20$ would still fall short. In the last experiment the original
 two control shares are also free. One optimum allocates 16.70835% to
 NGC 4424, 65.86269% to NGC 4639 and 17.42896% to NGC 4258. All
-958 rows have positive weight on their side. The last column is a
+958 rows have positive weight on their side. Within NGC 4258, 438
+stars sit at the floor and four at the cap. The five stars above the
+floor carry $1-438/(20\cdot443)$, or 95.06% of its share. This matters
+for any independent measurement of those stars. The last column is a
 design diagnostic for the particular attaining vectors. The objectives
 do not minimize it.
 
