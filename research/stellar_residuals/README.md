@@ -210,6 +210,14 @@ order. Requiring all pairs screened removes that possibility.
 The amplitudes here depend on the calibration weights. A single
 fixed force fraction would pose a different question.
 
+The [synthetic selection experiment](SELECTION.md) shows why the
+improvement cannot support a new physical inference on these data.
+Under a uniform shift with positional Gaussian covariance, 357 of
+100,000 trials attained this gain with the 17 hosts fixed in advance.
+Repeating the search on each draw gave 38,750 successes. At fixed
+$M_B$ the 17-host example also loses to the uniform benchmark by
+4.213 in the full calibrator score because its mean shift is smaller.
+
 The [certificate](minimax.py) starts from each listed set and finds
 its worst assignment by rearrangement. Any rival must reach the target
 and do at least as well there. Enclosing every mask at that single
