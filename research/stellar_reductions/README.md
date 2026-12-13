@@ -910,3 +910,83 @@ both bands jointly in either field. Shared detections, different
 apertures, uncertain associations and conditioning on measured flux
 preclude interpreting the medians as a zero-point calibration or the
 fractions as an artificial-star completeness function.
+
+## Older host selection and the period correction
+
+[H16 Tables 3–6](https://iopscience.iop.org/article/10.3847/0004-637X/830/1/10/pdf#page=5)
+allow two further checks in nine hosts and N4258. N5643 is absent.
+[The selection ledger](selection.csv) links the 600 local photometric
+standards in these fields to [Table 3](https://content.cld.iop.org/journals/0004-637X/830/1/10/revision1/apjaa3610t3_mrt.txt)
+and gives median reported uncertainties on individual stars.
+Epoch-specific offset solutions, omitted epochs, standard-star weights
+and their covariance with Cepheid photometry are still needed. H16 `3–4
+describe an ACS to WFC3 transformation using synthetic colours, changes
+to the variability errors with magnitude, a variability index cut of
+0.75, and template and mean-light corrections. H16 §5.1 describes 20
+rounds of ten injected stars per Cepheid within 30 pixels, using the
+same positions in both optical bands and a separate blend flag. The
+published means cannot replay those injections.
+
+[The check](selection.py) follows [Table 4](https://content.cld.iop.org/journals/0004-637X/830/1/10/revision1/apjaa3610t4_ascii.txt)
+from initial candidates through the blue, red, colour-error, local
+Wesenheit and completeness exclusions. From the survivors there are
+**two branches**. Remove the global optical outliers for the optical
+sample. For the infrared sample remove the missing H observations and
+global infrared outliers from the same starting survivors. The respective
+totals equal the counts with flags O or OH and H or OH in [Table 5](https://content.cld.iop.org/journals/0004-637X/830/1/10/revision1/apjaa3610t5_mrt.txt).
+The two fits have different memberships even when using exactly the
+same field. The cut counts are available, the rejected rows and order
+of removal are missing.
+
+* M101 already lost 33 likely Population II objects before the first
+  count. Five additional Table 5 rows flagged X fall outside its stated
+  colour selection. The paper says they entered the R16 infrared fit.
+  They are extra to the 246 infrared rows counted by H and OH. Two
+  have candidate counterparts at R22 equations 55 and 120. Separately,
+  ID 183892 occurs on lines 478 and 573 at different positions with
+  periods 24.895 and 81.521 d. The identifier alone is not unique.
+* Table 4's note names N2442 and N7250 for the 2.0 mag red limit.
+  The text on page 11 names N2442 and N5584. The photometry used
+  for the cuts, corrections and original flags are needed to resolve
+  the N7250 limit. Reapplying cuts after recalibration need not select
+  the same sample.
+* The [matched photometry and periods](host_periods.csv) use the
+  earlier positional and period rule plus the N4536 registered IDs.
+  Each H16 row contributes once to the flag counts. In N4258, 105
+  candidate pairs correspond to 103 earlier rows. These matches do
+  not resolve the two ambiguous sources. The optional export includes
+  `historical_matches.csv` with all line and equation indices.
+  Where the SH0ES optical file supplies I, report median changes in I,
+  V−I and $I-1.45(V-I)$ on the same pairs. The last is a sensitivity
+  calculation with H16's reference coefficient. [R22 §3.4](https://arxiv.org/pdf/2112.04510v3#page=21)
+  explains why optical colours could be retained even when absolute
+  optical magnitudes required recalibration.
+
+For each matched star take $P_{\rm H16}/10^{1+L_{i,41}}-1$ with
+zero-based FITS indexing. If the measured period is unchanged and
+[R22's rest-frame correction](https://arxiv.org/pdf/2112.04510v3#page=20)
+is the only change, the ratios should admit a common redshift per host.
+Allow 0.0005 d on the H16 period and one adjacent binary32 value on
+either side of the FITS logarithm. Count the largest number of resulting
+closed intervals with a common intersection. These are storage and
+printing allowances only.
+
+| Host | Pairs with one factor / pairs checked | Common factor minus one | [Anderson Table 1](https://arxiv.org/pdf/1909.10847v1#page=5) redshift |
+|---|---:|---:|---:|
+| M101 | 255 / 255 | 0.000787–0.000821 | 0.00080 |
+| N1365 | 46 / 46 | 0.005458–0.005479 | 0.00545 |
+| N4536 | 38 / 38 | 0.006040–0.006050 | 0.00603 |
+| N4639 | 27 / 27 | 0.005371–0.005384 | 0.00340 |
+
+Only six of seven N4038 matches admit one correction and in N2442
+only three of 114 do. Remeasured periods and false counterparts both
+break this check. N4424 has just one candidate. For N4639 the ratio
+also differs from the released SN heliocentric redshift 0.00355.
+The SN redshift column and Anderson's table are cross-checks, neither
+specifies the actual R22 input file. Holding all other inputs fixed,
+using Anderson's redshift instead of the median inferred ratio would
+give $-3.285\log_{10}[(1+z_{\rm A19})/(1+z_{\rm inferred})]$
+or +2.809 millimag for N4639, below 0.027 millimag in the other
+three hosts. This is a fixed-slope sensitivity only. An exact audit
+needs the adopted spectroscopic redshifts and reference frames,
+the uncorrected periods, the period revisions and the correction code.

@@ -13,6 +13,7 @@ import cepheids
 import edges
 import ladder
 import optical
+import selection
 import tips
 
 from inputs import (ANCHOR, CANDIDATE, HOSTS, NETWORK, PAIRS, STUDY, check_reference, evidence,
@@ -228,6 +229,8 @@ def main():
         prepare(args.raw, optical.SOURCES, args.fetch)
         optical.recheck(args.raw, by_host, args.out)
         prepare(args.raw, ladder.SOURCES, args.fetch)
+        prepare(args.raw, selection.SOURCES, args.fetch)
+        selection.recheck(args.raw, by_host, args.out)
         ladder.recheck(args.raw, by_host, order, observed, shared, rows, args.out, args.std)
 
 

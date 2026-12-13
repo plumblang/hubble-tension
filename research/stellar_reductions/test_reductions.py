@@ -15,6 +15,7 @@ from optical import gradient, pl_fit, radius, z94
 from pixels import aperture_weights, spectrum
 from registration import translate
 from recheck import contrast_covariance, host_rows, scores, screened
+from selection import period_interval
 from tips import common_extra_error, null_weights
 
 
@@ -68,6 +69,20 @@ class EdgeTests(unittest.TestCase):
 
 
 class OpticalTests(unittest.TestCase):
+    def test_rest_period_factor_only_with_unchanged_measurements(self):
+        periods = np.array([10., 20., 35.])
+        fit = np.log10(periods/10.)
+        observed = periods*1.005
+        _, n, lo, hi = period_interval(observed, fit)
+        self.assertEqual(n, 3)
+        self.assertTrue(lo <= .005 <= hi)
+        observed[1] += .1
+        _, n, lo, hi = period_interval(observed, fit)
+        self.assertEqual(n, 2)
+        self.assertLess(hi, lo)
+        with self.assertRaisesRegex(ValueError, "invalid period"):
+            period_interval(np.zeros(3), fit)
+
     def test_distance_and_logarithm(self):
         self.assertAlmostEqual(radius(15*(12+18/60+57.5/3600), 47+18/60+14.3/3600), 0)
         self.assertAlmostEqual(z94(1.), 9.265)
