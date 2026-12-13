@@ -87,6 +87,26 @@ The [precision calculation](PRECISION.md) also tests all 45 directions
 simultaneously. It gives a stronger power guarantee with a controlled
 false-alarm probability.
 
+### Can fewer galaxies work?
+
+Four is the minimum for a single linear contrast with a strictly signed
+response over these 45 possibilities. The singleton with only NGC 7250
+responding among the ten requires its coefficient to be positive.
+Set that coefficient to one. The filter weights must sum to zero
+separately. Using only F444W fails by the two-pattern argument below.
+Using both filters takes at least two galaxies per filter. With four
+galaxies, the other F444W member has coefficient −1. It cannot be M101
+because a pattern with just NGC 7250 and M101 responding would then
+have zero signal. Hence it must be NGC 4536.
+
+For each of the 21 possible F356W pairs the two remaining coefficients
+are fixed by colour cancellation. Exactly **nine** choices retain a
+strict sign. Six preserve at least a full step, as tabulated above.
+The other three use NGC 3972 instead of a guaranteed control. In the
+order $j=2442,4038,5643$, their least response factors are 0.285,
+0.299 and 0.188 to rounding. These claims concern the printed coordinates.
+The independent test checks all 385 nonempty subsets of up to four hosts.
+
 ## Best single signed comparison
 
 Fix the benchmark shift $C_*=11.25\log_{10}(1.032)$ mag in the

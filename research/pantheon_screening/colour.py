@@ -5,7 +5,7 @@ import csv
 from decimal import Decimal as D, localcontext
 from fractions import Fraction as F
 import io
-from itertools import product
+from itertools import combinations, product
 from pathlib import Path
 import shutil
 
@@ -194,6 +194,33 @@ def component(row, beta):
     return dot([1, row["k"], row["q"]], beta) / 10**9
 
 
+def minimal(records, patterns):
+    # A positive response on the singleton requires c_7250 > 0.
+    # The only two-filter four-host candidate has NGC 4536 as the
+    # other F444W host. Enumerate all remaining F356W pairs exactly.
+    k = {h: r["k"] for h, r in records.items()}
+    if not {"0000000001", "1000000001"} <= patterns.keys():
+        raise ValueError("the two separating examples are missing")
+    if not k[TARGET] < k["M101"] < k["N4536"]:
+        raise ValueError("wrong long-wavelength colour order")
+    pairs = [h for h, r in records.items() if not r["q"]]
+    answer = {}
+    for pair in combinations(pairs, 2):
+        j, control = sorted(pair, key=k.get, reverse=True)
+        ratio = (k["N4536"] - k[TARGET]) / (k[j] - k[control])
+        c, _, _, _ = contrast(
+            records, {TARGET: 1, "N4536": -1, j: ratio, control: -ratio}
+        )
+        worst = min(dot(c, map(int, m)) for m in patterns)
+        if worst > 0:
+            answer[j, control] = worst
+    if set(answer) != set(product(TRIO, CONTROL | {"N3972"})) or {
+        pair for pair, factor in answer.items() if factor >= 1
+    } != set(product(TRIO, CONTROL)):
+        raise ValueError("unexpected minimal support")
+    return answer
+
+
 def observed(records, bounds, mix, beta, solo):
     if min(mix.values()) < 0 or sum(mix.values()) != 10**9:
         raise ValueError("not a convex combination")
@@ -280,6 +307,12 @@ def prepare(directory, root):
     patterns = possible_masks(fields, cases, names)
     records = hosts(names)
     simple(records, patterns)
+    choices = minimal(records, patterns)
+    print(
+        "minimum four hosts, signed and full-step counts",
+        len(choices),
+        sum(value >= 1 for value in choices.values()),
+    )
     verify_power()
     return certificate(records, patterns)
 

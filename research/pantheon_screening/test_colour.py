@@ -3,7 +3,7 @@
 import csv
 from fractions import Fraction as F
 import io
-from itertools import product
+from itertools import combinations, product
 import os
 from pathlib import Path
 import tempfile
@@ -142,6 +142,27 @@ class Contrasts(unittest.TestCase):
         self.assertEqual(result.status, 2)
         self.assertIn("1000000001", self.patterns)
         self.assertIn("0000000001", self.patterns)
+
+    def test_sparsest_contrasts(self):
+        candidates = co.minimal(self.records, self.patterns)
+        expected = {frozenset([co.TARGET, "N4536", a, b]) for a, b in candidates}
+        found = set()
+        for size in range(1, 5):
+            for idx in combinations(range(10), size):
+                result = linprog(
+                    np.zeros(size),
+                    -self.masks[:, idx],
+                    -np.ones(45),
+                    self.design[list(idx)].T,
+                    np.zeros(3),
+                    bounds=(None, None),
+                )
+                if result.success:
+                    found.add(frozenset(self.names[i] for i in idx))
+                else:
+                    self.assertEqual(result.status, 2)
+        self.assertEqual(found, expected)
+        self.assertEqual(len(found), 9)
 
     def test_invalid_assignments(self):
         with self.assertRaisesRegex(ValueError, "contrast retains"):
