@@ -24,7 +24,6 @@ inference shifted: Vector[rows_used, mag] {
 fit projected: shifted ~ linear(channels) as q
   assuming regime.constant_step, regime.fixed_response, ontology.threshold,
       regime.field_box, stat.supernova_design
-  emit (M_B: sn.m_b_pantheon_plus = q["M_B"])
   accept chi2 <= $budget
   expect $expected
   by validated_gls

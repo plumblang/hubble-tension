@@ -12,6 +12,25 @@ from verify import bound_mixtures
 
 
 class Inputs(unittest.TestCase):
+    def test_refuse_synthetic_calibration_exports(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "runs" / "design" / "receipt.json"
+            path.parent.mkdir(parents=True)
+            for key in ("projected", "separation.response", "ladder_shift.M_B"):
+                body = dict(
+                    findings={"check": {}},
+                    expectations={"check": True},
+                    emitted={key: {}},
+                )
+                path.write_text(
+                    json.dumps(dict(envelope={"target": "design.plumb"}, body=body))
+                )
+                if key == "ladder_shift.M_B":
+                    self.assertIn("check", receipt(Path(root), "design"))
+                else:
+                    with self.assertRaisesRegex(ValueError, "synthetic"):
+                        receipt(Path(root), "design")
+
     def test_refuse_substitution_and_failed_expectations(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root) / "runs" / "response" / "receipt.json"

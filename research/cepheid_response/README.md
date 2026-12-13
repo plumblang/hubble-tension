@@ -73,7 +73,9 @@ only the design, fixed covariates, response and covariance. None of these
 rows is a blind test. The cut of 3,400 comes from the existing calibration
 control. The synthetic fit asks whether $D^2\le1$. An injected signal with
 $f=1$ and $x=0.15$ gives $D^2=6.870805$ and conflicts with that test.
-The two cuts answer different questions.
+The two cuts answer different questions. Only a fit to the corrected data
+can export an absolute magnitude. The synthetic fit records its response
+coefficient as a diagnostic in the receipt.
 
 The [campaign calibrator](../stellar_calibration/README.md) uses a different
 Pantheon+ reduction and shares photometry. Matching the amplitude $C$ gives

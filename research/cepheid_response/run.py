@@ -129,6 +129,11 @@ def receipt(work, name):
     if record["envelope"]["target"] != name + ".plumb":
         raise ValueError(f"{name}: unexpected receipt target")
     body = record["body"]
+    if any(
+        key.split(".")[0] in {"separation", "projected"}
+        for key in body.get("emitted", {})
+    ):
+        raise ValueError(f"{name}: a synthetic response must not be exported")
     expected = body["expectations"]
     if (
         not expected
