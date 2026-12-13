@@ -9,7 +9,7 @@ import numpy as np
 from scipy.linalg import cholesky, solve_triangular
 from scipy.special import ndtr
 
-from projection import TARGET, inputs, summarize
+from projection import TARGET, inputs, minimal_controls, summarize
 
 GAUSS = NormalDist()
 SIZE = 0.005
@@ -62,7 +62,7 @@ def host_example(x, cov, fit, indices, amplitude):
 
 
 def analyze(data):
-    _, x, cov, _, _, _, selected = data
+    _, x, cov, _, controls, _, selected = data
     fits = summarize(data, io.StringIO())
     full = fits["calibrator"]
     arms = [k for k in fits if k not in ("calibrator", "common")]
@@ -86,8 +86,23 @@ def analyze(data):
         f"Control correlation range {min(correlation[np.triu_indices(len(rows), 1)]):.6f} "
         f"to {max(correlation[np.triu_indices(len(rows), 1)]):.6f}"
     )
+    essential = [arms.index(k) for k in minimal_controls(controls)]
+    rows = rows[essential]
+    sigma = sigma[essential]
+    correlation = correlation[np.ix_(essential, essential)]
+    k = essential.index(arms.index("potential_0_4"))
+    fit = fits["potential_0_4"]
+    least = (cov @ fit.weight - x @ fit.dual) / sigma[k] ** 2
+    np.testing.assert_allclose(least[fit.indices], 0, atol=2e-10)
+    np.testing.assert_allclose(-full.weight @ least, 1, atol=2e-12)
+    outside = least[~np.isin(np.arange(len(x)), fit.indices)] * TARGET
+    print(
+        f"Least separated response on {len(outside)} stars, {min(outside):.8f} to {max(outside):.8f} mag"
+    )
     rng = np.random.default_rng(SEED)
-    draws = rng.standard_normal((N, len(arms))) @ cholesky(correlation, lower=True).T
+    draws = (
+        rng.standard_normal((N, len(essential))) @ cholesky(correlation, lower=True).T
+    )
     # The smaller amplitude is an illustration of sensitivity to the target.
     # It does not import the uniform model's feasible set to another force law.
     for amplitude in (TARGET, 11.25 * np.log10(1.00927735)):
@@ -103,21 +118,27 @@ def analyze(data):
             x, cov, full, selected["potential_0_4"], amplitude
         )
         offset = -rows @ step / sigma
-        j = arms.index("potential_0_4")
-        np.testing.assert_allclose(offset[j], separation[j], rtol=1e-11)
+        np.testing.assert_allclose(offset[k], separation[k], rtol=1e-11)
         simulated = np.mean(np.any(draws + offset > thresholds, axis=1))
-        cap = ndtr(distance - level)
+        hardest = -rows @ least * amplitude / sigma
+        np.testing.assert_allclose(hardest[k], separation[k], rtol=1e-11)
+        minimum = np.mean(np.any(draws + hardest > thresholds, axis=1))
+        cap = ndtr(separation[k] - level)
+        step_cap = ndtr(distance - level)
         if (
             not power <= cap
-            or simulated > cap + 6 * np.sqrt(cap * (1 - cap) / N) + 6 / N
+            or minimum > cap + 6 * np.sqrt(cap * (1 - cap) / N) + 6 / N
+            or simulated > step_cap + 6 * np.sqrt(step_cap * (1 - step_cap) / N) + 6 / N
         ):
             raise ValueError("inconsistent design bounds")
         print(
             f"C={amplitude:.8f} mag, power in [{power:.8f},{cap:.8f}] for a minimax test"
         )
-        print(f"0.4 Mpc step, weight={fraction:.8f}, x={boost:.8f}, D={distance:.8f}")
         print(
-            f"Simulation, false={false:.8f}, step={simulated:.8f}, "
+            f"0.4 Mpc step, weight={fraction:.8f}, x={boost:.8f}, D={distance:.8f}, ceiling={step_cap:.8f}"
+        )
+        print(
+            f"Simulation, false={false:.8f}, step={simulated:.8f}, aligned={minimum:.8f}, "
             f"individual checks={min(rates):.8f} to {max(rates):.8f}"
         )
 

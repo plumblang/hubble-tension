@@ -32,7 +32,7 @@ def source(path, sha):
 def host_identity(lines, design):
     rows = [line.split("&") for line in lines[8:2158]]
     names = np.array([parts[0].strip() for parts in rows])
-    periods = np.array([float(parts[4]) for parts in rows])
+    printed = [D(parts[4].strip()) for parts in rows]
     labels = sorted(set(names))
     if len(labels) != 37 or len(rows) != 2150:
         raise ValueError("incomplete host catalogue")
@@ -42,9 +42,17 @@ def host_identity(lines, design):
     np.testing.assert_array_equal(
         design[:, :37].sum(axis=1) - design[:, 42], np.arange(len(design)) < 2150
     )
-    # The table rounds at 0.01 day below 100 days and 0.1 day above.
-    precision = np.where(periods < 100, 0.005, 0.05)
-    if np.any(np.abs(10 ** (1 + design[:2150, 41]) - periods) > precision + 0.00002):
+    # Intersect the print-rounding cell with the binary32 log-period cell.
+    periods = np.array(printed, dtype=float)
+    precision = 0.5 * np.array([10.0 ** p.as_tuple().exponent for p in printed])
+    log_period = design[:2150, 41]
+    rounded = log_period.astype(np.float32)
+    np.testing.assert_array_equal(rounded, log_period)
+    low, high = [
+        10 ** (1 + (log_period + np.nextafter(rounded, np.float32(end))) / 2)
+        for end in (-np.inf, np.inf)
+    ]
+    if not np.all((low <= periods + precision) & (high >= periods - precision)):
         raise ValueError("inconsistent period or row identity")
     return names
 
@@ -82,6 +90,22 @@ def masks(lines, names):
     if not controls["common"]:
         raise ValueError("no forced control host")
     return controls, rows
+
+
+def minimal_controls(controls):
+    rules = {key: val for key, val in controls.items() if key != "common"}
+    minimal = {}
+    for key, hosts in rules.items():
+        if (
+            not any(other < hosts for other in rules.values())
+            and hosts not in minimal.values()
+        ):
+            minimal[key] = hosts
+    if not minimal or not all(
+        any(m <= hosts for m in minimal.values()) for hosts in rules.values()
+    ):
+        raise ValueError("incomplete coverage")
+    return tuple(minimal)
 
 
 def inputs(path):

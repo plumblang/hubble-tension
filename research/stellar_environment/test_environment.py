@@ -1,6 +1,7 @@
 """Independent mask, precision and power checks on the two published inputs."""
 
 from dataclasses import replace
+from fractions import Fraction
 import io
 from pathlib import Path
 import os
@@ -19,10 +20,12 @@ from projection import (
     host_identity,
     inputs,
     masks,
+    minimal_controls,
     source,
     summarize,
 )
 from sensitivity import SIZE, allocation, host_example
+from power_bounds import SEP, normal, verify_power
 
 
 class Study(unittest.TestCase):
@@ -58,6 +61,12 @@ class Study(unittest.TestCase):
         lines = source(self.root / "table2.tex", STARS)
         lines[8], lines[9] = lines[9], lines[8]
         with self.assertRaises(ValueError):
+            host_identity(lines, self.data[1])
+
+    def test_short_period_precision(self):
+        lines = source(self.root / "table2.tex", STARS)
+        lines[8] = lines[8].replace("6.853", "6.851")
+        with self.assertRaisesRegex(ValueError, "inconsistent period"):
             host_identity(lines, self.data[1])
 
     def test_incomplete_or_duplicate_proxy(self):
@@ -124,6 +133,12 @@ class Study(unittest.TestCase):
         self.assertLessEqual(sum(ndtr(-cuts)), SIZE + 1e-14)
         np.testing.assert_allclose(ndtr(distances - cuts), guarantee)
         self.assertAlmostEqual(guarantee, 0.49564136, 7)
+        relevant = minimal_controls(self.data[4])
+        self.assertEqual(set(relevant), set(SEP))
+        effective = [TARGET / contrast(full, self.fits[k], cov)[1] for k in relevant]
+        _, guaranteed = allocation(np.array(effective), SIZE)
+        self.assertAlmostEqual(guaranteed, 0.50106676, 7)
+        self.assertGreater(guaranteed, guarantee)
         weight, x_star, distance, step = host_example(
             x, cov, full, selected["potential_0_4"], TARGET
         )
@@ -136,6 +151,31 @@ class Study(unittest.TestCase):
             host_example(x, cov, full, selected["potential_0_4"], 1.0)
         with self.assertRaises(ValueError):
             allocation(distances, 0)
+
+    def test_exact_power_and_wrong_variance(self):
+        bounds = {k: (None, (Fraction(f.variance),) * 2) for k, f in self.fits.items()}
+        size, lo, hi = verify_power(bounds, self.data[4])
+        self.assertLess(size, Fraction("0.005"))
+        self.assertLess(hi - lo, Fraction("0.01"))
+        bounds["potential_0_4"] = None, (Fraction("0.2"),) * 2
+        with self.assertRaises(ValueError):
+            verify_power(bounds, self.data[4])
+        self.assertEqual(normal(Fraction(0)), (Fraction(1, 2),) * 2)
+        with self.assertRaises(ValueError):
+            normal(Fraction(7))
+
+    def test_least_separated_signal(self):
+        _, x, cov = self.data[:3]
+        full = self.fits["calibrator"]
+        ctrl = self.fits["potential_0_4"]
+        _, sigma = contrast(full, ctrl, cov)
+        shift = TARGET * (cov @ ctrl.weight - x @ ctrl.dual) / sigma**2
+        np.testing.assert_allclose(shift[ctrl.indices], 0, atol=1e-11)
+        self.assertAlmostEqual(-full.weight @ shift, TARGET, 12)
+        self.assertEqual(np.count_nonzero(shift > 0.156), 1982)
+        self.assertLess(max(shift), 0.18618)
+        test = gls(shift, x, cov, full.indices)
+        self.assertAlmostEqual(test.chi2, (TARGET / sigma) ** 2, 10)
 
 
 if __name__ == "__main__":

@@ -15,7 +15,8 @@ import sys
 import numpy as np
 from astropy.io import fits
 
-from dual import refine
+from dual import refine, verify_brightening
+from power_bounds import verify_power
 from projection import HERE, inputs, summarize
 from run import DEFAULT_SOURCE, SOURCES, execute, receipt, use_data
 
@@ -100,10 +101,10 @@ def verify_bounds(bounds):
             raise ValueError(f"{key} fails the claimed separation")
         if key == "common":
             if not (
-                Fraction("0.12728")
+                Fraction("0.12728448")
                 < mean[0] - subset[1]
                 <= mean[1] - subset[0]
-                < Fraction("0.12729")
+                < Fraction("0.12728489")
             ):
                 raise ValueError("common contrast changed")
             if not Fraction("0.12626") ** 2 < lo <= hi < Fraction("0.12628") ** 2:
@@ -138,6 +139,13 @@ def run(binary, source, directory, work, replay):
             results[name] = certificate(work, name, estimates[name], data)
         print(name, "verified", flush=True)
     verify_bounds(results)
+    case = "potential_0_4"
+    count = verify_brightening(data[1], data[2], estimates[case], results[case][1][0])
+    print(f"Strict brightening verified on {count} affected stars.")
+    size, lower, upper = verify_power(results, data[4])
+    print(
+        f"Numerical endpoints: size {float(size):.10f}, power {float(lower):.10f} to {float(upper):.10f}"
+    )
     print(f"{total} expectations, {len(results)} fits, {len(results) - 1} contrasts")
 
 
