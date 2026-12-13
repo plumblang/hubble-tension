@@ -127,6 +127,17 @@ price limit. The fully specified stellar and matched calibration curves
 differ by only 0.088 standard deviations under the working paired
 covariance.
 
+[Two compatible distance operators](transfer/README.md) reproduce all 37
+printed distances and have the same distance covariance. At the same
+fixed background, one sends the 28-host example over the calibration
+limit and the other clears it. The actual derivative is unreported.
+
+[An apparent supernova minus tip contrast](sn_tip/README.md) removes the
+Cepheid distance from the statistic entirely. Its expected signal against
+a Cepheid-only rival is just 0.16 standard deviations even with noiseless
+supernovae and independent tip centroid errors. The [locked arithmetic](sn_tip/contrast/README.md)
+checks the signed weights, nuisance cancellation and noise calculation.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with

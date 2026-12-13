@@ -1,0 +1,136 @@
+"""Replay the locked arithmetic and prove rounded or changed inputs are detected."""
+
+import argparse
+from decimal import Decimal
+from fractions import Fraction
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+import extract
+
+
+def call(plumb, folder, *args, okay=True):
+    result = subprocess.run(
+        [plumb, *args], cwd=folder, text=True, capture_output=True, check=False
+    )
+    if okay and result.returncode:
+        raise AssertionError(
+            f"{plumb} {' '.join(args)}: {result.stderr}\n{result.stdout}"
+        )
+    return result
+
+
+def check_receipt(plumb, folder, name):
+    result = call(
+        plumb,
+        folder,
+        "check",
+        "contrast.plumb",
+        "--locked",
+        "--json",
+        "--out",
+        str(folder / name),
+        okay=False,
+    )
+    try:
+        receipt = json.loads(result.stdout)
+        body = receipt["body"]
+    except (ValueError, KeyError) as exc:
+        raise AssertionError(
+            f"no completed receipt: {result.stderr}\n{result.stdout}"
+        ) from exc
+    if receipt["envelope"]["execution"]["state"] != "completed":
+        raise AssertionError(result.stdout)
+    return result.returncode, body
+
+
+def scratch_copy(folder):
+    for name in ("extract.py", "contrast.plumb", "plumb.lock"):
+        shutil.copy2(extract.HERE / name, folder / name)
+    shutil.copytree(extract.HERE / "data", folder / "data")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--pp",
+        type=Path,
+        default=Path(os.environ["PP_INPUTS"]) if "PP_INPUTS" in os.environ else None,
+    )
+    parser.add_argument(
+        "--plumb",
+        action="append",
+        required=True,
+        help="repeat for each pinned Plumb executable",
+    )
+    args = parser.parse_args()
+    if args.pp is None:
+        parser.error("pass --pp or set PP_INPUTS")
+    files, primal, _ = extract.render(args.pp)
+    for name, value in files.items():
+        if (extract.HERE / name).read_bytes() != value.encode():
+            raise AssertionError(f"regeneration differs: {name}")
+    source_paths = dict(extract.SOURCES, pantheon=args.pp / "Pantheon+SH0ES.dat")
+    for key, path in source_paths.items():
+        try:
+            extract.verify_bytes(key, path.read_bytes() + b"\n")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"source hash did not reject mutation: {key}")
+    rounded = f"{float(primal[0]):.12f}"
+    if Fraction(rounded) == primal[0]:
+        raise AssertionError("first weight unexpectedly has only twelve decimal places")
+    for plumb in args.plumb:
+        plumb = str(Path(plumb).absolute())
+        call(plumb, extract.HERE, "lock", "--check", ".")
+        with tempfile.TemporaryDirectory(prefix="plumb-sn-tip-") as temporary:
+            folder = Path(temporary)
+            scratch_copy(folder)
+            code, body = check_receipt(plumb, folder, "baseline")
+            if code or body["coverage"]["counts"] != {
+                "blocked": 1,
+                "conditional_result": 6,
+                "conflict": 1,
+            }:
+                raise AssertionError(
+                    f"unexpected baseline dispositions: {body['coverage']}"
+                )
+            if not all(body["expectations"].values()):
+                raise AssertionError("baseline expectation failure")
+            original = (folder / "contrast.plumb").read_text()
+            old = f"if i == 1 then {primal[0]} else"
+            if original.count(old) != 1:
+                raise AssertionError("exact first weight missing")
+            (folder / "contrast.plumb").write_text(
+                original.replace(old, f"if i == 1 then {rounded} else")
+            )
+            call(plumb, folder, "lock", ".")
+            code, body = check_receipt(plumb, folder, "rounded_weight")
+            if (
+                body["expectations"]["nuisance_moments"]
+                or body["expectations"]["minimum_variance_kkt"]
+            ):
+                raise AssertionError("rounded-weight perturbation went undetected")
+            (folder / "contrast.plumb").write_text(original)
+            curves = folder / "data/curves.csv"
+            original_curves = curves.read_text()
+            lines = original_curves.splitlines()
+            cells = lines[1].split(",")
+            cells[-1] = str(Decimal(cells[-1]) + Decimal("0.1"))
+            lines[1] = ",".join(cells)
+            curves.write_text("\n".join(lines) + "\n")
+            call(plumb, folder, "lock", ".")
+            code, body = check_receipt(plumb, folder, "changed_curve")
+            if body["expectations"]["signed_apparent_value"]:
+                raise AssertionError("curve perturbation went undetected")
+        print(f"{plumb}: baseline 8/8; rounded weight and curve perturbations rejected")
+    print("seven source hashes and generated bytes verified")
+
+
+if __name__ == "__main__":
+    main()
