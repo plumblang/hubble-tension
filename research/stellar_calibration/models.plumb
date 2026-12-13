@@ -78,3 +78,24 @@ audit screened_paired: screened against std.cosmology.same_host {
 
 -- Separate search for a witness, never a transfer of the primary point.
 audit screened_search: screened against std.cosmology.same_host
+
+-- A small calibration shift outside the screened prediction set.
+audit calibration_edge: calibration_only against std.cosmology.expansion {
+  fix little_h = 0.6901
+  fix b = 0.022565
+  fix bc = 0.13868
+  fix M_B = -19.385 mag
+  fix delay = 0.25 Gyr
+  fix x = 0.0095
+}
+
+-- A deliberately chosen counterexample to extrapolating the small
+-- paired signal at x = 0.032 to the whole primary domain.
+audit above_common_error: screened against std.cosmology.expansion {
+  fix little_h = 0.6735
+  fix b = 0.0221
+  fix bc = 0.141
+  fix M_B = -19.453 mag
+  fix delay = 0.25 Gyr
+  fix x = 0.062
+}
