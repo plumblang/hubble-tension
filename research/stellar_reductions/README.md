@@ -27,6 +27,7 @@ interpretation requires information beyond these ten differences.
 | Primary overlap | [SH0ES fit](#distance-fit-from-the-shoes-equations), [SN crosswalk](#where-the-paired-data-re-enter-the-primary-calibration) | Missing signed cross-covariance with the actual paired reduction |
 | Exposures and counts | [Archive](#telescope-archive-and-footprint-check), [two source ambiguities](#detector-test-of-the-two-ambiguous-pairs), [HST infrared apertures](#what-can-be-recovered-from-hst-infrared-pixels) | Astrometry, sample identity, crowding and epoch corrections |
 | Red giant selection and flux | [Earlier anchor photometry](#two-anchor-edges-from-earlier-photometry), [archive catalogues](#can-the-archive-catalogues-recover-the-tip-samples), [JWST image remeasurement](#two-band-photometry-on-the-jwst-images) | Missing final PSF fits, precise masks and selection response |
+| Stellar response | [Published simulation points and propagation through the Cepheid fit](#from-stellar-calculations-to-measured-bands) | Mass and evolutionary phase, screening profile, calibration and unmeasured band response |
 
 ## Recheck
 
@@ -1432,3 +1433,182 @@ The spatial association supports a background-dependent component.
 Neither its absolute size nor the adopted 20% uncertainty follows from
 these ranks. The original artificial-star recovery and rejected positions
 would be needed to test the size and response of the correction.
+
+## From stellar calculations to measured bands
+
+The [calculation](stellar_response.py) and [figure reader](model_figures.py)
+reconstruct the stellar inputs to the frozen candidate. Run
+`python3 -B research/stellar_reductions/stellar_response.py "$raw" --fetch`
+with Poppler's `pdftocairo` as well as `pdftotext`. It uses four
+additional pinned preprints. The [checks](test_response.py) include the
+GR limit, out-of-grid refusals and a direct corner enumeration of signed
+fit responses. The published simulation points below are read from
+figures. We have no original MESA run files or independent stellar
+evolution calculation.
+
+### Where 4.5 comes from
+
+For a fixed density profile and a radius-independent fractional change
+$x$ relevant to the pulsation, the dynamical time gives
+$\delta p=-\tfrac12\log_{10}(1+x)$ in the base-ten period coordinate.
+At 0.032 this multiplies the period by 0.98437. Real structural changes
+can change density, temperature and the pulsation constant as well.
+Take the fixed-temperature slope $d\log L/d\log P=A=1.3$ and add an
+intrinsic luminosity change $B\log_{10}(1+x)$ at the same mass.
+Then at fixed *observed* period the difference from the GR prediction
+is $(A/2+B)\log_{10}(1+x)$. At fixed flux, distance scales as
+$\sqrt L$, hence the true-minus-inferred modulus is
+$+2.5(A/2+B)\log_{10}(1+x)$ if this luminosity ratio carries over to
+the measured magnitude. A screened anchor supplies zero correction.
+
+[Desmond, Jain & Sakstein, Eqs. 1–3](https://arxiv.org/pdf/1907.03778v4#page=4)
+and [Sakstein et al., Eqs. 34–36](https://arxiv.org/pdf/1907.03775v3#page=7)
+assign the A term to the change in period and B to the intrinsic
+luminosity. The wording below [Högås et al. Eq. 6](https://arxiv.org/pdf/2512.14814v1#page=4)
+interchanges the core and envelope labels. The sum for a fully
+unscreened star agrees. Partial screening would require separate
+calculations of the force profile in the envelope and burning region.
+With the period term alone the witness shift is +0.02223 mag.
+
+**3.85 is an approximate average.** The text on [Desmond et al.
+p. 10](https://arxiv.org/pdf/1907.03778v4#page=10) identifies it as such.
+The 14 entries for 7–13 solar masses in [their Table I](https://arxiv.org/pdf/1907.03778v4#page=5)
+average 3.84214. [Sakstein et al. Table II](https://arxiv.org/pdf/1907.03775v3#page=8)
+and [Högås et al. Table II](https://arxiv.org/pdf/2512.14814v1#page=5)
+agree in all **18** entries for 5–13 solar masses. Their mean is
+3.87778. None equals 3.85. The frozen 4.5 is 1.3/2 + 3.85. The
+listed range 3.46–4.52 gives individual fully unscreened shifts
+of +0.14056 to +0.17681 mag at the witness, before any changes in
+selection, filters or calibration.
+
+These are second and third crossings of the instability strip at its
+blue edge. The stated MESA grid uses $Z=0.0006$ and $0\le x\le0.15$.
+For 10–13 solar masses the authors varied mixing parameters with x to
+obtain blue loops. A measured nebular [O/H] does not determine that
+initial stellar Z or the crossing. The candidate's algebraic upper
+limit 0.35 extends beyond the stated Cepheid calculation. This
+diagnostic refuses to extrapolate above 0.15.
+
+[Figure 3](https://arxiv.org/pdf/1907.03775v3#page=10) permits two
+separate checks. Identify the masses by the ordered coloured legend
+lines, calibrate the axes with all seven major ticks on each side and
+read the repeated circular symbols from their vector paths. Each panel
+spans 0–0.06 in $\log_{10}(1+x)$ and 0–0.30 in $\Delta\log_{10}L$.
+There are [108 plotted points](cepheid_models.csv) in 18 sequences
+through $x\simeq0.125$. The stated endpoint at 0.15 would be outside
+the plotted horizontal range. [Slopes from the lines](stellar_slopes.csv)
+differ from the table by up to 0.0092. Four differences exceed 0.005.
+Through-origin refits to the visible points use only that subset.
+At 13 solar masses on the third crossing, the point near $x=0.025$
+is about 26 mmag above the tabulated linear correction. Neither the
+number of printed digits nor the line thickness is a physical error
+bound.
+
+### Applying a mass proxy to the actual period rows
+
+[Högås et al. Eq. 12](https://arxiv.org/pdf/2512.14814v1#page=6)
+gives $\log_{10}(M/M_\odot)=0.7705+0.2754p$ with
+$p=\log_{10}(P/10\,{\rm d})$. [The cited stellar calculations](https://arxiv.org/pdf/1604.05691v1#page=24)
+list periods at entry to and exit from the instability strip.
+[The extraction](mass_proxy.csv) retains all 53 fundamental-mode
+second and third crossing entries from Tables A.1–A.3, spanning
+$Z=0.014,0.006,0.002$ and initial rotations 0, 0.5 and 0.9 in the
+paper's convention. Ten marked tracks turn back. Giving both endpoints
+of each of the 43 complete crossings equal weight, an unweighted fit
+of log entry mass on p gives $0.77230+0.27332p$. This is a check
+on scale only. The Eq. 12 proxy differs from entry mass by −25% to
++42% at those boundaries. The weighting, treatment of rotation,
+crossing duration and sample completeness all matter.
+
+[Applied to the 914 host rows](stellar_projection.csv) using the FITS
+period column, the proxy gives 5.13–11.72 solar masses. **246** fall
+below 7, **46** exceed the longest period in the complete-crossing
+comparison and **135** exceed its largest entry mass. A per-star mass
+determination would require more than the period. In particular,
+holding density fixed and first removing the hypothetical period
+change multiplies the proxy by $(1+x)^{0.1377}$.
+
+For a concrete propagation test take the signed relative operator K of
+the fixed N4258 no-SN fit above, keeping only the 914 columns. Keep
+the other observations and the design fixed. Applying a positive
+correction (true minus inferred) to each row shifts the relative moduli by
+$K\Delta_C$. A common correction across the 914 rows gives that same
+shift in every host. With `--out` the code exports `stellar_loadings.csv`
+with every signed coefficient. These include responses to other hosts
+through the fitted shared parameters.
+
+* Linear interpolation in mass at each crossing followed by equal
+  weights gives a paired-mean shift of +0.15578 mag. Using only
+  the second or third crossing gives +0.16708 or +0.14448.
+  First adjusting the periods as above gives +0.15566 with equal weights.
+* If each star's B lies between the smallest and largest entries at
+  the two neighbouring grid masses, the paired mean lies in
+  **[+0.14019,+0.17181] mag**. Allowing any B in the global table
+  range gives [+0.13793,+0.17944]. These are exact extrema to displayed
+  precision for the assumed independent intervals. Compute the weighted
+  mean operator first. Its negative coefficients sum to −0.07245, so
+  minimizing requires upper endpoints on those coefficients. Each
+  separate host extremum can use a different assignment.
+
+The interval assumptions exclude overshoot and all off-grid physics.
+These are conditional sensitivity calculations on fixed observations,
+with no empirical distribution over crossings. They do not bound an
+interpolation error, recover the R24 selection or define a likelihood.
+
+### What the red giant grid resolves
+
+[Sakstein et al. Eqs. 40–41](https://arxiv.org/pdf/1907.03775v3#page=11)
+use a 1.3 solar mass star at $Z=0.02$. A faster rise in core temperature
+can ignite helium earlier, reducing the luminosity at the tip. Their fit
+is $1.04227[1-0.0466349(1+x)^{8.3889}]$ for the luminosity ratio.
+The corrected [Desmond et al. Eq. 16](https://arxiv.org/pdf/1907.03778v4#page=10)
+gives the distance ratio with a square root. In the calibrated comparison
+of [Högås et al. Eqs. 7–8](https://arxiv.org/pdf/2512.14814v1#page=5)
+the common prefactor cancels. The candidate uses
+$2.5\log_{10}[g(x)/g(0)]$ with $g(x)=1-0.04663(1+x)^{8.389}$.
+This enforces a zero correction in GR even though the unnormalized
+Eq. 40 evaluates to 0.99366 at zero.
+
+[The ten red markers](tip_models.csv) in [Figure 7](https://arxiv.org/pdf/1907.03775v3#page=12)
+are located from vector circle centres using the five horizontal
+and six vertical major ticks. The blue curve agrees with Eq. 40 to
+0.0001 in luminosity ratio at its plotted vertices. The red models
+have appreciable departures. Normalizing the red points by the first
+point and comparing with the calibrated bracket gives about −0.031 mag
+near 0.05, +0.041 near 0.25 and −0.135 near 0.35. The point near 0.4
+only checks the original fit, outside the candidate domain.
+The decoded GR coordinates (0.000020, 1.000580) illustrate the
+precision of reading a graph. The CSV keeps extra digits for replay.
+
+There is **no plotted nonzero model below about 0.05**. At the primary
+witness 0.032 the analytic curve gives −0.01618 mag. The straight
+segment in luminosity between the first two symbol centres gives
+−0.03660 mag. Under monotonicity alone and treating these digitized
+endpoints as exact, the permitted interval is approximately
+[−0.05764, 0] mag. The interpolations differ by more than the entire
+analytic tip signal at this point. Neither this interval nor the
+residuals include stellar model or photometric uncertainty.
+
+### Transfer to a real catalogue
+
+At fixed slope and sample the Cepheid change in inferred distance
+is $\delta m_{160}-0.386(\delta m_{555}-\delta m_{814})-b_W\delta p$
+before refitting calibration and metallicity. The tip change in inferred
+distance at fixed colour slope is
+$(1-\beta)\delta m_{115}+\beta\delta m_{\rm LW}$, with the corresponding
+anchor term subtracted in both cases. With $\beta=-0.863$, a differential
+F115W-only change of **0.00869 mag** at fixed long-wave magnitude has
+the same absolute effect as the analytic 0.01618 mag tip signal. A
+common shift of both bands propagates with unit coefficient. The
+bolometric model does not fix those individual shifts.
+
+A transferable prediction needs stellar structure and atmosphere
+calculations for the actual compositions and evolutionary stages,
+screening as a function of radius and environment in the hosts and
+all anchors, and synthetic photometry through the fitted filters and
+extinction law. The light curves, detection and selection, phase and
+crowding calibration and the fitted colour slope must then be propagated
+through the same estimators. Any change to supernova luminosity or
+anchor geometry must be propagated into the primary fit. The small
+analytic tip term alone cannot establish discrimination with those
+steps still open.
