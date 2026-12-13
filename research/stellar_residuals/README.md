@@ -192,6 +192,33 @@ unique best set or the run fails. Recompute its score with the full
 rational metric and logarithm enclosure. The independent test groups
 by smallest screened upper edge and works on whitened rows.
 
+## Can one host set do well in every order?
+
+Fix a responding set at the printed widths, and rematch its step
+separately in every order. Require the cap in all of them. Minimize
+the largest **change from uniform at the same order** over the
+positional control and all allowed alternatives.
+
+| Target | Required screening beyond anchors | Best field | Hosts | Worst change |
+|---|---|---|---:|---:|
+| Benchmark | None | Potential, 0.4 Mpc | 31 | +5.454236 |
+| Weak | None | Acceleration, 1.4 Mpc | 17 | −3.086343 |
+| Weak | Ten paired hosts | Curvature, 0.4 Mpc | 6 | +54.613806 |
+
+The [17-host set](minimax.csv) lowers $Q$ by at least 3.086 in every
+order. Requiring all pairs screened removes that possibility.
+The amplitudes here depend on the calibration weights. A single
+fixed force fraction would pose a different question.
+
+The [certificate](minimax.py) starts from each listed set and finds
+its worst assignment by rearrangement. Any rival must reach the target
+and do at least as well there. Enclosing every mask at that single
+assignment leaves 13, 47 and 6 distinct sets respectively, including
+the proposed one. Each remaining rival loses at some permitted
+assignment in the same orientation, found by its own rearrangement.
+An independent check enumerates local permutations for the competing
+patterns. The optimization is conditional and retrospective.
+
 ## Reproduce
 
 From this directory use Python 3.12 with NumPy, SciPy and Astropy and

@@ -494,6 +494,68 @@ class Calibrators(unittest.TestCase):
                     )
                     self.assertAlmostEqual(check[2], score, delta=1e-8)
 
+    def test_minimax_by_independent_permutation_scoring(self):
+        from itertools import permutations
+        from minimax import minimax_table
+
+        table = minimax_table(self.data, self.orders)
+        self.assertEqual(table, (HERE / "minimax.csv").read_text())
+        hosts = sorted(set(self.labels))
+        h = np.equal.outer(self.labels, hosts).astype(float)
+        goal = targets(self.orders["positional"])
+        for row in csv.DictReader(io.StringIO(table)):
+            c = float(goal["weak" if row["target"] == "weak" else "sharp"][0])
+            protected = (
+                set(self.data.pairs)
+                if row["require_pairs_screened"] == "yes"
+                else set()
+            )
+            chosen = np.isin(hosts, row["active_hosts"].split()).astype(float)
+            critical = row["critical"]
+            limit = float(row[critical])
+            for tag, order in self.orders.items():
+                inverse = np.linalg.solve(order.cov, np.eye(77))
+                u = inverse @ np.ones(77)
+                w = u / u.sum()
+                p = h.T @ (inverse - np.outer(u, w))
+                a = c / (w @ h @ chosen)
+                self.assertLessEqual(a, 11.25 * np.log10(1.15))
+                local = [
+                    (g, np.array(list(permutations(self.y[g]))).T)
+                    for g in order.groups
+                    if len(g) > 1
+                ]
+
+                def maximum(m):
+                    step = c / (m @ (h.T @ w))
+                    z = m @ p
+                    b = z @ self.y
+                    for g, candidates in local:
+                        b += (z[:, g] @ candidates).min(axis=1) - z[:, g] @ self.y[g]
+                    return step**2 * np.sum((z @ h) * m, axis=1) - 2 * step * b
+
+                here = maximum(chosen[None, :])[0]
+                self.assertAlmostEqual(here, float(row[tag]), delta=6e-10)
+                self.assertLessEqual(here, limit + 6e-10)
+                if tag != critical:
+                    continue
+                # A representative score already worse than the witness cannot win.
+                best = np.inf
+                for field, m in by_first_screened(self.data, hosts, F(1), protected):
+                    step = c / (m @ (h.T @ w))
+                    delta = step**2 * np.sum((m @ (p @ h)) * m, axis=1) - 2 * step * (
+                        m @ (p @ self.y)
+                    )
+                    keep = (step <= 11.25 * np.log10(1.15)) & (delta <= limit + 1e-8)
+                    if keep.any():
+                        s = maximum(m[keep])
+                        i = s.argmin()
+                        if s[i] < best:
+                            best, mask, key = s[i], m[keep][i], field
+                self.assertAlmostEqual(best, limit, delta=6e-10)
+                self.assertIn(key, row["field"].split())
+                np.testing.assert_array_equal(mask, chosen)
+
     def test_replay_checks_fresh_values_and_lock(self):
         with tempfile.TemporaryDirectory() as d:
             work = Path(d) / "study"

@@ -75,11 +75,13 @@ def rounded(low, high, den):
     return n.astype(np.int64)
 
 
-def coefficients(data, order, hosts, goal):
+def coefficients(data, order, hosts, goal, permutation=None):
     """Return lower integer matrices for W² and W² times the change in Q."""
     metric = order.metric
     h = np.array([[int(g == k) for k in hosts] for g in data.names], dtype=object)
     v, s = integers(data.y)
+    if permutation is not None:
+        v = v[permutation]
     p = h.T @ metric.projected
     w = h.T @ metric.numerator
     if min(w) <= 0 or sum(w) != metric.total:
@@ -100,29 +102,37 @@ def coefficients(data, order, hosts, goal):
     return rounded(weight, weight, metric.total**2), rounded(*bounds, den)
 
 
-def search(families, matrices, goal):
-    """Compare every possible mask, retaining all intervals overlapping the best."""
+def score_bounds(family, matrices, goal):
+    """Enclose the change on every cap-feasible mask in units of 1/RESOLUTION."""
     w, q = matrices
     error = 2 * w.size
     cap = brightening("0.15")
     need_lo = floor(SCALE * (goal[0] / cap[1]) ** 2)
     need_hi = ceil(SCALE * (goal[1] / cap[0]) ** 2)
+    den = family.quadratic(w)
+    ok = den >= need_hi
+    if np.any(~ok & (den + error >= need_lo)):
+        raise ValueError("ambiguous response cap")
+    indices = np.flatnonzero(ok)
+    if not len(indices):
+        return indices, indices, indices
+    d = den[indices]
+    n = family.quadratic(q)[indices]
+    lower = RESOLUTION * n // np.where(n < 0, d, d + error)
+    upper = RESOLUTION * (n + error) // np.where(n + error < 0, d + error, d) + 1
+    return indices, lower, upper
+
+
+def search(families, matrices, goal):
+    """Compare every possible mask, retaining all intervals overlapping the best."""
     total = available = 0
     best, possible = None, []
     for family in families:
-        den = family.quadratic(w)
-        total += len(den)
-        ok = den >= need_hi
-        if np.any(~ok & (den + error >= need_lo)):
-            raise ValueError("ambiguous response cap")
-        indices = np.flatnonzero(ok)
+        total += 1 << len(family.optional)
+        indices, lower, upper = score_bounds(family, matrices, goal)
         if not len(indices):
             continue
         available += len(indices)
-        d = den[indices]
-        n = family.quadratic(q)[indices]
-        lower = RESOLUTION * n // np.where(n < 0, d, d + error)
-        upper = RESOLUTION * (n + error) // np.where(n + error < 0, d + error, d) + 1
         limit = int(upper.min())
         if best is None or limit < best:
             best = limit
