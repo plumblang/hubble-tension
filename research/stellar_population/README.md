@@ -16,6 +16,15 @@ of guaranteed separation after a 0.003 mag bias allowance on each host.
 At 0.00325 mag an [explicit example](#which-biases-make-an-independent-test-impossible)
 eliminates separation altogether.
 
+[Requiring M31 to remain screened](M31.md) removes one limiting field
+assignment for the 515-star affine comparison. Of the four possible
+cross-host assignments under continuous plotting errors, only q00
+permits the example at the small 0.0146 mag correction and its fixed
+background. With M31 screened on the same field, host bias bounded
+by 0.003 mag and an abundance slope bounded by 0.2 mag/dex, the two
+explanations can agree on all 515 mean values at a host abundance
+allowance of about 0.002501 dex per fit.
+
 [Directly weighting 515 individual stars](BALANCE.md) cancels three
 linear calibration slopes. The metallicity distributions still have
 a sharp gap of 0.01508230 dex. Even with perfect new geometry and the
