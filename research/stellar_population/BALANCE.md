@@ -229,6 +229,12 @@ The calculation conditions on a hypothetical repeat of the old covariance.
 New photometry, different covariance or calibrated external slope
 constraints change the experiment.
 
+## Adding additional control populations
+
+[The screened-anchor calculation](ANCHORS.md) admits HST observations in
+NGC 4258 and the Large Magellanic Cloud. It separately minimizes the
+integrated metallicity gap and the largest gap across a single threshold.
+
 ## Reproduce
 
 Use the [R22 input and compiler instructions](README.md#sources-and-replay).

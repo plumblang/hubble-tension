@@ -1,0 +1,79 @@
+-- Use only the design coordinates. No measured fluxes enter these checks.
+role survey.design: Dimensionless
+
+assumption regime.weights: regime
+    "At fixed catalogue membership choose nonnegative weights. Nine target sums are prescribed. Four screened controls share total mass one. Balance log period, printed colour and fitted metallicity in the target-minus-control contrast."
+assumption calibration.step: calibration
+    "The response error is a shared step with an unknown location on the fitted metallicity axis. It may have a different sign under the two hypotheses. The LMC value is one assigned coordinate."
+assumption regime.transfer: regime
+    "Use the all-target upper example at C = 0.0146 mag. Allow each explanation 0.003 mag of other bias per host, and in addition at most 0.00715 mag of metallicity step amplitude. Only a single contrast is observed."
+
+artifact catalogue_axis: Axes from "data/catalogue_axis.json" rows 1027
+artifact selected_axis: Axes from "data/selected_axis.json" rows 25
+artifact stars: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/catalogue.csv" axes catalogue_axis rows 1027
+artifact selected: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/selected.csv" axes selected_axis rows 25
+
+def u = 901507155160
+def scale = 171376642269129652583427515400
+def atom = -2491080960
+def boundary = -2147483648
+def share = 189317843895/u
+def gap = share/3
+def s(h) = if h < 10 then 1 else -1
+def total(h) = sum(i in selected, if i["host"] == h then i["weight"] else 0)
+def cdf(t) = sum(i in selected, if i["metal"] <= t then s(i["host"])*i["weight"] else 0)
+
+claim catalogue_support:
+    sum(i in stars, if i["host"] == 6 and i["metal"] < boundary then 1 else 0) == 21 and
+    sum(i in stars, if i["host"] == 13 and i["metal"] == atom then 1 else 0) == 69
+  assuming regime.weights, calibration.step
+  expect conditional_result
+  by exact_rational
+claim control_gap:
+    sum(i in stars, if i["host"] < 10 and abs(i["metal"] - atom) > 0 then 1 else 0) == 476 and
+    sum(i in stars, if i["host"] >= 10 and i["host"] <= 12 and i["metal"] > boundary then 1 else 0) == 482
+  assuming regime.weights, calibration.step
+  expect conditional_result
+  by exact_rational
+claim normalized:
+    sum(i in selected, if i["weight"] > 0 then 1 else 0) == 25 and
+    sum(i in selected, if i["host"] >= 10 then i["weight"] else 0) == scale and
+    total(1)*u == 32316272144*scale and total(2)*u == 135520801690*scale and
+    total(3)*u == 32316272144*scale and total(4)*u == 150116153513*scale and
+    total(5)*u == 84119965070*scale and total(6)*u == 189317843895*scale and
+    total(7)*u == 72931313260*scale and total(8)*u == 102434266722*scale and
+    total(9)*u == 102434266722*scale
+  assuming regime.weights
+  expect conditional_result
+  by exact_rational
+claim balanced:
+    sum(i in selected, s(i["host"])*i["period"]*i["weight"]) == 0 and
+    sum(i in selected, s(i["host"])*i["colour"]*i["weight"]) == 0 and
+    sum(i in selected, s(i["host"])*i["metal"]*i["weight"]) == 0
+  assuming regime.weights
+  expect conditional_result
+  by exact_rational
+claim every_threshold:
+    sum(j in selected, if abs(cdf(j["metal"])) <= gap*scale then 1 else 0) == 25 and
+    cdf(atom-1) == gap*scale and cdf(atom) == -gap*scale and
+    cdf(boundary) == gap*scale and 0.07000049595 < gap < 0.07000049596
+  assuming regime.weights, calibration.step
+  expect conditional_result
+  by exact_rational
+claim all_steps_cancel: cdf(atom) == 0
+  assuming regime.weights, calibration.step
+  expect conflict exact_witness
+  by exact_rational
+claim overlap: 4*0.003 + 2*0.00715*gap > 0.0146*4.11/4.61591115
+  assuming regime.weights, calibration.step, regime.transfer
+  expect conditional_result
+  by exact_rational
+
+def local_mean(h) when total(h) > 0 =
+    sum(i in selected, if i["host"] == h then i["metal"]*i["weight"] else 0)/total(h)
+claim missing_host: local_mean(14) == 0
+  assuming regime.weights
+  expect blocked domain_violation
+  by exact_rational

@@ -24,6 +24,12 @@ no test of size 0.005 reaches 3.081% power with a common constant response.
 Allowing separate populations lowers this ceiling to 2.1509% at another
 point. This design calculation uses no held-out stellar outcomes.
 
+[Adding screened anchors](ANCHORS.md) improves the mean metallicity match.
+The 69 HST observations in the Large Magellanic Cloud all use one
+assigned abundance. Every normalized comparison of these 1,027 stars
+still leaves at least a seven-percentage-point gap at some metallicity
+threshold. A 25-star example attains the exact bound.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
