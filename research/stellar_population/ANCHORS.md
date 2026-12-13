@@ -142,6 +142,10 @@ supply an independent outcome. A prospective test needs a fresh or
 genuinely held-out selection, geometric measurements, verified screening,
 and a model for how calibration and selection change the fitted response.
 
+[Three comparisons of the same stars](MEDIAN.md) can protect against
+one step of unknown height and location. The resulting median requires
+a much smaller uncertainty than the released data provide.
+
 ## How much information is in all 1,027 stars?
 
 A lost signal in a weighted average might still be visible in the

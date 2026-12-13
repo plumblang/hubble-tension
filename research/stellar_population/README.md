@@ -30,6 +30,13 @@ assigned abundance. Every normalized comparison of these 1,027 stars
 still leaves at least a seven-percentage-point gap at some metallicity
 threshold. A 25-star example attains the exact bound.
 
+[Three weighted comparisons](MEDIAN.md) can contain one unknown
+calibration step. The median preserves the predicted sign under the
+specified error bound. Two fixed comparisons of the same kind can
+fail. Precision remains decisive. Even [all 1,027 individual stars](ANCHORS.md#how-much-information-is-in-all-1027-stars)
+give a power ceiling of 1.2761% for a weak example at size 0.005 with
+the old covariance, perfect geometry and zero host bias.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with

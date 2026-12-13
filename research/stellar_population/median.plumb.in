@@ -1,0 +1,166 @@
+-- Exact nonnegative weights. FITS log period and metallicity scaled by 2^33.
+-- Colour is the printed number of hundredths. The synthetic rows below use mag.
+role survey.design: Dimensionless
+assumption regime.design: regime
+    "At fixed catalogue membership form three normalized contrasts of geometric minus photometric modulus. All nine targets have the prescribed positive shares. All four control hosts are screened."
+assumption calibration.slope: calibration
+    "Inside each experiment the same linear relation applies in fitted log period, printed colour and fitted metallicity. Geometry and calibration offsets outside it can shift any host by up to 0.003 mag."
+assumption calibration.jump: calibration
+    "One arbitrary metallicity step applies to all measurements. Its location and height can differ between explanations. The LMC may move as one atom between -0.31 and -0.27 dex for assigning the step only."
+assumption regime.separation: regime
+    "Use the signed old calibration bound and fresh positive stellar slope envelope. Fixed selection. A clean comparison exceeds 0.01261472 mag before host biases in the broad family, or 0.03677167 mag for the published order."
+assumption stat.precision: statistical
+    "Gaussian errors conditional on design. Normal quantile bounds and the two-clean-comparison union bound are external. Equal marginal noise limits are in mag per star."
+
+artifact axis_rows: Axes from "data/points.json" rows 346
+artifact stars: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/weights.csv" axes axis_rows rows 346
+def u = 901507155160
+def scale(j) = if j == 1 then 176313299552398858971984767363196683534346723143116818049680
+    else if j == 2 then 722130724760274187660997712288371001036270716793856320
+    else 80406567033701668841911324144965376379471527784533273040240
+def sign(h) = if h <= 9 then 1 else -1
+def owner(b) =
+    if b == 1 or b == 4 or b == 7 or b == 10 then 1
+    else if b == 2 or b == 5 or b == 8 or b == 11 then 2
+    else 3
+def belongs(b,h,z) =
+    if h == 13 then (if (b == 1 or b == 2) and z == -2491080960 then 1 else 0)
+    else if b == 1 and -10000*8589934592 <= 10000*z and 10000*z < -3110*8589934592 then 1
+    else if b == 2 and -2699*8589934592 <= 10000*z and 10000*z < -2670*8589934592 then 1
+    else if b == 3 and -2670*8589934592 <= 10000*z and 10000*z < -2140*8589934592 then 1
+    else if b == 4 and -2140*8589934592 <= 10000*z and 10000*z < -1940*8589934592 then 1
+    else if b == 5 and -1940*8589934592 <= 10000*z and 10000*z < -1900*8589934592 then 1
+    else if b == 6 and -1900*8589934592 <= 10000*z and 10000*z < -1610*8589934592 then 1
+    else if b == 7 and -1610*8589934592 <= 10000*z and 10000*z < -810*8589934592 then 1
+    else if b == 8 and -810*8589934592 <= 10000*z and 10000*z < -350*8589934592 then 1
+    else if b == 9 and -350*8589934592 <= 10000*z and 10000*z < 60*8589934592 then 1
+    else if b == 10 and 60*8589934592 <= 10000*z and 10000*z < 720*8589934592 then 1
+    else if b == 11 and 720*8589934592 <= 10000*z and 10000*z < 1060*8589934592 then 1
+    else if b == 12 and 1060*8589934592 <= 10000*z and 10000*z < 10000*8589934592 then 1
+    else 0
+def total(j,h) = sum(i in stars, if i["score"] == j and i["host"] == h then i["weight"] else 0)
+def balance(b) = sum(i in stars, if i["band"] == b then sign(i["host"])*i["weight"] else 0)
+def squares(j) = sum(i in stars, if i["score"] == j then i["weight"]*i["weight"] else 0)
+
+claim slots: sum(i in stars,
+    if i["weight"] > 0 and 1 <= i["host"] <= 13 and owner(i["band"]) == i["score"]
+      and belongs(i["band"],i["host"],i["metal"]) == 1 then 1 else 0) == 346
+  assuming regime.design, calibration.jump
+  expect conditional_result
+  by exact_rational
+claim local_zero:
+    balance(1) == 0 and balance(2) == 0 and balance(3) == 0 and
+    balance(4) == 0 and balance(5) == 0 and balance(6) == 0 and
+    balance(7) == 0 and balance(8) == 0 and balance(9) == 0 and
+    balance(10) == 0 and balance(11) == 0 and balance(12) == 0
+  assuming regime.design, calibration.jump
+  expect conditional_result
+  by exact_rational
+
+claim targets_1:
+    total(1,1)*u == 32316272144*scale(1) and
+    total(1,2)*u == 135520801690*scale(1) and
+    total(1,3)*u == 32316272144*scale(1) and
+    total(1,4)*u == 150116153513*scale(1) and
+    total(1,5)*u == 84119965070*scale(1) and
+    total(1,6)*u == 189317843895*scale(1) and
+    total(1,7)*u == 72931313260*scale(1) and
+    total(1,8)*u == 102434266722*scale(1) and
+    total(1,9)*u == 102434266722*scale(1) and
+    total(1,10)+total(1,11)+total(1,12)+total(1,13) == scale(1)
+  assuming regime.design
+  expect conditional_result
+  by exact_rational
+claim matched_1:
+    sum(i in stars, if i["score"] == 1 then sign(i["host"])*i["weight"]*i["period"] else 0) == 0 and
+    sum(i in stars, if i["score"] == 1 then sign(i["host"])*i["weight"]*i["colour"] else 0) == 0 and
+    sum(i in stars, if i["score"] == 1 then sign(i["host"])*i["weight"]*i["metal"] else 0) == 0 and
+    squares(1) < (0.291*scale(1))^2
+  assuming regime.design, calibration.slope
+  expect conditional_result
+  by exact_rational
+
+claim targets_2:
+    total(2,1)*u == 32316272144*scale(2) and
+    total(2,2)*u == 135520801690*scale(2) and
+    total(2,3)*u == 32316272144*scale(2) and
+    total(2,4)*u == 150116153513*scale(2) and
+    total(2,5)*u == 84119965070*scale(2) and
+    total(2,6)*u == 189317843895*scale(2) and
+    total(2,7)*u == 72931313260*scale(2) and
+    total(2,8)*u == 102434266722*scale(2) and
+    total(2,9)*u == 102434266722*scale(2) and
+    total(2,10)+total(2,11)+total(2,12)+total(2,13) == scale(2)
+  assuming regime.design
+  expect conditional_result
+  by exact_rational
+claim matched_2:
+    sum(i in stars, if i["score"] == 2 then sign(i["host"])*i["weight"]*i["period"] else 0) == 0 and
+    sum(i in stars, if i["score"] == 2 then sign(i["host"])*i["weight"]*i["colour"] else 0) == 0 and
+    sum(i in stars, if i["score"] == 2 then sign(i["host"])*i["weight"]*i["metal"] else 0) == 0 and
+    squares(2) < (0.291*scale(2))^2
+  assuming regime.design, calibration.slope
+  expect conditional_result
+  by exact_rational
+
+claim targets_3:
+    total(3,1)*u == 32316272144*scale(3) and
+    total(3,2)*u == 135520801690*scale(3) and
+    total(3,3)*u == 32316272144*scale(3) and
+    total(3,4)*u == 150116153513*scale(3) and
+    total(3,5)*u == 84119965070*scale(3) and
+    total(3,6)*u == 189317843895*scale(3) and
+    total(3,7)*u == 72931313260*scale(3) and
+    total(3,8)*u == 102434266722*scale(3) and
+    total(3,9)*u == 102434266722*scale(3) and
+    total(3,10)+total(3,11)+total(3,12)+total(3,13) == scale(3)
+  assuming regime.design
+  expect conditional_result
+  by exact_rational
+claim matched_3:
+    sum(i in stars, if i["score"] == 3 then sign(i["host"])*i["weight"]*i["period"] else 0) == 0 and
+    sum(i in stars, if i["score"] == 3 then sign(i["host"])*i["weight"]*i["colour"] else 0) == 0 and
+    sum(i in stars, if i["score"] == 3 then sign(i["host"])*i["weight"]*i["metal"] else 0) == 0 and
+    squares(3) < (0.291*scale(3))^2
+  assuming regime.design, calibration.slope
+  expect conditional_result
+  by exact_rational
+
+def allowance = 4*0.003
+def tail = 2.807034+1.644854
+claim sufficient_precision:
+    allowance + tail*0.291*0.00047450 < 0.01261472 and
+    allowance + tail*2*0.00006904 < 0.01261472 and
+    allowance + tail*0.291*0.01912 < 0.03677167 and
+    allowance + tail*2*0.002782 < 0.03677167
+  assuming regime.design, calibration.slope, calibration.jump, regime.separation, stat.precision
+  expect conditional_result
+  by exact_rational
+
+claim two_threshold_budget:
+    13*(0.0146*4.11/4.61591115 - allowance)*u < 0.062*189317843895
+  assuming regime.design, calibration.slope, regime.separation
+  expect conditional_result
+  by exact_rational
+
+def middle(a,b,c) = a+b+c-min(a,min(b,c))-max(a,max(b,c))
+-- At the assigned LMC coordinate the first window has closed.
+-- A jump of either sign on each side of that coordinate hits two scores.
+def before(j) = sum(i in stars, if i["score"] == j and i["metal"] < -2491080960
+    then sign(i["host"])*i["weight"] else 0)
+def both(j) = 0.062*total(j,13)/scale(j)
+claim single_jump: before(1)*u == 189317843895*scale(1) and before(2) == 0 and before(3) == 0 and
+    middle(0.062*before(1)/scale(1),0,0) == 0
+  assuming regime.design, calibration.jump
+  expect conditional_result
+  by exact_rational
+claim two_jumps_harmless: middle(both(1),both(2),both(3)) <= 0.013
+  assuming regime.design
+  expect conflict exact_witness
+  by exact_rational
+def median_at(a,b,c,n) when n == 3 = middle(a,b,c)
+claim absent_comparison: median_at(0.01,0.03,0,2) == 0.01
+  assuming regime.design
+  expect blocked domain_violation
+  by exact_rational
