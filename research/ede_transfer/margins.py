@@ -43,6 +43,43 @@ def hull(records):
     return bounds
 
 
+def extend(bounds, records):
+    """Enlarge a separate copy using the second experiment, including print uncertainty."""
+    import coupling
+    import recovery
+
+    require(tuple(next(records)) == coupling.HEADER, "wrong coupling columns")
+    cases = {}
+    for row in records:
+        require(len(row) == len(coupling.HEADER), "incomplete coupling result")
+        key = (row[0], row[1], Q(row[2]), Q(row[3]), row[4])
+        require(key not in cases, "duplicate coupling row")
+        cases[key] = 1 + Q(row[9])/100
+    pad, scale = Q(1, 2_000_000_000), 100_000
+    result = list(bounds)
+    for grid, (cut, b2) in product(("base", "fine"), coupling.VARIANTS):
+        box = []
+        for i, tracer in enumerate(recovery.TRACERS):
+            def factor(axis):
+                key = (grid, tracer[0], Q(str(cut)), b2, axis)
+                require(key in cases, "missing coupling row")
+                x = cases.pop(key)
+                require(pad < x < 2-pad, "invalid coupling shift")
+                return x-pad, x+pad
+
+            lo, hi = factor("iso")
+            if i == 0:
+                box.append((lo, hi))
+            else:
+                a, b = factor("AP")
+                box.append((lo/locked.root_bound(b, 3, True), hi/locked.root_bound(a, 3, False)))
+                box.append((lo*locked.root_bound(a*a, 3, False), hi*locked.root_bound(b*b, 3, True)))
+        for j, ((lo, hi), (a, b)) in enumerate(zip(result, box, strict=True)):
+            result[j] = min(lo, Q(floor((a-1)*scale), scale)), max(hi, Q(ceil((b-1)*scale), scale))
+    require(not cases and all(-1 < lo <= hi < 1 for lo, hi in result), "unexpected coupling row")
+    return result
+
+
 def worst(rows, cov, distances, rd, box):
     require(len(box) == len(rows) == 13, "no Ly-alpha shift assumption")
     total, witness = Interval(Q(0), Q(0)), []
@@ -82,10 +119,34 @@ def margins(inputs, bounds):
                        locked.decimal(score.hi, 10, ceil), *[int(x*locked.GRID) for x in shifts])
 
 
+def exhaustive(inputs, bounds, results):
+    """Independently invert the full release and test all signs at enclosed midpoints."""
+    locked.pinned(locked.HERE / "controls.py",
+                  "fed3d5545b20c9031b64178f0f539c3336a69eacf768588bf9c879927161cfcd")
+    import controls
+
+    case, rows, cov, gl8, _ = inputs
+    precision = controls.inverse(cov)
+    ends = [locked.distances(rows, case.params, gl8, side) for side in (False, True)]
+    mid = [(a+b)/2 for a, b in zip(*ends, strict=True)]
+    for mode, radius, rd, lo, hi, *witness in results:
+        r = Q(radius)/100
+        pad = r if mode == "all" else Q(0)
+        box = [(a-pad, b+pad) for a, b in bounds] + [(-r, r)]*2
+        residuals = [[d*(1+shift)/Q(rd)-row[2] for shift in limits]
+                     for d, row, limits in zip(mid, rows, box, strict=True)]
+        score, signs = controls.exhaustive(precision, residuals)
+        require(Q(lo) <= score <= Q(hi), "dense all-corner check failed")
+        require(all(Q(x, locked.GRID) == pair[sign == "+"]
+                    for x, pair, sign in zip(witness, box, signs, strict=True)), "wrong maximizing signs")
+    print(f"Dense check of {len(results)} × 8192 corners", file=sys.stderr)
+
+
 def native(plumb, std, inputs, results):
     """Check individual signed corners with the study's original Plumb comparison template."""
     case, rows, _, _, cut = inputs
-    template = Template((locked.HERE / "corner.plumb.in").read_text())
+    template = Template(locked.pinned(locked.HERE / "corner.plumb.in",
+                                      "09cc2b12f82bbba10ba670553da0067170ea38f20f3f98b345b88c388335faa1"))
     source = ["import baseline.conditional_desi (regime.low_redshift_flat_matter_lambda)",
               "import std.cosmology.expansion"]
     for i, (_, _, rd, lo, hi, *shift) in enumerate(results):
@@ -121,13 +182,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("raw", type=Path)
     parser.add_argument("--plumb", type=Path)
+    parser.add_argument("--include-coupling", action="store_true", help="use the separate enlarged box")
     parser.add_argument("--std", type=Path, default=ROOT.parent / "plumb/std")
     args = parser.parse_args()
     inputs = pinned_inputs(args.raw, args.std)
     with (HERE / "shifts.csv").open() as f:
         reader = csv.reader(f)
         require(tuple(next(reader)) == HEADER, "shift axes changed")
-        results = list(margins(inputs, hull(reader)))
+        bounds = hull(reader)
+    if args.include_coupling:
+        with (HERE / "coupling.csv").open() as f:
+            bounds = extend(bounds, csv.reader(f))
+    results = list(margins(inputs, bounds))
+    exhaustive(inputs, bounds, results)
     if args.plumb:
         native(args.plumb, args.std.resolve(), inputs, results)
     out = csv.writer(sys.stdout, lineterminator="\n")
