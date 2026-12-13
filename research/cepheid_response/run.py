@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 from string import Template
@@ -19,7 +20,24 @@ SOURCES = {
     "ladder.plumb": "23226b7a44bf0f0581d33844cb1fab5ac2c06f728c7432c87a9ece5f57ccf497",
     "calibrator.plumb": "a52c7b81bf553f535943cc0c2fdf175985cc3929fcc4c244b931817f64aee0aa",
 }
-CASES = ("uniform_shift", "all_third", "equal_weights", "all_second", "strong_control")
+CASES = (
+    "uniform_shift",
+    "all_third",
+    "equal_weights",
+    "all_second",
+    "strong_control",
+    "period_split",
+)
+PROGRAMS = ("response", "calibrator", *CASES)
+STD_SHA256 = "d40d2cebafe3791fdca034af444e29dc9b6d9126cf8ccab3e931b98b1fac0ab9"
+DEFAULT_SOURCE = HERE.parents[2] / "plumb"
+
+
+def use_data(source):
+    std = source.resolve() / "std"
+    if hashlib.sha256((std / "lock.json").read_bytes()).hexdigest() != STD_SHA256:
+        raise ValueError("use the Plumb 4c304336 standard library")
+    os.environ["PLUMB_STD_DATA_DIR"] = str(std)
 
 
 def coefficients(design, path):
@@ -59,13 +77,14 @@ def prepare(work, plumb_source, inputs):
     shutil.copyfile(HERE / "response.plumb.in", work / "response.plumb")
     template = Template((HERE / "calibration.plumb.in").read_text())
     for name in CASES:
+        mixed = ", regime.stellar_transfer, regime.crossing_mean"
+        if name == "period_split":
+            mixed = ", regime.stellar_transfer, regime.crossing_split"
         text = template.substitute(
             case=name,
-            premises=""
-            if name == "uniform_shift"
-            else ", regime.stellar_transfer, regime.crossing_mean",
-            distance="conflict declared_budget_exceeded"
-            if name == "strong_control"
+            premises="" if name == "uniform_shift" else mixed,
+            distance="conflict certified_enclosure"
+            if name in {"strong_control", "period_split"}
             else "compared",
         )
         (work / f"{name}.plumb").write_text(text)
@@ -79,10 +98,17 @@ def execute(binary, work, *args):
         raise RuntimeError(process.stdout + process.stderr)
 
 
-def run(binary, work):
-    execute(binary, work, "lock", ".")
+def verify_lock(binary, work):
+    if (work / "plumb.lock").read_bytes() != (HERE / "reviewed.lock").read_bytes():
+        raise ValueError("workspace differs from the reviewed reduction lock")
     execute(binary, work, "lock", "--check", ".")
-    for name in ("response", "calibrator", *CASES):
+
+
+def run(binary, work):
+    shutil.copyfile(HERE / "reviewed.lock", work / "plumb.lock")
+    verify_lock(binary, work)
+    execute(binary, work, "validate", ".")
+    for name in PROGRAMS:
         execute(
             binary, work, "check", "--locked", name + ".plumb", "--out", "runs/" + name
         )
@@ -99,15 +125,24 @@ def run(binary, work):
 
 
 def receipt(work, name):
-    return json.loads((work / "runs" / name / "receipt.json").read_text())["body"][
-        "findings"
-    ]
+    record = json.loads((work / "runs" / name / "receipt.json").read_text())
+    if record["envelope"]["target"] != name + ".plumb":
+        raise ValueError(f"{name}: unexpected receipt target")
+    body = record["body"]
+    expected = body["expectations"]
+    if (
+        not expected
+        or set(expected) != set(body["findings"])
+        or any(value is not True for value in expected.values())
+    ):
+        raise ValueError(f"{name}: missing or failed expectation")
+    return body["findings"]
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--plumb", default="plumb", type=Path)
-    p.add_argument("--source", type=Path, default=HERE.parents[2] / "plumb")
+    p.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     p.add_argument("inputs", type=Path)
     p.add_argument("output", type=Path)
     options = p.parse_args()
@@ -115,5 +150,6 @@ if __name__ == "__main__":
     if not binary:
         raise SystemExit("Supply the pinned Plumb executable with --plumb")
     workspace = options.output.resolve()
+    use_data(options.source)
     prepare(workspace, options.source.resolve(), options.inputs.resolve())
     run(Path(binary).resolve(), workspace)

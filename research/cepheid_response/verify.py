@@ -11,7 +11,7 @@ import numpy as np
 from astropy.io import fits
 from scipy.linalg import cholesky, qr, solve_triangular
 
-from run import CASES, execute, receipt
+from run import CASES, DEFAULT_SOURCE, PROGRAMS, execute, receipt, use_data, verify_lock
 
 
 def raw(inputs):
@@ -114,8 +114,11 @@ def verify(inputs, work):
             mode,
             "       shift        norm       delta_chi2    x_match       norm_match",
         )
+        split = np.where(design[:2150, 41] < np.log10(3), second, third)
         for name, slope in zip(
-            CASES, (3.85, third, (second + third) / 2, second, second), strict=True
+            CASES,
+            (3.85, third, (second + third) / 2, second, second, split),
+            strict=True,
         ):
             alpha = 2.5 * np.log10(1.15) if name == "strong_control" else g
             injection = np.zeros_like(y)
@@ -141,6 +144,7 @@ def verify(inputs, work):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--plumb", default="plumb")
+    p.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     p.add_argument("inputs", type=Path)
     p.add_argument("workspace", type=Path)
     options = p.parse_args()
@@ -148,8 +152,18 @@ if __name__ == "__main__":
     if not binary:
         raise SystemExit("Supply the original Plumb executable with --plumb")
     binary = Path(binary).resolve()
-    execute(binary, options.workspace, "lock", "--check", ".")
-    for case in ("response", "calibrator", *CASES):
-        execute(binary, options.workspace, "replay", "runs/" + case)
-    print("All seven receipts replayed with the locked inputs.")
+    use_data(options.source)
+    verify_lock(binary, options.workspace)
+    total = 0
+    for case in PROGRAMS:
+        execute(
+            binary,
+            options.workspace,
+            "replay",
+            "runs/" + case,
+            "--target",
+            case + ".plumb",
+        )
+        total += len(receipt(options.workspace, case))
+    print(f"{len(PROGRAMS)} locked receipts reproduced, {total} expectations passed.")
     verify(options.inputs, options.workspace)

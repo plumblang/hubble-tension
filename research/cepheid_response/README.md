@@ -75,6 +75,11 @@ control. The synthetic fit asks whether $D^2\le1$. An injected signal with
 $f=1$ and $x=0.15$ gives $D^2=6.870805$ and conflicts with that test.
 The two cuts answer different questions.
 
+The [campaign calibrator](../stellar_calibration/README.md) uses a different
+Pantheon+ reduction and shares photometry. Matching the amplitude $C$ gives
+a common benchmark. It neither equates the two likelihoods nor permits adding
+the two scores.
+
 ## Bound over all common mixtures
 
 Let $r_j$ be the whitened residual of the shift for crossing $j$. For any
@@ -95,10 +100,13 @@ Even this favourable test has power below 13.66% at the matched amplitude.
 It would require at least 0.697 mag for 80% power at this precision.
 These limits apply to the projected mean signal. Using nearest mass nodes
 in an external sensitivity calculation changes the largest matched endpoint
-to 0.595. Period-dependent fractions, identified stellar crossings, selection
-changes, new anchors, or additional data could change the result. The public
-equations cannot validate the mass proxy under a new gravity law or recover
-stars that failed the original selection.
+to 0.595. A synthetic counterexample assigning second crossings below
+30 days and third crossings above or at 30 days gives matched $D=1.362$.
+The common-mixture restriction matters. The period split has no assigned
+physical probability. [R22 §6.1](https://arxiv.org/pdf/2112.04510v3) applies
+outlier rejection. These conditional power calculations omit the effects of
+selection. The public equations cannot validate the mass proxy under a new
+gravity law or recover stars that failed the original selection.
 
 ## Reproduce
 
@@ -113,12 +121,17 @@ Plumb files, the lock, reports and receipts together.
 work=$(mktemp -d)
 python scripts/fetch_upstream.py "$work/inputs"
 python research/cepheid_response/run.py --source ../plumb "$work/inputs" "$work/study"
-python research/cepheid_response/verify.py "$work/inputs" "$work/study"
+python research/cepheid_response/verify.py --source ../plumb "$work/inputs" "$work/study"
+python -B -m unittest discover -s research/cepheid_response
 ```
 
 The runner checks the source hashes of the existing R22 reduction and its
 three input files. Pass `--plumb /path/to/plumb` to both scripts to select a
-specific binary. The verifier replays all seven receipts. The controls
+specific binary. Both scripts read the pinned standard-library data directly
+from the specified checkout. The runner compares the generated project
+with the [reviewed lock](reviewed.lock) and runs `plumb validate`.
+The verifier requires this same lock, replays all eight receipts against
+their expected source files and checks all 25 expectations. The controls
 include the gravity-free limit, a false claim of equal shifts, and refusals
 for an invalid fraction, a mass outside the grid and an unsupported force.
 No scores from this exercise enter the campaign.

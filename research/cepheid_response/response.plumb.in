@@ -17,6 +17,8 @@ assumption regime.stellar_transfer: regime
   "Transfer the solar-mass proxy and the Z=0.0006 blue-edge slopes by linear interpolation at each recorded period."
 assumption regime.crossing_mean: regime
   "Use the same second-crossing fraction at every period. Predict its mean magnitude correction only."
+assumption regime.crossing_split: regime
+  "Synthetic counterexample only. Assign the second crossing below 30 days and the third at longer periods."
 assumption regime.retained_sample: regime
   "Fix membership, detection, crowding, extinction, metallicities, periods, design and covariance to the released equations."
 assumption stat.distance_metric: statistical
@@ -36,6 +38,7 @@ def all_third(p): mag = correction(p, 0, 0.032)
 def equal_weights(p): mag = correction(p, 0.5, 0.032)
 def all_second(p): mag = correction(p, 1, 0.032)
 def strong_control(p): mag = correction(p, 1, 0.15)
+def period_split(p): mag = correction(p, if p < log10(3) then 1 else 0, 0.032)
 
 claim constant_reference: 0.15389 mag < shift(3.85, 0.032) < 0.15390 mag
   expect conditional_result
