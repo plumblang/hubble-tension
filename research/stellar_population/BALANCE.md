@@ -60,9 +60,11 @@ physical premises.
 
 ## Precision cost
 
-Use $Q=\operatorname{diag}(s)V\operatorname{diag}(s)$. The table gives
-attaining weights to the displayed precision. Each SD is the minimum
-$\sqrt{a^TQa}$ in its class, assuming perfect geometric distances.
+Use $Q=\operatorname{diag}(s)V\operatorname{diag}(s)$. The table summarizes
+the feasible solutions. Reproduction writes the weight numerators to
+`data/stars.csv`. The [module](balance.plumb.in) states their denominators.
+Each SD is the minimum $\sqrt{a^TQa}$ in its class to the displayed
+precision, assuming perfect geometric distances.
 
 | Constraints in addition to host shares | Positive weights | SD in mag | Metallicity distance in dex |
 |---|---:|---:|---:|
@@ -145,9 +147,11 @@ add at least $2(0.034)(0.01508230)$ mag of available range. The sum
 exceeds the signal. **For every fixed choice of mean-balanced weights,
 the two models can agree on this scalar even with zero measurement
 noise.** The nuisance choices may depend on the weights. This argument
-does not match the entire stellar vector. Do not count metallicity twice
-if it was included in the original bias allowance. The extra slope
-bound is a stress value with no empirical calibration here.
+does not match the entire stellar vector. It would also fail if one
+fixed error curve were required to be identical in both explanations.
+Do not count metallicity twice if it was included in the original bias
+allowance. The extra slope bound is a stress value with no empirical
+calibration here.
 
 **Discontinuities.** A step on $z<-0.25$ loads the statistic by at
 least the NGC 7250 share, 0.21000149, times its amplitude. A small

@@ -20,8 +20,9 @@ eliminates separation altogether.
 linear calibration slopes. The metallicity distributions still have
 a sharp gap of 0.01508230 dex. Even with perfect new geometry and the
 old stellar covariance, a 0.048 mag correction permits a point where
-no test of size 0.005 reaches 3.081% power. This design calculation
-uses no held-out stellar outcomes.
+no test of size 0.005 reaches 3.081% power with a common constant response.
+Allowing separate populations lowers this ceiling to 2.1509% at another
+point. This design calculation uses no held-out stellar outcomes.
 
 ## The premise that changes
 
