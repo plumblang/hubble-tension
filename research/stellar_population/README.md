@@ -90,6 +90,12 @@ whose assigned abundances sit 0.015 to 0.031 dex above the first
 alone allow all 251 rows to follow a single line in the reconstructed
 abundance coordinate.
 
+[Nebular radii](REGIONS.md) give an independent way to estimate the
+disk geometry for seven hosts using a published table of H II regions.
+Their fitted gradients reproduce the conditional stellar coordinate to
+0.00315 dex RMS across 410 stars after aligning the scales on the other
+six hosts. The observational inputs may overlap.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
