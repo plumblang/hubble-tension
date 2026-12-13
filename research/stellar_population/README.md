@@ -84,6 +84,12 @@ neither monotone direction can describe the final assignments on a
 single flat disk under explicit coordinate and printing allowances.
 This standalone Plumb example needs no external data download.
 
+[Older catalogues](RADII.md) separate a group of 19 NGC 4258 stars
+whose assigned abundances sit 0.015 to 0.031 dex above the first
+423 stars' fitted radial trend. In NGC 5643 the printed coordinates
+alone allow all 251 rows to follow a single line in the reconstructed
+abundance coordinate.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
