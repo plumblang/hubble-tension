@@ -138,3 +138,70 @@ rational integration and independently recomputes all six fixed scores.
 contrasts, including a deliberate conflict and a refusal. Both compilers
 reproduced 25 identical receipt bodies with 30 expectations and six audits.
 See [all contrasts](contrasts.csv) and the [reviewed lock](reviewed.lock).
+
+## Why two calibrations give different answers
+
+The [independent row test](../pantheon_axes/README.md) suggests a
+specific assignment $q$ within equal-redshift groups. Keep the table,
+selection and values fixed. For an alternative calculation only, take
+the principal block from $V_{q(i),q(j)}$. Verify the mapping from the
+metadata before reading the block. The [alternative lock](alternative.lock)
+and [assumption](alternative.plumb.in) keep this experiment separate.
+It makes no change to the primary study.
+
+The earlier [R22 analysis](../stellar_environment/README.md) changes
+which **Cepheids** enter the fit and retains every calibrator SN. For
+a closer comparison refit R22 using **all Cepheids** and just the
+seven control light curves in the second fit. The full intercept uses
+all 77 in each calculation. The results below are for the same five
+control hosts. The last column is the total NGC 1365 weight in the
+restricted seven-curve fit.
+
+| Reduction | Full (mag) | Control (mag) | Difference ± SD (mag) | NGC 1365 |
+|---|---:|---:|---:|---:|
+| R22, restrict Cepheids | −19.251807 | −19.314469 | +0.062662 ± 0.059125 | — |
+| R22, restrict SNe | −19.251807 | −19.301394 | +0.049587 ± 0.059355 | 31.62% |
+| Pantheon+, positional | −19.248885 | −19.231450 | −0.017434 ± 0.070364 | 7.15% |
+| Pantheon+, alternative | −19.253667 | −19.294556 | +0.040889 ± 0.060672 | 33.60% |
+
+To check the matched R22 fit by a second route, first remove the SN
+equations and their intercept. Fit all remaining columns and propagate
+the resulting 37-dimensional distance covariance into the SN residuals.
+The released cross block between SN and other equations vanishes.
+The compressed fit agrees with both the full and restricted direct solves.
+For the control, the weights on omitted-host Cepheids sum to zero within
+each omitted host. The sum of their **absolute** values is 0.411185.
+Thus a constant shift per omitted host cancels. A pattern varying from
+star to star can leak into the control.
+
+The R22 FITS matrix lacks per-curve survey identifiers. To bound the
+role of weighting, hold the R22 residuals fixed and assign the positional
+Pantheon+ control weights within each host. Pairing sorted weights with
+residuals in ascending and descending order gives both extremes over
+all possible pairings. The change in the control intercept ranges from
++0.07366 to +0.07447 mag. Changes to values at those weights contribute
+between −0.00452 and −0.00371 mag. The weight change dominates this
+particular comparison. Similarity to R22 gives no independent proof of
+the alternative order.
+
+In the alternative calculation the maximum one-sided upper endpoints
+are 0.140686 mag at 95%, **0.182033 mag at 99%** and 0.197170 mag at
+99.5%. The benchmark sits above both 95% endpoints. The 99% decision
+depends on order. The 32 responding hosts now carry weight 0.87814959.
+The positional primary witness table above cannot be reused as an
+alternative-order audit.
+
+See [all alternative contrasts](alternative.csv) and [the aligned
+selection comparison](reductions.csv). To check them, use the additional
+[SH0ES inputs](../stellar_environment/README.md#numerical-checks-and-replay) in
+`$R22_INPUTS` and run
+
+```sh
+python -B study.py --alternative "$PP_INPUTS" "$PP_INPUTS/alternative"
+python -B study.py --alternative --replay "$PP_INPUTS" "$PP_INPUTS/alternative"
+python -B reduction.py "$PP_INPUTS" "$R22_INPUTS"
+```
+
+The [comparison of R22 operators](reduction.py) is an external numerical
+cross-check. Plumb verifies the 17 intercepts separately for each Pantheon+
+assignment. Neither version supplies a covariance between R22 and Pantheon+.

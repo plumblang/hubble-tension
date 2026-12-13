@@ -28,7 +28,7 @@ def outward(value):
     return result
 
 
-def stage(work: Path, data, estimates):
+def stage(work: Path, data, estimates, alternative=False):
     work.mkdir(parents=True)
     folder = work / "data"
     folder.mkdir()
@@ -36,8 +36,11 @@ def stage(work: Path, data, estimates):
     shutil.copyfile(
         HERE.parent / "stellar_environment/field.plumb.in", work / "field.plumb"
     )
-    for key in ["limits", "models"]:
-        shutil.copyfile(HERE / f"{key}.plumb.in", work / f"{key}.plumb")
+    if alternative:
+        shutil.copyfile(HERE / "alternative.plumb.in", work / "limits.plumb")
+    else:
+        for key in ["limits", "models"]:
+            shutil.copyfile(HERE / f"{key}.plumb.in", work / f"{key}.plumb")
     axis(folder, "proxies", [r[0] for r in rows], "proxy.field", "Dimensionless")
     with (folder / "proxies.csv").open("x", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
@@ -71,4 +74,11 @@ def stage(work: Path, data, estimates):
             fits.writeto(
                 folder / f"{name}_{letter}.fits", np.asarray(values, dtype=">f8")
             )
-        (work / f"{name}.plumb").write_text(template.substitute(mask=name, n=len(keep)))
+        (work / f"{name}.plumb").write_text(
+            template.substitute(
+                mask=name,
+                n=len(keep),
+                module="import limits\n" if alternative else "",
+                premise=", regime.alternative_covariance" if alternative else "",
+            )
+        )

@@ -75,12 +75,31 @@ def tables(root, controls, full):
     return float(mean), float(var), active, d, cov
 
 
-def verify_quantiles(fits):
-    for p, lo, hi, low_limit, high_limit in [
-        ("0.95", "1.644853", "1.644854", "0.098303", "0.098304"),
-        ("0.99", "2.326347", "2.326348", "0.146255", "0.146256"),
-        ("0.995", "2.575829", "2.575830", "0.16381", "0.163811"),
+def verify_quantiles(fits, alternative=False):
+    for p, lo, hi, nominal, reordered in [
+        (
+            "0.95",
+            "1.644853",
+            "1.644854",
+            ("0.098303", "0.098304"),
+            ("0.140685", "0.140686"),
+        ),
+        (
+            "0.99",
+            "2.326347",
+            "2.326348",
+            ("0.146255", "0.146256"),
+            ("0.182033", "0.182034"),
+        ),
+        (
+            "0.995",
+            "2.575829",
+            "2.575830",
+            ("0.16381", "0.163811"),
+            ("0.197169", "0.197170"),
+        ),
     ]:
+        low_limit, high_limit = reordered if alternative else nominal
         if not normal(F(lo))[1] < F(p) < normal(F(hi))[0]:
             raise ValueError("uncertified Gaussian quantile")
         full = fits["full"]
@@ -166,18 +185,18 @@ def verify_audit(item, case, primary, table):
     return actual
 
 
-def run(binary, root, directory, work, replay):
+def run(binary, root, directory, work, replay, alternative=False):
     use_data(root)
-    data = inputs(directory)
+    data = inputs(directory, alternative)
     table = io.StringIO()
-    estimates = summarize(data, table)
-    if table.getvalue() != (HERE / "contrasts.csv").read_text():
+    estimates = summarize(data, table, alternative)
+    expected = HERE / ("alternative.csv" if alternative else "contrasts.csv")
+    if table.getvalue() != expected.read_text():
         raise ValueError("contrasts changed")
-    verify_quantiles(estimates)
-    standard = tables(root, data[4], estimates["full"])
-    reviewed = HERE / "reviewed.lock"
+    verify_quantiles(estimates, alternative)
+    reviewed = HERE / ("alternative.lock" if alternative else "reviewed.lock")
     if not replay:
-        stage(work, data, estimates)
+        stage(work, data, estimates, alternative)
         shutil.copyfile(reviewed, work / "plumb.lock")
     if (work / "plumb.lock").read_bytes() != reviewed.read_bytes():
         raise ValueError("unreviewed workspace")
@@ -199,6 +218,9 @@ def run(binary, root, directory, work, replay):
         f"{count} expectations passed, {len(estimates)} independent intercepts checked",
         flush=True,
     )
+    if alternative:
+        return
+    standard = tables(root, data[4], estimates["full"])
     for case in POINTS:
         for scope in ["primary", "paired"]:
             key = case + "_" + scope
@@ -228,6 +250,11 @@ if __name__ == "__main__":
     p.add_argument("--plumb", default="plumb")
     p.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     p.add_argument("--replay", action="store_true")
+    p.add_argument(
+        "--alternative",
+        action="store_true",
+        help="Reassign both covariance axes for a separate calibrator sensitivity check",
+    )
     p.add_argument("inputs", type=Path)
     p.add_argument("workspace", type=Path)
     args = p.parse_args()
@@ -240,4 +267,5 @@ if __name__ == "__main__":
         args.inputs.resolve(),
         args.workspace.resolve(),
         args.replay,
+        args.alternative,
     )

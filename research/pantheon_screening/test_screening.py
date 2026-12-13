@@ -90,6 +90,26 @@ class CalibratorTest(unittest.TestCase):
             deficit / np.sqrt(float(subset.variance + full.variance)), 2.326347
         )
 
+    def test_covariance_only_sensitivity(self):
+        alt = inputs(self.root, True)
+        for i in [0, 2, 3]:
+            np.testing.assert_array_equal(self.data[i], alt[i])
+        self.assertEqual(self.data[4], alt[4])
+        self.assertFalse(np.array_equal(alt[1], self.data[1]))
+        for key in ("full", EDGE):
+            estimate = fit(alt[0], alt[1], alt[6][key])
+            if key == "full":
+                self.assertAlmostEqual(float(estimate.mean), -19.25366656, places=8)
+                self.assertAlmostEqual(
+                    float(estimate.variance), 0.000885195253648, places=14
+                )
+            else:
+                weights = np.array(estimate.weight, dtype=float)
+                self.assertAlmostEqual(
+                    weights[alt[2] == "N1365"].sum(), 0.33598798, places=8
+                )
+                self.assertAlmostEqual(float(estimate.mean), -19.29455558, places=8)
+
     def test_solver_and_refusals(self):
         y = np.array([1.0, 2.0])
         v = np.array([[4.0, 1.0], [1.0, 2.0]])

@@ -1,0 +1,39 @@
+import field
+
+assumption regime.alternative_covariance: regime
+    "At fixed tabular values and selection, apply the inferred equal-redshift assignment to both axes of STAT+SYS. The upstream row identity is unconfirmed."
+assumption stat.fixed_normal: statistical
+    "Assume Gaussian calibrator contrasts with fixed covariance, fixed selection and a host-constant shift. Quantiles are bounded externally."
+
+role control.mask "Field proxy and radius"
+artifact choices: Axes from "data/limits.json" rows 15
+artifact contrasts: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table labels "id" from "data/limits.csv" axes choices rows 15
+
+def below(d, v, z, limit) =
+    if d < limit then (if z^2 * v < (limit - d)^2 then 1 else 0) else 0
+
+claim upper_95:
+    sum(r in contrasts, below(r["d_hi"], r["v_hi"], 1.644854, 0.140686)) == 15
+  assuming ontology.threshold, regime.field_box, regime.fixed_response,
+      regime.alternative_covariance, stat.fixed_normal
+  expect conditional_result
+  by exact_rational
+claim lower_99:
+    sum(r in contrasts, below(r["d_lo"], r["v_lo"], 2.326347, 0.182033)) < 15
+  assuming ontology.threshold, regime.field_box, regime.fixed_response,
+      regime.alternative_covariance, stat.fixed_normal
+  expect conditional_result
+  by exact_rational
+claim upper_99:
+    sum(r in contrasts, below(r["d_hi"], r["v_hi"], 2.326348, 0.182034)) == 15
+  assuming ontology.threshold, regime.field_box, regime.fixed_response,
+      regime.alternative_covariance, stat.fixed_normal
+  expect conditional_result
+  by exact_rational
+claim excludes_benchmark_99:
+    sum(r in contrasts, below(r["d_lo"], r["v_lo"], 2.326347, 0.1538965946)) == 15
+  assuming ontology.threshold, regime.field_box, regime.fixed_response,
+      regime.alternative_covariance, stat.fixed_normal
+  expect conflict exact_witness
+  by exact_rational

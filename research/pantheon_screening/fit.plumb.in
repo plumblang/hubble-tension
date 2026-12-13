@@ -1,4 +1,4 @@
-import field
+${module}import field
 import std.cosmology.flrw (stat.gaussian_compressed)
 import std.astronomy.supernovae.pantheon_plus (pantheon_calibrators_77, calibration.pantheon_cepheid_distances)
 import std.astronomy.supernovae.shoes_2022 (calibration.sn_standardization, r22_anand_common_events)
@@ -22,12 +22,12 @@ inference selected_rows: Vector[curves, mag] {
   derived from pantheon_calibrators_77, ngc4258_maser, lmc_deb, riess21_mw_inputs,
       r22_anand_common_events, benchmark.pantheon_plus_magnitude_covariance
   conditioned on fixed_mask requires calibration.pantheon_cepheid_distances,
-      calibration.sn_standardization, ontology.threshold, regime.field_box, regime.fixed_response
+      calibration.sn_standardization, ontology.threshold, regime.field_box, regime.fixed_response${premise}
 }
 
 fit intercept: selected_rows ~ linear(design) as q
   assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization,
-      ontology.threshold, regime.field_box, regime.fixed_response
+      ontology.threshold, regime.field_box, regime.fixed_response${premise}
   emit (host_intercept: control.intercept = q["host_intercept"] - 19 mag)
   expect compared
   by validated_gls

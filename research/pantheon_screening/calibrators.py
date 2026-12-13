@@ -13,6 +13,8 @@ from scipy.special import ndtri
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(1, str(HERE.parent / "stellar_environment"))
+sys.path.insert(1, str(HERE.parent / "pantheon_axes"))
+import order  # noqa: E402
 from projection import FIELDS, masks, source  # noqa: E402
 
 TABLE = "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8"
@@ -22,6 +24,7 @@ ALIASES = {"2005df_ANU": "2005df", "2008fv_comb": "2008fv"}
 HOSTS = {"N0105": "N105A", "N0976": "N976A"}
 EDGE = "potential_0_4"
 WEIGHT = F("0.9015071551551693")
+ALTERNATIVE_WEIGHT = F("0.8781495861506778")
 
 
 def identify(rows, events):
@@ -45,7 +48,7 @@ def identify(rows, events):
     return np.array(labels)
 
 
-def inputs(directory):
+def inputs(directory, alternative=False):
     lines = source(directory / "Pantheon+SH0ES.dat", TABLE)
     header = lines[0].split()
     if len(set(header)) != len(header):
@@ -71,7 +74,14 @@ def inputs(directory):
     raw = np.fromfile(path, sep=" ")
     if raw.size != 1 + 1701**2 or raw[0] != 1701:
         raise ValueError("unexpected covariance shape")
-    block = raw[1:].reshape(1701, 1701)[np.ix_(indices, indices)]
+    positions = indices
+    if alternative:
+        release = order.load(directory)
+        q, ambiguity = order.recover(release)
+        if ambiguity or q != order.candidate():
+            raise ValueError("unverified covariance hypothesis")
+        positions = np.asarray(q)[indices]
+    block = raw[1:].reshape(1701, 1701)[np.ix_(positions, positions)]
     cov = (block + block.T) / 2
     y = np.array(
         [float(Decimal(r["m_b_corr"]) - Decimal(r["CEPH_DIST"]) + 19) for r in rows]
@@ -154,7 +164,7 @@ def fit(y, cov, indices):
     return Fit(indices, full, mean - 19, var, raw_score - mean**2 / var)
 
 
-def summarize(data, stream):
+def summarize(data, stream, alternative=False):
     y, cov, names, _, controls, _, selected = data
     fits = {key: fit(y, cov, idx) for key, idx in selected.items()}
     full = fits["full"]
@@ -178,7 +188,8 @@ def summarize(data, stream):
         if any(control.weight[j] for j in active) or sum(control.weight) != 1:
             raise ValueError("invalid control")
         weight = sum(full.weight[j] for j in active)
-        if key == EDGE and abs(weight - WEIGHT) >= F("1e-15"):
+        expected = ALTERNATIVE_WEIGHT if alternative else WEIGHT
+        if key == EDGE and abs(weight - expected) >= F("1e-15"):
             raise ValueError("active weight differs from the model")
         d = float(full.mean - control.mean)
         sigma = np.sqrt(float(control.variance - full.variance))
