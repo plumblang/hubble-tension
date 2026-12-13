@@ -68,6 +68,13 @@ class HostCoverage(unittest.TestCase):
         response = (float(q.FLOOR) - self.cap * h) / (u - h)
         self.assertAlmostEqual(response.min(), 0.00327718070329, places=12)
         self.assertGreater(float(q.FLOOR) / u.max(), 0.04736)
+        for correction, threshold in (
+            (q.FLOOR, 0.1600083741196),
+            (q.POSSIBLE, 0.1815773408729),
+        ):
+            self.assertAlmostEqual(
+                10 ** (float(correction) / (11.25 * h.max())) - 1, threshold, places=12
+            )
         self.assertEqual(
             set(np.array(self.names)[low[np.argmax(h[:, 0])]]),
             {"N0691", "N2608", "N3583"},

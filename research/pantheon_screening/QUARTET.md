@@ -98,6 +98,15 @@ positional capacity with the selected four screened.
 
 ## How to lose the prediction
 
+The 15% enhancement cap matters even if the field intervals are fixed.
+At the maximum hidden weight $H=0.05888131\ldots$, solving
+$11.25H\log_{10}(1+x)=C$ formally gives $x=0.16000837\ldots$ for
+the 0.0427 mag floor. Above that value this particular capacity argument
+no longer forces a response. To supply the checked 0.048 mag correction
+with the same three hosts would take $x=0.18157734\ldots$. Both numbers
+extrapolate beyond the assumed stellar domain. They describe the
+sensitivity of the proof and have no status as stellar calculations.
+
 Multiply both printed half-widths about each median by $\lambda$.
 The group remains necessary through $\lambda=59195/57798$. In the
 1.4 Mpc curvature field the lower endpoint of NGC 1015 then equals
