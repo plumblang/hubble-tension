@@ -11,6 +11,7 @@ import numpy as np
 
 import cepheids
 import ladder
+import optical
 import tips
 
 from inputs import (ANCHOR, CANDIDATE, HOSTS, NETWORK, PAIRS, STUDY, check_reference, evidence,
@@ -221,6 +222,8 @@ def main():
         tips.recheck(args.raw, rows, args.out)
         prepare(args.raw, cepheids.SOURCES, args.fetch)
         by_host, order, observed, shared, _ = cepheids.recheck(args.raw, args.out)
+        prepare(args.raw, optical.SOURCES, args.fetch)
+        optical.recheck(args.raw, by_host, args.out)
         prepare(args.raw, ladder.SOURCES, args.fetch)
         ladder.recheck(args.raw, by_host, order, observed, shared, rows, args.out, args.std)
 

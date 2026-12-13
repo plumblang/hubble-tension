@@ -9,10 +9,30 @@ from archive import exposure_time, hst_name, read_pins
 from cepheids import Star, candidates, periodogram
 from inputs import HERE, HOSTS, verify
 from ladder import covariance_modes, gls
+from optical import gradient, pl_fit, radius, z94
 from pixels import aperture_weights, spectrum
 from registration import translate
 from recheck import contrast_covariance, host_rows, scores, screened
 from tips import common_extra_error, null_weights
+
+
+class OpticalTests(unittest.TestCase):
+    def test_distance_and_logarithm(self):
+        self.assertAlmostEqual(radius(15*(12+18/60+57.5/3600), 47+18/60+14.3/3600), 0)
+        self.assertAlmostEqual(z94(1.), 9.265)
+        self.assertAlmostEqual(z94(10.), 8.193)
+        with self.assertRaisesRegex(ValueError, "positive"):
+            z94(0.)
+
+    def test_plr_and_abundance_regression(self):
+        x = np.arange(10.)
+        y = 26-3.1*x
+        a, _, b, _, rms = pl_fit(x, y, np.ones_like(x), None)
+        np.testing.assert_allclose([a, b, rms], [-3.1, 26., 0.], atol=1e-12)
+        b, a, _, s = gradient(x, 8.7-.014*x, np.full_like(x, .05))
+        np.testing.assert_allclose([a, b, s], [-.014, 8.7, 0.], atol=1e-12)
+        with self.assertRaisesRegex(ValueError, "insufficient gradient"):
+            gradient(x, x, np.zeros_like(x))
 
 
 class ArchiveTests(unittest.TestCase):

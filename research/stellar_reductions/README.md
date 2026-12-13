@@ -640,3 +640,99 @@ neighbourhood and similar published periods motivate auditing duplicate
 photometry. They do not prove a duplicate star or identify the pixels
 used in the original reduction. The example aperture correlations cannot
 be assigned to the SH0ES equations. All four equations remain in the fit.
+
+## Optical and chemical calibration of the anchor
+
+The [optical replay](optical.py) works upstream of the NIR fit. [Yuan
+Table 2](https://content.cld.iop.org/journals/0004-637X/940/1/64/revision1/apjac51dbt2_mrt.txt)
+provides the observed periods and corrected magnitudes of 669 accepted
+Cepheids. Set $W_I=I-1.3(V-I)$ and use a diagonal working measurement
+variance $(2.3s_I)^2+(1.3s_V)^2$ for the index. The V,I cross term
+$-2(2.3)(1.3)\operatorname{Cov}(I,V)$ is unavailable. Follow
+[§4.1](https://arxiv.org/pdf/2203.06681v1#page=6) with statistical
+scatter 0.312, 0.202 and 0.085 mag respectively in V, I and the index.
+Fit $m=a\log_{10}(P/{\rm day})+b$ by inverse variance. The label
+5–75 in the paper includes an observed period of 75.499 days.
+
+[The five fits](optical_pl.csv) match the slopes, intercepts and RMS
+scatter in [Table 3](https://arxiv.org/pdf/2203.06681v1#page=8) to
+all three printed decimals. The free W slope is −3.293805 ± 0.041637.
+Rescaling the formal fit covariance by residual χ² per degree of freedom
+reproduces the printed errors except the 6–47 day intercept, whose
+0.0134975 mag lies just below the 0.0135 rounding boundary for 0.014.
+At fixed slope −3.310, the full, R22-matched and remaining samples
+give **26.84160, 26.82302 and 26.89933** mag. The matched 424 rows
+are 0.01858 mag brighter than the full optical sample on this statistic.
+Field coverage, period, dust, background and selection all differ.
+This is no estimate of a change to the NIR anchor calibration.
+
+### From oxygen lines to the metallicity term
+
+[The 52 nebular rows](regions.csv) match the [machine-readable
+table](https://content.cld.iop.org/journals/0004-637X/940/1/64/revision1/apjac51dbt4_mrt.txt)
+and [printed Table 4](https://arxiv.org/pdf/2203.06681v1#page=12).
+[Bresolin 2011, Tables 2 and 3](https://arxiv.org/pdf/1101.0369v1#page=4)
+gives the earlier 36 Gemini regions, all matched by ID and within
+0.021 arcsec. The reddening correction assumes case B Hγ/Hβ of 0.47,
+$T_e=10^4$ K and the Seaton law. On the corrected Hβ = 100 scale,
+sum [O II] 3727 and [O III] 4959, 5007 and divide by 100 for $R_{23}$.
+The log of this sum agrees with the earlier printed log ratios within
+0.00628 dex. Their print intervals overlap for every row allowing half
+a unit on each integer flux. For the 26 B11-only rows, exponentiating
+the printed log gives Yuan's ratio within 0.00764. The ten shared
+regions include weighted new spectroscopy. Another 16 come entirely
+from the new observations. To reconstruct them requires the original
+Keck/LRIS and Lick/Kast line measurements, their reduction and weights.
+
+Using [Kewley & Dopita Eq. 8](https://arxiv.org/pdf/astro-ph/0206495v1#page=20),
+$x=\log_{10}R_{23}$ and $Z=12+\log_{10}({\rm O/H})$,
+$Z_{\rm Z94}=9.265-0.33x-0.202x^2-0.207x^3-0.333x^4$. This gives
+the 52 published values to within 0.00575 dex. For b13 the intervals
+from rounding ratio and abundance to 0.01 narrowly fail to intersect.
+[Teimoorinia et al. 2021, Tables A4–A12](https://arxiv.org/pdf/2102.07058v1#page=13)
+and their [coefficient archive](https://drive.google.com/file/d/1Judh3GW3emjLOE6fk-sqken9yOfacDA7/view)
+linked on [p. 6](https://arxiv.org/pdf/2102.07058v1#page=6) supply
+the conversion to nine more recent scales. The pinned array is inspected
+as literal numeric data, without executing the software or unpickling it.
+The preprint A10 constant for Z94 to D16 reads 3706.8072. The archive
+gives 706.8072, yielding 8.6637 at Z94 = 9. All other coefficients agree.
+
+The last columns show PP04 O3N2 and the average of all nine conversions
+from $Z_{\rm Z94}(R_{23})$ inside their common 8.4–9.3 input range.
+b24 and b36 are outside. The PP04 calculation exceeds the printed
+conversion by 0.0037–0.0156 dex on the other 50. Rounded cubic
+coefficients can matter at $x\simeq9$. Exact transformation code and
+precision are needed before attributing a discrepancy. The nine-scale
+average is motivated by [R22 Appendix C](https://arxiv.org/pdf/2112.04510v3#page=62).
+Yuan's PP04 coordinate is not the R22 design column. Neither a gas
+abundance nor a conversion fitted on global galaxy spectra directly
+measures the elemental composition of a particular star.
+
+[The adopted geometry](https://arxiv.org/pdf/2203.06681v1#page=8)
+uses 7.2 Mpc, inclination 72°, position angle 150° from north towards
+east and centre 12h18m57.5s, +47°18′14.3″. Project east and north
+offsets in radians into kpc, rotate into major and minor components
+and divide the minor component by the cosine of inclination before
+taking the norm. Using the source declination in the east offset
+recovers radii within 0.00587 kpc. Using the central declination gives
+0.03430 kpc maximum error. A consistent distance rescaling multiplies
+radii and divides the fitted gradient, leaving the inferred abundance
+unchanged.
+
+A **conditional** weighted fit using the tabulated radii and an extra
+statistical dispersion estimated by setting reduced χ² to unity gives
+
+| Abundance | Intercept (dex) | Slope (dex/kpc) | Dispersion (dex) |
+|---|---:|---:|---:|
+| Z94 | 9.004849 | −0.014916 ± 0.003437 | 0.135332 |
+| PP04 | 8.771366 | −0.013919 ± 0.003115 | 0.120414 |
+
+This reproduces both printed gradients and the [Fig. 8](https://arxiv.org/pdf/2203.06681v1#page=13)
+Z94 slope and error. The weighting prescription is inferred. Ordinary
+least squares gives Z94 slope −0.014424 and using only quoted measurement
+errors gives −0.018240. Applying the published $8.771-0.014r$ to the
+669 Cepheids yields mean 8.634827 and a regression of $W_I+3.31\log_{10}P$
+on that coordinate gives −0.07269 mag/dex with fixed-weight standard
+error 0.18595. [Yuan §4.2](https://arxiv.org/pdf/2203.06681v1#page=8)
+gives −0.07 ± 0.18. Neither this conditional regression nor its error
+propagates the abundance gradient fit or a change to the stellar sample.
