@@ -1,0 +1,30 @@
+-- Synthetic transfer unit test on R22 rows 0..3214, dropping the 77
+-- supernova equations and column 42 (M_B). No observed response is fitted.
+roles r22 {
+  equation: mag
+  coefficient: mag
+}
+
+assumption regime.design: regime
+  "Use the published selected rows, fixed nuisance design and fixed calibration covariance. Override the dependent variable with a 1 mag unit shift on the 2,150 supernova-host Cepheids and zero elsewhere."
+assumption stat.projection: statistical
+  "Use the non-supernova principal covariance as a GLS metric. The small residual threshold tests a design identity, with no sampling interpretation."
+
+artifact columns: Axes from "data/columns.json" rows 45
+artifact samples: Axes from "data/samples.json" rows 3138
+artifact design: FITS from "data/design.fits" axes columns, samples
+artifact metric: FITS from "data/metric.fits" axes samples, samples
+artifact synthetic: FITS from "data/synthetic.fits" axes samples
+
+inference shifted: Vector[samples, mag] {
+  value synthetic
+  noise gaussian(cov = metric) assuming stat.projection
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on retained_design requires regime.design
+}
+
+fit projected: shifted ~ linear(design) as q
+  assuming regime.design, stat.projection
+  accept chi2 <= 0.0001
+  expect compared
+  by validated_gls

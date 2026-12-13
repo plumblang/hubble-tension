@@ -9,6 +9,13 @@ floor. It stays positive in this example. This is a synthetic crossing
 assignment in already-used development Cepheids. It supplies no measured
 offset or probability and leaves the eight primary campaign checks unchanged.
 
+A [bound with separate populations](#a-positive-prediction-through-the-signed-fit)
+still predicts a positive mean under explicit assumptions. Allowing
+both mass variation and covariance-row ambiguity leaves just 0.000615 mag
+of guaranteed separation after a 0.003 mag bias allowance on each host.
+At 0.00325 mag an [explicit example](#which-biases-make-an-independent-test-impossible)
+eliminates separation altogether.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
@@ -165,6 +172,218 @@ population-transfer allowance. A calibration artifact following the same
 host pattern remains indistinguishable by this contrast. No geometric
 measurements, held-out observations or new source searches enter this study.
 
+## A positive prediction through the signed fit
+
+The preceding counterexample changes the size of the prediction. Does it
+also remove the sign? Under the following explicit transfer model the sign
+survives. Each bound concerns the **mean before host-specific bias**.
+There are no new geometry observations here.
+
+Let $P$ denote the 37 host rows of the fixed 45-parameter GLS operator,
+and let $g_h$ be the nonnegative amplitude $2.5\log_{10}(1+x_h)$ on host
+$h$. Use **one common nonincreasing function** of any one of the
+15 fields in the [geometric proposal](../pantheon_screening/GEOMETRY.md).
+Keep the three anchors screened and the marginal box no wider than
+$10673/10334$ times the reported half-widths. Set
+$s_i=g_{h(i)}\kappa_i$ on the first 2,150 equations and zero on the
+other equations modulo fitted nuisance shifts that leave the two
+functionals unchanged. Use
+
+$$
+ C=w^\top Ps,\qquad L=c^\top Ps'
+$$
+
+for the calibration correction and geometric contrast. The first
+equation is a substantive transfer assumption. The calibration weights
+come from Pantheon+, the fitted host shifts from the R22 equations.
+A response of selection, errors, or supernova standardization could
+invalidate it. The second equation specifies a second estimator only
+for the first three rows below. The final row replaces that estimator
+by a new sample. The rival permits an arbitrary common offset.
+
+| Slopes and distance estimator | Minimum $L/C$, positional | Minimum $L/C$, any mapped order |
+|---|---:|---:|
+| Same R22 periods, crossing assignment and fit | 0.9570607 | 0.9874910 |
+| Same arbitrary slopes in [4.11, 5.17] and fit | 0.8517025 | 0.8795002 |
+| Independently chosen slopes in that interval, two copies of the fit | 0.8238827 | 0.8501110 |
+| New positive host averages in that interval, independent of calibration slopes | 0.8611634 | 0.8858657 |
+
+Each entry rounds down. An attainable binary step gives a ratio less
+than $10^{-7}$ higher. The [20 enclosures](ratios.csv) give the active
+hosts for each one of the five weight vectors and four models. The
+first three rows are experiments with a fixed design. They carry no
+evidence that a new selection will have the same estimator. The first
+row also treats fitted periods as fixed when evaluating the mass proxy.
+
+For the last row let $T$ be the nine targets and $\bar\kappa_h$ the
+new average slope in each host. Then
+$L=\sum_{h\in T}(t_h/U)\bar\kappa_h g_h$ because both controls
+have zero **direct** response.
+We allow any slopes in the interval for the older and newer populations
+independently. The new estimate must really be a normalized positive
+average within each host after removing the common offset. A shared
+fitted nuisance trend could mix stars across hosts and violate this
+premise.
+
+The older periods alone already permit $L<0.045939$ mag at an imposed
+$C=0.048$ mag. The limiting layer uses the 1.4 Mpc acceleration field
+and nine affected hosts, including NGC 7250. The sign persists even
+after freeing the fitted stellar slopes. The interval [4.11, 5.17]
+comes from the extrema on the two interpolated tracks. It does not
+cover unknown stellar physics outside the stipulated grid.
+
+## Why the enumeration covers every monotone response
+
+1. Write $g_h=\int_0^\infty {\bf 1}\{g_h>u\}\,du$. A positive layer
+   consists of the hosts below a field threshold. Equality at the
+   threshold is screened. For every nonempty layer choose a responding
+   host $j$ with largest lower field endpoint $m=l_j$. Its lower
+   endpoint must be strictly below all three anchor upper endpoints.
+2. Host $j$ and every host with upper endpoint at most $m$ must be on.
+   A different host with $l_h\le m<u_h$ is optional. Every other host
+   is off. Each subset of the optional hosts is possible by placing
+   responders low, all others high and the threshold immediately above
+   $m$. This includes ties. The widest box contains every smaller
+   box. There are 386 choices of field and qualifying $j$, with
+   overlapping coverage allowed.
+3. For a proposed lower ratio $r$, minimize $L-rC$. When the same
+   stellar slopes enter both functionals, the cost of star $i$ per unit
+   amplitude is $[(c-rw)^\top P]_i\kappa_i$. Choose the cheaper endpoint.
+   For separate slopes minimize the two terms independently. With fresh
+   positive host averages, use slope 4.11 on each target and maximize
+   the old calibration response. Sum the signed costs within each host.
+   Include exactly the negative-cost optional hosts.
+4. The minimum $C$ exceeds 0.038 per unit amplitude on every nonempty
+   layer, including the case of no naturally forced responders. A lower
+   bound $L-rC\ge0$ on every layer integrates to the same bound for the
+   full response. Allowing a different adverse endpoint on each layer
+   can only weaken this lower bound. Conversely the upper examples use
+   one level and one fixed choice per star. Their calibration factors
+   exceed 0.5. Scaling to $C=0.048$ needs $g<0.096$, within the adopted
+   enhancement range. No probability is assigned to these assignments.
+
+With separate force laws per host even this sign argument fails. An
+eligible galaxy outside the eleven could carry a positive calibration
+correction with every new target screened.
+
+## Which biases make an independent test impossible?
+
+The [mapped primary calculation](../pantheon_screening/ATTACHMENT.md)
+gives $C>0.01424$ mag in the largest family of allowed row assignments.
+It uses one fixed shape projection, with only the assignment of the
+77 calibration rows allowed to vary within the stated ties. The
+[same positive-average model](layers.plumb.in) now implies
+
+$$
+ \begin{aligned}
+ L_{\rm positional}&>0.0427(0.8611634)>0.03677167\ {\rm mag},\\
+ L_{\rm mapped}&>0.01424(0.8858657)>0.01261472\ {\rm mag}.
+ \end{aligned}
+$$
+
+The latter multiplies two conservative bounds. The worst calibration
+mean and worst response ratio need not have the same assignment.
+The earlier coarse $C>0.01344$ bound could not guarantee a positive
+margin at $B=0.003$ mag. Refining the cosmological exclusion removes
+that particular ambiguity.
+
+Allow a deterministic error of magnitude at most $B$ per host under
+each explanation. The two positive weight sums on opposite sides of the
+contrast are both one, so the two classes can move towards each other
+by $4B$. At $B=0.003$ the guaranteed mapped separation still exceeds
+**0.00061472 mag**.
+
+An explicit example nearly erases even this margin. At the continuous
+assignment minimum the host weights are those of q00. Set all 32 eligible
+hosts in the 0.4 Mpc potential rule to the same force amplitude, including
+all nine targets. Maximize the calibration correction with slope 5.17
+on positive stellar influences and 4.11 on negative ones. The old
+calibration coefficient per unit amplitude lies between 4.61591115 and
+4.61591116. The [common point](../pantheon_screening/ATTACHMENT.md)
+with $C=0.0146$ passes the eight numerical budgets, with the automated
+baseline comparison still unresolved. Set every new slope to 4.11. All
+targets then have the same shift
+
+$$
+ A<0.0146(4.11)/4.61591115 <0.013\ {\rm mag}.
+$$
+
+At $B=0.00325$ mag the two explanations can give **identical means on
+all eleven hosts**. Give the rival the common offset $A/2$. Add $A/4$ to
+the rival on targets and subtract it on controls. Use the opposite
+errors on the force prediction. Even exact photometry cannot distinguish
+these two mean vectors. A field-dependent calibration error unrestricted
+by $B$ can mimic the force more directly.
+
+At $B=0.003$, take a fixed Gaussian design with equal marginal standard
+deviation $\sigma$ for each of the eleven new differences, uniform
+one-sided size at most 0.005 and required worst-case power 90%. The
+[quantile sum](../pantheon_screening/geometric.py) is between 3.85738086
+and 3.85738088. Here are bounds on the tolerable **per-host standard
+deviation in mag** within the largest assignment family.
+
+| Host noise | Sufficient at or below | Impossible at or above |
+|---|---:|---:|
+| Independent | 0.00019950 | 0.00033157 |
+| Arbitrary Gaussian correlation | 0.00007968 | 0.00012960 |
+
+For sufficiency use the fixed contrast. Its standard deviation is
+$\sigma\|c\|_2$ with independence and at most $2\sigma$ otherwise.
+For necessity use the single equal-target example above. Give the two
+hypotheses opposite endpoint biases of magnitude $B$, leaving
+$A-4B$ between their target-minus-control means. With independent
+errors project out the unrestricted common mean. The optimal contrast
+between groups has standard deviation $\sigma\sqrt{1/9+1/2}$.
+For arbitrary correlation, let all targets share one Gaussian error
+and both controls have its negative. Centre the hypotheses so that
+their mean difference lies along this noise direction. The only
+informative contrast then has standard deviation $2\sigma$. For either
+Gaussian pair even the optimal simple-hypothesis test falls short at
+the stated upper limit. The calculation does not establish that the
+required errors or any new observations are available.
+
+## Certification and its limits
+
+[Plumb](projection.plumb.in) checks the real non-supernova design on a
+synthetic one-magnitude shift in all host Cepheids. The fitted host
+coefficients enclose one, all eight other coefficients enclose zero,
+and the scaled covariance has a certified eigenvalue floor $m>10^{-9}$.
+No fitted synthetic coefficient is exported as a physical measurement.
+
+[Python](influence.py) proposes dual weights $z$ and coefficients $h$
+for each of the six functionals $d$. It checks the defects
+$f=d-X^\top z$ and $e=Vz-Xh$ by integer products on the exact FITS
+dyadics and the rational directions. Write $s=X\hat b+r$ for the
+least-squares projection. Then
+
+$$
+ z^\top s-d^\top\hat b=-f^\top\hat b + e^\top V^{-1}r.
+$$
+
+With $D$ the binary diagonal scaling used for the native covariance
+certificate, $\|s\|_{V^{-1}}\le\|Ds\|_2/\sqrt m\le10^8$ for any allowed
+unit layer. The same upper bound holds for the residual and projection
+norms by orthogonality. Since $V_{ii}\le100$, every coordinate of
+$X\hat b$ is bounded by $10^9$. Seven single-parameter rows give this
+bound on seven coefficients. The other 38 have an identity submatrix
+on a chosen host star per galaxy and one M31 star, with row sums on the
+seven known columns at most four in absolute value. Thus
+$\|\hat b\|_\infty\le5\times10^9$. The checked error bound
+$5\times10^9\|f\|_1+10^8\|De\|_2/\sqrt m$ is below $10^{-12}$.
+The scale check rounds subunit diagonal factors up to one.
+
+The [layer calculation](layers.py) brackets the mass proxy by a positive
+logarithm series and a directed 45-term exponential expansion with
+a geometric bound on the remainder. It checks the interpolation cell
+and encloses each slope to $10^{-14}$. Rounding dual weights to a
+$10^{-16}$ grid and checking their absolute sums below three leaves a
+total error below $2\times10^{-12}$ per functional on every layer.
+The [exact rational checks](layers.plumb.in) verify the resulting
+outward margins, attaining examples, and bias and noise arithmetic.
+The release mapping, the exhaustive construction, the Gaussian argument
+and the transfer assumptions require separate review. No future outcome
+enters these checks.
+
 ## Sources and replay
 
 The runner checks SHA-256 for the three images in the pinned
@@ -190,6 +409,20 @@ FITS arrays and both printed tables. Supply the
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-python -B -m unittest -v test_population
+export PLUMB_SOURCE=/path/to/plumb
+export R22_INPUTS PP_INPUTS
+work=$(mktemp -d)
+python -B -m unittest -v test_population test_layers
 python -B population.py "$R22_INPUTS" "$PP_INPUTS"
+python -B layers.py "$R22_INPUTS" "$PP_INPUTS" "$work/study" --source "$PLUMB_SOURCE"
+python -B layers.py "$R22_INPUTS" "$PP_INPUTS" "$work/study" --source "$PLUMB_SOURCE" --replay
 ```
+
+Use the [study compiler](../../README.md) or Plumb 0.4.0 with the
+matching standard library. The source root supplies the pinned data.
+Use `--plumb /path/to/plumb` to choose a binary. Both compilers
+reproduced the same two receipt bodies with 16 expectations. The 15
+tests include independent QR, decimal mass calculations, a signed
+finite search and all 352 possible target subsets. The
+[assignment experiment](../pantheon_screening/ATTACHMENT.md) separately
+verifies the lower calibration limits and the point at 0.0146 mag.

@@ -1,0 +1,107 @@
+-- Rows from signed 45-parameter GLS kernels. Python verifies projection
+-- errors, proxy coverage and the minimizing choices for each ratio.
+role response.margins "Calibration assignment and field threshold families"
+role response.witnesses "Realizing stellar response and host assignment"
+artifact layers: Axes from "data/margins.json" rows 1930
+artifact bounds: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/margins.csv" axes layers rows 1930
+artifact endpoints: Axes from "data/witnesses.json" rows 20
+artifact steps: CSV[Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/witnesses.csv" axes endpoints rows 20
+
+assumption ontology.screening: ontology
+    "Choose one field proxy. A nonnegative common force amplitude decreases weakly with log field. The three anchors are screened. Retain the marginal field box through 10673/10334 times its quoted half widths."
+assumption regime.calibration: regime
+    "Apply one of five fixed Pantheon+ weight vectors to the signed 37 host corrections inferred through the calibrated R22 design. Hold the selected rows, other equations and nuisance response fixed. The same 45-parameter fit applies to the contrast unless explicitly replaced."
+assumption regime.observed: regime
+    "Condition on the R22 host periods and the mass proxy. Use the same assignment of second or third crossing or their mixtures for both functionals."
+assumption regime.grid: regime
+    "Allow arbitrary slopes between 4.11 and 5.17 per host Cepheid. This treats Sakstein's tabulated grid as an envelope. The response per star is its slope times the host force amplitude."
+assumption regime.split: regime
+    "Use separate arbitrary stellar slopes for two copies of the same signed design at fixed force amplitudes."
+assumption regime.positive: regime
+    "Replace the contrast fit by positive normalized host averages on new stars within the same slope envelope. Keep both controls screened. Independent geometry adds at most a common mean offset here."
+assumption regime.point: regime
+    "Use the positional flat background transfer and calibration correction 0.048 mag as an imposed condition."
+assumption regime.full: regime
+    "Impose the necessary positional shift above 0.0427 mag, or above 0.01424 mag across the continuously perturbed alternative assignments, using their own refitted shape constraints."
+assumption regime.systematic: regime
+    "A deterministic bound b applies to each of eleven differences under either explanation. A common shift is free. The normalized target and control weights separately sum to one."
+
+assumption stat.host: statistical
+    "At size 0.005 and power 0.90 the sum of quantiles lies between 3.85738086 and 3.85738088. Equal host standard deviations and Gaussian errors. Consider both independent and unrestricted within-vector correlations."
+assumption regime.saturated: regime
+    "At the continuous assignment minimum and the accepted scalar 0.0146 mag, use the 32-host potential layer. Per unit force amplitude its signed q00 calibration transfer exceeds 4.61591115. All nine fresh target slopes are 4.11, with zero control response."
+
+def covers(q,l,c,cut) = if q >= cut and l >= q*c and c > 0 then 1 else 0
+def remaining(s,b) when b >= 0 = s - 4*b
+
+claim positive_calibration: sum(r in bounds, if r["c_min"] > 0.038 then 1 else 0) == 1930
+  assuming ontology.screening, regime.calibration, regime.grid
+  expect conditional_result
+  by exact_rational
+claim period_mixtures: sum(r in bounds, covers(r["period_q"],r["period_l"],r["period_c"],0.9570607)) == 1930
+  assuming ontology.screening, regime.calibration, regime.observed
+  expect conditional_result
+  by exact_rational
+claim common_mixtures: sum(r in bounds, covers(r["common_q"],r["common_l"],r["common_c"],0.8517025)) == 1930
+  assuming ontology.screening, regime.calibration, regime.grid
+  expect conditional_result
+  by exact_rational
+claim separate_mixtures: sum(r in bounds, covers(r["separate_q"],r["separate_l"],r["separate_c"],0.8238827)) == 1930
+  assuming ontology.screening, regime.calibration, regime.grid, regime.split
+  expect conditional_result
+  by exact_rational
+claim fresh_mixtures: sum(r in bounds, covers(r["fresh_q"],r["fresh_l"],r["fresh_c"],0.8611634)) == 1930
+  assuming ontology.screening, regime.calibration, regime.grid, regime.positive
+  expect conditional_result
+  by exact_rational
+claim upper_examples: sum(r in steps, if r["c_lo"] > 0.5 and r["l_hi"] < r["q_hi"]*r["c_lo"] then 1 else 0) == 20
+  assuming ontology.screening, regime.calibration, regime.grid
+  expect conditional_result
+  by exact_rational
+claim fixed_floor_fails: 0.048*0.9570608 >= 0.04736512
+  assuming ontology.screening, regime.calibration, regime.observed, regime.point
+  expect conflict exact_witness
+  by exact_rational
+claim fresh_positional: 0.0427*0.8611634 > 0.03677
+  assuming ontology.screening, regime.calibration, regime.grid, regime.positive, regime.full
+  expect conditional_result
+  by exact_rational
+claim fresh_unidentified: sum(r in bounds, if r["alternative"] == 1 and r["fresh_q"] >= 0.8858657 then 1 else 0) == 1544 and
+    0.01424*0.8858657 > 0.01261472
+  assuming ontology.screening, regime.calibration, regime.grid, regime.positive, regime.full
+  expect conditional_result
+  by exact_rational
+
+def floor_fresh = 0.01424*0.8858657
+def example_hi = 0.0146*4.11/4.61591115
+def t = [32316272144,135520801690,32316272144,150116153513,84119965070,189317843895,72931313260,102434266722,102434266722]
+def norm_sq = dot(t,t)/dot(t,[1,1,1,1,1,1,1,1,1])^2 + 1/2
+
+claim positive_margin: remaining(floor_fresh,0.003) > 0.00061472
+  assuming ontology.screening, regime.calibration, regime.grid, regime.positive, regime.full, regime.systematic
+  expect conditional_result
+  by exact_rational
+claim sufficient_noises: remaining(floor_fresh,0.003)^2 > (3.85738088*0.00019950)^2*norm_sq and
+    remaining(floor_fresh,0.003) > 2*3.85738088*0.00007968
+  assuming ontology.screening, regime.calibration, regime.grid, regime.positive, regime.full, regime.systematic, stat.host
+  expect conditional_result
+  by exact_rational
+claim single_example_ceilings: remaining(example_hi,0.003)^2 < (3.85738086*0.00033157)^2*(11/18) and
+    remaining(example_hi,0.003) < 2*3.85738086*0.00012960
+  assuming ontology.screening, regime.calibration, regime.grid, regime.positive, regime.saturated, regime.systematic, stat.host
+  expect conditional_result
+  by exact_rational
+claim bias_can_hide_every_target: remaining(example_hi,0.00325) > 0
+  assuming ontology.screening, regime.calibration, regime.grid, regime.positive, regime.saturated, regime.systematic
+  expect conflict exact_witness
+  by exact_rational
+-- The earlier, coarser cosmological bound could not guarantee separation.
+claim coarse_bound_insufficient: remaining(0.01344*0.8858657,0.003) > 0
+  assuming regime.systematic
+  expect conflict exact_witness
+  by exact_rational
+claim invalid_bound: remaining(floor_fresh,-0.003) > 0
+  expect blocked domain_violation
+  by exact_rational

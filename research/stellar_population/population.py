@@ -44,6 +44,8 @@ T = (
 )
 U = T.sum()
 WIDTH = D(10673) / D(10334)
+SECOND = (421, 452, 445, 434, 418, 400, 381, 367, 358)
+THIRD = (367, 361, 379, 358, 346, 348, 358, 392, 395)
 R22_HASH = {
     "ally_shoes_ceph_topantheonwt6.0_112221.fits": "10bb034ca3fff53f6625c9fe47ebd054b37ef45d1140af1c766831cfa6871433",
     "alll_shoes_ceph_topantheonwt6.0_112221.fits": "9a2ce872dd20ed4fdf5005ce62a805d3eefbbb0b20b0c614013e7c0094009db8",
@@ -97,12 +99,8 @@ def population(r22):
         assert upper[i] >= float(printed) - tolerance
     mass = 10 ** (0.7705 + 0.2754 * p)
     grid = np.arange(5, 14)
-    second = np.interp(
-        mass, grid, [4.21, 4.52, 4.45, 4.34, 4.18, 4.00, 3.81, 3.67, 3.58]
-    )
-    third = np.interp(
-        mass, grid, [3.67, 3.61, 3.79, 3.58, 3.46, 3.48, 3.58, 3.92, 3.95]
-    )
+    second = np.interp(mass, grid, np.array(SECOND) / 100)
+    third = np.interp(mass, grid, np.array(THIRD) / 100)
     assert 5 <= mass.min() and mass.max() <= 13
     return names, mass, 0.65 + second, 0.65 + third
 
@@ -125,7 +123,7 @@ def positional(pp):
     indices = np.array([i for i, row in enumerate(data) if row["IS_CALIBRATOR"] == "1"])
     assert len(data) == 1701 and len(indices) == 77
     mapping = {}
-    for event in csv.DictReader((SCREEN / "hosts.csv").open()):
+    for event in csv.DictReader((SCREEN / "hosts.csv").read_text().splitlines()):
         name = {"N0105": "N105A", "N0976": "N976A"}.get(event["host"], event["host"])
         mapping[event["event"]] = (name, D(event["mu_no_sn"]))
     assert len(mapping) == 42
