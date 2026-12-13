@@ -74,7 +74,9 @@ star, exposure or calibration needs the same identifier across products.
    or the common latent variables and estimator responses needed to
    compute them. Keep deterministic approximation errors separate.
    [Propagation through a fixed alternative](#propagating-the-shared-sh0es-equations)
-   shows that even the signs of individual cross terms can change.
+   gives three positive host cross terms when the external maser is
+   held fixed. Both [shared-maser controls](#sharing-the-maser-with-the-external-distances)
+   give ten negative terms.
 4. **Physical discrimination.** Specify the force profile and predicted
    responses of the observed populations, bands and anchors before
    testing an environmental or indicator difference. Apply the same
@@ -2221,19 +2223,63 @@ host. Use $K_C$ from the N4258-only, no-SN relative Cepheid fit.
 The R22 part of the linearized paired estimator is then
 
 $$
-Z=K_C-R_{:,\rm hosts}\operatorname{diag}(\epsilon_{\rm hosts})U .
+Z_{\rm partial}=K_C-R_{:,\rm hosts}\operatorname{diag}(\epsilon_{\rm hosts})U .
 $$
 
-[The propagation table](shared_calibration.csv) reports the response
-to a unit shift in the Cepheid W observations of **all 37 SN hosts**,
-the square roots of the diagonal of $ZVZ^T$, and the signed covariance
-$ZVk^T$ with each R22 $M_B$ estimator k. At fixed membership the
-common shift changes every U output by exactly one. Including the
-plotted colour fit changes the paired mean's covariance with the
-calibrator-only $M_B$ from −0.00027638 to −0.00007458 mag². The
-individual cross terms for N3972, N4639 and N7250 even change sign.
-This calculation holds the I-band, F115W and explicit external maser
-inputs fixed. It includes the maser row *inside* the R22 equations.
-It is a partial response of a specified alternative. It supplies
-neither the paired-data covariance nor a joint score with the primary
-Pantheon+ calibration.
+For each operator $Z$, [the propagation table](shared_calibration.csv)
+reports the response to a unit shift in the Cepheid W observations of
+**all 37 SN hosts**, the square roots of the diagonal of $ZVZ^T$, the
+signed covariance $ZVk^T$ with each R22 $M_B$ estimator $k$, and the
+response to the maser equation. At fixed membership the common W shift
+changes every U output by exactly one. The `plotted` and `archive` rows
+hold the I-band, F115W and explicit external maser inputs fixed. They
+include the maser row *inside* the R22 equations. Under this partial
+propagation the cross terms for N3972, N4639 and N7250 become positive.
+
+### Sharing the maser with the external distances
+
+The same geometric reference can enter the slope even though it cancels
+directly in the relative distances. Use the single R22 N4258 constraint
+$g$ (zero-based row 3213, $s_g=0.032391$ mag). Give each of the three
+external anchor moduli a unit response to a one-mag change in that
+equation. Give the six F814W moduli either zero (`_anchor`) or unit
+(`_anchor_814`) response, denoted by $\lambda$. The latter tests common
+geometry as described in the [journal Table 6 note](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=20).
+These controls share a shift in mag and use the FITS variance once.
+They do not add another 0.032 mag error for the external distances.
+
+Writing $R=(R_H,R_A)$ in host and anchor columns and restricting
+$\epsilon$ to the ten hosts, the change to the operator is
+
+$$
+Z_\lambda=Z_{\rm partial}-
+\left[R_A{\bf1}+\lambda R_H({\bf1}-\epsilon)\right] e_g^T .
+$$
+
+Here $e_g$ selects just the existing maser equation. The $U$ rows
+retain their own fitted geometry response. A common shift of *every*
+external modulus would cancel since $R{\bf1}=0$. The R22 distances
+use several anchors, so their response to N4258 alone differs from one.
+The 37-host W response is unchanged in both controls.
+
+| Operator | Paired mean response to g | R22 contribution to SD (mag) | Cross with calibrator $M_B$ (mag²) | Cross with full $M_B$ (mag²) |
+|---|---:|---:|---:|---:|
+| Direct relative Cepheids | 0 | 0.031310 | −0.00027638 | −0.00027468 |
+| Plotted, partial | −0.080978 | 0.025656 | −0.00007458 | −0.00007568 |
+| Plotted, $\lambda=0$ | +0.692712 | 0.033982 | −0.00023659 | −0.00023772 |
+| Plotted, $\lambda=1$ | +0.331614 | 0.027689 | −0.00016098 | −0.00016209 |
+| Archive, partial | −0.089463 | 0.025431 | −0.00004591 | −0.00004741 |
+| Archive, $\lambda=0$ | +0.727930 | 0.034558 | −0.00021707 | −0.00021860 |
+| Archive, $\lambda=1$ | +0.366344 | 0.027913 | −0.00014136 | −0.00014287 |
+
+**The three sign changes disappear in both controls.** Row $g$ has
+zero covariance with every other FITS row. Changing its coefficient
+by $\Delta Z_{ig}$ therefore changes the cross term by exactly
+$\Delta Z_{ig} V_{gg} k_g$. Every coefficient increases, and
+$k_g=-0.199577268$ for the calibrator fit. For example, N3972 with
+plotted groups goes from +0.00004077 mag² to −0.00031244 or
+−0.00014601 mag². All ten terms are negative with both $M_B$ estimators.
+These results concern fixed alternatives to the unavailable R22a and
+R24 operators. They omit other external, photometric and selection
+covariances and supply no joint score with the primary Pantheon+
+calibration.

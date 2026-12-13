@@ -11,7 +11,7 @@ from calibration_figures import anchored_residual, line_stats, markers
 from calibration_points import compare_external, linear, match
 from colour_fit import difference, posterior, sep_distance
 from inputs import HERE, HOSTS
-from ladder import gls, without_rows
+from ladder import calibration_paths, gls, without_rows
 from tips import FIELDS
 
 
@@ -127,6 +127,48 @@ class ColourFit(unittest.TestCase):
             without_rows(x, v, op, cols, [blocks[0], blocks[1], blocks[0]])
         with self.assertRaisesRegex(ValueError, "loses identification"):
             without_rows(x, v, op, cols[:1], [idx[self.q]])
+
+    def test_external_maser_enters_once_even_when_the_cepheids_already_use_it(self):
+        rng = np.random.default_rng(42)
+        rel, leave = rng.normal(size=(2, 5, 9))
+        rel[:, 2] = 0.
+        r = rng.normal(size=(5, 8))
+        r -= r.mean(1, keepdims=True)
+        eps = np.array([.5, 1., .2, .7, 1.])
+        paths = calibration_paths(rel, leave, {"fit": (r, eps)}, 2)
+        for name, anchor, i_band in (("fit", 0, 0), ("fit_anchor", 1, 0), ("fit_anchor_814", 1, 1)):
+            # Route one impulse per R22 input through all eight external distances.
+            for impulse in np.eye(9):
+                mu = eps*(leave@impulse)+(1-eps)*i_band*impulse[2]
+                expected = rel@impulse-r@np.r_[mu, np.full(3, anchor*impulse[2])]
+                np.testing.assert_allclose(paths[name]@impulse, expected, rtol=0, atol=1.e-12)
+        leave[:, 2] = 1.
+        common = calibration_paths(rel, leave, {"fit": (r, eps)}, 2)
+        np.testing.assert_allclose(common["fit_anchor_814"][:, 2], 0., atol=1.e-12, rtol=0)
+        with self.assertRaisesRegex(ValueError, "operator axes"):
+            calibration_paths(rel, leave, {"fit": (r, eps)}, 9)
+        with self.assertRaisesRegex(ValueError, "weights"):
+            calibration_paths(rel, leave, {"fit": (r, eps*2)}, 2)
+
+    def test_signed_changes_come_from_the_single_geometry_row(self):
+        with (HERE/"shared_calibration.csv").open() as f:
+            rows = {(r["path"], r["host"]): r for r in csv.DictReader(f)}
+        for group in ("plotted", "archive"):
+            flipped = {h for h in HOSTS if float(rows[group, h]["cross_cal"]) > 0}
+            self.assertEqual(flipped, {"N3972", "N4639", "N7250"})
+            for h in (*HOSTS, "paired_mean"):
+                partial = rows[group, h]
+                g = float(partial["by_maser"])
+                for suffix in ("_anchor", "_anchor_814"):
+                    linked = rows[group+suffix, h]
+                    g1 = float(linked["by_maser"])
+                    self.assertEqual(partial["by_37_hosts"], linked["by_37_hosts"])
+                    self.assertLess(float(linked["cross_cal"]), 0.)
+                    self.assertLess(float(linked["cross_full"]), 0.)
+                    self.assertAlmostEqual(float(linked["cross_cal"])-float(partial["cross_cal"]),
+                                           (g1-g)*.032391**2*(-.199577268), places=10)
+                    self.assertAlmostEqual(float(linked["s_R22"])**2-float(partial["s_R22"])**2,
+                                           (g1*g1-g*g)*.032391**2, places=9)
 
     def test_graphical_join_needs_a_bijection(self):
         np.testing.assert_array_equal(match(np.array([1., 2.]), np.array([2.01, 1.]), .02), [1, 0])

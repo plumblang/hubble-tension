@@ -173,7 +173,7 @@ def fit_results(k, y, sigma, use, filt, d, w, eps, shift, label):
                                           slope_response=1-r[i]@eps))
         row["response"] = (row["plus"]-row["minus"])/.002
         comparisons.append(row)
-    return first, rows, comparisons, hosts, r[:, :n]*eps[:n]
+    return first, rows, comparisons, hosts, (r, eps[:n])
 
 
 def recheck(raw, fields, pairs, shift, out):

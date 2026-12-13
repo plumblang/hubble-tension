@@ -14,6 +14,7 @@ MEDIA = "https://media.githubusercontent.com/media/" + RELEASE + "SH0ES_Data/"
 PANTHEON = "https://raw.githubusercontent.com/" + RELEASE + "Pantheon+_Data/4_DISTANCES_AND_COVAR/"
 Y, L, C = [f"all{ch}_shoes_ceph_topantheonwt6.0_112221.fits" for ch in "ylc"]
 DATA, COV = "Pantheon+SH0ES.dat", "Pantheon+SH0ES_STAT+SYS.cov"
+MASER = 3213
 SOURCES = {
     Y: (SHOES + Y, "10bb034ca3fff53f6625c9fe47ebd054b37ef45d1140af1c766831cfa6871433"),
     L: (SHOES + L, "9a2ce872dd20ed4fdf5005ce62a805d3eefbbb0b20b0c614013e7c0094009db8"),
@@ -173,6 +174,24 @@ def without_rows(x, v, k, cols, excluded):
     return np.array(out)
 
 
+def calibration_paths(rel, leave, feedback, maser):
+    """Keep the internal R22 geometry and link outside distances to the same equation."""
+    n, m = rel.shape
+    require(leave.shape == rel.shape and 0 <= maser < m, "R22 operator axes")
+    paths = {"direct": rel}
+    for label, (r, eps) in feedback.items():
+        require(r.shape[0] == n and r.shape[1] > n and eps.shape == (n,)
+                and np.all((0 <= eps) & (eps <= 1)), "external response axes or weights")
+        np.testing.assert_allclose(r.sum(1), 0., rtol=0, atol=1.e-12)
+        hosts, anchors = r[:, :n], r[:, n:]
+        paths[label] = rel-(hosts*eps)@leave
+        for suffix, loading in (("_anchor", 0.), ("_anchor_814", 1.)):
+            linked = paths[label].copy()
+            linked[:, maser] -= anchors.sum(1)+loading*(hosts@(1-eps))
+            paths[label+suffix] = linked
+    return paths
+
+
 def calibration_overlap(y, design, cov, fit, cols, papers, rel, feedback, pairs, out):
     cut = [np.flatnonzero(design[3130:3207, j])+3130 for j in cols]
     operators = {}
@@ -202,7 +221,7 @@ def calibration_overlap(y, design, cov, fit, cols, papers, rel, feedback, pairs,
     common[:3130] = design[:3130, :37].sum(1)
     np.testing.assert_allclose(leave@common, 1., rtol=0, atol=1.e-10)
     records = []
-    paths = {"direct": rel, **{name: rel-g@leave for name, g in feedback.items()}}
+    paths = calibration_paths(rel, leave, feedback, MASER)
     for tag, op in paths.items():
         op = np.vstack((op, w@op))
         var = op@cov
@@ -212,7 +231,10 @@ def calibration_overlap(y, design, cov, fit, cols, papers, rel, feedback, pairs,
         response = op@common
         for i, h in enumerate((*HOSTS, "paired_mean")):
             records.append(dict(path=tag, host=h, by_37_hosts=f"{response[i]:.8f}", s_R22=f"{spread[i]:.9f}",
-                                cross_cal=f"{cal[i]:.11f}", cross_full=f"{full[i]:.11f}"))
+                                cross_cal=f"{cal[i]:.11f}", cross_full=f"{full[i]:.11f}",
+                                by_maser=f"{op[i, MASER]:z.8f}"))
+        print(f"{tag}: mean maser loading {op[-1, MASER]:z.8f}, cross cal {cal[-1]:.11f} mag², "
+              f"positive hosts {sum(cal[:-1] > 0)}")
     evidence("shared_calibration.csv", records, out)
 
 
@@ -254,7 +276,10 @@ def shoes(raw, by_host, order, observed, shared, pairs, out, feedback):
         lc[i, [s.index for s in by_host[h]]] = 1.
     np.testing.assert_allclose(rel @ lc.T, np.c_[np.eye(len(HOSTS)), -np.ones(len(HOSTS))],
                                atol=1e-11, rtol=0)
-    np.testing.assert_allclose(rel[:, 3213], 0, atol=1e-11, rtol=0)
+    require(y[MASER] == 0 and design[MASER, 37] == 1 and np.count_nonzero(design[MASER]) == 1
+            and cov[MASER, MASER] > 0 and np.count_nonzero(cov[MASER]) == 1, "N4258 geometry equation")
+    np.testing.assert_allclose(rel[:, MASER], 0, atol=1e-11, rtol=0)
+    np.testing.assert_allclose(km[42, MASER], -km[42]@lc[-1], atol=1e-11, rtol=0)
     papers, _ = r22_table6(raw)
     details = []
     for i, (h, target) in enumerate(zip(HOSTS, pairs, strict=True)):
