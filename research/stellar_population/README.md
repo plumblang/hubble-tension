@@ -121,6 +121,12 @@ recovers the R22 uncertainties to their printed precision. The actual
 Pantheon+ distances are 0.60–1.21 millimagnitudes lower. Rounding and a
 single offset cannot fully account for these differences.
 
+[Eleven Plumb audits of this example and its rivals](central/README.md)
+clear the empirical limits. Three submitted theories exceed the study
+price limit. The fully specified stellar and matched calibration curves
+differ by only 0.088 standard deviations under the working paired
+covariance.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with

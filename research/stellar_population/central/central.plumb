@@ -1,0 +1,117 @@
+import std.cosmology.expansion
+import std.cosmology.same_host
+import law
+
+theory stellar extends flat_lcdm_background {
+  assume ontology.cand.central_screen, ontology.cand.common_stellar_state,
+         regime.cand.fixed_periods, regime.cand.second_crossing,
+         regime.cand.fixed_projection, regime.cand.projection_transfer,
+         regime.cand.tip_transfer, regime.cand.achromatic_tip
+  override predict sn.m_b_pantheon_plus = M_B + coefficient*gain(enhancement)
+    assuming calibration.pantheon_cepheid_distances,
+      calibration.shoes_2022_baseline, calibration.sn_standardization
+  predict local_ladder.ceph_minus_trgb(h) = on(h)*tip(enhancement)-relative(h)*gain(enhancement)
+    assuming calibration.n4258_only, regime.paired_stellar_reduction
+}
+
+theory patterned extends flat_lcdm_background {
+  assume calibration.cand.same_pattern, regime.cand.fixed_projection,
+         regime.cand.projection_transfer
+  override predict sn.m_b_pantheon_plus = M_B + coefficient*gain(enhancement)
+    assuming calibration.pantheon_cepheid_distances,
+      calibration.shoes_2022_baseline, calibration.sn_standardization
+  predict local_ladder.ceph_minus_trgb(h) = -relative(h)*gain(enhancement)
+    assuming calibration.n4258_only, regime.paired_stellar_reduction
+}
+
+theory uniform extends flat_lcdm_background {
+  assume calibration.cand.uniform
+  override predict sn.m_b_pantheon_plus = M_B + 0.048 mag
+    assuming calibration.pantheon_cepheid_distances,
+      calibration.shoes_2022_baseline, calibration.sn_standardization
+  predict local_ladder.ceph_minus_trgb(h) = -0.048 mag
+    assuming calibration.n4258_only, regime.paired_stellar_reduction
+}
+
+theory swapped extends flat_lcdm_background {
+  assume regime.cand.scalar_swap, ontology.cand.central_screen,
+         ontology.cand.common_stellar_state, regime.cand.fixed_periods,
+         regime.cand.second_crossing, regime.cand.fixed_projection
+  override predict sn.m_b_pantheon_plus = M_B + joint_response*gain(enhancement)
+    assuming calibration.pantheon_cepheid_distances,
+      calibration.shoes_2022_baseline, calibration.sn_standardization
+}
+
+theory step_gravity extends flat_lcdm_background {
+  assume ontology.cand.central_screen, regime.cand.fixed_step,
+         regime.cand.representative, ontology.cand.common_stellar_state,
+         regime.cand.tip_transfer, regime.cand.achromatic_tip
+  override predict sn.m_b_pantheon_plus = M_B + weight*common
+    assuming calibration.pantheon_cepheid_distances,
+      calibration.shoes_2022_baseline, calibration.sn_standardization
+  predict local_ladder.ceph_minus_trgb(h) = on(h)*(tip(step_x)-common)
+    assuming calibration.n4258_only, regime.paired_stellar_reduction
+}
+
+theory step_calibration extends flat_lcdm_background {
+  assume regime.cand.fixed_step, calibration.cand.field_step
+  override predict sn.m_b_pantheon_plus = M_B + weight*step_offset
+    assuming calibration.pantheon_cepheid_distances,
+      calibration.shoes_2022_baseline, calibration.sn_standardization
+  predict local_ladder.ceph_minus_trgb(h) = -on(h)*step_offset
+    assuming calibration.n4258_only, regime.paired_stellar_reduction
+}
+
+audit step_gravity_primary: step_gravity against std.cosmology.expansion {
+  fix little_h = 0.690259611819
+  fix b = 0.022566180909
+  fix bc = 0.138646568147
+  fix M_B = -19.3843203 mag
+  fix delay = 0.25 Gyr
+}
+
+audit step_calibration_primary: step_calibration against std.cosmology.expansion {
+  fix little_h = 0.690259611819
+  fix b = 0.022566180909
+  fix bc = 0.138646568147
+  fix M_B = -19.3843203 mag
+  fix delay = 0.25 Gyr
+}
+
+audit stellar_primary: stellar against std.cosmology.expansion {
+  fix little_h = 0.690259611819
+  fix b = 0.022566180909
+  fix bc = 0.138646568147
+  fix M_B = -19.3843203 mag
+  fix delay = 0.25 Gyr
+}
+
+audit patterned_primary: patterned against std.cosmology.expansion {
+  fix little_h = 0.690259611819
+  fix b = 0.022566180909
+  fix bc = 0.138646568147
+  fix M_B = -19.3843203 mag
+  fix delay = 0.25 Gyr
+}
+
+audit uniform_primary: uniform against std.cosmology.expansion {
+  fix little_h = 0.690259611819
+  fix b = 0.022566180909
+  fix bc = 0.138646568147
+  fix M_B = -19.3843203 mag
+  fix delay = 0.25 Gyr
+}
+
+audit swapped_primary: swapped against std.cosmology.expansion {
+  fix little_h = 0.690259611819
+  fix b = 0.022566180909
+  fix bc = 0.138646568147
+  fix M_B = -19.3843203 mag
+  fix delay = 0.25 Gyr
+}
+
+audit stellar_paired: stellar against std.cosmology.same_host
+audit patterned_paired: patterned against std.cosmology.same_host
+audit uniform_paired: uniform against std.cosmology.same_host
+audit step_gravity_paired: step_gravity against std.cosmology.same_host
+audit step_calibration_paired: step_calibration against std.cosmology.same_host

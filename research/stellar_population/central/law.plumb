@@ -1,0 +1,56 @@
+-- Field order and stellar samples are fixed in the two R22 projections.
+assumption ontology.cand.central_screen: ontology
+  "Use the central 0.4 Mpc log-potential and a strict step below -8.31085 dex. One strength in responding hosts. MW, LMC, NGC 4258 and M31 screened."
+assumption regime.cand.fixed_periods: regime
+  "Keep the reported periods and evaluate the mass proxy 10^(0.7705+0.2754 log10(P/10 d)) at those periods under the force change."
+assumption regime.cand.second_crossing: regime
+  "Assign every active Cepheid the second crossing. Linearly interpolate the published coefficients in mass between five and thirteen solar masses."
+assumption ontology.cand.common_stellar_state: ontology
+  "At fixed central field the affected Cepheids and red-giant tips all share their host's screening state and force enhancement."
+assumption regime.cand.projection_transfer: regime
+  "Transfer the two R22 sensitivities unchanged to the later Pantheon+ calibrator distances and R24 NGC 4258 relative distances."
+assumption regime.cand.achromatic_tip: regime
+  "Treat the normalized bolometric fit between sampled tracks as the same magnitude response in both near-infrared bands."
+
+assumption regime.cand.fixed_projection: regime
+  "Apply the second-crossing Cepheid track at released periods. Use the fixed 3138-equation R22 response for Pantheon+ calibrator shifts and the 3135-equation NGC 4258 relative response for the paired sample. Keep membership, covariance, colours, all SN physics and every other background prediction unchanged."
+assumption regime.cand.tip_transfer: regime
+  "Apply the normalized tip fit to the four responding paired hosts at fixed calibration. No colour refit or selection response."
+assumption calibration.cand.same_pattern: calibration
+  "In ordinary gravity a Cepheid calibration artifact alone gives exactly the same shifts at the same periods. No tip change."
+assumption calibration.cand.uniform: calibration
+  "In ordinary gravity add the same Cepheid offset in all supernova hosts. No change to anchor Cepheids or tips."
+assumption regime.cand.scalar_swap: regime
+  "Sensitivity only. Replace the primary calibration shift by the R22 joint intercept response, holding the Pantheon+ data and covariance fixed."
+
+def responds(t) = if t < -8.31085 then 1 else 0
+def enhancement = 0.012061102659916747
+def gain(x): mag when 0 <= x <= 0.15 = 2.5 mag * log10(1 + x)
+def tip(x): mag when 0 <= x <= 0.15 =
+    2.5 mag * log10((1 - 0.04663 * (1 + x)^8.389) / (1 - 0.04663))
+-- Coefficients per magnitude of gain. responses.plumb checks these against the table.
+def coefficient = 3.687532622916
+def joint_response = 3.485977369018
+def on(h) when 1 <= h and h <= 10 = if h == 3 or h == 5 or h == 9 or h == 10 then 1 else 0
+def relative(h) = if h == 1 then 0.01946197936
+    else if h == 2 then 0.00398828592
+    else if h == 3 then 4.75362247622
+    else if h == 4 then 0.02924760118
+    else if h == 5 then 4.72256100618
+    else if h == 6 then 0.02293888012
+    else if h == 7 then 0.01693118529
+    else if h == 8 then 0.02022704492
+    else if h == 9 then 4.76152525876
+    else if h == 10 then 4.85793220004
+    else 1/0
+
+assumption regime.cand.fixed_step: regime
+  "All responding Cepheids share one true-minus-reported shift and all others have zero shift. Apply it after selection, with fixed colours, weights, covariance, SN luminosities and background."
+assumption calibration.cand.field_step: calibration
+  "Use unchanged gravity. Introduce the same post-selection Cepheid offset in the same 28 hosts, leaving all tips unchanged."
+assumption regime.cand.representative: regime
+  "For this scalar model take kappa = 4.5 in every responding Cepheid, with a matching common enhancement. No individual mass or crossing model."
+def weight = 0.767328374574
+def step_offset = 0.06255470485716 mag
+def step_x = 0.012885649708672
+def common = 4.5*gain(step_x)
