@@ -89,7 +89,7 @@ certify a continuous transfer interval or change a study verdict.
 
 ## Recheck
 
-From the Hubble repository root, use Python 3.11+, NumPy, SciPy, Astropy, curl and Poppler's
+From the Hubble repository root, use Python 3.11+, NumPy, SciPy, Astropy, pypdf, curl and Poppler's
 `pdftotext` and `pdftocairo`. Put the source cache outside the checkout. The first command
 downloads missing files, verifies their SHA-256 digests **before** extraction
 and checks the tracked CSVs. Use `--pairs-only` for the first table alone. Omit `--fetch` for offline replay. To export a
@@ -100,6 +100,7 @@ raw=$(mktemp -d)
 python3 -B research/stellar_reductions/recheck.py "$raw" --fetch
 python3 -B research/stellar_reductions/recheck.py "$raw"
 python3 -B research/stellar_reductions/test_reductions.py
+python3 -B research/stellar_reductions/test_calibration.py
 ```
 
 [Input hashes](inputs.py) identify public source bytes. The local comparison
@@ -228,8 +229,9 @@ with the negative tabulated slope and host-minus-anchor colours do not
 give Table 5. Using Table 4's pair $(M,c)=(-5.208,1.549)$ directly,
 with the sign above, shifts *every* reconstructed distance by −0.023933 mag.
 Eq. 11 gives $0.206(1.549-1.411)=0.0284$ mag, while using the reconstructed
-colour gives 0.0228, close to the printed 0.023. The cause needs the
-unrounded reduction. None of these checks modifies T.
+colour gives 0.0228, close to the printed 0.023. The [Figure 16 colour
+offset](#what-is-plotted-in-figure-16) gives another numerical comparison
+with Table 4. None of these checks modifies T.
 
 [Hoyt §4.2.1](https://arxiv.org/pdf/2503.11769v1#page=16) calibrates the
 slope using SH0ES-22 HST Cepheid distances, CCHP HST I-band tips where
@@ -1948,12 +1950,52 @@ Use the published separate slopes, measured colours and the corresponding
 anchor fields, weighted by the plotted anchor errors. Applying the
 **archive filters** recovers all ten separate distances within 0.00076 mag.
 Applying the **plotted filters** misses N4536 and N4639 by approximately
-−0.026 and +0.025 mag. Thus the grouping used in the published
-separate fits and the grouping used to apply those slopes differ.
-The archive assignments also give the successful homogenized distance
-replay at the top. The underlying row-to-filter join in the calibration
-code is needed to diagnose the cause and confirm how the posterior
-was obtained.
+−0.026 and +0.025 mag. The plotted grouping reproduces the separate
+fit statistics. The archive grouping reproduces the distances. The
+published outputs do not identify the inputs to the sampler or the
+origin of this difference.
+
+### What is plotted in Figure 16?
+
+The [native PDF check](calibration_figures.py) reads the drawing commands
+before page scaling, using pypdf (tested with 7.3.1). The decoded plot
+streams for Figures 8, 9 and 16 match byte for byte between the
+[preprint](https://arxiv.org/pdf/2503.11769v1#page=35) (pp. 16, 17, 35)
+and [journal](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=28)
+(pp. 13, 14, 28). The Figure 8 legend identifies blue circles with F356W,
+open triangles with F444W and filled triangles with the shifted F444W
+colours. Match the unshifted markers to Table 2, then match the ten
+Figure 16 points to the ten hosts **by bar half-width alone** within
+$10^{-7}$ mag. Both joins are one-to-one. The [coordinates](calibration_figures.csv)
+retain extra digits to check the graphics. The plotted values have no
+such observational precision.
+
+Let $y=M_{115}$ and $k$ be the Figure 8 ordinate and unshifted colour.
+Let $q=1$ for the **archive** F444W fields. The Figure 16 abscissa is
+$x=k+0.080q$, including N4536 and excluding N4639 from the shift.
+Reading the magnitude axis with negative values at the top, the line
+through $z_{16}+y$ versus $x$ has slope −0.880000 and intercept
+−3.844657. Weight the three N4258 entries by inverse squared Figure 8
+bar half-widths. The same intercept follows from the anchor alone
+at that slope. Every plotted ordinate satisfies
+
+$$
+z_{16,i}=\overline{y+0.880x}-(y_i+0.880x_i)
+$$
+
+within $10^{-8}$ mag. With $y=m-\mu_{\rm ext}$, this is external
+minus tip distance modulus for that calibration. The vertical label
+reads $\mu_{115}-\mu_{\rm ext,HST}$. Using that sign with the same
+calibration gives a **0.14647 mag RMS** difference from the markers.
+
+The anchor gives $\bar y=-5.208030$ mag. Its weighted colour is
+**1.521743** at the Figure 8 shift of 0.041953 mag and **1.549288**
+at the Figure 16 shift of 0.080 mag. Only the latter rounds to
+[Table 4](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=15)'s
+1.549. This comparison uses the Figure 8 bars throughout. The calculation
+above using rounded Table 2 tip uncertainties gives slightly different
+weights. Agreement with a plotted quantity does not establish how the
+final distances were produced or whether they are independent of HST.
 
 ### Reconstructing the homogenized calibration
 

@@ -1,0 +1,124 @@
+"""Compare the native drawing coordinates in the two pinned Hoyt publications."""
+
+import re
+
+import numpy as np
+
+from calibration_points import SVG_PRECISION, axis, match
+from inputs import HOSTS, evidence, require
+from tips import FIELDS
+
+
+def streams(raw):
+    from pypdf import PdfReader
+
+    pre, journal = (PdfReader(raw/name) for name in ("Hoyt.pdf", "Hoyt-j.pdf"))
+    result = {}
+    for fig, p, a, j, b in ((8, 16, "/Im9", 13, "/I21"), (9, 17, "/Im10", 14, "/I28"),
+                            (16, 35, "/Im18", 28, "/I85")):
+        data = pre.pages[p-1]["/Resources"]["/XObject"][a].get_data()
+        obj = journal.pages[j-1]["/Resources"]["/XObject"][b]
+        for _ in range(4):  # The journal wraps each plot in four single-image forms.
+            obj = obj["/Resources"]["/XObject"]["/Im1"]
+        require(data == obj.get_data(), f"Figure {fig} drawing differs between publications")
+        result[fig] = data.decode("latin1")
+    return result
+
+
+def ticks(stream):
+    segments = re.findall(r"^([.\d]+) ([.\d]+) m\n([.\d]+) ([.\d]+) l\n\nB$", stream, re.M)
+    a, b = np.split(np.array(segments, float), 2, axis=1)
+    major = abs(abs(a-b)-5) < 1.e-6
+    return a[major[:, 1], 0], a[major[:, 0], 1]
+
+
+def markers(stream, index, count):
+    # Within each series the PDF translations accumulate.
+    shifts = re.findall(rf"^1 0 0 1 ([-.\d]+) ([-.\d]+) cm /M{index} Do$", stream, re.M)
+    require(len(shifts) == count, f"unexpected marker count /M{index}")
+    return np.cumsum(np.array(shifts, float), axis=0)
+
+
+def labels(stream):
+    return ["".join(re.findall(r"\((.+?)\) Tj", text)).replace("\\", "")
+            for text in re.findall(r"BT\n(.+?)\nET", stream, re.S)]
+
+
+def figure8(stream, colours):
+    xt, yt = ticks(stream)
+    x = axis(xt, [1.2, 1.3, 1.4, 1.5, 1.6])
+    y = axis(yt, [-4.8, -5., -5.2, -5.4])
+    require(labels(stream)[1:] == ["F115W  F356W", "F115W  F444W (homog.)", "F115W  F444W"]
+            and stream.count("/F3-DejaVuSerif-minus Do") == 3, "Figure 8 filter labels")
+    blue, filled, hollow = (markers(stream, j, n) for j, n in ((2, 8), (3, 5), (4, 5)))
+    bars = re.findall(r"^([.\d]+) ([.\d]+) m\n\1 ([.\d]+) l\n\nS$", stream, re.M)
+    bx, top, bottom = np.array(bars, float).T
+    # Data bars run downwards in PDF coordinates. Frame and legend run upwards.
+    data = top > bottom
+    centres = np.column_stack((bx[data], (top[data]+bottom[data])/2))
+    np.testing.assert_allclose(centres, np.vstack((blue, filled)), atol=1.e-6, rtol=0)
+    np.testing.assert_allclose(filled[:, 1], hollow[:, 1], atol=1.e-8, rtol=0)
+    offset = x[0]*(filled[:, 0]-hollow[:, 0])
+    np.testing.assert_allclose(offset, .041953107, atol=1.e-8, rtol=0)
+    raw = np.vstack((blue, hollow))
+    k, m = np.polyval(x, raw[:, 0]), np.polyval(y, raw[:, 1])
+    s = abs(y[0])*(top[data]-bottom[data])/2
+    order = match(colours, k, .0005)
+    return np.column_stack((k, m, s, np.arange(len(raw)) >= len(blue)))[order], offset
+
+
+def figure16(stream, errors):
+    xt, yt = ticks(stream)
+    x = axis(xt, [1.30, 1.35, 1.40, 1.45, 1.50])
+    y = axis(yt, [.2, .1, 0., -.1, -.2])
+    require(labels(stream) == ["115ext,HST (mag)"] and
+            re.findall(r"DejaVuSerif(?:-Italic)?-(uni03BC|minus)", stream) == ["uni03BC", "minus", "uni03BC"],
+            "Figure 16 ordinate label")
+    top, bottom, point = (markers(stream, j, len(errors)) for j in range(3))
+    np.testing.assert_allclose(top[:, 0], bottom[:, 0], atol=1.e-8, rtol=0)
+    np.testing.assert_allclose((top+bottom)/2, point, atol=1.e-8, rtol=0)
+    half = abs(y[0])*(top[:, 1]-bottom[:, 1])/2
+    # Identify hosts by their bar lengths alone, before comparing either axis.
+    order = match(errors, half, 1.e-7)
+    return np.polyval(x, point[order, 0]), np.polyval(y, point[order, 1]), half[order]
+
+
+def anchored_residual(m, colour, s, n, beta):
+    standardized = m-beta*colour
+    require(0 < n < len(m) and (s[n:] > 0).all(), "missing anchor or uncertainty")
+    intercept = np.average(standardized[n:], weights=s[n:]**-2)
+    return intercept-standardized[:n], intercept
+
+
+def recheck(raw, fields, svg, archive, out):
+    n = len(HOSTS)
+    fig = streams(raw)
+    points, offsets = figure8(fig[8], np.array([float(r["colour"]) for r in fields]))
+    np.testing.assert_allclose(points, svg, atol=SVG_PRECISION, rtol=0)
+    k, m, s, plotted = points.T
+    x, z, half = figure16(fig[16], s[:n])
+    colour = k+.080*archive
+    np.testing.assert_allclose(x, colour[:n], atol=1.e-8, rtol=0)
+    slope, fitted = np.polyfit(x, z+m[:n], 1)
+    predicted, intercept = anchored_residual(m, colour, s, n, -.880)
+    np.testing.assert_allclose([slope, fitted], [-.880, intercept], atol=2.e-8, rtol=0)
+    np.testing.assert_allclose(predicted, z, atol=1.e-8, rtol=0)
+    w = s[n:]**-2
+    nominal = k+offsets.mean()*archive
+    anchor = np.average([m[n:], nominal[n:], colour[n:]], weights=w, axis=1)
+    np.testing.assert_allclose(anchor[[0, 2]], [-5.208, 1.549], atol=.0005, rtol=0)
+    require(abs(anchor[1]-1.549) > .027, "Table 4 colour discrepancy")
+    print(f"Figure 16: slope {slope:.9f}, intercept {intercept:.9f}, "
+          f"max reversed difference {max(abs(z-predicted)):.3g}, "
+          f"label-sign RMS {np.sqrt(np.mean((z+predicted)**2)):.8f}")
+    print(f"NGC 4258 M, colours at offsets {offsets.mean():.8f} and 0.080: {anchor}")
+    rows = []
+    for i, h in enumerate(FIELDS):
+        entry = dict(field=h, LW=fields[i]["LW"], plotted_LW="F444W" if plotted[i] else "F356W",
+                     k8=f"{k[i]:.10f}", M8=f"{m[i]:.10f}", s8=f"{s[i]:.10f}",
+                     x16="", z16="", s16="", external_minus_tip_080="")
+        if i < n:
+            entry.update(x16=f"{x[i]:.10f}", z16=f"{z[i]:.10f}", s16=f"{half[i]:.10f}",
+                         external_minus_tip_080=f"{predicted[i]:.10f}")
+        rows.append(entry)
+    evidence("calibration_figures.csv", rows, out)

@@ -9,6 +9,8 @@ from inputs import HERE, HOSTS, page, require, unique, verify
 from model_figures import page_svg, path
 from tips import FIELDS, table
 
+SVG_PRECISION = .00004
+
 
 def match(positions, targets, maximum):
     d = abs(positions[:, None]-targets)
@@ -101,7 +103,7 @@ def read(raw, fields):
     colours = np.array([float(r["colour"]) for r in fields])
     points, slopes, delta = figure(p, 16, colours)
     check, second, delta_j = figure(j, 13, colours)
-    np.testing.assert_allclose(points, check, atol=.00004, rtol=0)
+    np.testing.assert_allclose(points, check, atol=SVG_PRECISION, rtol=0)
     for result in (slopes, second):
         np.testing.assert_allclose([result["356"], result["444"], result["combined"]],
                                    [float(printed[key][1]) for key in labels], atol=.00015, rtol=0)

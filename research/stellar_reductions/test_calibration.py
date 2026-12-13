@@ -1,14 +1,54 @@
 """Independent checks of the filter assignment, integration and signed response."""
 
+import csv
 import unittest
 
 import numpy as np
 from scipy.integrate import quad
 from scipy.special import ndtr
 
+from calibration_figures import anchored_residual, markers
 from calibration_points import linear, match
 from colour_fit import difference, posterior, sep_distance
+from inputs import HERE, HOSTS
 from ladder import gls, without_rows
+from tips import FIELDS
+
+
+class PublishedFigures(unittest.TestCase):
+    def setUp(self):
+        with (HERE/"calibration_figures.csv").open() as f:
+            self.rows = list(csv.DictReader(f))
+        self.assertEqual(tuple(r["field"] for r in self.rows), FIELDS)
+
+    def test_figure16_from_unshifted_colours_and_bar_lengths(self):
+        n = len(HOSTS)
+        k, m, s = np.array([[r[c] for c in ("k8", "M8", "s8")] for r in self.rows], float).T
+        x, z, half = np.array([[r[c] for c in ("x16", "z16", "s16")] for r in self.rows[:n]], float).T
+        perm = np.arange(n)[::-1]
+        np.testing.assert_array_equal(match(s[:n], half[perm], 1.e-7), perm)
+        archive, plotted = (np.array([r[c] == "F444W" for r in self.rows]) for c in ("LW", "plotted_LW"))
+        self.assertEqual([h for h, changed in zip(FIELDS, archive != plotted, strict=True) if changed],
+                         ["N4536", "N4639"])
+        np.testing.assert_allclose(x-k[:n], .080*archive[:n], atol=1.e-8, rtol=0)
+        self.assertGreater(max(abs(x-k[:n]-.080*plotted[:n])), .079)
+        # Solve the two-variable line independently of the anchor.
+        b, a = np.linalg.lstsq(np.c_[x, np.ones(n)], z+m[:n], rcond=None)[0]
+        self.assertAlmostEqual(b, -.880, places=7)
+        expected, zero = anchored_residual(m, k+.080*archive, s, n, -.880)
+        self.assertAlmostEqual(a, zero, places=7)
+        np.testing.assert_allclose(z, expected, atol=1.e-8, rtol=0)
+        self.assertAlmostEqual(np.sqrt(np.mean((z+expected)**2)), .14647487, places=7)
+        for shift, mean in ((.041953107, 1.521743), (.080, 1.549288)):
+            self.assertAlmostEqual(np.average((k+shift*archive)[n:], weights=s[n:]**-2), mean, places=6)
+
+    def test_missing_marker_or_anchor_is_refused(self):
+        line = "1 0 0 1 11.5 -4 cm /M2 Do\n"
+        np.testing.assert_array_equal(markers(line*2, 2, 2), [[11.5, -4], [23., -8]])
+        with self.assertRaisesRegex(ValueError, "marker count"):
+            markers(line, 2, 2)
+        with self.assertRaisesRegex(ValueError, "anchor"):
+            anchored_residual(np.ones(3), np.ones(3), np.ones(3), 3, -.880)
 
 
 class ColourFit(unittest.TestCase):

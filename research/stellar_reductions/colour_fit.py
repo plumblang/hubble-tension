@@ -6,6 +6,7 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.special import ndtr
 
+import calibration_figures
 from calibration_points import colour_groups, external, identify, linear, read
 from inputs import ARXIV, HOSTS, evidence, page, require
 from ladder import r22_table6
@@ -134,6 +135,7 @@ def recheck(raw, fields, pairs, shift, out):
     require([h for h, changed in zip(FIELDS, fig != filt, strict=True) if changed] == ["N4536", "N4639"],
             "unexpected filter grouping")
     identify(k, y, err, fig)
+    calibration_figures.recheck(raw, fields, points, filt, out)
     m, s = [np.array([float(r[a]) for r in fields]) for a in ("m115", "s_tip")]
     papers, _ = r22_table6(raw)
     _, _, final, merged, _ = read_tables(raw)
