@@ -4,8 +4,8 @@
 The eleven-host difference in [GEOMETRY.md](GEOMETRY.md) has conditional
 mean above 0.04736 mag with the published positional reduction. Repeating
 the calibration and shape checks with the single reconstructed assignment
-gives a lower bound of 0.04648 mag. Keeping all ties compatible with
-continuous extra plotting errors reduces our guarantee to 0.01521 mag.
+gives a lower bound of 0.04738 mag. Keeping all ties compatible with
+continuous extra plotting errors reduces our guarantee to 0.01611 mag.
 An example with all eight numerical limits satisfied gives only 0.01652 mag.
 
 These are simultaneous implications of a specified reduction and model.
@@ -66,14 +66,23 @@ physical attachment, and we have no selection-adjusted likelihood.
 Keep the original flat background and parameter domains from
 [the aggregate experiment](QUARTET.md). For $0.6\le h\le0.8$ and
 $-19.6\le M_B\le-19.1$ mag, the [mapped shape and acoustic tests](attachment_bound.plumb.in)
-exclude $M_B\ge-19.384$ mag. We cover the domain with two closed ranges
-meeting at $h=0.689$. That result applies to all three alternative
+exclude $M_B\ge-19.3848$ mag. Above $-19.3842$ mag we cover the
+domain with two closed ranges meeting at $h=0.689$. In the narrow strip
+from $-19.3848$ to $-19.3842$ we split $h$ at 0.686, 0.689, 0.6901,
+0.6904 and 0.692. The [coverage test](test_attachment.py) checks that
+the eight rectangles leave no gaps. This applies to all three alternative
 calculations since they have identical shape inputs.
+
+We tightened the earlier $-19.384$ limit to test whether the signal
+survives a change in stellar population. Trials to reach $-19.385$ with
+further subdivisions hit the checker's numerical work limit in parts of
+the domain. We use only the completely covered region. The actual
+optimum could be stronger.
 
 If $\widehat M$ is the measured calibrator and $v=0.00088519525365$
 mag², the calibration constraint is
 $(\widehat M-M_B-C)^2\le9v$. Thus
-$C>\widehat M_{\min}+19.384-3\sqrt v$ in mag.
+$C>\widehat M_{\min}+19.3848-3\sqrt v$ in mag.
 The [calibration check](attachment.plumb.in) at the attainable minimum
 also certifies the slightly weaker rounded bounds below. It suffices
 to check the minimum because the residual is positive throughout
@@ -82,16 +91,16 @@ rounding the mean.
 
 | Reduction | Necessary $C$ above (mag) | Example $C$ (mag) | Calibration χ² | Shape χ² | Audit status |
 |---|---:|---:|---:|---:|---|
-| Forward map | 0.04107 | 0.04222 | 8.99733 | 39.98568 | Accommodation |
-| Survey restrictions | 0.02393 | 0.02510 | 8.99218 | 39.98568 | Unresolved |
-| Continuous | 0.01344 | 0.01460 | 8.99559 | 39.98568 | Unresolved |
+| Forward map | 0.04187 | 0.04222 | 8.99733 | 39.98568 | Accommodation |
+| Survey restrictions | 0.02473 | 0.02510 | 8.99218 | 39.98568 | Unresolved |
+| Continuous | 0.01424 | 0.01460 | 8.99559 | 39.98568 | Unresolved |
 
 Each [fixed point](attachment_point.plumb.in) uses $M_B=-19.38513$ mag,
 $h=0.690259611819$, $b=0.022566180909$, $bc=0.138646568147$ and delay
 0.25 Gyr. All eight blocks agree at the same point in each experiment.
 For the two larger families the automatic baseline comparison is
 inconclusive. We preserve the unresolved audit status separately from
-the empirical agreement and the two-piece exclusion above. In particular,
+the empirical agreement and the eight-box exclusion above. In particular,
 the separate exclusions rule out zero shift within the stated flat model.
 The numerical examples lie close to the shape and calibration cuts.
 A shift above the displayed lower limit need not pass the other blocks.
@@ -129,9 +138,9 @@ shift divided by this weight. These give the example signals below.
 | Reduction | Guaranteed mean above (mag) | Example mean (mag) | Sufficient σ, independent | Sufficient σ, arbitrary correlation |
 |---|---:|---:|---:|---:|
 | Published positional | 0.04736512 | 0.05324 | 0.01147753 | 0.00458408 |
-| Forward map | 0.04648352 | 0.04778511 | 0.01119141 | 0.00446981 |
-| Survey restrictions | 0.02708426 | 0.02840848 | 0.00489550 | 0.00195524 |
-| Continuous | 0.01521155 | 0.01652446 | 0.00104229 | 0.00041628 |
+| Forward map | 0.04738897 | 0.04778511 | 0.01148527 | 0.00458717 |
+| Survey restrictions | 0.02798971 | 0.02840848 | 0.00518936 | 0.00207261 |
+| Continuous | 0.01611700 | 0.01652446 | 0.00133614 | 0.00053365 |
 
 The positional example uses the previously checked 0.048 mag correction
 on all 32 eligible hosts in the 0.4 Mpc potential rule. The last two

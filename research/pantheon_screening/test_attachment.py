@@ -5,6 +5,7 @@ from fractions import Fraction as F
 import itertools
 import os
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -31,6 +32,30 @@ class Attachment(unittest.TestCase):
                 set(map(int, r["possible_slots_given_CSP_and_ZSHIFT"].split()))
                 for r in csv.DictReader(stream)
             ]
+
+    def test_certified_boxes_cover_the_original_domain(self):
+        source = (a.HERE / "attachment_bound.plumb.in").read_text()
+        boxes = re.findall(
+            r"at M_B in \[(-[.0-9]+), (-[.0-9]+)\] mag, little_h in \[([.0-9]+), ([.0-9]+)\]",
+            source,
+        )
+        self.assertEqual(len(boxes), 8)
+        regions = {}
+        for box in boxes:
+            low, high, left, right = map(F, box)
+            self.assertLess(low, high)
+            self.assertLess(left, right)
+            regions.setdefault((low, high), []).append((left, right))
+        end = F(a.MAGNITUDE)
+        for (low, high), spans in sorted(regions.items()):
+            self.assertEqual(low, end)
+            h = F("0.6")
+            for left, right in sorted(spans):
+                self.assertEqual(left, h)
+                h = right
+            self.assertEqual(h, F("0.8"))
+            end = high
+        self.assertEqual(end, F("-19.1"))
 
     def test_brute_force_each_tied_group(self):
         # Fix the covariance slots and explicitly enumerate every small group

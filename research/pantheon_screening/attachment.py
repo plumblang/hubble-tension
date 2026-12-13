@@ -42,8 +42,8 @@ MAPPED_STD = "fa7d05a13d92b073669dc2a73a08788e5b7c5573ee8d43a9313e60d9409f46c6"
 VARIANCE = "8.8519525365e-04"
 # Each arm uses the minimum attainable mean, rounded to the source file precision.
 POINTS = {"mapped": "0.04222", "survey": "0.0251", "continuous": "0.0146"}
-LIMITS = {"mapped": "0.04107", "survey": "0.02393", "continuous": "0.01344"}
-MAGNITUDE = "-19.384"
+LIMITS = {"mapped": "0.04187", "survey": "0.02473", "continuous": "0.01424"}
+MAGNITUDE = "-19.3848"
 FIXED = {**WITNESS, "M_B": "-19.38513 mag"}
 
 
@@ -424,7 +424,7 @@ def calculate(binary, root, raw, domains, work, replay):
             ("point", "attachment_point", ["audit", "--case", "possible"], 0),
         ]
         if arm.name == "mapped":
-            actions.append(("shape", "bound", ["check"], 2))
+            actions.append(("shape", "bound", ["check"], 8))
         for name, target, action, count in actions:
             file = target + ".plumb"
             dest = folder / "runs" / name
