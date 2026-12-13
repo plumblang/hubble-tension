@@ -1,12 +1,15 @@
-"""Small algebra and input checks. The end-to-end check is run.py --check."""
+"""Small algebra, input and receipt checks. The end-to-end check is run.py --check."""
 
+import csv
+from fractions import Fraction
 from pathlib import Path
 import tempfile
 import unittest
 
 import numpy as np
 
-from reduction import joint_projection, parse_order, read_order, reassign, verify_covariance
+from campaign import BLOCKS, PRIMARY, check_domain, compare, compare_evidence, describe, endpoint, verdict
+from reduction import ARMS, joint_projection, parse_order, read_order, reassign, verify_covariance
 
 
 HEADER = b"table_index,covariance_index\n"
@@ -69,6 +72,83 @@ class Assignment(unittest.TestCase):
         cov[0, 2] = cov[2, 0] = 50
         with self.assertRaises(np.linalg.LinAlgError):
             joint_projection(cov, cal, keep, x, cb)
+
+
+class Evidence(unittest.TestCase):
+    def test_outward_rounding(self):
+        for x in ("1/3", "1004517581/10000000", "-1/9", "0", "99999999/100000000"):
+            self.assertLessEqual(Fraction(endpoint(x)), Fraction(x))
+            self.assertGreaterEqual(Fraction(endpoint(x, upper=True)), Fraction(x))
+        self.assertEqual(endpoint(None), "")
+
+    def test_detect_block_and_policy_changes_without_headline_change(self):
+        row = dict.fromkeys((*BLOCKS, "status", "secondary", "empirical", "coverage", "admission",
+                             "surplus", "cores", "minimal"), "")
+        decision = verdict({"disposition": {"disposition": "evaluated", "outcome": {"outcome": "conflict"}}})
+        blocked = verdict({"disposition": {"disposition": "blocked", "reason": "missing_bridge"}})
+        changed = compare(dict(row, ladder=blocked, admission="within_limits"),
+                          dict(row, ladder=decision, admission="rejected"))
+        self.assertEqual((changed["status"], changed["blocks"], changed["admission"]), (0, 1, 1))
+        self.assertEqual(verdict(None), "absent")
+
+    def test_measurement_change_is_not_a_summary_change(self):
+        joint = PRIMARY + "::global_joint"
+        other = PRIMARY + "::early"
+        a = dict(audit_summary={}, open_goals=[], findings={joint: {"measures": {"chi2": 1}}, other: {}})
+        b = dict(a, findings={joint: {"measures": {"chi2": 2}}, other: {"other": True}})
+        changed = compare_evidence(a, b)
+        self.assertEqual((changed["audit_summary"], changed["joint_measures"], changed["other_findings"]),
+                         (0, 1, 1))
+
+    def test_require_the_signed_cross_exactly_when_both_blocks_participate(self):
+        summary = dict(tested_domain=dict(kind="fixed_point", profiled={}, unprobed=[]),
+                       status="accommodation", empirical="agreement", coverage="complete",
+                       study_admission=dict(status="within_limits"),
+                       predictive_surplus=dict(status="accommodation"))
+        findings = {f"{PRIMARY}::{b}": dict(disposition=dict(disposition="evaluated",
+                                                          outcome=dict(outcome="compared"))) for b in BLOCKS}
+        body = dict(audit_summary=summary, findings=findings)
+        joint = findings[f"{PRIMARY}::global_joint"]
+        joint["measures"] = {"joint.blocks": f"{PRIMARY}::ladder,{PRIMARY}::sn_shape"}
+        with self.assertRaisesRegex(ValueError, "ledger"):
+            describe(body, "pair", "fixed", "mapped")
+        joint["assumptions"] = {"assumptions": {"stat.pantheon_calibrator_shape": {}}}
+        self.assertEqual(describe(body, "pair", "fixed", "mapped")["includes_sn_pair"], 1)
+        joint["measures"] = {"joint.blocks": f"{PRIMARY}::ladder"}
+        with self.assertRaisesRegex(ValueError, "ledger"):
+            describe(body, "pair", "fixed", "mapped")
+        del joint["assumptions"]
+        self.assertEqual(describe(body, "pair", "fixed", "mapped")["includes_sn_pair"], 0)
+
+    def test_refuse_fallback_search_or_wrong_lock(self):
+        env = dict(execution={"state": "completed"}, std_lock_sha256="std", build_id="build",
+                   target="test", workspace_lock_sha256="ws", audit={"fix_sha256": "w"})
+        domain = dict(kind="fixed_point", profiled={}, whole_box={}, unprobed=[], theory="theory")
+        summary = dict(tested_domain=domain, experiment=dict(theory="theory", witness_sha256="w"))
+        record = dict(envelope=env, body=dict(audit_summary=summary, scope_id=PRIMARY))
+        check_domain(record, record, "fixed", "std")
+        with self.assertRaises(ValueError):
+            check_domain(record, record, "fixed", "other")
+        env["audit"]["fix_sha256"] = "other"
+        with self.assertRaisesRegex(ValueError, "fully fixed"):
+            check_domain(record, record, "fixed", "std")
+        env["audit"]["fix_sha256"] = "w"
+        domain["profiled"] = {"M_B": {}}
+        with self.assertRaisesRegex(ValueError, "fully fixed"):
+            check_domain(record, record, "fixed", "std")
+
+    def test_reference_has_every_paired_domain(self):
+        with (Path(__file__).parent / "results/audits.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), len(ARMS) * (55 + 27))
+        for mode, count in (("registered", 55), ("fixed", 27)):
+            groups = [{r["experiment"] for r in rows if r["mode"] == mode and r["arm"] == arm}
+                      for arm in ARMS]
+            self.assertEqual(len(groups[0]), count)
+            self.assertTrue(all(g == groups[0] for g in groups))
+        for r in rows:
+            if r["mode"] == "fixed":
+                self.assertEqual((r["domain"], r["profiled"]), ("fixed_point", ""))
 
 
 if __name__ == "__main__":

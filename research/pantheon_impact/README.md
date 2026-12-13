@@ -1,6 +1,6 @@
 # Pantheon+ covariance assignment sensitivity
 
-The proposed assignment moves the projected Cepheid calibrator from −19.2488845401 to −19.2536665606 mag. This is a sensitivity test of one unconfirmed mapping. Neither the fitted residuals nor the audit scores identify the correct row order.
+The proposed assignment moves the projected Cepheid calibrator from −19.2488845401 to −19.2536665606 mag. It weakens the baseline shape conflict and leaves the screened force witness inside every budget. **No primary status, block verdict or admission changes.** This is a sensitivity test of one unconfirmed mapping. Neither the fitted residuals nor the audit scores identify the correct row order.
 
 ## What changes
 
@@ -18,7 +18,40 @@ We use the [campaign shape projection](../../scripts/project_pantheon.py) and [c
 
 For calibrator and shape separately, compute $W=(X^T V^{-1} X)^{-1} X^T V^{-1}$ using the corresponding principal block. The joint 21-coordinate covariance includes the signed row $W_c V_{cs} W_s^T$. We check this against a full 1,701-column projection and a whitened SVD, then check positive definiteness after serialization. The [per-bin values](results/bins.csv) retain all 20 cross terms. [Reduction statistics](results/reduction.csv) give the cross-covariance with the GLS common shape offset and the three residual χ² values (76, 1,278 and 1,278 degrees of freedom respectively). The residuals from fitting the raw rows do not enter the campaign's bin budgets.
 
+The mapped calibrator shifts by −0.0047820205 mag. Its standard uncertainty changes from 0.0301056917 to 0.0297522311 mag. The largest nominal bin shift is +0.0024134693 mag in bin 6 (+0.0026215063 mag holding redshifts fixed). The calibrator covariance with bins 8, 9, 17, 18 and 19 changes sign. Its covariance with the common shape offset moves from −1.486615 × 10⁻⁶ to −8.005433 × 10⁻⁷ mag².
+
 The pinned source reduction stages blank fit coordinates and emits a shifted parameter. This compiler requires a direct projection for a role with a redshift coordinate. In scratch only, we supply the actual bin coordinates and move the 20 mag centering constant to the input side. Plumb's validated GLS must agree with the independent fit for all three means, full covariance matrices and residuals under the [source verifier's tolerances](https://github.com/plumblang/plumb/blob/4c304336812c815550d33ce10b65d553af3e6c2b/reductions/sn_verify.py). Pinning the calibrator as independent must still give `unknown_dataset_dependence`. The source FITS lock cannot verify these newly staged fits. Each gets its own scratch lock.
+
+## Primary audits
+
+We selected every case in [the primary scope](https://github.com/plumblang/plumb/blob/4c304336812c815550d33ce10b65d553af3e6c2b/std/cosmology/expansion.plumb) by scope ID, covering the baseline and 20 analyses. For each of the three covariance treatments we ran 55 native registered audits and 27 additional fixed points. We excluded all 209 companion cases and used no held-out observations.
+
+* **Registered** runs use the original `--case` declarations, including their witnesses and bounds. Plumb can search the permitted coordinates and prove conflicts over a domain. A returned feasible point need not minimize χ². There are 34 declared domains, 20 fixed slices and one fixed point.
+* **Fixed** runs use `--fix` with each supplied witness separately. The receipt must identify the exact witness file and a fixed point with no profiled or unprobed parameters. The original treatment of bounded systematics still applies. For example, the supplied compensated ΛLTB point conflicts with the ladder in all three runs. Its registered domain remains incomplete in all three.
+
+The [paired results](results/audits.csv) and [totals](results/summary.csv) give identical counts in each arm. The admission limit applies to model complexity, independently of empirical agreement.
+
+| Mode | Agreement | Conflict | Undetermined | Within admission limits | Rejected |
+|---|---:|---:|---:|---:|---:|
+| Registered | 3 | 22 | 30 | 9 | 46 |
+| Fixed | 2 | 17 | 8 | 5 | 22 |
+
+Both screened force cases remain `accommodation` and the fixed Cepheid crowding template remains `unaffected`. The two alternatives each change 48 registered ladder measure records, 45 shape records and 46 joint records. The complete audit summaries, open goals, conflict core identities and minimality, block verdicts and findings outside the ladder, shape and global joint are unchanged. A blocked check supplies no new numerical evidence.
+
+| χ² certificate or evaluation | Positional | Mapped | Mapped, fixed redshifts | Budget |
+|---|---:|---:|---:|---:|
+| Flat ΛCDM domain, conditional shape lower bound | 100.451758 | 86.847943 | 86.847794 | 40 |
+| PMF baryon clumping, conditional shape lower bound | 69.928394 | 59.847763 | 59.847763 | 40 |
+| Flat ΛCDM fixed point, ladder upper bound | 27.933641 | 26.907974 | 26.907974 | 9 |
+| Screened force fixed point, ladder upper bound | 0.030051 | 0.000216 | 0.000216 | 9 |
+| Screened force fixed point, shape upper bound | 33.922500 | 34.600375 | 34.600375 | 40 |
+| Late G transition fixed point, shape upper bound | 39.877480 | 39.866605 | 39.866667 | 40 |
+
+For the baseline, enforcing the calibrator and early CMB budgets (χ² ≤ 9 each) forces the supernova shape past 40. The same three observations still form a proved minimal conflict. The original [omission controls](../../baseline/core_controls.plumb) pass at all three [pairwise points](results/controls.csv) in every arm. All 17 registered conditional shape conflicts survive. The smallest certified shape lower bound is shared by the two PMF baryon clumping cases.
+
+The [screened force point](../../analyses/screened_fifth_force/witness.json) at $x = 0.032$ passes all eight budgets. Its joint χ² moves from 56.992621–56.992622 to 57.678864–57.678865. The late G transition comes closest to 40 among 24 fixed points with an evaluated shape, but seven blocked checks leave it incomplete.
+
+Read `lo..hi` as an enclosing interval, rounded outward to six decimals. A blank score is unavailable. The standalone `ladder_chi2` and `shape_chi2` can use different points. The `joint_*_upper` columns give the respective block bounds at a shared point. The joint χ² includes the participating blocks and the signed covariance when both supernova blocks participate (41 registered and 22 fixed). We check the covariance ledger in each such receipt. Adding the standalone scores would lose the cross term. The scope imposes individual budgets and has no cut on the joint total.
 
 ## Replay
 
@@ -35,3 +68,9 @@ python -B research/pantheon_impact/run.py --source ../plumb \
 The executable defaults to `$PLUMB_BIN` or `plumb`. Supply `--plumb PATH` or `--order PATH` to select other locations. For offline use replace `--fetch-missing` with `--raw DIR` containing the three [pinned upstream files](../../scripts/project_pantheon.py). Both options together fetch only missing files into scratch. All paths verify the release hashes. The study does not derive the assignment or access new observations.
 
 Each arm exports its applied `projection/`, a native `fit/` receipt and a projection log. The last digits of the shape covariance depend on the linear algebra library. For the positional control, verify all cells against the original projection and use the exact published bytes. With `--check`, the mapped arms similarly verify the [archived shape covariance](results/mapped_shape_cov.csv) against a fresh computation with the campaign's absolute tolerance of 10⁻¹⁵ mag² and relative tolerance of 10⁻¹² before replaying its bytes. Omit `--check` to use the freshly computed mapped covariance directly. The resulting `inputs.csv` records the source revisions and executable, map and lock digests.
+
+The runner limits numerical libraries to one thread and runs two audits at a time by default. Use `--jobs 1` for serial replay or `--projection-only` for just the reductions. Each alternative changes only the projected data in a temporary copy of the pinned standard library and gets a fresh lock. All audits run with the original locked study. Every positional registered receipt and report must pass the [campaign replay check](../../scripts/triage.py).
+
+Each arm writes `core_controls/` and `{registered,fixed}/idea/case/` with full native receipts and reports. The [replay fingerprints](results/replay.csv) give one SHA-256 per arm and mode over the concatenated UTF-8 lines `idea/case BODY_SHA256\n`, sorted by experiment name. A full `--check` compares the reduction, bins, audit rows, omission controls, summary and fingerprints byte for byte.
+
+On the reference machine, the fresh calculation and archived replay produced identical bodies, attempt IDs and Markdown reports for all 246 audits. All 55 positional registered bodies, attempt IDs and reports matched the original campaign archive. The largest difference between the freshly calculated positional shape covariance and the published matrix before replay was 3.30 × 10⁻¹⁷ mag².

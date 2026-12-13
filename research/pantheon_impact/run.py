@@ -1,4 +1,4 @@
-"""Recompute the pinned Pantheon+ projections."""
+"""Recompute the pinned Pantheon+ projections and replay the primary campaign."""
 
 import argparse
 import contextlib
@@ -96,10 +96,10 @@ def prepare(work, args):
 def execute(work, args):
     from reduction import ARMS, ORDER_PIN, project
 
-    std, _, source, q = prepare(work, args)
+    std, study, source, q = prepare(work, args)
     out = args.output.resolve()
     out.mkdir()
-    projections, bins, locks = [], [], []
+    projections, bins, locks, libraries = [], [], [], {}
     reference = HERE / "results/mapped_shape_cov.csv" if args.check else None
     for arm in ARMS:
         print(f"Checking the {arm} reduction", flush=True)
@@ -113,8 +113,12 @@ def execute(work, args):
         locks.append(dict(arm=arm, plumb=PLUMB_REV, hubble=HUBBLE_REV,
                           compiler_sha256=digest(Path(args.plumb)), workspace_sha256=WORKSPACE_PIN,
                           std_sha256=digest(library / "lock.json"), candidate_order_sha256=ORDER_PIN))
+        libraries[arm] = library
     write_table(out / "inputs.csv", locks)
     tables = {"reduction": projections, "bins": bins}
+    if not args.projection_only:
+        from campaign import campaign
+        tables.update(campaign(study, libraries, out, run, args.jobs))
     for name, rows in tables.items():
         write_table(out / f"{name}.csv", rows)
     if args.check:
@@ -137,6 +141,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="new directory outside any repository")
     parser.add_argument("--check", action="store_true",
                         help="verify the archived shape covariance, replay it and compare result tables")
+    parser.add_argument("--projection-only", action="store_true", help="stop after the three native reductions")
+    parser.add_argument("--jobs", type=int, choices=(1, 2), default=2)
     args = parser.parse_args()
     binary = shutil.which(args.plumb)
     if not binary:
