@@ -56,6 +56,10 @@ It rounds each final mean to the ten decimals used in the original study.
 The [attaining maps](attachment_slots.csv) give table row to covariance
 slot for each of the 77 calibrators. All other rows follow the
 [forward map](../pantheon_axes/candidate-order.csv).
+We select the extreme assignments using the calibrator magnitudes
+themselves. They demonstrate sensitivity to uncertainty in the row
+labels. Their fitted scores provide no independent support for the
+physical attachment, and we have no selection-adjusted likelihood.
 
 ## Necessary shifts and explicit tests
 
@@ -87,8 +91,10 @@ $h=0.690259611819$, $b=0.022566180909$, $bc=0.138646568147$ and delay
 0.25 Gyr. All eight blocks agree at the same point in each experiment.
 For the two larger families the automatic baseline comparison is
 inconclusive. We preserve the unresolved audit status separately from
-the empirical agreement and the two-piece exclusion above. A larger
-shift than the displayed lower limit need not pass the other blocks.
+the empirical agreement and the two-piece exclusion above. In particular,
+the separate exclusions rule out zero shift within the stated flat model.
+The numerical examples lie close to the shape and calibration cuts.
+A shift above the displayed lower limit need not pass the other blocks.
 
 **The quartet can fail at the original widths.** The 0.4 Mpc curvature
 rule can place NGC 691, 2608 and 3583 alone below threshold. Their weight
@@ -132,8 +138,11 @@ on all 32 eligible hosts in the 0.4 Mpc potential rule. The last two
 columns give sufficient Gaussian standard deviations in mag for each
 new host difference, assuming equal scales, size 0.005, power at least
 90% and an additional **deterministic** bias bound of 0.003 mag per host
-under either hypothesis. The two mean classes lose 0.012 mag of separation
-before any noise is counted. No availability of these precisions is assumed.
+under either hypothesis. Each signal bound applies to the expected
+contrast in the absence of bias. With a per-host bound $B$, the force
+mean can decrease by $2B$ and the uniform mean can increase by $2B$.
+The two mean classes lose 0.012 mag of separation before any noise is
+counted. No availability of these precisions is assumed.
 
 **Even unlimited statistical precision can fail.** At the continuous
 minimum, use the same 32-host rule with common step
