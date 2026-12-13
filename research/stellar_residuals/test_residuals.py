@@ -96,6 +96,34 @@ def masks(names):
     }
 
 
+def by_first_screened(data, hosts, width, off):
+    """Independently partition by smallest inactive upper edge, breaking ties by ID."""
+    from catalogue import ANCHORS
+
+    forced = off | set(ANCHORS)
+    for field, values in data.fields.items():
+        edges = {}
+        for h in set(hosts) | forced:
+            a, b, c = values[h]
+            edges[h] = b + width * (a - b), b + width * (c - b)
+        upper = {h: (hi, h) for h, (_, hi) in edges.items()}
+        for edge, h in sorted(upper.values()):
+            if (edge, h) > min(upper[g] for g in forced):
+                break
+            fixed = [i for i, g in enumerate(hosts) if upper[g] < (edge, h)]
+            free = [
+                i
+                for i, g in enumerate(hosts)
+                if g not in forced and upper[g] > (edge, h) and edges[g][0] < edge
+            ]
+            for start in range(int(not fixed), 1 << len(free), 8192):
+                k = np.arange(start, min(start + 8192, 1 << len(free)))
+                design = np.zeros((len(k), len(hosts)))
+                design[:, fixed] = 1
+                design[:, free] = (k[:, None] >> np.arange(len(free))) & 1
+                yield field, design
+
+
 class Algebra(unittest.TestCase):
     def test_exact_intercept_and_fixed_penalty(self):
         m = Metric([[4, 1], [1, 2]])
@@ -388,6 +416,83 @@ class Calibrators(unittest.TestCase):
                 float(var), direction @ order.cov @ direction, places=14
             )
             self.assertAlmostEqual(float(obs), 0.060382612433862434, places=14)
+
+    def test_best_patterns_by_independent_cut_and_whitening(self):
+        from patterns import pattern_table
+
+        table = pattern_table(self.data, self.orders)
+        self.assertEqual(table, (HERE / "patterns.csv").read_text())
+        rows = list(csv.DictReader(io.StringIO(table)))
+        hosts = sorted(set(self.labels))
+        design = np.equal.outer(self.labels, hosts).astype(float)
+        projections = {}
+        for tag, order in self.orders.items():
+            z = solve_triangular(
+                cholesky(order.cov, lower=True),
+                np.column_stack((np.ones(77), self.y, design)),
+                lower=True,
+            )
+            u = z[:, 0]
+            w = u @ z / (u @ u)
+            centered = z - u[:, None] * w
+            r, b = centered[:, 1], centered[:, 2:]
+            projections[tag] = (w[2:], r @ r, r @ b, b.T @ b)
+        sharp = np.isin(hosts, list(masks(self.labels)["sharp"]))
+        goals = {
+            "benchmark": 11.25 * np.log10(1.032),
+            "weak": 11.25 * np.log10(1.016) * (projections["positional"][0] @ sharp),
+        }
+        for width, protect in [("1", "no"), ("1", "yes"), ("1.144", "yes")]:
+            cases = {
+                (r["order"], r["target"]): r
+                for r in rows
+                if r["width"] == width and r["require_pairs_screened"] == protect
+            }
+            counts = dict.fromkeys(cases, 0)
+            winners = {}
+            n = 0
+            off = set(self.data.pairs) if protect == "yes" else set()
+            for field, m in by_first_screened(self.data, hosts, F(width), off):
+                n += len(m)
+                for tag, (w, baseline, p, a) in projections.items():
+                    weight = m @ w
+                    beta = m @ p
+                    norm = np.sum((m @ a) * m, axis=1)
+                    for key, c in goals.items():
+                        k = (tag, key)
+                        if k not in cases:
+                            continue
+                        x = c / weight
+                        possible = x <= 11.25 * np.log10(1.15)
+                        counts[k] += int(possible.sum())
+                        if possible.any():
+                            scores = np.where(
+                                possible, baseline - 2 * x * beta + x * x * norm, np.inf
+                            )
+                            j = scores.argmin()
+                            if k not in winners or scores[j] < winners[k][0]:
+                                winners[k] = (scores[j], field, m[j].copy())
+            for k, row in cases.items():
+                with self.subTest(case=k, width=width, protect=protect):
+                    self.assertEqual(n, int(row["field_masks"]))
+                    self.assertEqual(counts[k], int(row["within_cap"]))
+                    if not counts[k]:
+                        self.assertEqual(row["active_hosts"], "")
+                        continue
+                    score, field, m = winners[k]
+                    self.assertIn(field, row["field"].split())
+                    self.assertEqual(
+                        list(np.asarray(hosts)[m.astype(bool)]),
+                        row["active_hosts"].split(),
+                    )
+                    self.assertAlmostEqual(
+                        score, float(row["profile_chi2"]), delta=6e-10
+                    )
+                    d = design @ m
+                    check = whiten(
+                        self.y - float(row["step_mag"]) * d, self.orders[k[0]].cov
+                    )
+                    self.assertAlmostEqual(check[2], score, delta=1e-8)
 
     def test_replay_checks_fresh_values_and_lock(self):
         with tempfile.TemporaryDirectory() as d:

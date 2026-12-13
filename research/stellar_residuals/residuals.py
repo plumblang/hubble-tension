@@ -34,6 +34,7 @@ from orders import (
     order_table,
     wide_bounds,
 )
+from patterns import pattern_table
 from run import DEFAULT_SOURCE, execute, use_data
 from stage import axis
 from study import BACKGROUND, BUDGETS, LADDER
@@ -358,6 +359,7 @@ def run(binary, root, inputs, work, replay):
     checked_table("orders.csv", order_table(orders))
     checked_table("contrast.csv", contrast_table(data, orders))
     checked_table("changes.csv", change_table(data, orders))
+    checked_table("patterns.csv", pattern_table(data, orders))
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
     writer.writerow(

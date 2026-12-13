@@ -145,6 +145,53 @@ Rematching wide gives an increase of at least **138.304**.
 These are sensitivity bounds. The residuals cannot identify the
 historical order.
 
+## Which patterns fit the curves best?
+
+This is a **retrospective search** over one common binary amplitude and
+one of the 15 published field and radius choices. Hold the mean shift
+fixed and minimize $Q$ at each of the five representative orders. Do
+not select on the paired scores. At the printed widths there are
+1,826,693 nonempty field and host-set combinations, counting a set once
+for each field that allows it. Of these, 1,743,884 reach the benchmark
+under the positional weights and cap.
+
+* For the benchmark all five representatives choose 0.4 Mpc potential
+  with 31 responders. Screen NGC 3982 in addition to the five screened
+  in sharp. The positional step is 0.176260 mag and $Q=59.778$, down
+  from 62.360 for sharp and still above 57.135 for uniform. In `q00`
+  these scores are 57.651, 61.997 (rematched) and 58.965.
+* At the weak target the positional minimum is 50.228 with 12 hosts
+  selected by 0.4 Mpc acceleration. All four alternative representatives
+  exchange N105A for N1015. That second pattern improves on uniform
+  by at least 0.720 in every allowed alternative map.
+* Requiring all ten paired galaxies screened at the printed widths
+  leaves 119 combinations. None reaches the benchmark. The best
+  positional $Q$ for the weak target rises to 99.846 with six hosts.
+  At width 1.144 exactly one of 431 combinations reaches the benchmark
+  in each order. It is the wide set.
+
+The [results](patterns.csv) list the winners, weights, steps and
+attainable changes relative to uniform for each **selected** set. Only
+the changes cover every within-host permutation. Selection on the
+calibrators prevents interpreting the minima as fresh tests.
+
+The [search](patterns.py) groups sets by the largest lower field edge
+$L$ among responders. This edge is unique in each field. It must lie
+strictly below every required screened upper edge. Its owner and hosts
+with upper edge at or below $L$ must respond. Any remaining eligible
+host with lower edge below $L$ is optional. Place responders low and
+the others high, with the threshold at the smallest screened upper
+edge. This realizes each set including equality on the screened side.
+
+For $W=w^Td>0$ and target $C$, both $W^2$ and
+$W^2\Delta Q=C^2d^TPd-2CWd^TPy$ are quadratic in the host indicators.
+Bound each coefficient by two integers at most two units apart in
+$10^{-12}$ units. Sum these bounds over every subset, check the cap
+and enclose the ratio by integer division. Rounding must isolate a
+unique best set or the run fails. Recompute its score with the full
+rational metric and logarithm enclosure. The independent test groups
+by smallest screened upper edge and works on whitened rows.
+
 ## Reproduce
 
 From this directory use Python 3.12 with NumPy, SciPy and Astropy and
