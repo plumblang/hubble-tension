@@ -838,3 +838,75 @@ It tests the estimator after detection. Synthetic stars must still be
 inserted into the original images, recovered with the exact two-band
 pipeline, matched, filtered and refit to measure completeness or
 transfer under changes in population, colour, crowding or detection.
+
+## Can the archive catalogues recover the tip samples?
+
+Run `python3 -B research/stellar_reductions/apertures.py "$raw" --fetch`
+for the [separate catalogue check](apertures.py), about 230 MB of inputs.
+[The 26 MAST catalogues](aperture_inputs.csv) are the `_cat.ecsv`
+companions of the two GO-1995 mosaics per field. Each [download](https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:JWST/product/jw01995-o003_t003_nircam_clear-f115w_cat.ecsv)
+uses that file name in the JWST product URI. The ECSV headers date them
+to 4–5 October 2026 with pipeline 3.0.0. The script also compares the
+[separate Lee files](https://zenodo.org/records/15121835) identified
+by [these hashes](cchp_inputs.csv) with the earlier zip file.
+All 11 files agree line by line in sky coordinates and magnitudes when
+joined by named columns. The later files omit the integer index and
+round RGC to three decimals. The two long-wave columns in N4258 switch
+order. These are repeat releases of the same photometry.
+
+The automated [JWST catalogue](https://jwst-pipeline.readthedocs.io/en/latest/jwst/source_catalog/main.html)
+measures aperture fluxes. For all 196,640 entries check unique source
+labels within a product, positions and consistency of missing magnitudes
+with missing or nonpositive flux. Recover each finite total magnitude
+from the corrected 70% aperture flux in Jy as
+$8.90-2.5\log_{10}F_\nu-\Delta_{\rm AB,Vega}$. The offsets in mag are
+0.7682604 for F115W, 2.811648 for F356W and 3.236913 for F444W.
+[STScI describes the Sirius colour reference](https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-absolute-flux-calibration-and-zeropoints).
+The public catalogue and the science team's PSF fits use different
+measurements and calibrations.
+
+[Field counts](jwst_apertures.csv) give a check independent of the
+choice of sky registration. Project each published [Table 2 ellipse](https://arxiv.org/pdf/2503.11769v1#page=14)
+with semiaxes $a,b$ and slope $s$ onto the two magnitude axes.
+The half widths in F115W and the longer band are
+$\sqrt{(as)^2+b^2}/\sqrt{1+s^2}$ and
+$\sqrt{[a(s-1)]^2+[b(s+1)]^2}/\sqrt{1+s^2}$. Add $0.86\,E(B-V)$
+to the F115W centroid and allow the long-wave extinction to take
+any value from zero to that full correction. For one detection per
+star per band, the smaller count is an upper bound on the number of
+possible stars, even allowing arbitrary pairing over the entire field.
+It falls short in nine hosts. In N2442 the long-wave count is **zero**
+for 1,192 reported stars.
+
+Now widen each band interval by 0.1 mag at both ends and allow **any**
+pair within 0.5 arcsec. Count sources on either side with at least one
+possible neighbour and take the smaller count. This deliberately loose
+bound is at most five in each host, including N4424 with 151 reported
+stars. It assumes the stated intervals and positional tolerance only.
+It does not bound the number of stars visible in the images or the
+response of a different photometric estimator.
+
+A direct check matches mutual nearest neighbours in a tangent plane.
+With a 0.10 arcsec radius, the 12,835 pairs include **no host stars**
+in the published ellipses, even before cuts. This also holds at 0.05
+and 0.15 arcsec. The [candidate rows](aperture_stars.csv) include
+the two colour conventions described above and both product labels.
+For the main convention there are 23, zero and 80 in the N4258 halo,
+inner and outer fields. Applying the numerical disk cuts, requiring
+both unresolved flags and both flux-to-error ratios at least five
+leaves 23, zero and 74. These are diagnostic cuts. The SNR entries in
+[Hoyt Table 1](https://arxiv.org/pdf/2503.11769v1#page=8) describe
+typical stars at the tip. They are not selection thresholds.
+
+[Matching the Lee coordinates](aperture_overlap.csv) to each
+band independently at 0.10 arcsec recovers both bands for zero of
+89 inner-field and 119 of 287 outer-field ellipse candidates. Estimate
+one translation per band by the median displacement of all mutual
+neighbours within 0.15 arcsec and repeat. The counts become zero and
+132. Among those detected separately in each outer band the median
+archive minus Lee differences are +0.0113 and −0.0465 mag.
+Adding one arcsec eastward to the translations gives zero matches in
+both bands jointly in either field. Shared detections, different
+apertures, uncertain associations and conditioning on measured flux
+preclude interpreting the medians as a zero-point calibration or the
+fractions as an artificial-star completeness function.

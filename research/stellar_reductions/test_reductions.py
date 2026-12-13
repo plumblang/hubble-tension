@@ -5,6 +5,7 @@ import unittest
 
 import numpy as np
 
+from apertures import band_bounds, candidates as match_sky, spatial_limit
 from archive import exposure_time, hst_name, read_pins
 from cepheids import Star, candidates, periodogram
 from edges import edge_1d, edge_2d, ell_radius, in_ellipse
@@ -18,6 +19,29 @@ from tips import common_extra_error, null_weights
 
 
 class EdgeTests(unittest.TestCase):
+    def test_band_bounds_enclose_rotated_tip(self):
+        t = np.linspace(0, 2*np.pi, 40001)
+        p = dict(m115=24., colour=1.5, field_slope=-.72, ellipse_a=.2, ellipse_b=.05, E_BV=.1)
+        sw, lw = band_bounds(p)
+        a = .2*np.cos(t)/np.hypot(.72, 1)
+        b = .05*np.sin(t)/np.hypot(.72, 1)
+        m = 24-.72*a+b
+        c = 1.5+a+.72*b
+        np.testing.assert_allclose(sw, [m.min()+.086, m.max()+.086], atol=1e-8, rtol=0)
+        np.testing.assert_allclose(lw, [(m-c).min(), (m-c).max()+.086], atol=1e-8, rtol=0)
+        with self.assertRaisesRegex(ValueError, "invalid photometric"):
+            band_bounds(p, -.1)
+
+    def test_match_does_not_count_a_blend_twice(self):
+        x = np.array([[0., 0.], [.04, 0.], [1., 0.]])/3600
+        y = np.array([[.01, 0.], [2., 0.]])/3600
+        i, j, d, offset = match_sky(x, y)
+        np.testing.assert_array_equal([i, j], [[0], [0]])
+        np.testing.assert_allclose([d[0], *offset[0]], [.01, .01, 0])
+        self.assertEqual(spatial_limit(x, y, .5), 1)
+        self.assertEqual(spatial_limit(x, y[:0], .5), 0)
+        self.assertEqual(spatial_limit(x, y, .005), 0)
+
     def test_synthetic_tip_shift_and_limits(self):
         rng = np.random.default_rng(945)
         c = rng.normal(1.5, .08, 25000)
