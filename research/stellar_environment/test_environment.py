@@ -26,6 +26,7 @@ from projection import (
 )
 from sensitivity import SIZE, allocation, host_example
 from power_bounds import SEP, normal, verify_power
+from design import EXTRA, LIMIT, experiments, upper_bound
 
 
 class Study(unittest.TestCase):
@@ -176,6 +177,51 @@ class Study(unittest.TestCase):
         self.assertLess(max(shift), 0.18618)
         test = gls(shift, x, cov, full.indices)
         self.assertAlmostEqual(test.chi2, (TARGET / sigma) ** 2, 10)
+
+    def test_constant_step_design(self):
+        trials, _ = experiments(self.data)
+        amplitude = TARGET / -(self.fits["calibrator"].weight @ trials["existing"][0])
+        s, x, v = trials["additional"]
+        counts = dict(zip(sorted(set(self.data[3])), x[3215:, :37].sum(0) / 10))
+        self.assertEqual({k: n for k, n in counts.items() if n}, EXTRA)
+        self.assertEqual(sum(EXTRA.values()), 31)
+        np.testing.assert_array_equal(v[3215:, :3215], 0)
+        np.testing.assert_array_equal(v[3215:, 3215:], np.eye(31))
+        np.testing.assert_array_equal(s[3215:], 0)
+        full = gls(s, x, v, np.arange(len(s)))
+        self.assertAlmostEqual(amplitude * full.chi2**0.5, 3.8652349, 6)
+        self.assertGreater(amplitude * full.chi2**0.5, LIMIT)
+        fewer = gls(s, x, v, np.arange(len(s) - 1))
+        self.assertLess(amplitude * fewer.chi2**0.5, LIMIT)
+        # Assign one distance per host to absorb the step on all host stars.
+        step, design, metric = trials["existing"]
+        offsets = np.linalg.lstsq(design[:2150, :37], step[:2150], rcond=None)[0]
+        residual = step - design[:, :37] @ offsets
+        np.testing.assert_allclose(np.delete(residual, np.s_[3130:3207]), 0, atol=1e-12)
+        block = metric[3130:3207, 3130:3207]
+        z = residual[3130:3207]
+        u = np.linalg.solve(block, np.ones(77))
+        r = z - (u @ z / u.sum())
+        self.assertAlmostEqual(
+            amplitude * (r @ np.linalg.solve(block, r)) ** 0.5, 3.5134709, 6
+        )
+
+    def test_design_refuses_dependence_and_bad_upper_certificate(self):
+        data = list(self.data)
+        data[2] = data[2].copy()
+        data[2][0, 3130] = data[2][3130, 0] = 1e-6
+        with self.assertRaises(AssertionError):
+            experiments(data)
+        # One exact row. With a deliberately poor inverse proposal the
+        # remainder term must restore the upper bound.
+        s, x, v = np.ones(1), np.eye(1, 46), np.array([[0.25]])
+        beta = np.zeros(46)
+        beta[0] = 0.5
+        for u in (0, 1, 2):
+            bound = upper_bound((s, x, v), beta, np.array([u]), 3, Fraction(1))
+            self.assertEqual(bound, 1 + 3 * 25)
+        with self.assertRaises(ValueError):
+            upper_bound((s, x, v), beta, np.zeros(1), 3, Fraction(0))
 
 
 if __name__ == "__main__":

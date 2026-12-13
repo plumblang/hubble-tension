@@ -1,0 +1,30 @@
+-- One-magnitude basis vector. Scale its response after the nuisance projection.
+import ladder
+import field
+
+assumption regime.constant_step: regime
+  "Only the 32 possibly unscreened host populations receive a common shift at the 0.4 Mpc potential threshold. M31's uniform shift is absorbed by its distance."
+assumption stat.supernova_design: statistical
+  "Use the retained calibration covariance as a metric. An extra standardized supernova independently constrains its host modulus plus M_B with sigma 0.1 mag."
+
+artifact params: Axes from "data/${mask}_columns.json" rows $columns
+artifact rows_used: Axes from "data/${mask}_index.json" rows $n
+artifact channels: FITS from "data/${mask}_x.fits" axes params, rows_used
+artifact metric: FITS from "data/${mask}_v.fits" axes rows_used, rows_used
+artifact signal: FITS from "data/${mask}_s.fits" axes rows_used
+
+inference shifted: Vector[rows_used, mag] {
+  value signal
+  noise gaussian(cov = metric) assuming stat.supernova_design
+  derived from benchmark.response_only, calibration_inputs, mw_inputs
+  conditioned on fixed_design requires regime.constant_step, regime.fixed_response,
+      ontology.threshold, regime.field_box
+}
+
+fit projected: shifted ~ linear(channels) as q
+  assuming regime.constant_step, regime.fixed_response, ontology.threshold,
+      regime.field_box, stat.supernova_design
+  emit (M_B: sn.m_b_pantheon_plus = q["M_B"])
+  accept chi2 <= $budget
+  expect $expected
+  by validated_gls

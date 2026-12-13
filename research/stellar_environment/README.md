@@ -156,6 +156,65 @@ outside the box, stellar self-screening, other field rules and changes to
 the anchors can invalidate it. R22 and the campaign use different
 reductions of overlapping observations. No new primary verdict follows.
 
+## Would more Cepheids in these same hosts suffice?
+
+Consider just the **known constant step** on the 32 hosts above. Freeze its
+amplitude at $A=C/0.88170611\simeq0.1745441$ mag using the original fit.
+Do not rescale the signal when changing the design. This is a fixed-direction
+experiment, separate from the worst-case question. A size-0.005 test needs
+$D\ge \Phi^{-1}(0.995)+\Phi^{-1}(0.90)\simeq3.857381$ for 90% power.
+
+Even perfectly measured Cepheids in these hosts leave power below **82.58%**
+with the present supernova information. Shift each affected host's distance
+to absorb its entire Cepheid step. This makes the stellar rows identical
+under the two explanations, and displaces just the corresponding supernova
+equations. Fit one free intercept to these 77 rows, giving $D\simeq3.51347$.
+This explicit rival bounds the distance to the nearest rival from above.
+The supernova covariance has zero cross-block entries here. The ceiling
+requires every added stellar measurement to share its host step and have
+no noise correlation with the supernovae. Independent geometry or a
+within-host stellar signature could break the argument.
+
+Instead, keep the original stellar precision. Allow extra independent
+standardized supernovae with 0.1 mag Gaussian error, distributed freely
+among these same 37 hosts. Each measures its host modulus plus $M_B$.
+In this ideal design **31 events are necessary and sufficient** for 90%
+power against this particular alternative. One allocation is 13 in NGC 1365,
+five in NGC 4639, four in NGC 3972, two each in NGC 1448, 3447 and 4424,
+and one each in M101, NGC 4536 and NGC 7329. Its power exceeds 90.136%.
+No allocation of 30 exceeds 89.957%. These are distinct hypothetical
+events. Multiple light curves of one explosion cannot supply them.
+
+To see why every smaller allocation fails, let $s$ be the unit step,
+$Q(r)=r^TV^{-1}r$ and $a_h$ the row for a new event in host $h$.
+For any proposed nuisance vector $b$, minimizing over the nuisance
+coefficients for the actual allocation can only decrease the score.
+
+$$
+ D_n^2/A^2 \le Q(s-Xb) + 100n\max_h(a_h b)^2 .
+$$
+
+[The verification script](design.py) uses a continuous allocation to propose
+$b$. Its optimality is immaterial. With $r=s-Xb$, any approximate $u$
+and the native scaled eigenvalue floor $m$ described below,
+
+$$
+ Q(r) \le 2u^Tr-u^TVu+\|S(r-Vu)\|^2/m.
+$$
+
+Exact integer products certify the upper bound. Three [native GLS
+fits](design.plumb.in) enclose the original response, the intercept fit
+and the feasible 31-event design. The extra rows are scaled by ten so their
+variances are exactly one. A diagnostic cut of 488 on the unit-step score
+checks the expected conflict. The power proof separately uses the fitted
+amplitude enclosure and rational Gaussian integrals.
+
+These are prospective repetitions of the **whole** specified experiment.
+They do not give conditional power after seeing the current outcomes.
+The model, precision and arbitrary placement are illustrative. No observing
+rate, independence in real hosts, unknown-field guarantee or discovery
+claim follows.
+
 ## Numerical checks and replay
 
 [Plumb](study.py) checks the source hashes, reviewed lock, exact mask
@@ -198,7 +257,7 @@ It requires less than $10^{-7}$ mag error for each fit individually.
 
 From the study root use the [same dependencies and Plumb source](../cepheid_response/README.md#reproduce).
 The two extra files contain published stellar identifiers and field data.
-The generated workspace requires about 370 MB.
+The two generated workspaces together require about 450 MB.
 
 ```sh
 base=research/stellar_environment
@@ -210,5 +269,7 @@ curl -fsSL "https://raw.githubusercontent.com/marcushogas/Distance-Ladder-Fifth-
 python -B "$base/study.py" --source ../plumb "$R22_INPUTS" "$work/study"
 python -B "$base/study.py" --source ../plumb --replay "$R22_INPUTS" "$work/study"
 python -B "$base/sensitivity.py" "$R22_INPUTS"
+python -B "$base/design.py" --source ../plumb "$R22_INPUTS" "$work/study" "$work/design"
+python -B "$base/design.py" --source ../plumb --replay "$R22_INPUTS" "$work/study" "$work/design"
 python -B -m unittest discover -s "$base"
 ```
