@@ -1,0 +1,105 @@
+-- Fixed one-vector design. Masks, magnitude shifts and units follow colour.plumb.
+-- The four integer rows are the projected scores up to positive rescaling.
+role colour.mask "One binary response pattern on the ten paired hosts"
+role nonlinear.host "Fixed colour in mmag, filter flag, variance in mmag squared and four coefficients"
+role nonlinear.knot "One interior point of the boundary on the quarter-unit grid"
+role nonlinear.budget "Outward bounds for one vector of ten galaxies"
+artifact patterns: Axes from "data/masks.json" rows 45
+artifact masks: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/masks.csv" axes patterns rows 45
+artifact powers: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/powers.csv" axes patterns rows 45
+artifact galaxies: Axes from "data/scores.json" rows 10
+artifact scores: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/scores.csv" axes galaxies rows 10
+artifact joins: Axes from "data/bends.json" rows 39
+artifact bends: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/bends.csv" axes joins rows 39
+artifact experiments: Axes from "data/budget.json" rows 1
+artifact budget: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/budget.csv" axes experiments rows 1
+
+assumption ontology.binary_field: ontology
+    "Use the colour study's 45 exhaustive masks and maximal responding weights, three screened anchors, binary step and normalized tip law at the specified calibration benchmark."
+assumption regime.fixed_design: regime
+    "Hold membership, colours, reductions and filters fixed. Allow arbitrary intercept, common slope and filter offset under both hypotheses, separately for each alternative."
+assumption stat.host_experiment: statistical
+    "Only the ten Cepheid minus tip differences are random. Assume Gaussian errors with the fixed diagonal host variances conditional on this design."
+assumption regime.external_probability: regime
+    "Python checks score construction, knot alignment, projections, rounding and probability enclosures. Convex acceptance along each ray and the likelihood mixture argument are external."
+
+def bright(x) when 0 <= x <= 0.15 = 11.25 * log10(1+x)
+def signal(x) when 0 <= x <= 0.15 =
+    bright(x) - 2.5 * log10((1 - 0.04663 * (1+x)^8.389) / (1 - 0.04663))
+def encloses(wlo,whi,xlo,xhi,tlo,thi) =
+    if 0 < wlo and wlo <= whi and whi <= 1 and 0 < xlo and xlo < xhi and xhi < 0.15 and
+        whi * bright(xlo) < bright(0.032) and bright(0.032) < wlo * bright(xhi) and
+        0 < tlo and tlo < signal(xlo) and signal(xhi) < thi then 1 else 0
+claim minimum_signals: sum(r in masks,
+    encloses(r["w_lo"],r["w_hi"],r["x_lo"],r["x_hi"],r["t_lo"],r["t_hi"])) == 45
+  assuming ontology.binary_field
+  expect conditional_result
+  by interval_enclosure
+
+claim null_calibration:
+    sum(i in scores,i["r"]) == 0 and sum(i in scores,i["r"]*i["k"]) == 0 and sum(i in scores,i["r"]*i["q"]) == 0 and
+    sum(i in scores,i["y"]) == 0 and sum(i in scores,i["y"]*i["k"]) == 0 and sum(i in scores,i["y"]*i["q"]) == 0 and
+    sum(i in scores,i["b"]) == 0 and sum(i in scores,i["b"]*i["k"]) == 0 and sum(i in scores,i["b"]*i["q"]) == 0 and
+    sum(i in scores,i["c"]) == 0 and sum(i in scores,i["c"]*i["k"]) == 0 and sum(i in scores,i["c"]*i["q"]) == 0
+  assuming regime.fixed_design
+  expect conditional_result
+  by exact_rational
+claim filter_specific_slope: sum(i in scores,i["r"]*i["k"]*i["q"]) == 0
+  assuming regime.fixed_design
+  expect conflict exact_witness
+  by exact_rational
+
+def yy = sum(i in scores,i["y"]^2*i["v"])
+def bb = sum(i in scores,i["b"]^2*i["v"])
+def cc = sum(i in scores,i["c"]^2*i["v"])
+def yb = sum(i in scores,i["y"]*i["b"]*i["v"])
+def yc = sum(i in scores,i["y"]*i["c"]*i["v"])
+def rho_squared(cov,v,w) when v > 0 and w > 0 = cov^2/(v*w)
+claim covariance:
+    sum(i in scores,if i["v"] > 0 then 1 else 0) == 10 and sum(i in scores,i["r"]^2*i["v"]) > 0 and
+    sum(i in scores,i["r"]*i["y"]*i["v"]) == 0 and sum(i in scores,i["r"]*i["b"]*i["v"]) == 0 and
+    sum(i in scores,i["r"]*i["c"]*i["v"]) == 0 and yb > 0 and yc > 0 and
+    rho_squared(yb,yy,bb) < 0.5 and rho_squared(yc,yy,cc) < 0.5
+  assuming regime.fixed_design, stat.host_experiment
+  expect conditional_result
+  by exact_rational
+claim degenerate_score: rho_squared(0,0,1) == 0
+  expect blocked domain_violation
+  by interval_enclosure
+
+claim concave_boundary: sum(j in bends,if 2*j["center"] > j["left"]+j["right"] and
+    (j["left"]-j["center"])^2 > 0 and (j["right"]-j["center"])^2 > 0 then 1 else 0) == 39 and
+    sum(j in bends,if j["x"] == -4.75 and j["left"] < j["center"] then 1 else 0) == 1 and
+    sum(j in bends,if j["x"] == 4.75 and j["right"] < j["center"] then 1 else 0) == 1
+  assuming regime.fixed_design, regime.external_probability
+  expect conditional_result
+  by exact_rational
+claim size_budget: sum(r in budget,if r["cut_b"] == 3.679 and r["cut_c"] == 3.708 and
+    r["primary_hi"] > 0 and r["error_hi"] > 0 and r["b_hi"] > 0 and r["c_hi"] > 0 and
+    r["primary_hi"]+r["error_hi"]+r["b_hi"]+r["c_hi"] < 0.004991730 then 1 else 0) == 1
+  assuming regime.fixed_design, stat.host_experiment, regime.external_probability
+  expect conditional_result
+  by exact_rational
+claim ray_floors: sum(r in powers,if r["aux"]^2 == r["aux"] and r["error_hi"] > 0 and
+    0.152467 < r["rejection_lo"]-r["error_hi"] and r["rejection_lo"] <= 1 then 1 else 0) == 45
+  assuming ontology.binary_field, regime.fixed_design, stat.host_experiment, regime.external_probability
+  expect conditional_result
+  by exact_rational
+claim four_alternatives: sum(r in powers,r["weight"]) == 100000 and
+    sum(r in powers,if r["weight"] < 0 then 1 else 0) == 0 and
+    sum(r in powers,if r["weight"] > 0 then 1 else 0) == 4 and
+    sum(r in powers,if r["x1"]^2 < 7^2 and r["x2"]^2 < 8^2 and r["x3"]^2 < 8^2 then 1 else 0) == 45
+  assuming ontology.binary_field, regime.fixed_design, regime.external_probability
+  expect conditional_result
+  by exact_rational
+claim mixture_ceiling: sum(r in budget,if r["multiplier"] == 16.06 and r["h"] > 0 and
+    0.4*(2*0.0000001+0.00000001) < r["tv"] and r["excess_hi"] > 0 and r["exterior_hi"] > 0 and
+    0.005*r["multiplier"]+r["excess_hi"]+r["exterior_hi"]+r["tv"] < 0.154829 then 1 else 0) == 1
+  assuming ontology.binary_field, regime.fixed_design, stat.host_experiment, regime.external_probability
+  expect conditional_result
+  by exact_rational
