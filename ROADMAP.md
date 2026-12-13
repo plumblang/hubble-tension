@@ -1,80 +1,88 @@
-# Hubble literature study protocol
+# Hubble study protocol and research priorities
 
-Plumb owns the observational backbone and its uncertainty model. This repository owns the control and one standardized analysis per proposed idea. The README pins the build and [triage index](triage_report.md).
+**2026-12-13** · [Pinned build and reproduction](README.md) · [Campaign index](triage_report.md) · [Evidence still required](GAPS_FOR_PLUMB.md)
 
-## 1. Core principle: checker, not estimator or swarm
+Can one physical model satisfy the same observations at one common setting, and does it predict anything that an ordinary calibration change cannot reproduce?
 
-- **Plumb verifies fits; it is not an MCMC or theory-generation engine.** External optimizers propose witnesses (`--witness`) and linear-system reductions; the pure Rust kernel checks published summaries, certifies GLS solutions (`fit ... projected by B`) and dual bounds, and runs native exact affine elimination plus interval branch-and-bound on at most 4 nonlinear parameters. Every receipt replays deterministically with zero external processes.
-- **Plumb is a simple tool that agents build their own scaffolds around.** Plumb provides a self-discoverable backbone, strict candidate quarantine, honest verdicts, and actionable diagnostics. It does **not** embed an autonomous LLM swarm, Librarian clustering, Breaker orchestration, or campaign-tracking machinery.
-- **Structural checks run first** (scaling degeneracies, identifiability, conditioning, cycles, data-leaf/release aliasing) as millisecond kill-switches, while every headline claim rests on a certified numerical enclosure over byte-pinned data.
+The control and 20 mechanisms share a frozen observational test. Of the 20 primary boxes, 18 are incomplete, [one conflicts](analyses/ide_h_rho_dm/receipts/primary_box/report.md) and [screened gravity accommodates the tension](analyses/screened_fifth_force/receipts/primary_box/report.md). Of the 18 incomplete boxes, 16 lack both BAO and early CMB coverage. The [baseline](baseline/README.md) fails jointly even though [each proper pair](baseline/core_controls.plumb) of its three-observation core admits a witness.
 
----
+## 1. Which evidence would change the result?
+
+| Order | Scientific question | Evidence required to advance |
+|---|---|---|
+| 1 | How would the actual distance fit respond to a changed star? | Reproduce the unperturbed 37 host distances, then distinguish the [two operators with identical output covariance](research/stellar_population/transfer/README.md) using production weights or controlled injections. Include selection and calibration refitting. |
+| 2 | Which observations and errors are shared? | Identify both [Pantheon+ covariance axes](research/pantheon_axes/README.md) by source keys, propagate the [77-curve residuals and retained shape](research/stellar_joint/README.md), and establish the [same-host training and exposure covariance](research/stellar_reductions/README.md). |
+| 3 | Can a fresh measurement distinguish stellar gravity from calibration? | Apply the same physical field rule to both samples. Require separation from the [matched rival](research/stellar_calibration/README.md) across allowed populations, field errors and [selection changes](research/stellar_population/SELECTION.md), with achievable precision. |
+| 4 | Can altered early physics predict what a survey would recover? | Start with [axion-like early dark energy](research/ede_transfer/README.md). Recover known injections through the actual survey estimator and bound the response of the CMB and BAO likelihoods over the claimed domain. |
+| 5 | Which other proposals survive independent checks? | Qualify the [remaining transfers](GAPS_FOR_PLUMB.md), calibrate the controls and register independent encodings before increasing the sample or estimating rates. |
+
+The [research calculations](research/) use existing observations or simulations. They inform future tests. Changing a reduction, prior, acceptance cut or membership requires a separately identified analysis, matched controls and review. Keep the original positional likelihood, registered cases and receipts available for comparison.
 
 ## 2. Verdict vocabulary
 
-Read the scientific fields of `body.audit_summary` separately. The empirical result says whether the evidence supports agreement, conflict or neither within the tested domain. Coverage records whether all required checks ran. A certified conflict can coexist with missing data. Study admission applies the price and free-parameter limits independently. The [campaign interpretation](research/10-audit-interpretation.md) gives counts and worked examples.
+Read `body.audit_summary` together with the block findings, coverage, excluded observations, open goals, tested domain and study admission. [Interpretation and worked examples](research/10-audit-interpretation.md)
 
-| Summary label | Meaning |
+| Summary | What it establishes |
 |---|---|
-| `contradicted` | A required test fails. For empirical exclusion, inspect the certified bound and the domain it covers. A failed independent control need not establish a conflict for the candidate. |
-| `incomplete` | A required test lacks admissible evidence or falls outside the joint analysis. |
-| `consistent` | The required checks pass with complete coverage and compatible parameter assignments, including any joint budgets. |
-| `accommodation` | An added parameter responds only to observations in the certified baseline conflict core. Inspect the refit and reader evidence. |
-| `systematics_limited` | Allowed deterministic systematic shifts can change a budget decision. |
-| `unaffected` | The test leaves added freedom unused or identifies a degeneracy. Inspect the individual readers and secondary labels. |
-| `unresolved` | The calculation could not certify a result within its numerical or search limits. |
+| `contradicted` | A required check fails. Identify whether the conflict belongs to the candidate or to a required control. State the domain covered by the certificate. |
+| `incomplete` | A required observation or joint check lacks admissible evidence. |
+| `consistent` | All required checks have coverage and compatible parameter assignments under the stated premises and budgets. |
+| `systematics_limited` | Allowed bounded systematic shifts can change the decision. |
+| `unaffected` | Added freedom is unused or degenerate for this test. Inspect which predictions read it. |
+| `unresolved` | The available numerical or search procedure cannot certify a decision. |
+| `accommodation` | Added freedom responds only to observations in the certified baseline conflict core. A separate predictive test is needed. |
 
-- Static refusals exit with code 2 before audit receipt emission. The campaign uses `plumb audit --json` to report the diagnostic code, message and source position when available.
+A witness establishes existence. A failing point alone cannot exclude the whole box. A fixed slice can still profile nuisances. A certified conflict can coexist with gaps elsewhere. Keep secondary labels. Static refusal exits with code 2 before an audit receipt and must remain visible in the study record.
 
-**Explicitly deferred (not needed for literature triage):**
-- **`Explains` / campaign-multiplicity scoring:** Requiring prequential held-out log-score gain $\ge \ln(N_q/\alpha)$ across a sequential search campaign plus sealed future predictions. Paper II claims no "explains"—it reports `Consistent` survivors alongside their full assumption ledger, auxiliary-scope columns, and open checks.
-
----
+Of 264 registered audits, 52 show empirical agreement, 35 conflict and 177 remain undetermined. Coverage is incomplete in 29 of the conflicts. Of the agreements, 28 exceed the study limits. The same observations recur across audits. The three [outside-fit conflict groups](triage_report.md#conflicts-outside-the-fitted-data-and-the-control-conflict) still require checks of shared calibration and rate dependence.
 
 ## 3. Fidelity tiers and conditioning-driven promotion
 
-| Tier | Hubble-flagship inputs | Role |
-| --- | --- | --- |
-| **T0** | Published scalars with explicit conditioning: $H_0$, $M_B$, $a_B$, BAO $h\cdot r_d$, Planck $r_d$, BBN $\omega_b$, H0DN Table 4. | Sanity checks, structural scaling kills, quick routing. |
-| **T1** | Correlated compressed likelihoods: DESI DR2 13-row BAO + covariance, early-$\Lambda$CDM $(\theta_*, \omega_b, \omega_{bc})$ 3×3 block, Cooke D/H and Aver helium with explicit central-rate BBN responses, the Pantheon+ calibrator and SH0ES-excised shape bins with their signed cross-covariance, the analytic drag ruler, correlated chronometers, globular-cluster age. | **Primary triage backbone** (`std.cosmology.expansion`). |
-| **T2** | Byte-pinned primary data vectors: SH0ES R22 FITS $y, L, C$ ($3492\times 47$), Pantheon+ (1701 SNe), DES-Dovekie, H0DN covariances. | Native re-derivation (`M1`), baseline tier coherence, finalist deep-checks. |
-| **T3** | Optional versioned external backends (CLASS/CAMB Boltzmann codes; full Planck, ACT, SPT TT/TE/EE likelihoods) behind versioned pins and code-discrepancy bounds. | Optional depth for finalists only. Always tagged **backend-evaluated**, never kernel-certified. |
+| Tier | Example inputs | Permitted use |
+|---|---|---|
+| T0 | Published H₀, absolute magnitude, flow intercept, ruler or baryon-density summaries | Check dimensions, scale and degeneracies under the named conditioning. |
+| T1 | Correlated distance ratios, the early CMB compression, BBN responses, projected calibrator and shape, clocks and age | Compare a common prediction to the registered budgets below. |
+| T2 | R22 FITS equations and covariance, 1,701 Pantheon+ light curves, Dovekie and H0DN data, bandpowers and survey windows | Recompute a reduction or compare nearer to the recorded observable. Retain every selection and calibration assumption. |
+| T3 | External CLASS, CLASS-EDE or CAMB calculations and applicable likelihoods | Record backend identity, settings, controls and discrepancy bounds. Mark results as backend-evaluated. A checked projection does not certify the solver. |
 
-Photometry, crowding simulations, SALT2/SALT3 fits, and BBC pipelines are **out of scope** and enter only as named upstream assumptions.
-
-**Conditioning-driven promotion:** A candidate blocked on an observation's `conditioned on ... requires` clause is never excused. If the primary backbone already uses the deepest available T1/T2 block directly (e.g., a native drag ruler + early CMB 3×3 rather than Planck's published $r_d$), a proposal modifying pre-recombination physics cleanly returns `Incomplete → escalate_tier` naming the exact deeper tier (full CMB damping tail at T3) required to decide it. Explicit `supersedes` substitution rules are useful when T0 and T1 summaries coexist in the same scope, and remain an optional refinement.
-
----
+When the candidate changes a premise behind an inference, trace the reduction back to the first observation the theory can predict. Follow applicable referee-declared `supersedes` routes and report missing predictions, data, broken premises or unproved assumptions. An available data vector alone cannot establish the physical transfer. Retain the gap until the deeper observation has matching axes, uncertainty, domain and conditioning.
 
 ## 4. Cross-module factor form and stacking gates
 
-Cross-module fit outputs (`fit ... emit` → `body.emitted`, consumed via `pin`) are **affine-Gaussian-plus-box factors**, never posterior samples, KDEs, or opaque likelihood handles. Each factor carries:
-1. Certified value and statistical covariance $\Sigma_{\mathrm{stat}}$ on typed axes/units;
-2. Signed loadings on shared Gaussian nuisances by canonical `(module, symbol)` key;
-3. Deterministic `bounded` systematic responses kept strictly outside $\Sigma_{\mathrm{stat}}$ so shared bounds add coherently and cancel cleanly;
-4. Primitive data leaves (row/object/catalogue/release IDs), assumption ledger, conditioning, and `valid when` domain;
-5. For projected singular covariances (`projected by B`), verified range projection, null dimension, and discarded-contrast diagnostics.
+A `fit ... emit` result in `body.emitted` supplies an affine-Gaussian-plus-box factor to `pin`. It carries values and statistical covariance on typed axes, signed loadings on canonical Gaussian nuisances, separate deterministic bounds, data leaves, assumptions, conditioning and validity. For `projected by B`, retain the range certificate, null dimension and discarded contrasts.
 
-**Parameter semantics:** `fix` (witness on `Compared`, load-bearing premise on `Conflict`), `free p in [a, b]` (profiled box, finite endpoints enter ledger on `Conflict`), `pin p from upstream.p` (adds emitted factor with full covariance, nuisances, bounds, leaves, and ledger), and analytic Gaussian `marginalise` only on declared Gaussian nuisances.
+Compare against a joint fit. Sequential use requires all five checks.
 
-**Joint vs. sequential stacking:** The joint fit is ground truth. Sequential `pin` is licensed only when all five gates pass: affine/certified coordinate transfer, full shared-parameter covariance, disjoint data leaves (down to row/object/release IDs), canonical nuisance/bound propagation without double-counting (`includes` / `BoundedInCovariance`), and satisfied `conditioned on` + `valid when` domains. Any failure refuses (`Blocked`) and forces a joint fit.
+1. Certify the affine coordinate transfer over the claimed domain.
+2. Retain the full shared-parameter covariance.
+3. Establish disjoint primitive rows, objects and releases for independent factors.
+4. Pool common nuisance and bounded responses by canonical symbol with signs intact. Check which uncertainties the covariance already includes. Never add a deterministic limit as statistical variance.
+5. Satisfy `conditioned on` and `valid when` for every link.
 
----
+If a check fails, withhold the sequential score. A joint model must account for the actual dependence. Record fixed values and the finite limits of free parameters for any exclusion. Only declared Gaussian nuisances admit analytic Gaussian marginalisation. Compare perturbation responses as well as fitted centres when transferring to a changed physical law.
 
 ## 5. Frozen study scopes
 
-The primary scope is `std.cosmology.expansion`. Each listed budget is an executable χ² cut. An empty overlap exclusion list describes the registered data leaves. Cross-calibration covariance remains a separate empirical question.
+[Plumb's standard library](https://github.com/plumblang/plumb/blob/4c304336812c815550d33ce10b65d553af3e6c2b/std/cosmology/expansion.plumb) owns `std.cosmology.expansion`. Each of the eight observations has its own χ² limit. One shared witness must clear each applicable cut. A sum of scores has no additional acceptance limit. Companion scopes can choose different witnesses.
 
-| Block | Observations and budgets |
+| Primary observation | Input | Limit |
+|---|---|---:|
+| Ladder | Pantheon+ calibrator absolute magnitude, 77 light curves | 9 |
+| Supernova shape | 20 bins from 1,298 retained curves, with the signed cross-covariance to the calibrator | 40 |
+| BAO | DESI DR2, 13 ratios | 25 |
+| Early CMB | Compressed three-coordinate Gaussian | 9 |
+| Deuterium | Cooke D/H with Fields central rates in the baseline | 9 |
+| Helium | Aver abundance | 9 |
+| Clocks | 15 correlated Moresco BC03 chronometers | 25 |
+| Age | Valcin cluster age with shared stellar-scale bound | 9 |
+
+| Companion under `std.cosmology` | Observations and χ² limits |
 |---|---|
-| ladder | Pantheon+ $M_B$ from 77 calibrator light curves, 9. The joint fit retains the signed cross-covariance with the 20 shape bins from the same release. The Dovekie companion uses the separate R22 magnitude marginal. |
-| sn_shape | 20-bin SH0ES-excised Pantheon+ magnitudes, 40. |
-| bao | DESI DR2 13-row distance ratios, 25. |
-| early | Early CMB Gaussian, Cooke D/H (Fields central rates in the baseline), Aver helium, 9 each. |
-| clocks | Correlated 15-row Moresco BC03 chronometers, 25. |
-| age | Valcin cluster age with shared stellar-scale bound, 9. |
-
-The study companions under `std.cosmology` are `growth` (DESI DR1 LRG2 and DES Y6, 9 each), `expansion.dovekie` (Dovekie 22-bin magnitude, 27; DR2 BAO, 25; R22 magnitude marginal, 9), `expansion.h0dn` (V00 joint magnitude/Hubble factor, 9; early CMB, 9; DR2 BAO, 25), `same_host` (10 paired moduli, 18) and `duality` (Artola flat-background tilt, 9). The growth reference alone carries the free fluctuation amplitude. The DESI tracer overlap excludes an independent DR1-growth plus DR2-BAO likelihood.
+| `growth` | DESI DR1 LRG2 and DES Y6, 9 each. Only the growth reference has a free fluctuation amplitude. DR1 growth and DR2 BAO share tracers. |
+| `expansion.dovekie` | 22-bin Dovekie magnitudes 27, DR2 BAO 25, R22 magnitude marginal 9 |
+| `expansion.h0dn` | V00 joint magnitude and Hubble factor 9, early CMB 9, DR2 BAO 25 |
+| `same_host` | Ten paired moduli, 18 |
+| `duality` | Artola flat-background tilt, 9 |
 
 Dovekie uses one additive magnitude offset for the released DES and legacy moduli. Its common range is [−1, 1] mag. At the lowest bin, $z=0.02757962$, the study boxes give $0.79<E(z')<1.25$ for $0\le z'\le z$. The modulus lies between 34.64 and 36.27 mag before the offset. The observed 35.41521 mag and the marginal bound $|r_1|\le\sqrt{27 C_{11}}<0.115$ mag already restrict a feasible offset to the declared range. The R22 marginal constrains its own magnitude coordinate individually. SN 2001ah also enters Dovekie, so the joint witness covers Dovekie and BAO and excludes R22. [DES release definition of MU](https://github.com/des-science/DES-SN5YR/blob/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/README.md)
 
@@ -82,67 +90,28 @@ As a numerical cross-check, adaptive integration of the late-time distances at t
 
 The H0DN compressed fit fixes $q_0=-0.55$ and $j_0=1$ in its flow intercept. The control grants that approximation, while CPL requires a new flow reduction. The screened proposal also needs a network-wide mapping from the stellar response to the released coordinates. [H0DN intercept implementation](https://github.com/StefCas789/H0DN/blob/cc0a4b9f36e65470d514f254a3c5cffa463fbd94/h0_constrainer/h0_constrainer/intercept.py)
 
-The primary and companions keep their explicit limits of 12 price units and four additional free parameters. The price counts added parameters relative to the common reference ancestor. Parameters used exclusively by another loaded frozen scope can be absent from this probe. Inspect its block findings as well as its overall status. The scope IDs, data, budgets and study revision belong in each published analysis.
+Admission permits 12 price units and four additional free parameters relative to the common reference. Report both separately from numerical agreement. The [equivalent expressions](research/stellar_population/central/README.md) with prices 15 and 12 illustrate why this policy cannot rank physical plausibility. Record changes in scope-specific readers and in literal charges when comparing encodings.
 
 ## 6. Per-candidate latency targets
 
-| Tier | Warm target (single candidate) | Notes |
-| --- | --- | --- |
-| **T0** | $\le 50\text{ ms}$ | Structural checks + scalar comparisons. |
-| **T1** | $\le 1\text{ s}$ witness check; $\le 10\text{ s}$ box certify (p50) | Measured end-to-end below, including fallback search when a submitted point fails. |
-| **T2** | $\le 60\text{ s}$ on cached SPD certificate | Cold SPD proof $\le 120\text{ s}$ (8 cores, $\le 2\text{ GiB}$ RSS). |
-| **T3** | External backend time (optional) | $\le 1\text{ s}$ in kernel to emit `Incomplete` / `escalate_tier`. |
+| Tier | Target | Measurement |
+|---|---|---|
+| T0 | ≤50 ms | Warm structural and scalar checks |
+| T1 | ≤1 s for a witness, ≤10 s median for boxes | Include loading, all blocks, fallback search and output. Report individual exceptions. |
+| T2 | ≤60 s with a cached SPD certificate | Cold SPD proof ≤120 s on eight cores with ≤2 GiB RSS |
+| T3 | ≤1 s in the kernel to identify a missing deeper check | Report external solver time separately |
 
-Strategy: accelerate witness-first evaluation (`--witness`), dependency-aware quadrature/prefix memoization, and cached SPD certificates—never weaken certification tolerances or drop box verification.
-
----
-
-### Measured primary audit latency
-
-Elapsed wall time includes loading the locked workspace, checking every block and writing both output files. The Intel Core i9-9900K used a release build and warm covariance certificates. Each revised box median uses three runs. The two witness runs came from receipt generation and replay. Compiler verification shared the machine during part of the measurements. The original primary used the correlated R22 flow projection, and the revised primary uses its magnitude marginal.
-
-| Candidate | Previous box p50 (s) | Revised box runs (s) | Revised box p50 (s) | Previous witness (s) | Revised witness runs (s) |
-|---|---:|---|---:|---:|---|
-| Flat ΛCDM | 20.48 | 4.97, 2.55, 2.61 | 2.61 | 19.71 | 3.72, 2.07 |
-| CPL | 67.33 | 31.23, 30.15, 30.72 | 30.72 | 593.54 | 30.55, 30.08 |
-| Screened fifth force | 20.57 | 6.48, 6.36, 6.43 | 6.43 | 23.18 | 5.08, 4.99 |
-
-In this benchmark the ΛCDM and screened boxes met the 10 s median target. The historical CPL box and all three witness runs exceeded their targets. The CPL run continued searching after its reconstructed point failed the compressed CMB budget. The literature-point runs below use pinned cosmological coordinates.
-
-At Plumb commit `49cf6d7`, a warm release-build replay of all receipts produced these primary wall times. Each cell is one complete run, including scope loading and writing its receipt. The broad CPL box declines standard early transfer; the historical conditional box still took 30.509 s and returned unresolved. Each broad case met 10 s in this run with uncovered observations. Each at-claim case exceeded 1 s.
-
-| Literature case | Prior box (s) | At claim, study nuisances profiled (s) |
-|---|---:|---:|
-| Axion-like EDE | 1.942 | 1.137 |
-| ACT radiation | 2.427 | 1.240 |
-| ACT electron mass | 3.029 | 1.131 |
-| DESI CPL | 4.447 | 5.265 |
+Use [the measured protocols](GAPS_FOR_PLUMB.md#numerical-integration-and-complexity). A fresh CLI and persistent `serve` workers have different cache behaviour. The [campaign regression checks](scripts/triage.py) compare medians and individual timings to the committed record. Never trade away a row, tolerance, refusal or box proof to meet a timing target.
 
 ## 7. Study and publication gates
 
-- Run the baseline and each mechanism with the same primary and companion scopes. Keep reconstructed witnesses and paper-quoted estimates explicitly distinguished.
-- A calibrated baseline exclusion, omission controls and predictive-surplus controls are required before making a corpus-wide counter-constraint claim. The primary with separate CMB, deuterium and helium blocks certifies the baseline conflict. Each proper pair of the three-observation core has a verified shared point in the original box.
-- Refit the source-ordered R22 FITS data, qualify shared calibration against the excised Pantheon+ sample, and bound the uniform residuals of the fast response functions before publishing Paper II.
-- Preregister the sample and double encoding. Record membership and overlap of each conflict core with the original likelihood. Count a core requiring the local absolute calibration as a tension-resolution test. Count a separate external counter-constraint only when a certified conflict remains without the tension-defining calibration and its data lineage is qualified. Report rate-prescription dependence and distinguish fixed points from full mechanism boxes. Preregister thresholds and calibrate them by dimension. The working χ² cuts alone do not establish a five-sigma claim.
-- Develop deep-tier or external CLASS/CAMB checks only where named unsupported assumptions require them. Full spectra and credible-interval likelihoods remain open for appropriate mechanisms.
-
-### Editorial benchmarks
-
-All ten of the first editorial corpus benchmarks are now audited on the shared primary and companion scopes: cold NEDE, PMF baryon clumping (`recombination-pmf-mhd`), sign-switching vacuum, interacting vacuum (`ide-vacuum-h-rho-de`), distance-dependent Cepheid crowding, SN Ia host-mass step, compensated $\Lambda$LTB void (`local-void-gr-compensated-ltb`), self-interacting dark radiation (`radiation-constant-fluid`), quartic early modified gravity (`emg-quartic-positive-xi`), and Wess–Zumino stepped dark radiation (`radiation-wzdr-step`). Each analysis records its source references, parameter domain, witness provenance, and open conditioning obligations in its `README.md` and [triage index](triage_report.md). [Selection protocol](research/corpus/README.md#proposed-preregistration)
+- **Reproduction.** Use the [pinned compiler](README.md), verified data and workspace lock. Run the reference and every registered case. Retain failed fits and distinguish supplied witnesses from reported paper points. List every difference in inputs, score bounds, decisions and admission for a revised analysis.
+- **Independent prediction.** Evidence used to choose the hypothesis, target, weights or calibration is development evidence. Before accessing any unused outcome, record rivals, shared inputs, decision rule, target power, systematic allowances, multiplicity and stopping conditions. If a rival can reproduce the proposed signal, leave the outcome unused.
+- **External conflict.** Compare each minimal conflict core to both the baseline and the fitted paper data. A conflict requiring the tension-defining calibration is a tension test. Require a surviving exclusion with qualified independent lineage before counting an external counter-constraint. Report point versus domain, nuclear-rate dependence and missing checks.
+- **Population inference.** The [corpus protocol](research/corpus/README.md#proposed-preregistration) is proposed. Register sample, strata, exclusions and seed before selection. Independently encode and hash both submissions before seeing verdicts. Preserve disagreements and unavailable physics in the denominator. Calibrate thresholds by dimension, baseline, omission and predictive-surplus controls. Working cuts establish no discovery significance. Campaign-level `Explains` and prequential multiplicity scoring remain deferred.
 
 ## 8. Do-not-build list
 
-Do **not** build inside Plumb:
-1. MCMC, nested sampling, HMC, or Bayesian evidence integrators;
-2. A general nonlinear optimizer in the kernel (interval B&B stays at $\le 4$ nonlinear parameters);
-3. Boltzmann or recombination PDE solvers inside the trusted kernel;
-4. SALT/BBC/photometry pipelines, hierarchical models, or emulators in the trusted path;
-5. Posterior samples, KDEs, or opaque likelihood handles as stacked results;
-6. Free-function $E(z)$ candidates;
-7. Autonomous theory-generation swarms, LLM calls, Librarian clustering, Breaker frameworks, schedulers, databases, or leaderboards inside Plumb;
-8. Plausibility rankings or "% verified" scores;
-9. Candidate-authored scopes, data, or thresholds;
-10. Automatic silent covariance repair;
-11. Brute-force search over all assumption combinations;
-12. New semantic JSON schemas;
-13. Automatic `interface`/`reduction` discovery before hand-run triage demonstrates the need.
+The study owns hypotheses, experiments and scheduling. The verifier checks declared claims. Keep optimisation, sampling, evidence integration, Boltzmann and recombination solvers, photometry, SALT/BBC, hierarchical models and emulator training outside its trusted kernel. External programs may propose witnesses or certificates. Perform structural checks of scaling, conditioning, identifiability, cycles and shared data before relying on numerical results. Keep certified enclosures and pinned input bytes with each exclusion.
+
+Exclude opaque likelihood handles, posterior samples and KDEs as stacked results. Exclude free-function expansion histories, candidate-authored scopes, data or thresholds, silent covariance repair and brute-force assumption searches. Retain the study design limit of four nonlinear parameters for interval branch-and-bound. Keep this computational constraint separate from the admission limit on additional free parameters. Do not add semantic JSON formats, automatic reduction discovery without a demonstrated study need, plausibility rankings, percentage-verified scores, agent orchestration, databases or leaderboards.
