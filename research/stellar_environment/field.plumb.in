@@ -1,0 +1,38 @@
+-- Each row uses one dimensionless logarithmic field proxy at one cutoff.
+role proxy.field "Högås et al. Table I, host and anchor field limits in dex"
+artifact proxy_rows: Axes from "data/proxies.json" rows 555
+artifact fields: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table labels "id" from "data/proxies.csv" axes proxy_rows rows 555
+
+assumption ontology.threshold: ontology
+  "Each host uses the same proxy and cutoff. A star responds only below a common threshold. MW, LMC and NGC 4258 are screened."
+assumption regime.field_box: regime
+  "Use the printed lower and upper marginal field limits as a conditional box. No joint probability is assigned to it."
+assumption regime.fixed_response: regime
+  "An allowed change affects only the retained SN-host Cepheid magnitudes. Keep selection, design, covariance, SN luminosities and all other equations fixed."
+
+def forced_screened(low, mw, lmc, maser) =
+    if low >= min(mw, min(lmc, maser)) then 1 else 0
+claim screen_masks: sum(r in fields,
+    (r["keep"] - forced_screened(r["low"], r["mw"], r["lmc"], r["maser"]))^2) == 0
+  assuming ontology.threshold, regime.field_box
+  expect conditional_result
+  by exact_rational
+claim threshold_equality: forced_screened(-6, -6, -5, -4) == 1
+  assuming ontology.threshold
+  expect conditional_result
+  by exact_rational
+claim all_hosts_respond: sum(r in fields, r["keep"]) == 0
+  assuming ontology.threshold, regime.field_box
+  expect conflict exact_witness
+  by exact_rational
+
+-- For two nested GLS fits of the same coefficient Cov(full, subset) = Var(full).
+-- Units below are numerical magnitude variances.
+def difference_variance(full, subset) when 0 < full < subset = subset - full
+claim nested_control: difference_variance(0.01, 0.04) == 0.03
+  expect conditional_result
+  by exact_rational
+claim reversed_nesting: difference_variance(0.04, 0.01) > 0
+  expect blocked domain_violation
+  by interval_enclosure

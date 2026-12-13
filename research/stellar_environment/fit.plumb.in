@@ -1,0 +1,24 @@
+import ladder
+import field
+
+artifact equation_rows: Axes from "data/${mask}_rows.json" rows $n
+artifact parameters: Axes from "data/cal_params.json" rows 46
+artifact design: FITS from "data/${mask}_l.fits" axes parameters, equation_rows
+artifact response: FITS from "data/${mask}_y.fits" axes equation_rows
+artifact covariance: FITS from "data/${mask}_c.fits" axes equation_rows, equation_rows
+
+inference selected_rows: Vector[equation_rows, mag] {
+  value response
+  noise gaussian(cov = covariance) assuming stat.r22_gls_projection
+  derived from calibration_inputs, mw_inputs
+  conditioned on fixed_mask requires calibration.shoes_2022_baseline,
+      calibration.sn_standardization, regime.fixed_response, ontology.threshold, regime.field_box
+}
+
+fit anchor_fit: selected_rows ~ linear(design) as q
+  assuming calibration.shoes_2022_baseline, calibration.sn_standardization,
+      regime.fixed_response, ontology.threshold, regime.field_box
+  emit (M_B: sn.m_b_pantheon_plus = q["M_B"])
+  accept chi2 <= 3400
+  expect compared
+  by validated_gls
