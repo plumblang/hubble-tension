@@ -147,6 +147,12 @@ limit at **0.000658201 mag**. At 0.0005 mag the minimum still clears.
 At 0.0007 mag it fails. A separate numerical optimizer uses all 37
 coordinates and both ellipsoids without the proposed active set.
 
+The [host covariance calculation](STRUCTURE.md) tests two further
+premises. Assigning all statistical cross-host errors to the distances
+still allows a reversal. Transferring the R22 host standard errors to
+Pantheon+ within their printed precision would prevent one. Neither
+premise is established by the combined covariance alone.
+
 ## Replay and evidence boundary
 
 Run in this directory with the [pinned source files](../README.md#sources-and-replay),
