@@ -96,6 +96,11 @@ Their fitted gradients reproduce the conditional stellar coordinate to
 0.00315 dex RMS across 410 stars after aligning the scales on the other
 six hosts. The observational inputs may overlap.
 
+[Five line ratios from each VLT spectrum](nebula/README.md) test the
+abundance conversion within one region at a time. Even with one free
+zero point and every ratio allowed to move by one quoted error, at
+least one gap exceeds 0.06526 dex. One region is outside the fit range.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
