@@ -142,6 +142,8 @@ def main():
     output = parser.add_mutually_exclusive_group(required=True)
     output.add_argument("--check", action="store_true", help="compare printed tables byte for byte")
     output.add_argument("--out", type=Path, help="new directory for separate results")
+    parser.add_argument("--coupling", action="store_true",
+                        help="run just the separate quadratic mode-coupling injection")
     args = parser.parse_args()
     import camb
     import spectral_point as release
@@ -158,7 +160,13 @@ def main():
         params = s.settings(raw, binary, rebuilt=args.build)
         print("CLASS_EDE", release.digest(binary))
         print("CAMB", camb.__version__, release.digest(Path(camb.baseconfig.camblib._name)))
-        tables = experiment(binary, raw, tmp, inputs, params)
+        if args.coupling:
+            import coupling
+
+            models = {k: s.class_linear(binary, params[k], tmp, fine=True) for k in ("fid", "ede")}
+            tables = {"coupling": list(coupling.experiment(models, params))}
+        else:
+            tables = experiment(binary, raw, tmp, inputs, params)
         s.require(all(np.isfinite(v) for rows in tables.values() for row in rows for v in row
                       if isinstance(v, (float, np.floating))), "non-finite output")
         directory = tmp / "tables" if args.check else args.out
@@ -169,7 +177,7 @@ def main():
                 path = name + ".csv"
                 s.require((directory / path).read_bytes() == (s.HERE / path).read_bytes(),
                           f"{path} differs. Use --out for comparison")
-            print(f"Reproduced {len(tables)} tables")
+            print("Reproduced", ", ".join(tables))
 
 
 if __name__ == "__main__":
