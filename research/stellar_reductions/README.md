@@ -16,7 +16,7 @@ conditional checks of fixed predictions. No scores are added across scopes.
 
 ## Recheck
 
-From the Hubble repository root, use Python 3.11+, NumPy, curl and Poppler's
+From the Hubble repository root, use Python 3.11+, NumPy, Astropy, curl and Poppler's
 `pdftotext`. Put the source cache outside the checkout. The first command
 downloads missing files, verifies their SHA-256 digests **before** extraction
 and checks the tracked CSVs. Use `--pairs-only` for the first table alone. Omit `--fetch` for offline replay. To export a
@@ -187,3 +187,122 @@ star recovery, spatial polygons before and after revision, processing and
 aperture corrections, extinction coefficients, grid and contour selections
 and the joint centroid and colour covariance. Centroids are the earliest
 stage numerically replayed here.
+
+## Cepheids from the final catalogue back to repeated photometry
+
+[The row map](source_rows.csv) indexes **914 host and 443 N4258 equations**.
+Equation and matrix indices start at zero. Text lines start at one including
+headers. A blank is an absent link in the indicated file. Each field and ID
+pair is unique on this subset. The [SH0ES data
+release](https://github.com/PantheonPlusSH0ES/DataRelease/tree/c447f0fea703fcd0fff57de5000947b5ca81286b/SH0ES_Data)
+includes the full [Table 2](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/SH0ES_Data/table2.tex).
+Its J2000 positions are frame dependent. Periods are in rest-frame days,
+the V−I colour is F555W−F814W, H is F160W and [O/H] is relative to 8.69 dex.
+The error alongside H applies to the complete Wesenheit magnitude.
+The older 19-host release matches all 1,106 included NIR rows cell for cell.
+It omits N5643. Exactly 969 IDs also occur in its optical file with identical
+positions, period, colour and colour error. These are measurements in common.
+
+[Host by host](cepheids.csv) the first six numeric or date columns use
+[R22 Table 1](https://arxiv.org/pdf/2112.04510v3#page=8) exposure times,
+NIR proposal and reported first NIR date. The next three use [Table 3](https://arxiv.org/pdf/2112.04510v3#page=22)
+field-of-view, measured and fitted counts. **N1365 has 45 fitted in print
+and 46 in the NIR data.** The paper's overall fitted total is 3,129 and
+the machine release contains 3,130. Six selected stars exceed the upper
+100 d implied by [H0DN A.2.1](https://eprints.whiterose.ac.uk/id/eprint/240623/1/aa57993-25.pdf).
+They are N2442 105969, N4038 5006, 16265, 8342 and N5643 266712,
+101584. N4038 8342 at 121.1 d also exceeds the 120 d description in
+[R22 §4](https://arxiv.org/pdf/2112.04510v3#page=26). All stay in the
+released operator. The precise fit-10 membership cannot be inferred
+from these summaries.
+
+### What selects a Cepheid
+
+[Hoffmann et al. 2016, H16](https://doi.org/10.3847/0004-637X/830/1/10)
+Tables 1, 5, 6 and 7 supply the earlier optical observation log and
+proposal IDs, Cepheid IDs, V and I means and errors, amplitudes, R16
+selection flags, previous completeness cuts and H II region counts
+(excluding N-prefix rows as instructed there). The cuts and flags apply
+to the earlier fit. N5643 has no rows in those files. In the
+[catalogue check](cepheids.py), nominal positions within 0.5 arcsec and
+$|P_{\rm old}/P_{\rm R22}-1|\leq0.02$ identify candidates. These are
+diagnostic radii motivated by the Table 2 WCS warning and H0DN period
+precision. They confer no probability of a match. Of 914 host rows, 502
+have such an H16 counterpart and 335 of those share its printed ID.
+The CSV reports the median change in V−I in mag for these positional
+and period candidates. A separate exact-ID comparison catches 38 N4536
+rows with a median H16 minus R22 offset of (+35.074, −74.592) arcsec
+in $(\Delta\alpha\cos\delta,\Delta\delta)$. Leaving each row out while
+estimating the translation gives a maximum residual of 0.081 arcsec.
+All 38 periods agree to 2%. A registered star map is still needed.
+
+[R22 Sections 3.4–3.5](https://arxiv.org/pdf/2112.04510v3#page=19) and
+[§6.1](https://arxiv.org/pdf/2112.04510v3#page=37) require a host
+completeness cut, F814W−F160W within 0.8 mag of the host median and
+iterative rejection of the worst global outlier beyond 3.3σ in the
+baseline. Short monitoring removes M101 periods above 35 d. Variants
+can use simultaneous rejection. F160W sky estimates use an annulus
+of 0.24–0.8 arcsec and a PSF wing correction of 0.008 mag. Artificial
+stars are injected near each Cepheid at a magnitude predicted by its
+period and a trial luminosity relation, then recovered to revise the sky
+and iterate the fit. R22 applies a count-rate nonlinearity correction to
+the anchors. These catalogue magnitudes already depend on calibration,
+period and a fitted population. The authors identify rejected stars as
+available on request. The [release notes](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/SH0ES_Data/table2.README)
+warn that new selections may need new artificial-star simulations.
+
+### Three sources for the anchor periods
+
+* [Yuan et al. 2022](https://arxiv.org/pdf/2203.06681v1#page=3)
+  use ACS and WFC3, DAOPHOT, ALLSTAR and ALLFRAME, optical time series,
+  light-curve templates, colour, amplitude, residual and $P\ge5$ d cuts.
+  After 3σ clipping 699 candidates become 669. In V and I they reject on
+  the bright side only. Their calibrated magnitudes include artificial-star
+  background corrections. The [HST data](https://doi.org/10.17909/e5sn-yr35)
+  and Table 1 distinguish overlapping fields. Of 122 field-log rows,
+  98 have distinct dataset strings. [The 24 repeated
+  strings](shared_datasets.csv) include JEBI10010 with 640 s and one
+  dither in F3 versus 1,280 s and two in F4. Do not count these as
+  independent exposures without the association members.
+* R22 equations 2150–2573 match 424 distinct Yuan Table 2 positions
+  to within 0.022 arcsec and V−I to 0.005 mag. In addition [two Yuan
+  IDs](shared_stars.csv) also pass the loose test for C016 and C054
+  in the older survey. The respective separations are 0.254 and
+  0.157 arcsec and the colour differences are −0.143 and +0.247 mag.
+  Both positions and periods need a common frame and source assignment.
+  This is evidence for checking shared photometry, insufficient to
+  merge, discard or declare independent stars.
+* Equations 2574–2590 match 17 exact [Hoffmann & Macri 2015,
+  H15](https://doi.org/10.1088/0004-6256/149/6/183) Table 6 IDs and
+  positions. The last two, F37 and F10, match H16 exactly and trace to
+  [Fausnaugh et al. 2015, Tables 1–2](https://arxiv.org/pdf/1412.2138v2#page=23).
+  [The period table](periods.csv) includes H15 flags, earlier IDs,
+  measured periods and the lines in [Table 8](https://content.cld.iop.org/journals/1538-3881/149/6/183/revision1/aj512224t8_mrt.txt).
+  H15 Table 5 includes alias and visual selection. Its Table 2 reports
+  43, 40 and 45 mmag aggregate calibration uncertainties in g, r and i.
+  These do not describe the statistical error of each epoch.
+
+### Independent time-series check
+
+The 17 stars have 1,552 distinct object, time and band triples. The time
+column's literal MJD definition is inconsistent with Table 1. Interpreting
+the values as JD minus 2,450,000 reproduces all 22 logged dates. Only time
+differences enter the frequency search. In each band fit a constant, sine
+and cosine with weights from the published statistical errors in mmag.
+Sum the reduction of weighted squared residuals across bands at a common
+frequency. The grid spans H15's 7–124 d range with spacing at most
+$1/(40\,{\rm span})$. The code stops above 10,000 frequencies. The table
+gives the strongest peak and best alternative more than one inverse span
+away, fractions of weighted constant-model scatter removed, and stability
+when omitting each night. Periods, catalogue phases and flags never enter
+the search. The phase check is the circular concentration of
+$\mathrm{phase}-t/P_{\rm published}$ in cycles and tests internal consistency.
+
+Thirteen peaks are within 1% of H15. C085, C039, C084 and C024 differ.
+For C084 the peak is 23.815 d, close to the cross-identified F24 value
+of 23.84 d, and persists within 1% on all 16 single-night omissions.
+H15 lists 51.629 d and its phase column follows that choice. R22 retains
+51.55 d after the rest-frame adjustment. A single sinusoid with sparse
+sampling tests for competing periodicities. Adjudication needs the source
+registration, template fit and phase-dependent photometric corrections.
+This calculation replaces no periods or distances.

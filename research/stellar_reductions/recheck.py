@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+import cepheids
 import tips
 
 from inputs import (ANCHOR, CANDIDATE, HOSTS, PAIRS, STUDY, check_reference, evidence,
@@ -167,6 +168,8 @@ def main():
     if not args.pairs_only:
         prepare(args.raw, tips.SOURCES, args.fetch)
         tips.recheck(args.raw, rows, args.out)
+        prepare(args.raw, cepheids.SOURCES, args.fetch)
+        cepheids.recheck(args.raw, args.out)
 
 
 if __name__ == "__main__":

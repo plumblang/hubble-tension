@@ -5,6 +5,7 @@ import unittest
 
 import numpy as np
 
+from cepheids import Star, candidates, periodogram
 from inputs import HERE, HOSTS, verify
 from recheck import contrast_covariance, host_rows, scores, screened
 from tips import common_extra_error, null_weights
@@ -69,6 +70,29 @@ class PairedTests(unittest.TestCase):
         self.assertLess(hi, .02)
         with self.assertRaisesRegex(ValueError, "no single"):
             common_extra_error([[.03, .04], [.03, .04]], [.05, .07])
+
+    def test_multiple_candidates_are_visible(self):
+        source = [Star(20, "old", 180., 45., 20., .95)]
+        current = [Star(32, "one", 180.00001, 45., 20., .95),
+                   Star(48, "two", 180.00002, 45., 19.9, .92),
+                   Star(91, "three", 180., 45., 10., .95)]
+        _, near, match, *_ = candidates(current, source)
+        self.assertEqual(near.sum(), 3)
+        self.assertEqual(match.sum(), 2)
+
+    def test_period_recovery_and_limits(self):
+        t = np.linspace(0, 1, 80)**1.35 * 730
+        b = np.where(np.arange(len(t)) % 2, "r", "i")
+        e = np.linspace(.03, .1, len(t))
+        y = 24 + .5*(b == "r") + .3*np.cos(2*np.pi*t/19.4)
+        p, alt, power, other, _ = periodogram(t, b, y, e)
+        self.assertLess(abs(p - 19.4), .02)
+        self.assertGreater(abs(1/alt - 1/p), 1/730)
+        self.assertGreater(power, other)
+        with self.assertRaisesRegex(ValueError, "work limit"):
+            periodogram(t, b, y, e, limit=2)
+        with self.assertRaisesRegex(ValueError, "magnitude error"):
+            periodogram(t, b, y, -e)
 
 
 if __name__ == "__main__":
