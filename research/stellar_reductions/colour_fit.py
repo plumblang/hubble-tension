@@ -121,15 +121,15 @@ def fit_results(k, y, sigma, use, filt, d, w, eps, shift, label):
     n = len(w)
     x = np.column_stack((np.ones(len(k)), k, use))
     applied = d@np.column_stack((np.ones(len(k)), k, filt))
-    theta, b, chi, rms = linear(x, y, sigma)
+    theta, b, chi, sd_sample = linear(x, y, sigma)
     r = applied@b
     np.testing.assert_allclose(r.sum(1), 0., atol=1e-12)
     projection = w@r
     separate = colour_groups(k, y, sigma, use)
-    names = ("beta356", "chi356", "rms356", "beta444", "chi444", "rms444")
+    names = ("beta356", "chi356", "sd_sample356", "beta444", "chi444", "sd_sample444")
     first = dict(group=label, **dict(zip(names, separate, strict=True)))
     first.update(pivot356=k[:n][~use[:n]].mean(), pivot444=k[:n][use[:n]].mean(),
-                 beta=theta[1], gamma=theta[2], chi=chi, rms=rms,
+                 beta=theta[1], gamma=theta[2], chi=chi, sd_sample=sd_sample,
                  ext10=-projection[:n].sum(), anchor3=-projection[n:].sum(),
                  ext_C=-projection@eps, ext_814=-projection[:n]@(1-eps[:n]),
                  response=1-projection@eps)
@@ -177,7 +177,7 @@ def recheck(raw, fields, pairs, shift, out):
     filt = np.array([f["LW"] == "F444W" for f in fields])
     require([h for h, changed in zip(FIELDS, fig != filt, strict=True) if changed] == ["N4536", "N4639"],
             "unexpected filter grouping")
-    identify(k, y, err, fig)
+    identify(k, y, err, fig, "SVG")
     native, red, z = calibration_figures.recheck(raw, fields, points, filt, out)
     m, s = [np.array([float(r[a]) for r in fields]) for a in ("m115", "s_tip")]
     papers, _ = r22_table6(raw)

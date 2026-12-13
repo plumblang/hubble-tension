@@ -1938,10 +1938,9 @@ span as the error. The [separate fits](calibration_fits.csv) give
 
 Only the plotted grouping among all 1,287 ways to choose five of thirteen
 points rounds to **all six** corresponding numbers in preprint Table 3.
-The next closest grouping differs by at least 30 last-place units on one
-entry. The line slopes read directly from the plot are −0.88902
-and −0.94402. Using the population standard deviations instead gives
-0.0780 and 0.0137, explaining the smaller dispersions in the text.
+This holds independently for the SVG extraction above and the
+[native PDF coordinates](calibration_figures.csv). The next closest grouping
+differs by at least 30 last-place units on one entry in each extraction.
 The two printed host colour pivots 1.428 and 1.330 agree with the
 archive grouping, which gives 1.42756 and 1.33044. The plotted groups
 give 1.43027 and 1.32412.
@@ -1954,6 +1953,46 @@ Applying the **plotted filters** misses N4536 and N4639 by approximately
 fit statistics. The archive grouping reproduces the distances. The
 published outputs do not identify the inputs to the sampler or the
 origin of this difference.
+
+### Regression, plotted lines and reported statistics
+
+The [native PDF comparison](calibration_lines.csv) keeps the lines
+drawn in Figure 8 separate from weighted regressions through the points.
+The [preprint Table 3 and §4.2](https://arxiv.org/pdf/2503.11769v1#page=16)
+and [journal counterparts](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=13)
+label the dispersion as RMS. For residuals $r$ in mag the unweighted
+sample and population SDs subtract the arithmetic mean, with denominators
+$n-1$ and $n$ respectively. RMS uses $\sqrt{\sum r^2/n}$ without
+centering. A weighted regression need not give zero *unweighted* mean.
+
+| Quantity, Figure 8 grouping | F356W (8 fields) | F444W (5 fields) |
+|---|---:|---:|
+| Regression slope | −0.889209 | −0.943985 |
+| Drawn slope | −0.889000 | −0.944000 |
+| Regression residual sample SD (Table 3 to print precision) | 0.083401 | 0.015293 |
+| Regression residual population SD (§4.2.2 to print precision) | 0.078014 | 0.013678 |
+| Regression residual RMS | 0.084381 | 0.014770 |
+| Slope SE with independent fixed bar errors | 0.259375 | 0.317101 |
+| Slope SE multiplied by $\sqrt{\chi^2/(n-2)}$ | 0.280992 | 0.147537 |
+| Regression $\chi^2/(n-2)$ | 1.173630 | 0.216474 |
+
+The scaled errors round to the preprint's 0.281 and 0.148. Both Table 3
+notes describe bootstrap errors. This arithmetic does not reproduce that
+procedure. For the preprint's three rows the printed totals divided by
+the printed degrees of freedom give 7.04/6, 0.65/3 and 7.77/10. The
+journal prints 7.0/6, 0.7/3 and 7.8/10. Neither set gives the separate
+reduced values 1.4 and 0.25 quoted in §4.2.4.
+
+For the combined relation use the filled points, so $x=k+q_{\rm plot}\delta$.
+The Figure 9 median marks give $(\beta,I,\delta)=(-0.862924,-5.116776,0.041953)$.
+The explicitly chosen line $I+\beta(x-\operatorname{mean} k)$ with
+mean unshifted colour 1.420858 over all 13 fields gives **χ² 7.76690**.
+The drawn black line has the same slope to six decimals, intercept
+−3.904608 at zero colour and **χ² 8.98977**. It reaches $I$ at
+1.404722, numerically equal to the mean of $k-q_{\rm plot}\delta$.
+Neither intercept sets the final zero point. The [posterior
+reconstruction](#reconstructing-the-homogenized-calibration) below
+refits the intercept at its own median slope and offset.
 
 ### What is plotted in Figure 16?
 
@@ -2063,7 +2102,7 @@ rechecks the quantiles at half resolution and has an independent
   with interval [0.01191,0.07258]. Fitting the intercept at these
   medians yields χ² 7.768 and residual population SD 0.06387.
   Compare −0.863 ± 0.206, 0.042 ± 0.030, 7.77 and 0.064 in
-  [Hoyt `4.2.3–4.2.4](https://arxiv.org/pdf/2503.11769v1#page=17).
+  [Hoyt §§4.2.3–4.2.4](https://arxiv.org/pdf/2503.11769v1#page=17).
 * The archive grouping gives −0.88967 and 0.04145. Applying both
   reconstructions to the same Table 5 filter assignments changes
   the paired mean by **+0.00272 mag**. The posterior table also

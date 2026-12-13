@@ -7,7 +7,7 @@ import numpy as np
 from scipy.integrate import quad
 from scipy.special import ndtr
 
-from calibration_figures import anchored_residual, markers
+from calibration_figures import anchored_residual, line_stats, markers
 from calibration_points import linear, match
 from colour_fit import difference, posterior, sep_distance
 from inputs import HERE, HOSTS
@@ -66,6 +66,29 @@ class PublishedFigures(unittest.TestCase):
             trial_tip = float(r["trial_ext"])-float(g["z16"])
             self.assertAlmostEqual(trial_tip-float(p["T"]), float(r["fig16_hom_mmag"])/1000, places=7)
             self.assertGreater(abs(trial_tip-float(p["T"])), .005)
+
+    def test_scatter_and_slope_errors_use_distinct_denominators(self):
+        with (HERE/"calibration_lines.csv").open() as f:
+            lines = {(r["method"], r["band"]): r for r in csv.DictReader(f)}
+        for band, sample, population, rms, se in (("F356W", .083, .078, .084, .281),
+                                                 ("F444W", .015, .014, .015, .148)):
+            k, y, s = np.array([[r[c] for c in ("k8", "M8", "s8")]
+                                for r in self.rows if r["plotted_LW"] == band], float).T
+            row = lines["fit_plotted", band]
+            coef, scaled = np.polyfit(k, y, 1, w=1/s, cov=True)
+            fixed = np.polyfit(k, y, 1, w=1/s, cov="unscaled")[1]
+            residual = y-np.polyval(coef, k)
+            self.assertAlmostEqual(float(row["beta"]), coef[0], places=7)
+            self.assertAlmostEqual(float(row["se_fixed"]), np.sqrt(fixed[0, 0]), places=7)
+            self.assertAlmostEqual(float(row["se_scaled"]), np.sqrt(scaled[0, 0]), places=7)
+            self.assertAlmostEqual(float(row["chi2_per_dof"]), np.sum((residual/s)**2)/(len(y)-2), places=7)
+            for label, expected in (("sd_sample", sample), ("sd_population", population),
+                                    ("rms", rms), ("se_scaled", se)):
+                self.assertEqual(round(float(row[label]), 3), expected)
+        self.assertAlmostEqual(float(lines["figure8", "combined"]["chi2"]), 8.989772, places=6)
+        self.assertAlmostEqual(float(lines["figure9_at_mean_k", "combined"]["chi2"]), 7.766900, places=6)
+        with self.assertRaisesRegex(ValueError, "degrees of freedom"):
+            line_stats("test", "F356W", k[:2], y[:2], s[:2])
 
 
 class ColourFit(unittest.TestCase):

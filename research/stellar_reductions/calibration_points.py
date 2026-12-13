@@ -88,9 +88,22 @@ def figure(pdf, number, colour):
 def read(raw, fields):
     p, j = raw/"Hoyt.pdf", raw/"Hoyt-j.pdf"
     labels = ("F356W", "F444W", "Homogenized")
-    printed = table(page(p, 16).split("Note")[0], labels, 7)
+    preprint_page = page(p, 16)
+    printed = table(preprint_page.split("Note")[0], labels, 7)
     require(printed["F356W"] == ["1.428", "-0.889", "0.281", "0.083", "7.04", "6"] and
-            printed["F444W"] == ["1.330", "-0.944", "0.148", "0.015", "0.65", "3"], "Table 3")
+            printed["F444W"] == ["1.330", "-0.944", "0.148", "0.015", "0.65", "3"] and
+            printed["Homogenized"] == ["1.411", "-0.863", "0.206", "0.064", "7.77", "10"], "Table 3")
+    # The journal has Figure 8 alongside Table 3 on the same lines.
+    journal_page = page(j, 13)
+    left = "\n".join(" ".join(line.split()[:7]) for line in journal_page.split("Note.")[0].splitlines())
+    journal = table(left, labels, 7)
+    require(journal["F356W"] == ["1.428", "-0.89", "0.28", "0.083", "7.0", "6"] and
+            journal["F444W"] == ["1.330", "-0.94", "0.15", "0.015", "0.7", "3"] and
+            journal["Homogenized"] == ["1.411", "-0.86", "0.21", "0.064", "7.8", "10"], "journal Table 3")
+    for text in (preprint_page+page(p, 17)+page(p, 18), journal_page):
+        require(all(fragment in text for fragment in ("bootstrapping", "0.078 mag", "0.014 mag",
+                                                      "reduced χ2 of 0.25", "reduced χ2 = 1.4")),
+                "separate colour fit descriptions")
     inventory = HERE/"mast_jwst.csv"
     verify(inventory, "97e8ec6cfed6f4ba44c7b7e86a0a16ce5d5baae3a0861411c66daf6345e9af8e")
     with inventory.open() as stream:
@@ -129,12 +142,12 @@ def colour_groups(col, y, err, q):
     out = []
     for mask in (~q, q):
         x = np.column_stack((np.ones(mask.sum()), col[mask]))
-        theta, _, chi, rms = linear(x, y[mask], err[mask])
-        out.extend((theta[1], chi, rms))
+        theta, _, chi, sd_sample = linear(x, y[mask], err[mask])
+        out.extend((theta[1], chi, sd_sample))
     return np.array(out)
 
 
-def identify(col, y, err, q):
+def identify(col, y, err, q, source):
     # Exhaust all 5/8 splits without using the marker colours.
     target = np.array([-.889, 7.04, .083, -.944, .65, .015])
     scale = np.array([.001, .01, .001]*2)
@@ -147,7 +160,7 @@ def identify(col, y, err, q):
     hits.sort()
     require(len(hits) == 1287 and hits[0][0] < .5 < hits[1][0], "no unique Table 3 split")
     np.testing.assert_array_equal(np.flatnonzero(q), hits[0][1])
-    print(f"Table 3 reproduced by a single split. Next closest maximum discrepancy "
+    print(f"{source}: one split matches Table 3 slopes, chi2 and sample SD. Next closest maximum discrepancy "
           f"{hits[1][0]:.2f} last-place units.")
 
 

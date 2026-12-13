@@ -4,7 +4,7 @@ import re
 
 import numpy as np
 
-from calibration_points import SVG_PRECISION, axis, match
+from calibration_points import SVG_PRECISION, axis, identify, linear, match
 from inputs import HOSTS, evidence, require
 from tips import FIELDS
 
@@ -64,7 +64,10 @@ def figure8(stream, colours):
     k, m = np.polyval(x, raw[:, 0]), np.polyval(y, raw[:, 1])
     s = abs(y[0])*(top[data]-bottom[data])/2
     order = match(colours, k, .0005)
-    return np.column_stack((k, m, s, np.arange(len(raw)) >= len(blue)))[order], offset
+    paths = re.findall(r"^([.\d]+) ([.\d]+) m\n([.\d]+) ([.\d]+) l\n\3 \4 l\n\nS$", stream, re.M)
+    lines = [np.polyfit(np.polyval(x, v[::2]), np.polyval(y, v[1::2]), 1) for v in np.array(paths, float)]
+    np.testing.assert_allclose([b for b, _ in lines], [-.86292384, -.889, -.944], atol=1.e-7, rtol=0)
+    return np.column_stack((k, m, s, np.arange(len(raw)) >= len(blue)))[order], offset, lines
 
 
 def figure9(stream):
@@ -106,14 +109,56 @@ def anchored_residual(m, colour, s, n, beta):
     return intercept-standardized[:n], intercept
 
 
+def line_stats(method, band, x, y, s, line=None):
+    if line is None:
+        (a, b), op, _, _ = linear(np.column_stack((np.ones(len(x)), x)), y, s)
+    else:
+        b, a = line
+    residual = y-a-b*x
+    chi2 = np.sum((residual/s)**2)
+    row = dict(method=method, band=band, n=len(x), beta=b, intercept_at_zero=a, chi2=chi2,
+               sd_sample=residual.std(ddof=1), sd_population=residual.std(), rms=np.sqrt(np.mean(residual**2)),
+               chi2_per_dof="", se_fixed="", se_scaled="")
+    if line is None:
+        require(len(x) > 2, "no residual degrees of freedom")
+        reduced = chi2/(len(x)-2)
+        se = np.linalg.norm(op[1]*s)
+        row.update(chi2_per_dof=reduced, se_fixed=se, se_scaled=se*np.sqrt(reduced))
+    return {key: f"{v:.8f}" if isinstance(v, (float, np.floating)) else v for key, v in row.items()}
+
+
+def compare_lines(points, archive, lines, medians, out):
+    k, y, s, flags = points.T
+    plotted = flags.astype(bool)
+    identify(k, y, s, plotted, "PDF")
+    rows = []
+    for band, i in (("F356W", 0), ("F444W", 1)):
+        for label, q in (("fit_plotted", plotted), ("fit_archive", archive)):
+            mask = q == i
+            rows.append(line_stats(label, band, k[mask], y[mask], s[mask]))
+        mask = plotted == i
+        rows.append(line_stats("figure8", band, k[mask], y[mask], s[mask], lines[i+1]))
+    beta, intercept, offset = medians
+    x = k+offset*plotted
+    black_beta, black_zero = lines[0]
+    pivot = (intercept-black_zero)/black_beta
+    np.testing.assert_allclose([black_beta, pivot], [beta, (k-offset*plotted).mean()], atol=1.e-7, rtol=0)
+    rows.append(line_stats("figure8", "combined", x, y, s, lines[0]))
+    rows.append(line_stats("figure9_at_mean_k", "combined", x, y, s, (beta, intercept-beta*k.mean())))
+    evidence("calibration_lines.csv", rows, out)
+    print(f"Figure 9 medians {np.array(medians)}, mean(k) {k.mean():.8f}, "
+          f"pivot implied by black line {pivot:.8f}")
+
+
 def recheck(raw, fields, svg, archive, out):
     n = len(HOSTS)
     fig = streams(raw)
-    points, offsets = figure8(fig[8], np.array([float(r["colour"]) for r in fields]))
+    points, offsets, lines = figure8(fig[8], np.array([float(r["colour"]) for r in fields]))
     np.testing.assert_allclose(points, svg, atol=SVG_PRECISION, rtol=0)
     k, m, s, plotted = points.T
     medians = figure9(fig[9])
     np.testing.assert_allclose(offsets, medians[2], atol=1.e-8, rtol=0)
+    compare_lines(points, archive, lines, medians, out)
     x, z, half = figure16(fig[16], s[:n])
     colour = k+.080*archive
     np.testing.assert_allclose(x, colour[:n], atol=1.e-8, rtol=0)
