@@ -1,0 +1,68 @@
+import support
+import std.cosmology.recombination (flrw_massive_nu)
+import std.astronomy.supernovae.pantheon_plus (pantheon_disjoint_axes, pantheon_disjoint_cov)
+artifact bins: CSV[Dimensionless,mag,Dimensionless]
+    layout table labels "id" from "data/positional_bins.csv" axes pantheon_disjoint_axes rows 20
+
+def h = 0.690259680141
+def m = 0.138646557202
+def plane = -19.384320057
+def slope_h = 2.64701465
+def slope_bc = 1.23606678
+def upper = -19.38432004
+def w = [
+  -0.02115349442, -0.03432892136, 0.01348359082, 0.07913107204,
+  -0.19932734326, 0.09795960984, 0.04374191624, -0.23882493989,
+  -0.22695509903, 0.03357986546, -0.03932253454, -0.05550034322,
+  -0.09724922923, -0.16908277717, -0.05902825368, -0.13062375880,
+  -0.02861207326, 0.05325285107, 0.00245338568, -0.02359352329
+]
+def spread = dot(w,matvec(pantheon_disjoint_cov,w))
+def height = let matter = m+flrw_massive_nu(1) in sum(r in bins, w[r["i"]]*(modulus(r["z"],h,matter)-r["mag"]/1 mag)) + sqrt(40*spread)
+def grad_h = let matter = m+flrw_massive_nu(1) in sum(r in bins, w[r["i"]]*dh(r["z"],h,matter))
+def grad_bc = let matter = m+flrw_massive_nu(1) in sum(r in bins, w[r["i"]]*dc(r["z"],h,matter))
+
+claim admissible_plane:
+  sum(r in bins, if r["z"] > 0 then 1 else 0) == 20 and
+  sum(r in bins, w[r["i"]]) == -1 and sum(r in bins, abs(w[r["i"]])) < 1.8 and
+  spread > 0 and radius2(h,m) <= 9
+  assuming regime.fixed_shape, regime.linear_cmb
+  expect conditional_result
+  by exact_rational
+claim plane_value:
+  height < plane
+  assuming regime.fixed_shape
+  expect conditional_result
+  by interval_enclosure
+claim h_slope:
+  abs(grad_h-slope_h) < 1e-7
+  assuming regime.fixed_shape
+  expect conditional_result
+  by interval_enclosure
+claim bc_slope:
+  abs(grad_bc-slope_bc) < 1e-7
+  assuming regime.fixed_shape
+  expect conditional_result
+  by interval_enclosure
+claim magnitude_limit:
+  ceiling(h,m,plane,slope_h,slope_bc) < upper
+  assuming regime.fixed_shape, regime.linear_cmb, math.supporting_plane
+  expect conditional_result
+  by interval_enclosure
+
+def floor = least_correction(-19.2488845401,0.00090635267135,upper)
+claim required_shift:
+  floor > 0.04511842
+  assuming regime.fixed_shape, regime.linear_cmb, math.supporting_plane
+  expect conditional_result
+  by interval_enclosure
+claim lower_operator_can_pass:
+  0.04502016 >= floor
+  assuming regime.fixed_shape, regime.linear_cmb, math.supporting_plane
+  expect conflict certified_enclosure
+  by interval_enclosure
+claim cross_host_operator_can_pass:
+  0.04510172 >= floor
+  assuming regime.fixed_shape, regime.linear_cmb, math.supporting_plane
+  expect conflict certified_enclosure
+  by interval_enclosure

@@ -1,0 +1,72 @@
+import support
+import std.cosmology.recombination (flrw_massive_nu)
+import std.astronomy.supernovae.pantheon_plus (sn.pantheon_disjoint_mb)
+
+artifact mapped_axis: Axes from "data/mapped_axes.json" rows 20
+artifact mapped_cov: CSV from "data/mapped.csv" axes mapped_axis layout matrix rows 20
+artifact bins: CSV[Dimensionless,mag,Dimensionless]
+    layout table labels "id" from "data/mapped_bins.csv" axes mapped_axis rows 20
+
+def h = 0.690259037502
+def m = 0.138647913756
+def plane = -19.385116330
+def slope_h = 2.63492849
+def slope_bc = 1.26600725
+def upper = -19.38511631
+def w = [
+  -0.02075976597, -0.01971734295, 0.02212203777, 0.08864363752,
+  -0.20224409839, 0.10931923767, 0.04651116430, -0.25768852234,
+  -0.24510468551, 0.03177758387, -0.04263809607, -0.04784457801,
+  -0.09743567221, -0.17555501669, -0.05992353808, -0.13528891517,
+  -0.02943106909, 0.05614287000, 0.00344917613, -0.02433440678
+]
+def spread = dot(w,matvec(mapped_cov,w))
+def height = let matter = m+flrw_massive_nu(1) in sum(r in bins, w[r["i"]]*(modulus(r["z"],h,matter)-r["mag"]/1 mag)) + sqrt(40*spread)
+def grad_h = let matter = m+flrw_massive_nu(1) in sum(r in bins, w[r["i"]]*dh(r["z"],h,matter))
+def grad_bc = let matter = m+flrw_massive_nu(1) in sum(r in bins, w[r["i"]]*dc(r["z"],h,matter))
+
+claim admissible_plane:
+  sum(r in bins, if r["z"] > 0 then 1 else 0) == 20 and
+  sum(r in bins, w[r["i"]]) == -1 and sum(r in bins, abs(w[r["i"]])) < 1.8 and
+  spread > 0 and radius2(h,m) <= 9
+  assuming regime.fixed_shape, regime.linear_cmb
+  expect conditional_result
+  by exact_rational
+claim plane_value:
+  height < plane
+  assuming regime.fixed_shape
+  expect conditional_result
+  by interval_enclosure
+claim h_slope:
+  abs(grad_h-slope_h) < 1e-7
+  assuming regime.fixed_shape
+  expect conditional_result
+  by interval_enclosure
+claim bc_slope:
+  abs(grad_bc-slope_bc) < 1e-7
+  assuming regime.fixed_shape
+  expect conditional_result
+  by interval_enclosure
+claim magnitude_limit:
+  ceiling(h,m,plane,slope_h,slope_bc) < upper
+  assuming regime.fixed_shape, regime.linear_cmb, math.supporting_plane
+  expect conditional_result
+  by interval_enclosure
+
+assumption regime.tie_scope: regime
+  "Use the reprojected 20-bin shape for all three alternative families. The 77 calibrator slots and variance are fixed. Take the separately verified minima of the means over each family."
+
+-- Subtract 1e-10 mag from each rounded minimum before computing the lower bound.
+def required(mean) = least_correction(mean-1e-10,0.00088519525365,upper)
+claim required_shifts:
+  required(-19.2536665606) > 0.04219305 and
+  required(-19.2708121139) > 0.02504750 and
+  required(-19.2812951800) > 0.01456443
+  assuming regime.fixed_shape, regime.linear_cmb, math.supporting_plane, regime.tie_scope
+  expect conditional_result
+  by interval_enclosure
+claim tiny_shift_can_pass:
+  0.01456 >= required(-19.2812951800)
+  assuming regime.fixed_shape, regime.linear_cmb, math.supporting_plane, regime.tie_scope
+  expect conflict certified_enclosure
+  by interval_enclosure

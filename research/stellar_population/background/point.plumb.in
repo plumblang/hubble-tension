@@ -1,0 +1,21 @@
+import std.cosmology.expansion
+
+assumption regime.cand.transfer: regime
+    "Condition on $arm. Keep the 77 calibrator slots, 20 shape coordinates, full covariance and cross block fixed. Use the specified scalar distance correction and unchanged supernova physics and selection."
+
+theory aggregate extends flat_lcdm_background {
+  param shift in [0, 0.683] mag
+  assume regime.cand.transfer
+  override predict sn.m_b_pantheon_plus = M_B + shift
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.shoes_2022_baseline, calibration.sn_standardization
+}
+
+audit possible: aggregate against std.cosmology.expansion {
+  fix little_h = $h
+  fix b = $b
+  fix bc = $bc
+  fix M_B = $mb mag
+  fix delay = 0.25 Gyr
+  fix shift = $shift mag
+}

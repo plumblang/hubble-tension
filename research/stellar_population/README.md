@@ -132,6 +132,12 @@ printed distances and have the same distance covariance. At the same
 fixed background, one sends the 28-host example over the calibration
 limit and the other clears it. The actual derivative is unreported.
 
+[A bound over the full background](background/README.md) requires more
+than 0.04511842 mag under the published positional reduction. Both
+low-response operators remain below this floor even after refitting
+the background. An explicit shift of 0.0451184949 mag clears all eight
+numerical limits.
+
 [An apparent supernova minus tip contrast](sn_tip/README.md) removes the
 Cepheid distance from the statistic entirely. Its expected signal against
 a Cepheid-only rival is just 0.16 standard deviations even with noiseless
