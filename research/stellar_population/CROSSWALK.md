@@ -138,6 +138,12 @@ would rule out the negative map.
 The small baseline differences and close cross-host covariance pattern
 therefore do not determine the Pantheon+ derivative.
 
+The [linear operator test](transfer/README.md) enforces unbiased
+response to **every** design column, the printed distances and both full
+positional covariance envelopes. Two operators with identical distance
+covariance still move the same 28-host example to opposite sides of the
+calibration limit at its original fixed background.
+
 To close that transfer, obtain the keyed production 37-host distance
 vector and **distance-only** covariance used by Pantheon+, the exact
 Cepheid-to-distance influence matrix or its production code and inputs,

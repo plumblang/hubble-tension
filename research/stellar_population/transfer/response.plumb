@@ -1,0 +1,29 @@
+import std.cosmology.expansion
+
+import law
+
+theory response extends flat_lcdm_background {
+  param eta in [-1, 1]
+  assume regime.cand.fixed_light_curves, regime.cand.linear_response, stat.cand.independent_remainder
+  override predict sn.m_b_pantheon_plus = M_B + transfer(eta)
+    assuming calibration.pantheon_cepheid_distances,
+      calibration.shoes_2022_baseline, calibration.sn_standardization
+}
+
+audit lower: response against std.cosmology.expansion {
+  fix little_h = 0.690259611819
+  fix b = 0.022566180909
+  fix bc = 0.138646568147
+  fix M_B = -19.3843203 mag
+  fix delay = 0.25 Gyr
+  fix eta = -0.95
+}
+
+audit upper: response against std.cosmology.expansion {
+  fix little_h = 0.690259611819
+  fix b = 0.022566180909
+  fix bc = 0.138646568147
+  fix M_B = -19.3843203 mag
+  fix delay = 0.25 Gyr
+  fix eta = 0.95
+}

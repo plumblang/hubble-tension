@@ -1,0 +1,21 @@
+import law
+
+claim upper_clears:
+  ladder(transfer(0.95)) < 7.87
+  assuming regime.cand.fixed_light_curves, regime.cand.linear_response, stat.cand.independent_remainder
+  expect conditional_result
+  by interval_enclosure
+claim lower_fails:
+  ladder(transfer(-0.95)) <= 9
+  assuming regime.cand.fixed_light_curves, regime.cand.linear_response, stat.cand.independent_remainder
+  expect conflict certified_enclosure
+  by interval_enclosure
+claim outside_budget:
+  ladder(transfer(1.001)) <= 9
+  expect blocked domain_violation
+  by interval_enclosure
+claim calibrated_boundary:
+  ladder(0.0451186848 mag) > 9 and ladder(0.045118685 mag) < 9
+  assuming regime.cand.fixed_light_curves
+  expect conditional_result
+  by exact_rational

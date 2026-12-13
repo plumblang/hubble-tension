@@ -1,0 +1,11 @@
+assumption regime.cand.fixed_light_curves: regime
+  "Retain the same 77 calibrator rows and positional covariance. Apply the stellar change only to the 37 distances. Keep supernova physics, sample selection and all other predictions fixed."
+assumption regime.cand.linear_response: regime
+  "Conditional on the externally reconstructed 28-host injection and two linear distance maps. Both reproduce the printed distances, the same responses to design columns and the same distance covariance."
+assumption stat.cand.independent_remainder: statistical
+  "For each released covariance separately, the lifted distance contribution and all remaining errors are uncorrelated. An independent remainder compatible with each matrix is allowed."
+
+-- These two numbers are summaries of a fixed injection, in mag.
+def transfer(eta): mag when -1 <= eta and eta <= 1 =
+  0.048000174428 mag + eta*0.003136857472 mag
+def ladder(c: mag) = ((-19.2488845401 mag - (-19.3843203 mag) - c)/(1 mag))^2 / 0.00090635267135
