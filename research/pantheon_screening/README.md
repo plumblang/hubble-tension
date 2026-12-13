@@ -3,7 +3,9 @@
 **The answer is sensitive to covariance row identity.** This study uses
 the [released positional order](../pantheon_axes/README.md) to reproduce
 the campaign. An alternative mapping changes the sign of the principal
-contrast. No physical exclusion follows. These are development data.
+contrast and the 99% decision. With only the plotting constraints
+and continuous extra errors even the 95% decision can reverse. No
+physical exclusion follows. These are development data.
 The candidate, acceptance budgets and archived campaign remain unchanged.
 
 ## Measure the shift in the actual calibration
@@ -243,4 +245,44 @@ for the published field estimates.
 ```sh
 python -B field_width.py "$PP_INPUTS" "$PP_INPUTS/width"
 python -B field_width.py --replay "$PP_INPUTS" "$PP_INPUTS/width"
+```
+
+## What survives without a calibrator rounding grid?
+
+Keep the field box at its original width. Require both printed error
+columns and equal-redshift membership as in the
+[row audit](../pantheon_axes/README.md). If the extra plotting uncertainty
+for each calibrator can be any nonnegative real number, these constraints
+alone allow **507,227,047,723,008** assignments. This is a deliberately
+broad sensitivity set. Additional information on the survey or export
+process can rule out members of the set. It assigns no probabilities to
+the different possible orders.
+
+Work in covariance order. Check that the noncalibrator positions are
+fixed and that every permutation of the calibrators within each tie
+is feasible. Only two such groups involve more than one host, table
+rows 11 and 12 (NGC 3972 and 3982) and 84 and 85 (NGC 2608 and 691),
+indexed from zero. Enumerate their four orientations. For each of the
+15 control rules the retained covariance slots, and hence $w-a$ and
+the variance, are now fixed. In each remaining group the rearrangement
+inequality maximizes $(w-a)^T y$ by assigning the largest residual to
+the largest coefficient, continuing in rank order. Reversing the
+rank gives the minimum. The same argument applies to the full intercept.
+
+The full intercept ranges from −19.28129518 to −19.24115643 mag.
+The **largest** one-sided upper endpoint lies between 0.165719 and
+0.165720 mag at 95%, and between 0.207066 and 0.207067 mag at 99%.
+Both exceed the 0.153897 mag benchmark. An extremizing assignment
+selected using brightness is a counterexample to robustness. It cannot
+identify the physical order.
+
+[Python](assignment.py) checks feasibility, uses exact weights and
+variances, and brackets the Gaussian quantiles. [Plumb](assignment.plumb.in)
+checks outward bounds for all 60 cases and a counterexample to universal
+exclusion. The released and study compilers reproduce the same four
+expectations and receipt body.
+
+```sh
+python -B assignment.py "$PP_INPUTS" "$PP_INPUTS/assign"
+python -B assignment.py --replay "$PP_INPUTS" "$PP_INPUTS/assign"
 ```

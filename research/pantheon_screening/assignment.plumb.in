@@ -1,0 +1,32 @@
+role assign.extreme "Control rule and allocation of two cross-host ties"
+artifact cases: Axes from "data/maxima.json" rows 60
+artifact inputs: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/maxima.csv" axes cases rows 60
+
+assumption regime.plot_assignment: regime
+    "At fixed within-redshift membership allow a continuous extra plotting uncertainty for calibrators. Use all tie permutations compatible with both printed errors. Each row gives the externally bounded largest contrast and its fixed variance for one set of retained hosts."
+assumption stat.conditional: statistical
+    "Fix selection, covariance and the control rule, use host-constant response and a Gaussian contrast. Take the largest endpoint over all 15 choices and compatible assignments."
+
+def below(d,v,z,t) when v > 0 =
+    if d < t then (if z^2 * v < (t-d)^2 then 1 else 0) else 0
+def upper(z,t) =
+    sum(r in inputs, below(r["d_high"],r["v_high"],z,t))
+def lower(z,t) =
+    sum(r in inputs, below(r["d_low"],r["v_low"],z,t))
+
+claim widest_95: upper(1.644854,0.165720) == 60 and lower(1.644853,0.165719) < 60
+  assuming regime.plot_assignment, stat.conditional
+  expect conditional_result
+  by exact_rational
+claim widest_99: upper(2.326348,0.207067) == 60 and lower(2.326347,0.207066) < 60
+  assuming regime.plot_assignment, stat.conditional
+  expect conditional_result
+  by exact_rational
+claim every_order_excludes_benchmark_95: lower(1.644853,0.1538965946) == 60
+  assuming regime.plot_assignment, stat.conditional
+  expect conflict exact_witness
+  by exact_rational
+claim invalid_variance: below(0.1,-0.01,1.644854,0.2) == 1
+  expect blocked domain_violation
+  by interval_enclosure

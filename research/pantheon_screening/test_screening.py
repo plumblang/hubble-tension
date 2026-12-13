@@ -3,6 +3,7 @@
 import csv
 from fractions import Fraction as F
 import io
+import itertools
 import os
 from pathlib import Path
 import unittest
@@ -11,6 +12,8 @@ import numpy as np
 from scipy.linalg import cholesky, solve_triangular
 
 from calibrators import EDGE, HERE, fit, identify, inputs, solve, summarize
+from assignment import extrema
+from field_width import WIDTH_95, WIDTH_99, boundaries
 from stage import outward
 from study import verify_quantiles
 
@@ -133,6 +136,39 @@ class CalibratorTest(unittest.TestCase):
             self.assertLessEqual(lo, value)
             self.assertLessEqual(value, hi)
             self.assertEqual(hi - lo, F(1, 10**14))
+
+    def test_assignment_extrema_by_enumeration(self):
+        coeff = list(map(F, ["-1/3", "0", "1/2", "1/3", "-1/4", "1/7", "-1/2"]))
+        values = list(map(F, ["2", "2", "0", "-1/5", "-3/5", "1", "3"]))
+        groups = [[0, 3, 5], [2, 6]]
+        for pair in [[1, 4], [4, 1]]:
+            fixed = np.arange(7)
+            fixed[[1, 4]] = pair
+            scores = []
+            for a, b in itertools.product(*(itertools.permutations(g) for g in groups)):
+                p = fixed.copy()
+                p[groups[0]], p[groups[1]] = a, b
+                scores.append(sum(coeff[i] * values[j] for i, j in enumerate(p)))
+            low, high, p = extrema(coeff, values, groups, fixed)
+            self.assertEqual((low, high), (min(scores), max(scores)))
+            self.assertEqual(p[[1, 4]].tolist(), pair)
+            self.assertEqual(sum(coeff[i] * values[j] for i, j in enumerate(p)), high)
+        with self.assertRaisesRegex(ValueError, "permutation"):
+            extrema(coeff, values, groups, np.zeros(7, dtype=int))
+
+    def test_field_equality_keeps_the_control(self):
+        rows, states = boundaries(self.root, self.data[4])
+        self.assertEqual((len(rows), len(states)), (555, 60))
+        for edge, host in [(WIDTH_95, "N3447"), (WIDTH_99, "N4536")]:
+            _, *values = next(r for r in rows if r[0] == "acceleration_1_4_" + host)
+            gaps = [
+                F(a) - edge * b
+                for a, b in zip(values[:6:2], values[1:6:2], strict=True)
+            ]
+            self.assertEqual(max(gaps), 0)
+            (before,) = [g for _, _, right, g in states if right == edge]
+            (after,) = [g for _, left, _, g in states if left == edge]
+            self.assertEqual(before - after, {host})
 
 
 if __name__ == "__main__":
