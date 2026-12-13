@@ -6,7 +6,9 @@ table rows to covariance positions within groups of equal printed redshift.
 It moves 80 rows in 35 groups, including 15 calibrator light curves in
 eight hosts. The statistical matrix links more pairs of different literal
 identifiers in positional order. The calibrator assignment depends on
-the assumed precision of an unprinted uncertainty.
+the assumed precision of an unprinted uncertainty in this test.
+An independent [reconstruction from survey keys](#reconstruction-from-survey-keys)
+gives the same assignment without using either plotting error.
 
 This is evidence of a possible row mismatch. The same bytes do not tell us
 which file was reordered, whether the plotted errors were themselves
@@ -14,7 +16,9 @@ misassigned, or which matrices went into the original fits. Keep the
 [official positional likelihood](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/5_COSMOLOGY/cosmosis_likelihoods/Pantheon%2BSH0ES_cosmosis_likelihood.py#L33-L113)
 as the campaign reference. Treat the [candidate order](candidate-order.csv)
 as a sensitivity calculation until the construction can be checked against
-keyed upstream records.
+keyed upstream records. All [55 registered primary decisions](../pantheon_impact/README.md)
+survive this particular change. A [calibration contrast](../pantheon_screening/README.md)
+changes sign.
 
 ## A five-row example
 
@@ -162,6 +166,87 @@ placements disagree. Varying RAW and VPEC by 0.00005 and SCALE and ADD by
 disjoint proxy intervals. All 205 agree. This is a consistency check
 under assumed printing precision. It provides no ranking of the calibrators.
 
+## Reconstruction from survey keys
+
+The [historical builder](https://github.com/RickKessler/SNANA/blob/a15826786255df7ff5c063b036f06441f1c6ea3e/util/create_covariance.py#L275-L299)
+sorts the unbinned data by redshift and string CID. Ties in both fields
+retain their incoming order. A [second sort on redshift alone](https://github.com/pandas-dev/pandas/blob/66e3805b8cabe977f40c05259cc3fcf7ead5687d/pandas/core/frame.py#L6220-L6272)
+would let the [default numeric quicksort](https://github.com/numpy/numpy/blob/c3d0a09342c08c466984654bc4738af595fba896/numpy/core/src/npysort/quicksort.c.src#L164-L236)
+reorder ties. That additional export step is a hypothesis.
+
+1. Use the nominal input order in the [Pippin configuration](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/7_PIPPIN/PPLUS.yml#L3521-L3581).
+   [Pippin](https://github.com/dessn/Pippin/blob/8bd6375faa748cdab0b04ce714fbd2bbfa8ae102/pippin/biascor.py#L508-L517)
+   resolves the list in order. [SNANA](https://github.com/RickKessler/SNANA/blob/a15826786255df7ff5c063b036f06441f1c6ea3e/util/submit_batch/submit_prog_bbc.py#L1104-L1176)
+   concatenates by input directory and [SALT2mu](https://github.com/RickKessler/SNANA/blob/a15826786255df7ff5c063b036f06441f1c6ea3e/src/SALT2mu.c#L19695-L19735)
+   writes surviving rows in file and line order.
+2. Read 1,124 [photometry headers](https://github.com/PantheonPlusSH0ES/DataRelease/tree/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/1_DATA/photometry)
+   in the ten directories relevant for ties. For each of 13 survey IDs,
+   precisely one raw survey tag covers all its CIDs. All 718 of those
+   light curves match a unique header, including the 285 rows tied on
+   redshift and CID. No two tied on both keys come from the same
+   directory. The ranks of the five other input directories cannot
+   break any remaining tie.
+3. Sort table indices by printed redshift, string CID and input rank.
+   Call this list $b$. Assign $q(b_k)=k$. This reconstruction needs no
+   magnitudes, residuals, plotted errors or covariance entries. It
+   agrees with the frozen map at all 1,701 indices. The [published
+   Table 7](https://content.cld.iop.org/journals/0004-637X/938/2/110/revision1/apjac8e04t7_mrt.txt)
+   also agrees with the released table order after unescaping underscores
+   and removing leading zeros in 49 numeric identifiers.
+4. With placeholder distances and errors, replay the December 2021
+   loader, [alignment](https://github.com/RickKessler/SNANA/blob/a15826786255df7ff5c063b036f06441f1c6ea3e/util/create_covariance.py#L383-L407)
+   and [two keyed writers](https://github.com/RickKessler/SNANA/blob/a15826786255df7ff5c063b036f06441f1c6ea3e/util/create_covariance.py#L773-L843).
+   Both write $b$. One further redshift-only sort with pandas 1.3.5
+   and NumPy 1.21.5 recovers all published (CID, survey) keys. If the
+   matrix kept builder order, the forward lookup is $V_{q(i),q(j)}$.
+   The inverse disagrees on 18 keys. A stable final sort leaves 80
+   discrepancies.
+
+### Checks independent of the sorting mechanism
+
+Take the 911 noncalibrator columns with unique redshift above 0.1.
+Their positions are fixed under all tie permutations. For each row
+subtract STATONLY from the [released group matrices](https://github.com/PantheonPlusSH0ES/DataRelease/tree/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/sytematic_groupings)
+and omit the self-entry. Two checks use information about the physical
+survey and the configured calibration list.
+
+| Test | Positional | Forward | Inverse |
+|---|---:|---:|---:|
+| CSP light curves among the 89 largest median absolute CSP_RECAL responses | 76 | 89 | 85 |
+| Configured calibrators with zero ZSHIFT responses out of 77 | 75 | 77 | 76 |
+| Rows outside the joint allowed slots | 29 | 0 | 9 |
+
+The [CSP recalibration](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/3_SALT2/CALIB_fitopts/ALL.fitopts#L36-L51)
+targets survey 5. The smallest median in the top group is 0.00001105
+mag² and the largest below it is 0.00000320 mag². Assume this separation
+identifies CSP membership. The builder [zeros redshift responses](https://github.com/RickKessler/SNANA/blob/a15826786255df7ff5c063b036f06441f1c6ea3e/util/create_covariance.py#L721-L741)
+on the [configured calibrators](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/7_PIPPIN/PPLUS.yml#L4118-L4152).
+Require the implication in that direction only. Seven other rows also
+have zero ZSHIFT response. The two restrictions together uniquely fix
+88 of 412 tied rows, including 23 moves. They fix the two 2012fr curves
+at 22→25 and 24→26 but leave the 11–12 and 38–40 groups ambiguous.
+
+There is a separate **membership difference**. Rows 98 and 121
+(2013cs and 1997do) are on the configured list only. Rows 217 and 218
+(2007A) have the table flag only. Their ZSHIFT nonzero counts are
+0, 0, 911 and 911. All four indices remain fixed. Do not repair
+the flags by changing the permutation.
+
+For a relative check between files, the eight primary group increments
+sum to STAT+SYS within 0.00000001 mag² in all 2,885,562 cells where
+STATONLY vanishes. The same identity after subtracting STATONLY fails
+at 396 other cells. On the 790 by 911 cross block, subtracting seven
+groups from STAT+SYS leaves CALIB to printing precision. Subtracting
+CSP_RECAL in matching file positions then drops the twelfth singular
+value from 0.001398 to 0.000001114 mag². Moving that component alone in
+either direction leaves it above 0.00162 mag². These dependent checks
+support common file indexing. They provide no probability for a given
+assignment or confirmation of a production step.
+
+The original unbinned keyed file and final export procedure would settle
+the provenance question. The released likelihood uses positional indexing.
+This exercise cannot determine the ordering in unpublished likelihood runs.
+
 ## Reproduce
 
 Use Python 3.12 with NumPy, the study compiler or Plumb 0.4.0, and a fresh
@@ -189,3 +274,25 @@ The three source files and the frozen CSV are SHA-256 pinned in
 generated tables and Plumb source. The offline checks include a
 deliberate positional conflict and a refused negative grid index.
 The release and study compiler gave identical receipt bodies.
+
+For the independent [builder reconstruction](builder.py), use a fresh
+scratch directory, Git, curl and NumPy. The script fetches pinned
+release blobs without checking out the tree. It writes the keyed
+`axis.csv` before reading the group matrices and `domains.csv` afterwards.
+Both hashes are checked. The default checks the two group constraints.
+`--full` also checks the matrix decomposition and all 1,447,551 upper
+triangle entries against the [CosmoSIS covariance](https://github.com/cosmosis-developers/cosmosis-standard-library/tree/6c158419fd6e8d0be10f8a1d7cf4c8e7f8d966ff/likelihood/pantheon_plus).
+
+```sh
+export PP_BUILDER="$(mktemp -d)"
+OPENBLAS_NUM_THREADS=1 python -B builder.py "$PP_BUILDER" --full
+```
+
+The optional historical replay runs four reviewed definitions from the
+SHA-256-pinned SNANA source. Use Python 3.9 with pandas 1.3.5 and NumPy
+1.21.5 in a separate environment. The main calculation reproduces the
+tie sort without depending on the local NumPy sorting implementation.
+
+```sh
+python -B builder.py "$PP_BUILDER" --historical --metadata-only
+```

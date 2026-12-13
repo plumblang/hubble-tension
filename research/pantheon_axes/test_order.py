@@ -9,6 +9,7 @@ import unittest
 
 import numpy as np
 
+from builder import old_quicksort
 from order import N, Release, candidate, edge, graph, load, recover, rounding
 
 
@@ -34,6 +35,22 @@ class TestOrder(unittest.TestCase):
             15,
         )
         self.assertEqual([self.q[i] for i in range(22, 27)], [25, 24, 26, 22, 23])
+
+    def test_historical_tie_sort_and_direction(self):
+        redshift = np.array([float(row["zHD"]) for row in self.data.rows])
+        keys = [(r["CID"], r["IDSURVEY"]) for r in self.data.rows]
+        self.assertEqual(len(set(keys)), N)
+        p = old_quicksort(redshift)
+        np.testing.assert_array_equal(p, self.q)
+        builder = [keys[i] for i in np.argsort(self.q)]
+        self.assertEqual([builder[j] for j in p], keys)
+        inverse = [builder[j] for j in np.argsort(self.q)]
+        self.assertEqual(sum(a != b for a, b in zip(inverse, keys, strict=True)), 18)
+        self.assertEqual(sum(a != b for a, b in zip(builder, keys, strict=True)), 80)
+        self.assertEqual(
+            [k[0] for k in builder[22:27]],
+            ["1992A", "2007on", "2007on", "2012fr", "2012fr"],
+        )
 
     def test_plot_only_bijection(self):
         # Independent decimal square roots, nearest grid point and exhaustive
