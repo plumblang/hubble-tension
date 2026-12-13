@@ -16,6 +16,13 @@ of guaranteed separation after a 0.003 mag bias allowance on each host.
 At 0.00325 mag an [explicit example](#which-biases-make-an-independent-test-impossible)
 eliminates separation altogether.
 
+[Directly weighting 515 individual stars](BALANCE.md) cancels three
+linear calibration slopes. The metallicity distributions still have
+a sharp gap of 0.01508230 dex. Even with perfect new geometry and the
+old stellar covariance, a 0.048 mag correction permits a point where
+no test of size 0.005 reaches 3.081% power. This design calculation
+uses no held-out stellar outcomes.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
@@ -299,7 +306,9 @@ hosts in the 0.4 Mpc potential rule to the same force amplitude, including
 all nine targets. Maximize the calibration correction with slope 5.17
 on positive stellar influences and 4.11 on negative ones. The old
 calibration coefficient per unit amplitude lies between 4.61591115 and
-4.61591116. The [common point](../pantheon_screening/ATTACHMENT.md)
+4.61591116. With the published positional weights in place of q00 the
+same slope rule gives a separate coefficient in (4.74158880, 4.74158881).
+The [common point](../pantheon_screening/ATTACHMENT.md)
 with $C=0.0146$ passes the eight numerical budgets, with the automated
 baseline comparison still unresolved. Set every new slope to 4.11. All
 targets then have the same shift

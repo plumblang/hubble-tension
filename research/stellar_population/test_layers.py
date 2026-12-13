@@ -194,6 +194,17 @@ class RealTransferTests(unittest.TestCase):
         cal = w @ np.linalg.solve(a.T @ x, a.T @ s)
         self.assertLess(4.61591115, cal)
         self.assertLess(cal, 4.61591116)
+        # Reconstruct the second saturation example in published order.
+        nominal = np.array(
+            [float(self.cases["positional"][h]) for h in hosts] + [0] * 8
+        )
+        influence = a @ np.linalg.solve(x.T @ a, nominal)
+        enabled = np.isin(self.names, list(responding))
+        coef = influence[: cf.STARS][enabled]
+        correction = np.sum(np.maximum(5.17 * coef, 4.11 * coef))
+        self.assertLess(4.74158880, correction)
+        self.assertLess(correction, 4.74158881)
+        self.assertAlmostEqual(coef.sum(), 0.901507155155, places=11)
         step = 0.0146 * 4.11 / cal
         self.assertLess(step, 4 * 0.00325)
         signs = np.r_[np.ones(9), -np.ones(2)]

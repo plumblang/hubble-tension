@@ -250,9 +250,9 @@ def tables(hosts, fields, names, slopes, vectors):
         for layer in layers:
             c = sum(min_c[j] for j in layer.choose(min_c)) - ERR
             records.append([tag + "_" + layer.key, int(tag != "positional"), value(c)])
-        if tag == "q00":
-            # The continuous-family minimum is attained with these host
-            # weights. Use one fixed response level on all 32 eligible hosts.
+        if tag in {"positional", "q00"}:
+            # One response level on all 32 eligible hosts. The continuous
+            # family minimum uses q00 weights, the published order its own.
             on = responders(fields["potential_0_4"], set(hosts))
             if len(on) != 32 or not set(PANEL) <= on or on & CONTROL:
                 raise ValueError("the all-target layer is unavailable")
@@ -261,12 +261,8 @@ def tables(hosts, fields, names, slopes, vectors):
                 for w, j in zip(cal, members, strict=True)
                 if hosts[j] in on
             )
-            if (
-                not F("4.61591115")
-                < F(end - ERR, DEN)
-                < F(end + ERR, DEN)
-                < F("4.61591116")
-            ):
+            low = F("4.61591115") if tag == "q00" else F("4.74158880")
+            if not low < F(end - ERR, DEN) < F(end + ERR, DEN) < low + F("1e-8"):
                 raise ValueError("unverified saturation example")
         for mode in MODES:
             q, proof, (source, active, a, b) = certify(

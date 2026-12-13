@@ -1,0 +1,119 @@
+-- Reuse only the R22 observation design, covariance and metallicity support.
+-- A unit response on the nine targets is synthetic. No measured flux is fitted.
+roles matched {
+  shift: mag
+  coefficient: mag
+  weights
+}
+
+assumption regime.trial: regime
+    "Illustrative fresh repetition of the 515-star design in eleven galaxies. The nine targets brighten uniformly. Two controls do not. Assume perfect independent geometry, fixed membership and the R22 covariance."
+assumption stat.star: statistical
+    "Use the principal R22 covariance for these 515 equations. The synthetic fit removes an unrestricted common offset, period slope, colour slope and metallicity slope. The score for unit response is information, with no physical goodness-of-fit interpretation."
+assumption regime.balance: regime
+    "Normalized nonnegative weights per host. The targets use the nine geometric weights and the controls enter with minus one half each. Condition on the reported period, colour and metallicity coordinates."
+assumption calibration.curve: calibration
+    "A shared error may be nonlinear in the fitted metallicity coordinate. Here it can have either sign with slope magnitude bounded by 0.034 mag per dex, separately under each explanation, in addition to the stated 0.003 mag per-host allowance for all other errors."
+assumption regime.stress: regime
+    "Use the admissible all-target response example at C = 0.0146 mag. When testing the single contrast, offsets of either sign on each side can make the means coincide if their total range covers the signal."
+assumption regime.membership: regime
+    "Select synthetic sources brighter than the zero magnitude cutoff after brightening them both by 0.03 mag. Use equal weight on selected stars."
+
+artifact coefficients: Axes from "data/coefficients.json" rows 4
+artifact tracers: Axes from "data/tracers.json" rows 515
+artifact matrix: FITS from "data/matrix.fits" axes coefficients, tracers
+artifact metric: FITS from "data/metric.fits" axes tracers, tracers
+artifact signal: FITS from "data/signal.fits" axes tracers
+
+inference shifted: Vector[tracers,mag] {
+    value signal
+    noise gaussian(cov = metric) assuming stat.star
+    derived from benchmark.response_only, benchmark.shoes_2022_calibration
+    conditioned on fixed_sample requires regime.trial
+}
+
+fit projected: shifted ~ linear(matrix) as q
+  assuming regime.trial, stat.star
+  accept chi2 <= 177
+  expect compared
+  by validated_gls
+
+artifact indices: Axes from "data/indices.json" rows 515
+artifact stars: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/stars.csv" axes indices rows 515
+
+def sign(h) = if h < 10 then 1 else -1
+def u = 901507155160
+def simple_scale = 225376788790000000000
+def balanced_scale = 318368780512590909803568844960000000000
+def robust_scale = 272763857215248027321346280600000000000
+def host_ok(h,t) = if sum(i in stars, if i["group"] == h then i["simple"] else 0)*u == t*simple_scale and
+    sum(i in stars, if i["group"] == h then i["balanced"] else 0)*u == t*balanced_scale and
+    sum(i in stars, if i["group"] == h then i["robust"] else 0)*u == t*robust_scale then 1 else 0
+
+claim host_masses: (host_ok(1,32316272144) + host_ok(2,135520801690) +
+    host_ok(3,32316272144) + host_ok(4,150116153513) + host_ok(5,84119965070) +
+    host_ok(6,189317843895) + host_ok(7,72931313260) + host_ok(8,102434266722) +
+    host_ok(9,102434266722) + host_ok(10,u/2) + host_ok(11,u/2)) == 11
+  assuming regime.balance
+  expect conditional_result
+  by exact_rational
+claim positive_averages: sum(i in stars, if i["group"] >= 1 and i["group"] <= 11 and i["simple"] >= 0 and i["balanced"] >= 0 and i["robust"] >= 0 then 1 else 0) == 515 and
+    sum(i in stars, if i["simple"] > 0 then 1 else 0) == 325 and
+    sum(i in stars, if i["balanced"] > 0 then 1 else 0) == 189 and
+    sum(i in stars, if i["robust"] > 0 then 1 else 0) == 113
+  assuming regime.balance
+  expect conditional_result
+  by exact_rational
+
+claim unbalanced_period: sum(i in stars, sign(i["group"])*i["simple"]*i["period"]) == 0
+  assuming regime.balance
+  expect conflict exact_witness
+  by exact_rational
+claim matched_stars: sum(i in stars, sign(i["group"])*i["balanced"]*i["period"]) == 0 and
+    sum(i in stars, sign(i["group"])*i["balanced"]*i["colour"]) == 0 and
+    sum(i in stars, sign(i["group"])*i["balanced"]*i["metal"]) == 0
+  assuming regime.balance
+  expect conditional_result
+  by exact_rational
+claim robust_stars: sum(i in stars, sign(i["group"])*i["robust"]*i["period"]) == 0 and
+    sum(i in stars, sign(i["group"])*i["robust"]*i["colour"]) == 0 and
+    sum(i in stars, sign(i["group"])*i["robust"]*i["metal"]) == 0
+  assuming regime.balance
+  expect conditional_result
+  by exact_rational
+
+def ctrl = -1957213056
+def low = -2265677568
+def separation = 2*(189317843895/u)*(ctrl-low)/8589934592
+claim disjoint: sum(i in stars, if i["group"] == 6 and i["metal"] <= low then 1 else 0) == 21 and
+    sum(i in stars, if i["group"] >= 10 and i["metal"] >= ctrl then 1 else 0) == 39 and
+    0.01508230 < separation < 0.01508231
+  assuming regime.balance
+  expect conditional_result
+  by exact_rational
+
+claim residual_curve: sum(i in stars, sign(i["group"])*i["robust"]*abs(i["metal"]-ctrl)) ==
+    robust_scale*8589934592*separation
+  assuming regime.balance, calibration.curve
+  expect conditional_result
+  by exact_rational
+claim sensitivity: 4*0.003+2*0.034*separation > 0.0146*4.11/4.61591115
+  assuming regime.balance, calibration.curve, regime.stress
+  expect conditional_result
+  by exact_rational
+claim equal_metallicity_support: low >= ctrl
+  assuming regime.balance
+  expect conflict exact_witness
+  by exact_rational
+
+def mean(a,b) when a < 0 or b < 0 =
+    ((if a < 0 then a else 0) + (if b < 0 then b else 0)) /
+    ((if a < 0 then 1 else 0) + (if b < 0 then 1 else 0))
+claim monotone_selected_mean: mean(-0.2-0.03,0.02-0.03) < mean(-0.2,0.02)
+  assuming regime.membership
+  expect conflict exact_witness
+  by exact_rational
+claim empty_sample: mean(0.1,0.2) == 0
+  expect blocked domain_violation
+  by exact_rational
