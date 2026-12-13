@@ -85,8 +85,7 @@ def figure(pdf, number, colour):
     return np.column_stack((raw, absolute, err, q))[order], slopes, np.mean(offset)
 
 
-def read(raw, fields):
-    p, j = raw/"Hoyt.pdf", raw/"Hoyt-j.pdf"
+def printed_calibration(p, j):
     labels = ("F356W", "F444W", "Homogenized")
     preprint_page = page(p, 16)
     printed = table(preprint_page.split("Note")[0], labels, 7)
@@ -100,13 +99,34 @@ def read(raw, fields):
     require(journal["F356W"] == ["1.428", "-0.89", "0.28", "0.083", "7.0", "6"] and
             journal["F444W"] == ["1.330", "-0.94", "0.15", "0.015", "0.7", "3"] and
             journal["Homogenized"] == ["1.411", "-0.86", "0.21", "0.064", "7.8", "10"], "journal Table 3")
-    for text in (preprint_page+page(p, 17)+page(p, 18), journal_page):
+    pre_abs, journal_abs = preprint_page, page(j, 12)
+    pre_rel, journal_rel = page(p, 18), page(j, 14)
+    for text in (preprint_page, journal_page):
+        caption = " ".join(text.split()).partition("Figure 8.")[2]
+        require(all(fragment in caption for fragment in ("F356W (blue circles) and F444W", "(open red triangles)",
+                                                         "(filled red triangles)", "F356W (dotted blue line)",
+                                                         "F444W (dashed red line)")), "Figure 8 caption")
+    for text in (preprint_page+page(p, 17)+pre_rel, journal_page):
         require(all(fragment in text for fragment in ("bootstrapping", "0.078 mag", "0.014 mag",
                                                       "reduced χ2 of 0.25", "reduced χ2 = 1.4")),
                 "separate colour fit descriptions")
-    for text in (preprint_page, page(j, 12)):
+    for text in (pre_abs, journal_abs):
         require(all(fragment in text for fragment in ("agree to 0.001", "0.003 mag", "weighted average and median",
                                                       "dispersion equal to 0.09 mag")), "six-host HST comparison")
+    # Poppler drops some journal equation glyphs, but preserves these four plus signs.
+    for text, terms in ((pre_abs+pre_rel, ("mTi + µext", "∆mTij +", "mTi + β(ci", "4258 + β(c4258")),
+                        (journal_abs+journal_rel, ("miT + µiext", "mijT +", "miT + (ci", "m4258 +"))):
+        normalized = " ".join(text.split())
+        require(all(t in normalized for t in terms), "signs in Equations 6, 7, 8 and 10")
+    for text in (page(p, 35), page(j, 27)):
+        require("changing the color offset from 0.042" in text and "0.080 mag shifts" in text,
+                "alternative colour offset")
+    return [float(printed[key][1]) for key in labels]
+
+
+def read(raw, fields):
+    p, j = raw/"Hoyt.pdf", raw/"Hoyt-j.pdf"
+    published_slopes = printed_calibration(p, j)
     inventory = HERE/"mast_jwst.csv"
     verify(inventory, "97e8ec6cfed6f4ba44c7b7e86a0a16ce5d5baae3a0861411c66daf6345e9af8e")
     with inventory.open() as stream:
@@ -122,7 +142,7 @@ def read(raw, fields):
     np.testing.assert_allclose(points, check, atol=SVG_PRECISION, rtol=0)
     for result in (slopes, second):
         np.testing.assert_allclose([result["356"], result["444"], result["combined"]],
-                                   [float(printed[key][1]) for key in labels], atol=.00015, rtol=0)
+                                   published_slopes, atol=.00015, rtol=0)
     require(abs(delta-delta_j) < .00002, "offset disagreement")
     print(f"Two Figure 8 copies agree to {np.max(abs(check-points)):.7f} mag. "
           f"F444W offset {delta:.7f}. Drawn slopes {slopes['356']:.6f}, {slopes['444']:.6f}, "

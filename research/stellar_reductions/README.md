@@ -226,7 +226,9 @@ $$T_i=29.397+(m_i-\bar m)-\beta(c_i-\bar c).$$
 
 This follows by subtracting an absolute magnitude with slope $\beta$
 from the apparent magnitude. It reproduces all ten T to within 0.00101 mag.
-The plus signs in [Eqs. 7–10](https://arxiv.org/pdf/2503.11769v1#page=18)
+The [preprint](https://arxiv.org/pdf/2503.11769v1#page=18) and
+[journal](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=14)
+show plus signs before the colour terms in Eqs. 7, 8 and 10. Those signs
 with the negative tabulated slope and host-minus-anchor colours do not
 give Table 5. Using Table 4's pair $(M,c)=(-5.208,1.549)$ directly,
 with the sign above, shifts *every* reconstructed distance by −0.023933 mag.
@@ -1878,6 +1880,19 @@ expose both axes of the calibration before the intercept is discarded.
 This lets us test the filter assignment, input distances, fit weights and
 the effect of re-estimating the slope.
 
+For an offline check from the repository root with the [populated
+cache](#recheck), run the following. The tests use the exported values.
+The source replay uses the tracked MAST inventory. The last step
+checks that inventory against the detector headers and requires the
+archive cache.
+
+```sh
+audit=research/stellar_reductions
+python3 -B "$audit/test_calibration.py"
+python3 -B "$audit/recheck.py" "$raw"
+python3 -B "$audit/archive.py" "$raw"
+```
+
 [Read](calibration_points.py) the five labelled colour ticks and four
 absolute magnitude ticks on both sides of each vector plot. Match bars
 to markers, associate the five open triangles with the filled triangles
@@ -1891,8 +1906,8 @@ checks extraction precision only.
 
 Each unshifted colour has a unique Table 2 match within 0.00052 mag,
 allowing for the last printed decimal and plotting precision. A second
-check follows from $M=m-\mu_{\rm ext}$. Despite the plus sign in
-preprint Eq. 6, the plotted absolute magnitudes are negative. Subtract
+check follows from $M=m-\mu_{\rm ext}$. Both versions print a plus
+sign in Eq. 6. The plotted absolute magnitudes are negative. Subtract
 the graphical M from each Table 2 apparent magnitude. All three anchor
 points recover 29.397 within 0.0004 mag.
 
@@ -2023,13 +2038,15 @@ refits the intercept at its own median slope and offset.
 ### What is plotted in Figure 16?
 
 The [native PDF check](calibration_figures.py) reads the drawing commands
-before page scaling, using pypdf (tested with 7.3.1). The decoded plot
+before page scaling. The replay used pypdf 7.3.1 for those commands and
+Poppler 26.06.0 for text and SVG. The decoded plot
 streams for Figures 8, 9 and 16 match byte for byte between the
 [preprint](https://arxiv.org/pdf/2503.11769v1#page=35) (pp. 16, 17, 35)
 and [journal](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=28)
-(pp. 13, 14, 28). The Figure 8 legend identifies blue circles with F356W,
-open triangles with F444W and filled triangles with the shifted F444W
-colours. Match the unshifted markers to Table 2, then match the ten
+(pp. 13, 14, 28). Both Figure 8 captions and the legend identify blue
+circles with F356W, open triangles with F444W and filled triangles
+with the shifted F444W colours. Match the unshifted markers to Table 2,
+then match the ten
 Figure 16 points to the ten hosts **by bar half-width alone** within
 $10^{-7}$ mag. Both joins are one-to-one. The [coordinates](calibration_figures.csv)
 retain extra digits to check the graphics. The plotted values have no
@@ -2038,8 +2055,10 @@ such observational precision.
 Let $y=M_{115}$ and $k$ be the Figure 8 ordinate and unshifted colour.
 Let $q=1$ for the **archive** F444W fields. The Figure 16 abscissa is
 $x=k+0.080q$, including N4536 and excluding N4639 from the shift.
-Reading the magnitude axis with negative values at the top, the line
-through $z_{16}+y$ versus $x$ has slope −0.880000 and intercept
+The PDF draws each minus sign separately from the digits. Matching
+these signed labels to the ticks puts negative values at the top of
+both magnitude axes. The line through $z_{16}+y$ versus $x$ has
+slope −0.880000 and intercept
 −3.844657. Weight the three N4258 entries by inverse squared Figure 8
 bar half-widths. The same intercept follows from the anchor alone
 at that slope. Every plotted ordinate satisfies
@@ -2055,11 +2074,14 @@ calibration gives a **0.14647 mag RMS** difference from the markers.
 
 The anchor gives $\bar y=-5.208030$ mag. Its weighted colour is
 **1.521743** at the Figure 8 shift of 0.041953 mag and **1.549288**
-at the Figure 16 shift of 0.080 mag. Only the latter rounds to
-[Table 4](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=15)'s
-1.549. This comparison uses the Figure 8 bars throughout. The calculation
-above using rounded Table 2 tip uncertainties gives slightly different
-weights. Agreement with a plotted quantity does not establish how the
+at the Figure 16 shift of 0.080 mag. Only the latter rounds to 1.549 in
+[Table 4](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=15).
+Section 7.2.1 of the [preprint](https://arxiv.org/pdf/2503.11769v1#page=35)
+and [journal](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=27)
+discusses 0.080 mag as an alternative to 0.042 mag. The slope −0.880
+above comes from the marker coordinates. This comparison uses the
+Figure 8 bars throughout. Using rounded Table 2 tip uncertainties gives
+slightly different weights. Agreement with a plotted quantity does not establish how the
 final distances were produced or whether they are independent of HST.
 
 ### Which calibration rounds to Table 5?

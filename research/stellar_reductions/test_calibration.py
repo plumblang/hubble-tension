@@ -8,7 +8,7 @@ from scipy.integrate import quad
 from scipy.optimize import brentq
 from scipy.special import ndtr
 
-from calibration_figures import anchored_residual, line_stats, markers
+from calibration_figures import anchored_residual, line_stats, markers, signed_axes
 from calibration_points import compare_external, linear, match
 from colour_fit import difference, posterior, sep_distance
 from inputs import HERE, HOSTS
@@ -40,6 +40,24 @@ class PublishedFigures(unittest.TestCase):
         with (HERE/"calibration_figures.csv").open() as f:
             self.rows = list(csv.DictReader(f))
         self.assertEqual(tuple(r["field"] for r in self.rows), FIELDS)
+
+    def test_detached_minus_glyphs_and_reversed_magnitude_axis(self):
+        def label(x, y, value):
+            minus = "q 0.012 0 0 0.012 0 0 cm /F1-Font-minus Do Q\n" if value < 0 else ""
+            return f"1 0 -0 1 {x} {y} cm\nBT /F1 12 Tf\n0 0 Td\n[ ({abs(value)}) ] TJ\nET\n{minus}Q\n"
+
+        plot = ""
+        for u, k in ((20, 1.3), (40, 1.4), (60, 1.5)):
+            plot += f"{u} 10 m\n{u} 15 l\n\nB\n{u} 50 m\n{u} 45 l\n\nB\n"+label(u-5, 0, k)
+        for v, m in ((50, -.1), (30, 0.), (10, .1)):
+            plot += f"20 {v} m\n25 {v} l\n\nB\n60 {v} m\n55 {v} l\n\nB\n"+label(0, v-3, m)
+        x, y = signed_axes(plot)
+        self.assertAlmostEqual(np.polyval(x, 30), 1.35)
+        self.assertAlmostEqual(np.polyval(y, 40), -.05)
+        with self.assertRaisesRegex(ValueError, "tick label alignment"):
+            signed_axes(plot.replace("0 47 cm", "0 48 cm"))
+        with self.assertRaisesRegex(ValueError, "missing tick labels"):
+            signed_axes(plot.replace("(1.4)", "(?)"))
 
     def test_figure16_from_unshifted_colours_and_bar_lengths(self):
         n = len(HOSTS)

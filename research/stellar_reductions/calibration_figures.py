@@ -32,6 +32,24 @@ def ticks(stream):
     return a[major[:, 1], 0], a[major[:, 0], 1]
 
 
+def signed_axes(stream):
+    # Matplotlib draws each negative tick's minus glyph separately from its digits.
+    numeric = re.findall(r"1 0 -0 1 ([.\d]+) ([.\d]+) cm\nBT /F1 \d+ Tf\n[.\d]+ 0 Td\n"
+                         r"\[ \(([.\d]+)\) \] TJ\nET\n([^\n]*-minus Do Q\n)?Q", stream)
+    labels = np.array([(float(x), float(y), -float(v) if minus else float(v)) for x, y, v, minus in numeric])
+    xt, yt = ticks(stream)
+    require(len(labels)*2 == len(xt)+len(yt) and len(xt) and len(yt), "missing tick labels")
+
+    def scale(pixels, rows, col):
+        rows = rows[np.argsort(rows[:, col])]
+        shift = np.sort(pixels).reshape(-1, 2).mean(1)-rows[:, col]
+        require(np.ptp(shift) < 1.e-6, "tick label alignment")
+        return axis(pixels, rows[:, 2])
+
+    n = len(xt)//2
+    return scale(xt, labels[:n], 0), scale(yt, labels[n:], 1)
+
+
 def markers(stream, index, count):
     # Within each series the PDF translations accumulate.
     shifts = re.findall(rf"^1 0 0 1 ([-.\d]+) ([-.\d]+) cm /M{index} Do$", stream, re.M)
@@ -45,9 +63,7 @@ def labels(stream):
 
 
 def figure8(stream, colours):
-    xt, yt = ticks(stream)
-    x = axis(xt, [1.2, 1.3, 1.4, 1.5, 1.6])
-    y = axis(yt, [-4.8, -5., -5.2, -5.4])
+    x, y = signed_axes(stream)
     require(labels(stream)[1:] == ["F115W  F356W", "F115W  F444W (homog.)", "F115W  F444W"]
             and stream.count("/F3-DejaVuSerif-minus Do") == 3, "Figure 8 filter labels")
     blue, filled, hollow = (markers(stream, j, n) for j, n in ((2, 8), (3, 5), (4, 5)))
@@ -87,9 +103,7 @@ def figure9(stream):
 
 
 def figure16(stream, errors):
-    xt, yt = ticks(stream)
-    x = axis(xt, [1.30, 1.35, 1.40, 1.45, 1.50])
-    y = axis(yt, [.2, .1, 0., -.1, -.2])
+    x, y = signed_axes(stream)
     require(labels(stream) == ["115ext,HST (mag)"] and
             re.findall(r"DejaVuSerif(?:-Italic)?-(uni03BC|minus)", stream) == ["uni03BC", "minus", "uni03BC"],
             "Figure 16 ordinate label")

@@ -192,7 +192,7 @@ def recheck(raw, fields, pairs, shifts, out):
     points, products = read(raw, fields)
     k, y, err, flags = points.T
     fig = flags.astype(bool)
-    filt = np.array([f["LW"] == "F444W" for f in fields])
+    filt = np.array([products[h]["LW"] == "F444W" for h in FIELDS])
     require([h for h, changed in zip(FIELDS, fig != filt, strict=True) if changed] == ["N4536", "N4639"],
             "unexpected filter grouping")
     identify(k, y, err, fig, "SVG")
