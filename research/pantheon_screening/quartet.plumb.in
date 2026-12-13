@@ -1,0 +1,86 @@
+import aggregate
+
+role quartet.limits "One field rule and one host weight assignment"
+role quartet.masks "One attainable binary response pattern"
+artifact tests: Axes from "data/limits.json" rows 75
+artifact limits: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/limits.csv" axes tests rows 75
+artifact cases: Axes from "data/masks.json" rows 11
+artifact masks: CSV[Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/masks.csv" axes cases rows 11
+
+assumption ontology.common_field: ontology
+    "Choose one log field. The Cepheid brightening is nonnegative, nonincreasing with that field and zero on MW, LMC and NGC 4258. Upper bound the enhancement by 15 percent."
+assumption regime.box: regime
+    "Start from a rectangle of printed marginal intervals. The critical width multiplies all half-widths by 59195/57798. Equality stays screened."
+assumption regime.exhaustive: regime
+    "Python checks the field extrema, positive GLS weights and combinatorial coverage. The primary lower bound uses the released positional order. Other orders test the same imposed shift."
+assumption ontology.uniform_step: ontology
+    "All hosts strictly below a threshold receive one common brightening. Responses above or at the threshold vanish."
+
+compare faint_low_h: pantheon_plus_disjoint_sn,
+    planck_pr4_camspec_compressed ~ flat_lcdm_background
+  at M_B in [-19.382, -19.1] mag, little_h in [0.6, 0.689]
+  accept pantheon_plus_disjoint_sn.chi2 <= 40
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare faint_high_h: pantheon_plus_disjoint_sn,
+    planck_pr4_camspec_compressed ~ flat_lcdm_background
+  at M_B in [-19.382, -19.1] mag, little_h in [0.689, 0.8]
+  accept pantheon_plus_disjoint_sn.chi2 <= 40
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare too_small: pantheon_plus_calibrator_mb ~ aggregate
+  at M_B in [-19.6, -19.382] mag, shift in [0, 0.0427] mag
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+def bright(x): mag when 0 <= x <= 0.15 = 11.25 mag * log10(1+x)
+def flag(a,b) = if a < b then 1 else 0
+claim stellar_ceiling: 0.6828507039 mag < bright(0.15) < 0.6828507040 mag
+  assuming ontology.common_field
+  expect conditional_result
+  by interval_enclosure
+claim unsafe_extrapolation: bright(0.16) > 0 mag
+  assuming ontology.common_field
+  expect blocked domain_violation
+  by interval_enclosure
+
+-- H is the weight of the hosts that can exceed every quartet response.
+-- The remaining eligible weight is U-H. All scalar shifts here are in mag.
+claim all_four_off: sum(r in limits, flag(r["hidden_hi"] * 0.6828507040,0.04020715)) == 75
+  assuming regime.cand.fixed_host_shifts, ontology.common_field, regime.box, regime.exhaustive
+  expect conditional_result
+  by exact_rational
+claim largest_response: sum(r in limits,
+    flag(r["hidden_hi"] * (0.6828507040 - 0.00327718) + r["total_hi"] * 0.00327718,0.0427)) == 75
+  assuming regime.cand.fixed_host_shifts, ontology.common_field, regime.box, regime.exhaustive
+  expect conditional_result
+  by exact_rational
+claim required_binary_step: sum(r in limits, flag(r["total_hi"] * 0.04736,0.0427)) == 75
+  assuming regime.cand.fixed_host_shifts, ontology.common_field, regime.box, regime.exhaustive, ontology.uniform_step
+  expect conditional_result
+  by exact_rational
+claim at_first_crossing: sum(r in limits, flag(r["critical_hi"] * 0.6828507040,0.0427)) == 75
+  assuming regime.cand.fixed_host_shifts, ontology.common_field, regime.box, regime.exhaustive
+  expect conditional_result
+  by exact_rational
+claim always_hidden_below_witness: sum(r in limits, flag(0.048,r["beyond_lo"] * 0.6828507039)) == 0
+  assuming regime.cand.fixed_host_shifts, ontology.common_field, regime.box, regime.exhaustive
+  expect conflict exact_witness
+  by exact_rational
+
+-- Mask endpoint columns are integers in units of 1/4000000 dex.
+claim strict_order: sum(r in masks,flag(r["active_low_max"],r["screened_high_min"])) == 11
+  assuming ontology.common_field, regime.box, regime.exhaustive
+  expect conditional_result
+  by exact_rational
+claim witness_attainable: sum(r in masks,flag(0.048, r["weight_lo"] * 0.6828507039)) == 11
+  assuming regime.cand.fixed_host_shifts, ontology.common_field, regime.box, regime.exhaustive, ontology.uniform_step
+  expect conditional_result
+  by exact_rational

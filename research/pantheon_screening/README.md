@@ -14,6 +14,10 @@ The [galaxy-specific calculation](TARGETS.md) asks which host must
 respond if the mechanism supplies the benchmark shift. Under an
 explicit response cap it singles out NGC 7250. A smaller shift can
 pass the primary budgets while leaving all ten paired galaxies screened.
+Across the full positional primary domain the [four-host calculation](QUARTET.md)
+forces at least one of NGC 5643, 7250, 7541 and 7678 to respond at
+the original field widths. It includes a passing counterexample when
+the widths increase by 2.5%.
 
 ## Measure the shift in the actual calibration
 

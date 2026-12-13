@@ -1,0 +1,23 @@
+-- The calibration prediction is the only term that changes in this experiment.
+import std.cosmology.expansion
+
+assumption regime.cand.fixed_host_shifts: regime
+    "Apply a host-constant true minus inferred Cepheid correction, averaged with the fixed positive Pantheon+ calibrator weights. Keep the SN physics, selection, covariance, distance fits, background and all seven other predictions unchanged."
+
+theory aggregate extends flat_lcdm_background {
+  param shift in [0, 0.683] mag
+  assume regime.cand.fixed_host_shifts
+  override predict sn.m_b_pantheon_plus = M_B + shift
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.shoes_2022_baseline, calibration.sn_standardization
+}
+
+-- All ten counterexamples, and the width stress, can realize this mean.
+audit possible: aggregate against std.cosmology.expansion {
+  fix little_h = 0.690259611819
+  fix b = 0.022566180909
+  fix bc = 0.138646568147
+  fix M_B = -19.3843203 mag
+  fix delay = 0.25 Gyr
+  fix shift = 0.048 mag
+}
