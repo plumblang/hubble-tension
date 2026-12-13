@@ -214,9 +214,9 @@ def main():
     compare_reference(rows, args.std)
     evidence("pairs.csv", rows, args.out)
     mean, se, chi2 = scores(rows, anchor)
-    print(f"C-T = {mean:.9f} mag, working SE = {se:.9f} mag")
+    print(f"Mean (C-29.398)-(T-29.397) = {mean:.9f} mag, working SE = {se:.9f} mag")
     for x, score in chi2.items():
-        print(f"x={x}, T-C response={screened(x):.9f} mag, paired chi2={score:.9f}")
+        print(f"x={x}, predicted relative C minus T = {screened(x):.9f} mag, paired chi2={score:.9f}")
     if not args.pairs_only:
         prepare(args.raw, NETWORK, args.fetch)
         network(args.raw, rows, args.out)

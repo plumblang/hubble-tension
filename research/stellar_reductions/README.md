@@ -14,6 +14,20 @@ These observations were used in development. They cannot provide an independent 
 The three rows use the same ten distances and the same cut of 18. They are
 conditional checks of fixed predictions. No scores are added across scopes.
 
+The measured quantity is $d=(C-29.398)-(T-29.397)$. The model writes
+each correction as true minus inferred, so a common true distance
+predicts $d=\Delta_T-\Delta_C$. A constant differential zero point
+has exactly the same ten-component response. A mechanism-specific
+interpretation requires information beyond these ten differences.
+
+| What can be checked | Evidence | What still conditions the answer |
+|---|---|---|
+| Printed distances and uncertainties | [Row identities](#what-the-subtraction-keeps), [tip reconstruction](#trgb-from-the-measured-edge), [H0DN network](#what-changes-with-the-geometric-anchor) | Anchor error convention, colour calibration and host dependence |
+| Cepheid period and luminosity | [Source rows](#cepheids-from-the-final-catalogue-back-to-repeated-photometry), [optical calibration](#optical-and-chemical-calibration-of-the-anchor), [selection](#older-host-selection-and-the-period-correction) | Missing rejected stars, blending trials, actual one-anchor fit and host approximation |
+| Primary overlap | [SH0ES fit](#distance-fit-from-the-shoes-equations), [SN crosswalk](#where-the-paired-data-re-enter-the-primary-calibration) | Missing signed cross-covariance with the actual paired reduction |
+| Exposures and counts | [Archive](#telescope-archive-and-footprint-check), [HST image remeasurement](#detector-test-of-the-two-ambiguous-pairs) | Astrometry, sample identity and epoch corrections |
+| Red giant selection and flux | [Earlier anchor photometry](#two-anchor-edges-from-earlier-photometry), [archive catalogues](#can-the-archive-catalogues-recover-the-tip-samples), [JWST image remeasurement](#two-band-photometry-on-the-jwst-images) | Missing final PSF fits, precise masks and selection response |
+
 ## Recheck
 
 From the Hubble repository root, use Python 3.11+, NumPy, SciPy, Astropy, curl and Poppler's
@@ -186,8 +200,10 @@ we still need its exact per-star two-band photometry, flags and artificial
 star recovery, spatial polygons before and after revision, processing and
 aperture corrections, extinction coefficients, grid and contour selections
 and the joint centroid and colour covariance. Centroids are the earliest
-common stage reproduced for all 13 fields. A [separate catalogue check](#two-anchor-edges-from-earlier-photometry)
-goes deeper in two fields.
+common stage of the published distance calculation reproduced for all 13
+fields. The [catalogue](#two-anchor-edges-from-earlier-photometry) and
+[image](#two-band-photometry-on-the-jwst-images) checks go earlier
+with different photometry.
 
 ## Cepheids from the final catalogue back to repeated photometry
 
@@ -990,3 +1006,209 @@ or +2.809 millimag for N4639, below 0.027 millimag in the other
 three hosts. This is a fixed-slope sensitivity only. An exact audit
 needs the adopted spectroscopic redshifts and reference frames,
 the uncorrected periods, the period revisions and the correction code.
+
+## Two-band photometry on the JWST images
+
+The public images contain substantially more information than the
+archive's point-source lists. [This independent measurement](mosaics.py)
+starts from all 26 calibrated GO 1995 mosaics in the [MAST
+release](https://doi.org/10.17909/nz7r-mq84). It uses the same fields as
+the published tips and looks only around the already reported edges.
+It tests how an explicit **alternative** selection responds. It cannot
+replace the original DOLPHOT measurements.
+
+Run `python3 -B research/stellar_reductions/mosaics.py "$raw" --fetch`
+and `python3 -B research/stellar_reductions/test_mosaics.py`.
+This optional check needs about 3.5 GB of cache and the additional
+packages `sep` and `shapely`. It was tested on Python 3.12.12, NumPy
+2.5.5, SciPy 1.18.1, Astropy 8.0.3, SEP 1.4.1, Shapely 2.2.0 and
+Poppler 26.06.0. It uses `pdfimages` and `pdftocairo` as well as
+`pdftotext`. Plot extraction checks the SVG structure and can fail
+on different converter versions. Reprocessing can also replace a
+MAST product under the same name. The stored SHA identifies the
+data used here. Do not mix replacements into the comparison.
+
+[Each mosaic digest](mosaic_inputs.csv) covers exactly the listed
+byte count beginning at byte zero, through the last SCI pixel.
+The 3,172,385,844 bytes include the primary and SCI headers, without
+the following error, weight, context and other extensions. These are
+resampled images from pipeline 3.0.0, `jwst_1584.pmap`. F25 used
+individual Stage 2 frames at a different calibration. We therefore
+first check the [flux scale](mosaic_flux.csv) against the corresponding
+[archive catalogues](aperture_inputs.csv). The sky positions for all
+196,640 entries map back to their centroids to better than $10^{-8}$
+pixel. Integrate the exact circular aperture, convert MJy/sr to Jy
+with $10^6$ times `PIXAR_SR`, subtract the catalogue background times
+the aperture area and apply its 70% correction. For 89,611 unresolved
+entries with positive flux, catalogue signal-to-error at least five
+and a finite sum, the largest fractional flux difference is
+$3.2\times10^{-6}$. This checks the [unit and aperture
+conventions](https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-absolute-flux-calibration-and-zeropoints).
+It cannot establish the PSF photometry zero point.
+
+### Which stars are outside the disk?
+
+We made two geometrical selections before any measurement of the tip.
+
+1. Use the tabulated ellipse and radius with angles east of north,
+   accepting the entire halo field. For the two absent radii, recover
+   [the preprint's Figure 4](https://arxiv.org/pdf/2503.11769v1#page=9)
+   circle and arcs. Take the circle interior and the southeast corner
+   in N1365, and the northeast side in N2442. The open arcs extend on
+   the endpoint tangents. [The fitted transforms](manual_regions.csv)
+   use 473 and 635 matches of optical maxima.
+2. Recover the shaded regions of the [journal Figure 4](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=7).
+   [The parser](journal_masks.py) maps all 13 fields to the filled
+   vector paths. For N1365 the second region is drawn as an open arc.
+   Close it against the southeast module as described in
+   [§3.3](https://iopscience.iop.org/article/10.3847/1538-4357/ae29eb/pdf#page=9).
+   The N4258 northern region is Inner. The two southern pointings are
+   Outer towards the east and Halo towards the west.
+
+[Optical reference cutouts and starting guesses](registration_inputs.csv)
+use the [Legacy Surveys viewer](https://www.legacysurvey.org/svtips/)
+with DR9, DR10 or SDSS $g$. N5643 uses a DSS2 blue image via
+[CDS HiPS2FITS](https://alasky.cds.unistra.fr/hips-image-services/hips2fits)
+to register the authors' dedicated DECam panel. No optical flux enters
+the distance calculation. Fit each [affine map](photo_registrations.csv)
+using mutual nearest peaks in the optical image and the green channel
+of the paper's panel. For the journal, zero-based reference pixel
+centres $(x,y,1)$ multiply the stored 3 by 2 matrix to give SVG points.
+The preprint matrices give panel pixels. There are 195–1,399 matches
+per journal panel. Fitting alternate peaks and comparing the remaining
+matched locations gives median discrepancies of 0.36–1.42 arcsec.
+These checks share the associations from the full fit. They exclude
+neither catalogue astrometric errors nor imprecision in the drawing.
+
+[Transforming the gray outlines back to the sky](disk_outlines.csv)
+gives 8.046 and 9.356 arcmin at 149.99° for the two N4258 cuts,
+consistent with 8.07, 9.34 and 150° in Table 1. N3972 also agrees
+closely. For N4424 the outline reaches **3.950 arcmin** against
+1.52 in the table. The Antennae outline has axis ratio **0.800**
+against 0.449. N7250 reaches 3.197 arcmin against 4.28. These
+are measurements of the drawing. A schematic rendering, different
+profile or a change of selection could contribute. Only the exact
+coordinate masks and accepted rows can tell which cut was applied.
+
+### Independent photometry and edge response
+
+[Detect local F115W peaks](mosaic_photometry.py) after Gaussian
+smoothing with $\sigma=0.8$ pixel. Require a 5 by 5 maximum at
+least five local RMS above the SEP background (64-pixel mesh,
+3 by 3 filter). This is an empirical threshold on correlated
+pixels. Use a positive 3 by 3 first moment. Measure both bands at
+this sky position even where the longer band has no catalogue
+detection. Subtract the median of a completely covered annulus
+around the nearest pixel centre, 7 to 12 pixels in F356W or 8 to
+13 otherwise, excluding the outer endpoint. Keep a positive
+70%-corrected flux and require the 50% and 70% estimates to agree
+within 0.25 mag in each band. This removes many extended or
+contaminated measurements but cannot implement DOLPHOT's cuts.
+
+The [edge measurements](mosaic_edges.csv) use the previously
+defined colour and extinction conventions, the published bandwidth
+and percentile, the projected gradient above and an explicit
+search window within 0.4 mag of the reported tip and 1–2 mag in
+colour. `ellipse` counts sources within the **published** ellipse.
+The edge estimator uses the wider colour–magnitude distribution.
+`LF` gives the one-dimensional rising edge. `boundary` flags a
+centroid within one smoothing width of a search limit. It does
+not assess whether the detected feature is a genuine tip.
+`delta_std` is the alternate centroid minus the printed one
+after the fixed colour correction. The other modes omit the
+shape cut, raise the detection threshold to seven, use the smaller
+aperture or subtract the full F115W extinction from the colour.
+For the drawn masks, expansion and contraction by half the plotted
+stroke probe sensitivity to positioning. These displacements are
+illustrative, with no error distribution assigned.
+
+| Field | Paper count | Radius or preprint | Journal drawing | Common peaks |
+|---|---:|---:|---:|---:|
+| M101 | 161 | 33 | 126 | 17 |
+| N1365 | 212 | 545 | 527 | 512 |
+| N2442 | 1,192 | 463 | 498 | 459 |
+| N4038 | 410 | 995 | 287 | 287 |
+| N4424 | 151 | 512 | 69 | 69 |
+| N7250 | 105 | 1 | 56 | 1 |
+
+[All 13 intersections](mask_overlap.csv) use the same integer
+peak positions in both subsets. The hashes cover ordered pairs
+of zero-based $x,y$ as little-endian 32-bit integers in image scan
+order. `--out` exports `ellipse_positions.csv` with those keys
+and both measurements in both apertures. At the *catalogued R22
+positions* eleven positive two-band measurements fall inside the
+first selection, zero inside the second. Positive aperture sums
+at forced coordinates do not identify stars, and failed matches
+cannot exclude shared calibration.
+
+[The relative distances](mosaic_distances.csv) use the N4258-only,
+no-SN R22 refit for C. For T substitute the fitted centroids in the
+same anchored equation, keeping the three published anchor weights,
+offset and colour slope fixed. Results use the displayed five
+decimal places of the alternate centroids. N7250's first selection
+leaves just one source in the published ellipse and gives a +0.464
+mag change in T. The journal selection gives −0.011 mag. In N4639
+the changes are +0.134 and +0.259 mag. Sparse samples, contaminants,
+different apertures and different calibration can all move the
+selected feature. These are failures to identify an invariant
+reduction. Neither series is scored or adopted as a new distance
+measurement.
+
+### Injection through the alternative selection
+
+[The recovery experiment](injections.py) is exploratory. It tests a
+specific perturbation in real sky backgrounds. It sets no acceptance
+criterion for transferring the published reduction. At fixed distance
+and colour, the negative TRGB *true minus inferred* correction predicts
+an apparent dimming of $+0.016181$ mag in both bands at $x=0.032$.
+The test applies the same change to the anchor patches as a detector
+control only. The physical model leaves the anchor screened.
+
+* Build [one empirical template per field and filter](psf_labels.csv)
+  from up to 128 isolated unresolved archive sources with flux-to-error
+  at least 30, neighbour distance at least eight pixels and aperture
+  estimates within 0.15 mag. Register 21 by 21 stamps, subtract their
+  backgrounds, scale by flux and take the pixel median. Interpolate
+  at each new subpixel position, truncate beyond six pixels and clip
+  negative lobes. Normalize to the corrected 70% aperture. The
+  noiseless control recovers the input magnitudes to $10^{-5}$ mag.
+* For each of the two regions in each field take 1,024 random
+  F115W pixel positions with complete 41 by 41 patches in both
+  bands. Seed NumPy's default generator with 1995 plus the observation
+  number. Remeasure the same sites empty, at the printed tip, dimmed
+  as above and at −0.2 and +0.2 mag. Add each source separately.
+  Locate the nearest F115W peak within 1.5 pixels and use its measured
+  position for both bands. Repeat the shape, spatial and ellipse
+  tests. Different masks generally select different sites.
+* [The results](injections.csv) include site hashes (zero-based F115W
+  coordinates rounded to millionths of a pixel, little-endian signed
+  64-bit pairs), lost and gained objects, and median changes among
+  joint survivors, with a second calculation excluding sites that
+  already had a peak. `--out` exports `injected_positions.csv`
+  with individual measurements, including all failed trials.
+  `kept` counts detections after spatial and shape selection.
+  `ellipse` also requires membership in the printed ellipse.
+
+For the journal regions 411 of 1,024 N2442 injections at the
+published tip survive, versus 997 in N4258 Outer. In the Antennae
+the first selection gives 448 and the journal region gives 888.
+For the ten journal host masks, the median paired standardized
+shift among joint survivors ranges from **0.01345 to 0.01620 mag**
+for the same 0.016181 mag injected. In N2442 the median is
+0.01369 mag after excluding previous peaks. Nine of its 411
+survivors drop out under the small dimming. Across the two N1365
+preprint stroke limits, even the observed ellipse count ranges
+from 410 to 699.
+
+The templates share the observed stellar PSFs, aperture
+normalization and mosaics. The injections hold the large-scale
+background fixed, do not add source shot noise, and draw uniformly
+in covered area rather than from a stellar density model. They
+probe neither raw detector response nor joint changes in all the
+unresolved sources. The paired median conditions on recovery twice.
+It cannot measure the shift in the population's fitted edge. That
+requires the stellar colour and luminosity distribution, its spatial
+dependence, extinction, true blends, rejected detections and a
+forward reduction through the original exposures, masks, fitting,
+calibration and selection with joint errors. No correction from
+these experiments is added to the working covariance.
