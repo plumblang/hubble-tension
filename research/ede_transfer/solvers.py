@@ -189,6 +189,11 @@ def class_linear(binary, params, tmp, fine=False, recfast=None):
             require(abs(number(log, "peak f_EDE at log10z_c = ") - 3.54) < 1e-5
                     and abs(number(log, "corresponding to f_EDE = ") - .09) < 1e-5,
                     "shooting missed target")
+            epochs = ("recombination (maximum of visibility function) at z = ",
+                      "sound horizon angle 100*theta_s = ",
+                      "Thomson optical depth crosses one at z_* = ", "giving an angle 100*theta_* = ")
+            print("visibility z, 100 theta_s, Thomson z, 100 theta_*",
+                  *(number(log, label) for label in epochs))
         (bg,) = work.glob("p-*background.dat")
         z, H, dm, g, b = table(bg, ("z", "H [1/Mpc]", "comov. dist.", "(.)rho_g", "(.)rho_b"))
         require((np.diff(z) < 0).all() and (H > 0).all(), "bad background")
@@ -220,7 +225,23 @@ def class_linear(binary, params, tmp, fine=False, recfast=None):
                   growth_rate(h * k, power), envelope)
 
 
-def camb_linear(params, yhe, fine=False):
+# Converged CAMB field in reduced Planck units. See camb_control.py for the independent reshoot.
+CAMB_FIELD = (.15291554222277948, 1.8203509067083105e-55)
+
+
+def camb_peak(result):
+    # Avoid the auxiliary fde spline. Check the first acoustic-era peak using densities.
+    z = np.linspace(3000., 4000., 10001)
+    d = result.get_background_densities(1/(1+z), vars=["tot", "de"])
+    ratio = d["de"]/d["tot"]
+    i = ratio.argmax()
+    require(np.isfinite(ratio).all() and 0 < i < len(z)-1
+            and abs(z[i]/10**3.54-1) < 1e-4 and abs(ratio[i]-.09) < 1e-5,
+            "CAMB background missed scalar peak")
+    return z[i], ratio[i]
+
+
+def camb_linear(params, yhe, fine=False, shoot=False):
     import camb
 
     p = camb.CAMBparams()
@@ -232,8 +253,9 @@ def camb_linear(params, yhe, fine=False):
     p.omnuh2 = .000644201
     if "fEDE" in params:
         q = camb.dark_energy.EarlyQuintessence()
-        q.set_params(n=3, f=.15, m=1.8e-55, theta_i=float(params["thetai_scf"]),
-                     zc=10**float(params["log10z_c"]), fde_zc=float(params["fEDE"]), use_zc=True)
+        f, mass = (.15, 1.8e-55) if shoot else CAMB_FIELD
+        q.set_params(n=3, f=f, m=mass, theta_i=float(params["thetai_scf"]),
+                     zc=10**float(params["log10z_c"]), fde_zc=float(params["fEDE"]), use_zc=shoot)
         q.npoints, q.min_steps_per_osc, q.integrate_tol = 10000, 30, 1e-8
         p.DarkEnergy = q
         amplitude = exp(float(params["ln_A_s_1e10"])) * 1e-10
@@ -248,8 +270,12 @@ def camb_linear(params, yhe, fine=False):
     r = camb.get_results(p)
     if "fEDE" in params:
         de = r.Params.DarkEnergy
-        require(abs(de.zc/10**3.54-1) < 1e-4 and abs(de.fde_zc - .09) < 1e-5,
-                "independent shooting missed target")
+        if shoot:
+            require(0 < de.fde[0] < 1e-12 and abs(de.zc/10**3.54-1) < 1e-4
+                    and abs(de.fde_zc - .09) < 1e-5
+                    and np.allclose((de.f, de.m), CAMB_FIELD, rtol=1e-9, atol=0),
+                    "independent shooting missed target")
+        print("CAMB f, m, peak z, fraction", de.f, de.m, *camb_peak(r), flush=True)
     require(abs(r.hubble_parameter(0) / (100*h) - 1) < 1e-6, "CAMB background closure")
     d = r.get_derived_params()
     k, z, pk = r.get_linear_matter_power_spectrum(var1="delta_nonu", var2="delta_nonu")
