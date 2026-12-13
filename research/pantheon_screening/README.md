@@ -4,8 +4,10 @@
 the [released positional order](../pantheon_axes/README.md) to reproduce
 the campaign. An alternative mapping changes the sign of the principal
 contrast and the 99% decision. With only the plotting constraints
-and continuous extra errors even the 95% decision can reverse. No
-physical exclusion follows. These are development data.
+and continuous extra errors even the 95% decision can reverse. Adding
+two independent restrictions on row identity restores the 95% decision
+at the original field width. No physical exclusion follows. These are
+development data.
 The candidate, acceptance budgets and archived campaign remain unchanged.
 
 ## Measure the shift in the actual calibration
@@ -285,4 +287,41 @@ expectations and receipt body.
 ```sh
 python -B assignment.py "$PP_INPUTS" "$PP_INPUTS/assign"
 python -B assignment.py --replay "$PP_INPUTS" "$PP_INPUTS/assign"
+```
+
+### Can independent survey information narrow that range?
+
+Keep the continuous extra errors. Add the [CSP membership and configured
+ZSHIFT constraints](../pantheon_axes/README.md#checks-independent-of-the-sorting-mechanism)
+without requiring a particular sorting algorithm. The noncalibrator
+destinations are still fixed by the plotting model. Intersect the
+remaining positions in each calibrator tie with the survey constraints.
+
+The resulting allowed sets split each tie into disjoint groups. Every
+pairing inside each group is allowed. [The program](assignment.py)
+verifies this property before sorting the coefficients. In particular
+it refuses overlapping, nonidentical sets, for which the simple
+rearrangement argument need not apply. This leaves 73,383,542,784
+assignments. Of the two mixed-host ties, only rows 11 and 12 remain
+interchangeable. Evaluate both orientations and all 15 field rules.
+
+The full intercept now ranges from −19.27081211 to −19.24222097 mag.
+The [largest 95% upper endpoint](survey.plumb.in) is between 0.147614
+and 0.147615 mag. This is **below** the benchmark for every surviving
+assignment. The largest 99% endpoint is between 0.188961 and 0.188962
+mag, above it. Both compilers reproduced all five expectations.
+
+This conclusion requires that the calibration groups and total
+covariance share an axis, that the separated CSP group identifies
+survey membership, and that the configured calibrators have zero
+ZSHIFT response. The earlier unconstrained counterexample survives
+if only the plotting columns are trusted. These restrictions do not
+resolve the field box, selection or stellar-response assumptions.
+
+First produce `$PP_BUILDER/domains.csv` with the
+[pinned builder check](../pantheon_axes/README.md#reproduce). Then run
+
+```sh
+python -B assignment.py --survey-domains "$PP_BUILDER/domains.csv" "$PP_INPUTS" "$PP_INPUTS/survey"
+python -B assignment.py --survey-domains "$PP_BUILDER/domains.csv" --replay "$PP_INPUTS" "$PP_INPUTS/survey"
 ```

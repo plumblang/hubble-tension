@@ -12,7 +12,7 @@ import numpy as np
 from scipy.linalg import cholesky, solve_triangular
 
 from calibrators import EDGE, HERE, fit, identify, inputs, solve, summarize
-from assignment import extrema
+from assignment import extrema, restrict, subdivide
 from field_width import WIDTH_95, WIDTH_99, boundaries
 from stage import outward
 from study import verify_quantiles
@@ -155,6 +155,28 @@ class CalibratorTest(unittest.TestCase):
             self.assertEqual(sum(coeff[i] * values[j] for i, j in enumerate(p)), high)
         with self.assertRaisesRegex(ValueError, "permutation"):
             extrema(coeff, values, groups, np.zeros(7, dtype=int))
+
+    def test_survey_ties_are_complete_components(self):
+        group = [[0, 1, 2, 3]]
+        slots = [{0, 3}, {1, 2}, {1, 2}, {0, 3}]
+        subgroups = subdivide(group, slots)
+        feasible = {
+            p
+            for p in itertools.permutations(group[0])
+            if all(j in slots[i] for i, j in enumerate(p))
+        }
+        self.assertEqual(len(feasible), 4)
+        self.assertEqual(subgroups, [[0, 3], [1, 2]])
+        coeff = [F(1), F(-1), F(2), F(-3)]
+        values = [F(2), F(0), F(-1), F(4)]
+        lo, hi, best = extrema(coeff, values, subgroups, np.arange(4))
+        scores = [sum(coeff[i] * values[j] for i, j in enumerate(p)) for p in feasible]
+        self.assertEqual((lo, hi), (min(scores), max(scores)))
+        self.assertIn(tuple(best), feasible)
+        with self.assertRaisesRegex(ValueError, "disjoint"):
+            subdivide(group, [{0, 3}, {1, 2}, {1, 2}, {3}])
+        with self.assertRaisesRegex(ValueError, "unreviewed survey"):
+            restrict(HERE / "hosts.csv", self.data[3], self.data[2], group)
 
     def test_field_equality_keeps_the_control(self):
         rows, states = boundaries(self.root, self.data[4])
