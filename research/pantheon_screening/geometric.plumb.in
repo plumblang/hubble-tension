@@ -1,0 +1,72 @@
+-- Nine targets in order, followed by two screened controls. Each coordinate
+-- is a future geometric distance modulus minus a new Cepheid modulus.
+role design.patterns "Possible responding subsets of the nine targets"
+role design.stress "Two response levels in the wider field box"
+artifact masks: Axes from "data/patterns.json" rows 352
+artifact patterns: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/patterns.csv" axes masks rows 352
+artifact wider: Axes from "data/stress.json" rows 1
+artifact stress: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/stress.csv" axes wider rows 1
+
+assumption ontology.field: ontology
+    "Choose any one of the 15 field proxies. All host shifts are nonnegative and nonincreasing with field. Keep MW, LMC and NGC 4258 screened. Use printed half-widths scaled by at most 10673/10334."
+assumption regime.score: regime
+    "Assume the fixed weighted calibration shift is at least 0.0427 mag. The original positional primary requires it. Other host weight assignments use it as an imposed lower bound. Python verifies completeness of the threshold patterns."
+assumption regime.future: regime
+    "The same host-dependent response transfers at fixed selection to new Cepheids with independent geometric distances unaffected by the force. Both explanations admit an unrestricted common offset. A field-dependent calibration error is outside this comparison."
+assumption stat.normal: statistical
+    "Centred Gaussian distance differences with equal host standard deviations. Size 0.005 and minimum power 0.90. The sum of one-sided normal quantiles is less than 3.85738088, checked externally."
+assumption stat.diagonal: statistical
+    "Independent host errors after eliminating the common offset."
+assumption regime.extended: regime
+    "Increase the printed half-widths by 3.3 percent for 1.4 Mpc curvature. NGC 5861 alone shifts by 0.6 mag in the lowest layer. Choose the intermediate step to give 0.048 mag in aggregate."
+
+def t = [32316272144,135520801690,32316272144,150116153513,84119965070,189317843895,72931313260,102434266722,102434266722]
+def total = dot(t,[1,1,1,1,1,1,1,1,1])
+def scale = 1000000000000
+def d2 = (dot(t,t) + total^2/2)/scale^2
+def worst2 = (2*total/scale)^2
+def gap(b) when b >= 0 = 0.0427 - 4*total*b/scale
+def flag(a,b) = if a < b then 1 else 0
+def contrast(n691,n1015,n2608,n3583,n5643,n7250,n7541,n7678,u9391,n4424,n4639) =
+    dot(t,[n691,n1015,n2608,n3583,n5643,n7250,n7541,n7678,u9391])/total - (n4424+n4639)/2
+
+claim every_layer: sum(r in patterns, flag(r["weight_hi"]*scale,
+    dot(t,[r["a"],r["b"],r["c"],r["d"],r["e"],r["f"],r["g"],r["h"],r["i"]]))) == 352
+  assuming ontology.field, regime.score
+  expect conditional_result
+  by exact_rational
+claim common_offset: contrast(1,1,1,1,1,1,1,1,1,1,1) == 0
+  assuming regime.future
+  expect conditional_result
+  by exact_rational
+claim signal_floor: gap(0)*scale/total > 0.04736512
+  assuming ontology.field, regime.score, regime.future
+  expect conditional_result
+  by exact_rational
+claim independent_precision: (3.85738088 * 0.01537206)^2 * d2 < gap(0)^2
+  assuming ontology.field, regime.score, regime.future, stat.normal, stat.diagonal
+  expect conditional_result
+  by exact_rational
+claim arbitrary_correlations: (3.85738088 * 0.00613954)^2 * worst2 < gap(0)^2
+  assuming ontology.field, regime.score, regime.future, stat.normal
+  expect conditional_result
+  by exact_rational
+claim bounded_host_bias: gap(0.003) > 0 and
+    (3.85738088 * 0.00458408)^2 * worst2 < gap(0.003)^2
+  assuming ontology.field, regime.score, regime.future, stat.normal
+  expect conditional_result
+  by exact_rational
+claim bias_can_close_gap: gap(0.012) > 0
+  assuming ontology.field, regime.score, regime.future
+  expect conflict exact_witness
+  by exact_rational
+claim negative_bound: gap(-0.003) > 0
+  expect blocked domain_violation
+  by exact_rational
+claim wider_counterexample: sum(r in stress,
+    flag(r["selected"]*(0.048 - 0.6*r["first_lo"]),0.04627952 * total * r["rest_lo"])) == 1
+  assuming regime.extended
+  expect conditional_result
+  by exact_rational

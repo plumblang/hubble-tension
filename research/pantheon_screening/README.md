@@ -19,6 +19,12 @@ forces at least one of NGC 5643, 7250, 7541 and 7678 to respond at
 the original field widths. It includes a passing counterexample when
 the widths increase by 2.5%.
 
+A [different proposed measurement](GEOMETRY.md) offsets nine hosts
+against two screened controls. Under a common monotone response, fixed
+selection and a valid independent geometric reference, their weighted
+contrast has a predicted sign even if the shifts vary across hosts.
+This is a forecast. The required precision and transfer remain unverified.
+
 ## Measure the shift in the actual calibration
 
 Take the 77 `IS_CALIBRATOR` rows of
