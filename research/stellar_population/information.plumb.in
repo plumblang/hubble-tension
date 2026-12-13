@@ -1,0 +1,99 @@
+-- Pinned R22 coordinates and principal covariance. Both responses are synthetic.
+-- No F160W magnitude or residual is read as an outcome.
+roles screened {
+  star: mag
+  coefficient: mag
+  weights
+}
+
+assumption regime.trial: regime
+    "A prospective fixed-membership repeat of the released 476 target and 551 screened control rows. Independent geometry is exact and the proxy response has the released principal R22 covariance."
+assumption stat.star: statistical
+    "The nuisance space contains one unrestricted common intercept and three common linear slopes on FITS log period, printed colour and fitted metallicity. No star outcome is used."
+assumption regime.pair: regime
+    "The hypothetical q00 assignment with C = 0.0146 mag clears the numerical limits. All nine targets respond. Use a fresh slope of 4.11 and an old effective slope between 4.61591115 and 4.61591116. Allow an extra 0.003 mag bias per host under each hypothesis with opposite signs in targets and controls."
+assumption calibration.step: calibration
+    "The hypotheses may also have opposite signs of a shared metallicity step at -0.17 dex, each of height 171799/1073741824 mag. This is separate from the per-host bias. The chosen step supplies one example. Its optimality is unknown."
+
+artifact coefficients: Axes from "data/coefficients.json" rows 4
+artifact tracers: Axes from "data/tracers.json" rows 1027
+artifact matrix: FITS from "data/matrix.fits" axes coefficients, tracers
+artifact metric: FITS from "data/metric.fits" axes tracers, tracers
+artifact signal: FITS from "data/signal.fits" axes tracers
+artifact pair_signal: FITS from "data/pair.fits" axes tracers
+
+inference unit: Vector[tracers,mag] {
+    value signal
+    noise gaussian(cov = metric) assuming stat.star
+    derived from benchmark.response_only, benchmark.shoes_2022_calibration
+    conditioned on fixed_sample requires regime.trial
+}
+
+fit unit_projection: unit ~ linear(matrix) as q
+  assuming regime.trial, stat.star
+  accept chi2 <= 695
+  expect compared
+  by validated_gls
+
+inference pair: Vector[tracers,mag] {
+    value pair_signal
+    noise gaussian(cov = metric) assuming stat.star
+    derived from benchmark.response_only, benchmark.shoes_2022_calibration
+    conditioned on fixed_sample requires regime.trial, regime.pair, calibration.step
+}
+
+fit pair_projection: pair ~ linear(matrix) as q
+  assuming regime.trial, regime.pair, calibration.step, stat.star
+  accept chi2 <= 0.00064
+  expect compared
+  by validated_gls
+
+artifact catalogue_axis: Axes from "data/catalogue_axis.json" rows 1027
+artifact stars: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/catalogue.csv" axes catalogue_axis rows 1027
+
+def count(h) = sum(i in stars, if i["host"] == h then 1 else 0)
+def target_count = sum(i in stars, if i["host"] <= 9 then 1 else 0)
+def control_count = sum(i in stars, if i["host"] >= 10 then 1 else 0)
+
+claim support:
+    target_count == 476 and control_count == 551 and
+    count(1) == 28 and count(2) == 18 and count(3) == 22 and
+    count(4) == 54 and count(5) == 251 and count(6) == 21 and
+    count(7) == 33 and count(8) == 16 and count(9) == 33 and
+    count(10) == 9 and count(11) == 30 and count(12) == 443 and count(13) == 69
+  assuming regime.trial
+  expect conditional_result
+  by exact_rational
+
+claim step_support:
+    sum(i in stars, if i["host"] <= 9 and i["step"] == 1 then 1 else 0) == 72 and
+    sum(i in stars, if i["host"] >= 10 and i["step"] == 1 then 1 else 0) == 140 and
+    sum(i in stars, if i["step"] == 1 and 100*i["metal"] <= -17*8589934592 then 1 else 0) == 212 and
+    sum(i in stars, if i["step"] == 0 and 100*i["metal"] > -17*8589934592 then 1 else 0) == 815
+  assuming regime.trial, calibration.step
+  expect conditional_result
+  by exact_rational
+
+def a = 0.0146*4.11/4.61591115-4*0.003
+def alpha = 1073546/1073741824
+def height = 171799/1073741824
+claim direction:
+    0 < 0.0146*4.11/4.61591116-4*0.003 and
+    a < alpha and alpha-(0.0146*4.11/4.61591116-4*0.003) < 0.000000000705 and
+    0 < height and height < 0.00715 and alpha-2*height > 0
+  assuming regime.pair, calibration.step
+  expect conditional_result
+  by exact_rational
+
+claim no_targets: target_count == 0
+  assuming regime.trial
+  expect conflict exact_witness
+  by exact_rational
+
+def local_mean(h) when count(h) > 0 =
+    sum(i in stars, if i["host"] == h then i["metal"] else 0)/count(h)
+claim empty_group: local_mean(14) == 0
+  assuming regime.trial
+  expect blocked domain_violation
+  by exact_rational

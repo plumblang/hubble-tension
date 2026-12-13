@@ -142,6 +142,63 @@ supply an independent outcome. A prospective test needs a fresh or
 genuinely held-out selection, geometric measurements, verified screening,
 and a model for how calibration and selection change the fitted response.
 
+## How much information is in all 1,027 stars?
+
+A lost signal in a weighted average might still be visible in the
+individual measurements. Give the observer the full vector, exact
+geometric distances and the direction of the effect in advance.
+Condition on a repeat with the released principal covariance $V$ and
+centred Gaussian errors. Let $u$ equal one on every target row and
+zero on the controls. Put an intercept and the three linear coordinates
+in $X$. All four coefficients can differ between the hypotheses.
+
+The [native fits](information.plumb.in) use synthetic responses. For
+a unit shift in magnitudes, the projected information in inverse
+square magnitudes is
+
+$$
+ 693.71057 < I=\min_b (u-Xb)^T V^{-1}(u-Xb) < 693.71058 .
+$$
+
+This corresponds to an effective uncertainty of 0.03797 mag. For the
+specified target shift $A$, choose bias signs under each hypothesis
+that close the gap by $4B$. The closest two Gaussian means are then at
+distance $(A-4B)\sqrt I$ when $A>4B$. The most powerful test of that
+pair bounds every test required to work uniformly over the nuisance
+parameters. Here are outward ceilings at a false-alarm probability of
+0.005, recomputed for the [same six examples](BALANCE.md).
+
+| Calibration $C$ in mag | Old and fresh slopes | Assignment | $B$ in mag | Power ceiling |
+|---|---|---|---:|---:|
+| 0.048 | Same constant | Published | 0 | 12.0306% |
+| 0.1538965945 | Same constant | Published | 0 | 97.2598% |
+| 0.048 | Separate | Published | 0 | 6.9440% |
+| 0.1538965945 | Separate | Published | 0 | 82.5787% |
+| 0.0146 | Separate | Continuous family minimum, q00 weights | 0 | 1.2761% |
+| 0.0146 | Separate | Continuous family minimum, q00 weights | 0.003 | 0.5395% |
+
+The [continuous-family example](../pantheon_screening/ATTACHMENT.md)
+clears all eight numerical limits under a hypothetical assignment.
+Its automatic baseline verdict remains unresolved. It has
+$A=0.0146(4.11)/(C/g)\approx 0.01299982$ mag, with old effective
+coefficient $4.61591115<C/g<4.61591116$. The weakest cases therefore
+remain difficult even with every stellar measurement. The much higher
+second ceiling concerns a large, known, uniform direction. It gives
+no comparable guarantee across the entire family.
+
+One extra nuisance in the last row illustrates the scale of the problem.
+At $z\le-0.17$ dex allow a common step of $171799/2^{30}$ mag with
+opposite signs under the two hypotheses. It touches 72 targets and
+140 controls. The staged difference is
+$(1073546/2^{30})u-2(171799/2^{30})1\{z\le-0.17\}$. The first
+coefficient differs from $A-4B$ by less than $7.05\,10^{-10}$ mag.
+After projection that rounding changes the distance by less than
+$27(7.05\,10^{-10})$ since $\sqrt I<27$. The certified squared
+distance is in $(0.00063390,0.00063392)$ for the staged pair. After
+allowing for rounding the power ceiling is **0.5377%**. This one
+choice suffices for an upper bound. Other steps might reduce it further.
+A new measurement design would require a new covariance calculation.
+
 ## Reproduce
 
 Follow the [input and compiler instructions](README.md#sources-and-replay).
@@ -151,9 +208,11 @@ From this directory run
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 work=$(mktemp -d)
 python -B anchors.py "$R22_INPUTS"
-python -B -m unittest -v test_anchors
+python -B -m unittest -v test_anchors test_information
 python -B threshold.py "$R22_INPUTS" "$work/study" --source "$PLUMB_SOURCE"
 python -B threshold.py "$R22_INPUTS" "$work/study" --source "$PLUMB_SOURCE" --replay
+python -B information.py "$R22_INPUTS" "$work/full" --source "$PLUMB_SOURCE"
+python -B information.py "$R22_INPUTS" "$work/full" --source "$PLUMB_SOURCE" --replay
 ~~~
 
 [The numerical calculation](anchors.py) checks source hashes, host
@@ -163,4 +222,8 @@ rounding ties. We use FITS period coordinates throughout. [Tests](test_anchors.p
 check the witness at every catalogue boundary using rational arithmetic
 and reject a changed staged row or assigned LMC abundance. Both the
 study compiler and Plumb 0.4.0 reproduced the same receipt and all eight
-expectations on two numerical stacks.
+expectations on two numerical stacks. For the full vector the same
+builds also agreed on all seven expectations and the receipt body.
+[Python](information.py) bounds Gaussian probabilities using rational
+arithmetic. The [independent tests](test_information.py) reconstruct the
+projection by whitening and QR and reject changed staged inputs.
