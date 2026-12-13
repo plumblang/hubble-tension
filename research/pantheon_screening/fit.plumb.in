@@ -1,0 +1,33 @@
+import field
+import std.cosmology.flrw (stat.gaussian_compressed)
+import std.astronomy.supernovae.pantheon_plus (pantheon_calibrators_77, calibration.pantheon_cepheid_distances)
+import std.astronomy.supernovae.shoes_2022 (calibration.sn_standardization, r22_anand_common_events)
+import std.astronomy.ladder.parallax (ngc4258_maser, lmc_deb)
+import std.astronomy.ladder.mw_parallax (riess21_mw_inputs)
+
+roles control {
+  equation: mag
+  intercept: mag
+}
+
+artifact curves: Axes from "data/${mask}_rows.json" rows $n
+artifact parameter: Axes from "data/parameter.json" rows 1
+artifact design: FITS from "data/${mask}_design.fits" axes parameter, curves
+artifact response: FITS from "data/${mask}_y.fits" axes curves
+artifact covariance: FITS from "data/${mask}_cov.fits" axes curves, curves
+
+inference selected_rows: Vector[curves, mag] {
+  value response
+  noise gaussian(cov = covariance) assuming stat.gaussian_compressed
+  derived from pantheon_calibrators_77, ngc4258_maser, lmc_deb, riess21_mw_inputs,
+      r22_anand_common_events, benchmark.pantheon_plus_magnitude_covariance
+  conditioned on fixed_mask requires calibration.pantheon_cepheid_distances,
+      calibration.sn_standardization, ontology.threshold, regime.field_box, regime.fixed_response
+}
+
+fit intercept: selected_rows ~ linear(design) as q
+  assuming calibration.pantheon_cepheid_distances, calibration.sn_standardization,
+      ontology.threshold, regime.field_box, regime.fixed_response
+  emit (host_intercept: control.intercept = q["host_intercept"] - 19 mag)
+  expect compared
+  by validated_gls

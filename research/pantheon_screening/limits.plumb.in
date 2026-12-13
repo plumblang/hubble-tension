@@ -1,0 +1,52 @@
+import field
+import models
+
+role control.mask "One common choice of field proxy and radius"
+artifact choices: Axes from "data/limits.json" rows 15
+-- Outward-rounded bounds on d in mag and its variance in square mag.
+artifact contrasts: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table labels "id" from "data/limits.csv" axes choices rows 15
+
+assumption stat.fixed_normal: statistical
+    "Condition on the reported selection, field box and calibrator covariance. Each true control contrast is Gaussian with mean equal to the full intercept shift. The z bounds are checked separately by Taylor series."
+
+def below(d, v, z, limit) =
+    if d < limit then (if z^2 * v < (limit - d)^2 then 1 else 0) else 0
+
+def count_below(z, limit) =
+    sum(r in contrasts, below(r["d_hi"], r["v_hi"], z, limit))
+
+-- The maximum upper endpoint over all 15 choices covers the true control's endpoint.
+claim upper_95: count_below(1.644854, 0.098304) == 15
+  assuming ontology.threshold, regime.field_box, regime.fixed_response, stat.fixed_normal
+  expect conditional_result
+  by exact_rational
+claim upper_99: count_below(2.326348, 0.146256) == 15
+  assuming ontology.threshold, regime.field_box, regime.fixed_response, stat.fixed_normal
+  expect conditional_result
+  by exact_rational
+claim at_least_one_995:
+    sum(r in contrasts, below(r["d_lo"], r["v_lo"], 2.575829, 0.16381)) < 15
+  assuming ontology.threshold, regime.field_box, regime.fixed_response, stat.fixed_normal
+  expect conditional_result
+  by exact_rational
+claim excludes_benchmark_995:
+    sum(r in contrasts, below(r["d_lo"], r["v_lo"], 2.575829, 0.1538965946)) == 15
+  assuming ontology.threshold, regime.field_box, regime.fixed_response, stat.fixed_normal
+  expect conflict exact_witness
+  by exact_rational
+
+claim matched_shift:
+    0.1538965945 mag < active_weight * brightening(0.03555758158895572) < 0.1538965946 mag
+  assuming ontology.cand.host_screen, regime.cand.host_response
+  expect conditional_result
+  by interval_enclosure
+claim weak_shift:
+    0.0699156 mag < active_weight * brightening(0.016) < 0.0699157 mag
+  assuming ontology.cand.host_screen, regime.cand.host_response
+  expect conditional_result
+  by interval_enclosure
+claim outside_stellar_range: brightening(0.2) > 0 mag
+  assuming ontology.cand.host_screen, regime.cand.host_response
+  expect blocked domain_violation
+  by interval_enclosure
