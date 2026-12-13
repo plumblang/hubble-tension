@@ -235,27 +235,34 @@ def n5643_witness(group):
 
 def radial_slack(group):
     """Minimize extra cell half-width over an enlarged coordinate-radius envelope."""
-    inequalities, limits = [], []
+    intervals = []
     for star in group:
         center = star_radius(star)
         allowance = rounding_bound(star, GEOMETRY[star.host])
         rlow, rhigh = max(0, center - allowance), center + allowance
         tlo, thi = pair_interval(star)
-        inequalities.extend(((1, rhigh, -1), (-1, -rlow, -1)))
-        limits.extend((thi, -tlo))
-    solution = linprog(
-        (0, 0, 1),
-        A_ub=inequalities,
-        b_ub=limits,
-        bounds=((None, None), (-0.01, 0), (0, None)),
-        method="highs",
-        options={
-            "primal_feasibility_tolerance": 1e-9,
-            "dual_feasibility_tolerance": 1e-9,
-        },
-    )
-    assert solution.success, solution.message
-    return solution.x
+        intervals.append((rlow, rhigh, tlo, thi))
+    solutions = []
+    for increasing in (False, True):
+        inequalities, limits = [], []
+        for rlow, rhigh, tlo, thi in intervals:
+            low, high = (rlow, rhigh) if increasing else (rhigh, rlow)
+            inequalities.extend(((1, low, -1), (-1, -high, -1)))
+            limits.extend((thi, -tlo))
+        solution = linprog(
+            (0, 0, 1),
+            A_ub=inequalities,
+            b_ub=limits,
+            bounds=((None, None), (0, None) if increasing else (None, 0), (0, None)),
+            method="highs",
+            options={
+                "primal_feasibility_tolerance": 1e-9,
+                "dual_feasibility_tolerance": 1e-9,
+            },
+        )
+        assert solution.success, solution.message
+        solutions.append(solution.x)
+    return min(solutions, key=lambda x: x[2])
 
 
 def old_grid_witness(group):
@@ -472,7 +479,7 @@ def report(group):
         f"Rounding bounds in t: N5643 <= {max(rounding_bound(s, GEOMETRY[s.host]) for s in n5643) * abs(fit(n5643)[1]):.9f}; N4258 <= {max(rounding_bound(s, GEOMETRY[s.host]) for s in n4258) * abs(b):.9f}"
     )
     print(
-        "Necessary common extra t half-width after both output-cell and coordinate rounding (relaxed radius envelope): "
+        "Necessary common extra t half-width for either slope sign after output-cell and coordinate rounding (relaxed radius envelope): "
         + "; ".join(
             f"{label} {radial_slack(sample)[2]:.9f}"
             for label, sample in (
