@@ -1,0 +1,120 @@
+-- The abundance coordinates are 12+log10(O/H). All polynomials use ascending powers.
+role conversion.cells: Dimensionless
+role conversion.transform: Dimensionless
+assumption regime.conversion: regime
+    "Give each star a single Z94 input in [8.4,9.3]. Evaluate the nine companion cubics directly. Compare their mean M and PP04 O3N2 P. Both use the same coordinate, before applying any host offsets."
+assumption calibration.eb: calibration
+    "Between different hosts only the product of two differences P minus M, times a fixed square, enters covariance. Ordering within a host is preserved for M. Coefficient perturbations use half a printed digit. The stellar table and covariance row identities are verified externally."
+assumption calibration.grid: calibration
+    "Adopt the positive-pivot sign, 0.2 scale and 8.69 zero point from the separate conditional grid reconstruction. Inputs below are absolute abundances in units of 10^-5 dex. Treat the companion decimals as exact for the separation calculation."
+assumption regime.interpolation: regime
+    "Fit a different pair of cubics with a free latent coordinate for each star. These retrospective coordinates need not correspond to Z94 or any observation."
+
+artifact diagnostics: Axes from "data/diagnostics.json" rows 9
+artifact transformations: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/z94.csv" axes diagnostics rows 9
+artifact conversions: Axes from "data/conversions.json" rows 2593
+artifact cells: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/sample.csv" axes conversions rows 2593
+
+def mean(x) when 8.4 <= x <= 9.3 =
+    (3685.63388 - 1245.019922*x + 142.36661*x^2 - 5.39581*x^3)/9
+def pp(x) when 8.4 <= x <= 9.3 =
+    342.0709 - 114.2818*x + 12.942*x^2 - 0.4843*x^3
+def dm(x,y) = (-1245.019922 + 142.36661*(x+y) - 3*5.39581*x*y)/9
+def dd(x,y) = -114.2818 + 12.942*(x+y) - 3*0.4843*x*y - dm(x,y)
+
+claim composition:
+    sum(i in transformations, i["a"]) == 3685.63388 and
+    sum(i in transformations, i["b"]) == -1245.019922 and
+    sum(i in transformations, i["c"]) == 142.36661 and
+    sum(i in transformations, i["d"]) == -5.39581 and
+    sum(i in transformations, if i["table"] == 6 and i["a"] == 342.0709 and
+        i["b"] == -114.2818 and i["c"] == 12.942 and i["d"] == -0.4843
+        then 1 else 0) == 1
+  assuming regime.conversion
+  expect conditional_result
+  by exact_rational
+claim intercept:
+    sum(i in transformations, if i["table"] == 10 and i["printed_a"]-i["a"] == 3000 and
+        i["a"]+9*i["b"]+81*i["c"]+729*i["d"] == 8.6637 then 1 else 0) == 1
+  assuming regime.conversion
+  expect conditional_result
+  by exact_rational
+claim slopes:
+    dm(8.4,8.4) > 0.327 and dm(8.4,9.3) > 0.327 and dm(9.3,9.3) > 0.327 and
+    dd(8.4,8.4) > 0.121 and dd(8.4,9.3) > 0.121 and dd(9.3,9.3) > 0.121
+  assuming regime.conversion
+  expect conditional_result
+  by exact_rational
+claim coefficient_rounding:
+    (0.0005 + 7*0.00005 + 0.000005)/9 < 0.0001 and
+    0.0005 + 2*0.0005*9.3 + 3*0.0001*9.3^2 < 0.036 and
+    0.327 > 0.036 and 0.121 > 2*0.036
+  assuming regime.conversion, calibration.eb
+  expect conditional_result
+  by exact_rational
+
+-- Fixed reference row 0. Covariance integers in units of 2^-57 mag^2.
+def left = 32990839177216
+def peak = 138982952271872
+def right = 105403975204864
+claim printed_order:
+    0.065 < 0.175 and 0.185 < 0.195 and
+    8492410368 < 25121148928 < 27896041472
+  assuming calibration.eb
+  expect conditional_result
+  by exact_rational
+claim direct_order:
+    (peak-left)*(right-peak) >= 0
+  assuming regime.conversion, calibration.eb
+  expect conflict exact_witness
+  by exact_rational
+claim cell_error:
+    left < right < peak and
+    0.00011650047 < (peak-right)/(2*2^57) < 0.00011650049
+  assuming regime.conversion, calibration.eb
+  expect conditional_result
+  by exact_rational
+claim separate_means:
+    sum(i in cells, if mean(i["separator"]/100000000) > i["base"]/100000 + (if i["row"] == 383 then 0.0040469 else 0.0040492)
+        then 1 else 0) == 2593
+  assuming regime.conversion, calibration.grid
+  expect conditional_result
+  by exact_rational
+claim separate_alternative:
+    sum(i in cells, if pp(i["separator"]/100000000) < (i["base"]+i["step"])/100000 - (if i["row"] == 383 then 0.0040469 else 0.0040492)
+        then 1 else 0) == 2593
+  assuming regime.conversion, calibration.grid
+  expect conditional_result
+  by exact_rational
+claim closest_witness:
+    sum(i in cells, if i["row"] == 383 and i["base"] == 831434 and i["step"] == -4786
+        then 1 else 0) == 1 and
+    abs(mean(8.42732772) - 8.31434) < 0.0040470 and
+    abs(pp(8.42732772) - 8.26648) < 0.0040470
+  assuming regime.conversion, calibration.grid
+  expect conditional_result
+  by exact_rational
+claim extrapolation:
+    pp(9.31) > 9
+  assuming regime.conversion
+  expect blocked domain_violation
+  by exact_rational
+
+def constructed_m(t) when -0.5 < t < 0.66 =
+    8.653008108 + 0.742931263*t - 0.230665456*t^2 - 0.597853691*t^3
+def constructed_p(t) when -0.5 < t < 0.66 =
+    8.69 + t - 0.015376476*t^2 - 0.487632187*t^3
+claim empirical_mean:
+    sum(i in cells, if abs(constructed_m(i["latent"]/1000000000)-i["base"]/100000) < 0.00000491
+        then 1 else 0) == 2593
+  assuming regime.interpolation, calibration.grid
+  expect conditional_result
+  by exact_rational
+claim empirical_pp:
+    sum(i in cells, if abs(constructed_p(i["latent"]/1000000000)-(i["base"]+i["step"])/100000) < 0.00000491
+        then 1 else 0) == 2593
+  assuming regime.interpolation, calibration.grid
+  expect conditional_result
+  by exact_rational

@@ -73,6 +73,11 @@ precise numerical match leaves the physical abundance errors open.
 while keeping the original limit on individual weights calls for at
 least 17.43% from the added NGC 4258 control, to the precision shown.
 
+[Three stars test the proposed conversion](CONVERSION.md) from nebular
+abundance to the two stellar scales. Their covariances with a reference
+star rise and then fall. Direct evaluation of the nine published cubics
+within their fit interval cannot give that order.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
