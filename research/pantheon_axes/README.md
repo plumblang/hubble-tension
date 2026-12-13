@@ -4,8 +4,9 @@
 printed-error model below, there is exactly one way to match all 1,701
 table rows to covariance positions within groups of equal printed redshift.
 It moves 80 rows in 35 groups, including 15 calibrator light curves in
-eight hosts. The statistical matrix also connects more pairs of unrelated
-identifiers in positional order.
+eight hosts. The statistical matrix links more pairs of different literal
+identifiers in positional order. The calibrator assignment depends on
+the assumed precision of an unprinted uncertainty.
 
 This is evidence of a possible row mismatch. The same bytes do not tell us
 which file was reordered, whether the plotted errors were themselves
@@ -101,12 +102,13 @@ first plotting column. Requiring a bijection resolves all six.
 After recovering $V$'s positions by the grid rule, each non-calibrator's
 statistical position is uniquely determined using its plotting error.
 
-The graph test counts unordered pairs with a nonzero STATONLY entry and
+Of the 155 positional links with different IDs, 151 cross the calibrator
+boundary. The graph test counts unordered pairs with a nonzero STATONLY entry and
 at least one non-calibrator endpoint. A dense row has 77 nonzeros including
 itself. In the proposed order, all 143 links outside that block are between
 equal literal IDs. Four of 147 equal-ID pairs lack a link, at rows
-(231, 232), (294, 295), (294, 296) and (483, 484). Common IDs need not
-imply a particular covariance. The test makes no correction to these four.
+(231, 232), (294, 295), (294, 296) and (483, 484). Different identifiers can refer to the same event.
+Common IDs need not imply a particular covariance. The test makes no correction to these four.
 It cannot distinguish every survey within an event. Off-diagonal entries
 of STAT+SYS have no row identifiers of their own.
 
@@ -117,6 +119,48 @@ uses the explicit mapping and the measured metadata. It does not depend on
 that sort or establish its historical use. For a table-indexed vector, the
 hypothetical covariance is $V'_{ij}=V_{q(i),q(j)}$. Permuting both the
 observations and the covariance together would leave a GLS fit unchanged.
+
+## How much of the map is identified?
+
+[Stress tests](alternatives.py) reproduce both plotting errors including
+the extra 0.027 mag term. Keep the redshift ties and the diagonal rule
+for non-calibrators. Change only the resolution of the unprinted term
+for calibrators.
+
+| Step in uncertainty (mag) | Compatible bijections | Positions that can vary |
+|---|---:|---:|
+| 0.0001 | 1 | 0 |
+| 0.00001 | 4 | 4 |
+| Continuous | 507,227,047,723,008 | 67 |
+
+The four-decimal choice has a basis in the data. All 1,624 statistical
+diagonals outside the dense block are exact squares of multiples of
+0.0001 mag. The release does not establish that the same precision
+governs the unprinted term on the calibrators. For example, with
+continuous errors, leave the two 2019np entries at positions 52 and 53
+in place and choose 0.2928546 and 0.2972417 mag. Both plotted columns
+still agree to printed precision. The support graph is unchanged.
+Every displaced calibrator becomes ambiguous in this limit.
+
+Even a unique match for the plotting columns need not place the
+physical measurements. In the 1998es pair at rows 105 and 106, swapping
+the two plotting fields between the surveys and keeping the positional
+covariance would give the same consistency checks. No fit or event
+classification resolves that alternative here.
+
+A separate rank check uses the uncertainty terms described in
+[Brout et al., Eqs. 3–5](https://pure.port.ac.uk/ws/portalfiles/portal/61191181/Brout_2022_ApJ_938_110.pdf#page=4).
+For each group of non-calibrators at equal redshift, compare the ranks
+of the statistical diagonal with the ranks of
+`biasCor_m_b_COVSCALE × m_b_corr_err_RAW² + m_b_corr_err_VPEC² + biasCor_m_b_COVADD`.
+This proxy omits terms in the actual uncertainty model. It uses neither
+plotting column nor STAT+SYS. The dense block identifies the statistical
+positions to exclude. Of 343 non-calibrator rows in ties, 331 agree
+with the proposed assignment, including all 65 displaced rows. Twelve
+placements disagree. Varying RAW and VPEC by 0.00005 and SCALE and ADD by
+0.0005 in their printed units leaves 205 pairwise comparisons with
+disjoint proxy intervals. All 205 agree. This is a consistency check
+under assumed printing precision. It provides no ranking of the calibrators.
 
 ## Reproduce
 
@@ -135,6 +179,7 @@ for host, path, digest in FILES:
 PY
 cd research/pantheon_axes
 python -B -m unittest -v test_order
+python -B alternatives.py "$PP_INPUTS"
 python -B audit.py "$PP_INPUTS" "$PP_INPUTS/axes"
 python -B audit.py --replay "$PP_INPUTS" "$PP_INPUTS/axes"
 ```
