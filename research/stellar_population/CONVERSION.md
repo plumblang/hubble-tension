@@ -108,6 +108,91 @@ Thus **$0.0040469 < \min_i d_i < 0.0040470$ dex**. This is a
 computational discrepancy for the given coefficients. It carries no
 interpretation as a physical measurement error.
 
+## Could rounding and extrapolation explain the mismatch?
+
+**No, given those two absolute grid coordinates and direct evaluation
+of the same cubics at one input per star.** Discard the input range
+entirely. Give each coefficient half its last displayed digit of
+uncertainty in the [companion table](z94.csv). Allow each output
+to miss by **0.000505 dex**, enough for rounding to three places
+followed by rounding to five. Even under these allowances, three
+rows cannot be fitted simultaneously.
+
+| Row | $m_i$ | $p_i$ | Necessary input interval |
+|---|---:|---:|---:|
+| 1325 | 8.42723 | 8.40387 | [8.50, 8.70] |
+| 2022 | 8.88389 | 9.08395 | [9.20, 9.50] |
+| 2006 | 8.87278 | 9.20125 | [9.35, 9.81] |
+
+Use the same coefficient errors at every star. To enlarge the set of
+possibilities, let the errors on $M$ and $P$ vary independently even
+though the mean includes the PP04 conversion. The unsigned coefficient
+radii in ascending powers are
+
+$$
+\begin{aligned}
+w_M&=(0.000045,0.0001445,0.000095,0.000095),\\
+w_P&=(0.00005,0.00005,0.0005,0.00005).
+\end{aligned}
+$$
+
+Write $w(x)=\sum_{j=0}^3 w_j x^j$ for either radius polynomial.
+For $x\le0$, even the smallest allowed $P(x)$ exceeds 342. For
+$x\ge12$ the upper polynomial $P+w_P$ has four negative coefficients
+in powers of $x-12$. This leaves $[0,12]$. On an interval
+$[u-h,u+h]$ within it and for a central cubic $F$, bound the departure
+from $F(u)$ by
+
+$$
+ |F'(u)|h+R_F(u,h)+w_F(u+h),\qquad
+ R_F(u,h)=|c+3du|h^2+|d|h^3.
+$$
+
+Bisection finds 52 closed intervals outside the table's necessary
+intervals. Each is excluded by at least one of the two requested
+outputs even after including the output tolerance. This step covers
+both outer branches of each cubic inverse and the turning points.
+
+The remaining Cartesian product splits into [35 smaller boxes](extrapolate.csv).
+For each one, the first three columns after the label give the input
+centres $u_i$ and the next three give half-widths $h_i$. The last six
+are weights $a_i,b_i$ on the residuals of the mean and PP04 output.
+Set $y_{Mi}=m_i$, $y_{Pi}=p_i$, $q_{Mi}=a_i$, $q_{Pi}=b_i$.
+If both fits existed in a box, the following central residual could
+not exceed the sum of three allowances.
+
+$$
+\begin{aligned}
+\sum_{F,i}q_{Fi}(F(u_i)-y_{Fi})
+&\le \sum_{F,j} w_{Fj}\left|\sum_i q_{Fi}u_i^j\right|\\
+&\quad+\sum_i h_i\left|\sum_F q_{Fi} F'(u_i)\right|\\
+&\quad+\sum_{F,i}|q_{Fi}|\left[0.000505 + R_F(u_i,h_i)
+       +w_F(u_i+h_i)-w_F(u_i)\right].
+\end{aligned}
+$$
+
+The first line charges a common coefficient error once across all
+three stars. The second uses a common displacement for both coordinates
+on each star. The last line pays for the output allowance, remaining
+Taylor terms and the change in each coefficient's loading as the input
+moves. The difference between the two sides exceeds 0.00002 in **every**
+box. The multipliers are numerical proposals. The inequalities,
+containment, disjoint interiors and equality of volumes are checked
+exactly. A finite union of closed boxes inside a closed rectangle
+with equal volume covers it. An omitted point would have a relative
+neighbourhood of positive volume.
+
+The [tests](test_extrapolate.py) separately form a tensor Bernstein
+bound on each weighted residual, minimize every basis coefficient over
+the common coefficient boxes, and check every elementary cell of the
+partition. [Plumb](extrapolate.plumb.in) evaluates both tails, every
+exterior exclusion and the 35 joint inequalities. [Python](extrapolate.py)
+binds the source values and intervals, checks the cover and implements
+the optional multiplier search. The proof does not identify a unique
+substitute transformation. A different input definition for each scale,
+different grid normalization or refitting after conversion changes
+the experiment.
+
 ## A counterexample to identifying the original conversion
 
 Another pair of cubics can reproduce every proposed grid cell.
@@ -151,11 +236,13 @@ skips checking the upstream archives.
 ```sh
 work=$(mktemp -d)
 export R22_INPUTS Z94_ARCHIVES
-python -B -m unittest -v test_conversion
+python -B -m unittest -v test_conversion test_extrapolate
 python -B conversion.py "$R22_INPUTS" "$work/study" \
   --source "$PLUMB_SOURCE" --archives "$Z94_ARCHIVES"
 python -B conversion.py "$R22_INPUTS" "$work/study" \
   --source "$PLUMB_SOURCE" --archives "$Z94_ARCHIVES" --replay
+python -B extrapolate.py "$work/extrapolation" --source "$PLUMB_SOURCE"
+python -B extrapolate.py "$work/extrapolation" --source "$PLUMB_SOURCE" --replay
 ```
 
 The [Plumb module](conversion.plumb.in) checks 13 expectations on

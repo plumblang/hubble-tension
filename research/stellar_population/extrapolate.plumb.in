@@ -1,0 +1,102 @@
+-- Three stars, each with two requested values. The centres x and half-widths h
+-- cover the remaining Z94 inputs after the exterior exclusions.
+role z94.exterior: Dimensionless
+role z94.interior: Dimensionless
+assumption calibration.cells: calibration
+    "Use the conditional absolute abundance grid on R22 rows 1325, 2022 and 2006. Allow an error of 0.000505 dex in each output. Each row has its own common real input to the two cubics."
+assumption calibration.cubics: calibration
+    "Use the companion mean M and PP04 O3N2 P. Each cubic has one common set of coefficients across all rows. Allow the two coefficient boxes to vary independently, including half a last digit per source coefficient."
+assumption regime.cover: regime
+    "The external verifier binds the three row identities, coefficient boxes, and coverage of the real line by the tails, outer intervals and inner boxes. Taylor bounds use positive inputs on the finite cover."
+
+artifact exterior_axis: Axes from "data/exterior_axis.json" rows 52
+artifact exterior: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/exterior.csv" axes exterior_axis rows 52
+artifact interior_axis: Axes from "data/interior_axis.json" rows 35
+artifact interior: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/interior.csv" axes interior_axis rows 35
+
+def eps = 0.000505
+def m(x) = (3685.63388 - 1245.019922*x + 142.36661*x^2 - 5.39581*x^3)/9
+def p(x) = 342.0709 - 114.2818*x + 12.942*x^2 - 0.4843*x^3
+def dm(x) = (-1245.019922 + 2*142.36661*x - 3*5.39581*x^2)/9
+def dp(x) = -114.2818 + 2*12.942*x - 3*0.4843*x^2
+def wm(x) = 0.000045 + 0.0001445*x + 0.000095*x^2 + 0.000095*x^3
+def wp(x) = 0.00005 + 0.00005*x + 0.0005*x^2 + 0.00005*x^3
+def em(x,h) when x >= h and h > 0 =
+    (abs(142.36661 - 3*5.39581*x)*h^2 + 5.39581*h^3)/9
+def ep(x,h) when x >= h and h > 0 =
+    abs(12.942 - 3*0.4843*x)*h^2 + 0.4843*h^3
+def outer_m(x,h) = abs(dm(x))*h + em(x,h) + wm(x+h) + eps
+def outer_p(x,h) = abs(dp(x))*h + ep(x,h) + wp(x+h) + eps
+
+claim tails:
+    342.0709 - 0.00005 > 9.20125 + eps and
+    -114.2818 + 0.00005 < 0 and 12.942 - 0.0005 > 0 and -0.4843 + 0.00005 < 0 and
+    p(12) + wp(12) < 0 and
+    dp(12) + 0.00005 + 2*0.0005*12 + 3*0.00005*12^2 < 0 and
+    12.9425 - 3*0.48425*12 < 0
+  assuming calibration.cells, calibration.cubics
+  expect conditional_result
+  by exact_rational
+claim exterior_rows:
+    sum(i in exterior, if
+       (i["star"] == 1325 and i["ym"] == 8.42723 and i["yp"] == 8.40387) or
+       (i["star"] == 2022 and i["ym"] == 8.88389 and i["yp"] == 9.08395) or
+       (i["star"] == 2006 and i["ym"] == 8.87278 and i["yp"] == 9.20125)
+       then 1 else 0) == 52
+  assuming calibration.cells, regime.cover
+  expect conditional_result
+  by exact_rational
+claim exterior_exclusions:
+    sum(i in exterior, if
+       abs(m(i["x"])-i["ym"]) > outer_m(i["x"],i["h"]) or
+       abs(p(i["x"])-i["yp"]) > outer_p(i["x"],i["h"])
+       then 1 else 0) == 52
+  assuming calibration.cells, calibration.cubics, regime.cover
+  expect conditional_result
+  by exact_rational
+
+-- Each row's common input displacement has one sign, even when the two
+-- output weights have opposite signs. Charge each coefficient once.
+def term(x,h,a,b,y,z) =
+    a*(m(x)-y) + b*(p(x)-z) - h*abs(a*dm(x)+b*dp(x))
+    - abs(a)*(eps + em(x,h) + wm(x+h) - wm(x))
+    - abs(b)*(eps + ep(x,h) + wp(x+h) - wp(x))
+def penalty(x,y,z,a,b,c,r,s,t,u) =
+    r*abs(a+b+c) + s*abs(a*x+b*y+c*z) + t*abs(a*x^2+b*y^2+c*z^2)
+    + u*abs(a*x^3+b*y^3+c*z^3)
+def bound(x,y,z,h,j,k,a,b,c,d,e,f) =
+    term(x,h,a,d,8.42723,8.40387)
+    + term(y,j,b,e,8.88389,9.08395)
+    + term(z,k,c,f,8.87278,9.20125)
+    - penalty(x,y,z,a,b,c,0.000045,0.0001445,0.000095,0.000095)
+    - penalty(x,y,z,d,e,f,0.00005,0.00005,0.0005,0.00005)
+
+claim inner_domains:
+    sum(i in interior, if
+       i["x1"] - i["h1"] >= 8.5 and i["x1"] + i["h1"] <= 8.7 and
+       i["x2"] - i["h2"] >= 9.2 and i["x2"] + i["h2"] <= 9.5 and
+       i["x3"] - i["h3"] >= 9.35 and i["x3"] + i["h3"] <= 9.81
+       then 1 else 0) == 35 and
+    sum(i in interior, 8*i["h1"]*i["h2"]*i["h3"]) == 0.2*0.3*0.46
+  assuming regime.cover
+  expect conditional_result
+  by exact_rational
+claim joint_exclusions:
+    sum(i in interior, if bound(i["x1"],i["x2"],i["x3"],i["h1"],i["h2"],i["h3"],
+       i["a1"],i["a2"],i["a3"],i["b1"],i["b2"],i["b3"]) > 0.00002
+       then 1 else 0) == 35
+  assuming calibration.cells, calibration.cubics, regime.cover
+  expect conditional_result
+  by exact_rational
+claim independent_centres:
+    bound(8.6,9.35,9.58,0.10,0.15,0.23,1,0,0,0,0,0) > 0
+  assuming calibration.cells, calibration.cubics
+  expect conflict exact_witness
+  by exact_rational
+claim invalid_width:
+    em(8.5,-0.01) >= 0
+  assuming regime.cover
+  expect blocked domain_violation
+  by exact_rational
