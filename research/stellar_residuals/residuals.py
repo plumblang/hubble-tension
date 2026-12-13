@@ -26,7 +26,14 @@ from catalogue import (
     standard,
 )
 from metric import M_B, brightening
-from orders import CLAIMS, analyze, contrast_table, order_table, wide_bounds
+from orders import (
+    CLAIMS,
+    analyze,
+    change_table,
+    contrast_table,
+    order_table,
+    wide_bounds,
+)
 from run import DEFAULT_SOURCE, execute, use_data
 from stage import axis
 from study import BACKGROUND, BUDGETS, LADDER
@@ -350,6 +357,7 @@ def run(binary, root, inputs, work, replay):
         verify_profiles(body, order.full)
     checked_table("orders.csv", order_table(orders))
     checked_table("contrast.csv", contrast_table(data, orders))
+    checked_table("changes.csv", change_table(data, orders))
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
     writer.writerow(

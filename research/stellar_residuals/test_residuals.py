@@ -17,7 +17,15 @@ from scipy.linalg import cholesky, solve_triangular
 
 from catalogue import HERE, SCREEN, STEPS, load, profile_table
 from metric import Metric, brightening
-from orders import analyze, contrast_table, order_table, rematch, targets
+from orders import (
+    analyze,
+    change_table,
+    extrema,
+    contrast_table,
+    order_table,
+    rematch,
+    targets,
+)
 from residuals import (
     DEFAULT_SOURCE,
     enclosed,
@@ -264,6 +272,40 @@ class Calibrators(unittest.TestCase):
             self.assertEqual(ties, represented)
             block = self.release[np.ix_(p, p)]
             np.testing.assert_array_equal(order.cov, (block + block.T) / 2)
+
+    def test_attained_changes_over_all_maps(self):
+        from itertools import permutations
+
+        table = change_table(self.data, self.orders)
+        self.assertEqual(table, (HERE / "changes.csv").read_text())
+        goals = targets(self.orders["positional"])
+        for row in csv.DictReader(io.StringIO(table)):
+            order, case = self.orders[row["order"]], row["case"]
+            d = np.isin(self.labels, list(masks(self.labels)[case])).astype(float)
+            wd = np.linalg.solve(order.cov, d)
+            w = np.linalg.solve(order.cov, np.ones(77))
+            p = wd - w * (wd.sum() / w.sum())
+            maps = extrema(order, self.y, d.astype(int).tolist())
+            for perm, select, suffix in zip(maps, [max, min], ["min", "max"]):
+                new = self.y[perm]
+                np.testing.assert_array_equal(np.sort(perm), np.arange(len(perm)))
+                np.testing.assert_array_equal(d, d[perm])
+                for group in order.groups:
+                    self.assertEqual(set(perm[group]), set(group))
+                    best = select(p[group] @ v for v in permutations(self.y[group]))
+                    self.assertAlmostEqual(new[group] @ p[group], best, places=10)
+                baseline = whiten(new, order.cov)[2]
+                for kind, step in [
+                    ("fixed", 11.25 * np.log10(1 + float(STEPS[case]))),
+                    ("rematched", float(goals[case][0]) * w.sum() / wd.sum()),
+                ]:
+                    if step > 11.25 * np.log10(1.15):
+                        self.assertEqual(row["rematched_min"], "above_cap")
+                        continue
+                    actual = whiten(new - step * d, order.cov)[2] - baseline
+                    self.assertAlmostEqual(
+                        actual, float(row[kind + "_" + suffix]), delta=1.01e-8
+                    )
 
     def test_host_projection_and_rematching(self):
         self.assertEqual(order_table(self.orders), (HERE / "orders.csv").read_text())

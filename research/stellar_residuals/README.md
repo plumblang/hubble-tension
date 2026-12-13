@@ -126,6 +126,25 @@ outward rounding and each squared inequality. The correspondence of
 these vectors to the release, completeness of the maps and the linear
 algebra argument remain external checks.
 
+## Exact changes relative to uniform
+
+At the same order, $Q(a)-Q(0)=a^2d^TPd-2a(Pd)^Ty$. Hold the mixed
+ties fixed. Permuting both covariance axes within a remaining tie is
+equivalent to permuting $y$ there and leaving $V$ fixed. The mask and
+its GLS weight stay fixed. Sorting the magnitudes in the same order as
+$Pd$ in each tie maximizes the dot product and minimizes this change.
+Reversing the sort maximizes the change. Every such assignment is
+attainable. This cancels the order-dependent baseline only for the
+**difference** in scores.
+
+Across the alternatives [the extrema](changes.csv) for sharp range
+from −0.079435 to +7.699987 at the printed step. At the same mean
+shift they range from +0.087077 to +8.281250. For weak, first and wide
+the fixed-step increases are at least 35.815, 129.215 and 126.061.
+Rematching wide gives an increase of at least **138.304**.
+These are sensitivity bounds. The residuals cannot identify the
+historical order.
+
 ## Reproduce
 
 From this directory use Python 3.12 with NumPy, SciPy and Astropy and

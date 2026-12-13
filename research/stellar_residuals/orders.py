@@ -272,3 +272,50 @@ def contrast_table(data, orders):
             ]
         )
     return text.getvalue()
+
+
+def extrema(order, y, d):
+    """Permute the magnitudes within ties at fixed V. Return both attainable maps."""
+    p = order.metric.projected @ np.asarray(d, dtype=object)
+    low = np.arange(len(y))
+    high = low.copy()
+    for group in order.groups:
+        if len({d[i] for i in group}) != 1:
+            raise ValueError("the response must be constant within each tie")
+        indices = sorted(group, key=p.__getitem__)
+        values = sorted(group, key=y.__getitem__)
+        low[indices] = values
+        high[indices] = values[::-1]
+    return low, high
+
+
+def change_table(data, orders):
+    goals = targets(orders["positional"])
+    text = io.StringIO()
+    out = csv.writer(text, lineterminator="\n")
+    out.writerow(
+        ["order", "case", "fixed_min", "fixed_max", "rematched_min", "rematched_max"]
+    )
+    y = np.array(data.y, dtype=object)
+    for order in orders.values():
+        for key in FIELDS:
+            row = [order.tag, key]
+            d = data.mask(key)
+            low, high = (order.metric.response(y[p], d) for p in extrema(order, y, d))
+            matched = rematch(goals[key], low.weight)
+            for a in [brightening(STEPS[key]), matched]:
+                if a is None:
+                    row.extend(["above_cap", ""])
+                    continue
+                left, right = low.change(a), high.change(a)
+                lo = down(left[0], 8)
+                hi = decimal(-F(down(-right[1], 8)), 8)
+                if not (
+                    left[0] <= right[0]
+                    and left[1] - F(lo) < F("1e-8")
+                    and F(hi) - right[0] < F("1e-8")
+                ):
+                    raise ValueError("unverified extrema")
+                row.extend([lo, hi])
+            out.writerow(row)
+    return text.getvalue()
