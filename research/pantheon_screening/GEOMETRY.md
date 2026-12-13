@@ -10,7 +10,7 @@ There is no measurement of the statistic here.
 The [alternative reductions](ATTACHMENT.md) repeat the primary checks
 when the assignment of covariance rows also changes the measured
 calibrator and shape. The sign survives for the specified families.
-The broadest one lowers the guarantee to 0.01521 mag. An example in
+The broadest one lowers the guarantee to 0.01611 mag. An example in
 that family loses identifiability at 0.00416 mag of bias per host.
 
 ## The proposed observable
