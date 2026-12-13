@@ -117,6 +117,9 @@ cancel. The working result is **+0.014410 ± 0.161609 mag**. This is about
 are reused distances. A refitted colour relation
 can also change the signal. The [stellar reconstruction](../stellar_reductions/README.md#how-much-of-a-common-shift-survives)
 explains why this calculation cannot establish a detection or exclusion.
+The [four-galaxy contrast](COLOUR.md) cancels any refitted common
+slope, offset and zero point at fixed colour. Even the best signed
+linear contrast on all ten has limited power in that experiment.
 
 ## When does the assignment cease to follow?
 

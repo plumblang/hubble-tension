@@ -1,0 +1,83 @@
+-- Numerical magnitudes and squared magnitudes are in mag and mag^2.
+role colour.host "One paired galaxy with published coordinates and fixed design coefficients"
+role colour.mask "One binary response pattern on the ten paired hosts"
+artifact galaxies: Axes from "data/hosts.json" rows 10
+artifact hosts: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/hosts.csv" axes galaxies rows 10
+artifact patterns: Axes from "data/masks.json" rows 45
+artifact masks: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/masks.csv" axes patterns rows 45
+
+assumption ontology.binary_field: ontology
+    "One of 15 fixed field boxes. A common binary shift of both indicators supplies the benchmark in the 37 host calibration with three screened anchors and at most 15 percent gravity enhancement."
+assumption regime.fixed_observations: regime
+    "Fixed galaxies, colours, archival filters and printed coordinates. Arbitrary common colour slope, intercept and filter offset. No filter-dependent slopes or selection changes."
+assumption regime.assignments: regime
+    "The 45 masks are exhaustive. Each weight is the maximal responding fraction for that mask across five host weight vectors. Python verifies this and the coefficient products and weighted means in the two tables."
+assumption stat.working_noise: statistical
+    "Adopt the fixed diagonal host variances from the paired study as a design metric. Common zero points cancel. No claim about the actual sampling covariance or independent outcomes."
+
+def bright(x) when 0 <= x <= 0.15 = 11.25 * log10(1+x)
+def signal(x) when 0 <= x <= 0.15 =
+    bright(x) - 2.5 * log10((1 - 0.04663 * (1+x)^8.389) / (1 - 0.04663))
+def encloses(wlo,whi,xlo,xhi,tlo,thi) =
+    if 0 < wlo and wlo <= whi and whi <= 1 and 0 < xlo and xlo < xhi and xhi < 0.15 and
+        whi * bright(xlo) < bright(0.032) and bright(0.032) < wlo * bright(xhi) and
+        0 < tlo and tlo < signal(xlo) and signal(xhi) < thi then 1 else 0
+claim masked_signals: sum(r in masks,
+    encloses(r["w_lo"],r["w_hi"],r["x_lo"],r["x_hi"],r["t_lo"],r["t_hi"])) == 45
+  assuming ontology.binary_field, regime.assignments
+  expect conditional_result
+  by interval_enclosure
+claim extrapolated: signal(0.16) > 0
+  expect blocked domain_violation
+  by interval_enclosure
+
+claim null_calibration: sum(r in hosts, r["c"]) == 0 and
+    sum(r in hosts, r["c"]*r["k"]) == 0 and sum(r in hosts, r["c"]*r["q"]) == 0
+  assuming regime.fixed_observations
+  expect conditional_result
+  by exact_rational
+claim filter_specific_slopes: sum(r in hosts, r["c"]*r["k"]*r["q"]) == 0
+  assuming regime.fixed_observations
+  expect conflict exact_witness
+  by exact_rational
+claim observed: sum(r in hosts,r["c"]*r["z"]) == -0.0723425402941
+  assuming regime.fixed_observations
+  expect conditional_result
+  by exact_rational
+claim observed_corrected: sum(r in hosts,r["c"]*r["d"]) == -0.0731283696456
+  assuming regime.fixed_observations
+  expect conditional_result
+  by exact_rational
+def variance = sum(r in hosts, r["c"]^2*r["v"])
+claim working_noise: 0.21443277^2 < variance < 0.21443278^2
+  assuming stat.working_noise
+  expect conditional_result
+  by exact_rational
+
+claim guaranteed: sum(r in masks,
+    if r["response"] * r["t_lo"] > 1.2744059 * 0.21443278 then 1 else 0) == 45
+  assuming ontology.binary_field, regime.fixed_observations, regime.assignments, stat.working_noise
+  expect conditional_result
+  by exact_rational
+claim convex_weights: sum(r in masks,r["mix"]) == 1000000000 and
+    sum(r in masks,if r["mix"] < 0 then 1 else 0) == 0
+  assuming regime.assignments
+  expect conditional_result
+  by exact_rational
+def bound(lo,hi,base,v) when lo <= hi and v > 0 =
+    if (lo-base)^2 > (hi-base)^2 then (lo-base)^2/v else (hi-base)^2/v
+claim linear_ceiling: sum(r in hosts,bound(r["avg_lo"],r["avg_hi"],
+    -0.079466602 + 0.098390989*r["k"] + 0.081943654*r["q"],r["v"])) < 1.2744061^2
+  assuming ontology.binary_field, regime.fixed_observations, regime.assignments, stat.working_noise
+  expect conditional_result
+  by exact_rational
+claim single_ceiling: sum(r in hosts,bound(r["one_lo"],r["one_hi"],
+    0.685706707 - 0.478951842*r["k"] - 0.004465626*r["q"],r["v"])) < 1.667956^2
+  assuming ontology.binary_field, regime.fixed_observations, regime.assignments, stat.working_noise
+  expect conditional_result
+  by exact_rational
+claim impossible_covariance: bound(0,1,0,0) > 0
+  expect blocked domain_violation
+  by interval_enclosure
