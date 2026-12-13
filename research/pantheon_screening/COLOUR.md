@@ -83,6 +83,10 @@ correlated and selecting one after inspecting it is unsafe.
 The final three columns use magnitudes. Printed $d$ includes separately
 rounded corrected distances. $C-m$ is the direct calculation.
 
+The [precision calculation](PRECISION.md) also tests all 45 directions
+simultaneously. It gives a stronger power guarantee with a controlled
+false-alarm probability.
+
 ## Best single signed comparison
 
 Fix the benchmark shift $C_*=11.25\log_{10}(1.032)$ mag in the

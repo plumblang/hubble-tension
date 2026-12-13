@@ -1,0 +1,52 @@
+-- Inverse variances and colours use millimagnitudes. A row is the
+-- exact common-denominator GLS moment vector for one step and metric.
+role repeat.pattern "Response pattern, 10 paired hosts, fixed colour and filters"
+artifact rows_by_pattern: Axes from "data/information.json" rows 180
+artifact info: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/information.csv" axes rows_by_pattern rows 180
+
+assumption regime.repeated_host_design: regime
+    "At fixed colours and membership project out two filter intercepts and one common slope. Use the same binary response, field assignment and amplitude bounds as the colour comparison."
+assumption stat.host_experiment: statistical
+    "Use the declared Gaussian host variance or conservative upper variance, independent hosts apart from the projected common terms, and independent repetitions of the ten-host experiment."
+assumption regime.moments: regime
+    "Integer moments bind the masks and printed errors to the locked study. Python verifies them, the response brackets and directional test size using rational Gaussian bounds."
+
+def centered(z,w0,w1,r0,r1,s0,s1) when w0 > 0 and w1 > 0 =
+    z - (r0 * s0)/w0 - (r1 * s1)/w1
+def residual(uu,ku,kk,den) when kk > 0 and den > 0 =
+    1000000 * (uu - ku^2/kk) / den
+def metric(den,w0,w1,u0,u1,k0,k1,kk,ku) =
+    residual(centered(u0+u1,w0,w1,u0,u1,u0,u1),
+             centered(ku,w0,w1,u0,u1,k0,k1),
+             centered(kk,w0,w1,k0,k1,k0,k1),den)
+def brackets(t0,t1,d0,d1,m) =
+    if 0 < t0 and t0 < t1 and 0 < d0 and d0 < d1 and
+        d0^2 <= t0^2*m and t1^2*m < d1^2 then 1 else 0
+claim directional_separations: sum(r in info,
+    brackets(r["t_lo"],r["t_hi"],r["d_lo"],r["d_hi"],
+    metric(r["den"],r["w0"],r["w1"],r["u0"],r["u1"],r["k0"],r["k1"],r["kk"],r["ku"]))) == 180
+  assuming regime.repeated_host_design, stat.host_experiment, regime.moments
+  expect conditional_result
+  by exact_rational
+claim one_fewer: sum(r in info, if r["hardest"] == 1 and
+    (r["n"]-1)*r["d_hi"]^2 < (2.575829 + 1.281551)^2 then 1 else 0) == 4
+  assuming regime.repeated_host_design, stat.host_experiment, regime.moments
+  expect conditional_result
+  by exact_rational
+claim necessary_signal: sum(r in info,
+    if r["n"] * r["d_lo"]^2 > (2.575830 + 1.281552)^2 then 1 else 0) == 180
+  assuming regime.repeated_host_design, stat.host_experiment, regime.moments
+  expect conditional_result
+  by exact_rational
+claim one_repeat_sufficient: sum(r in info,
+    if r["d_hi"] < 2.575829 + 1.281551 then 1 else 0) == 0
+  assuming regime.repeated_host_design, stat.host_experiment, regime.moments
+  expect conflict exact_witness
+  by exact_rational
+claim constant_mask: metric(1,2,2,2,2,1,1,2,2) == 0
+  expect conditional_result
+  by exact_rational
+claim no_colour_variation: metric(1,2,2,1,1,2,2,4,2) > 0
+  expect blocked domain_violation
+  by interval_enclosure
