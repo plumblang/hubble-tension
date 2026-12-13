@@ -1,0 +1,74 @@
+-- R22 Table 2, four groups of four entries. Right ascension and declination
+-- are in degrees. p is the test point, a, b and c the outside vertices.
+role sky.triangle: Dimensionless
+assumption calibration.printed: calibration
+    "Use the externally checked R22 Table 2 identifiers and cells. Allow 0.005 dex in assigned abundance and 0.68 arcsec in sky position independently at each point."
+assumption regime.disk: regime
+    "A single plane seen in perspective with positive depths. Superlevel sets of an outward-decreasing law and sublevel sets of an outward-increasing law are convex on the disk."
+artifact geometry: Axes from "data/geometry.json" rows 4
+artifact groups: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/positions.csv" axes geometry rows 4
+
+-- Coordinates of the central projection on one auxiliary plane, in arcsecond units.
+def dot(a,d,r,t) = sin(d*1 deg)*sin(t*1 deg) + cos(d*1 deg)*cos(t*1 deg)*cos((r-a)*1 deg)
+def scale(a,d,r,t) when dot(a,d,r,t) > 0 = (1 rad / (1 deg / 3600)) / dot(a,d,r,t)
+def east(a,d,r,t) = scale(a,d,r,t)*cos(t*1 deg)*sin((r-a)*1 deg)
+def north(a,d,r,t) = scale(a,d,r,t)*(cos(d*1 deg)*sin(t*1 deg) - sin(d*1 deg)*cos(t*1 deg)*cos((r-a)*1 deg))
+-- Euclidean distance from each oriented edge exceeds 1.367 arcsec.
+def slack(x,y,u,v,p,q) = (x-p)*(v-q)-(y-q)*(u-p)-1.367*sqrt((x-u)^2+(y-v)^2)
+def edge(a,d,r,t,u,v,p,q) =
+    slack(east(a,d,r,t),north(a,d,r,t),east(a,d,u,v),north(a,d,u,v),east(a,d,p,q),north(a,d,p,q))
+
+claim within_chart:
+    sum(i in groups, if
+        dot(i["a0"],i["d0"],i["rp"],i["dp"]) > 0.99999 and
+        dot(i["a0"],i["d0"],i["ra"],i["da"]) > 0.99999 and
+        dot(i["a0"],i["d0"],i["rb"],i["db"]) > 0.99999 and
+        dot(i["a0"],i["d0"],i["rc"],i["dc"]) > 0.99999
+        then 1 else 0) == 4 and
+    cos(0.68 deg / 3600) > 0.99999 and sin(0.68 deg / 3600) < 0.000004 and
+    0.99999^2 - 0.000004 > 0.9999 and 2*0.68/0.9999^2 < 1.367
+  assuming calibration.printed
+  expect conditional_result
+  by interval_enclosure
+claim interior:
+    sum(i in groups, if
+        edge(i["a0"],i["d0"],i["ra"],i["da"],i["rb"],i["db"],i["rp"],i["dp"]) > 0 and
+        edge(i["a0"],i["d0"],i["rb"],i["db"],i["rc"],i["dc"],i["rp"],i["dp"]) > 0 and
+        edge(i["a0"],i["d0"],i["rc"],i["dc"],i["ra"],i["da"],i["rp"],i["dp"]) > 0
+        then 1 else 0) == 4
+  assuming calibration.printed
+  expect conditional_result
+  by interval_enclosure
+claim abundance_order:
+    sum(i in groups, if i["s"]*(i["za"]-i["zp"]) >= 0.02 and
+        i["s"]*(i["zb"]-i["zp"]) >= 0.02 and
+        i["s"]*(i["zc"]-i["zp"]) >= 0.02 then 1 else 0) == 4
+  assuming calibration.printed
+  expect conditional_result
+  by exact_rational
+
+-- Necessary for either monotone direction, even after moving all four points.
+def separates(a,d,r,t,u,v,m,n,p,q,g,x,y,z,w) =
+    if edge(a,d,r,t,u,v,p,q) > 0 and edge(a,d,u,v,m,n,p,q) > 0 and edge(a,d,m,n,r,t,p,q) > 0
+       and g*(x-w) > 0.01 and g*(y-w) > 0.01 and g*(z-w) > 0.01
+       then 1 else 0
+
+claim decreasing_law:
+    sum(i in groups, separates(i["a0"],i["d0"],i["ra"],i["da"],i["rb"],i["db"],i["rc"],i["dc"],
+            i["rp"],i["dp"],1,i["za"],i["zb"],i["zc"],i["zp"])) == 0
+  assuming calibration.printed, regime.disk
+  expect conflict certified_enclosure
+  by interval_enclosure
+claim increasing_law:
+    sum(i in groups, separates(i["a0"],i["d0"],i["ra"],i["da"],i["rb"],i["db"],i["rc"],i["dc"],
+            i["rp"],i["dp"],-1,i["za"],i["zb"],i["zc"],i["zp"])) == 0
+  assuming calibration.printed, regime.disk
+  expect conflict certified_enclosure
+  by interval_enclosure
+
+claim back_projection:
+    scale(0,0,180,0) > 0
+  assuming regime.disk
+  expect blocked domain_violation
+  by interval_enclosure

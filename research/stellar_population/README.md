@@ -78,6 +78,12 @@ abundance to the two stellar scales. Their covariances with a reference
 star rise and then fall. Direct evaluation of the nine published cubics
 within their fit interval cannot give that order.
 
+[A geometric check](sky/README.md) needs only four sky positions
+and their assigned abundances at a time. In NGC 4258 and NGC 7329
+neither monotone direction can describe the final assignments on a
+single flat disk under explicit coordinate and printing allowances.
+This standalone Plumb example needs no external data download.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
