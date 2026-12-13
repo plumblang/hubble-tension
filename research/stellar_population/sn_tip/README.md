@@ -121,6 +121,13 @@ Three further controls test the dependence on host assignment and colour.
 * Keeping just N5643's 2013aa curves gives **+0.035454 mag**. Keeping just
   2017cbv gives **+0.023496 mag**. The main value averages both SNe once.
 
+[Allowing unknown SN–tip dependence](NOISE.md) gives a conditional
+upper bound on **any** test valid across both covariance assignments
+and all fitted offsets. Even with the ten tip variances fixed, worst-case
+power at 5% size cannot exceed 5.42% for independent tip errors or 5.29%
+with arbitrary tip correlations. The argument permits all 19 curve
+weights to vary and retains the stipulated SN-only subtraction.
+
 ## Could the predicted signal vanish?
 
 The [digitized stellar grid](../../stellar_reductions/README.md#what-the-red-giant-grid-resolves)
