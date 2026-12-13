@@ -115,6 +115,12 @@ The candidate remaps 80 table rows, including 15 calibrator curves.
 The [axis audit](../pantheon_axes/README.md) explains why it remains a
 separate sensitivity.
 
+A [prior-precision check](distance_origin/README.md) nearly reproduces
+the off-diagonal entries under the candidate order. Changing one Milky
+Way uncertainty from 0.025 to 0.023 mag leaves only 3.51 × 10⁻⁹ mag²
+RMS across 666 host pairs. The distance means move in the wrong direction.
+The same covariance change can arise from either of two prior rows.
+
 ## What a stellar perturbation can establish
 
 Holding R22's \(X,V\), row selection, and nuisance model fixed, the
