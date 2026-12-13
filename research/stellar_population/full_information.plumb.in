@@ -1,0 +1,92 @@
+-- A prospective fixed-membership Gaussian experiment on released R22 design rows.
+-- Both signals are synthetic. No prospective stellar outcome is an input.
+roles stellar_information {
+  star: mag
+  coefficient: mag
+  design
+}
+
+assumption regime.trial: regime
+    "A fixed-membership repeat of 2,662 released stellar design rows, with the nested 1,027-row screen. Independent geometry is exact and the proxy response has the principal R22 covariance."
+assumption stat.star: statistical
+    "The nuisance space is one free common intercept and three common slopes on FITS log period, printed colour and fitted metallicity. The Gaussian covariance is stipulated for the prospective experiment."
+assumption regime.response: regime
+    "The potential_0_4 field permits one common response strength on 32 SN hosts and zero elsewhere. All fresh responding stars have coefficient 4.11. The old response uses the influence-maximizing endpoint coefficients and the positional or q00 bracket. The nonlinear calibration curve is zero, satisfying the stated K=1/30 stress bound."
+assumption calibration.host: calibration
+    "Each hypothesis may have a host offset of magnitude at most B. Opposite endpoint offsets on responding and screened hosts close the post-intercept contrast by 4B. B is zero or 0.003 mag."
+
+artifact coefficients: Axes from "data/coefficients.json" rows 4
+artifact small_tracers: Axes from "data/small_tracers.json" rows 1027
+artifact full_tracers: Axes from "data/full_tracers.json" rows 2662
+artifact small_matrix: FITS from "data/small_matrix.fits" axes coefficients, small_tracers
+artifact full_matrix: FITS from "data/full_matrix.fits" axes coefficients, full_tracers
+artifact small_metric: FITS from "data/small_metric.fits" axes small_tracers, small_tracers
+artifact full_metric: FITS from "data/full_metric.fits" axes full_tracers, full_tracers
+artifact small_signal: FITS from "data/small_signal.fits" axes small_tracers
+artifact full_signal: FITS from "data/full_signal.fits" axes full_tracers
+
+inference small_unit: Vector[small_tracers,mag] {
+    value small_signal
+    noise gaussian(cov = small_metric) assuming stat.star
+    derived from benchmark.response_only, benchmark.shoes_2022_calibration
+    conditioned on fixed_sample requires regime.trial, regime.response
+}
+
+fit small_projection: small_unit ~ linear(small_matrix) as q
+  assuming regime.trial, regime.response, stat.star
+  accept chi2 <= 694
+  expect compared
+  by validated_gls
+
+inference full_unit: Vector[full_tracers,mag] {
+    value full_signal
+    noise gaussian(cov = full_metric) assuming stat.star
+    derived from benchmark.response_only, benchmark.shoes_2022_calibration
+    conditioned on fixed_sample requires regime.trial, regime.response
+}
+
+fit full_projection: full_unit ~ linear(full_matrix) as q
+  assuming regime.trial, regime.response, stat.star
+  accept chi2 <= 2312
+  expect compared
+  by validated_gls
+
+artifact small_catalogue_axis: Axes from "data/small_catalogue_axis.json" rows 1027
+artifact full_catalogue_axis: Axes from "data/full_catalogue_axis.json" rows 2662
+artifact small_stars: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/small_catalogue.csv" axes small_catalogue_axis rows 1027
+artifact full_stars: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/full_catalogue.csv" axes full_catalogue_axis rows 2662
+
+def small_count = sum(i in small_stars, if i["active"] == 1 then 1 else 0)
+def full_count = sum(i in full_stars, if i["active"] == 1 then 1 else 0)
+def empty_count = sum(i in full_stars, if i["host"] == 40 then 1 else 0)
+
+claim support:
+    small_count == 476 and full_count == 1982 and
+    sum(i in small_stars, if i["active"] == 0 then 1 else 0) == 551 and
+    sum(i in full_stars, if i["active"] == 0 then 1 else 0) == 680 and
+    sum(i in full_stars, if i["host"] >= 1 and i["host"] <= 39 then 1 else 0) == 2662
+  assuming regime.trial, regime.response
+  expect conditional_result
+  by exact_rational
+
+claim amplitude:
+    0 < 0.0146*4.11/4.61591116-4*0.003 and
+    0 < 0.048*4.11/4.74158881-4*0.003 and
+    0.0146/4.61591115 < 0.15 and 0.048/4.74158880 < 0.15
+  assuming regime.response, calibration.host
+  expect conditional_result
+  by exact_rational
+
+claim no_active: full_count == 0
+  assuming regime.trial, regime.response
+  expect conflict exact_witness
+  by exact_rational
+
+def empty_mean when empty_count > 0 =
+    sum(i in full_stars, if i["host"] == 40 then i["metal"] else 0)/empty_count
+claim empty_group: empty_mean == 0
+  assuming regime.trial
+  expect blocked domain_violation
+  by exact_rational
