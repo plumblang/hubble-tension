@@ -103,6 +103,17 @@ increments can yield distinct dilation errors. A difference of fitted
 dilations alone does not isolate a difference of displacement responses.
 Both artificial controls are included in the 218 scenarios.
 
+## Does the choice of fitter matter?
+
+A [second fit of the same multipoles](fit_control/README.md) changes
+the broadband terms, covariance and fit range together. On the full
+range the expanded quasar transverse response remains small at
+−0.018%, while the radial response changes sign. A narrower range
+reaches a fit boundary. Injecting a known +1.0% isotropic dilation
+and −0.5% anisotropic dilation into the expanded fiducial mean
+changes the fitted coordinates by +1.421 and −0.477 percentage
+points. A large simulation volume does not resolve estimator bias.
+
 ## Replay
 
 Use the [reconstruction environment and pinned raw inputs](README.md#reproduce)
