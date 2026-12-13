@@ -54,3 +54,16 @@ and repeat with the fixed template covariance. Keep the estimator weights
 fixed. Report differences, sampling variation and failed or boundary fits
 separately. These draws test local recovery under an idealized noise law.
 They supply no survey calibration or acceptance rule.
+
+### Additional mode coupling test
+
+After the linear and noise results, challenge their Gaussian damping
+assumption by injecting the oscillatory part of the quadratic redshift-space
+power (the 22 term). Use the same linear spectra with the scalar and the
+fiducial background, with the reconstruction shift computed in fiducial
+coordinates. Compare each tracer with its own mean injection before this
+term and report the difference between the two shifts. Repeat with finer
+quadrature and vary the short-distance cutoff and quadratic galaxy bias.
+This isolates one omitted physical effect. It excludes other terms of the
+same perturbative order. Keep it separate from the fixed shift box.
+See [Chen et al. §§3–4 and Appendix D](https://arxiv.org/html/2402.14070v2).
