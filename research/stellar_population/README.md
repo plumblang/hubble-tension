@@ -37,6 +37,13 @@ fail. Precision remains decisive. Even [all 1,027 individual stars](ANCHORS.md#h
 give a power ceiling of 1.2761% for a weak example at size 0.005 with
 the old covariance, perfect geometry and zero host bias.
 
+An [explicit recovery experiment](SELECTION.md) shows why the sample
+matters. In a synthetic observation with a fixed flux limit, admitting
+one previously missed source in NGC 7250 lowers the predicted contrast
+below its fixed-sample bound. Fourteen such entrants can reverse the
+sign. The calculation also gives a sufficient bound in terms of the
+change in selected weights and the range of the missing stars' residuals.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with

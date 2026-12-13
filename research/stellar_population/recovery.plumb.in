@@ -1,0 +1,68 @@
+-- Synthetic recovery arithmetic on old R22 host counts. No observed flux enters.
+assumption regime.selection: regime
+    "A new positive host-average estimator keeps the prescribed target shares. A fixed apparent-flux cut can admit previously absent candidates. Their standardized residual is 0.450 mag, the local recovery limit 0.425 mag, and the old selected host residual mean zero. These margins are stipulated, not measured."
+assumption regime.population: regime
+    "The old positional calibration has C/g strictly between 4.74158880 and 4.74158881. Fresh slopes may independently equal the allowed envelope endpoint 4.11. All nine targets respond equally and the two controls are screened. This is a fixed-design envelope sensitivity."
+assumption regime.lower_point: regime
+    "C=0.042700001 is only a sensitivity just above a necessary calibration bound. No claim is made that this point meets all eight primary budgets."
+
+def u = 901507155160
+def p7250 = 189317843895/u
+def p1015 = 135520801690/u
+def p7678 = 102434266722/u
+def g(c) = c*0.8611634
+def base_lo(c) = c*4.11/4.74158881
+def base_hi(c) = c*4.11/4.74158880
+def loss(n,p,k) when n > 0 and k >= 0 = p*0.450*k/(n+k)
+def cost(a,b,d) = loss(21,p7250,a)+loss(18,p1015,b)+loss(16,p7678,d)
+def selected_lo(c,a,b,d) = base_lo(c)-cost(a,b,d)
+def selected_hi(c,a,b,d) = base_hi(c)-cost(a,b,d)
+
+claim recovery_switch:
+    0.450 > 0.425 and 0.450-base_lo(0.048) < 0.425 and
+    0.450-base_lo(0.042700001) < 0.425 and
+    0.450*21/22 < 3.3*0.16 and 0.450*16/17 < 3.3*0.16
+  assuming regime.selection, regime.population, regime.lower_point
+  expect conditional_result
+  by exact_rational
+claim one_crosses_both_floors:
+    base_lo(0.048) > g(0.048) and
+    selected_hi(0.048,1,0,0) < g(0.048) and
+    base_lo(0.042700001) > 0.03677167 and
+    selected_hi(0.042700001,1,0,0) < 0.03677167
+  assuming regime.selection, regime.population, regime.lower_point
+  expect conditional_result
+  by exact_rational
+claim one_preserves_updated_floor: selected_hi(0.048,1,0,0) >= g(0.048)
+  assuming regime.selection, regime.population
+  expect conflict exact_witness
+  by exact_rational
+claim minimum_sign_switches:
+    selected_lo(0.048,7,4,2) > 0 and selected_hi(0.048,8,4,2) < 0 and
+    selected_lo(0.042700001,6,3,2) > 0 and
+    selected_hi(0.042700001,6,4,2) < 0
+  assuming regime.selection, regime.population, regime.lower_point
+  expect conditional_result
+  by exact_rational
+claim signed_host_limits:
+    0.450*21/(21+8) < 3.3*0.16 and
+    0.450*18/(18+4) < 3.3*0.16 and
+    0.450*16/(16+2) < 3.3*0.16 and
+    0.12+0.450*8/(21+8) < 3.3*0.16
+  assuming regime.selection
+  expect conditional_result
+  by exact_rational
+claim tv_sufficient_at_fixed_estimator:
+    g(0.048)-0.02933584-4*0.003 > 0 and
+    0.03677167-0.02477166-4*0.003 > 0
+  assuming regime.selection, regime.population, regime.lower_point
+  expect conditional_result
+  by exact_rational
+claim tv_larger_still_sufficient: g(0.048)-0.02933585-4*0.003 > 0
+  assuming regime.selection, regime.population
+  expect conflict exact_witness
+  by exact_rational
+claim missing_recovery: loss(0,p7250,0) == 0
+  assuming regime.selection
+  expect blocked domain_violation
+  by exact_rational
