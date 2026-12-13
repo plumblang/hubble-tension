@@ -24,8 +24,9 @@ interpretation requires information beyond these ten differences.
 |---|---|---|
 | Printed distances and uncertainties | [Row identities](#what-the-subtraction-keeps), [tip reconstruction](#trgb-from-the-measured-edge), [H0DN network](#what-changes-with-the-geometric-anchor) | Anchor error convention, colour calibration and host dependence |
 | Cepheid period and luminosity | [Source rows](#cepheids-from-the-final-catalogue-back-to-repeated-photometry), [optical calibration](#optical-and-chemical-calibration-of-the-anchor), [selection](#older-host-selection-and-the-period-correction) | Missing rejected stars, blending trials, actual one-anchor fit and host approximation |
-| Primary overlap | [SH0ES fit](#distance-fit-from-the-shoes-equations), [SN crosswalk](#where-the-paired-data-re-enter-the-primary-calibration) | Missing signed cross-covariance with the actual paired reduction |
+| Primary overlap | [SH0ES fit](#distance-fit-from-the-sh0es-equations), [SN crosswalk](#where-the-paired-data-re-enter-the-primary-calibration) | Missing signed cross-covariance with the actual paired reduction |
 | Exposures and counts | [Archive](#telescope-archive-and-footprint-check), [two source ambiguities](#detector-test-of-the-two-ambiguous-pairs), [HST infrared apertures](#what-can-be-recovered-from-hst-infrared-pixels) | Astrometry, sample identity, crowding and epoch corrections |
+| Cepheid light curves | [NGC 5643 optical visits](#recovering-the-cepheids-in-ngc-5643), [overlapping apertures](#two-periods-in-the-same-aperture) | Conditioning on released targets and the catalogue used to identify a blend |
 | Red giant selection and flux | [Earlier anchor photometry](#two-anchor-edges-from-earlier-photometry), [archive catalogues](#can-the-archive-catalogues-recover-the-tip-samples), [JWST image remeasurement](#two-band-photometry-on-the-jwst-images) | Missing final PSF fits, precise masks and selection response |
 | Stellar response | [Published simulation points and propagation through the Cepheid fit](#from-stellar-calculations-to-measured-bands) | Mass and evolutionary phase, screening profile, calibration and unmeasured band response |
 
@@ -1612,3 +1613,168 @@ through the same estimators. Any change to supernova luminosity or
 anchor geometry must be propagated into the primary fit. The small
 analytic tip term alone cannot establish discrimination with those
 steps still open.
+
+## Recovering the Cepheids in NGC 5643
+
+NGC 5643 shares two supernovae with the calibration sample and has
+251 of these 914 host Cepheids. It is missing from the old optical
+and infrared tables used above. Here we can recover individual light
+curves from the images.
+
+Run `python3 -B research/stellar_reductions/uvis5643.py "$raw" --fetch`
+with the same requirements as [the IR check](#what-can-be-recovered-from-hst-infrared-pixels).
+The [retrieval](uvis_data.py) uses the [same MAST service](https://mast.stsci.edu/api/v0/)
+with target and band filters for this field alone. It adds [23 drizzled
+files](uvis_inputs.csv), about 5 GB, including
+[the first white-light image](https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HST/product/idgg61010_drc.fits).
+The [visit log](uvis_visits.csv) records the midpoint `t` of the full
+exposure interval in MJD, the archive processing date, calibration files,
+input roots in drizzle order, and offsets. The [pipeline](https://hst-docs.stsci.edu/drizzpac/chapter-5-drizzlepac-software-package/5-3-astrodrizzle-in-the-pipeline)
+used CALWF3 3.8.0 and combined 62 distinct FLC exposures. Check the
+association, each input name, time sum and both chip extensions against
+the archived products. Only the combined DRCs are downloaded for UVIS.
+
+The 16 visits from 2018 January 16 to 2020 March 9 UTC give 18,231 s in
+F350LP. Three visits also have F555W (2,790 s), four have F814W (3,720 s).
+The total 24,741 s agrees with [R22 Table 1](https://arxiv.org/pdf/2112.04510v3#page=8)
+when including the last 1,080 s from GO 15640 alongside GO 15145.
+The [recheck](uvis5643.py) keeps all 251 [equation IDs](uvis_stars.csv).
+With `--out` it also writes `uvis_optical_epochs.csv`,
+`uvis_infrared_epochs.csv`, `uvis_infrared_ties.csv` and
+`uvis_phase_grid.csv`.
+
+### From rounded coordinates to flux
+
+1. [Register](uvis_positions.py) each optical image on field sources in
+   the F115W archive list. Exclude sources within 2 arcsec of the released
+   Cepheid coordinates. Stack normalized high-pass cutouts and find
+   the translation within 9 pixels. Require the peak within 8 pixels,
+   separation from the best competing peak above four background standard
+   deviations, and offsets from alternating halves within one pixel.
+2. On the first F350LP frame stack more broadly smoothed cutouts within
+   31 pixels of the R22 coordinates. [248 usable centres](uvis_tie.csv)
+   give (+1.31,+13.46) pixels. The two halves give (+1.69,+13.67) and
+   (+0.91,+13.16). Removing the field offset gives a median of +0.331
+   arcsec east and −0.421 north. The printed coordinate precision alone
+   allows ±0.129 east and ±0.180 north at this declination.
+3. At each translated position measure the difference between Gaussian
+   smooths with widths 1 and 3 pixels. Require positive weights, at least
+   two contributing inputs and at least 85% of both kernels supported.
+   Use only the first ten F350LP visits spanning 80.36 days. On a
+   0.02 arcsec grid out to ±0.16 east and ±0.20 north maximize the
+   85th minus 15th percentile over at least eight visits, requiring a
+   positive span. This uses no individual period or measured Cepheid
+   brightness. Eight maxima lie on the search boundary. Other variable
+   stars, focus variation and imperfect registration can move the peak.
+4. [Measure](uvis_flux.py) the same position in every optical image.
+   Integrate a 0.12 arcsec circle with fractional pixels. Require all
+   its pixels finite with positive weight and nonzero drizzle context,
+   and at least two inputs from a single chip at the centre. Subtract
+   the mean of at least 150 usable pixels in a 0.24–0.48 arcsec annulus.
+   Compare radii 0.08 and 0.16 and the median sky at 0.12.
+
+The [drizzle context](https://drizzlepac.readthedocs.io/en/deployment/astrodrizzle.html)
+identifies contributing images. The first, third and fifth bits in
+these files refer to SCI 1, [UVIS2](https://hst-docs.stsci.edu/wfc3ihb/chapter-5-wfc3-detector-characteristics-and-performance/5-3-wfc3-ccd-readout-formats).
+Divide the signed rate by the [chip and filter aperture fraction](https://www.stsci.edu/hst/instrumentation/wfc3/data-analysis/photometric-calibration/uvis-encircled-energy)
+relative to 6 arcsec. Because [FLUXCORR](https://hst-docs.stsci.edu/wfc3dhb/chapter-3-wfc3-data-calibration/3-2-uvis-data-calibration-steps)
+already scales UVIS2, multiply both chips by the image PHOTFLAM
+divided by [UVIS1 PHOTFLAM at MJD 55008](https://www.stsci.edu/hst/instrumentation/wfc3/data-analysis/photometric-calibration/uvis-photometric-calibration).
+The pinned zero point extract retains two headers and six data rows
+with normalized whitespace and line feeds. The reference Vega zero
+points are 26.812, 25.838 and 24.699 for F350LP, F555W and F814W.
+Spectral dependence, resampling, blending and local backgrounds limit
+this use of an isolated-star calibration.
+
+### Periods and phase
+
+[Scan](uvis_periods.py) 5–120 days on a uniform frequency grid with
+64 samples per inverse span. At each period fit a constant, cosine and
+sine by equal-weight least squares to the usable F350LP rates. Power is
+the fraction of centred sum of squares explained. Use the midpoint
+times without a barycentric correction. Require at least 12 visits,
+eight among the first ten and three among the final six. All 251
+qualify, 232 with all 16 visits. Compare the maximum to
+$(1+z)10^{1+L_{i,41}}$ days using zero-based columns and the common
+`zHEL` of 0.00411 for the four Pantheon+ entries of 2013aa and 2017cbv.
+This is a proxy for the host correction. The design periods agree with
+all the printed periods to their tabulated precision.
+
+[188 of 251 peaks](uvis_periods.csv) lie within 1% and 210 within 2%.
+Under the 250 nonzero cyclic shifts of the period list the median and
+maximum within 1% are three and nine. For 246 objects the assigned
+period beats at least 90% of the other assignments in power.
+The 0.08, 0.16 and median-sky alternatives give 193, 176 and 190
+matches within 1%. A mismatch need not imply a catalogue error.
+
+At the assigned observer period, fit just the first ten visits and
+forecast the next six out to 783.16 days. Let E and F denote sums of
+squared forecast errors for the harmonic and the early mean. The
+gain $(F-E)/(F+E)$ is positive for **233 stars**. Median gains for
+the inverse, unshifted and forward period factors are 0.231, 0.438
+and 0.482. The largest median under any cyclic shift is −0.046.
+Profiling the common factor $1+z$ for $-0.01\le z\le0.02$ in steps
+of 0.00002 maximizes mean gain at 0.00390 and mean power at 0.00378.
+Alternating halves give gain maxima at 0.00394 and 0.00388.
+This checks the sign and scale of the period correction. The published
+periods and selection can use these same epochs, so the forecasts
+cannot serve as prospective tests or independent redshift measurements.
+
+### Two periods in the same aperture
+
+[Two pairs](uvis_overlap.csv) have intersecting source discs at
+radius 0.12 arcsec. For R22 equations 1893 and 1895, IDs 311433 and
+311799, the initial maxima are 0.0982 arcsec apart. The source areas
+overlap by 49.4%, the 16 fluxes have correlation 0.987 and both
+periodograms peak near 66 days. The catalogue predicts 24.785 and
+66.031 days in this frame.
+
+[Fit both periods](uvis_blends.py) simultaneously to the first ten
+visits at every fully covered cell of each original search grid.
+Use a constant plus one sine and cosine per star. Require a condition
+number below 100 and take the maximum amplitude of each star's own
+component. Repeating the free period scans at the resulting positions,
+now 0.324 arcsec apart, gives **24.586 and 65.978 days**. The first
+star's power at its own period goes from 0.114 to 0.742, its forecast
+gain from −0.046 to +0.440. The correlation drops to 0.169. Both
+peaks also recover at 0.08 arcsec. The other pair, 1870 and 1871,
+retains the original positions. The 23.706 day period for 1870 still
+has negative forecast gain.
+
+This example identifies confusion in our period-free localization.
+The second search conditions on published periods and leaves the
+original results intact. The area fraction is geometric. Flux
+correlation includes variability, shared sky, detector and resampling
+effects. Neither estimates an entry of the R22 fitted covariance.
+[Controls](test_uvis.py) include a faint signal beside a much larger
+one, failure for indistinguishable periods, a position with no
+variability, missing visits and direct least-squares comparisons.
+
+### Why the flux check stops short of a Cepheid distance
+
+For each V and I band require at least two signed measurements and
+a positive mean before converting to magnitudes. At 0.12 arcsec the
+[236 usable colours](uvis_colours.csv) differ from R22 by −0.031 mag
+at the median with 16th and 84th percentiles −0.375 and +0.308.
+Thirteen V means and seven I means are nonpositive. Using the fixed
+−0.386 coefficient would give a median contribution +0.012 mag to
+the Wesenheit difference. Changing radius to 0.08 or 0.16 gives
+−0.027 or +0.021 mag, with different surviving samples. These sparse
+visits cover different phases. A mean of these rates cannot substitute
+for the phase, blend and selection corrections.
+
+Project the original variability maxima onto all 18 F160W FLTs,
+registered separately using the same disjoint field references.
+At each radius compare only frame and star combinations passing the
+IR pixel checks at **all four** positions. For each star take its
+median rate divided by the rate from its R22 H magnitude, then the
+median across stars. At 0.13 arcsec [247 stars](uvis_infrared.csv)
+give 0.574 at the variability maximum, 0.229 using just the common
+translation, −0.101 reflecting each displacement about the translated
+position and −0.323 at the raw coordinates. The refinement increases
+the ratio for 183 stars. At 0.26 arcsec it increases it for 139 of 236.
+This is evidence that the variable light locates an IR signal. Even at
+0.13 arcsec, 59 of 247 refined medians remain nonpositive. Accurate
+PSF fitting, individual centroids, artificial-star corrections and
+the accepted and rejected source lists remain necessary to propagate
+a changed population through the actual measurement.

@@ -65,7 +65,7 @@ def calibration(raw, fetch):
     return pam, ee, tuple(map(float, (pivot, width, vega, flam)))
 
 
-def sources(raw, fetch):
+def sources(raw, fetch, host=None):
     pam, ee, zp = calibration(raw, fetch)
     path = HERE/"mast_hst_ir.csv"
     verify(path, "31b9e0ec83dbc0d932833c7a4d3b41e7f184a8151749d910be8738d77aeaf155")
@@ -77,6 +77,9 @@ def sources(raw, fetch):
         pins = unique((r["product"], r["sha256"]) for r in csv.DictReader(stream))
     headers = {n: h for n, h in read_pins().items() if n.endswith("_flt.fits")}
     require(visits.keys() == pins.keys() == headers.keys() and len(pins) == 200, "missing or extra F160W frame")
+    if host is not None:
+        visits = {n: r for n, r in visits.items() if r["host"] == host}
+        require(visits, "host absent from IR inventory")
     if fetch:
         (raw/"ir").mkdir(exist_ok=True)
 
@@ -100,7 +103,7 @@ def sources(raw, fetch):
             require(hashlib.sha256(f.read(PREFIX)).hexdigest() == headers[name], f"detector prefix {name}")
 
     with ThreadPoolExecutor(3) as pool:
-        list(pool.map(download, pins))
+        list(pool.map(download, visits))
     return release_rows(raw)[0], visits, pam, ee, zp
 
 
