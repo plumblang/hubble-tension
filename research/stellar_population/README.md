@@ -101,6 +101,12 @@ abundance conversion within one region at a time. Even with one free
 zero point and every ratio allowed to move by one quoted error, at
 least one gap exceeds 0.06526 dex. One region is outside the fit range.
 
+[One explicit central-field example](INJECTION.md) applies a single
+second-crossing law to 1,555 Cepheids in 28 galaxies. A 0.048 mag
+calibration correction under the Pantheon+ transfer gives 0.04538 mag
+in the joint R22 fit. The overlapping datasets cannot be scored as
+independent evidence.
+
 ## The premise that changes
 
 Let $t_h$ be the nine positive coefficients in GEOMETRY.md, with
