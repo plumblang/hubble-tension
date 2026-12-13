@@ -1,0 +1,54 @@
+import ladder
+import response
+
+artifact equation_rows: Axes from "data/cal_rows.json" rows 3215
+artifact parameters: Axes from "data/cal_params.json" rows 46
+artifact design: FITS from "data/cal_l.fits" axes parameters, equation_rows
+artifact magnitudes: FITS from "data/cal_y.fits" axes equation_rows
+artifact covariance: FITS from "data/cal_c.fits" axes equation_rows, equation_rows
+artifact locations: CSV[Dimensionless, Dimensionless, Dimensionless] layout table labels "id"
+  from "data/locations.csv" axes equation_rows rows 3215
+
+def host_star(host, zero) = host * zero
+
+claim selected_host_count:
+    sum(r in locations, if host_star(r["host"], r["zero"]) == 1 then 1 else 0) == 2150
+  expect conditional_result
+  by exact_rational
+
+-- Add the positive distance correction to the brighter host star.
+inference corrected: Vector[equation_rows, mag] {
+  value magnitudes + (if host_star(locations["host"], locations["zero"]) == 1
+      then $case(locations["log_period"]) else 0 mag)
+  noise gaussian(cov = covariance) assuming stat.r22_gls_projection
+  derived from calibration_inputs, mw_inputs
+  conditioned on retained_ladder requires calibration.shoes_2022_baseline,
+      calibration.sn_standardization, ontology.host_gravity, regime.retained_sample$premises
+}
+
+fit ladder_shift: corrected ~ linear(design) as q
+  assuming calibration.shoes_2022_baseline, calibration.sn_standardization,
+      ontology.host_gravity, regime.retained_sample$premises
+  emit (M_B: sn.m_b_pantheon_plus = q["M_B"])
+  accept chi2 <= 3400
+  expect compared
+  by validated_gls
+
+-- Synthetic mean difference only. This is a geometric bound in the fixed
+-- covariance metric. The unit cut asks whether the residual norm exceeds one.
+inference injected: Vector[equation_rows, mag] {
+  value if host_star(locations["host"], locations["zero"]) == 1
+      then $case(locations["log_period"]) else 0 mag
+  noise gaussian(cov = covariance) assuming stat.distance_metric
+  derived from benchmark.response_only, calibration_inputs, mw_inputs
+  conditioned on frozen_design requires calibration.shoes_2022_baseline,
+      calibration.sn_standardization, ontology.host_gravity, regime.retained_sample$premises
+}
+
+fit separation: injected ~ linear(design) as q
+  assuming calibration.shoes_2022_baseline, calibration.sn_standardization,
+      ontology.host_gravity, regime.retained_sample$premises
+  emit (response: sn.m_b_pantheon_plus = q["M_B"])
+  accept chi2 <= 1
+  expect $distance
+  by validated_gls

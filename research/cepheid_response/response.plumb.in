@@ -1,0 +1,58 @@
+-- Sakstein et al., Eq. 36, Table II. Mass labels in solar masses.
+table cepheids(mass, second, third)
+  | m5 => 5, 4.21, 3.67
+  | m6 => 6, 4.52, 3.61
+  | m7 => 7, 4.45, 3.79
+  | m8 => 8, 4.34, 3.58
+  | m9 => 9, 4.18, 3.46
+  | m10 => 10, 4.00, 3.48
+  | m11 => 11, 3.81, 3.58
+  | m12 => 12, 3.67, 3.92
+  | m13 => 13, 3.58, 3.95
+
+-- Högås et al., Eqs. 5, 6, 12. p is log10(period / 10 days).
+assumption ontology.host_gravity: ontology
+  "Only the 37 SN hosts have enhanced gravity. Anchor stars, geometry and supernovae follow the reference calibration."
+assumption regime.stellar_transfer: regime
+  "Transfer the solar-mass proxy and the Z=0.0006 blue-edge slopes by linear interpolation at each recorded period."
+assumption regime.crossing_mean: regime
+  "Use the same second-crossing fraction at every period. Predict its mean magnitude correction only."
+assumption regime.retained_sample: regime
+  "Fix membership, detection, crowding, extinction, metallicities, periods, design and covariance to the released equations."
+assumption stat.distance_metric: statistical
+  "Use the released covariance as a metric for a synthetic shift, with no sampling of new observations."
+
+def mass_proxy(p) = 10^(0.7705 + 0.2754 * p)
+def cepheid_second(p) = interp_linear(cepheids, "mass", "second", mass_proxy(p))
+def cepheid_third(p) = interp_linear(cepheids, "mass", "third", mass_proxy(p))
+def response_slope(p, f) when 0 <= f <= 1 =
+    f * cepheid_second(p) + (1 - f) * cepheid_third(p)
+def shift(b, x): mag when 0 <= x <= 0.15 =
+    2.5 mag * log10(1 + x) * (0.65 + b)
+def correction(p, f, x): mag = shift(response_slope(p, f), x)
+
+def uniform_shift(p): mag = shift(3.85, 0.032)
+def all_third(p): mag = correction(p, 0, 0.032)
+def equal_weights(p): mag = correction(p, 0.5, 0.032)
+def all_second(p): mag = correction(p, 1, 0.032)
+def strong_control(p): mag = correction(p, 1, 0.15)
+
+claim constant_reference: 0.15389 mag < shift(3.85, 0.032) < 0.15390 mag
+  expect conditional_result
+  by interval_enclosure
+claim gr_limit: shift(3.85, 0) == 0 mag
+  expect conditional_result
+  by interval_enclosure
+claim uniform_crossing_shift: correction(0, 0, 0.032) == correction(0, 1, 0.032)
+  assuming regime.stellar_transfer
+  expect conflict certified_enclosure
+  by interval_enclosure
+claim beyond_force_grid: shift(3.85, 0.35) > 0 mag
+  expect blocked domain_violation
+  by interval_enclosure
+claim beyond_mass_grid: correction(2, 0.5, 0.032) > 0 mag
+  expect blocked domain_violation
+  by interval_enclosure
+claim invalid_mixture: correction(0, 1.1, 0.032) > 0 mag
+  expect blocked domain_violation
+  by interval_enclosure

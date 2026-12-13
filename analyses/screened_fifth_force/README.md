@@ -2,7 +2,9 @@
 
 The candidate models a uniform relative enhancement $x=\Delta G/G$ in supernova-host Cepheids and red giants, with NGC 4258 screened. It retains the flat ΛCDM expansion history. The Cepheid distance correction is $2.5(0.65+3.85)\log_{10}(1+x)$ mag. The tip response is proportional to $1-0.04663(1+x)^{8.389}$. The host and anchor corrections enter the paired Cepheid-minus-TRGB modulus with opposite signs. [Desmond et al., Eqs. 1–6 and 16](https://arxiv.org/abs/1907.03778) · [Sakstein et al., Eqs. 36 and 40](https://arxiv.org/abs/1907.03775) · [Högås et al., Eqs. 6–8](https://arxiv.org/abs/2512.14814)
 
-The common enhancement ranges over [0, 0.35]. The coefficient 3.85 selects one stellar-response cell. Real hosts can have different environments, crossing branches and unscreened fractions. The supplied $x=0.032$ and joint cosmological coordinates are a reconstructed test point. The same-host companion reuses ladder photometry and has incomplete cross-method photometric covariance. A prediction for velocity growth and lensing requires additional gravitational dynamics. See the [audit index](../../triage_report.md).
+The campaign explores $x$ over [0, 0.35]. The Cepheid coefficient 3.85 is an approximate average in [Desmond et al., §IV B](https://arxiv.org/pdf/1907.03778v4). The [underlying stellar grid](https://arxiv.org/pdf/1907.03775v3) extends to $x=0.15$. Larger values extrapolate the Cepheid response. A [separate reduction of the 2,150 host Cepheids](../../research/cepheid_response/README.md) tests how mass and crossing assumptions affect the calibration.
+
+Real hosts can have different environments, crossing branches and unscreened fractions. The supplied $x=0.032$ and joint cosmological coordinates are a reconstructed test point. The same-host companion reuses ladder photometry and has incomplete cross-method photometric covariance. A prediction for velocity growth and lensing requires additional gravitational dynamics. See the [audit index](../../triage_report.md).
 
 ## Primary verdict and omission controls
 
