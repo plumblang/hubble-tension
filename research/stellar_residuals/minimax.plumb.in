@@ -1,0 +1,20 @@
+assumption regime.selection: regime
+    "This field ($field), responder pattern and adverse covariance assignment were selected on the development data. This verifies the score of one witness. Identification and optimization are external."
+assumption regime.rematch: regime
+    "For this assignment fix the magnitude step at the target divided by the responding weight of the 77 curves. The scale below is an exact ratio of externally checked GLS weights."
+
+def response_scale = $numerator / $denominator
+def selected_step = shift($base_x) * response_scale
+def selection(p): mag = if p < $cut then selected_step else 0 mag
+def unshifted = 0 mag
+
+claim selection_cap: 0 mag < selected_step and selected_step <= shift(0.15)
+  assuming regime.response, regime.rematch, regime.selection
+  expect conditional_result
+  by interval_enclosure
+claim threshold_equality: selection($cut) == 0 mag
+  assuming ontology.threshold, regime.selection
+  expect conditional_result
+  by exact_rational
+
+$checks

@@ -8,7 +8,7 @@ sample. There is no acceptance cut on the residuals.
 
 ## Keep the three questions separate
 
-The first two score columns below come from the original fixed audits.
+The calibrator and paired scores come from the original fixed audits.
 The primary calibration budget is 9 and the separate paired budget is 18.
 All five primary points return `accommodation`. The paired results are
 `consistent` for uniform and sharp, `unaffected` for weak and wide, and
@@ -219,10 +219,18 @@ assignment in the same orientation, found by its own rearrangement.
 An independent check enumerates local permutations for the competing
 patterns. The optimization is conditional and retrospective.
 
+[Plumb](minimax.plumb.in) refits the unshifted and selected 77-row
+vectors on each of the three limiting assignments. The [row map](attachments.csv)
+gives the zero-based release slot on **both** covariance axes for each
+light curve. The last three columns correspond to the three table rows.
+The [scores](minimax.csv) include the realized threshold, step and
+both full residuals at that assignment. The names beginning with
+`q` in that file report the worst change within each orientation.
+
 ## Reproduce
 
-From this directory use Python 3.12 with NumPy, SciPy and Astropy and
-Plumb 0.4.0 or the [study compiler](../../README.md#reproduce-the-audits).
+Use Python 3.12 with NumPy, SciPy and Astropy from this directory.
+Use Plumb 0.4.0 or the [study compiler](../../README.md#reproduce-the-audits).
 Set `PP_INPUTS` to the external directory with the
 [three pinned Pantheon+ files](../pantheon_axes/README.md#reproduce) and
 [Table_I.txt](../pantheon_screening/README.md#reproduction).
@@ -230,8 +238,10 @@ Set `PLUMB_SOURCE` to the checkout containing the study standard library
 and `PLUMB` to the executable. Use a fresh output path for each binary.
 
 ```sh
+set -e
 export PP_INPUTS PLUMB_SOURCE
 work=$(mktemp -d)
+export PLUMB_RESULT_CACHE_DIR="$work/cache"
 python -B -m unittest -v test_residuals
 python -B residuals.py --source "$PLUMB_SOURCE" --plumb "$PLUMB" "$PP_INPUTS" "$work/study"
 python -B residuals.py --source "$PLUMB_SOURCE" --plumb "$PLUMB" "$PP_INPUTS" "$work/study" --replay
@@ -239,11 +249,13 @@ python -B residuals.py --source "$PLUMB_SOURCE" --plumb "$PLUMB" "$PP_INPUTS" "$
 
 [Python](catalogue.py) verifies the source digests, row mapping and
 field placements. [Plumb](profiles.plumb.in) applies each correction
-directly to the two magnitude columns and [checks both scores](fit.plumb.in).
+to the [input magnitudes](calibrators.plumb.in) and [checks both scores](fit.plumb.in).
 [Integer elimination](metric.py) verifies positive definiteness and the
 exact inverse of the staged covariance. It brackets the logarithms and
 checks the native fit intervals. [Independent tests](test_residuals.py)
 whiten the original rows. The [runner](residuals.py) also checks the
 ten fixed audits from unchanged model sources. The [lock](reviewed.lock)
-binds the staged modules and data. Replay restages every input and
-rechecks the 462 signed curve residuals in `$work/study/residuals.csv`.
+binds the staged modules and data. Strict replay uses the same binary,
+restages every input, checks all 18 receipts against explicit targets
+and compares the 462 signed curve residuals in `$work/study/residuals.csv`.
+Running both compilers requires two fresh workspaces.

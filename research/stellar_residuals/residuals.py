@@ -29,13 +29,14 @@ from metric import M_B, brightening
 from orders import (
     CLAIMS,
     analyze,
+    attachment_table,
     change_table,
     contrast_table,
     order_table,
     wide_bounds,
 )
 from patterns import pattern_table
-from minimax import minimax_table
+from minimax import minimax_results
 from run import DEFAULT_SOURCE, execute, use_data
 from stage import axis
 from study import BACKGROUND, BUDGETS, LADDER
@@ -54,8 +55,22 @@ CASES = {
 }
 
 
+def header(order, assignment, table, count):
+    return Template((HERE / "calibrators.plumb.in").read_text()).substitute(
+        order=order,
+        assignment=assignment,
+        columns=",".join(["Dimensionless"] * count),
+        table=table,
+    )
+
+
+def fit_block(name, correction, extra):
+    return Template((HERE / "fit.plumb.in").read_text()).substitute(
+        name=name, correction=correction, extra=extra
+    )
+
+
 def module(order, assignment):
-    template = Template((HERE / "fit.plumb.in").read_text())
     blocks = []
     for name in STEPS:
         extra = "" if name == "unshifted" else ", regime.response"
@@ -63,32 +78,43 @@ def module(order, assignment):
         if name in FIELDS:
             extra += ", ontology.threshold"
             correction = f'{name}(values["{name}"])'
-        blocks.append(
-            template.substitute(
-                name=name,
-                correction=correction,
-                extra=extra,
-            )
-        )
-    return Template((HERE / "profiles.plumb.in").read_text()).substitute(
-        order=order, assignment=assignment, checks="\n".join(blocks)
+        blocks.append(fit_block(name, correction, extra))
+    return header(order, assignment, "values", len(FIELDS)) + Template(
+        (HERE / "profiles.plumb.in").read_text()
+    ).substitute(checks="\n".join(blocks))
+
+
+def limiting_module(name, limit):
+    placement = (
+        f"Start from {limit.tag} and permute the two covariance axes within ties "
+        "in the same host to maximize the change from a uniform shift."
+    )
+    blocks = [
+        fit_block("unshifted", "unshifted", ", regime.selection"),
+        fit_block(
+            "selected",
+            'selection(values["environment"])',
+            ", regime.selection, regime.response, ontology.threshold, regime.rematch",
+        ),
+    ]
+    return header(name, placement, name, 1) + Template(
+        (HERE / "minimax.plumb.in").read_text()
+    ).substitute(
+        field=limit.field,
+        numerator=limit.factor.numerator,
+        denominator=limit.factor.denominator,
+        base_x=limit.base_x,
+        cut=decimal(limit.cut, 8),
+        checks="\n".join(blocks),
     )
 
 
-def stage(work, data, orders):
-    work.mkdir(parents=True)
-    folder = work / "data"
-    folder.mkdir()
-    for name, path in MODELS.items():
-        shutil.copyfile(path, work / f"{name}.plumb")
-    tags = [f"pp_{i:04d}_{h}" for i, h in zip(data.indices, data.names, strict=True)]
-    axis(folder, "curves", tags, "curve.adjusted")
-    axis(folder, "parameter", ["intercept"], "curve.absolute")
-    with (folder / "values.csv").open("x", newline="") as stream:
+def write_table(path, data, tags, columns):
+    with path.open("x", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(["id", "m_b_corr", "CEPH_DIST", *FIELDS])
+        writer.writerow(["id", "m_b_corr", "CEPH_DIST", *columns])
         for tag, row, h in zip(tags, data.rows, data.names, strict=True):
-            fields = [data.places[k][h] for k in FIELDS]
+            fields = [column[h] for column in columns.values()]
             if any((v * 10**8).denominator != 1 for v in fields):
                 raise ValueError("inexact field transcription")
             writer.writerow(
@@ -99,6 +125,22 @@ def stage(work, data, orders):
                     *(decimal(v, 8) for v in fields),
                 ]
             )
+
+
+def stage(work, data, orders, limits):
+    work.mkdir(parents=True)
+    folder = work / "data"
+    folder.mkdir()
+    for name, path in MODELS.items():
+        shutil.copyfile(path, work / f"{name}.plumb")
+    tags = [f"pp_{i:04d}_{h}" for i, h in zip(data.indices, data.names, strict=True)]
+    axis(folder, "curves", tags, "curve.adjusted")
+    axis(folder, "parameter", ["intercept"], "curve.absolute")
+    write_table(folder / "values.csv", data, tags, data.places)
+    for name, limit in limits.items():
+        write_table(folder / f"{name}.csv", data, tags, {"environment": limit.places})
+        fits.writeto(folder / f"{name}.fits", limit.covariance.astype(">f8"))
+        (work / f"{name}.plumb").write_text(limiting_module(name, limit))
     fits.writeto(folder / "design.fits", np.ones((1, len(tags)), dtype=">f8"))
     axis(
         folder,
@@ -121,10 +163,10 @@ def stage(work, data, orders):
         )
 
 
-def verify_workspace(binary, work, data, orders, replay):
+def verify_workspace(binary, work, data, orders, limits, replay):
     with TemporaryDirectory() as tmp:
         staged = Path(tmp) / "expected" if replay else work
-        stage(staged, data, orders)
+        stage(staged, data, orders, limits)
         shutil.copyfile(HERE / "reviewed.lock", staged / "plumb.lock")
         if replay:
             for path in staged.rglob("*"):
@@ -162,13 +204,19 @@ def enclosed(native, bounds):
         )
 
 
-def verify_profiles(body, estimates):
-    names = CLAIMS | {
-        "threshold_equality",
-        "wide_is_uniform",
-        "outside_grid",
-        "reused_summary",
-    }
+def verify_profiles(body, estimates, selected_step=None):
+    selected = selected_step is not None
+    names = (
+        {"threshold_equality", "selection_cap"}
+        if selected
+        else CLAIMS
+        | {
+            "threshold_equality",
+            "wide_is_uniform",
+            "outside_grid",
+            "reused_summary",
+        }
+    )
     names.update(
         f"{kind}_{name}" for name in estimates for kind in ("profile", "fixed")
     )
@@ -176,9 +224,10 @@ def verify_profiles(body, estimates):
         names, True
     ):
         raise ValueError("missing or failed profile obligations")
-    overlap = body["findings"]["reused_summary"]
-    if overlap["measures"]["overlap.class"] != "Duplicate":
-        raise ValueError("expected repeated calibrator data")
+    if not selected:
+        overlap = body["findings"]["reused_summary"]
+        if overlap["measures"]["overlap.class"] != "Duplicate":
+            raise ValueError("expected repeated calibrator data")
     for name, estimate in estimates.items():
         key = "profile_" + name
         factor = body["emitted"][key]
@@ -199,11 +248,16 @@ def verify_profiles(body, estimates):
                 <= ledger.keys()
             ):
                 raise ValueError("missing calibration or ordering premise")
-            if ("ontology.threshold" in ledger) != (name in FIELDS) or (
-                "regime.response" in ledger
-            ) != (name != "unshifted"):
+            if ("regime.selection" in ledger) != selected or (
+                "regime.rematch" in ledger
+            ) != (name == "selected"):
+                raise ValueError("wrong selection or rematching premise")
+            if ("ontology.threshold" in ledger) != (
+                name in FIELDS or name == "selected"
+            ) or ("regime.response" in ledger) != (name != "unshifted"):
                 raise ValueError("wrong response premise")
-        scores = estimate.scores(brightening(STEPS[name]))
+        step = selected_step if name == "selected" else brightening(STEPS[name])
+        scores = estimate.scores(step)
         enclosed(factor["mean"][0], scores.mean)
         enclosed(factor["cov_stat"][0][0], (estimate.variance,) * 2)
         enclosed(factor["chi2_min"], scores.profile)
@@ -341,7 +395,8 @@ def run(binary, root, inputs, work, replay):
     use_data(root)
     data = load(inputs, root)
     orders = analyze(inputs, data)
-    verify_workspace(binary, work, data, orders, replay)
+    minima, limits = minimax_results(data, orders)
+    verify_workspace(binary, work, data, orders, limits, replay)
     estimates = orders["positional"].full
     table = io.StringIO()
     profile_table(data, estimates, table)
@@ -361,7 +416,11 @@ def run(binary, root, inputs, work, replay):
     checked_table("contrast.csv", contrast_table(data, orders))
     checked_table("changes.csv", change_table(data, orders))
     checked_table("patterns.csv", pattern_table(data, orders))
-    checked_table("minimax.csv", minimax_table(data, orders))
+    checked_table("minimax.csv", minima)
+    checked_table("attachments.csv", attachment_table(data, orders, limits))
+    for tag, limit in limits.items():
+        body = record(binary, work, replay, tag, f"{tag}.plumb")["body"]
+        verify_profiles(body, limit.fits, limit.step)
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
     writer.writerow(

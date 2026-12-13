@@ -34,7 +34,7 @@ def assignments(directory, data):
     ):
         raise ValueError("unverified assignment classes")
 
-    yield "positional", data.cov, Metric(exact(data.cov)), []
+    yield "positional", data.cov, Metric(exact(data.cov)), [], np.array(data.indices)
     indices = [q[i] for i in data.indices]
     raw = axis_order.payload(directory, "Pantheon+SH0ES_STAT+SYS.cov")
     n = len(release.rows)
@@ -54,6 +54,7 @@ def assignments(directory, data):
             cov[np.ix_(p, p)],
             metric.permuted(p),
             simple,
+            np.array(indices)[p],
         )
 
 
@@ -126,6 +127,7 @@ class Alignment:
     cov: np.ndarray
     metric: Metric
     groups: list
+    slots: np.ndarray
     projection: Projection
     full: dict
     means: dict
@@ -133,13 +135,13 @@ class Alignment:
 
 def analyze(directory, data):
     result = {}
-    for tag, cov, metric, groups in assignments(directory, data):
+    for tag, cov, metric, groups, slots in assignments(directory, data):
         host = Projection.from_rows(data, metric)
         full = {k: metric.response(data.y, data.mask(k)) for k in STEPS}
         means = {
             k: host.metric.response(host.y, host.mask(data.active[k])) for k in STEPS
         }
-        result[tag] = Alignment(tag, cov, metric, groups, host, full, means)
+        result[tag] = Alignment(tag, cov, metric, groups, slots, host, full, means)
     return result
 
 
@@ -318,4 +320,17 @@ def change_table(data, orders):
                     raise ValueError("unverified extrema")
                 row.extend([lo, hi])
             out.writerow(row)
+    return text.getvalue()
+
+
+def attachment_table(data, orders, limits):
+    text = io.StringIO()
+    out = csv.writer(text, lineterminator="\n")
+    fits = orders | limits
+    out.writerow(["index", "host", *fits])
+    out.writerows(
+        zip(
+            data.indices, data.names, *(fit.slots for fit in fits.values()), strict=True
+        )
+    )
     return text.getvalue()

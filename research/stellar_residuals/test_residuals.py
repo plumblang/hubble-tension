@@ -17,8 +17,10 @@ from scipy.linalg import cholesky, solve_triangular
 
 from catalogue import HERE, SCREEN, STEPS, load, profile_table
 from metric import Metric, brightening
+from minimax import minimax_results
 from orders import (
     analyze,
+    attachment_table,
     change_table,
     extrema,
     contrast_table,
@@ -176,6 +178,7 @@ class Calibrators(unittest.TestCase):
         source = Path(os.environ.get("PLUMB_SOURCE", DEFAULT_SOURCE))
         cls.data = load(inputs, source)
         cls.orders = analyze(inputs, cls.data)
+        cls.minima, cls.limits = minimax_results(cls.data, cls.orders)
         cls.results = cls.orders["positional"].full
         cls.indices, cls.labels, cls.y, release = raw(inputs)
         cls.release = release
@@ -496,9 +499,8 @@ class Calibrators(unittest.TestCase):
 
     def test_minimax_by_independent_permutation_scoring(self):
         from itertools import permutations
-        from minimax import minimax_table
 
-        table = minimax_table(self.data, self.orders)
+        table = self.minima
         self.assertEqual(table, (HERE / "minimax.csv").read_text())
         hosts = sorted(set(self.labels))
         h = np.equal.outer(self.labels, hosts).astype(float)
@@ -556,22 +558,60 @@ class Calibrators(unittest.TestCase):
                 self.assertIn(key, row["field"].split())
                 np.testing.assert_array_equal(mask, chosen)
 
+    def test_selected_axes_and_scores_from_the_release(self):
+        text = attachment_table(self.data, self.orders, self.limits)
+        self.assertEqual(text, (HERE / "attachments.csv").read_text())
+        rows = list(csv.DictReader(io.StringIO(text)))
+        self.assertEqual([int(r["index"]) for r in rows], self.indices)
+        self.assertEqual([r["host"] for r in rows], self.labels)
+        for tag, order in self.orders.items():
+            np.testing.assert_array_equal(order.slots, [int(r[tag]) for r in rows])
+        for (name, fit), row in zip(
+            self.limits.items(), csv.DictReader(io.StringIO(self.minima)), strict=True
+        ):
+            slots = np.array([int(r[name]) for r in rows])
+            original = self.orders[row["critical"]]
+            groups = original.groups
+            for i, index in enumerate(slots):
+                if index != original.slots[i]:
+                    self.assertTrue(
+                        any(i in g and index in original.slots[g] for g in groups)
+                    )
+            np.testing.assert_array_equal(np.sort(slots), np.sort(original.slots))
+            block = self.release[np.ix_(slots, slots)]
+            v = (block + block.T) * 0.5
+            np.testing.assert_array_equal(v, fit.covariance)
+            mask = np.isin(self.labels, row["active_hosts"].split())
+            np.testing.assert_array_equal(
+                mask, [fit.places[h] < F(row["cut_dex"]) for h in self.labels]
+            )
+            a = float(fit.factor) * 11.25 * np.log10(1 + float(fit.base_x))
+            self.assertAlmostEqual(a, float(row["critical_step_mag"]), delta=6e-13)
+            for column, vector in [
+                ("critical_null_chi2", self.y),
+                ("critical_selected_chi2", self.y - a * mask),
+            ]:
+                self.assertAlmostEqual(
+                    whiten(vector, v)[2], float(row[column]), delta=6e-10
+                )
+
     def test_replay_checks_fresh_values_and_lock(self):
         with tempfile.TemporaryDirectory() as d:
             work = Path(d) / "study"
-            stage(work, self.data, self.orders)
+            limits = self.limits
+            stage(work, self.data, self.orders, limits)
             np.testing.assert_array_equal(
                 fits.getdata(work / "data/positional.fits"), self.cov
             )
             lock = work / "plumb.lock"
             lock.write_bytes(b"{}")
             with self.assertRaisesRegex(ValueError, "plumb.lock"):
-                verify_workspace("", work, self.data, self.orders, True)
+                verify_workspace("", work, self.data, self.orders, limits, True)
             lock.write_bytes((HERE / "reviewed.lock").read_bytes())
             with (work / "data/values.csv").open("a") as f:
                 f.write("\n")
             with self.assertRaisesRegex(ValueError, "values.csv"):
-                verify_workspace("", work, self.data, self.orders, True)
+                verify_workspace("", work, self.data, self.orders, limits, True)
 
 
 if __name__ == "__main__":
