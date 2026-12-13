@@ -1,0 +1,110 @@
+import models
+
+-- Necessary conditions only. Both rivals inherit these two predictions
+-- unchanged. Keep all other coordinates free over their original boxes.
+compare too_bright: pantheon_plus_disjoint_sn, planck_pr4_camspec_compressed ~ flat_lcdm_background
+  at M_B in [-19.6, -19.52] mag
+  accept pantheon_plus_disjoint_sn.chi2 <= 40
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare too_faint: pantheon_plus_disjoint_sn, planck_pr4_camspec_compressed ~ flat_lcdm_background
+  at M_B in [-19.38, -19.1] mag
+  accept pantheon_plus_disjoint_sn.chi2 <= 40
+  accept planck_pr4_camspec_compressed.chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+-- Both rivals use the very same matched_ladder calibrator prediction.
+compare too_small: pantheon_plus_calibrator_mb ~ calibration_only
+  at M_B in [-19.52, -19.38] mag, x in [0, 0.00838]
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare too_large: pantheon_plus_calibrator_mb ~ calibration_only
+  at M_B in [-19.52, -19.38] mag, x in [0.0768, 0.35]
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+-- Restrict to the remaining outer interval. This does not certify that
+-- every x in it passes the primary budgets.
+claim possible_shifts: forall x in [0.00838, 0.0768],
+    0.04 mag < cepheid_shift(x) < 0.362 mag and -0.0467 mag < tip_shift(x) < -0.00385 mag
+  assuming ontology.cand.screening, regime.cand.fixed_stellar_response, regime.cand.uniform_transfer
+  expect conditional_result
+  by interval_enclosure
+
+-- Hold the five other coordinates of the primary witness fixed. The
+-- calibrator is the sole x reader. Its accepted magnitudes form an interval.
+compare slice_low: pantheon_plus_calibrator_mb ~ calibration_only
+  at M_B = -19.408 mag, x = 0.014181
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+compare slice_high: pantheon_plus_calibrator_mb ~ calibration_only
+  at M_B = -19.408 mag, x = 0.052378
+  accept chi2 <= 9
+  expect compared
+  by consistency_graph
+
+-- A different primary-admissible calibration can reproduce even the
+-- exact paired prediction of the screened witness, by continuity.
+claim same_contrast: -cepheid_shift(0.035424)
+    < tip_shift(0.032) - cepheid_shift(0.032)
+    < -cepheid_shift(0.035423)
+  assuming regime.cand.uniform_transfer, regime.cand.fixed_stellar_response
+  expect conditional_result
+  by interval_enclosure
+
+-- Bracket each crossing. A comparison over a box can prove exclusion
+-- everywhere, while an accepted point only certifies that point.
+compare screened_inside: cchp_r24_ceph_minus_trgb ~ screened
+  at x = 0.038379
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+compare screened_outside: cchp_r24_ceph_minus_trgb ~ screened
+  at x in [0.03838, 0.35]
+  accept chi2 <= 18
+  expect conflict certified_enclosure
+  by consistency_graph
+
+compare calibration_inside: cchp_r24_ceph_minus_trgb ~ calibration_only
+  at x = 0.04262
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+compare calibration_outside: cchp_r24_ceph_minus_trgb ~ calibration_only
+  at x in [0.042621, 0.35]
+  accept chi2 <= 18
+  expect conflict certified_enclosure
+  by consistency_graph
+
+-- Anywhere either rival can still pass the paired cut, even the two
+-- shared photometric zero points alone have a larger standard deviation.
+claim signal_below_common_error: forall x in [0, 0.042621],
+    abs(tip_shift(x)) < 0.0225 mag < sqrt(2) * 0.025 mag
+  assuming ontology.cand.screening,
+      regime.cand.fixed_stellar_response,
+      stat.host_moduli_gaussian,
+      stat.n4258_anchor_photometry_gaussian
+  expect conditional_result
+  by interval_enclosure
+
+compare calibration_at_split: cchp_r24_ceph_minus_trgb ~ calibration_only
+  at x = 0.04
+  accept chi2 <= 18
+  expect compared
+  by consistency_graph
+
+compare screened_at_split: cchp_r24_ceph_minus_trgb ~ screened
+  at x = 0.04
+  accept chi2 <= 18
+  expect conflict certified_enclosure
+  by consistency_graph
