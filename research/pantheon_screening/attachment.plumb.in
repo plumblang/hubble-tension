@@ -1,0 +1,47 @@
+import attachment_point
+
+assumption ontology.common_field: ontology
+    "A nonnegative common response decreases weakly in one of 15 log fields and vanishes on the MW, LMC and NGC 4258. Scale the printed marginal half-widths by at most 10673/10334. Python verifies every possible level and weight under the 4 mapped host assignments."
+assumption regime.future: regime
+    "Geometric minus Cepheid distances have an unrestricted common offset and the stated mean host responses. The geometric estimator is unaffected and the stellar population transfers. No test outcome is used."
+assumption stat.future_errors: statistical
+    "Centred jointly Gaussian errors of the same marginal scale. Size 0.005 and power 0.90 use a sum of quantiles below 3.85738088. Allow an unknown additive error up to 0.003 mag in each host under each hypothesis."
+assumption stat.independent_errors: statistical
+    "The eleven new host errors are independent."
+
+compare too_small: pantheon_plus_calibrator_mb ~ aggregate
+  at M_B in [-19.6, $magnitude] mag, shift in [0, $limit] mag
+  accept chi2 <= 9
+  expect conflict certified_enclosure
+  by consistency_graph
+
+role design.layers "Possible responding subsets of the nine targets"
+artifact masks: Axes from "data/layers.json" rows 352
+artifact layers: CSV[Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless,Dimensionless]
+    layout table labels "id" from "data/layers.csv" axes masks rows 352
+def t = [32316272144,135520801690,32316272144,150116153513,84119965070,189317843895,72931313260,102434266722,102434266722]
+def total = dot(t,[1,1,1,1,1,1,1,1,1])
+def flag(a,b) = if a < b then 1 else 0
+def bound = 0.88353887
+def signal = $limit / bound
+def gap(b) when b >= 0 = signal - 4*b
+claim mapped_layers: sum(r in layers, flag(r["weight_hi"]*total, bound *
+    dot(t,[r["a"],r["b"],r["c"],r["d"],r["e"],r["f"],r["g"],r["h"],r["i"]]))) == 352
+  assuming ontology.common_field, regime.cand.attachment
+  expect conditional_result
+  by exact_rational
+claim positive_margin: gap(0.003) > 0
+  assuming regime.cand.attachment, ontology.common_field, regime.future
+  expect conditional_result
+  by exact_rational
+claim independent_precision: gap(0.003)^2 > (3.85738088 * $diag)^2 * (dot(t,t)/total^2 + 1/2)
+  assuming regime.cand.attachment, ontology.common_field, regime.future, stat.future_errors, stat.independent_errors
+  expect conditional_result
+  by exact_rational
+claim arbitrary_precision: gap(0.003) > 2 * 3.85738088 * $all
+  assuming regime.cand.attachment, ontology.common_field, regime.future, stat.future_errors
+  expect conditional_result
+  by exact_rational
+claim negative_bias_limit: gap(-0.003) > 0
+  expect blocked domain_violation
+  by exact_rational

@@ -87,14 +87,15 @@ def singletons(fields, hosts, width):
 
 
 def support(fields, cases, width=WIDTH):
-    hosts = set(cases["positional"])
-    if (
-        not set(PANEL) <= hosts
-        or len(hosts) != 37
-        or len(fields) != 15
-        or len(cases) != 5
-    ):
+    if set(cases) != {"positional", "q00", "q01", "q10", "q11"}:
         raise ValueError("unrecognized geometric design")
+    return layer_support(fields, cases, width)
+
+
+def layer_support(fields, cases, width=WIDTH):
+    hosts = set(next(iter(cases.values())))
+    if not set(PANEL) <= hosts or len(hosts) != 37 or len(fields) != 15:
+        raise ValueError("unrecognized geometric hosts or fields")
     den = lcm(*(x.denominator for w in cases.values() for x in w.values()))
     units = {tag: {h: int(x * den) for h, x in w.items()} for tag, w in cases.items()}
     for w in units.values():

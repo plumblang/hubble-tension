@@ -1,0 +1,23 @@
+-- Use a separately locked copy of the mapped library, never the study library in place.
+import std.cosmology.expansion
+
+assumption regime.cand.attachment: regime
+    "Condition on $arm. The 77 calibrator slots, shape selection, covariance and cross block stay fixed. Only the calibrator mean varies within this assignment family. Fix all distance fits, supernova physics and selection. Apply one nonnegative weighted host correction to calibration."
+
+theory aggregate extends flat_lcdm_background {
+  param shift in [0, 0.683] mag
+  assume regime.cand.attachment
+  override predict sn.m_b_pantheon_plus = M_B + shift
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.shoes_2022_baseline, calibration.sn_standardization
+}
+
+-- For these examples the reduction stores the minimum scalar in the family.
+audit possible: aggregate against std.cosmology.expansion {
+  fix little_h = 0.690259611819
+  fix b = 0.022566180909
+  fix bc = 0.138646568147
+  fix M_B = -19.38513 mag
+  fix delay = 0.25 Gyr
+  fix shift = $point mag
+}
