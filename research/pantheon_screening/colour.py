@@ -170,6 +170,8 @@ def contrast(records, coefficients):
 
 def simple(records, patterns):
     k = {h: r["k"] for h, r in records.items()}
+    effects = {mask: enclose(info[0])[2] for mask, info in patterns.items()}
+    floors = {}
     for j, control in product(TRIO, sorted(CONTROL)):
         p, q = k["N4536"] - k[TARGET], k[j] - k[control]
         if not p - F(".001") > q + F(".001") or q <= F(".001"):
@@ -179,15 +181,30 @@ def simple(records, patterns):
         )
         if min(dot(c, map(int, m)) for m in patterns) != 1:
             raise ValueError("simple contrast loses the signal")
+        # A half-digit on either colour gives a full digit on a difference.
+        # The control never responds, so only the lower ratio matters.
+        lo = (p - F(".001")) / (q + F(".001"))
+        cl = {TARGET: 1, "N4536": -1, j: lo, control: -lo}
+        index = list(records).index(control)
+        if any(m[index] != "0" for m in patterns):
+            raise ValueError("control may respond")
+        floors[j, control] = tuple(
+            min(dot(weights, map(int, m)) * s for m, s in effects.items())
+            for weights in (c, [cl.get(h, 0) for h in records])
+        )
+        nominal, rounded = floors[j, control]
+        if nominal <= F(".202132") or rounded <= F(".199123"):
+            raise ValueError("unverified calibrated step")
         print(
             j,
             control,
-            "lambda, raw, corrected, working SD",
+            "lambda, raw, corrected, working SD, nominal and colour-box minima",
             *(
                 f"{x:.6f}"
-                for x in (float(p / q), float(z), float(d), float(var) ** 0.5)
+                for x in map(float, (p / q, z, d, float(var) ** 0.5, nominal, rounded))
             ),
         )
+    return floors
 
 
 def component(row, beta):

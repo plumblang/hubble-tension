@@ -43,8 +43,17 @@ in F115W and the long-wavelength band so its colour stays fixed. Under
 the [binary response and field assumptions](TARGETS.md), let $u_i$ mark
 a responding host. There is one common positive response $A$ for the
 Cepheids in such hosts, with tip correction $T\le0$ in true minus
-inferred modulus. Write $s=A-T>0$. For a uniform bias or unchanged
-gravity the contrast has mean zero. The force predicts $-s\,c^Tu$.
+inferred modulus. Write $s=A-T>0$. The sign alone suffices for the
+direction of the change. Every numerical lower bound on $s$ below uses
+the [normalized tip law](colour.plumb.in) at the same enhancement $x$,
+
+$$
+ A=11.25\log_{10}(1+x),\qquad
+ T=2.5\log_{10}\!\left(\frac{1-0.04663(1+x)^{8.389}}{1-0.04663}\right).
+$$
+
+If the unperturbed mean belongs to the span of $X$, a uniform bias or
+unchanged gravity gives mean zero. The force predicts $-s\,c^Tu$.
 Environment-dependent errors, varying tip populations and colour-dependent
 selection can imitate or erase this mean.
 
@@ -67,9 +76,17 @@ Each difference stays in one filter. Both denominators and numerators
 are positive and $\lambda>1$ in all six choices, even allowing half a
 printed digit on each colour and recomputing the ratio. The contrast
 cancels the common slope. At the benchmark NGC 7250 responds, so
-$1-u_{4536}+\lambda u_j\ge1$. Thus in the stated model **every choice**
-predicts $E[L]<-0.188949$ mag. We show them all because they are
-correlated and selecting one after inspecting it is unsafe.
+$1-u_{4536}+\lambda u_j\ge1$. The normalized tip law then gives
+$E[L]<-0.188949$ mag. Checking the product of this factor and the
+minimum step **within each pattern** tightens the result. Across the
+six choices and 45 patterns, $E[L]<-0.202132$ mag at printed colours.
+Allowing half a last digit per colour and recomputing the coefficients
+still gives $E[L]<-0.199123$ mag. The least separation occurs at
+$j=4038$, $\ell=4639$ with pattern 1010101011. For example, with only
+$T\le0$ imposed, $T=0$ at that pattern would instead give
+$-(138/129)\cdot0.17071034\simeq-0.182620$ mag. We show all six
+because they are correlated and selecting one after inspecting it
+is unsafe.
 
 | $j$ | $\ell$ | $\lambda$ | From $C-m$ | From printed $d$ | Working SD |
 |---|---|---:|---:|---:|---:|
@@ -136,9 +153,24 @@ Use $V=\mathrm{diag}(a_i^2+b_i^2)$ as a **working metric**, with the
 host errors of the [paired reduction](../stellar_reductions/README.md#what-the-subtraction-keeps).
 Any common zero-point covariance drops out. The supplied $b_i$ are
 errors on reduced distances and already include some colour terms.
-The true joint error law of $C,m,k$ is unknown. We condition on fixed
-colours and posit $V$ for repeats of the comparison. The following
-calculation does not measure that covariance.
+The true joint error law of $C,m,k$ is unknown. For the power calculations
+only $z$ is random. Conditional on the fixed design and selection, assume
+
+$$
+ z\sim N(Xb-su,V),\qquad b\in\mathbb R^3,
+$$
+
+with $s=0$ under the null and $s\ge s_u$ under the alternative.
+The nuisance coefficients can differ between the two. Neither the mean
+law nor the conditional covariance follows from the cancellation identity.
+For example, if only F115W has measurement error $e$, then
+$k=k_{\rm true}+e$. With true tip slope $\beta$, projection against
+measured colour leaves $(\beta-1)c^Te$ even at zero force. An error
+of $+0.010$ mag at NGC 7250 alone would induce $-0.01863$ mag in the
+ten-host contrast below at $\beta=-0.863$. Half-digit rounding tests
+cannot bound such errors. If the calibration rival can have the same
+host-dependent mean shift as the force, the distributions can coincide
+and no test can guarantee power above its size.
 
 Maximize the worst signed separation over $c$ with $X^Tc=0$,
 
@@ -183,7 +215,8 @@ colours in the weights and application. Physical colour errors remain.
 - A separate upper bound applies to **any** size-0.005 test, including
   nonlinear tests of these ten quantities with unrestricted nuisance
   coefficients. The pattern with only NGC 7250 responding among the
-  ten is attainable at $x=0.0514502450$. With
+  ten is attainable at $x\simeq0.0514502450$ (strictly between
+  0.051450245016 and 0.051450245020). With
   $b=(0.685706707,-0.478951842,-0.004465626)$ the distance to one
   permitted null is below 1.667956. The most powerful test of these two
   simple Gaussian means has power below **18.1974%**. The unrestricted

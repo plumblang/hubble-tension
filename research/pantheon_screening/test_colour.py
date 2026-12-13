@@ -80,6 +80,45 @@ class Contrasts(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "hosts"):
                 co.stage(root, tables, True)
 
+    def test_four_host_floors_and_weaker_tip_law(self):
+        with (co.HERE / "colour_patterns.csv").open() as stream:
+            shifts = {r["id"][1:11]: F(r["t_lo"]) for r in csv.DictReader(stream)}
+        floors = co.simple(self.records, self.patterns)
+        for (host, control), (nominal, rounded) in floors.items():
+            idx = [self.names.index(h) for h in ("N7250", "N4536", host, control)]
+            colours = [self.records[self.names[i]]["k"] for i in idx]
+
+            def bound(errors):
+                a, b, j, k = [
+                    v + F(e, 2000) for v, e in zip(colours, errors, strict=True)
+                ]
+                ratio = (b - a) / (j - k)
+                return min(
+                    s
+                    * (
+                        int(m[idx[0]])
+                        - int(m[idx[1]])
+                        + ratio * (int(m[idx[2]]) - int(m[idx[3]]))
+                    )
+                    for m, s in shifts.items()
+                )
+
+            self.assertEqual(bound((0,) * 4), nominal)
+            self.assertEqual(min(map(bound, product((-1, 1), repeat=4))), rounded)
+        self.assertEqual(min(floors, key=floors.get), ("N4038", "N4639"))
+        weight = self.patterns["1010101011"][0]
+        # A zero tip correction meets the sign condition alone.
+        high = co.LIMIT[1] / weight * F(138, 129)
+        self.assertLess(high, F(".182621"))
+
+    def test_shared_colour_noise(self):
+        error = np.zeros(10)
+        error[-1] = 0.010
+        true_colour = self.k - error
+        # True tip absolute magnitude follows a line in true colour.
+        z = 5 - (-0.863) * true_colour - error
+        self.assertAlmostEqual(self.c @ z, -0.01863)
+
     def test_fixed_lower_bound_and_optimum(self):
         # Fit directly from the floating-point responses without the
         # reviewed coefficients or the upper certificate.
