@@ -4,15 +4,20 @@ import argparse
 from fractions import Fraction as F
 import io
 import json
+import os
 from pathlib import Path
 import shutil
+import sys
 
 import numpy as np
 
 from calibrators import EDGE, HERE, WEIGHT, inputs, source, summarize
 from power_bounds import normal
-from run import DEFAULT_SOURCE, execute, receipt, use_data
+from run import DEFAULT_SOURCE, execute, receipt
 from stage import stage
+
+sys.path.append(str(HERE.parent / "pantheon_impact"))
+from input_identity import CURRENT, same_inputs, sha  # noqa: E402
 
 POINTS = {"weak": "0.016", "nominal": "0.032", "matched": "0.03555758158895572"}
 BACKGROUND = {
@@ -186,7 +191,11 @@ def verify_audit(item, case, primary, table):
 
 
 def run(binary, root, directory, work, replay, alternative=False):
-    use_data(root)
+    std = root.resolve() / "std"
+    lock = std / "lock.json"
+    same_inputs(lock, indexed=sha(lock.read_bytes()) == CURRENT)
+    os.environ["PLUMB_STD_DATA_DIR"] = str(std)
+    execute(binary, root, "lock", "--check", "std")
     data = inputs(directory, alternative)
     table = io.StringIO()
     estimates = summarize(data, table, alternative)
@@ -200,20 +209,49 @@ def run(binary, root, directory, work, replay, alternative=False):
         shutil.copyfile(reviewed, work / "plumb.lock")
     if (work / "plumb.lock").read_bytes() != reviewed.read_bytes():
         raise ValueError("unreviewed workspace")
-    execute(binary, work, "lock", "--check", ".")
+    execute(binary, work, "lock", "--check", ".", "--std", std)
     execute(binary, work, "validate", ".")
+    pins = {
+        "compiler_sha256": sha(binary.read_bytes()),
+        "workspace_lock_sha256": sha(reviewed.read_bytes()),
+        "std_lock_sha256": sha(lock.read_bytes()),
+    }
+
+    def evaluate(name, target, *selection):
+        path = "runs/" + name
+        if replay:
+            execute(binary, work, "replay", path, "--target", target, "--std", std)
+        else:
+            action = "audit" if selection else "check"
+            execute(
+                binary,
+                work,
+                action,
+                target,
+                *selection,
+                "--locked",
+                "--no-cache",
+                "--std",
+                std,
+                "--out",
+                path,
+            )
+        result = json.loads((work / path / "receipt.json").read_bytes())
+        env = result["envelope"]
+        if (
+            any(env[k] != v for k, v in pins.items())
+            or env["target"] != target
+            or env["execution"]["state"] != "completed"
+        ):
+            raise ValueError(f"{name}: receipt inputs or execution changed")
+        return result
+
     count = 0
     for name in ["field", *estimates, "limits"]:
-        path = "runs/" + name
-        target = name + ".plumb"
-        if replay:
-            execute(binary, work, "replay", path, "--target", target)
-        else:
-            execute(binary, work, "check", "--locked", target, "--out", path)
+        item = evaluate(name, name + ".plumb")
         count += len(receipt(work, name))
         if name in estimates:
-            body = json.loads((work / path / "receipt.json").read_bytes())["body"]
-            verify_fit(body, estimates[name])
+            verify_fit(item["body"], estimates[name])
     print(
         f"{count} expectations passed, {len(estimates)} independent intercepts checked",
         flush=True,
@@ -224,22 +262,7 @@ def run(binary, root, directory, work, replay, alternative=False):
     for case in POINTS:
         for scope in ["primary", "paired"]:
             key = case + "_" + scope
-            path = "runs/" + key
-            if replay:
-                execute(binary, work, "replay", path, "--target", "models.plumb")
-            else:
-                execute(
-                    binary,
-                    work,
-                    "audit",
-                    "--locked",
-                    "models.plumb",
-                    "--case",
-                    key,
-                    "--out",
-                    path,
-                )
-            item = json.loads((work / path / "receipt.json").read_bytes())
+            item = evaluate(key, "models.plumb", "--case", key)
             score = verify_audit(item, case, scope == "primary", standard)
             label = "calibrator" if scope == "primary" else "paired"
             print(f"{case} {label} chi2 {score:.8f}", flush=True)

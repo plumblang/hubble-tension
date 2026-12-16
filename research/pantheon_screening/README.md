@@ -134,10 +134,12 @@ independent test or a combined significance.
 
 Use the [three pinned release files](../pantheon_axes/README.md#reproduce)
 in `$PP_INPUTS`, Python 3.12 with NumPy, SciPy and Astropy, and Plumb
-0.4.0 or the study compiler. Supply a Plumb source directory with the
-study standard library (commit `4c304336`) through `--source` if the
-sibling checkout uses different data. From `research/pantheon_screening`
-run
+0.4.0 or the study compiler. Supply the matching Plumb source directory
+through `--source` and the executable through `--plumb`. The standard
+library at `2c57ef83` has the same modules and data as `4c304336` with
+a [separately checked index](../pantheon_impact/input_identity.py). The
+replay verifies the executable and both lock digests on every receipt.
+From `research/pantheon_screening` run
 
 ```sh
 curl -fsSL "https://raw.githubusercontent.com/marcushogas/Distance-Ladder-Fifth-Force/1028917584506d4c66692ef31cc0e664841c39b3/data/Table_I.txt" -o "$PP_INPUTS/Table_I.txt"
@@ -157,6 +159,15 @@ rational integration and independently recomputes all six fixed scores.
 contrasts, including a deliberate conflict and a refusal. Both compilers
 reproduced 25 identical receipt bodies with 30 expectations and six audits.
 See [all contrasts](contrasts.csv) and the [reviewed lock](reviewed.lock).
+
+With the indexed library the positional and forward calculations give
+30 and 27 expectations respectively, each with 17 independently checked
+intercepts. The six additional primary and paired point checks above
+use the positional reference. The [forward table](alternative.csv)
+changes the maximum one-sided 99% endpoint from 0.1462558786 to
+0.1820333252 mag. This tests the fixed 0.15389659 mag benchmark. The
+[28-host period-dependent injection](../stellar_population/reconstruction/README.md)
+is a different experiment with different host responses.
 
 ## Why two calibrations give different answers
 
