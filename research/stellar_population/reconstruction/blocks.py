@@ -12,6 +12,7 @@ from scipy.special import roots_legendre
 from release import require
 
 STD_LOCK = "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea"
+MAPPED_LOCK = "d5fb43124471db167bbce04141566da244742204044f2a1208f42ff546eb5175"
 FIXED = {
     "little_h": "0.690259611819",
     "b": "0.022566180909",
@@ -42,11 +43,12 @@ def load(path):
 
 
 class Inputs:
-    def __init__(self, std):
+    def __init__(self, std, *, mapped=False):
         self.std = std
+        self.pin = MAPPED_LOCK if mapped else STD_LOCK
         lock = std / "lock.json"
         require(
-            hashlib.sha256(lock.read_bytes()).hexdigest() == STD_LOCK,
+            hashlib.sha256(lock.read_bytes()).hexdigest() == self.pin,
             "different standard library",
         )
         self.entries = load(lock)["artifacts"]

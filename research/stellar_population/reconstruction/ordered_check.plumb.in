@@ -1,0 +1,24 @@
+import transfer
+
+role projection.host
+
+assumption regime.inputs: regime
+    "The columns give host weights and the midpoint and half-difference of the two frozen predictions in the displayed order."
+
+artifact hosts: Axes
+  from "hosts.json"
+  rows 37
+
+artifact responses: CSV[Dimensionless, mag, mag]
+  layout table
+  labels "id"
+  from "responses.csv"
+  axes hosts
+  rows 37
+
+claim projected: abs(sum(h in responses, h["weight"]) - 1) < 1e-10
+    and sum(h in responses, h["weight"] * (h["center"] - h["change"])) == correction(-1)
+    and sum(h in responses, h["weight"] * (h["center"] + h["change"])) == correction(1)
+  assuming regime.inputs
+  expect conditional_result
+  by exact_rational

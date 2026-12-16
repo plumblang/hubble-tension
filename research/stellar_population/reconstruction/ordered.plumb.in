@@ -1,0 +1,31 @@
+import std.cosmology.expansion
+import transfer
+
+assumption regime.cand.transfer: regime
+    "Use $order with fixed supernova photometry and selection. Apply the two frozen maps to the same 28-host stellar perturbation. The distance projections and positive semidefinite remainders in both complete matrices are checked externally."
+
+theory frozen extends flat_lcdm_background {
+  param side in [-1, 1]
+  assume regime.cand.transfer
+  override predict sn.m_b_pantheon_plus = M_B + correction(side)
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.shoes_2022_baseline, calibration.sn_standardization
+}
+
+audit lower: frozen against std.cosmology.expansion {
+  fix little_h = $h
+  fix b = $b
+  fix bc = $bc
+  fix M_B = $mb
+  fix delay = 0.25 Gyr
+  fix side = -1
+}
+
+audit upper: frozen against std.cosmology.expansion {
+  fix little_h = $h
+  fix b = $b
+  fix bc = $bc
+  fix M_B = $mb
+  fix delay = 0.25 Gyr
+  fix side = 1
+}

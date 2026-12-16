@@ -39,15 +39,17 @@ def interval(measures):
 
 
 class Replay:
-    def __init__(self, cli, work, replay):
+    def __init__(self, cli, work, replay, *, inputs=None):
         self.cli = cli
         self.digest = sha(cli)
+        self.std_lock = inputs.pin if inputs else STD_LOCK
+        self.flags = ["--std", inputs.std] if inputs else []
         self.work = work
         self.replay = replay
 
     def run(self, root, *args):
         result = subprocess.run(
-            [self.cli, "--offline", *args],
+            [self.cli, "--offline", *args, *self.flags],
             text=True,
             capture_output=True,
             cwd=root,
@@ -69,7 +71,8 @@ class Replay:
         env = obj["envelope"]
         require(
             env["compiler_sha256"] == self.digest
-            and env["std_lock_sha256"] == STD_LOCK
+            and env["std_lock_sha256"] == self.std_lock
+            and env["execution"]["state"] == "completed"
             and env["workspace_lock_sha256"] == sha(root / "plumb.lock")
             and env["target"] == target,
             f"different receipt inputs: {label}",
@@ -351,8 +354,8 @@ def main():
         parser.add_argument(arg, type=Path)
     parser.add_argument("--replay", action="store_true")
     args = parser.parse_args()
-    inputs = Inputs(args.std)
-    run = Replay(args.plumb.resolve(), args.work.resolve(), args.replay)
+    inputs = Inputs(args.std.resolve())
+    run = Replay(args.plumb.resolve(), args.work.resolve(), args.replay, inputs=inputs)
     if not args.replay:
         run.work.mkdir(parents=True, exist_ok=False)
     for root, pin in [(HERE, LOCK), (PRIMARY, PRIMARY_LOCK)]:

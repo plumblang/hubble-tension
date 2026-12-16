@@ -9,7 +9,7 @@ import unittest
 import numpy as np
 
 import direct
-from release import HERE, GAIN, pinned, read
+from release import HERE, GAIN, permutation, pinned, read
 
 
 def records(relative):
@@ -118,6 +118,19 @@ class Response(unittest.TestCase):
         )
         for key in ("positive", "restricted"):
             self.assertTrue((self.c.score(self.z[key] @ w) < 9).all())
+
+    def test_forward_assignment_keeps_both_maps_intact(self):
+        alt = direct.calibrate(self.d, permutation())
+        shifts = direct.pair(self.d, self.f, alt, 0.95 * self.z["axis"])
+        np.testing.assert_array_equal(shifts, self.z["shifts"])
+        np.testing.assert_allclose(
+            shifts @ alt.weights,
+            [0.043143732567, 0.049324303626],
+            rtol=0,
+            atol=1e-12,
+        )
+        self.assertTrue((alt.score(shifts @ alt.weights) < 9).all())
+        self.assertAlmostEqual(alt.mean - self.c.mean, -0.0047820205, places=10)
 
     def test_reject_mismatched_map_before_scoring(self):
         d, f, c = self.d, self.f, self.c

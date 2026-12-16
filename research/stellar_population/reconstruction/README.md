@@ -168,6 +168,44 @@ The age score is 0.173507523 at zero deterministic displacement or
 zero when profiled over its separate bound. The joint comparison adds
 no ninth cut.
 
+## Hold the stellar maps fixed and change the supernova axes
+
+The [forward assignment](../../pantheon_axes/README.md#reconstruction-from-survey-keys)
+permutes both axes of each entire 1,701-row matrix. It leaves the
+stellar law, injection strength, fitted maps and all 37 signed host
+responses unchanged. Recompute the calibrator weights and the whole
+20-bin supernova projection, including its signed cross-covariance.
+The original interior pair remains feasible. For its common distance
+covariance the smallest slack eigenvalues in host coordinates are
+0.0002550953 and 0.0006163842 mag² for STATONLY and STAT+SYS.
+
+| Assignment and point | Corrections (mag) | Ladder scores | Shape score | Failed cuts |
+| --- | --- | --- | ---: | --- |
+| Positional, original | 0.045020160, 0.050980189 | 9.01965, 7.86972 | 39.999917 | Ladder for lower only |
+| Forward, original | 0.043143733, 0.049324304 | 8.65120, 7.47234 | 40.881308 | Shape for both |
+| Forward, second | 0.043143733, 0.049324304 | 8.80931, 7.61933 | 39.999978 | None |
+
+The **6.18057 mmag** separation under the forward assignment survives
+the change of background. The second point uses the
+[alternative background witness](../background/README.md) with the
+two new shifts. The exact coordinates of both points are in
+[blocks.py](blocks.py) and [order_sensitivity.py](order_sensitivity.py).
+Repeating the extremisation with the forward budgets gives
+[0.043063287, 0.049404749] mag or [0.044820511, 0.047647525] with
+the printed-error caps. At the second point even the two unrestricted
+endpoints pass all eight cuts. The ladder score is convex in the scalar
+correction and the other seven scores are constant there. Hence the
+whole interval passes at that one point. None of these fits identifies
+the historical order.
+
+For each of eight comparisons Plumb [checks both signed sums](ordered_check.plumb.in)
+exactly on a 37-row decimal table. The [same function](ordered_transfer.plumb.in)
+then enters two [full audits](ordered.plumb.in) against the appropriate
+locked library. Candidate modules cannot introduce measurement tables.
+The projection check and both audits share a workspace lock. Every
+decision is checked against independent scores using unrounded transfers.
+Each pair agrees on all seven non-ladder cuts, including the shape failure.
+
 ## Replay
 
 Use the historical [input directories](../CROSSWALK.md#replay) including
@@ -189,3 +227,15 @@ directory and `NEW` is an absent directory outside the checkout. The
 first run writes 14 receipts. The second regenerates projection inputs
 and replays those receipts with the same executable. It also repeats
 the negative controls. Use Python with NumPy, SciPy and Astropy.
+
+For the order comparison, first run the [indexed projection](../../pantheon_impact/README.md#replay-on-the-indexed-standard-library).
+It also works in projection-only mode. Use a fresh output directory.
+
+~~~sh
+MAPPED="$work/impact/new/mapped/std"
+python -B order_sensitivity.py "$PLUMB" "$STD" "$MAPPED" "$R22_INPUTS" "$PP_INPUTS" "$work/orders"
+python -B order_sensitivity.py "$PLUMB" "$STD" "$MAPPED" "$R22_INPUTS" "$PP_INPUTS" "$work/orders" --replay
+~~~
+
+The 24 receipts belong to these additional experiments. They are
+separate from the 246 archived primary audits.
