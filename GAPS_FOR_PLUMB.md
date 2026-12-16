@@ -1,6 +1,6 @@
 # Hubble verification gaps
 
-**2026-12-13** · [Study protocol](ROADMAP.md) · [Registered results](triage_report.md) · [How to reproduce them](README.md)
+**2026-12-16** · [Study protocol](ROADMAP.md) · [Registered results](triage_report.md) · [How to reproduce them](README.md)
 
 The largest gaps concern what a measurement would have returned under changed physics. A more precise evaluation of the published statistic cannot by itself recover that response. The priorities below distinguish missing source data, incomplete physical models and checks that the verifier could perform given adequate inputs.
 
@@ -37,7 +37,7 @@ Assigning the between-host statistical covariance to distances [still allows a r
 
 - **Pantheon+.** The [row audit](research/pantheon_axes/README.md) reconstructs a candidate permutation of 80 of 1,701 rows within equal-redshift groups, including 15 of 77 calibrators. With both axes permuted before cuts, the [baseline shape floor](research/pantheon_impact/README.md) moves from 100.451758 to 86.847943. The 55 registered primary decisions and 27 additional fixed-point decisions survive the tested orders. A [separate environmental comparison](research/pantheon_screening/README.md) changes at 99%. Retain the [released positional convention](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/5_COSMOLOGY/cosmosis_likelihoods/Pantheon%2BSH0ES_cosmosis_likelihood.py#L33-L113) pending an original keyed matrix or verified final export. Residual fit quality cannot determine row identity.
 - **Residual information.** Equal compressed scores hide [77-curve residual scores](research/stellar_residuals/README.md) of 57.135 and 205.796. After [conditioning on the scalar and 20 shape coordinates](research/stellar_joint/README.md), the 76 remaining contrasts give 55.733 and 203.596. In the [synthetic selection experiment](research/stellar_residuals/SELECTION.md), 357 of 100,000 null draws attained the gain for a fixed set of 17 hosts. Repeating the search on every draw raised this to 38,750. These are retrospective diagnostics. Fix the search and acceptance rule before applying them to new outcomes.
-- **Shared supernovae.** The [R22 projection](scripts/r22_dependence.py) fits all 3,492 equations and the 3,215-row flow-excised system. The latter has zero weight on the 277 removed equations. The November FITS release lacks a per-object manifest. Every entry of the Pantheon+ 77 by 1,298 cross block is nonzero. Its same-release covariance cannot substitute for the missing R22 cross-release covariance. Preserve the signed calibration-to-shape terms.
+- **Shared supernovae.** The [R22 projection](scripts/r22_dependence.py) fits all 3,492 equations and the 3,215-row flow-excised system. The latter has zero weight on the 277 removed equations. The November FITS release lacks a per-object manifest. Of the [99,946 entries](research/pantheon_impact/README.md) linking 77 Pantheon+ calibrators to 1,298 retained light curves in `STAT+SYS`, 99,945 are nonzero. The pair at zero-based table rows 56 and 863 (1995al and 1303279) is zero in both directions under both assignments. Preserve all signed terms. This same-release covariance cannot supply the missing R22 cross-release covariance.
 
 ### 3. Can a stellar observation distinguish the explanations?
 
