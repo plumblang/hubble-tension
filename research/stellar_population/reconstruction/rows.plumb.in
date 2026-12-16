@@ -1,0 +1,95 @@
+-- Each FITS equation is expressed in its own released numerical unit.
+role projection.equation
+
+assumption regime.inputs: regime
+    "Rows and periods refer to the retained R22 equations. Hold the central field, crossing, periods and selection fixed. Projected weights and covariance products come from the external direct solves."
+
+artifact indices: Axes
+  from "rows.json"
+  rows 3138
+
+artifact equations: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless, mag, Dimensionless, mag, Dimensionless]
+  layout table
+  labels "id"
+  from "rows.csv"
+  axes indices
+  rows 3138
+
+def second(m) when 5 <= m and m <= 13 =
+    if m < 6 then
+        4.21 + (m - 5) * (4.52 - 4.21)
+    else if m < 7 then
+        4.52 + (m - 6) * (4.45 - 4.52)
+    else if m < 8 then
+        4.45 + (m - 7) * (4.34 - 4.45)
+    else if m < 9 then
+        4.34 + (m - 8) * (4.18 - 4.34)
+    else if m < 10 then
+        4.18 + (m - 9) * (4 - 4.18)
+    else if m < 11 then
+        4 + (m - 10) * (3.81 - 4)
+    else if m < 12 then
+        3.81 + (m - 11) * (3.67 - 3.81)
+    else
+        3.67 + (m - 12) * (3.58 - 3.67)
+
+claim retained: sum(e in equations, e["star"]) == 2150
+    and sum(e in equations, if e["star"] == 1 and e["field"] < -8.31085 then 1 else 0) == 1555
+    and abs(
+        sum(e in equations, e["u"] * (if e["star"] == 1 and e["field"] < -8.31085 then 1 else 0))
+    )
+        < 1e-9
+  assuming regime.inputs
+  expect conditional_result
+  by exact_rational
+
+claim same_zero: abs(sum(e in equations, e["u"] * e["y"])) < 1e-8
+    and abs(sum(e in equations, e["b"] * e["y"]) - 32.0413828891 mag) < 1e-8 mag
+  assuming regime.inputs
+  expect conditional_result
+  by exact_rational
+
+claim same_variance: abs(sum(e in equations, e["u"] * e["Vu"]) - 1) < 1e-9
+    and abs(sum(e in equations, e["b"] * e["Vu"])) < 1e-10 mag
+    and abs(sum(e in equations, e["u"] * e["Vb"])) < 1e-10 mag
+    and abs(sum(e in equations, e["b"] * e["Vb"]) - 0.000560672694674 * (1 mag)^2)
+        < 1e-10 * (1 mag)^2
+  assuming regime.inputs
+  expect conditional_result
+  by exact_rational
+
+claim period_injection: abs(
+    sum(
+        e in equations,
+        e["b"]
+            * (
+                if e["star"] == 1 and e["field"] < -8.31085 then
+                    0.65 + second(10^(0.7705 + 0.2754 * e["p"]))
+                else
+                    0
+            )
+    )
+        - 3.687546023128 mag
+)
+    < 1e-8 mag
+  assuming regime.inputs
+  expect conditional_result
+  by interval_enclosure
+
+claim orthogonal_injection: abs(
+    sum(
+        e in equations,
+        e["u"]
+            * (
+                if e["star"] == 1 and e["field"] < -8.31085 then
+                    0.65 + second(10^(0.7705 + 0.2754 * e["p"]))
+                else
+                    0
+            )
+    )
+        - 14.157354990426
+)
+    < 1e-8
+  assuming regime.inputs
+  expect conditional_result
+  by interval_enclosure

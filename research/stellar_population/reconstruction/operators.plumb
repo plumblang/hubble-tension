@@ -1,0 +1,39 @@
+import projection
+import injection
+import ladder
+
+theory lower extends brighter {
+  assume regime.frozen_maps, stat.two_budgets, regime.transfer
+  predict ladder.correction = apply(trial_gain, spread, -0.95)
+    assuming regime.frozen_maps, stat.two_budgets, regime.transfer
+}
+
+theory upper extends brighter {
+  assume regime.frozen_maps, stat.two_budgets, regime.transfer
+  predict ladder.correction = apply(trial_gain, spread, 0.95)
+    assuming regime.frozen_maps, stat.two_budgets, regime.transfer
+}
+
+theory capped_lower extends brighter {
+  assume regime.frozen_maps, stat.two_budgets, stat.printed_caps, regime.transfer
+  predict ladder.correction = apply(trial_gain, capped_spread, -1)
+    assuming regime.frozen_maps, stat.two_budgets, stat.printed_caps, regime.transfer
+}
+
+theory capped_upper extends brighter {
+  assume regime.frozen_maps, stat.two_budgets, stat.printed_caps, regime.transfer
+  predict ladder.correction = apply(trial_gain, capped_spread, 1)
+    assuming regime.frozen_maps, stat.two_budgets, stat.printed_caps, regime.transfer
+}
+
+theory positive_lower extends brighter {
+  assume regime.frozen_maps, stat.two_budgets, stat.printed_caps, regime.transfer
+  predict ladder.correction = apply(trial_gain, positive_spread, -1)
+    assuming regime.frozen_maps, stat.two_budgets, stat.printed_caps, regime.transfer
+}
+
+theory positive_upper extends brighter {
+  assume regime.frozen_maps, stat.two_budgets, stat.printed_caps, regime.transfer
+  predict ladder.correction = apply(trial_gain, positive_spread, 1)
+    assuming regime.frozen_maps, stat.two_budgets, stat.printed_caps, regime.transfer
+}

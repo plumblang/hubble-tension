@@ -1,0 +1,81 @@
+import ladder
+import injection
+import projection
+
+def lower_cut: mag = (-19.248884540084 + 19.3843203 - 3 * sqrt(0.000906352671352)) * 1 mag
+
+def critical_sd: mag =
+    sqrt(
+        central_variance + ((trial_gain * center - lower_cut) / (trial_gain * residual_per_gain))^2
+    )
+
+def bad_caps =
+    sum(
+        h in weights,
+        if h["variance"] + (0.95 * h["direction"])^2 > (h["sd"] + 0.0005 mag)^2 then 1 else 0
+    )
+
+claim matched_projection: abs(sum(h in weights, h["weight"]) - 1) < 1e-10
+    and abs(center - 3.687546023128) < 1e-10
+    and abs(spread - 0.017021871127 mag) < 1e-11 mag
+    and abs(sum(h in weights, h["weight"] * h["distance"]) - 32.0413828891 mag) < 1e-9 mag
+    and projected_variance(spread, -0.95) == projected_variance(spread, 0.95)
+  assuming regime.frozen_maps, stat.two_budgets
+  expect conditional_result
+  by exact_rational
+
+claim separation: abs(trial_gain - 0.013016833994011608 mag) < 1e-14 mag
+    and abs(apply(trial_gain, spread, -0.95) - 0.045020159829 mag) < 1e-11 mag
+    and abs(apply(trial_gain, spread, 0.95) - 0.050980189027 mag) < 1e-11 mag
+    and 0.028375369 mag < critical_sd
+    and critical_sd < 0.02837537 mag
+    and projected_variance(spread, 0.95) > critical_sd^2
+  assuming regime.second_crossing, regime.frozen_maps, stat.two_budgets
+  expect conditional_result
+  by interval_enclosure
+
+claim printed_errors: sum(
+    h in weights,
+    if h["weight"] > 0
+        and h["capped"] > 0 mag
+        and abs(h["variance"] + h["capped"]^2 - (h["sd"] + 0.0005 mag)^2) < 1e-12 * (1 mag)^2 then
+        1
+    else
+        0
+)
+    == 37
+    and bad_caps == 25
+  assuming regime.frozen_maps, stat.two_budgets, stat.printed_caps
+  expect conditional_result
+  by exact_rational
+
+claim original_with_printed_errors: bad_caps == 0
+  assuming regime.frozen_maps, stat.two_budgets, stat.printed_caps
+  expect conflict certified_enclosure
+  by interval_enclosure
+
+claim inside_printed_errors: sum(
+    h in weights,
+    if h["positive"] > 0 mag
+        and h["center"] > h["positive"] * residual_per_gain
+        and h["variance"] + h["positive"]^2 < (h["sd"] + 0.0005 mag)^2 then
+        1
+    else
+        0
+)
+    == 37
+    and projected_variance(positive_spread, -1) == projected_variance(positive_spread, 1)
+  assuming regime.frozen_maps, stat.two_budgets, stat.printed_caps
+  expect conditional_result
+  by exact_rational
+
+claim capped_separation: apply(trial_gain, capped_spread, -1) > lower_cut
+    and 2 * trial_gain * residual_per_gain * positive_spread > 0.00238683 mag
+    and projected_variance(capped_spread, 1) < critical_sd^2
+  assuming regime.second_crossing, regime.frozen_maps, stat.two_budgets, stat.printed_caps
+  expect conditional_result
+  by interval_enclosure
+
+claim outside_envelope: apply(trial_gain, spread, 1.001) > 0 mag
+  expect blocked domain_violation
+  by interval_enclosure

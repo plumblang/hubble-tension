@@ -1,0 +1,29 @@
+import std.astronomy.supernovae (sn.m_b_pantheon_plus)
+import std.astronomy.supernovae.pantheon_plus (
+    pantheon_plus_calibrator_mb,
+    calibration.pantheon_cepheid_distances
+)
+import std.astronomy.supernovae.shoes_2022 (calibration.sn_standardization)
+
+role stellar.strength "Fractional force enhancement in the responding stars."
+
+role stellar.gain: mag
+    "Amplitude of the fixed 28-host, period-dependent second-crossing brightening pattern."
+
+role ladder.correction: mag
+    "Positive for a decrease in fitted Cepheid modulus, averaged with the 77-curve marginal weights."
+
+role ladder.reference: mag "Reference absolute SN magnitude in the absence of this correction."
+
+assumption regime.second_crossing: regime
+    "At fixed released periods, use the second-crossing grid and the central 0.4 Mpc potential below -8.31085 dex. Hold all other stellar inputs fixed."
+
+assumption regime.transfer: regime
+    "Specify the map from the stellar perturbation to the 37 host moduli. It must account for the selection, weights and nuisance refits."
+
+assumption regime.fixed_sn: regime
+    "Keep standardized apparent SN magnitudes and the 77-curve marginal estimator fixed. A decrease of fitted modulus raises the inferred absolute magnitude."
+
+rule calibration: (ladder.reference, ladder.correction) -> sn.m_b_pantheon_plus
+  requires regime.fixed_sn, calibration.pantheon_cepheid_distances, calibration.sn_standardization
+  = reference + correction

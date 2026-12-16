@@ -1,0 +1,42 @@
+role projection.host
+
+assumption regime.frozen_maps: regime
+    "Hold the released R22 equations, selection and the submitted linear maps fixed. The input columns are their projections onto the declared stellar pattern. The keyed fits and full matrix checks are external."
+
+assumption stat.two_budgets: statistical
+    "With the positional 77-curve projection, allow each full covariance a separate remainder uncorrelated with distance noise. The residual direction has unit variance and is orthogonal to the fitted map and unperturbed data."
+
+assumption stat.printed_caps: statistical
+    "Use each R22 Table 6 host standard error plus 0.0005 mag as an upper bound on the corresponding Pantheon+ distance-only error."
+
+artifact hosts: Axes
+  from "data/hosts.json"
+  rows 37
+
+artifact weights: CSV[Dimensionless, mag, Dimensionless, mag, mag^2, mag, mag, mag]
+  layout table
+  labels "id"
+  from "data/weights.csv"
+  axes hosts
+  rows 37
+  producer from "project.py" sha256
+      "ed6ad6e39ab7dc325a1eb668abc61eade35ec23ac800e595b990ea4a59f6b095"
+  input "direct.py" sha256 "80accb12ee9cc210cbcc95f1f532e1f1a3457bb94a59d063b01d34b4e8f66367"
+  input "release.py" sha256 "aefea1027bb31cf2948b6139dd784da3c87305f3c1553a418d92c2e4708bed85"
+
+def residual_per_gain = 14.157354990426 / 1 mag
+
+def central_variance = 0.000560672694674 * (1 mag)^2
+
+def center = sum(h in weights, h["weight"] * h["center"])
+
+def spread = sum(h in weights, h["weight"] * h["direction"])
+
+def capped_spread = sum(h in weights, h["weight"] * h["capped"])
+
+def positive_spread = sum(h in weights, h["weight"] * h["positive"])
+
+def apply(g: mag, t: mag, eta): mag when -1 <= eta and eta <= 1 =
+    g * (center + eta * residual_per_gain * t)
+
+def projected_variance(t: mag, eta): mag^2 = central_variance + (eta * t)^2

@@ -122,6 +122,48 @@ under the same linear model. Predictions for other weights require more
 of $Q$. Membership changes require refitting the selection and nuisance
 model and checking the revised covariance.
 
+## Where Plumb makes the decision
+
+Start with the same [observed calibrator and cut](referee.plumb) throughout.
+Run the [two partial theories](injection.plumb) through discovery. For
+`force` the path through [the calibration relation](ladder.plumb) needs
+both a physical response (stellar brightening) and a measurement response
+(how the ladder fit moves). Supplying the brightening in `brighter`
+leaves just `distance_fit` on that path. Neither theory receives a score.
+The audit records `missing_bridge`. Discovery itself evaluates no data.
+
+The [conditional alternatives](operators.plumb) supply explicit projections
+of the operators onto this particular pattern. Plumb computes the signed
+weighted shifts from the [37 keyed rows](data/weights.csv), tests the
+[variance and sign restrictions](checks.plumb) and compares all six
+predictions in `numerical`. In `response` even the successful `upper`
+example leaves the original production questions open. A conditional
+score cannot decide which calculation produced the published table.
+
+As a separate check, [the staged equations](rows.plumb.in) recompute
+the stellar law from the period of every affected star and project it
+through the fitted and residual directions. Use the original numerical
+unit of each FITS equation. Let $b=w^TQ_0$ and let $u$ be the unit
+residual covector in those coordinates. Plumb checks the weighted centre,
+$uy=0$, $bVb^T$, $uVu^T=1$ and both vanishing cross terms at the stated
+precision. [The direct solve](direct.py), the covariance multiplications
+in [equations.py](equations.py) and full matrix definiteness remain
+external. A temporary control adds 0.001 mag to the first star. The
+lock refuses it. After relocking only that copy, the check on the
+unchanged centre fails and the other four still hold.
+
+The two [full audits](../transfer/response.plumb) use the same original
+scalar projections, rounded there to 12 decimals. [The independent
+calculation](blocks.py) checks all eight scores, the signed
+calibration–shape covariance and the separate joint diagnostic against
+the standard library inputs. Both audits give identical results for
+the seven other cuts. The shape score is 39.999917375 against 40.
+Adaptive integration of the late distances at this point gives
+39.999917397. This is a numerical cross-check at the stated point only.
+The age score is 0.173507523 at zero deterministic displacement or
+zero when profiled over its separate bound. The joint comparison adds
+no ninth cut.
+
 ## Replay
 
 Use the historical [input directories](../CROSSWALK.md#replay) including
@@ -132,4 +174,14 @@ or training runs enter.
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python -B direct.py "$R22_INPUTS" "$PP_INPUTS"
 python -B -m unittest -v test_direct
+"$PLUMB" --offline discover injection.plumb --include-workspace --scope response --theory force
+"$PLUMB" --offline discover injection.plumb --include-workspace --scope response --theory brighter
+python -B verify.py "$PLUMB" "$STD" "$R22_INPUTS" "$PP_INPUTS" "$NEW"
+python -B verify.py "$PLUMB" "$STD" "$R22_INPUTS" "$PP_INPUTS" "$NEW" --replay
 ~~~
+
+Here `PLUMB` is the binary built from `2c57ef83`, `STD` is its `std/`
+directory and `NEW` is an absent directory outside the checkout. The
+first run writes 14 receipts. The second regenerates projection inputs
+and replays those receipts with the same executable. It also repeats
+the negative controls. Use Python with NumPy, SciPy and Astropy.

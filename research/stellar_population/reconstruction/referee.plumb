@@ -1,0 +1,19 @@
+import ladder
+import projection
+import std.astronomy.supernovae.shoes_2022 (calibration.sn_standardization)
+import std.astronomy.supernovae.pantheon_plus (
+    calibration.pantheon_cepheid_distances,
+    pantheon_plus_calibrator_mb
+)
+
+scope response {
+  allow regime.fixed_sn, calibration.pantheon_cepheid_distances, calibration.sn_standardization
+  open stellar_law: physical (stellar.strength) -> stellar.gain requires regime.second_crossing "What stellar magnitude pattern does this enhancement produce?"
+  open distance_fit: measurement (stellar.gain) -> ladder.correction requires regime.transfer "How do the individual magnitude changes propagate through the fitted host distances to the calibrator mean?"
+  check calibrator: pantheon_plus_calibrator_mb accept chi2 <= 9
+}
+
+scope numerical {
+  allow regime.fixed_sn, calibration.pantheon_cepheid_distances, calibration.sn_standardization
+  check calibrator: pantheon_plus_calibrator_mb accept chi2 <= 9
+}

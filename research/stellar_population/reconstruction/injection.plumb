@@ -1,0 +1,19 @@
+import ladder
+
+def amplitude(x): mag when x > -1 = 2.5 mag * log10(1 + x)
+
+def trial_strength = 0.012061102659916747
+
+def trial_gain = amplitude(trial_strength)
+
+theory force {
+  assume calibration.pantheon_cepheid_distances, calibration.sn_standardization, regime.fixed_sn
+  predict stellar.strength = trial_strength
+  predict ladder.reference = -19.3843203 mag
+}
+
+theory brighter extends force {
+  assume regime.second_crossing
+  predict stellar.gain = trial_gain
+    assuming regime.second_crossing
+}
