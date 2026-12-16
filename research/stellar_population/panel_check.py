@@ -103,7 +103,8 @@ def claims(name, body):
 
 
 class Run:
-    def __init__(self, binary, std, work, replay):
+    def __init__(self, binary, std, work, replay, *, lock=LOCK):
+        self.lock = lock
         self.binary, self.std, self.work, self.replay = binary, std, work, replay
         self.source = work / "source"
         self.compiler = old.digest(binary)
@@ -127,7 +128,7 @@ class Run:
             env["execution"]["state"] == "completed"
             and env["target"] == target
             and env["compiler_sha256"] == self.compiler
-            and env["workspace_lock_sha256"] == LOCK
+            and env["workspace_lock_sha256"] == self.lock
             and env["std_lock_sha256"] == self.standard,
             "wrong build, lock or receipt target",
         )

@@ -1,0 +1,344 @@
+import panel
+import law
+import signals
+import residuals
+
+assumption calibration.cand.score: calibration
+    "The outer checks certify the positional Pantheon+ weights t, minimum-variance residual statistic z and test statistic on the retained covariance. Each printed weight vector has total absolute error below 1e-13. A hidden calibration changes only fitted host distances. Its budget is on their weighted sum."
+
+assumption regime.cand.tracks: regime
+    "Use a common gain between zero and 2.5 log10(1.15) mag in each supernova host. At each fixed R22 period allow any mixture of the second and third crossing coefficients in Sakstein et al. Table II. Keep the anchors screened. Both explanations transfer 0.048 mag."
+
+assumption regime.cand.wide: regime
+    "Replace the mass and crossing relation by an arbitrary coefficient from 4.11 to 5.17 per star. Retain the same host gains, screened anchors and normalization rule."
+
+assumption stat.cand.power: statistical
+    "One independent Gaussian repeat at fixed covariance. Test the calibration family at one-sided size 0.005 and require power 0.90 under the force. The outer check encloses the quantiles and the score variances."
+
+artifact signals_table: CSV[Dimensionless, Dimensionless, Dimensionless, mag, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table
+  labels "id"
+  from "data/signals.csv"
+  axes equations
+  rows 3138
+
+table late_crossing(mass, third)
+  | m5 => 5, 3.67
+  | m6 => 6, 3.61
+  | m7 => 7, 3.79
+  | m8 => 8, 3.58
+  | m9 => 9, 3.46
+  | m10 => 10, 3.48
+  | m11 => 11, 3.58
+  | m12 => 12, 3.92
+  | m13 => 13, 3.95
+
+def third_slope(p) = 0.65 + interp_linear(late_crossing, "mass", "third", 10^(0.7705 + 0.2754 * p))
+
+def scalar_weight(n) = n / 10^19
+
+def grid_mag(n): mag = n * 1 mag / 2^44
+
+def target: mag = 0.048 mag
+
+def size_and_power = 3.85738088
+
+def standardized(v: mag, s: mag) when s > 0 mag = v / s
+
+claim second_grid: sum(
+    r in signals_table,
+    if r["host"] > 0 and abs(r["second"] - 10^10 * kappa(r["p"])) < 1 then 1 else 0
+)
+    == 2150
+  assuming regime.cand.retained, regime.cand.tracks, regime.cand.fixed_periods
+  expect conditional_result
+  by interval_enclosure
+
+claim third_grid: sum(
+    r in signals_table,
+    if r["host"] > 0 and abs(r["third"] - 10^10 * third_slope(r["p"])) < 1 then 1 else 0
+)
+    == 2150
+  assuming regime.cand.retained, regime.cand.tracks, regime.cand.fixed_periods
+  expect conditional_result
+  by interval_enclosure
+
+claim witnesses: sum(
+    r in signals_table,
+    if r["host"] > 0
+        and r["gain"] > 0
+        and r["broad_gain"] > 0
+        and r["gain"] < 0.15174 * 2^44
+        and r["broad_gain"] < 0.15174 * 2^44
+        and 10^10 * r["track"] >= (min(r["second"], r["third"]) + 1) * r["gain"]
+        and 10^10 * r["track"] <= (max(r["second"], r["third"]) - 1) * r["gain"]
+        and 4.11 * r["broad_gain"] <= r["broad"]
+        and r["broad"] <= 5.17 * r["broad_gain"] then
+        1
+    else
+        0
+)
+    == 2150
+  assuming regime.cand.retained, regime.cand.tracks, regime.cand.wide
+  expect conditional_result
+  by exact_rational
+
+def track_c: mag = sum(r in signals_table, r["t"] * r["track"]) * 1 mag / (10^19 * 2^44)
+
+def wide_c: mag = sum(r in signals_table, r["t"] * r["broad"]) * 1 mag / (10^19 * 2^44)
+
+def track_z: mag = sum(r in signals_table, r["z"] * r["track"]) * 1 mag / (10^19 * 2^44)
+
+def wide_z: mag = sum(r in signals_table, r["z"] * r["broad"]) * 1 mag / (10^19 * 2^44)
+
+def historic_z: mag = -sum(r in signals_table, scalar_weight(r["z"]) * r["y"])
+
+claim normalize_populations: abs(track_c - target) < 1e-13 mag
+    and abs(wide_c - target) < 1e-13 mag
+    and abs(track_z - 0.005165910132 mag) < 1e-12 mag
+    and abs(wide_z - 0.007504180024 mag) < 1e-12 mag
+  assuming regime.cand.tracks, regime.cand.wide, calibration.cand.score
+  expect conditional_result
+  by exact_rational
+
+claim residual_score: abs(historic_z + 0.008667796678 mag) < 1e-12 mag
+  assuming regime.cand.retained, calibration.cand.score, calibration.cand.local
+  expect conditional_result
+  by exact_rational
+
+def stellar_z: mag =
+    sum(r in signals_table, if r["potential"] < -8.31085 then r["z"] * kappa(r["p"]) else 0)
+        * gain(enhancement)
+        / 10^19
+
+claim reference_score: abs(stellar_z - 0.000453756943 mag) < 1e-12 mag
+  assuming regime.cand.retained,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.score
+  expect conditional_result
+  by interval_enclosure
+
+inference varied: Vector[equations, mag] {
+  value grid_mag(signals_table["track"])
+  noise gaussian(cov = metric) assuming stat.cand.metric
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on track_mixture requires regime.cand.retained,
+      regime.cand.tracks,
+      regime.cand.fixed_periods
+}
+
+inference flexible: Vector[equations, mag] {
+  value grid_mag(signals_table["broad"])
+  noise gaussian(cov = metric) assuming stat.cand.metric
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on free_slopes requires regime.cand.retained, regime.cand.wide
+}
+
+fit free_tracks: varied ~ linear(design) as q
+  assuming stat.cand.metric,
+      regime.cand.retained,
+      calibration.cand.local,
+      regime.cand.tracks,
+      regime.cand.fixed_periods
+  accept chi2 <= 0.173
+  expect compared
+  by validated_gls
+
+fit free_wide: flexible ~ linear(design) as q
+  assuming stat.cand.metric, regime.cand.retained, calibration.cand.local, regime.cand.wide
+  accept chi2 <= 0.279
+  expect compared
+  by validated_gls
+
+claim no_precision: standardized(target, 0 mag) > size_and_power
+  expect blocked domain_violation
+  by exact_rational
+
+-- At price b, z_test S <= b C + sum_h gain_h * support(h).
+-- Maximize over the two track endpoints first and one shared gain second.
+def price = 0.068438
+
+def edge_payoff(a, b, c, d, b0) = let v = a - b0 * b in (max(v * c, v * d) + abs(v)) / 10^29
+
+def support(h) =
+    let b0 = price in
+    max(
+        0,
+        sum(
+            r in signals_table,
+            if r["host"] == h then
+                edge_payoff(r["test"], r["t"], r["second"], r["third"], b0)
+            else
+                0
+        )
+    )
+
+def cap_1 = 0.003441283021
+
+claim hosts_1_to_10: support(1)
+    + support(2)
+    + support(3)
+    + support(4)
+    + support(5)
+    + support(6)
+    + support(7)
+    + support(8)
+    + support(9)
+    + support(10)
+    <= cap_1
+  assuming regime.cand.tracks,
+      regime.cand.fixed_periods,
+      regime.cand.retained,
+      calibration.cand.score
+  expect conditional_result
+  by exact_rational
+
+def cap_11 = 0.000560492862
+
+claim hosts_11_to_20: support(11)
+    + support(12)
+    + support(13)
+    + support(14)
+    + support(15)
+    + support(16)
+    + support(17)
+    + support(18)
+    + support(19)
+    + support(20)
+    <= cap_11
+  assuming regime.cand.tracks,
+      regime.cand.fixed_periods,
+      regime.cand.retained,
+      calibration.cand.score
+  expect conditional_result
+  by exact_rational
+
+def cap_21 = 0.004991734526
+
+claim hosts_21_to_30: support(21)
+    + support(22)
+    + support(23)
+    + support(24)
+    + support(25)
+    + support(26)
+    + support(27)
+    + support(28)
+    + support(29)
+    + support(30)
+    <= cap_21
+  assuming regime.cand.tracks,
+      regime.cand.fixed_periods,
+      regime.cand.retained,
+      calibration.cand.score
+  expect conditional_result
+  by exact_rational
+
+def cap_31 = 0.00022881488
+
+claim hosts_31_to_37: support(31)
+    + support(32)
+    + support(33)
+    + support(34)
+    + support(35)
+    + support(36)
+    + support(37)
+    <= cap_31
+  assuming regime.cand.tracks,
+      regime.cand.fixed_periods,
+      regime.cand.retained,
+      calibration.cand.score
+  expect conditional_result
+  by exact_rational
+
+def support_total = cap_1 + cap_11 + cap_21 + cap_31
+
+def ceiling: mag = price * target + support_total * 0.151744601 mag + 1e-11 mag
+
+claim all_mixtures: let limit = ceiling in
+0.15174 mag < gain(0.15)
+    and gain(0.15) < 0.151744601 mag
+    and limit < 0.004684463 mag
+    and standardized(target - 0.001371 mag - limit, 0.010873748 mag) > size_and_power
+  assuming regime.cand.tracks,
+      regime.cand.fixed_periods,
+      regime.cand.retained,
+      calibration.cand.score,
+      calibration.cand.local,
+      stat.cand.metric,
+      stat.cand.power
+  expect conditional_result
+  by interval_enclosure
+
+-- The native GLS enclosures and the outer check supply residual lengths,
+-- normalization errors and sigma. An admissible pair bounds any level test.
+def distance_upper(s, projection: mag, hidden: mag) when 0 mag <= projection
+    and projection + hidden < target =
+    s + standardized(target - hidden - projection + 1e-10 mag, 0.010810511 mag)^2
+
+claim tracks_at_larger_budget: distance_upper(0.172543, track_z, 0.001377 mag) < 3.85738086^2
+  assuming regime.cand.tracks,
+      regime.cand.fixed_periods,
+      regime.cand.retained,
+      calibration.cand.score,
+      calibration.cand.local,
+      stat.cand.metric,
+      stat.cand.power
+  expect conditional_result
+  by exact_rational
+
+claim wide_always_powered: distance_upper(0.278295, wide_z, 0 mag) >= 3.85738086^2
+  assuming regime.cand.wide,
+      regime.cand.retained,
+      calibration.cand.score,
+      calibration.cand.local,
+      stat.cand.metric,
+      stat.cand.power
+  expect conflict exact_witness
+  by exact_rational
+
+-- For a fixed assignment the normal direction and the component outside
+-- both designs are orthogonal. The two bounds straddle the 90% boundary.
+claim fixed_boundary: let score = stellar_z in
+0.02944996 + standardized(target - score - 0.005887 mag - 1e-10 mag, 0.010810512 mag)^2
+    > size_and_power^2
+    and distance_upper(0.02944997, score, 0.005888 mag) < 3.85738086^2
+  assuming regime.cand.retained,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.score,
+      calibration.cand.local,
+      stat.cand.metric,
+      stat.cand.power
+  expect conditional_result
+  by interval_enclosure
+
+-- Keep the historical digit string. For equal-budget distance tests
+-- multiply each proposed signal by target divided by its own projection.
+def stellar_c: mag =
+    sum(r in signals_table, if r["potential"] < -8.31085 then r["t"] * kappa(r["p"]) else 0)
+        * gain(enhancement)
+        / 10^19
+
+def written_step: mag =
+    sum(r in signals_table, r["t"] * responds(r["potential"])) * step_offset / 10^19
+
+claim old_normalization: abs(stellar_c - target) < 1e-13 mag
+  assuming regime.cand.retained,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.score
+  expect conditional_result
+  by interval_enclosure
+
+claim written_coefficient: let drift = target - written_step in
+1.8e-13 mag < drift and drift < 1.84e-13 mag
+  assuming regime.cand.retained,
+      ontology.cand.central_screen,
+      calibration.cand.field_step,
+      calibration.cand.score
+  expect conditional_result
+  by exact_rational

@@ -145,11 +145,11 @@ def scales(x, v):
     return d
 
 
-def residuals(x, v, z, h, target):
+def residuals(x, v, z, h, target, *, precision=SCALE):
     # 2^-64 covers these two checked binary32 arrays, including their
     # smallest nonzero entries. Products below are arbitrary-size integers.
     scale = 64
-    unit = 1 << (scale + SCALE)
+    unit = 1 << (scale + precision)
     xx = integral(x, scale)
     defect = target - xx.T @ z * F(1, unit)
     error = -(xx @ h)

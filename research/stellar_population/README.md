@@ -134,6 +134,15 @@ test a change of depth recovers the same star IDs. Offsets below 2.198
 millimagnitudes per host then match all eleven means. The replay uses
 historical rows only.
 
+[The background test](crowding/README.md) separates a calibration
+error proportional to each star’s local background from a constant
+offset within a galaxy. In an ideal repeat of the full 3,138-equation
+design the fixed force and the background family are distinguishable
+at 96.60% power. With free host gains and crossing mixtures, just
+1.377 mmag of the 48 mmag calibration carried by a hidden host offset
+can defeat a 90% guarantee at size 0.005. The historical residuals
+cannot bound that offset.
+
 [Two compatible distance operators](transfer/README.md) reproduce all 37
 printed distances and have the same distance covariance. At the same
 fixed background, one sends the 28-host example over the calibration

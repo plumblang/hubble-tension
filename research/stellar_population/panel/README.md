@@ -212,6 +212,11 @@ residual degrees of freedom before and after selection.
 whitened QR, the scalar variance by dyadic arithmetic and the Gaussian
 ceilings by rational bounds on the normal integral.
 
+The [background test](../crowding/README.md) asks which part of this
+ambiguity survives when calibration errors must follow the inferred
+background pattern within each host. It uses the full non-supernova
+ladder fit, with a separate coefficient for each galaxy.
+
 A useful measurement would have to constrain the calibration pattern or
 resolve the small remaining stellar differences. Actual detection
 completeness, rejected rows, exposure overlap, field uncertainty, crossing

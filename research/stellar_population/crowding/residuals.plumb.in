@@ -1,0 +1,142 @@
+import panel
+import law
+import signals
+
+roles ladder {
+  equation: mag
+  coefficient: mag
+}
+
+assumption regime.cand.retained: regime
+    "Keep the R22 non-supernova rows, periods, colour correction, selection, membership and covariance fixed. Refit the original 45 coefficients. The stellar calculation uses the 2150 supernova-host rows only. The other rows have zero proxy coordinates and zero shift."
+
+assumption calibration.cand.local: calibration
+    "Add one independent coefficient on the inferred local background shape per supernova host and NGC 4258. Use k/1024 as a dimensionless column for the signed millimagnitude grid k. This is a hypothesis about the mean, separate from statistical scatter."
+
+assumption stat.cand.metric: statistical
+    "Use the published 3138 by 3138 principal covariance as a fixed GLS metric. A Gaussian repeat with this covariance is an idealization. The historical fit is exploratory."
+
+artifact equations: Axes
+  from "data/equations.json"
+  rows 3138
+
+artifact records: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table
+  labels "id"
+  from "data/rows.csv"
+  axes equations
+  rows 3138
+
+artifact unknowns: Axes
+  from "data/unknowns.json"
+  rows 83
+
+artifact ordinary: Axes
+  from "data/ordinary.json"
+  rows 45
+
+artifact design: FITS
+  from "data/design.fits"
+  axes unknowns, equations
+
+artifact original: FITS
+  from "data/original.fits"
+  axes ordinary, equations
+
+artifact metric: FITS
+  from "data/metric.fits"
+  axes equations, equations
+
+artifact observed: FITS
+  from "data/observed.fits"
+  axes equations
+
+inference history: Vector[equations, mag] {
+  value observed
+  noise gaussian(cov = metric) assuming stat.cand.metric
+  derived from benchmark.shoes_2022_calibration
+  conditioned on retained_selection requires regime.cand.retained
+}
+
+inference force: Vector[equations, mag] {
+  value shift(records["period"], records["potential"])
+  noise gaussian(cov = metric) assuming stat.cand.metric
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on fixed_assignment requires regime.cand.retained,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods
+}
+
+fit free_history: history ~ linear(design) as q
+  assuming stat.cand.metric, regime.cand.retained, calibration.cand.local
+  accept chi2 <= 4000
+  expect compared
+  by validated_gls
+
+fit free_force: force ~ linear(design) as q
+  assuming stat.cand.metric,
+      regime.cand.retained,
+      calibration.cand.local,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods
+  accept chi2 <= 0.035
+  expect compared
+  by validated_gls
+
+fit field_rival: force ~ linear(original) as q
+  assuming stat.cand.metric,
+      regime.cand.retained,
+      calibration.cand.field_step,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods
+  accept chi2 <= 0.035
+  expect compared
+  by validated_gls
+
+claim grid: sum(
+    r in records,
+    if r["host"] >= 1 and r["host"] <= 38 and abs(r["background"]) > 0 then 1 else 0
+)
+    == 2593
+    and sum(r in records, r["background"]) == 1319052
+    and sum(r in records, if r["background"] < 0 then 1 else 0) == 3
+    and sum(
+        r in records,
+        if r["row"] == 1177 and r["host"] == 18 and r["background"] == 1316 then 1 else 0
+    )
+        == 1
+    and sum(r in records, responds(r["potential"])) == 1555
+  assuming regime.cand.retained, calibration.cand.local, ontology.cand.central_screen
+  expect conditional_result
+  by exact_rational
+
+-- Historical corrections are added to the released right-hand side.
+-- Compare residual scores only within this one non-supernova fit.
+inference corrected: Vector[equations, mag] {
+  value observed + shift(records["period"], records["potential"])
+  noise gaussian(cov = metric) assuming stat.cand.metric
+  derived from benchmark.shoes_2022_calibration
+  conditioned on fixed_assignment requires regime.cand.retained,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods
+}
+
+fit baseline: history ~ linear(original) as q
+  assuming stat.cand.metric, regime.cand.retained
+  accept chi2 <= 4000
+  expect compared
+  by validated_gls
+
+fit stellar_history: corrected ~ linear(original) as q
+  assuming stat.cand.metric,
+      regime.cand.retained,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods
+  accept chi2 <= 4000
+  expect compared
+  by validated_gls
