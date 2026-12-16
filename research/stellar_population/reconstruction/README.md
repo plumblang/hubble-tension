@@ -1,0 +1,135 @@
+# Distance response from the original equations
+
+Two fixed linear maps reproduce all 37 released `CEPH_DIST` entries and the
+same constructed distance covariance. Their calibrator responses differ by
+**5.96003 mmag**. With the printed R22 upper errors imposed on the maps
+and all fitted host corrections positive, a second pair still differs by
+**2.38684 mmag**. Both members of the second pair clear the working cut.
+Within each pair the two distance covariances are identical. The covariance
+can differ between pairs. None is a measurement of the production covariance.
+
+## Which calculation is available?
+
+The historical inputs come from [DataRelease at c447f0f](https://github.com/PantheonPlusSH0ES/DataRelease/tree/c447f0fea703fcd0fff57de5000947b5ca81286b).
+A check of the repository history through [82af144](https://github.com/PantheonPlusSH0ES/DataRelease/compare/c447f0f...82af144)
+on 2026-12-16 found no further edits to these files. The separate later
+host compilation is outside this calculation.
+
+| Stage | Available | What remains open |
+| --- | --- | --- |
+| R22 | [Equation files](https://github.com/PantheonPlusSH0ES/DataRelease/tree/c447f0fea703fcd0fff57de5000947b5ca81286b/SH0ES_Data), 2022-05-17. The example likelihood uses the joint data vector. The SN-free fit below is our restriction of it. | A build record showing which inputs and priors yielded the Pantheon+ host export. |
+| Membership | [Table 2](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/SH0ES_Data/table2.README), 2022-12-12. All 2,150 SN-host stars have distinct (host, ID) keys. Every host indicator and period matches the corresponding FITS row at input precision. | The FITS rows themselves lack star IDs. A key check against a printed catalogue cannot establish the pre-cut roster. |
+| Selection | [R22 §6.1](https://arxiv.org/pdf/2112.04510v3#page=38) describes a host colour cut within 0.8 mag of the median and iterative removal of the worst global residual above 3.3 standard deviations. About 1.2% were clipped. | R22 offers the outliers on request. Reapplying cuts requires pre-selection photometry, rejected targets, the clipping sequence and a new uncertainty assessment, including artificial-star tests where appropriate. |
+| Distances | [R22 Table 6(b), Fig. 16 and §5](https://arxiv.org/pdf/2112.04510v3#page=30) give SN-free means, errors and an image of their covariance. [Brout et al. Eq. 15 and Appendix C](https://doi.org/10.3847/1538-4357/ac8e04) attribute the host contribution to R22. | The image and the printed errors do not identify a keyed numerical decomposition of the Pantheon+ matrices. |
+| Supernovae | [Files dated 2022-07-05](https://github.com/PantheonPlusSH0ES/DataRelease/commit/7fc680548d1ea9fe6ee983a89d8b5635bb5784a8). The [likelihood](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/5_COSMOLOGY/cosmosis_likelihoods/Pantheon%2BSH0ES_cosmosis_likelihood.py) consumes distances and a combined covariance. | We found no keyed production stellar weights, distance-only covariance or command regenerating the 37 printed centres and the covariance insertion together in those inputs. |
+
+[release.py](release.py) checks the hashes, attaches 42 events to 77
+light curves via Table 6 and uses [the original aliases](../CROSSWALK.md).
+The unsigned skew of each 1,701-row file is one, two and three units of
+$10^{-8}$ mag² in respectively 209, 150 and 30 unordered pairs. The two
+skew matrices agree exactly. We use the study's symmetric average,
+retaining all rows and the released positional convention.
+
+[direct.py](direct.py) isolates rows by their two SN columns in the
+3,492-row design. It solves the remaining 3,138 equations in their original
+coordinates by scaled normal equations. It uses the complete covariance
+precision on the host incidence columns instead of reducing to the Schur
+complement first. The [tests](test_direct.py) compare the result to the
+[QR reconstruction](../CROSSWALK.md) only after the calculation. All 37
+means, 703 independent covariance entries, 77 attachments and the
+[operator table](../transfer/responses.csv) agree at file precision.
+Of the R22 Table 6 entries, all 37 errors and 36 means fall within a
+half-unit of the printed values. The N5643 fit is **0.000500450 mag**
+above the printed value. This exceeds the rounding cell by just
+0.000000450 mag. The Pantheon+ discrepancies are larger. Even allowing
+one common offset leaves a 0.000509749 mag gap between print intervals.
+
+## One scalar that would decide the cut
+
+Use the [whitened notation](../transfer/README.md) and the historical
+[stellar injection](../INJECTION.md). The fixed gain comes from the
+retrospective target of 0.048 mag for the direct R22 projection. The
+positive vector $s$ denotes a decrease in the apparent stellar magnitudes.
+Holding supernova magnitudes fixed, $z-s$ lowers the fitted distances by
+$Qs$ and raises the inferred absolute supernova magnitude by $C=w^TQs$.
+Changing the stellar model at fixed data uses the opposite sign in the
+corrected stellar data vector. Never apply both operations.
+
+Let $C_0=w^TQ_0s$, $\tau_0^2=w^TQ_0Q_0^Tw$ and let $\tau^2$ be the
+**distance-only variance of this weighted mean** in the proposed reduction.
+For $Q=Q_0+U$, the unknown response obeys
+
+$$
+ |C-C_0|=|w^T U r|\leq\|r\|\sqrt{\tau^2-\tau_0^2}.
+$$
+
+This follows by orthogonality and Cauchy–Schwarz. The saturating rank-one
+direction also fits both full covariance budgets up to the joint maximum.
+With positional weights $\|r\|=0.184283940$, $C_0=0.0480001744$ mag and
+$\tau_0=0.0236785281$ mag. To fall below the working lower limit
+$C_*=0.0451186849$ mag requires
+
+$$
+ \tau>\sqrt{\tau_0^2+[(C_0-C_*)/\|r\|]^2}
+ = 0.0283753692\ {\rm mag}.
+$$
+
+Equality touches the cut. The higher side of the allowed interval stays
+below the upper cut. At fixed background a reliable upper bound on this
+one standard error could settle the pass question in the assumed linear
+class. A larger error alone does not determine the actual signed response.
+The example with opposite decisions has $\tau=0.0286734501$ mag.
+
+## How much ambiguity survives tighter errors?
+
+Write $v_i$ for the **square** of the printed R22 standard error plus
+half a print step, $v_i=(\sigma_{i,\mathrm{print}}+0.0005\ {\rm mag})^2$.
+As in the [variance test](../transfer/STRUCTURE.md), set
+$b_i=\sqrt{v_i-(Q_0Q_0^T)_{ii}}$ and $a_0=Q_0s$. For a pair
+$Q_\pm=Q_0\pm t r^T/\|r\|$, the two corrections are $a_0\pm t\|r\|$
+and their common extra covariance is $tt^T$.
+
+* All 37 host weights are positive, although five individual curve weights
+  are negative. The box extremes $t_i=b_i$ attain both endpoints within
+  both full covariance budgets.
+* With nonnegative fitted shifts, each coordinate is at least
+  $\max(0,a_{0i}-b_i\|r\|)$. Taking
+  $t_i=\min(b_i,a_{0i}/\|r\|)$ attains this floor simultaneously, with
+  eight zero shifts. Its weighted sum is **0.0467439448 mag**.
+* Scaling this last direction by 0.95 gives a strictly positive pair
+  inside the variance limits. The table reports this witness, without
+  claiming maximal pair separation under positivity.
+
+| Premises at the same background | Lower and upper responses (mag) | Difference (mmag) | Calibration scores |
+| --- | --- | ---: | --- |
+| Both full budgets, extremes | 0.044863317, 0.051137032 | 6.273715 | 9.05097, 7.84052 |
+| Original interior pair | 0.045020160, 0.050980189 | 5.960029 | 9.01965, 7.86972 |
+| R22 upper errors, extremes | 0.046581260, 0.049419089 | 2.837829 | 8.71087, 8.16334 |
+| R22 upper errors, strictly positive pair | 0.046806756, 0.049193593 | 2.386836 | 8.66671, 8.20620 |
+
+Each interior construction passes full residual Cholesky checks in both
+matrices. The tests deliberately break a design column, the fitted centre,
+the common covariance and a noise budget separately. A constant shift
+within each host always gives the same response. These are floating-point
+checks of analytic constructions. The maps were chosen after seeing the
+data. Their equality of covariance holds for the **frozen coefficients**,
+without accounting for repeated selection of a map from new data.
+
+For this one perturbation, a production refit with and without the change
+would supply the scalar $w^T\Delta d$ directly with a declared sign.
+A keyed row $w^TQ$ suffices for arbitrary small fixed-membership perturbations
+under the same linear model. Predictions for other weights require more
+of $Q$. Membership changes require refitting the selection and nuisance
+model and checking the revised covariance.
+
+## Replay
+
+Use the historical [input directories](../CROSSWALK.md#replay) including
+[the field table](../README.md#sources-and-replay). No prospective data
+or training runs enter.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -B direct.py "$R22_INPUTS" "$PP_INPUTS"
+python -B -m unittest -v test_direct
+~~~

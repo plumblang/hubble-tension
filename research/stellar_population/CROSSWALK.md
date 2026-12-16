@@ -13,6 +13,11 @@ Pantheon+ response to a change in a stellar magnitude unidentified. Thus replaci
 in Pantheon+ `CEPH_DIST` by the R22 fit's host shift remains a sensitivity
 assumption.
 
+An [independent calculation in the original equation coordinates](reconstruction/README.md)
+checks all host centres and covariance entries. It gives the variance bound
+needed to decide the calibration cut and two distinct responses even when
+the printed error caps and strictly positive host corrections hold together.
+
 ## The three different covariance objects
 
 Use the [R22 release](https://github.com/PantheonPlusSH0ES/DataRelease/tree/c447f0fea703fcd0fff57de5000947b5ca81286b/SH0ES_Data)
