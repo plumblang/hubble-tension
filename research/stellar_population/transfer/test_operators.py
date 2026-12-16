@@ -95,26 +95,30 @@ class LinearOperators(unittest.TestCase):
         # Express shifts in mmag and optimize all 37 coordinates, with no active set supplied.
         a = self.a
         mu = 1000 * (a.base_fit @ a.s)
-        inv = [
-            np.linalg.inv(a.budgets[tag + "_full"] * (a.residual @ a.residual) * 1e6)
+        factors = [
+            np.linalg.cholesky(
+                a.budgets[tag + "_full"] * (a.residual @ a.residual) * 1e6
+            )
             for tag in op.COVS
         ]
-        scale = np.linalg.cholesky(np.linalg.inv(inv[0]))
+        scale = factors[0]
+        # Remove the constant intercept and give SLSQP a unit objective gradient.
+        direction = op.unit(a.weight @ scale)
         constraints = [
             dict(
                 type="ineq",
-                fun=lambda y, k=k: 1 - (scale @ y) @ k @ (scale @ y),
-                jac=lambda y, k=k: -2 * scale.T @ k @ (scale @ y),
+                fun=lambda y, t=t: 1 - (t @ y) @ (t @ y),
+                jac=lambda y, t=t: -2 * t.T @ (t @ y),
             )
-            for k in inv
+            for t in (np.linalg.solve(factor, scale) for factor in factors)
         ]
         for b in (0, 0.5, 0.658200986, 0.7, 1.0):
             lower = np.zeros(37)
             lower[a.screened] = -b
             result = minimize(
-                lambda y: a.weight @ (mu + scale @ y),
+                lambda y: direction @ y,
                 np.zeros(37),
-                jac=lambda y: a.weight @ scale,
+                jac=lambda y: direction,
                 method="SLSQP",
                 constraints=[
                     *constraints,
@@ -127,11 +131,14 @@ class LinearOperators(unittest.TestCase):
                 options=dict(maxiter=1000, ftol=1e-11),
             )
             self.assertTrue(result.success, result.message)
+            shifts = mu + scale @ result.x
+            self.assertGreaterEqual(min(shifts - lower), -1e-11)
+            for factor in factors:
+                normalized = np.linalg.solve(factor, shifts - mu)
+                self.assertLessEqual(normalized @ normalized, 1 + 1e-11)
             minimum, x, _ = a.constrained_min(b / 1000)
-            self.assertAlmostEqual(result.fun, minimum * 1000, places=7)
-            np.testing.assert_allclose(
-                mu + scale @ result.x, x * 1000, atol=2e-5, rtol=0
-            )
+            self.assertAlmostEqual(a.weight @ shifts, minimum * 1000, places=7)
+            np.testing.assert_allclose(shifts, x * 1000, atol=2e-5, rtol=0)
             if b in (0, 0.5):
                 self.assertLess(a.score(minimum), 9)
             elif b == 0.658200986:
