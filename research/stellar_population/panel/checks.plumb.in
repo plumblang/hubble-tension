@@ -1,0 +1,59 @@
+import panel
+import law
+import signals
+
+-- Eleven disjoint sets add up to the full 515. The host shares and field
+-- classification are checked on every row before normalizing inside a host.
+def matches(g, n, w) =
+    sum(r in stars, if r["group"] == g and r["members"] == n and r["share"] == w then 1 else 0)
+
+claim membership: matches(1, 28, 32316272144) == 28
+    and matches(2, 18, 135520801690) == 18
+    and matches(3, 22, 32316272144) == 22
+    and matches(4, 54, 150116153513) == 54
+    and matches(5, 251, 84119965070) == 251
+    and matches(6, 21, 189317843895) == 21
+    and matches(7, 33, 72931313260) == 33
+    and matches(8, 16, 102434266722) == 16
+    and matches(9, 33, 102434266722) == 33
+    and matches(10, 9, -450753577580) == 9
+    and matches(11, 30, -450753577580) == 30
+    and sum(r in stars, if r["group"] <= 9 then responds(r["potential"]) else 0) == 476
+    and sum(r in stars, responds(r["potential"])) == 476
+  assuming regime.cand.panel, ontology.cand.central_screen
+  expect conditional_result
+  by exact_rational
+
+claim common_cancels: sum(r in stars, row_weight(r["share"], r["members"])) == 0
+    and sum(r in stars, if r["group"] <= 9 then row_weight(r["share"], r["members"]) else 0) == 1
+    and fixed_common == 0 mag
+  assuming regime.cand.panel, calibration.cand.uniform
+  expect conditional_result
+  by exact_rational
+
+claim field_response: fixed_step == step_offset
+  assuming regime.cand.panel, ontology.cand.central_screen, calibration.cand.field_step
+  expect conditional_result
+  by exact_rational
+
+claim fixed_signal: abs(fixed_mean - step_offset - 0.00095510788 mag) < 1e-11 mag
+  assuming regime.cand.panel,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.field_step
+  expect conditional_result
+  by interval_enclosure
+
+claim step_separates_at_three_mmag: fixed_mean - step_offset > 4 * 0.003 mag
+  assuming regime.cand.panel,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.field_step
+  expect conflict certified_enclosure
+  by interval_enclosure
+
+claim empty_host: row_weight(1, 0) > 0
+  expect blocked domain_violation
+  by interval_enclosure

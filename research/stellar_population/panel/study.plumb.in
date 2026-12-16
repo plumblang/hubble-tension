@@ -1,0 +1,82 @@
+study transfer {
+  datasets [
+      "aver",
+      "cooke",
+      "desi",
+      "dovekie",
+      "moresco",
+      "pantheon",
+      "pantheon_2017",
+      "planck",
+      "r22",
+      "shoes_r19",
+      "valcin",
+      "stellar_tracks"
+  ]
+  identity panel.stars = ["r22"]
+  identity panel.crossings = ["stellar_tracks"]
+  identity benchmark.planck_hfi_high_ell_sky = ["planck"]
+  identity benchmark.planck_pr3_simall_ee_low_ell = ["planck"]
+  identity benchmark.planck_pr4_camspec_ttteee = ["planck"]
+  identity benchmark.planck_pr4_lensing = ["planck"]
+  identity benchmark.desi_bgs_density_field = ["desi"]
+  identity benchmark.desi_dr2_lrg3_elg1 = ["desi"]
+  identity benchmark.sdss_desi_lya_forest_volume = ["desi"]
+  identity std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers = ["desi"]
+  identity std.cosmology.lss.desi_dr2_bao.desi_dr2_bao = ["desi"]
+  identity std.astronomy.supernovae.pantheon_plus.pantheon_disjoint_1298 = ["pantheon"]
+  identity benchmark.pantheon_plus_magnitude_covariance = ["pantheon"]
+  identity std.astronomy.supernovae.pantheon_plus.pantheon_calibrators_77 = ["pantheon", "r22"]
+  identity std.astronomy.supernovae.pantheon_plus.pantheon_plus_sn = []
+  identity std.astronomy.supernovae.shoes_2022.r22_anand_common_events = ["r22"]
+  identity std.astronomy.supernovae.shoes_2022.sn2013aa_event = ["r22"]
+  identity std.astronomy.supernovae.shoes_2022.sn2017cbv_event = ["r22"]
+  identity std.astronomy.ladder.parallax.ngc4258_maser = ["r22"]
+  identity std.astronomy.ladder.parallax.lmc_deb = ["r22", "shoes_r19"]
+  identity std.astronomy.ladder.mw_parallax.riess21_mw_inputs = ["r22"]
+  identity benchmark.sn2011fe_event = ["r22"]
+  identity benchmark.sn2012fr_event = ["r22"]
+  identity benchmark.sn2001el_event = ["r22"]
+  identity benchmark.sn2007sr_event = ["r22"]
+  identity benchmark.sn2012cg_event = ["r22"]
+  identity benchmark.sn1981b_event = ["r22"]
+  identity benchmark.des_cid1248677 = ["dovekie", "pantheon"]
+  identity benchmark.sn2006ob_event = ["dovekie", "pantheon", "pantheon_2017"]
+  identity std.cosmology.bbn.primordial.cooke_2018_dh = ["cooke"]
+  identity benchmark.hebcd_sbs0940_544_2 = ["aver"]
+  identity std.cosmology.chronometers.cc15_sample = ["moresco"]
+  identity std.cosmology.age.valcin_clusters = ["valcin"]
+  identity benchmark.cluster_ngc6397 = ["valcin"]
+  reviewed std.astronomy.supernovae.pantheon_plus.pantheon_plus_calibrator_mb
+  reviewed std.astronomy.supernovae.pantheon_plus.pantheon_plus_disjoint_sn
+  reviewed std.cosmology.age.valcin_2026_gc_age
+  reviewed std.cosmology.bbn.primordial.aver_2021_yp
+  reviewed std.cosmology.bbn.primordial.cooke_2018_dh
+  reviewed std.cosmology.chronometers.moresco_2020_cc15
+  reviewed std.cosmology.cmb.early_lcdm.planck_pr4_camspec_compressed
+  reviewed std.cosmology.lss.desi_dr2_bao.desi_dr2_bao
+  forecast prospective.fixed against followup {
+    null field_shift
+    alternative physical
+    unit "mag"
+    sample "development" uses ["r22"]
+    selection "Retrospective sensitivity only. Keep all 515 released R22 rows in the eleven hosts. Average stars equally within each host. Independent geometry is exact."
+    row "N0691" weight 32316272144/901507155160
+    row "N1015" weight 135520801690/901507155160
+    row "N2608" weight 32316272144/901507155160
+    row "N3583" weight 150116153513/901507155160
+    row "N5643" weight 84119965070/901507155160
+    row "N7250" weight 189317843895/901507155160
+    row "N7541" weight 72931313260/901507155160
+    row "N7678" weight 102434266722/901507155160
+    row "U9391" weight 102434266722/901507155160
+    row "N4424" weight -1/2
+    row "N4639" weight -1/2
+    constraint "targets" along [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0] = 1
+    constraint "controls" along [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1] = -1
+    bias 0
+    effect "common" bound 1 along [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    gaussian independent sigma 0.010 repeats 1
+    size 0.005 power 0.90
+  }
+}

@@ -1,0 +1,33 @@
+import central
+import panel
+import signals
+
+theory physical extends stellar {
+  override param little_h in [0.690259611819, 0.690259611819]
+  override param b in [0.022566180909, 0.022566180909]
+  override param bc in [0.138646568147, 0.138646568147]
+  override param M_B in [-19.3843203, -19.3843203] mag
+  override param delay in [0.25, 0.25] Gyr
+  predict prospective.fixed = fixed_mean
+    assuming regime.cand.panel
+}
+
+theory common_shift extends uniform {
+  override param little_h in [0.690259611819, 0.690259611819]
+  override param b in [0.022566180909, 0.022566180909]
+  override param bc in [0.138646568147, 0.138646568147]
+  override param M_B in [-19.3843203, -19.3843203] mag
+  override param delay in [0.25, 0.25] Gyr
+  predict prospective.fixed = fixed_common
+    assuming regime.cand.panel
+}
+
+theory field_shift extends step_calibration {
+  override param little_h in [0.690259611819, 0.690259611819]
+  override param b in [0.022566180909, 0.022566180909]
+  override param bc in [0.138646568147, 0.138646568147]
+  override param M_B in [-19.3843203, -19.3843203] mag
+  override param delay in [0.25, 0.25] Gyr
+  predict prospective.fixed = fixed_step
+    assuming regime.cand.panel
+}

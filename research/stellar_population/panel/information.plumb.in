@@ -1,0 +1,112 @@
+import selection
+import panel
+import signals
+import law
+
+assumption stat.cand.star: statistical
+    "Use the R22 principal covariance for an ideal independent Gaussian repeat on the same 515 rows with exact geometry. This is a design metric for two specified means."
+
+assumption calibration.cand.transfer: calibration
+    "Permit an additional post-selection offset of at most 0.003 mag per host on the calibration side of the repeat only. Keep the old fit fixed."
+
+artifact coefficients: Axes
+  from "data/coefficients.json"
+  rows 11
+
+artifact assignment: FITS
+  from "data/assignment.fits"
+  axes coefficients, tracers
+
+artifact metric: FITS
+  from "data/metric.fits"
+  axes tracers, tracers
+
+inference difference: Vector[tracers, mag] {
+  value shift(stars["period"], stars["potential"]) - responds(stars["potential"]) * step_offset
+  noise gaussian(cov = metric) assuming stat.cand.star
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on two_means requires regime.cand.panel,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.field_step
+}
+
+theory no_difference {
+  predict panel.star = 0 mag
+}
+
+compare unadjusted: difference ~ no_difference
+  assuming stat.cand.star,
+      regime.cand.panel,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.field_step
+  accept chi2 <= 0.010684
+  expect compared
+  by gaussian_ldlt
+
+fit adjusted: difference ~ linear(assignment) as q
+  assuming stat.cand.star,
+      regime.cand.panel,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.field_step,
+      calibration.cand.transfer
+  accept chi2 <= 0.009279
+  expect compared
+  by validated_gls
+
+assumption stat.cand.arithmetic: statistical
+    "The unit metric extracts arithmetic host means. Its residual length has no sampling interpretation."
+
+inference fixed_vector: Vector[tracers, mag] {
+  value shift(stars["period"], stars["potential"]) - responds(stars["potential"]) * step_offset
+  noise gaussian(sigma = 1 mag) assuming stat.cand.arithmetic
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on fixed_sample requires regime.cand.panel,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.field_step
+}
+
+fit fixed_hosts: fixed_vector ~ linear(assignment) as q
+  assuming stat.cand.arithmetic,
+      regime.cand.panel,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.field_step,
+      calibration.cand.transfer
+  accept chi2 <= 1
+  expect compared
+  by validated_gls
+
+inference matched_vector: Vector[tracers, mag] {
+  value shift(stars["period"], stars["potential"]) - responds(stars["potential"]) * step_offset
+  noise gaussian(sigma = 1 mag) assuming stat.cand.arithmetic
+  select mask covariate stars["H"] <= deeper_limit
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on common_selection requires regime.cand.cut,
+      calibration.cand.depth,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.field_step
+}
+
+fit matched_hosts: matched_vector ~ linear(assignment) as q
+  assuming stat.cand.arithmetic,
+      regime.cand.cut,
+      calibration.cand.depth,
+      ontology.cand.central_screen,
+      regime.cand.second_crossing,
+      regime.cand.fixed_periods,
+      calibration.cand.field_step,
+      calibration.cand.transfer
+  accept chi2 <= 1
+  expect compared
+  by validated_gls

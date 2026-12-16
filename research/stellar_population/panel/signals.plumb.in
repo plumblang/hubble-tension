@@ -1,0 +1,18 @@
+import panel
+import law
+
+assumption regime.cand.panel: regime
+    "Repeat the R22 design with exact independent geometry, unchanged Cepheid membership, equal weights within each host and the specified signed host shares. Transfer the physical or calibration law unchanged to the new measurements."
+
+def slope(p, potential) = responds(potential) * kappa(p)
+
+def shift(p, potential): mag = slope(p, potential) * gain(enhancement)
+
+def fixed_mean: mag =
+    sum(r in stars, row_weight(r["share"], r["members"]) * slope(r["period"], r["potential"]))
+        * gain(enhancement)
+
+def fixed_step: mag =
+    sum(r in stars, row_weight(r["share"], r["members"]) * responds(r["potential"])) * step_offset
+
+def fixed_common: mag = sum(r in stars, row_weight(r["share"], r["members"])) * 0.048 mag

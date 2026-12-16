@@ -1,0 +1,24 @@
+import panel
+import models
+import selection
+
+theory brightening extends physical {
+  predict prospective.detected = retained
+    assuming regime.cand.cut
+  predict prospective.count = physical_count
+    assuming regime.cand.cut
+}
+
+theory same_depth extends field_shift {
+  predict prospective.detected = post_selection(nominal_limit)
+    assuming regime.cand.cut
+  predict prospective.count = number(nominal_limit)
+    assuming regime.cand.cut
+}
+
+theory deeper extends field_shift {
+  predict prospective.detected = post_selection(deeper_limit)
+    assuming regime.cand.cut, calibration.cand.depth
+  predict prospective.count = number(deeper_limit)
+    assuming regime.cand.cut, calibration.cand.depth
+}

@@ -127,6 +127,13 @@ price limit. The fully specified stellar and matched calibration curves
 differ by only 0.088 standard deviations under the working paired
 covariance.
 
+[Carrying that same assignment through 515 Cepheids](panel/README.md)
+gives a 63.510 millimagnitude contrast against a uniform offset and
+only 0.955 against the field calibration. In an illustrative selection
+test a change of depth recovers the same star IDs. Offsets below 2.198
+millimagnitudes per host then match all eleven means. The replay uses
+historical rows only.
+
 [Two compatible distance operators](transfer/README.md) reproduce all 37
 printed distances and have the same distance covariance. At the same
 fixed background, one sends the 28-host example over the calibration

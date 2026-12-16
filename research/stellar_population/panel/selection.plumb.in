@@ -1,0 +1,46 @@
+import panel
+import signals
+import law
+
+assumption regime.cand.cut: regime
+    "Treat the 515 released rows as the whole parent population in a retrospective stress test. Use printed F160W as a noiseless discovery proxy. A physical shift brightens it by the same amount as the distance indicator. Apply the field calibration only after selection. Hold fitted slopes fixed and average selected stars equally within each host. Subtract the selected mean from the full-parent reference in each host."
+
+assumption calibration.cand.depth: calibration
+    "In the calibration alternative only, let the common detection limit be 0.04 mag deeper. The discovery threshold is separate from follow-up photometry."
+
+-- Positive means geometry minus reported distance, relative to the unchanged
+-- full parent. Every host retains its original signed coefficient.
+def retained: mag =
+    reference_mean
+        + sum(
+            r in stars,
+            let s = shift(r["period"], r["potential"]) in
+            if r["H"] - s <= nominal_limit then
+                row_weight(r["share"], extended_count(r["group"], r["members"]))
+                    * (s - adjusted(r["rhs"], r["period"], r["metal"]))
+            else
+                0 mag
+        )
+
+def post_selection(limit: mag): mag when limit == nominal_limit or limit == deeper_limit =
+    reference_mean
+        + sum(
+            r in stars,
+            if r["H"] <= limit then
+                let n = if limit == nominal_limit then
+                    nominal_count(r["group"], r["members"])
+                else
+                    extended_count(r["group"], r["members"]) in
+                row_weight(r["share"], n)
+                    * (
+                        responds(r["potential"]) * step_offset
+                            - adjusted(r["rhs"], r["period"], r["metal"])
+                    )
+            else
+                0 mag
+        )
+
+def physical_count =
+    sum(r in stars, if r["H"] - shift(r["period"], r["potential"]) <= nominal_limit then 1 else 0)
+
+def number(limit: mag) = sum(r in stars, if r["H"] <= limit then 1 else 0)
