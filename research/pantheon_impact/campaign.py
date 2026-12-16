@@ -93,7 +93,7 @@ def compare_evidence(before, after):
     )
 
 
-def check_domain(archive, receipt, mode, std_hash):
+def check_domain(archive, receipt, mode, std_hash, build=None):
     before = archive["envelope"]
     env = receipt["envelope"]
     body = receipt["body"]
@@ -102,7 +102,8 @@ def check_domain(archive, receipt, mode, std_hash):
     prior = archive["body"]["audit_summary"]
     if (env["execution"]["state"] != "completed" or body["scope_id"] != PRIMARY
             or env["std_lock_sha256"] != std_hash
-            or any(env[key] != before[key] for key in ("build_id", "target", "workspace_lock_sha256"))
+            or env["build_id"] != (build or before["build_id"])
+            or any(env[key] != before[key] for key in ("target", "workspace_lock_sha256"))
             or domain["theory"] != prior["experiment"]["theory"]):
         raise ValueError(f"Wrong audit inputs for {before['target']}")
     if mode == "fixed":
@@ -143,7 +144,7 @@ def cases(study):
     return jobs
 
 
-def audit(study, out, run, arm, std, std_hash, job):
+def audit(study, out, run, arm, std, std_hash, job, build=None):
     import triage
 
     folder, case, path, archive, mode = job
@@ -156,12 +157,12 @@ def audit(study, out, run, arm, std, std_hash, job):
     else:
         selection = ["--theory", case.theory, "--scope", PRIMARY, "--fix", target.parent / case.witness]
     receipt = run(study, "audit", target, *selection, "--std", std, "--locked", out=dest)
-    check_domain(archive, receipt, mode, std_hash)
-    if arm == "positional" and mode == "registered":
+    check_domain(archive, receipt, mode, std_hash, build)
+    if arm == "positional" and mode == "registered" and build is None:
         triage.check_receipt(os.environ["PLUMB_BIN"], dest, path.parent, path, receipt)
     if arm == "positional":
         reference = receipt
-    elif mode == "registered":
+    elif mode == "registered" and build is None:
         reference = archive
     else:
         reference = triage.read_json(out / "positional" / mode / experiment / "receipt.json")
@@ -183,7 +184,7 @@ def controls(study, out, arm, std, run):
                    early_upper=endpoint(m.get(CMB + ".chi2.hi"), upper=True), joint_chi2=interval(m))
 
 
-def campaign(study, libraries, out, run, jobs):
+def campaign(study, libraries, out, run, jobs, *, build=None):
     todo = cases(study)
     records, checks, summary, replay = [], [], [], []
     reference = {}
@@ -192,7 +193,7 @@ def campaign(study, libraries, out, run, jobs):
             std_hash = hashlib.sha256((std / "lock.json").read_bytes()).hexdigest()
             print(f"{arm}: replaying primary audits and fixed points", flush=True)
             checks.extend(controls(study, out, arm, std, run))
-            rows = list(pool.map(lambda job: audit(study, out, run, arm, std, std_hash, job), todo))
+            rows = list(pool.map(lambda job: audit(study, out, run, arm, std, std_hash, job, build), todo))
             records.extend(r for r, _, _ in rows)
             for mode in ("registered", "fixed"):
                 selected = sorted((item for item in rows if item[0]["mode"] == mode),

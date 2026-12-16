@@ -53,7 +53,45 @@ The [screened force point](../../analyses/screened_fifth_force/witness.json) at 
 
 Read `lo..hi` as an enclosing interval, rounded outward to six decimals. A blank score is unavailable. The standalone `ladder_chi2` and `shape_chi2` can use different points. The `joint_*_upper` columns give the respective block bounds at a shared point. The joint χ² includes the participating blocks and the signed covariance when both supernova blocks participate (41 registered and 22 fixed). We check the covariance ledger in each such receipt. Adding the standalone scores would lose the cross term. The scope imposes individual budgets and has no cut on the joint total.
 
-## Replay
+## Replay on the indexed standard library
+
+The [independent repeat](recheck.py) uses Plumb [2c57ef83](https://github.com/plumblang/plumb/commit/2c57ef832a1e5e8293961f5b892a61bb356e7b47)
+and Hubble [0b4d9e94](https://github.com/plumblang/hubble-tension/commit/0b4d9e94bb842d51e91be30f4d7345544c226ce0).
+Both commits must be in the corresponding local Git stores. Build the
+executable from that Plumb commit. Set `PP_INPUTS` to a directory with
+the nominal and Hoyt tables and the nominal STAT+SYS matrix described
+above. Run from the study root using Python 3.11, NumPy 2.4.6,
+SciPy 1.17.1 and Astropy 7.2.
+
+~~~sh
+export PLUMB_SOURCE=../plumb
+python -B -m unittest discover -s research/pantheon_impact
+work=$(mktemp -d)
+python -B research/pantheon_impact/recheck.py "$PLUMB" "$PLUMB_SOURCE" "$PP_INPUTS" "$work/impact"
+python -B research/pantheon_impact/recheck.py "$PLUMB" "$PLUMB_SOURCE" "$PP_INPUTS" "$work/impact" --replay
+~~~
+
+The staged fits now use the direct coordinates in the source. The
+[identity check](input_identity.py) verifies the 121 axis-role entries
+separately and checks every other lock field against the prior digest
+for each arm. The complete matrix must be recovered by undoing the
+assignment along both axes. Before compression, all **99,946** signed
+cross entries are checked against their original row and column indices.
+There are 51,632 negative entries positionally and 51,297 after the
+candidate assignment. One entry is zero in each treatment.
+
+On 2026-12-16 the fresh run and receipt replay matched all six archived
+body digests for the 246 audits. The reduction, bins, omission controls,
+per-case comparisons and totals reproduced byte for byte, including
+the comparison of each alternative to a fresh positional run. The new
+input and replay manifests retain their actual compiler and lock hashes.
+Use `--projection-only` on both invocations to reproduce just the native
+fits and projections. The candidate library at `$work/impact/new/mapped/std`
+is also an input to the [distance-response sensitivity check](../stellar_population/reconstruction/README.md).
+This last check concerns new, deliberately chosen points outside the
+archived list of 55 cases and 27 fixed points.
+
+## Archived replay
 
 Run from the study root using Python 3.12 with NumPy 2.5.5, SciPy 1.18.1 and Astropy 8.0.3. The reference ran on macOS arm64 with Accelerate. Use the [campaign compiler](../../README.md#reproduce-the-audits) and Git checkouts containing [Plumb 4c304336](https://github.com/plumblang/plumb/commit/4c304336812c815550d33ce10b65d553af3e6c2b) and [Hubble 7e27230d](https://github.com/plumblang/hubble-tension/commit/7e27230d250b410ac85b7c9ddad283c03547acdc). The script reads both commits with `git archive` and makes fresh temporary workspaces and caches. It writes only to a new output directory outside any checkout and to temporary scratch space.
 

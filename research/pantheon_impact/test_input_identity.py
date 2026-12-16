@@ -7,6 +7,7 @@ import unittest
 from input_identity import STANDARD, encoded, same_inputs, sha
 
 
+@unittest.skipUnless(os.getenv("PLUMB_SOURCE"), "requires the indexed standard library")
 class Locks(unittest.TestCase):
     def setUp(self):
         original = Path(os.environ["PLUMB_SOURCE"]) / "std" / "lock.json"

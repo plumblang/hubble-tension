@@ -9,13 +9,26 @@ import unittest
 import numpy as np
 
 from campaign import BLOCKS, PRIMARY, check_domain, compare, compare_evidence, describe, endpoint, verdict
-from reduction import ARMS, joint_projection, parse_order, read_order, reassign, verify_covariance
+from reduction import ARMS, check_assignment, joint_projection, parse_order, read_order, reassign, verify_covariance
 
 
 HEADER = b"table_index,covariance_index\n"
 
 
 class Assignment(unittest.TestCase):
+    def test_refuse_lost_sign_or_one_axis(self):
+        q = np.array([2, 0, 1, 3])
+        cov = np.array([[10, 1, 2, 3], [1, 20, 4, 5], [2, 4, 30, -6], [3, 5, -6, 40]])
+        cal, keep = np.arange(4) == 0, np.arange(4) == 3
+        mapped = reassign(cov, q)
+        check_assignment(cov, mapped, q, cal, keep)
+        with self.assertRaisesRegex(ValueError, "signed"):
+            check_assignment(cov, abs(mapped), q, cal, keep)
+        with self.assertRaisesRegex(ValueError, "both axes"):
+            check_assignment(cov, cov[q], q, cal, keep)
+        with self.assertRaisesRegex(ValueError, "bijective"):
+            check_assignment(cov, mapped, np.array([2, 0, 0, 3]), cal, keep)
+
     def test_non_involution_on_both_axes_before_selection(self):
         q = parse_order(HEADER + b"0,2\n1,0\n2,1\n3,3\n", [1, 1, 1, 2])
         cov = np.array([[10, 1, 2, 3], [1, 20, 4, 5], [2, 4, 30, 6], [3, 5, 6, 40]])

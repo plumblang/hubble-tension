@@ -247,6 +247,16 @@ The original unbinned keyed file and final export procedure would settle
 the provenance question. The released likelihood uses positional indexing.
 This exercise cannot determine the ordering in unpublished likelihood runs.
 
+On 2026-12-16 we repeated the header reconstruction, historical keyed
+writers, hypothetical final sort and independent full-matrix comparison.
+The [release history through 82af144](https://github.com/PantheonPlusSH0ES/DataRelease/tree/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon%2B_Data)
+in the distance, likelihood and Pippin directories supplied no final
+keyed export establishing which ties went into the released matrices.
+The [discussion of the plotting errors](https://github.com/PantheonPlusSH0ES/DataRelease/issues/6)
+also cautions against interpreting them as likelihood uncertainties.
+The [three reductions](../pantheon_impact/README.md#replay-on-the-indexed-standard-library)
+therefore retain the positional reference.
+
 ## Reproduce
 
 Use Python 3.12 with NumPy, the study compiler or Plumb 0.4.0, and a fresh

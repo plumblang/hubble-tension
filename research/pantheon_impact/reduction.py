@@ -46,6 +46,21 @@ def reassign(cov, q):
     return cov[np.ix_(q, q)]
 
 
+def check_assignment(original, assigned, q, cal, keep):
+    """Check source indices before compression, including the signed rectangular block."""
+    inverse = np.argsort(q)
+    if not np.array_equal(q[inverse], np.arange(len(original))):
+        raise ValueError("Non-bijective covariance assignment")
+    cross = assigned[cal][:, keep]
+    for row, source in zip(cross, q[cal], strict=True):
+        if not np.array_equal(row, original[source, q[keep]]):
+            raise ValueError("Different signed calibrator to shape cell")
+    if not np.array_equal(assigned[inverse][:, inverse], original):
+        raise ValueError("Different covariance after undoing both axes")
+    print("Signed cross cells", cross.size, "negative", (cross < 0).sum(),
+          "zero", (cross == 0).sum(), "positive", (cross > 0).sum())
+
+
 def verify_covariance(path, computed):
     stored = np.loadtxt(path, delimiter=",")
     np.testing.assert_allclose(stored, computed, atol=1e-15, rtol=1e-12)
@@ -82,12 +97,14 @@ def native_check(work, out, std, data, nominal, hoyt, cal, keep, cov, design, zb
     work.mkdir()
     dest = work / "data"
     dest.mkdir()
-    # The source reduction emits q[label]+20 with empty coordinates. Signed
-    # roles require direct projections, so put the 20 mag back on the input side.
+    # The archived template shifts after fitting. The direct template already
+    # puts the 20 mag on the input side and has the signed output coordinates.
     template = (prepare.ROOT / "pantheon.plumb").read_text()
-    if template.count("] + 20 mag") != 40:
+    if template.count("] + 20 mag") == 40:
+        template = template.replace("] + 20 mag", "]")
+    elif template.count('= q["pp_disjoint_') != 40 or "] + 20 mag" in template:
         raise ValueError("Unexpected native shape emission template")
-    (work / "pantheon.plumb").write_text(template.replace("] + 20 mag", "]"))
+    (work / "pantheon.plumb").write_text(template)
     caxes = read_json(data / "pantheon_calibrator_axes.json")["items"]
     saxes = read_json(data / "pantheon_disjoint_axes.json")["items"]
     stage.check_bin_redshifts(saxes, zbin)
@@ -154,7 +171,7 @@ def native_check(work, out, std, data, nominal, hoyt, cal, keep, cov, design, zb
     return losses
 
 
-def project(work, out, original, source, arm, q, run, *, reference_cov=None):
+def project(work, out, original, source, arm, q, run, *, reference_cov=None, replay=False):
     import prepare
     import project_pantheon as pp
     from r22_dependence import export_calibration
@@ -167,6 +184,7 @@ def project(work, out, original, source, arm, q, run, *, reference_cov=None):
     order = np.arange(len(q)) if arm == "positional" else q
     moved = order != np.arange(len(q))
     cov = reassign(released, order)
+    check_assignment(released, cov, order, cal, keep)
     cholesky(cov)
     z, hel, mb = (np.array([float(r[key]) for r in nominal])[keep]
                   for key in ("zHD", "zHEL", "m_b_corr"))
@@ -223,9 +241,17 @@ def project(work, out, original, source, arm, q, run, *, reference_cov=None):
     run(work, "lock", "--check", std)
     data = std / "data"
     # Keep the actual audit inputs, including the archived positional covariance.
-    (out / "projection").mkdir()
-    for file in derived.iterdir():
-        shutil.copyfile(data / file.name, out / "projection" / file.name)
+    saved = out / "projection"
+    if replay:
+        if {f.name for f in saved.iterdir()} != {f.name for f in derived.iterdir()}:
+            raise ValueError("Different projection file set")
+        for file in derived.iterdir():
+            if (saved / file.name).read_bytes() != (data / file.name).read_bytes():
+                raise ValueError(f"Recomputed projection changed: {file.name}")
+    else:
+        saved.mkdir()
+        for file in derived.iterdir():
+            shutil.copyfile(data / file.name, saved / file.name)
     var = np.loadtxt(data / "pantheon_calibrator_cov.csv", ndmin=2)
     cross = np.loadtxt(data / "pantheon_calibrator_shape_cross.csv", delimiter=",", ndmin=2)
     shape = np.loadtxt(data / SHAPE_COV, delimiter=",")

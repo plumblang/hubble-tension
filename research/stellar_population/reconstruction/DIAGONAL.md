@@ -28,6 +28,11 @@ has an optional subtraction. The [released configuration](https://github.com/Pan
 sets `SUBTRACT_VPEC: False`. We have no record identifying a final
 calibrator-specific step. The [release README](https://github.com/PantheonPlusSH0ES/DataRelease/blob/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/README)
 reserves $d$ for plotting. Never add these columns to a likelihood.
+In a [2023 clarification](https://github.com/PantheonPlusSH0ES/DataRelease/issues/6)
+D. Brout states that the reported diagonal errors omit Cepheid distance
+covariance. The first equation tests a numerical pattern in printed
+columns. Reading its two terms as a physical error decomposition would
+require a separate account of how that covariance was handled.
 
 With the printed matrix entries held fixed and $a_i=k_i\,10^{-4}$ mag
 for a nonnegative integer $k_i$, the first equation gives one solution
