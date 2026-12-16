@@ -1,0 +1,189 @@
+import panel
+import law
+import signals
+import selection
+
+assumption regime.cand.counts: regime
+    "Condition on the R22 Table 3 field, measurement and fit counts. Candidate identifiers and distances to the original cuts are unknown. In a stress test place one of the eight absent NGC 3583 candidates at a specified distance beyond a limiting score, hold all other decisions fixed, and let a positive change decrease this distance."
+
+assumption regime.cand.infrared: regime
+    "For a sensitivity test use a background-limited discovery image, equal independent F160W frames and a fixed signal-to-noise threshold. The historical search used optical discovery."
+
+assumption calibration.cand.time_response: calibration
+    "At fixed count rate compare current F160W inverse sensitivities against a common reference. Permit nonnegative normalized weights over exposures covering each star. Hold the stellar sample, optical correction and historical calibration fixed. The header factors are in units of 1e-27 erg per square centimetre per angstrom per electron."
+
+assumption calibration.cand.programme: calibration
+    "Permit one shared offset across the three responding fields in GO 12880 plus any one monotone function of F160W inverse sensitivity with either orientation. The same step applies to all three fields."
+
+artifact coefficients: Axes
+  from "data/coefficients.json"
+  rows 11
+
+artifact fields: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table
+  labels "id"
+  from "data/survey.csv"
+  axes coefficients
+  rows 11
+
+artifact footprints: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table
+  labels "id"
+  from "data/coverage.csv"
+  axes tracers
+  rows 515
+
+claim catalogue_counts: sum(r in fields, r["fov"]) == 628
+    and sum(r in fields, r["measured"]) == 518
+    and sum(r in fields, r["fitted"]) == 515
+    and sum(r in fields, if r["group"] <= 9 then r["fov"] - r["measured"] else 0) == 97
+    and sum(
+        r in fields,
+        if r["group"] == 4 and r["fov"] == 62 and r["measured"] == 54 and r["fitted"] == 54 then
+            1
+        else
+            0
+    )
+        == 1
+  assuming regime.cand.counts
+  expect conditional_result
+  by exact_rational
+
+def recover(margin: mag, change: mag) when margin > 0 mag = 54 + (if change >= margin then 1 else 0)
+
+claim unseen_candidates: recover(0.02 mag, 0 mag) == recover(0.1 mag, 0 mag)
+    and recover(0.02 mag, 0.04 mag) == 55
+    and recover(0.1 mag, 0.04 mag) == 54
+    and recover(0.05 mag, 0.04 mag) != recover(0.05 mag, 0.06 mag)
+  assuming regime.cand.counts
+  expect conditional_result
+  by exact_rational
+
+claim missing_recovery: recover(0 mag, 0.04 mag) == 55
+  expect blocked domain_violation
+  by exact_rational
+
+claim membership: sum(r in footprints, if r["ir"] >= r["inset"] and r["inset"] >= 3 then 1 else 0)
+    == 515
+    and sum(
+        r in footprints,
+        if r["row"] == 1177 and r["ir"] == 16 and r["optical"] == 48 then 1 else 0
+    )
+        == 1
+    and sum(r in stars, if r["H"] > deeper_limit + 0.005 mag then 1 else 0) == 3
+  assuming regime.cand.counts
+  expect conditional_result
+  by exact_rational
+
+claim literal_trigger: number(deeper_limit) == sum(r in fields, r["fitted"])
+  assuming regime.cand.cut, regime.cand.counts
+  expect conflict exact_witness
+  by exact_rational
+
+def depth_gain: mag = 1.25 mag * log10(16 / 15)
+
+claim one_exposure: depth_gain > 0.0350359 mag
+    and depth_gain < 0.035036 mag
+    and sum(
+        r in stars,
+        if r["H"] <= deeper_limit then
+            if r["H"] + 0.005 mag < nominal_limit + depth_gain then 1 else 0
+        else if r["H"] - 0.005 mag > nominal_limit + depth_gain then
+            1
+        else
+            0
+    )
+        == 515
+  assuming regime.cand.cut, regime.cand.infrared
+  expect conditional_result
+  by interval_enclosure
+
+def photometric(x): mag when x > 0 = 2.5 mag * log10(x / 19400000)
+
+def drift(high) =
+    sum(
+        r in footprints,
+        let w = row_weight(r["share"], r["members"]) in
+        w * photometric(if high * w > 0 then r["hi"] else r["lo"])
+    )
+
+def wider(high) =
+    sum(
+        r in footprints,
+        let w = row_weight(r["share"], r["members"]) in
+        w * photometric(if high * w > 0 then r["field_hi"] else r["field_lo"])
+    )
+
+claim reference_cancels: sum(r in footprints, row_weight(r["share"], r["members"])) == 0
+    and sum(
+        r in footprints,
+        if 0 < r["field_lo"]
+            and r["field_lo"] <= r["lo"]
+            and r["lo"] <= r["hi"]
+            and r["hi"] <= r["field_hi"] then
+            1
+        else
+            0
+    )
+        == 515
+  assuming regime.cand.panel, calibration.cand.time_response
+  expect conditional_result
+  by exact_rational
+
+claim calibration_range: abs(drift(-1) - 0.00270471609 mag) < 1e-11 mag
+    and abs(drift(1) - 0.00301297472 mag) < 1e-11 mag
+  assuming regime.cand.panel, calibration.cand.time_response
+  expect conditional_result
+  by interval_enclosure
+
+claim all_frames: abs(wider(-1) - 0.0027013217 mag) < 1e-11 mag
+    and abs(wider(1) - 0.00303083426 mag) < 1e-11 mag
+    and 0.00303083427 mag < step_offset
+  assuming regime.cand.panel, calibration.cand.time_response, calibration.cand.field_step
+  expect conditional_result
+  by interval_enclosure
+
+-- Outward endpoints from calibration_range.
+claim scalar_match: let gap = fixed_mean - step_offset in
+gap / 0.00301297473 mag > 0.3169 and gap / 0.00270471608 mag < 0.3532
+  assuming regime.cand.panel,
+      regime.cand.fixed_periods,
+      regime.cand.second_crossing,
+      ontology.cand.central_screen,
+      calibration.cand.field_step,
+      calibration.cand.time_response
+  expect conditional_result
+  by interval_enclosure
+
+def range_count(g, low, high) =
+    sum(
+        r in footprints,
+        if r["group"] == g and low <= r["field_lo"] and r["field_hi"] <= high then 1 else 0
+    )
+
+claim ordered_dates: range_count(9, 19410530, 19413926) == 33
+    and range_count(2, 19416855, 19420042) == 18
+    and range_count(6, 19420165, 19422093) == 21
+    and range_count(10, 19422991, 19424902) == 9
+  assuming calibration.cand.programme
+  expect conditional_result
+  by exact_rational
+
+def host_shift(g): mag =
+    sum(
+        r in stars,
+        if r["group"] == g then slope(r["period"], r["potential"]) / r["members"] else 0
+    )
+        * gain(enhancement)
+
+claim local_minimum: abs(host_shift(9) - host_shift(2) - 0.001425369834 mag) < 1e-11 mag
+    and abs(host_shift(6) - host_shift(2) - 0.001752408906 mag) < 1e-11 mag
+    and abs(host_shift(6) - host_shift(10) - step_offset - 0.001557683557 mag) < 1e-11 mag
+  assuming regime.cand.panel,
+      regime.cand.fixed_periods,
+      regime.cand.second_crossing,
+      ontology.cand.central_screen,
+      calibration.cand.programme,
+      calibration.cand.field_step
+  expect conditional_result
+  by interval_enclosure

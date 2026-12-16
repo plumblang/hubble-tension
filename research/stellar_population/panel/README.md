@@ -118,6 +118,11 @@ change in the matched selection below.
 
 ## When the detected stars change
 
+The [archive test](../survey/README.md) checks the illustrative cuts
+against the actual published membership and the exposures in all eleven
+fields. It also tests which patterns a time-dependent calibration can
+reproduce.
+
 This stress test treats the already selected 515 stars as the entire parent
 set. The printed R22 Table 2 F160W magnitude $H_i$ is a **proxy** for a
 noiseless discovery measurement. A physical shift also brightens that
