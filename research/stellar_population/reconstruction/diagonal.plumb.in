@@ -1,0 +1,106 @@
+role projection.curve
+
+assumption regime.plot: regime
+    "Explore the empirical rounding equation for the plotting errors. This is a check on attachments only. Never add plotting errors to a likelihood."
+
+assumption stat.components: statistical
+    "The statistical diagonal contains the squared grid term minus the squared peculiar velocity error, one host variance and a nonnegative remainder. In the continuous cap test let the grid term vary freely within the plotting relation."
+
+assumption regime.axes: regime
+    "Use the proposed covariance order for the grid. External grouping supplies one limiting curve per host and the largest diagonal sum per equal-redshift set."
+
+assumption stat.unbiased: statistical
+    "Hold the original retained FITS design and covariance fixed. The external GLS solution gives the minimum host variances for unbiased linear estimators."
+
+artifact indices: Axes
+  from "curves.json"
+  rows 77
+
+artifact curves: CSV[mag, mag, mag, mag^2, mag^2, Dimensionless, mag^2, mag^2, mag^2, mag^2, mag^2, Dimensionless, Dimensionless]
+  layout table
+  labels "id"
+  from "curves.csv"
+  axes indices
+  rows 77
+
+def cell = 1e-8 * (1 mag)^2
+
+def extra(s: mag^2, k, p: mag, v: mag^2): mag^2 when k >= 0 = s - k^2 * cell + p^2 - v
+
+def cap(st: mag^2, d: mag, h: mag, p: mag): mag^2 = st + cell - (d - h)^2 + (p + 0.00005 mag)^2
+
+claim grid: sum(
+    r in curves,
+    if (r["d"] - r["half"])^2 <= r["t"] + cell * r["k"]^2
+        and r["t"] + cell * r["k"]^2 <= (r["d"] + r["half"])^2
+        and (r["d"] - r["half"])^2 > r["t"] + cell * (r["k"] - 1)^2
+        and r["t"] + cell * (r["k"] + 1)^2 > (r["d"] + r["half"])^2 then
+        1
+    else
+        0
+)
+    == 77
+  assuming regime.plot, regime.axes
+  expect conditional_result
+  by exact_rational
+
+def count_extra(n) =
+    sum(
+        r in curves,
+        if extra(r["s"], r["k"], r["p"], r["minimum"]) == n * (0.05 mag)^2 then 1 else 0
+    )
+
+claim extra_terms: count_extra(0) == 56
+    and count_extra(1) == 9
+    and count_extra(2) == 10
+    and count_extra(3) == 2
+    and sum(r in curves, if abs(r["minimum"] - r["trial"]) < 1.83 * cell then 1 else 0) == 77
+  assuming regime.plot, regime.axes, stat.components
+  expect conditional_result
+  by exact_rational
+
+def n_bad =
+    sum(
+        r in curves,
+        if r["bound"] > cap(r["maximum"], r["d"], r["half"], r["p"]) then r["wide"] else 0
+    )
+
+claim caps: n_bad == 7
+    and sum(r in curves, r["wide"]) == 37
+    and sum(r in curves, r["selected"]) == 37
+    and sum(
+        r in curves,
+        if r["bound"] > cap(r["s"] + r["t"], r["d"], r["half"], r["p"]) then r["selected"] else 0
+    )
+        == 8
+    and sum(
+        r in curves,
+        if r["trial"] <= cap(r["s"] + r["t"], r["d"], r["half"], r["p"]) then 1 else 0
+    )
+        == 77
+    and sum(
+        r in curves,
+        if cap(r["positional"], r["d"], r["half"], r["p"]) < 0 * cell then 1 else 0
+    )
+        == 2
+  assuming regime.plot, regime.axes, stat.components, stat.unbiased
+  expect conditional_result
+  by exact_rational
+
+claim same_inputs: n_bad == 0
+  assuming regime.plot, regime.axes, stat.components, stat.unbiased
+  expect conflict certified_enclosure
+  by interval_enclosure
+
+claim positional: sum(
+    r in curves,
+    if cap(r["positional"], r["d"], r["half"], r["p"]) >= 0 * cell then 1 else 0
+)
+    == 77
+  assuming regime.plot, stat.components
+  expect conflict certified_enclosure
+  by interval_enclosure
+
+claim negative_extra: extra(cell, -1, 0 mag, cell) == cell
+  expect blocked domain_violation
+  by interval_enclosure

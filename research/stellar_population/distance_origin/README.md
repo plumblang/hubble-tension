@@ -58,6 +58,10 @@ plus a common offset leaves a 0.000173264 mag minimum excess. These
 discrepancies rule out the specified explanations within this design.
 The production calculation remains unidentified.
 
+A [separate diagonal calculation](../reconstruction/DIAGONAL.md)
+compares all 37 implied variance limits with the same prior trial
+and tests the unmodified noise under every equal-redshift permutation.
+
 The release history distinguishes the [design and outcome files](https://github.com/PantheonPlusSH0ES/DataRelease/commit/b16cf6774e4a01d031bfd5a48b39bb854be68067)
 and [R22 covariance](https://github.com/PantheonPlusSH0ES/DataRelease/commit/1faa539df3799929ee1a17122f769c1ee3bf6c11)
 from the later [Pantheon+ table and combined matrices](https://github.com/PantheonPlusSH0ES/DataRelease/commit/7fc680548d1ea9fe6ee983a89d8b5635bb5784a8).

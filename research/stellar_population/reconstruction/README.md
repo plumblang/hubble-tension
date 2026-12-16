@@ -8,6 +8,10 @@ and all fitted host corrections positive, a second pair still differs by
 Within each pair the two distance covariances are identical. The covariance
 can differ between pairs. None is a measurement of the production covariance.
 
+A separate [diagonal test](DIAGONAL.md) examines a possible decomposition
+of the statistical errors. Even allowing every printed-redshift tie, it
+conflicts with the unmodified R22 noise in seven hosts.
+
 ## Which calculation is available?
 
 The historical inputs come from [DataRelease at c447f0f](https://github.com/PantheonPlusSH0ES/DataRelease/tree/c447f0fea703fcd0fff57de5000947b5ca81286b).
