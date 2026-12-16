@@ -189,6 +189,14 @@ def base_library(binary, root, work):
     use_data(root)
     std = work / "std"
     shutil.copytree(root / "std", std)
+    write_mapped_data(std)
+    execute(binary, work, "lock", "std")
+    if digest(std / "lock.json") != MAPPED_STD:
+        raise ValueError("mapped shape, calibration or cross block changed")
+    return std
+
+
+def write_mapped_data(std):
     data = std / "data"
     with (IMPACT / "bins.csv").open() as stream:
         bins = [r for r in csv.DictReader(stream) if r["arm"] == "mapped"]
@@ -210,10 +218,6 @@ def base_library(binary, root, work):
     (data / "pantheon_calibrator_shape_cross.csv").write_text(
         ",".join(b["cross_mag2"] for b in bins) + "\n"
     )
-    execute(binary, work, "lock", "std")
-    if digest(std / "lock.json") != MAPPED_STD:
-        raise ValueError("mapped shape, calibration or cross block changed")
-    return std
 
 
 # Bound calibrated weight / target share under all possible non-positional

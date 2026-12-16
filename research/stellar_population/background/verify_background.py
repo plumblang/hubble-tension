@@ -17,6 +17,9 @@ import attachment as at  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 from central_check import digest, read, require  # noqa: E402
 
+sys.path.append(str(HERE.parents[1] / "pantheon_impact"))
+from input_identity import CURRENT, same_inputs  # noqa: E402
+
 LOCK = "a0fb07014cbe2afb076dbd1d8c3bc6aa712dd980e5011f733ea102366223d8c8"
 TEMPLATE = "0881d84debc45885185980673c1dd263cb0e700cbfb15b57a809e74ec61f9ebb"
 DOMAINS = "3f7b870e42cbabe7cff132e57b7d1ef3259f0897fa35c7e5e9195188531a8d53"
@@ -229,15 +232,21 @@ def verify_native(plumb, std, source, work, case, replay):
 def verify(plumb, root, pp, domains, work, replay):
     digests, template = verify_inputs(pp, domains)
     work.mkdir(parents=True, exist_ok=replay)
-    at.use_data(root)
     std = root / "std"
+    indexed = digest(std / "lock.json") == CURRENT
+    same_inputs(std / "lock.json", indexed=indexed)
+    os.environ["PLUMB_STD_DATA_DIR"] = str(std)
     at.execute(plumb, root, "lock", "--check", "std")
     verify_bins(std, "positional")
     at.execute(plumb, HERE, "validate", ".")
     for tag in CLAIMS:
         verify_native(plumb, std, HERE, work / ("support-" + tag), tag, replay)
-    base = work / "std" if replay else at.base_library(plumb, root, work)
-    binds(base / "lock.json", at.MAPPED_STD)
+    base = work / "std"
+    if not replay:
+        shutil.copytree(std, base)
+        at.write_mapped_data(base)
+        at.execute(plumb, work, "lock", "std")
+    same_inputs(base / "lock.json", at.MAPPED_STD, indexed=indexed)
     at.execute(plumb, work, "lock", "--check", "std")
     verify_bins(base, "mapped")
     for name, label in ARMS.items():
@@ -254,7 +263,7 @@ def verify(plumb, root, pp, domains, work, replay):
             (source / "point.plumb").write_text(content)
             at.execute(plumb, source, "lock", ".", "--std", lib)
         if lib != std:
-            binds(lib / "lock.json", digests[name])
+            same_inputs(lib / "lock.json", digests[name], indexed=indexed)
             at.execute(plumb, dest, "lock", "--check", "std")
         require(
             (source / "point.plumb").read_text() == content, "different witness module"

@@ -131,3 +131,11 @@ The three analytic modules give 18 expectations. Four further receipts
 check the parameter assignments in [the proposal](point.plumb.in).
 The study pin, packaged 0.4.0 and development build `40edd462` reproduced
 all seven receipt bodies. No generated study replaces a campaign input.
+
+Plumb `2c57ef83` also reproduced the 18 expectations and all four
+witnesses on a fresh run and replay. [The input check](../../pantheon_impact/input_identity.py)
+authenticates the complete new index of 121 axis roles and checks that
+the remaining lock bytes match each archived scientific input exactly.
+The receipts retain the actual compiler and library hashes. The tests
+in [test_input_identity.py](../../pantheon_impact/test_input_identity.py)
+reject a changed role, a changed covariance pin and a duplicate field.
