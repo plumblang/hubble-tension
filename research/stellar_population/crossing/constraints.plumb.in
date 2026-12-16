@@ -19,7 +19,10 @@ assumption calibration.cand.positional: calibration
     "The released non-supernova fit and positional Pantheon+ projection are the distance estimator. The outer check bounds the total absolute rounding error in its signed weights by 1e-13. Coefficients in the rows use units of 1e-10. The final normalized magnitude differences have coordinate errors below 1e-11 mag."
 
 assumption calibration.cand.relative: calibration
-    "Permit a common additive shift within NGC 5643. In each model allow an additional signed multiple up to one in magnitude of its current F160W inverse sensitivity trend with unknown nonnegative normalized exposure weights. Hold the intrinsic period and colour relation fixed."
+    "Permit a common additive shift within each galaxy. In each model allow a signed multiple up to one in magnitude of its current F160W inverse sensitivity trend with unknown nonnegative normalized exposure weights."
+
+assumption calibration.cand.fixed_relation: calibration
+    "Hold the intrinsic period, abundance and colour relation fixed in the repeat."
 
 assumption stat.cand.two_contrasts: statistical
     "A fresh repeat would deliver independent Gaussian errors of equal standard deviation on three individual magnitudes, including their reference predictions. Use two one-sided tests each of size 0.0025. Require at least 0.90 power on whichever contrast is separated. The outer check encloses the normal quantiles."
@@ -300,6 +303,7 @@ claim common_host: branch_gap > 0.0042344876 mag
   assuming regime.cand.repeat,
       regime.cand.individual,
       calibration.cand.positional,
+      calibration.cand.fixed_relation,
       calibration.cand.relative
   expect conditional_result
   by interval_enclosure
@@ -309,6 +313,7 @@ claim sufficient_precision: branch_gap - 2 * drift_width
   assuming regime.cand.repeat,
       regime.cand.individual,
       calibration.cand.positional,
+      calibration.cand.fixed_relation,
       calibration.cand.relative,
       stat.cand.two_contrasts
   expect conditional_result

@@ -1,0 +1,135 @@
+import panel
+import law
+import constraints
+
+assumption calibration.cand.common_slopes: calibration
+    "Let the two models have different fitted linear coefficients of log period and abundance. Require each model to use its own coefficients in both NGC 5643 and NGC 4639. Use the fixed R22 covariates. Each galaxy can have its own zero point."
+
+assumption calibration.cand.independent_slopes: calibration
+    "In the repeat alone give the calibration rival a separate NGC 5643 intercept and linear period slope. Keep the screened controls unchanged. Permit each target its own convex exposure weights."
+
+assumption stat.cand.controlled: statistical
+    "A fresh repeat would supply 33 independent Gaussian measurements with equal standard deviations, including prediction errors. Each of the two one-sided tests uses size 0.0025. Require power at least 0.90 on a separated contrast."
+
+artifact references: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table
+  labels "id"
+  from "data/controls.csv"
+  axes tracers
+  rows 515
+
+claim control_rows: sum(
+    r in references,
+    if r["group"] == 11 and r["lo"] == 19371352 and r["hi"] == 19371355 then 1 else 0
+)
+    == 30
+    and sum(
+        r in references,
+        if r["group"] == 5
+            and (r["row"] == 1732 or r["row"] == 1851 or r["row"] == 1852)
+            and r["lo"] == 19469945
+            and r["hi"] == 19494978 then
+            1
+        else
+            0
+    )
+        == 3
+    and sum(r in stars, if r["group"] == 11 and responds(r["potential"]) == 0 then 1 else 0) == 30
+  assuming regime.cand.repeat, ontology.cand.central_screen, calibration.cand.relative
+  expect conditional_result
+  by exact_rational
+
+def sign_for(row, i, j) = if row == i then 1 else if row == j then -1 else 0
+
+claim directed_pairs: sum(
+    r in references,
+    if r["group"] != 11 and r["num1"] / r["den1"] == sign_for(r["row"], 1852, 1851) then 1 else 0
+)
+    == 485
+    and sum(
+        r in references,
+        if r["group"] != 11 and r["num2"] / r["den2"] == sign_for(r["row"], 1851, 1732) then
+            1
+        else
+            0
+    )
+        == 485
+  assuming regime.cand.repeat, calibration.cand.common_slopes
+  expect conditional_result
+  by exact_rational
+
+claim slope_cancellation: sum(r in references, r["num1"] / r["den1"]) == 0
+    and sum(r in references, r["num2"] / r["den2"]) == 0
+    and sum(r in references, r["p"] * r["num1"] / r["den1"]) == 0
+    and sum(r in references, r["p"] * r["num2"] / r["den2"]) == 0
+    and sum(r in references, r["z"] * r["num1"] / r["den1"]) == 0
+    and sum(r in references, r["z"] * r["num2"] / r["den2"]) == 0
+  assuming regime.cand.repeat, calibration.cand.common_slopes
+  expect conditional_result
+  by exact_rational
+
+claim weight_bounds: sum(r in references, abs(r["num1"] / r["den1"])) < 4.265
+    and sum(r in references, abs(r["num2"] / r["den2"])) < 4.265
+    and sum(r in references, (r["num1"] / r["den1"])^2) < 2.234
+    and sum(r in references, (r["num2"] / r["den2"])^2) < 2.234
+  assuming regime.cand.repeat, calibration.cand.common_slopes
+  expect conditional_result
+  by exact_rational
+
+def control_width: mag = 2.5 mag * log10(19371355 / 19371352)
+
+def robust_gap: mag = branch_gap - 2 * drift_width - 2.265 * control_width
+
+claim remains_separated: control_width < 1.6815e-7 mag
+    and robust_gap > 0.00144398 mag
+    and robust_gap > 2 * 4.265 * 0.000169 mag
+    and robust_gap > (2.80703377 + 1.28155157) * sqrt(2.234) * 0.000236 mag
+  assuming regime.cand.repeat,
+      regime.cand.individual,
+      ontology.cand.central_screen,
+      calibration.cand.positional,
+      calibration.cand.common_slopes,
+      calibration.cand.relative,
+      stat.cand.controlled
+  expect conditional_result
+  by interval_enclosure
+
+-- One admissible second-crossing example. The independent NGC 5643 zero
+-- point includes the field step and the lowest available time correction.
+def to_supply(p): mag = gain(enhancement) * kappa(p) - (0.06956 mag - 0.011744 mag * p)
+
+def interpolate(offset: mag, span: mag) when span > 0 mag = offset / span
+
+def can_match =
+    sum(
+        r in references,
+        if r["row"] == 1732 or r["row"] == 1851 or r["row"] == 1852 then
+            let share = interpolate(to_supply(r["p"]), drift_width) in
+            if share > 0 and share < 1 then 1 else 0
+        else
+            0
+    )
+
+claim independent_slope_witness: can_match == 3
+  assuming regime.cand.repeat,
+      regime.cand.fixed_periods,
+      regime.cand.second_crossing,
+      ontology.cand.central_screen,
+      calibration.cand.relative,
+      calibration.cand.independent_slopes
+  expect conditional_result
+  by interval_enclosure
+
+claim survives_host_slope: can_match < 3
+  assuming regime.cand.repeat,
+      regime.cand.fixed_periods,
+      regime.cand.second_crossing,
+      ontology.cand.central_screen,
+      calibration.cand.relative,
+      calibration.cand.independent_slopes
+  expect conflict certified_enclosure
+  by interval_enclosure
+
+claim absent_span: interpolate(0.001 mag, 0 mag) >= 0
+  expect blocked domain_violation
+  by exact_rational

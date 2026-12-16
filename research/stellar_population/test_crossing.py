@@ -10,6 +10,7 @@ import unittest
 import numpy as np
 
 import crossing_check as check
+import crossing_controls as controls
 import crossing_rows as rows
 
 
@@ -83,7 +84,7 @@ class Data(unittest.TestCase):
             value = sum(d.t[: rows.COUNT][d.system.groups[: rows.COUNT] == h])
             self.assertLess(abs(F(value, rows.GRID) - w), rows.RADIUS)
         lock = rows.old.read(rows.SRC / "reviewed.lock")
-        for key, data in rows.sources(d, self.r, self.p):
+        for key, data in rows.sources(d):
             if key.startswith("data/"):
                 self.assertEqual(
                     hashlib.sha256(data).hexdigest(), lock["artifacts"][key]["sha256"]
@@ -110,7 +111,7 @@ class Data(unittest.TestCase):
             self.assertLess(1000 * (diff + rows.ROUNDING), limit)
 
     def test_selection_stable_to_rounding_and_allocation(self):
-        stars = rows.panel_data(self.r, self.p)
+        stars = self.d.sample
         for gain, k in product((0.01287654829, 0.015170495), (4.11, 5.17)):
             delta = gain * k * (stars.group < 9)
             for offset in (-0.005, 0.005):
@@ -118,3 +119,36 @@ class Data(unittest.TestCase):
                 self.assertEqual(cut.sum(), 512)
                 np.testing.assert_equal(cut, stars.hband <= 26.61)
                 self.assertTrue(set(rows.PIVOTS).issubset(stars.indices[cut]))
+
+    def test_remove_shared_slopes_and_zero_points(self):
+        d = self.d.sample
+        q = controls.contrasts(d)
+        coeff = q.astype(float)
+        np.testing.assert_allclose(coeff @ d.assignment, 0, atol=1e-15)
+        np.testing.assert_allclose(coeff @ d.period, 0, atol=1e-15)
+        np.testing.assert_allclose(coeff @ d.metal, 0, atol=1e-15)
+        # Solve the rectangular system directly rather than forming its Gram matrix.
+        idx = np.flatnonzero(d.group == 10)
+        basis = np.column_stack((np.ones(515), d.period, d.metal))
+        for row, (a, b) in zip(coeff, controls.PAIRS, strict=True):
+            i, j = [np.flatnonzero(d.indices == n)[0] for n in (a, b)]
+            w = np.linalg.lstsq(basis[idx].T, basis[j] - basis[i], rcond=None)[0]
+            np.testing.assert_allclose(row[idx], w, atol=2e-15, rtol=0)
+        np.testing.assert_allclose(
+            np.sqrt(np.diag(coeff @ d.metric @ coeff.T)) * 1000,
+            [747.6175244, 570.0325407],
+            atol=1e-7,
+            rtol=0,
+        )
+
+    def test_independent_slope_matches_the_three_targets(self):
+        d = self.d.sample
+        active = np.isin(d.indices, list(rows.PIVOTS))
+        widths = 2.5 * np.log10(19494978 / 19469945)
+        shift = 0.06956 - 0.011744 * d.period[active]
+        weights = (d.signal[active] - shift) / widths
+        self.assertTrue(np.all((weights > 0) & (weights < 1)))
+        np.testing.assert_allclose(
+            shift + widths * weights, d.signal[active], atol=1e-15
+        )
+        self.assertEqual(active.sum(), 3)

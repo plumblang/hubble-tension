@@ -7,12 +7,13 @@ from pathlib import Path
 
 import numpy as np
 
+import crossing_controls
 from crowding_dual import GRID, RADIUS, calibration
 from crowding_models import COUNT, SLOPE, slopes
 from crowding_rows import System, build, packed, require
 from m31 import pp_weights
 from panel_check import PANEL, old
-from panel_rows import COUNTS, HOSTS, STEP, build as panel_data
+from panel_rows import COUNTS, HOSTS, STEP, Panel, build as panel_data
 from survey_response import table
 
 SRC = Path(__file__).resolve().parent / "crossing"
@@ -49,6 +50,7 @@ def clip(second, third, plateau):
 @dataclass(frozen=True)
 class Design:
     system: System
+    sample: Panel
     t: np.ndarray
     weights: tuple
     active: np.ndarray
@@ -135,18 +137,31 @@ def design(r22, pp):
         "population": clip(second, third, PLATEAU) * active,
         "all_hosts": clip(second, third, ALL_PLATEAU) * active,
     }
-    return Design(x, t, weights, active, panel, second, third, assigned, examples)
+    return Design(
+        x,
+        panel_data(r22, pp),
+        t,
+        weights,
+        active,
+        panel,
+        second,
+        third,
+        assigned,
+        examples,
+    )
 
 
-def sources(data, r22, pp):
+def sources(data):
     for name, path in (
         ("law", old.WORKSPACE / "law.plumb"),
         ("panel", PANEL / "panel.plumb.in"),
         ("constraints", SRC / "constraints.plumb.in"),
         ("comparison", SRC / "comparison.plumb.in"),
+        ("controls", SRC / "controls.plumb.in"),
     ):
         yield name + ".plumb", path.read_bytes()
-    for name, content in panel_data(r22, pp).raw():
+    yield "data/controls.csv", crossing_controls.sources(data.sample)
+    for name, content in data.sample.raw():
         if name in ("stars.csv", "tracers.json"):
             yield "data/" + name, content
     for name, content in data.system.raw():

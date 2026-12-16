@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from scipy.special import ndtr, ndtri
 
+import crossing_controls
 from crossing_rows import (
     ALL_PLATEAU,
     COUNT,
@@ -30,7 +31,7 @@ from panel_check import Run, output
 from panel_information import bounds
 from panel_rows import HOSTS, WEIGHTS, inj
 
-LOCK = "6dfc7f0139c6cd3fef04da3d87d6a224ab4243d41bae3cbb38b3c31bbd7e1e6b"
+LOCK = "13c6c3116915598be63c3e60ecc8a20cee6816824cffbc62ac16a0fdb10a2f7a"
 CHECKS = set(
     """field_mask second_grid third_grid discrete_choices conditional_means
     whole_sample strength_range no_response normalizations pivotal_rows individual_floor
@@ -46,21 +47,39 @@ BOUNDS = {
 }
 
 
-def constraints(items):
-    require(set(items) == CHECKS, "missing constraint")
+def constraints(items, controls=False):
+    checked = CHECKS
+    refused, conflict, kind = "no_response", "same_floor_for_means", "exact_witness"
+    if controls:
+        checked = {
+            "absent_span",
+            "control_rows",
+            "directed_pairs",
+            "slope_cancellation",
+            "weight_bounds",
+            "remains_separated",
+            "independent_slope_witness",
+            "survives_host_slope",
+        }
+        refused, conflict, kind = (
+            "absent_span",
+            "survives_host_slope",
+            "certified_enclosure",
+        )
+    require(set(items) == checked, "missing constraint")
     for name, item in items.items():
         state = item["disposition"]
-        if name == "no_response":
+        if name == refused:
             require(
                 state["disposition"] == "blocked"
                 and state["reason"] == "domain_violation",
                 "missing refusal",
             )
-        elif name == "same_floor_for_means":
+        elif name == conflict:
             require(
                 state["outcome"]["outcome"] == "conflict"
-                and state["outcome"]["kind"] == "exact_witness",
-                "missing population conflict",
+                and state["outcome"]["kind"] == kind,
+                "missing conflict",
             )
         else:
             require(state["outcome"]["outcome"] == "conditional_result", name)
@@ -208,11 +227,13 @@ def run(binary, r22, pp, std, work, replay):
     )
     d = design(r22, pp)
     calibration_error(d)
-    for path, data in sources(d, r22, pp):
+    for path, data in sources(d):
         output(exp.source / path, data, replay)
     exp.execute("lock", "--check", ".")
     exp.execute("validate", ".", local_std=False)
     constraints(exp.check("constraints"))
+    constraints(exp.check("controls"), controls=True)
+    output(work / "controls.csv", crossing_controls.report(d.sample).encode(), replay)
     for path, rows in refit(r22, d, exp.check("comparison")).items():
         output(work / path, rows.encode(), replay)
     print("Both crossing regimes verified. Development inputs only.")

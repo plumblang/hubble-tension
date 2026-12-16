@@ -134,6 +134,59 @@ The corresponding historical *pair* standard deviations are **708.195
 and 529.636 mmag** from the actual principal covariance. A common-mode
 cancellation alone leaves this design far short of a usable experiment.
 
+## What if the slopes are fitted?
+
+Use the 30 screened NGC 4639 stars to remove a common linear period
+and abundance response from each contrast. The two explanations can
+use different fitted coefficients. Within each explanation these
+coefficients must be shared by NGC 5643 and NGC 4639.
+
+Write $Q$ for the 30 rows $(1,p_i,Z_i)$ in the control, using the
+released R22 design columns 38, 41 and 43, zero-based. For a target
+pair $i,j$ let $d=(0,p_i-p_j,Z_i-Z_j)^T$. Add the weighted control
+measurements with
+
+$$
+w=-Q(Q^T Q)^{-1}d.
+$$
+
+The [construction](../crossing_controls.py) uses exact rational values of
+the stored covariates. This is the minimum Euclidean norm solution to
+$Q^T w=-d$. The [Plumb checks](controls.plumb.in) verify both signed
+differences, cancellation of each galaxy's zero point and of both
+shared slopes, and bounds on the weights. The controls have no stellar
+response under the central field. A change to the field, covariates or
+catalogue requires renewed checks.
+
+| Target difference | Sum of absolute control weights | Squared norm including targets | Historical standard deviation (mmag) |
+|---|---:|---:|---:|
+| C minus B | 2.264221 | 2.233419 | 747.618 |
+| B minus A | 1.991239 | 2.180976 | 570.033 |
+
+All 30 controls share F160W extrema with ratio $19371355/19371352$.
+Their width $D_c$ is below 0.00016815 mmag. The constant part cancels,
+so for each model the maximum control contribution is half the width
+times $\sum |w|$. Including both models gives a residual gap exceeding
+$4.2344876 - 2(1.3950619) - 2.265 D_c >$ **1.44398 mmag** in at least
+one contrast. If an additional deterministic calibration error per
+star per model is bounded by $B$ mmag, subtract $2(4.265)B$ from this
+guarantee. At zero extra bias the same two-test rule is sufficient at
+0.236 mmag independent Gaussian error per star. The historical noise
+includes the control penalty and correlations. Even perfect geometry
+does not supply this precision.
+
+**An explicit failure with independent slopes.** Keep the old transfer
+and take the original all-second-crossing assignment. In the repeat,
+give the calibration rival an independent intercept and slope in NGC 5643.
+Absorb the field step and the earliest sensitivity offset into the
+intercept. Take $69.56-11.744p_i$ mmag. The additional amounts needed
+to match A, B and C are about 0.012, 1.147 and 0.012 mmag respectively.
+Each lies strictly inside the 1.395062 mmag drift interval. A convex
+combination of each star's two limiting exposures therefore matches
+all three means. Leave the screened controls unchanged. This counterexample
+matches the two controlled contrasts only. It implies no match on
+other target stars, and no evidence that these weights were used.
+
 ## What if all the equations are retained?
 
 For one fresh Gaussian repeat with R22 covariance $V$, the most powerful
@@ -187,6 +240,7 @@ python3 -B -m unittest test_crossing
 ```
 
 The output includes `summary.csv`, arithmetic and refitted host changes
-in `hosts.csv`, the generated workspace and two receipt directories.
+in `hosts.csv`, the covariance and weights summary in `controls.csv`,
+the generated workspace and three receipt directories.
 The cases are design checks with a prescribed historical transfer.
 No new outcome or study admission follows from them.
