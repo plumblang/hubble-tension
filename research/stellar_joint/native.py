@@ -33,13 +33,13 @@ def command(binary, work, env, *args):
         )
 
 
-def stage(work, arm, x, mask, p, cal):
+def write_observation(work, p, cal, coordinates):
     work.mkdir(parents=True)
     data = work / "data"
     data.mkdir()
     items = [
-        dict(id=f"pp_{i:04d}", role="joint.calibrator", unit="mag", coordinate=f"d={d}")
-        for i, d in zip(cal, mask, strict=True)
+        dict(id=f"pp_{i:04d}", role="joint.calibrator", unit="mag", coordinate=d)
+        for i, d in zip(cal, coordinates, strict=True)
     ]
     items.extend(
         dict(
@@ -68,6 +68,10 @@ def stage(work, arm, x, mask, p, cal):
     if not np.array_equal(covariance, covariance.T):
         raise ValueError("Joint covariance is asymmetric")
     fits.writeto(data / "covariance.fits", covariance.astype(">f8"))
+
+
+def stage(work, arm, x, mask, p, cal):
+    write_observation(work, p, cal, (f"d={d}" for d in mask))
     (work / "full.plumb").write_text(
         Template((joint.HERE / "full.plumb.in").read_text()).substitute(
             assignment="release position"

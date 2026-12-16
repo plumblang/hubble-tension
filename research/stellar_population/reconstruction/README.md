@@ -269,6 +269,31 @@ The projection check and both audits share a workspace lock. Every
 decision is checked against independent scores using unrounded transfers.
 Each pair agrees on all seven non-ladder cuts, including the shape failure.
 
+## Test the same maps on all 77 calibrators
+
+The calibration and 20-bin shape reduction retains 21 coordinates. Are
+the two stellar maps also distinguished by the 76 calibrator contrasts
+that it omits? For the period-dependent injection and original point,
+the omitted scores differ by only **0.07789**. Most of the difference
+in the joint supernova score comes from the retained coordinates.
+
+| Map at the original point, positional order | Retained 21 | Conditional 76 | Direct 97 |
+| --- | ---: | ---: | ---: |
+| Lower | 47.95423 | 55.75877 | 103.71300 |
+| Upper | 46.87428 | 55.68088 | 102.55516 |
+
+For each of the eight pairs above, [contrasts.py](contrasts.py) checks
+the same 37 signed projections used by the scalar comparison and the
+host identity on each light curve. A new [Plumb comparison](contrasts.plumb.in)
+uses one locked observation per assignment, with the host index as a
+coordinate. The stellar changes enter the theory. Plumb evaluates the
+full 97-coordinate Gaussian score with the signed cross block and no
+extra acceptance cut. Python checks equality with the retained score
+plus the [conditional contrast score](../../stellar_joint/README.md#the-factorization)
+for all 16 predictions. The old constant-within-host examples use
+different parameters. Neither comparison recovers the other 1,278
+shape contrasts or the production transfer.
+
 ## Replay
 
 Use the historical [input directories](../CROSSWALK.md#replay) including
@@ -299,7 +324,13 @@ It also works in projection-only mode. Use a fresh output directory.
 MAPPED="$work/impact/new/mapped/std"
 python -B order_sensitivity.py "$PLUMB" "$STD" "$MAPPED" "$R22_INPUTS" "$PP_INPUTS" "$work/orders"
 python -B order_sensitivity.py "$PLUMB" "$STD" "$MAPPED" "$R22_INPUTS" "$PP_INPUTS" "$work/orders" --replay
+python -B -m unittest -v test_contrasts
+python -B contrasts.py "$PLUMB" "$PLUMB_SOURCE" "$MAPPED" "$R22_INPUTS" "$PP_INPUTS" "$work/orders" "$work/contrasts"
+python -B contrasts.py "$PLUMB" "$PLUMB_SOURCE" "$MAPPED" "$R22_INPUTS" "$PP_INPUTS" "$work/orders" "$work/contrasts" --replay
 ~~~
 
-The 24 receipts belong to these additional experiments. They are
-separate from the 246 archived primary audits.
+Here `PLUMB_SOURCE` is the source checkout containing `STD`. The 24
+receipts for the order comparison and eight further receipts for the
+97-coordinate comparisons are separate from the 246 archived primary
+audits. The latter comparison exports all 16 rows to `contrasts.csv`
+in the new contrasts directory.

@@ -320,10 +320,12 @@ def fixed_shape(zbin):
 
 
 def scores(p, mask, step, shape_prediction):
+    return contrast_scores(p, p["cal"] - step * mask + 19.408, shape_prediction)
+
+
+def contrast_scores(p, e_cal, shape_prediction):
+    """Factor the 97-coordinate score for the supplied calibration residual."""
     cc, k, c, w = (p[key] for key in ("cc", "k", "cross", "w"))
-    y = p["cal"]
-    shifted = y - step * mask
-    e_cal = shifted + 19.408
     e_shape = p["shape"] - shape_prediction
     residual = np.r_[e_cal, e_shape]
     full_cov = np.block([[cc, c], [c.T, k]])

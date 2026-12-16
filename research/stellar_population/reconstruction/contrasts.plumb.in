@@ -1,0 +1,55 @@
+import std.cosmology.lcdm (flat_lcdm_background)
+import std.cosmology.flrw (cosmo.redshift)
+import std.astronomy.supernovae.pantheon_plus (pantheon_calibrators_77, pantheon_disjoint_1298, sn.pantheon_disjoint_mb, calibration.pantheon_cepheid_distances, calibration.pantheon_disjoint)
+import std.astronomy.supernovae.shoes_2022 (calibration.shoes_2022_baseline, calibration.sn_standardization, r22_anand_common_events)
+import std.astronomy.ladder.parallax (ngc4258_maser, lmc_deb)
+import std.astronomy.ladder.mw_parallax (riess21_mw_inputs)
+
+role joint.host_index: Dimensionless
+role joint.calibrator(host: joint.host_index): mag
+
+assumption regime.joint_projection: regime
+    "The 77 Pantheon+ calibrators are indexed by the host from R22 Table 6. Use $assignment for both axes of STAT+SYS before selection. Project the 1298 disjoint curves onto the 20 shape bins and retain the signed cross block."
+assumption stat.joint_gaussian: statistical
+    "Treat the 77 calibrator magnitudes and 20 projected shape coordinates as one Gaussian vector."
+assumption regime.frozen_maps: regime
+    "Apply the two fixed stellar maps to the same 1555 stars. The signed host shifts, in mag, are calculated externally. Keep the sample, standardization and covariance fixed."
+
+artifact coordinates: Axes from "data/axes.json" rows 97
+artifact values: CSV[mag] layout table labels "id" from "data/values.csv" axes coordinates rows 97
+artifact covariance: FITS from "data/covariance.fits" axes coordinates, coordinates
+
+inference joint_observation: Vector[coordinates, mag] {
+  value values["value"]
+  noise gaussian(cov = covariance) assuming stat.joint_gaussian
+  derived from pantheon_calibrators_77, pantheon_disjoint_1298,
+      ngc4258_maser, lmc_deb, riess21_mw_inputs, r22_anand_common_events,
+      benchmark.pantheon_plus_magnitude_covariance,
+      benchmark.des_cid1248677, benchmark.sn2006ob_event
+  conditioned on fixed_joint_projection requires calibration.pantheon_cepheid_distances,
+      calibration.pantheon_disjoint, calibration.sn_standardization,
+      regime.joint_projection
+}
+
+table response(host_id, center_mag, change_mag)
+$rows
+
+theory frozen_pair extends flat_lcdm_background {
+  param side in [-1, 1]
+  assume regime.joint_projection, regime.frozen_maps
+  predict joint.calibrator(host) = M_B + lookup(r in response where r["host_id"] == host,
+      (r["center_mag"] + side * r["change_mag"]) * 1 mag)
+    assuming calibration.pantheon_cepheid_distances,
+        calibration.shoes_2022_baseline, calibration.sn_standardization,
+        regime.frozen_maps
+}
+
+compare lower: joint_observation ~ frozen_pair
+  at little_h = $h, b = $b, bc = $bc, M_B = $mb, delay = 0.25 Gyr, side = -1
+  expect compared
+  by gaussian_ldlt
+
+compare upper: joint_observation ~ frozen_pair
+  at little_h = $h, b = $b, bc = $bc, M_B = $mb, delay = 0.25 Gyr, side = 1
+  expect compared
+  by gaussian_ldlt
