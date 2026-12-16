@@ -109,7 +109,9 @@ the signs and gaps again against the unrounded calibration solutions.
 Plumb checks the inputs to the inequality, function values, derivatives
 at the two points, curvature constants, final arithmetic, two low-response
 conflicts, a third insufficient shift and a zero-variance refusal.
-The derivation above remains an explicit `math.supporting_plane` premise.
+The derivation above remains an explicit `math.supporting_plane` premise
+in these receipts. A separate [finite-change proof](../background_proof/README.md)
+verifies the implication in Lean and checks its coefficients with Arb.
 Python checks the assignment extrema, axes, source identities and
 receipt targets. The tests cross-check the projected covariance,
 derivatives and sensitivity to a changed shape input.

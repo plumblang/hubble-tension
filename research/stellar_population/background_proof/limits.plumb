@@ -1,0 +1,45 @@
+import std.cosmology.recombination (flrw_massive_nu)
+import std.math.quadrature (gauss_legendre_8)
+
+-- Conditions for a finite-step bound about the submitted shape point.
+def slope = 0.0172
+
+def lower_root = 0.946
+
+def quadratic = 0.412
+
+def remainder = 0.000122
+
+def root_margin(v) = 2 * quadratic * v * (1 + v)^2 - (v + 2)
+
+claim positive_nodes: sum(
+    r in gauss_legendre_8,
+    if r["weight"] > 0 and r["node"] > -1 and r["node"] < 1 then 1 else 0
+)
+    == 8
+  by exact_rational
+
+claim matter: flrw_massive_nu(1) > 0.000644024489375 and flrw_massive_nu(1) < 0.000644024489376
+  by interval_enclosure
+
+claim radius: 2 * 0.00592 / 0.69 < slope
+    and 0.001221 / 0.138 < slope
+    and (0.00592 / 0.69)^2 < 0.00008
+    and lower_root^2 < 1 - 6 * slope
+    and root_margin(lower_root) > 0
+    and quadratic * slope^2 < remainder
+    and 0.00008 / 2 < remainder
+  by exact_rational
+
+claim scale: 0 < 5 / ln(10) and 5 / ln(10) < 2.18 and 2.18 * 1.8 * remainder < 0.001 / 2
+  by interval_enclosure
+
+claim smaller_quadratic: 2 * 0.4 * lower_root * (1 + lower_root)^2 >= lower_root + 2
+  expect conflict certified_enclosure
+  by interval_enclosure
+
+def check_weighted_sum(s) when s > 0 = ln(s)
+
+claim empty_sum: check_weighted_sum(0) == 0
+  expect blocked domain_violation
+  by interval_enclosure
