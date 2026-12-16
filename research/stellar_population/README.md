@@ -134,6 +134,13 @@ test a change of depth recovers the same star IDs. Offsets below 2.198
 millimagnitudes per host then match all eleven means. The replay uses
 historical rows only.
 
+[Three stars in NGC 5643](crossing/README.md) distinguish a fixed
+crossing per Cepheid from a conditional mean over crossings. The
+smallest possible worst individual gap falls from 2.406 to 0.072 mmag
+on the panel. [The archive](survey/README.md) constrains a shared time
+trend, but cannot establish the survey recovery function. A literal
+26.61 mag infrared cut would discard three fitted stars.
+
 [The background test](crowding/README.md) separates a calibration
 error proportional to each star’s local background from a constant
 offset within a galaxy. In an ideal repeat of the full 3,138-equation

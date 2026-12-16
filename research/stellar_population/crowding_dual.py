@@ -74,7 +74,7 @@ def solve(x, v, factor, target, uncertainty=F(0), rhs=None):
     return Dual(z[:, 0], variance, correction + stationarity)
 
 
-def certify(d, pp, track):
+def calibration(d, pp):
     # Conditional on Plumb certifying the equilibrated covariance floor.
     factors = scales(d.x, d.v)
     require(max(factors) ** 2 <= FLOOR * NORM**2, "insufficient covariance floor")
@@ -82,6 +82,18 @@ def certify(d, pp, track):
     weights = pp_weights(pp, d.hosts[:37])["positional"]
     w = [weights[h] for h in d.hosts[:37]] + [F(0)] * 8
     t = solve(d.x, d.v, cov, w)
+    check_dual(t, len(d.v))
+    return t, cov
+
+
+def check_dual(dual, count):
+    require(dual.radius < F(1, 10**18), "loose dual bound")
+    # All sign and shape bounds use the same aggregate L1 budget.
+    require(count * (dual.radius * NORM + F(1, 2 * GRID)) < RADIUS, "weight radius")
+
+
+def certify(d, pp, track):
+    t, cov = calibration(d, pp)
     u = d.u
     a = [F(int(n), 1024 * UNIT) for n in integral(u, 10).T @ t.weights]
     penalty = NORM * t.radius * int(np.ceil(abs(u).sum()))
@@ -90,11 +102,6 @@ def certify(d, pp, track):
     # Tilt the statistic towards the residual of one difficult case. Its
     # response to every local background term stays identical to z's.
     robust = solve(*args, rhs=-2956 * track / (1 << 20))
-    for dual in (t, z, robust):
-        require(dual.radius < F(1, 10**18), "loose dual bound")
-        # Both CSV projections and all sign/shape bounds use this
-        # aggregate L1 budget, including the final decimal rounding.
-        require(
-            len(u) * (dual.radius * NORM + F(1, 2 * GRID)) < RADIUS, "weight radius"
-        )
+    for dual in (z, robust):
+        check_dual(dual, len(u))
     return t, z, robust, a

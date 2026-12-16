@@ -1,0 +1,364 @@
+import panel
+import law
+
+roles ladder {
+  equation: mag
+  coefficient: mag
+}
+
+assumption regime.cand.repeat: regime
+    "Keep the R22 periods, optical corrections, positions, membership and non-supernova covariance fixed. The nine responding panel hosts and nineteen other supernova hosts share one force enhancement. Controls and anchors are screened. The positional gain is refitted separately for each proposed allocation."
+
+assumption regime.cand.individual: regime
+    "Each responding Cepheid occupies either the second or third crossing at its measured period. Hold that assignment fixed in the repeat. The submitted stress case uses the third crossing throughout the eleven-host panel."
+
+assumption regime.cand.population: regime
+    "At each period allow the conditional mean to lie anywhere between the two interpolated crossing responses. Each example clamps one common coefficient to this interval for all active stars. This premise applies to means only."
+
+assumption calibration.cand.positional: calibration
+    "The released non-supernova fit and positional Pantheon+ projection are the distance estimator. The outer check bounds the total absolute rounding error in its signed weights by 1e-13. Coefficients in the rows use units of 1e-10. The final normalized magnitude differences have coordinate errors below 1e-11 mag."
+
+assumption calibration.cand.relative: calibration
+    "Permit a common additive shift within NGC 5643. In each model allow an additional signed multiple up to one in magnitude of its current F160W inverse sensitivity trend with unknown nonnegative normalized exposure weights. Hold the intrinsic period and colour relation fixed."
+
+assumption stat.cand.two_contrasts: statistical
+    "A fresh repeat would deliver independent Gaussian errors of equal standard deviation on three individual magnitudes, including their reference predictions. Use two one-sided tests each of size 0.0025. Require at least 0.90 power on whichever contrast is separated. The outer check encloses the normal quantiles."
+
+artifact equations: Axes
+  from "data/equations.json"
+  rows 3138
+
+artifact responses: CSV[Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless, Dimensionless]
+  layout table
+  labels "id"
+  from "data/crossings.csv"
+  axes equations
+  rows 3138
+
+table late_crossing(mass, third)
+  | m5 => 5, 3.67
+  | m6 => 6, 3.61
+  | m7 => 7, 3.79
+  | m8 => 8, 3.58
+  | m9 => 9, 3.46
+  | m10 => 10, 3.48
+  | m11 => 11, 3.58
+  | m12 => 12, 3.92
+  | m13 => 13, 3.95
+
+def third_slope(p) = 0.65 + interp_linear(late_crossing, "mass", "third", 10^(0.7705 + 0.2754 * p))
+
+claim field_mask: sum(r in responses, if r["active"] == responds(r["potential"]) then 1 else 0)
+    == 3138
+    and sum(r in responses, r["active"]) == 1555
+    and sum(r in responses, r["selected"]) == 515
+    and sum(r in responses, r["active"] * r["selected"]) == 476
+  assuming regime.cand.repeat, ontology.cand.central_screen
+  expect conditional_result
+  by exact_rational
+
+claim second_grid: sum(
+    r in responses,
+    if r["row"] < 2150 and abs(r["second"] - 10^10 * kappa(r["p"])) < 1 then 1 else 0
+)
+    == 2150
+  assuming regime.cand.repeat, regime.cand.fixed_periods, regime.cand.individual
+  expect conditional_result
+  by interval_enclosure
+
+claim third_grid: sum(
+    r in responses,
+    if r["row"] < 2150 and abs(r["third"] - 10^10 * third_slope(r["p"])) < 1 then 1 else 0
+)
+    == 2150
+  assuming regime.cand.repeat, regime.cand.fixed_periods, regime.cand.individual
+  expect conditional_result
+  by interval_enclosure
+
+claim discrete_choices: sum(
+    r in responses,
+    if (r["choice"] == 0 or r["choice"] == 1 and r["selected"] == 0 and r["active"] == 1)
+        and r["individual"]
+            == r["active"] * (if r["choice"] == 1 then r["second"] else r["third"]) then
+        1
+    else
+        0
+)
+    == 3138
+    and sum(r in responses, r["choice"]) == 33
+  assuming regime.cand.repeat, regime.cand.individual
+  expect conditional_result
+  by exact_rational
+
+def clipped(x, a, b) = max(min(a, b), min(x, max(a, b)))
+
+claim conditional_means: sum(
+    r in responses,
+    if r["population"] == r["active"] * clipped(44339195405, r["second"], r["third"]) then 1 else 0
+)
+    == 3138
+  assuming regime.cand.repeat, regime.cand.population
+  expect conditional_result
+  by exact_rational
+
+claim whole_sample: sum(
+    r in responses,
+    if r["all_hosts"] == r["active"] * clipped(44163868081, r["second"], r["third"]) then 1 else 0
+)
+    == 3138
+  assuming regime.cand.repeat, regime.cand.population
+  expect conditional_result
+  by exact_rational
+
+-- The original fit has signed weights. Maximize separately after multiplying.
+def upper =
+    sum(r in responses, r["active"] * max(r["t"] * r["second"], r["t"] * r["third"])) / 10^29
+
+def lower =
+    sum(r in responses, r["active"] * min(r["t"] * r["second"], r["t"] * r["third"])) / 10^29
+
+def strength(x): mag when x > 0 = 0.048 mag / x
+
+def minimum_gain: mag = 0.01287654829 mag
+
+claim strength_range: strength(upper + 1.2e-10) > minimum_gain
+    and strength(lower - 1.2e-10) < 0.015170495 mag
+    and 0.015170495 mag < gain(0.15)
+  assuming regime.cand.repeat, calibration.cand.positional, regime.cand.population
+  expect conditional_result
+  by interval_enclosure
+
+claim no_response: strength(0) > 0 mag
+  expect blocked domain_violation
+  by exact_rational
+
+def discrete_loading = 328005596605148648870394505226
+
+def panel_loading = 340233538496572908174348001425
+
+def full_loading = 338890838277659200427118053693
+
+def individual_gain: mag = strength(discrete_loading / 10^29)
+
+def population_gain: mag = strength(panel_loading / 10^29)
+
+def full_gain: mag = strength(full_loading / 10^29)
+
+claim normalizations: sum(r in responses, r["t"] * r["individual"]) == discrete_loading
+    and sum(r in responses, r["t"] * r["population"]) == panel_loading
+    and sum(r in responses, r["t"] * r["all_hosts"]) == full_loading
+    and abs(step_offset * sum(r in responses, r["active"] * r["t"]) / 10^19 - 0.048 mag) < 5e-13 mag
+  assuming regime.cand.repeat,
+      calibration.cand.positional,
+      calibration.cand.field_step,
+      regime.cand.individual,
+      regime.cand.population
+  expect conditional_result
+  by exact_rational
+
+claim pivotal_rows: sum(
+    r in responses,
+    if r["active"] == 1
+        and r["selected"] == 1
+        and (
+            r["row"] == 1732 and r["second"] == 44289320073 and r["third"] == 43054508394
+                or r["row"] == 1851 and r["second"] == 48302918276 and r["third"] == 41102188707
+                or r["row"] == 1852 and r["second"] == 50995136790 and r["third"] == 44390715691
+        ) then
+        1
+    else
+        0
+)
+    == 3
+    and sum(
+        r in stars,
+        if r["group"] == 5 and (r["row"] == 1732 or r["row"] == 1851 or r["row"] == 1852) then
+            1
+        else
+            0
+    )
+        == 3
+    and sum(
+        r in responses,
+        if r["active"] == 1
+            and (
+                r["row"] == 480 and r["second"] == 43930888943 and r["third"] == 43924983996
+                    or r["row"] == 1595 and r["second"] == 51000319179 and r["third"] == 44399179254
+            ) then
+            1
+        else
+            0
+    )
+        == 2
+  assuming regime.cand.repeat, regime.cand.fixed_periods, ontology.cand.central_screen
+  expect conditional_result
+  by exact_rational
+
+-- For one coefficient <= a and another >= b, multiply the signed errors by
+-- b and a. Their weighted sum loses the common gain for every possible value.
+def unavoidable(a, b): mag when 0 < a and a < b = (step_offset - 5e-13 mag) * (b - a) / (a + b)
+
+claim individual_floor: unavoidable(41102188708, 44390715690) > 0.002406197 mag
+    and unavoidable(44289320074, 48302918275) > 0.002406197 mag
+  assuming regime.cand.repeat,
+      regime.cand.individual,
+      calibration.cand.field_step,
+      calibration.cand.positional
+  expect conditional_result
+  by exact_rational
+
+claim population_floor: unavoidable(44289320074, 44390715690) > 0.0000715242 mag
+    and unavoidable(43930888944, 44399179253) > 0.0003316397 mag
+  assuming regime.cand.repeat,
+      regime.cand.population,
+      calibration.cand.field_step,
+      calibration.cand.positional
+  expect conditional_result
+  by exact_rational
+
+claim individual_ceiling: let g = individual_gain in
+let s = step_offset in
+sum(
+    r in responses,
+    if r["selected"] == 1
+        and abs(r["individual"] * g / 10^10 - r["active"] * s) + 1e-11 mag < 0.00240621 mag then
+        1
+    else
+        0
+)
+    == 515
+  assuming regime.cand.repeat,
+      regime.cand.individual,
+      calibration.cand.field_step,
+      calibration.cand.positional
+  expect conditional_result
+  by exact_rational
+
+claim population_ceiling: let g = population_gain in
+let s = step_offset in
+sum(
+    r in responses,
+    if r["selected"] == 1
+        and abs(r["population"] * g / 10^10 - r["active"] * s) + 1e-11 mag < 0.0000715243 mag then
+        1
+    else
+        0
+)
+    == 515
+  assuming regime.cand.repeat,
+      regime.cand.population,
+      calibration.cand.field_step,
+      calibration.cand.positional
+  expect conditional_result
+  by exact_rational
+
+claim full_ceiling: let g = full_gain in
+let s = step_offset in
+sum(
+    r in responses,
+    if abs(r["all_hosts"] * g / 10^10 - r["active"] * s) + 1e-11 mag < 0.0003316398 mag then
+        1
+    else
+        0
+)
+    == 3138
+  assuming regime.cand.repeat,
+      regime.cand.population,
+      calibration.cand.field_step,
+      calibration.cand.positional
+  expect conditional_result
+  by exact_rational
+
+claim same_floor_for_means: let g = population_gain in
+let s = step_offset in
+sum(
+    r in responses,
+    if r["selected"] == 1
+        and abs(r["population"] * g / 10^10 - r["active"] * s) < 0.002406197 mag then
+        1
+    else
+        0
+)
+    != 515
+  assuming regime.cand.repeat,
+      regime.cand.population,
+      calibration.cand.positional,
+      calibration.cand.field_step
+  expect conflict exact_witness
+  by exact_rational
+
+-- If star 1851 occupies the third crossing compare 1852 minus 1851.
+-- If it occupies the second compare 1851 minus 1732.
+def branch_gap: mag =
+    minimum_gain * min(44390715690 - 41102188708, 48302918275 - 44289320074) / 10^10
+
+def drift_width: mag = 2.5 mag * log10(19494978 / 19469945)
+
+claim common_host: branch_gap > 0.0042344876 mag
+    and drift_width < 0.0013950619 mag
+    and branch_gap - 2 * drift_width > 0.0014443638 mag
+  assuming regime.cand.repeat,
+      regime.cand.individual,
+      calibration.cand.positional,
+      calibration.cand.relative
+  expect conditional_result
+  by interval_enclosure
+
+claim sufficient_precision: branch_gap - 2 * drift_width
+    > (2.80703377 + 1.28155157) * sqrt(2) * 0.0002497 mag
+  assuming regime.cand.repeat,
+      regime.cand.individual,
+      calibration.cand.positional,
+      calibration.cand.relative,
+      stat.cand.two_contrasts
+  expect conditional_result
+  by interval_enclosure
+
+assumption regime.cand.depth_test: regime
+    "Stress the 515 published F160W values as a hypothetical discovery magnitude, accounting for printing within 0.005 mag. Compare a 26.57 mag limit after brightening with a 26.61 mag limit before post-selection calibration."
+
+claim coefficient_bounds: sum(
+    r in responses,
+    if r["active"] == 1
+        and min(r["second"], r["third"]) >= 41100000001
+        and max(r["second"], r["third"]) <= 51699999999 then
+        1
+    else
+        0
+)
+    == 1555
+  assuming regime.cand.repeat, regime.cand.fixed_periods, regime.cand.population
+  expect conditional_result
+  by exact_rational
+
+claim every_allocation: let low = 4.11 * minimum_gain in
+let high = 5.17 * 0.015170495 mag in
+sum(
+    r in stars,
+    let on = responds(r["potential"]) in
+    if r["H"] < deeper_limit - 0.005 mag then
+        if r["H"] - on * low < nominal_limit - 0.005 mag then 1 else 0
+    else if r["H"] > deeper_limit + 0.005 mag
+        and r["H"] - on * high > nominal_limit + 0.005 mag then
+        1
+    else
+        0
+)
+    == 515
+    and sum(r in stars, if r["H"] <= deeper_limit then 1 else 0) == 512
+    and sum(
+        r in stars,
+        if (r["row"] == 1732 or r["row"] == 1851 or r["row"] == 1852)
+            and r["H"] <= deeper_limit then
+            1
+        else
+            0
+    )
+        == 3
+  assuming regime.cand.repeat,
+      regime.cand.population,
+      ontology.cand.central_screen,
+      regime.cand.depth_test,
+      calibration.cand.positional
+  expect conditional_result
+  by exact_rational

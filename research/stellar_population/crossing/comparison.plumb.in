@@ -1,0 +1,174 @@
+import constraints
+import law
+
+assumption stat.cand.repeat_metric: statistical
+    "One fresh Gaussian repeat on all 3138 non-supernova equations at their released covariance. Compare fixed differences first with known absolute nuisance parameters, then after refitting the 45 linear coefficients."
+
+artifact ordinary: Axes
+  from "data/ordinary.json"
+  rows 45
+
+artifact original: FITS
+  from "data/original.fits"
+  axes ordinary, equations
+
+artifact metric: FITS
+  from "data/metric.fits"
+  axes equations, equations
+
+theory equal_means {
+  predict ladder.equation = 0 mag
+}
+
+def third_loading = 320421100610151803271925427389
+
+def third_gain: mag = strength(third_loading / 10^29)
+
+claim common_third: sum(r in responses, r["active"] * r["t"] * r["third"]) == third_loading
+  assuming regime.cand.individual, regime.cand.repeat, calibration.cand.positional
+  expect conditional_result
+  by exact_rational
+
+inference individual_difference: Vector[equations, mag] {
+  value responses["individual"] * (individual_gain / 10^10) - responses["active"] * step_offset
+  noise gaussian(cov = metric) assuming stat.cand.repeat_metric
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on individual_allocation requires regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.individual,
+      calibration.cand.positional,
+      calibration.cand.field_step
+}
+
+inference population_difference: Vector[equations, mag] {
+  value responses["population"] * (population_gain / 10^10) - responses["active"] * step_offset
+  noise gaussian(cov = metric) assuming stat.cand.repeat_metric
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on population_means requires regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.population,
+      calibration.cand.positional,
+      calibration.cand.field_step
+}
+
+inference all_difference: Vector[equations, mag] {
+  value responses["all_hosts"] * (full_gain / 10^10) - responses["active"] * step_offset
+  noise gaussian(cov = metric) assuming stat.cand.repeat_metric
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on whole_sample_means requires regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.population,
+      calibration.cand.positional,
+      calibration.cand.field_step
+}
+
+inference third_difference: Vector[equations, mag] {
+  value responses["active"] * (responses["third"] * (third_gain / 10^10) - step_offset)
+  noise gaussian(cov = metric) assuming stat.cand.repeat_metric
+  derived from benchmark.response_only, benchmark.shoes_2022_calibration
+  conditioned on third_only requires regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.individual,
+      calibration.cand.positional,
+      calibration.cand.field_step
+}
+
+compare direct_individual: individual_difference ~ equal_means
+  assuming stat.cand.repeat_metric,
+      regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.individual,
+      calibration.cand.positional,
+      calibration.cand.field_step
+  accept chi2 <= 0.075181
+  expect compared
+  by gaussian_ldlt
+
+fit refit_individual: individual_difference ~ linear(original) as q
+  assuming stat.cand.repeat_metric,
+      regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.individual,
+      calibration.cand.positional,
+      calibration.cand.field_step
+  accept chi2 <= 0.064904
+  expect compared
+  by validated_gls
+
+compare direct_population: population_difference ~ equal_means
+  assuming stat.cand.repeat_metric,
+      regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.population,
+      calibration.cand.positional,
+      calibration.cand.field_step
+  accept chi2 <= 0.00001368
+  expect compared
+  by gaussian_ldlt
+
+fit refit_population: population_difference ~ linear(original) as q
+  assuming stat.cand.repeat_metric,
+      regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.population,
+      calibration.cand.positional,
+      calibration.cand.field_step
+  accept chi2 <= 0.0000133
+  expect compared
+  by validated_gls
+
+compare direct_all: all_difference ~ equal_means
+  assuming stat.cand.repeat_metric,
+      regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.population,
+      calibration.cand.positional,
+      calibration.cand.field_step
+  accept chi2 <= 0.00001584
+  expect compared
+  by gaussian_ldlt
+
+fit refit_all: all_difference ~ linear(original) as q
+  assuming stat.cand.repeat_metric,
+      regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.population,
+      calibration.cand.positional,
+      calibration.cand.field_step
+  accept chi2 <= 0.00001566
+  expect compared
+  by validated_gls
+
+compare direct_third: third_difference ~ equal_means
+  assuming stat.cand.repeat_metric,
+      regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.individual,
+      calibration.cand.positional,
+      calibration.cand.field_step
+  accept chi2 <= 0.012221
+  expect compared
+  by gaussian_ldlt
+
+fit refit_third: third_difference ~ linear(original) as q
+  assuming stat.cand.repeat_metric,
+      regime.cand.repeat,
+      regime.cand.fixed_periods,
+      ontology.cand.central_screen,
+      regime.cand.individual,
+      calibration.cand.positional,
+      calibration.cand.field_step
+  accept chi2 <= 0.011207
+  expect compared
+  by validated_gls
