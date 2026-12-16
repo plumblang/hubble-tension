@@ -11,6 +11,8 @@ can differ between pairs. None is a measurement of the production covariance.
 A separate [diagonal test](DIAGONAL.md) examines a possible decomposition
 of the statistical errors. Even allowing every printed-redshift tie, it
 conflicts with the unmodified R22 noise in seven hosts.
+An [independent two-host check](#can-we-impose-both-restrictions)
+uses no plotting errors or stellar perturbation.
 
 ## Which calculation is available?
 
@@ -53,7 +55,8 @@ one common offset leaves a 0.000509749 mag gap between print intervals.
 Use the [whitened notation](../transfer/README.md) and the historical
 [stellar injection](../INJECTION.md). The fixed gain comes from the
 retrospective target of 0.048 mag for the direct R22 projection. The
-positive vector $s$ denotes a decrease in the apparent stellar magnitudes.
+nonnegative input in the original magnitude rows denotes a decrease in
+apparent stellar magnitude. Write $s$ for its whitened image.
 Holding supernova magnitudes fixed, $z-s$ lowers the fitted distances by
 $Qs$ and raises the inferred absolute supernova magnitude by $C=w^TQs$.
 Changing the stellar model at fixed data uses the opposite sign in the
@@ -125,6 +128,66 @@ A keyed row $w^TQ$ suffices for arbitrary small fixed-membership perturbations
 under the same linear model. Predictions for other weights require more
 of $Q$. Membership changes require refitting the selection and nuisance
 model and checking the revised covariance.
+
+## Can we impose both restrictions?
+
+**No, for this noise and design.** Consider the sum of the distance
+moduli of M101 (SN 2011fe, rows 0 and 1) and NGC 3447 (SN 2012ht,
+rows 19 and 20). These are the complete groups at redshifts 0.00122
+and 0.00465. Every one of the four cross entries in either direction
+in STATONLY reads 0.00027531 mag². No permutation within printed
+redshift ties changes this fact.
+
+Suppose the two distance-only standard errors are at most 0.0415 and
+0.0345 mag, from R22 Table 6(b) with the half-step allowance. Suppose
+also that the lift of the distance covariance leaves a **nonnegative**
+statistical cross entry for this pair. This covers assigning all of
+that entry to distance. Even allowing half a unit on the last printed
+place, the variance of the sum could then be at most
+
+$$0.0415^2+0.0345^2+2(0.000275315)=0.00346313\ {\rm mag}^2.$$
+
+In the unmodified R22 model **every linear unbiased estimate** of this
+sum has variance greater than **0.00349482 mag²**. The direct GLS value
+is 0.003494827558 mag². Thus if the two error caps apply, the remaining
+statistical cross entry would have to be below $-0.00001584$ mag².
+A positive semidefinite remainder can have a negative off-diagonal.
+The capped example above allows this. This test rules out combining
+the caps with the [cross-host attribution](../transfer/STRUCTURE.md),
+without choosing an alternative production model. We selected this pair
+after comparing host pairs. This deterministic incompatibility has no
+sampling significance.
+
+### Certificate for the sum
+
+Here use the original design and covariance $X,V$, and a 45-vector $h$
+selecting the two host columns with unit coefficients. Rescale the
+equations by a diagonal matrix $D$ of powers of two and set $Z=DX$.
+For $n=3138$ use
+
+$$N=2^{-32}\{\operatorname{round}(2^{32}DVD^T)-nI\}.$$
+
+The symmetric rounding error has absolute row sums bounded by half
+the subtracted diagonal. Thus $DVD^T\succeq N$. An integer Gram factor
+$J$ gives $N-2^{-48}JJ^T$ with diagonal minus absolute off-diagonal
+row sum above 0.0018756. Consequently $N\succeq\delta I$ for
+$\delta=1/1024$.
+
+For any $l$ with $Z^Tl=h$, and any proposed $a,b$, put $e=Za-Nb$.
+Completing the square in $l-N^{-1}Za$ gives
+
+$$
+l^TDVD^Tl\ \ge\ l^TNl\ \ge\
+2h^Ta-b^TNb-2b^Te-e^Te/\delta.
+$$
+
+[The calculation](host_sum.py) obtains trial factors and vectors in
+floating point. It verifies the power-of-two scalings, Gram product,
+integer overflow limits and four terms using integer arithmetic on the
+original FITS values. The [Plumb check](host_sum.plumb.in) uses outward
+rounding of those four terms, checks the lower and upper bounds, rejects
+their compatibility and refuses a zero eigenvalue floor. The matrix
+argument and its application to the released inputs are external.
 
 ## Where Plumb makes the decision
 
@@ -215,7 +278,8 @@ or training runs enter.
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python -B direct.py "$R22_INPUTS" "$PP_INPUTS"
-python -B -m unittest -v test_direct
+python -B -m unittest -v test_direct test_host_sum
+python -B host_sum.py "$PLUMB" "$R22_INPUTS" "$PP_INPUTS" "$NEW-sum"
 "$PLUMB" --offline discover injection.plumb --include-workspace --scope response --theory force
 "$PLUMB" --offline discover injection.plumb --include-workspace --scope response --theory brighter
 python -B verify.py "$PLUMB" "$STD" "$R22_INPUTS" "$PP_INPUTS" "$NEW"

@@ -1,0 +1,35 @@
+assumption stat.original: statistical
+    "Use the original non-supernova FITS design and noise. The independent integer calculation supplies the outward dual terms for any linear unbiased estimate of the sum of the two moduli."
+
+assumption stat.printed: statistical
+    "Assume the R22 Table 6(b) upper standard errors also bound the two distance-only errors in the combined statistical matrix."
+
+assumption stat.shared: statistical
+    "Assign the STATONLY covariance between SN 2011fe and SN 2012ht to distance alone, allowing half a print step. Any nonnegative remaining cross term gives the same upper bound."
+
+def dual(delta): mag^2 when delta > 0 =
+    (2 * $ha - $bb - 2 * ($br) - $rr / delta) * (1 mag)^2
+
+def host_caps = (0.0415 mag)^2 + (0.0345 mag)^2
+
+def upper_cross = 0.000275315 * (1 mag)^2
+
+claim minimum: dual(1 / 1024) > 0.00349482 * (1 mag)^2
+  assuming stat.original
+  expect conditional_result
+  by exact_rational
+
+claim joint_caps: dual(1 / 1024) <= host_caps + 2 * upper_cross
+  assuming stat.original, stat.printed, stat.shared
+  expect conflict certified_enclosure
+  by interval_enclosure
+
+claim cross_needed: (dual(1 / 1024) - host_caps) / 2 > upper_cross + 0.00001584 * (1 mag)^2
+  assuming stat.original, stat.printed
+  expect conditional_result
+  by exact_rational
+
+claim zero_floor: dual(0) > 0 * (1 mag)^2
+  assuming stat.original
+  expect blocked domain_violation
+  by interval_enclosure
