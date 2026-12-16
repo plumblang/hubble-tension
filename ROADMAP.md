@@ -1,6 +1,6 @@
 # Hubble study protocol and research priorities
 
-**2026-12-13** · [Pinned build and reproduction](README.md) · [Campaign index](triage_report.md) · [Evidence still required](GAPS_FOR_PLUMB.md)
+**2026-12-16** · [Pinned build and reproduction](README.md) · [Campaign index](triage_report.md) · [Evidence still required](GAPS_FOR_PLUMB.md)
 
 Can one physical model satisfy the same observations at one common setting, and does it predict anything that an ordinary calibration change cannot reproduce?
 
@@ -10,8 +10,8 @@ The control and 20 mechanisms share a frozen observational test. Of the 20 prima
 
 | Order | Scientific question | Evidence required to advance |
 |---|---|---|
-| 1 | How would the actual distance fit respond to a changed star? | Reproduce the unperturbed 37 host distances, then distinguish the [two operators with identical output covariance](research/stellar_population/transfer/README.md) using production weights or controlled injections. Include selection and calibration refitting. |
-| 2 | Which observations and errors are shared? | Identify both [Pantheon+ covariance axes](research/pantheon_axes/README.md) by source keys, propagate the [77-curve residuals and retained shape](research/stellar_joint/README.md), and establish the [same-host training and exposure covariance](research/stellar_reductions/README.md). |
+| 1 | How would the actual distance fit respond to a changed star? | Test the [reconstructed range](research/stellar_population/reconstruction/README.md) with a signed repeat fit or original keyed response weights. Reproduce the null fit and its distance covariance. Repeat selection and calibration when the input sample can change. |
+| 2 | Which observations and errors are shared? | Verify both [Pantheon+ covariance axes](research/pantheon_axes/README.md) using an original keyed matrix or the final export. Compare with the [two assignments](research/pantheon_impact/README.md), retaining the [77-curve residuals conditional on shape](research/stellar_joint/README.md). Establish the [same-host training and exposure covariance](research/stellar_reductions/README.md). |
 | 3 | Can a fresh measurement distinguish stellar gravity from calibration? | Apply the same physical field rule to both samples. Require separation from the [matched rival](research/stellar_calibration/README.md) across allowed populations, field errors and [selection changes](research/stellar_population/SELECTION.md), with achievable precision. |
 | 4 | Can altered early physics predict what a survey would recover? | Start with [axion-like early dark energy](research/ede_transfer/README.md). Recover known injections through the actual survey estimator and bound the response of the CMB and BAO likelihoods over the claimed domain. |
 | 5 | Which other proposals survive independent checks? | Qualify the [remaining transfers](GAPS_FOR_PLUMB.md), calibrate the controls and register independent encodings before increasing the sample or estimating rates. |
