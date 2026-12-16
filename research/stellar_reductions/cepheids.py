@@ -102,13 +102,18 @@ def release_rows(raw):
     return by_host, ids, list(dict.fromkeys(order)), optical
 
 
-def previous(raw):
-    h16, yuan = defaultdict(list), []
+def hoffmann(raw, fields):
+    h16 = defaultdict(list)
     for i, line in lines(raw / "h16_t5.txt"):
         h = line[:5].strip()
-        if h in FIELDS:
+        if h in fields:
             h16[h].append(Star(i, line[26:34].strip(), float(line[6:15]), float(line[16:25]),
                                float(line[35:41]), float(line[42:48])-float(line[53:59]), line[88:90].strip()))
+    return h16
+
+
+def previous(raw):
+    h16, yuan = hoffmann(raw, FIELDS), []
     for i, line in lines(raw / "y22_t2.txt"):
         if line.startswith("J"):
             t = line.split()

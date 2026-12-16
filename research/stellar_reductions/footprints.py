@@ -14,9 +14,10 @@ from inputs import ANCHOR, HERE, evidence, require
 from tips import read_masks
 
 
-def inside(h, sky, key=" "):
-    require(h["CTYPE1" + key.strip()] == "RA---TAN-SIP" and "CPDIS1" not in h, "unexpected WCS")
-    w = WCS(h, key=key, fix=False)
+def inside(h, sky, key=" ", *, distortion=None):
+    require(h["CTYPE1" + key.strip()] == "RA---TAN-SIP" and
+            ("CPDIS1" not in h or distortion is not None), "unexpected WCS")
+    w = WCS(h, key=key, fix=False, fobj=distortion)
     scale = proj_plane_pixel_scales(w)*3600
     size = np.array([h["NAXIS1"], h["NAXIS2"]])
     # Do not extrapolate distortion polynomials far outside a chip.

@@ -330,6 +330,11 @@ from these summaries.
 
 ### What selects a Cepheid
 
+The [eleven-field coverage check](survey/README.md) follows a separate
+sample of 515 published Cepheids through the earlier optical catalogues
+and 746 WFC3 exposures. Their detector footprints can be checked directly.
+Recovery under a changed selection needs the original trial records.
+
 [Hoffmann et al. 2016, H16](https://doi.org/10.3847/0004-637X/830/1/10)
 Tables 1, 5, 6 and 7 supply the earlier optical observation log and
 proposal IDs, Cepheid IDs, V and I means and errors, amplitudes, R16
