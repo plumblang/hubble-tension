@@ -1,0 +1,619 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-6337b27373654851ef1e9148a73a5cd625ae0114ec20169f523eda13710de692",
+    "timestamp_utc": "unix:1797549825",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "bc913bd2c629f2312863af493f7c2e20dc5a8fbf4594485082f1a8cce39682bd",
+    "target": "points.plumb",
+    "workspace_lock_sha256": "6ff81cc87628e22ef34de8dc0fc4516a8c3c06ff9a749470f15c01e5bc5c58b0",
+    "audit": {
+      "theory": "sn_lcdm_loss2",
+      "scope": "clocks"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "ba3af9b2df53d9c33fc84a917a514887171e0c6041ac1ad1776dedb3b6986800",
+    "ir_sha256": "cb371a499dc3fd89b5f52820b589a7db8d8a9fddfe9e58d9845498a6dfe835f1",
+    "body_sha256": "ed0d0437be028ea4655ecf3501b089d59eeeac51595f8e6c53b6866075227781",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "sn_lcdm_loss2",
+        "theory": "sn_lcdm_loss2",
+        "free_parameters": [
+          "delay"
+        ]
+      },
+      "empirical": "conflict",
+      "coverage": "complete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "sn_lcdm_loss2",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {
+          "delay": {
+            "lo": "0 Gyr",
+            "hi": "20 Gyr"
+          }
+        },
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [
+        "clocks::age",
+        "clocks::global_joint"
+      ],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "contradicted",
+      "next_action": "review_conflict",
+      "complexity": {
+        "free_parameters": 1,
+        "numeric_literals": 11,
+        "candidate_assumptions": 5,
+        "dropped_assumptions": 0,
+        "price": 12
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      }
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 5,
+        "open_premises": 3,
+        "tested_domain": 2
+      },
+      "open_premise_ids": [
+        "numeric.integrate",
+        "regime.extend",
+        "regime.stellar_clock"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:numeric.integrate",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.integrate` (numerical_approximation) is not discharged: GL8 panels reproduce the proper time integral to 0.001 Gyr at the listed points."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.extend",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.extend` (regime_approximation) is not discharged: Assume the late expansion law continues to the initial singularity, with nonnegative time before cluster formation."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "cb371a499dc3fd89b5f52820b589a7db8d8a9fddfe9e58d9845498a6dfe835f1",
+    "scope_id": "clocks",
+    "coverage": {
+      "total_obligations": 4,
+      "incomplete": 0,
+      "counts": {
+        "compared": 2,
+        "conflict": 2
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "clocks::age": {
+        "obligation_id": "clocks::age",
+        "observed": [
+          {
+            "name": "valcin_2026_gc_age",
+            "symbol": "std.cosmology.age.valcin_2026_gc_age",
+            "lineage": {
+              "origins": [
+                "std.cosmology.age.valcin_clusters"
+              ],
+              "tags": [
+                "benchmark.cluster_ngc6397"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr"
+          ],
+          "rows_sha256": "15be8a079d264a6272c39bec77aef9dc63620e01e833e7945e59a1af9cc2b045",
+          "data_sha256": "cf989ad7e5df16685a7a9c095fbc5ab181f0942506aa17f72dc042e10288867d",
+          "uncertainty_sha256": "646db97c8260d2de2e88a77c3ae11ad74abcfcc9943a72fe3a4c744dae14893d",
+          "conditions_sha256": "5ba224b9a90c3a82338271c890f2c79a66baa477a29ba762d59f7970bc6a1a73"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [valcin_2026_gc_age]; joint chi2 >= 238137263391204307415772162816381387975/21267647932558653966460912964485513216"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "candidate sn_lcdm_loss2.age.globular_cluster"
+            },
+            "clocks::age::box.delay": {
+              "id": "clocks::age::box.delay",
+              "kind": "parameter_domain",
+              "statement": "delay in [0, 20] Gyr",
+              "introduced_by": "sn_lcdm_loss2"
+            },
+            "numeric.integrate": {
+              "id": "numeric.integrate",
+              "kind": "numerical_approximation",
+              "statement": "GL8 panels reproduce the proper time integral to 0.001 Gyr at the listed points.",
+              "introduced_by": "candidate sn_lcdm_loss2.age.globular_cluster"
+            },
+            "regime.extend": {
+              "id": "regime.extend",
+              "kind": "regime_approximation",
+              "statement": "Assume the late expansion law continues to the initial singularity, with nonnegative time before cluster formation.",
+              "introduced_by": "candidate sn_lcdm_loss2.age.globular_cluster"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Assumed hard envelope for sensitivity studies",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.valcin_2026_intrinsic_dispersion": {
+              "id": "stat.valcin_2026_intrinsic_dispersion",
+              "kind": "statistical_model",
+              "statement": "The 0.25 Gyr Gaussian width follows Valcin et al. (2026), Eq. (3.3), using the intrinsic dispersion of the oldest age-mixture component as the uncertainty scale.",
+              "introduced_by": "valcin_2026_gc_age"
+            }
+          }
+        },
+        "active_biases": [
+          "valcin_2026_gc_age.noise",
+          "valcin_2026_gc_age.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "sn_lcdm_loss2.age.globular_cluster",
+        "measures": {
+          "at.delay": {
+            "lo": "0",
+            "hi": "20"
+          },
+          "at.delay.unit": "Gyr",
+          "chi2_min": {
+            "lo": "238137263391204307415772162816381387975/21267647932558653966460912964485513216",
+            "hi": "78046221001238257834708927089479121935/41538374868278621028243970633760768"
+          },
+          "conflict_core": "valcin_2026_gc_age",
+          "conflict_core.assumptions": "calibration.cluster_clock,clocks::age::box.delay,numeric.integrate,regime.extend,stat.box_bound_modeling,stat.valcin_2026_intrinsic_dispersion",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "valcin_2026_gc_age",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "238137263391204307415772162816381387975/21267647932558653966460912964485513216"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "calibration.cluster_clock"
+            ],
+            [
+              "clocks::age::box.delay"
+            ],
+            [
+              "numeric.integrate"
+            ],
+            [
+              "regime.extend"
+            ],
+            [
+              "stat.box_bound_modeling"
+            ],
+            [
+              "stat.valcin_2026_intrinsic_dispersion"
+            ]
+          ],
+          "complete": true
+        }
+      },
+      "clocks::global_joint": {
+        "obligation_id": "clocks::global_joint",
+        "observed": [
+          {
+            "name": "bin_high",
+            "symbol": "clock.bin_high",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.vandels_high"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "bin_low",
+            "symbol": "clock.bin_low",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.vandels_low"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "valcin_2026_gc_age",
+            "symbol": "std.cosmology.age.valcin_2026_gc_age",
+            "lineage": {
+              "origins": [
+                "std.cosmology.age.valcin_clusters"
+              ],
+              "tags": [
+                "benchmark.cluster_ngc6397"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr",
+            "Gyr",
+            "Gyr"
+          ],
+          "rows_sha256": "8a633b79fa7c1b497e8b53e3586b60022fffaf0a288197db5efaae717fa46e67",
+          "data_sha256": "6e2b4e88616f06ce78eedb9cb6bce8f36c9262f8a99d671e1fb13e9b5a35317c",
+          "uncertainty_sha256": "52cff20d02dbdd050a024c0587274939ebd49e7891e41152ddd5e2546c3fd1db",
+          "conditions_sha256": "21ca41ea8fef3b7c7d5dffe556185afcf4284382117f743f9ec432e435330bf7"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [valcin_2026_gc_age]; joint chi2 >= 238137263391204307415772162816381387975/21267647932558653966460912964485513216"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "candidate sn_lcdm_loss2.age.globular_cluster"
+            },
+            "calibration.vandels": {
+              "id": "calibration.vandels",
+              "kind": "calibration_and_instrument",
+              "statement": "Within each mass bin formation times match and BAGPIPES median age differences trace elapsed time at the tabulated mean redshifts.",
+              "introduced_by": "candidate sn_lcdm_loss2.vandels.high, candidate sn_lcdm_loss2.vandels.low"
+            },
+            "clocks::age::box.delay": {
+              "id": "clocks::age::box.delay",
+              "kind": "parameter_domain",
+              "statement": "delay in [0, 20] Gyr",
+              "introduced_by": "sn_lcdm_loss2"
+            },
+            "clocks::global_joint::box.delay": {
+              "id": "clocks::global_joint::box.delay",
+              "kind": "parameter_domain",
+              "statement": "delay in [0, 20] Gyr",
+              "introduced_by": "sn_lcdm_loss2"
+            },
+            "numeric.integrate": {
+              "id": "numeric.integrate",
+              "kind": "numerical_approximation",
+              "statement": "GL8 panels reproduce the proper time integral to 0.001 Gyr at the listed points.",
+              "introduced_by": "candidate sn_lcdm_loss2.age.globular_cluster, candidate sn_lcdm_loss2.vandels.high, candidate sn_lcdm_loss2.vandels.low"
+            },
+            "regime.extend": {
+              "id": "regime.extend",
+              "kind": "regime_approximation",
+              "statement": "Assume the late expansion law continues to the initial singularity, with nonnegative time before cluster formation.",
+              "introduced_by": "candidate sn_lcdm_loss2.age.globular_cluster"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate sn_lcdm_loss2.vandels.high, candidate sn_lcdm_loss2.vandels.low"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Assumed hard envelope for sensitivity studies",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.med": {
+              "id": "stat.med",
+              "kind": "statistical_model",
+              "statement": "Use rounded binning A median errors as independent Gaussian scales within each pair for a diagnostic. Separate cuts only. Do not interpret their sum as a likelihood.",
+              "introduced_by": "bin_high"
+            },
+            "stat.valcin_2026_intrinsic_dispersion": {
+              "id": "stat.valcin_2026_intrinsic_dispersion",
+              "kind": "statistical_model",
+              "statement": "The 0.25 Gyr Gaussian width follows Valcin et al. (2026), Eq. (3.3), using the intrinsic dispersion of the oldest age-mixture component as the uncertainty scale.",
+              "introduced_by": "valcin_2026_gc_age"
+            }
+          }
+        },
+        "active_biases": [
+          "bin_high.noise",
+          "bin_low.noise",
+          "valcin_2026_gc_age.noise",
+          "valcin_2026_gc_age.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "sn_lcdm_loss2.vandels.high,sn_lcdm_loss2.vandels.low,sn_lcdm_loss2.age.globular_cluster",
+        "measures": {
+          "at.delay": {
+            "lo": "0",
+            "hi": "20"
+          },
+          "at.delay.unit": "Gyr",
+          "chi2_min": {
+            "lo": "971524525326829486239491147615045652273/85070591730234615865843651857942052864",
+            "hi": "2557722177316767428832964621901224282958645/1361129467683753853853498429727072845824"
+          },
+          "conflict_core": "valcin_2026_gc_age",
+          "conflict_core.assumptions": "calibration.cluster_clock,clocks::global_joint::box.delay,numeric.integrate,regime.extend,stat.box_bound_modeling,stat.valcin_2026_intrinsic_dispersion",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "valcin_2026_gc_age",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "238137263391204307415772162816381387975/21267647932558653966460912964485513216",
+          "joint.blocks": "clocks::high,clocks::low,clocks::age",
+          "q_dmap": {
+            "lo": "-1128953723799747413748809761/604462909807314587353088",
+            "hi": "1128953723799747413748809761/604462909807314587353088"
+          }
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "calibration.cluster_clock"
+            ],
+            [
+              "clocks::global_joint::box.delay"
+            ],
+            [
+              "numeric.integrate"
+            ],
+            [
+              "regime.extend"
+            ],
+            [
+              "stat.box_bound_modeling"
+            ],
+            [
+              "stat.valcin_2026_intrinsic_dispersion"
+            ]
+          ],
+          "complete": true
+        }
+      },
+      "clocks::high": {
+        "obligation_id": "clocks::high",
+        "observed": [
+          {
+            "name": "bin_high",
+            "symbol": "clock.bin_high",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.vandels_high"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr"
+          ],
+          "rows_sha256": "ed4c8d020d523bfb7c0fd135d44591a17e9055f46ccfdcfdd49880685d41a7fb",
+          "data_sha256": "c5c7b6aa51748c4d085bc738b09e60177c466370d10cfd8b8c86693f542045b3",
+          "uncertainty_sha256": "3db1bcaccf197d59e0d63b6a582184f611cbdcbe8ba7459e684c4838ef5b67c0",
+          "conditions_sha256": "46bdfb731e96c7deeb411ba8c447c1d7a187b26e102c5ff193ad405ddc3bd58a"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "synchronized(calibration.vandels,regime.stellar_clock)",
+              "observation_sha256": "76937291b511cef27a829891685434bfac90c1e2d9aec4ff13f4e24e528a387f",
+              "prediction_sha256": "d596001010eada26db5ca35e6a9e85f75cc78de684bcc8e32342e2cd357ced66",
+              "covariance_sha256": "ca2a1643e6b538497dcd83cf10e620350e8600b0822cae29b7f43ec23ebb3dc4",
+              "axis_sha256": "1c7fb5bf94b45932a2216527f0f86ae1d49e5739c70d668f6ce525d1c26d1949",
+              "value": "61881553325706703272221524084065131479/1361129467683753853853498429727072845824",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.vandels": {
+              "id": "calibration.vandels",
+              "kind": "calibration_and_instrument",
+              "statement": "Within each mass bin formation times match and BAGPIPES median age differences trace elapsed time at the tabulated mean redshifts.",
+              "introduced_by": "candidate sn_lcdm_loss2.vandels.high"
+            },
+            "numeric.integrate": {
+              "id": "numeric.integrate",
+              "kind": "numerical_approximation",
+              "statement": "GL8 panels reproduce the proper time integral to 0.001 Gyr at the listed points.",
+              "introduced_by": "candidate sn_lcdm_loss2.vandels.high"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate sn_lcdm_loss2.vandels.high"
+            },
+            "stat.med": {
+              "id": "stat.med",
+              "kind": "statistical_model",
+              "statement": "Use rounded binning A median errors as independent Gaussian scales within each pair for a diagnostic. Separate cuts only. Do not interpret their sum as a likelihood.",
+              "introduced_by": "bin_high"
+            }
+          }
+        },
+        "active_biases": [
+          "bin_high.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "sn_lcdm_loss2.vandels.high",
+        "measures": {
+          "chi2.hi": "61881553325706703272221524084065131479/1361129467683753853853498429727072845824",
+          "chi2_min": {
+            "lo": "30940776662853351636100486662231779379/680564733841876926926749214863536422912",
+            "hi": "61881553325706703272221524084065131479/1361129467683753853853498429727072845824"
+          }
+        }
+      },
+      "clocks::low": {
+        "obligation_id": "clocks::low",
+        "observed": [
+          {
+            "name": "bin_low",
+            "symbol": "clock.bin_low",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.vandels_low"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr"
+          ],
+          "rows_sha256": "fcf05f2674c0512d43cebe0d9a56b907a8fd7cf5443430650bb92df06ef636ae",
+          "data_sha256": "af9b783cc9c64727fab041a705437fc27a214ef16b8c50d4fcdfd7f1d76b960b",
+          "uncertainty_sha256": "d5eb559a48103901c05274e7ea5b7ed989693ee1ef278479b4df7fcd5873d012",
+          "conditions_sha256": "bb0dcb962577d14161a77705afedb79fc117605367c4f075cc3b29ac13e95b95"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "synchronized(calibration.vandels,regime.stellar_clock)",
+              "observation_sha256": "8e0e2f1c7c91402ee4c2ab6dadfa911be391bb6cec5cefe04a70e21980b5a22a",
+              "prediction_sha256": "2194690fc2b88bc85e6885d17911d4874f01fca1b9a2e98ed7b94798dd33f251",
+              "covariance_sha256": "a20d870d5f6e133ef20b5be20df4c154ec19af9c49ed7d27bb1b1f2e1095f609",
+              "axis_sha256": "e5cf9b2defc3d44c7fd2290de4a1dc8892acc9f4876ac561f9679e1a7b51758b",
+              "value": "120862997433244700975138754544175130543/680564733841876926926749214863536422912",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.vandels": {
+              "id": "calibration.vandels",
+              "kind": "calibration_and_instrument",
+              "statement": "Within each mass bin formation times match and BAGPIPES median age differences trace elapsed time at the tabulated mean redshifts.",
+              "introduced_by": "candidate sn_lcdm_loss2.vandels.low"
+            },
+            "numeric.integrate": {
+              "id": "numeric.integrate",
+              "kind": "numerical_approximation",
+              "statement": "GL8 panels reproduce the proper time integral to 0.001 Gyr at the listed points.",
+              "introduced_by": "candidate sn_lcdm_loss2.vandels.low"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate sn_lcdm_loss2.vandels.low"
+            },
+            "stat.med": {
+              "id": "stat.med",
+              "kind": "statistical_model",
+              "statement": "Use rounded binning A median errors as independent Gaussian scales within each pair for a diagnostic. Separate cuts only. Do not interpret their sum as a likelihood.",
+              "introduced_by": "bin_low"
+            }
+          }
+        },
+        "active_biases": [
+          "bin_low.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "sn_lcdm_loss2.vandels.low",
+        "measures": {
+          "chi2.hi": "120862997433244700975138754544175130543/680564733841876926926749214863536422912",
+          "chi2_min": {
+            "lo": "120862997433244700975119484133929023605/680564733841876926926749214863536422912",
+            "hi": "120862997433244700975138754544175130543/680564733841876926926749214863536422912"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,478 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-8961a4671ffc026b867764a8d366b879610fd54ff617bd1bab2f5ca0772b206e",
+    "timestamp_utc": "unix:1797549842",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "bc913bd2c629f2312863af493f7c2e20dc5a8fbf4594485082f1a8cce39682bd",
+    "target": "points.plumb",
+    "workspace_lock_sha256": "6ff81cc87628e22ef34de8dc0fc4516a8c3c06ff9a749470f15c01e5bc5c58b0",
+    "audit": {
+      "theory": "no_extension",
+      "scope": "clocks"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "18b100e85a0bb698d33292a7dc8673c5556ccf6ee3e72a6b5333970c6b59432f",
+    "ir_sha256": "9d12928257bec9171dd907aefbbc10ee28a370ef4c0a6deb63d380df461cff94",
+    "body_sha256": "ba99b4e741e271fbc9c568aeb213cd7ca206afe6e16c12644ba7da1d2a4437b5",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "no_extension",
+        "theory": "no_extension",
+        "free_parameters": []
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "fixed_point",
+        "theory": "no_extension",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 11,
+        "candidate_assumptions": 3,
+        "dropped_assumptions": 0,
+        "price": 11
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      },
+      "unsatisfied_conditioning": [
+        "calibration.cluster_clock"
+      ]
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 5,
+        "open_premises": 2,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
+        "numeric.integrate",
+        "regime.stellar_clock"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:clocks::age:broken_premise:valcin_2026_gc_age",
+        "kind": "broken_premise",
+        "block": "clocks::age",
+        "observation": "valcin_2026_gc_age",
+        "theory": "no_extension",
+        "missing_premises": [
+          "calibration.cluster_clock"
+        ],
+        "resolution_paths": [
+          {
+            "action": "grant_premises",
+            "observation": "valcin_2026_gc_age",
+            "missing_premises": [
+              "calibration.cluster_clock"
+            ]
+          }
+        ],
+        "summary": "`valcin_2026_gc_age` requires `calibration.cluster_clock`, which the model does not grant"
+      },
+      {
+        "id": "goal:module:unproved_assumption:numeric.integrate",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.integrate` (numerical_approximation) is not discharged: GL8 panels reproduce the proper time integral to 0.001 Gyr at the listed points."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "9d12928257bec9171dd907aefbbc10ee28a370ef4c0a6deb63d380df461cff94",
+    "scope_id": "clocks",
+    "coverage": {
+      "total_obligations": 4,
+      "incomplete": 1,
+      "counts": {
+        "blocked": 1,
+        "compared": 3
+      },
+      "first_blocked": "clocks::age"
+    },
+    "findings": {
+      "clocks::age": {
+        "obligation_id": "clocks::age",
+        "observed": [
+          {
+            "name": "valcin_2026_gc_age",
+            "symbol": "std.cosmology.age.valcin_2026_gc_age",
+            "lineage": {
+              "origins": [
+                "std.cosmology.age.valcin_clusters"
+              ],
+              "tags": [
+                "benchmark.cluster_ngc6397"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.cluster_clock",
+          "detail": "`valcin_2026_gc_age` is conditioned on `stellar_age` requiring `calibration.cluster_clock`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cluster_clock": {
+              "id": "calibration.cluster_clock",
+              "kind": "calibration_and_instrument",
+              "statement": "Valcin stellar evolution and CMD ages trace elapsed proper time",
+              "introduced_by": "valcin_2026_gc_age"
+            },
+            "stat.box_bound_modeling": {
+              "id": "stat.box_bound_modeling",
+              "kind": "statistical_model",
+              "statement": "Assumed hard envelope for sensitivity studies",
+              "introduced_by": "valcin_stellar_scale"
+            },
+            "stat.valcin_2026_intrinsic_dispersion": {
+              "id": "stat.valcin_2026_intrinsic_dispersion",
+              "kind": "statistical_model",
+              "statement": "The 0.25 Gyr Gaussian width follows Valcin et al. (2026), Eq. (3.3), using the intrinsic dispersion of the oldest age-mixture component as the uncertainty scale.",
+              "introduced_by": "valcin_2026_gc_age"
+            }
+          }
+        },
+        "active_biases": [
+          "valcin_2026_gc_age.noise",
+          "valcin_2026_gc_age.shared.valcin_stellar_scale"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.valcin_2026_gc_age": "calibration.cluster_clock"
+        }
+      },
+      "clocks::global_joint": {
+        "obligation_id": "clocks::global_joint",
+        "observed": [
+          {
+            "name": "bin_high",
+            "symbol": "clock.bin_high",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.vandels_high"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "bin_low",
+            "symbol": "clock.bin_low",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.vandels_low"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr",
+            "Gyr"
+          ],
+          "rows_sha256": "af8a953a61d6f4422eeff26afcfe30990a39a0af22981e5940b23ddb6898dac9",
+          "data_sha256": "36c6e4e8faaab12abd7a6f862280ab200c7dc595812532c0bc6d9301c063a176",
+          "uncertainty_sha256": "606cc7689d31485efe41662d90fb2e02d225a8cf26026a8ce71d4c178041a754",
+          "conditions_sha256": "c0fed08bfd0d6658b508603307a9183f3e64eb06b44d98d7fb9f78b7d6a5e1ed"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "synchronized(calibration.vandels,regime.stellar_clock);synchronized(calibration.vandels,regime.stellar_clock)",
+              "observation_sha256": "76937291b511cef27a829891685434bfac90c1e2d9aec4ff13f4e24e528a387f;8e0e2f1c7c91402ee4c2ab6dadfa911be391bb6cec5cefe04a70e21980b5a22a",
+              "prediction_sha256": "527c4fddff9e82e57a1dbbc3c750a0d7291a2eb5bc14714b296c4db8ccc85aa1",
+              "covariance_sha256": "44b71a83fb4da363216429d84b817071b0ba85895e2135ceb36d700e3b224c83",
+              "axis_sha256": "1c7fb5bf94b45932a2216527f0f86ae1d49e5739c70d668f6ce525d1c26d1949;e5cf9b2defc3d44c7fd2290de4a1dc8892acc9f4876ac561f9679e1a7b51758b",
+              "value": "155543765504331813272806206796142235613/85070591730234615865843651857942052864",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.vandels": {
+              "id": "calibration.vandels",
+              "kind": "calibration_and_instrument",
+              "statement": "Within each mass bin formation times match and BAGPIPES median age differences trace elapsed time at the tabulated mean redshifts.",
+              "introduced_by": "candidate no_extension.vandels.high, candidate no_extension.vandels.low"
+            },
+            "numeric.integrate": {
+              "id": "numeric.integrate",
+              "kind": "numerical_approximation",
+              "statement": "GL8 panels reproduce the proper time integral to 0.001 Gyr at the listed points.",
+              "introduced_by": "candidate no_extension.vandels.high, candidate no_extension.vandels.low"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate no_extension.vandels.high, candidate no_extension.vandels.low"
+            },
+            "stat.med": {
+              "id": "stat.med",
+              "kind": "statistical_model",
+              "statement": "Use rounded binning A median errors as independent Gaussian scales within each pair for a diagnostic. Separate cuts only. Do not interpret their sum as a likelihood.",
+              "introduced_by": "bin_high"
+            }
+          }
+        },
+        "active_biases": [
+          "bin_high.noise",
+          "bin_low.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "no_extension.vandels.high,no_extension.vandels.low",
+        "measures": {
+          "bin_high.chi2.hi": "311652293714876798978894842066524823351/340282366920938463463374607431768211456",
+          "bin_low.chi2.hi": "310522768302450454112329985118044119101/340282366920938463463374607431768211456",
+          "chi2.hi": "155543765504331813272806206796142235613/85070591730234615865843651857942052864",
+          "chi2_min": {
+            "lo": "622175062017327253091198943945154245833/340282366920938463463374607431768211456",
+            "hi": "155543765504331813272806206796142235613/85070591730234615865843651857942052864"
+          },
+          "joint.blocks": "clocks::high,clocks::low",
+          "q_dmap": {
+            "lo": "-26155294794042167/340282366920938463463374607431768211456",
+            "hi": "6546648107864029/85070591730234615865843651857942052864"
+          }
+        }
+      },
+      "clocks::high": {
+        "obligation_id": "clocks::high",
+        "observed": [
+          {
+            "name": "bin_high",
+            "symbol": "clock.bin_high",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.vandels_high"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr"
+          ],
+          "rows_sha256": "ed4c8d020d523bfb7c0fd135d44591a17e9055f46ccfdcfdd49880685d41a7fb",
+          "data_sha256": "c5c7b6aa51748c4d085bc738b09e60177c466370d10cfd8b8c86693f542045b3",
+          "uncertainty_sha256": "3db1bcaccf197d59e0d63b6a582184f611cbdcbe8ba7459e684c4838ef5b67c0",
+          "conditions_sha256": "46bdfb731e96c7deeb411ba8c447c1d7a187b26e102c5ff193ad405ddc3bd58a"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "synchronized(calibration.vandels,regime.stellar_clock)",
+              "observation_sha256": "76937291b511cef27a829891685434bfac90c1e2d9aec4ff13f4e24e528a387f",
+              "prediction_sha256": "c38b5120cf3e396fc381be1852353dcccbe459c9d16f7e69794fb5fcf51b47ae",
+              "covariance_sha256": "ca2a1643e6b538497dcd83cf10e620350e8600b0822cae29b7f43ec23ebb3dc4",
+              "axis_sha256": "1c7fb5bf94b45932a2216527f0f86ae1d49e5739c70d668f6ce525d1c26d1949",
+              "value": "311652293714876798978894842066524823351/340282366920938463463374607431768211456",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.vandels": {
+              "id": "calibration.vandels",
+              "kind": "calibration_and_instrument",
+              "statement": "Within each mass bin formation times match and BAGPIPES median age differences trace elapsed time at the tabulated mean redshifts.",
+              "introduced_by": "candidate no_extension.vandels.high"
+            },
+            "numeric.integrate": {
+              "id": "numeric.integrate",
+              "kind": "numerical_approximation",
+              "statement": "GL8 panels reproduce the proper time integral to 0.001 Gyr at the listed points.",
+              "introduced_by": "candidate no_extension.vandels.high"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate no_extension.vandels.high"
+            },
+            "stat.med": {
+              "id": "stat.med",
+              "kind": "statistical_model",
+              "statement": "Use rounded binning A median errors as independent Gaussian scales within each pair for a diagnostic. Separate cuts only. Do not interpret their sum as a likelihood.",
+              "introduced_by": "bin_high"
+            }
+          }
+        },
+        "active_biases": [
+          "bin_high.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "no_extension.vandels.high",
+        "measures": {
+          "chi2.hi": "311652293714876798978894842066524823351/340282366920938463463374607431768211456",
+          "chi2_min": {
+            "lo": "311652293714876798978881564784678379641/340282366920938463463374607431768211456",
+            "hi": "311652293714876798978894842066524823351/340282366920938463463374607431768211456"
+          }
+        }
+      },
+      "clocks::low": {
+        "obligation_id": "clocks::low",
+        "observed": [
+          {
+            "name": "bin_low",
+            "symbol": "clock.bin_low",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.vandels_low"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr"
+          ],
+          "rows_sha256": "fcf05f2674c0512d43cebe0d9a56b907a8fd7cf5443430650bb92df06ef636ae",
+          "data_sha256": "af9b783cc9c64727fab041a705437fc27a214ef16b8c50d4fcdfd7f1d76b960b",
+          "uncertainty_sha256": "d5eb559a48103901c05274e7ea5b7ed989693ee1ef278479b4df7fcd5873d012",
+          "conditions_sha256": "bb0dcb962577d14161a77705afedb79fc117605367c4f075cc3b29ac13e95b95"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "synchronized(calibration.vandels,regime.stellar_clock)",
+              "observation_sha256": "8e0e2f1c7c91402ee4c2ab6dadfa911be391bb6cec5cefe04a70e21980b5a22a",
+              "prediction_sha256": "a5057f46f0b8092261dd253acd3cdf3a78bb240905a5a14deaa0d97a73c0b1f5",
+              "covariance_sha256": "a20d870d5f6e133ef20b5be20df4c154ec19af9c49ed7d27bb1b1f2e1095f609",
+              "axis_sha256": "e5cf9b2defc3d44c7fd2290de4a1dc8892acc9f4876ac561f9679e1a7b51758b",
+              "value": "310522768302450454112329985118044119101/340282366920938463463374607431768211456",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.vandels": {
+              "id": "calibration.vandels",
+              "kind": "calibration_and_instrument",
+              "statement": "Within each mass bin formation times match and BAGPIPES median age differences trace elapsed time at the tabulated mean redshifts.",
+              "introduced_by": "candidate no_extension.vandels.low"
+            },
+            "numeric.integrate": {
+              "id": "numeric.integrate",
+              "kind": "numerical_approximation",
+              "statement": "GL8 panels reproduce the proper time integral to 0.001 Gyr at the listed points.",
+              "introduced_by": "candidate no_extension.vandels.low"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate no_extension.vandels.low"
+            },
+            "stat.med": {
+              "id": "stat.med",
+              "kind": "statistical_model",
+              "statement": "Use rounded binning A median errors as independent Gaussian scales within each pair for a diagnostic. Separate cuts only. Do not interpret their sum as a likelihood.",
+              "introduced_by": "bin_low"
+            }
+          }
+        },
+        "active_biases": [
+          "bin_low.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "no_extension.vandels.low",
+        "measures": {
+          "chi2.hi": "310522768302450454112329985118044119101/340282366920938463463374607431768211456",
+          "chi2_min": {
+            "lo": "19407673018903153382019836197529741637/21267647932558653966460912964485513216",
+            "hi": "310522768302450454112329985118044119101/340282366920938463463374607431768211456"
+          }
+        }
+      }
+    }
+  }
+}

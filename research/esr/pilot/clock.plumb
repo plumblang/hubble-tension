@@ -1,0 +1,36 @@
+import std.cosmology.age
+import std.cosmology.chronometers (regime.stellar_clock)
+import std.math.quadrature (gauss_legendre_8)
+
+roles vandels {
+  high: Gyr
+  low: Gyr
+}
+
+assumption calibration.vandels: calibration
+    "Within each mass bin formation times match and BAGPIPES median age differences trace elapsed time at the tabulated mean redshifts."
+assumption stat.med: statistical
+    "Use rounded binning A median errors as independent Gaussian scales within each pair for a diagnostic. Separate cuts only. Do not interpret their sum as a likelihood."
+assumption numeric.integrate: numerical
+    "GL8 panels reproduce the proper time integral to 0.001 Gyr at the listed points."
+assumption regime.extend: regime
+    "Assume the late expansion law continues to the initial singularity, with nonnegative time before cluster formation."
+
+-- Tomasetti et al. arXiv:2305.16387v1 Table 3, binning A, high mass
+-- 3.7 - 3.0 and low mass 2.9 - 2.3. Each sigma = sqrt(0.2^2 + 0.3^2).
+inference bin_high: vandels.high = 0.7 +- 0.360555127546 Gyr {
+  assuming stat.med
+  derived from benchmark.vandels_high
+  conditioned on synchronized requires calibration.vandels, regime.stellar_clock
+}
+inference bin_low: vandels.low = 0.6 +- 0.360555127546 Gyr {
+  assuming stat.med
+  derived from benchmark.vandels_low
+  conditioned on synchronized requires calibration.vandels, regime.stellar_clock
+}
+scope clocks {
+  allow calibration.vandels, regime.stellar_clock, numeric.integrate, calibration.cluster_clock, regime.extend
+  check high: bin_high accept chi2 <= 9
+  check low: bin_low accept chi2 <= 9
+  check age: valcin_2026_gc_age accept chi2 <= 9
+}

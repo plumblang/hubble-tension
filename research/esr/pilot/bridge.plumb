@@ -1,0 +1,14 @@
+import clock
+import models
+
+-- t = ln(1+z). The default history is the deliberately too-fast coasting control.
+theory elapsed_time {
+  def logy(x) = coast(x, 14400)
+  def invh(t): Gyr = exp(-logy(exp(t)) / 2) / (1 km/s/Mpc)
+  def dt(lo, hi): Gyr =
+      (hi - lo) / 2 * sum(r in gauss_legendre_8,
+          r["weight"] * invh(lo + (hi - lo) * (1 + r["node"]) / 2))
+  def panels = 16
+  def width = 1
+  def age0: Gyr = sum(i in range(0, panels), dt(i * width, (i + 1) * width))
+}
