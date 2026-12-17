@@ -86,3 +86,21 @@ python native.py "$p"
 ```
 
 [points.plumb](pilot/points.plumb) is generated from [screens.csv](screens.csv). [too_fast](pilot/receipts/too_fast/receipt.json) uses H₀ = 120 with coasting and conflicts. [no_extension](pilot/receipts/no_extension/receipt.json) removes the cluster prediction and its grants while keeping the same local rates and is incomplete. Each [audit](pilot/receipts/) keeps the conflicting block and its assumptions. The reported consistency of a restricted audit means only that the listed checks can be satisfied together.
+
+## Can a canonical scalar produce SN rank 2?
+
+This is a separate completion test of the highest-ranked Pantheon+ form that passes both clocks at its fitted point. Take flat GR with conserved dust fraction f today, no radiation, and a single minimally coupled canonical field. Set c = 1 and divide energy density and pressure by today's critical density. With Y = H²/H₀² = a^(x^b − 1) and s = d ln Y/d ln x = b ln(a) x^b, Friedmann and total energy conservation imply
+
+$$
+\rho_\phi=Y-f x^3,\qquad p_\phi=Y(s/3-1),\qquad
+\dot\phi^2=\rho_\phi+p_\phi=sY/3-f x^3 .
+$$
+
+The last equality requires a canonical kinetic term. For f = 0.30, an illustrative assumption, it changes sign between z = 0.347 and 0.348. The residual density changes sign between z = 1.195 and 1.196. The kinetic sign alone excludes this completion. Even a negative potential cannot repair it. The endpoint z = 2.26137 requires f ≲ 0.09632 at the fitted point. For a in [5000,5600] and b in [0.14,0.18] this endpoint already rules out f ≥ 0.20. This is a specified neighborhood, not a confidence set. Other matter fractions or gravity laws require separate tests. No growth or lensing prediction is assigned to a failed field model.
+
+[Plumb inequalities](completion/dust.plumb) · [receipt](completion/receipt.json). The six interval checks verify signs and bounds conditional on the displayed reduction. They do not establish the gravitational or matter premises.
+
+```sh
+(cd completion && "$p" check dust.plumb --offline --locked --out "$out/dust")
+(cd completion && "$p" replay "$out/dust/receipt.json" --target dust.plumb --offline)
+```

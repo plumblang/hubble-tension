@@ -1,0 +1,50 @@
+-- Conditional stress test of SN rank 2 on the observed interval only.
+-- Flat FLRW, GR, separately conserved pressureless matter and one residual sector.
+-- Dimensionless density and pressure are in units of today's critical energy density.
+assumption ontology.flat_gr_dust: ontology
+    "Flat FLRW obeys the Einstein equations with separately conserved pressureless matter of present fraction f, no radiation, and a residual sector. Its density and pressure obey the Friedmann and continuity relations used here."
+assumption ontology.canonical_scalar: ontology
+    "A minimally coupled real scalar with a positive canonical kinetic term has nonnegative density plus pressure."
+
+def a_fit = 5280.113799
+def b_fit = 0.1607705018
+def e2(x) = exp(ln(a_fit) * (exp(b_fit * ln(x)) - 1))
+def slope(x) = b_fit * ln(a_fit) * exp(b_fit * ln(x))
+def rho(x, f) = e2(x) - f * x^3
+def pressure(x) = e2(x) * (slope(x) / 3 - 1)
+def enthalpy(x, f) = rho(x, f) + pressure(x)
+
+claim normalized: abs(e2(1) - 1) < 1e-12
+  assuming ontology.flat_gr_dust
+  expect conditional_result
+  by interval_enclosure
+
+claim dust_test: forall f in [0.30, 1],
+    enthalpy(1.5, f) < 0 and rho(3, f) < 0
+  assuming ontology.flat_gr_dust, ontology.canonical_scalar
+  expect conditional_result
+  by interval_enclosure
+
+claim density_crossing: rho(2.195, 0.30) > 0 and rho(2.196, 0.30) < 0
+  assuming ontology.flat_gr_dust
+  expect conditional_result
+  by interval_enclosure
+
+claim kinetic_crossing: enthalpy(1.347, 0.30) > 0 and enthalpy(1.348, 0.30) < 0
+  assuming ontology.flat_gr_dust
+  expect conditional_result
+  by interval_enclosure
+
+claim endpoint: enthalpy(3.26137, 0.09631) > 0 and enthalpy(3.26137, 0.09632) < 0
+  assuming ontology.flat_gr_dust
+  expect conditional_result
+  by interval_enclosure
+
+def max_dust(x, a, b) =
+    exp(ln(a) * (exp(b * ln(x)) - 1)) * b * ln(a) * exp(b * ln(x)) / (3 * x^3)
+
+claim local_box: forall a in [5000, 5600], forall b in [0.14, 0.18],
+    max_dust(3.26137, a, b) < 0.2
+  assuming ontology.flat_gr_dust, ontology.canonical_scalar
+  expect conditional_result
+  by interval_enclosure
