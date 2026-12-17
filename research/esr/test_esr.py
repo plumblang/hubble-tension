@@ -112,3 +112,21 @@ class Development(unittest.TestCase):
         self.assertEqual(verdicts["too_fast"], "contradicted")
         self.assertEqual(verdicts["sn_stretch"], "consistent")
         self.assertEqual(verdicts["sn_lcdm"], "contradicted")
+
+
+class Forecast(unittest.TestCase):
+    def test_clock_window(self):
+        forecasts = {(r["nuisance"], r["model"]): r for r in read("forecast.csv")}
+        self.assertEqual(len(forecasts), 12)
+        for r in forecasts.values():
+            for k in ["dt", "H2"]:
+                self.assertLess(float(r[k + "_lo"]), float(r[k]))
+                self.assertLess(float(r[k]), float(r[k + "_hi"]))
+        for key in ("fixed", "loss2"):
+            ref = forecasts[key, "lcdm"]
+            stretch = forecasts[key, "stretch"]
+            self.assertGreater(float(stretch["dt_lo"]) - float(ref["dt_hi"]), 0.09)
+            self.assertGreater(float(ref["H2_lo"]) - float(stretch["H2_hi"]), 26.0)
+            self.assertGreater(
+                float(forecasts[key, "fluid"]["dt_hi"]), float(stretch["dt"])
+            )

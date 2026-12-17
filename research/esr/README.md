@@ -12,7 +12,7 @@ uv venv --python 3.12 "$out/venv"
 uv pip install -r requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python reproduce.py --cache "$cache" --out "$out"
-python -m unittest
+ESR_OUT="$out" python -m unittest test_esr.Reference
 ```
 
 [Bartlett, Desmond & Ferreira](https://arxiv.org/pdf/2211.11461v2), §§II–IV, Eqs. 6, 10–14, Tables I–II (PDF SHA-256 `592f0aa261cd38ff3df56c6f1d9db0eeba0e72a96ef35a455cb9c80d0d136941`). The two searches were separate. In the [saved notebook](https://github.com/DeaglanBartlett/ESR/blob/4eaebe253b044a3f8358fcd20fa1c57db86a34f9/esr/plotting/Paper1_Plots.ipynb), cell indices 5, 16 and 18 give counts, scored tables and ten rows per dataset plus two references. [shortlist.csv](shortlist.csv) preserves those printed parameters including padding and rounded zeros. In particular SN rank 9's printed divisor cannot be used as an exact zero. CC ranks 11–38 and SN 11–36 were not recovered. The [supplementary archive](https://zenodo.org/records/7339113) supplies trees, costs and equivalences. No full fitted rankings or separate scored supplement were found in these sources. No new enumeration.
@@ -78,6 +78,7 @@ Use Plumb [2c57ef83](https://github.com/plumblang/plumb/commit/2c57ef832a1e5e829
 (cd ../../../plumb && cargo build --locked --bin plumb)
 p="$(cd ../../../plumb && pwd)/target/debug/plumb"
 python stress.py --cache "$cache" --out "$out" --offline
+python forecast.py --cache "$cache" --out "$out" --offline
 python native.py "$p" --generate --out "$out"
 ESR_OUT="$out" python -m unittest
 # With the original binary
@@ -104,3 +105,18 @@ The last equality requires a canonical kinetic term. For f = 0.30, an illustrati
 (cd completion && "$p" check dust.plumb --offline --locked --out "$out/dust")
 (cd completion && "$p" replay "$out/dust/receipt.json" --target dust.plumb --offline)
 ```
+
+## Which measurement would change the decision?
+
+Target **differential proper time between z = 1.8 and 2.2** in a new, synchronized passive population. This stays inside the SN span and needs no early-time continuation or acoustic ruler. The endpoint means, bin windows, selection, formation-time drift and stellar calibration errors matter. The rate at a point and the interval integral are alternative summaries of the same proposed experiment.
+
+| SN fit with LOSS2 free | H(2) in km s⁻¹ Mpc⁻¹ | Δt in Gyr | Local Δt range |
+|---|---:|---:|---:|
+| ΛCDM | 226.2 | 0.580 | 0.544–0.621 |
+| SN 2 | 165.7 | 0.790 | 0.715–0.871 |
+| CC 4 | 157.8 | 0.829 | 0.759–0.904 |
+| Free fluid | 214.0 | 0.613 | 0.435–0.828 |
+
+[Forecast calculation](forecast.py) · [both calibration choices](forecast.csv). Run `python forecast.py --cache "$cache" --out "$out" --offline` after `stress.py` and before the full tests. For six illustrative histories we seek extrema separately on each model's SN-only Δχ² = 9 surface, profiling the survey step when allowed. SLSQP proposes a point, then a root solve checks constrained stationarity, an interior parameter vector and the loss budget. These are local numerical ranges, without global guarantees, posterior probabilities or selection correction. Across both calibration choices the ΛCDM and SN 2 ranges leave about 0.091 Gyr between them. An absolute total error radius below 0.045 Gyr would keep those ranges disjoint under symmetric broadening. This is a design target. The VANDELS formal pair error is about eight times larger. A single such measurement cannot separate the flexible fluid from both.
+
+**Scale selectively.** Recover the remaining author rankings before expanding the fit list. Group close curves and spend effort on independent clocks and calibration transfer. Do not run another exhaustive search on the same data as a test of discovery. No candidate here has both a discriminating out-of-sample success and a demonstrated physical completion.
