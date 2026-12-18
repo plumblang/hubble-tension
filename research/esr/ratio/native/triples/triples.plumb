@@ -1,0 +1,992 @@
+-- Flat dust and vacuum with 0 <= Omega_m <= 1. One positive but
+-- arbitrary normalization per prediction. Three equal top hats in redshift.
+-- The derivative of ln r_Lambda with respect to Omega_m is strictly
+-- decreasing in z. Its average with positive r weights retains that ordering
+-- between disjoint bins. Thus each high/low ratio decreases with Omega_m.
+-- The moving-scale argument and bin transfer are outside the checker.
+-- Error radius per bin for EACH model in log space, not a variance.
+def radius = 0.00146
+
+def r_fluid_continued_des(z) = 1/sqrt(1+0.3628686168606109*(exp(2.8457027314058747*ln(1+z))-1))
+def r_dust_fluid_continued_des(z) = 1/sqrt(1+0.2802960151*((1+z)^3-1))
+claim lower_fluid_continued_des_0:
+    integral(t in range(0.2,0.4),r_fluid_continued_des(t)) > 0.1689285108
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_continued_des_0:
+    integral(t in range(0.2,0.4),r_fluid_continued_des(t)) < 0.1689289108
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_continued_des_0:
+    integral(t in range(0.2,0.4),r_dust_fluid_continued_des(t)) > 0.1730719008
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_continued_des_0:
+    integral(t in range(0.2,0.4),r_dust_fluid_continued_des(t)) < 0.1730723008
+  expect conditional_result
+  by certified_quadrature
+claim lower_fluid_continued_des_1:
+    integral(t in range(1.1,1.3),r_fluid_continued_des(t)) > 0.0993500207
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_continued_des_1:
+    integral(t in range(1.1,1.3),r_fluid_continued_des(t)) < 0.0993504207
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_continued_des_1:
+    integral(t in range(1.1,1.3),r_dust_fluid_continued_des(t)) > 0.1039848236
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_continued_des_1:
+    integral(t in range(1.1,1.3),r_dust_fluid_continued_des(t)) < 0.1039852236
+  expect conditional_result
+  by certified_quadrature
+claim lower_fluid_continued_des_2:
+    integral(t in range(2.6,2.8),r_fluid_continued_des(t)) > 0.0505624902
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_continued_des_2:
+    integral(t in range(2.6,2.8),r_fluid_continued_des(t)) < 0.0505628902
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_continued_des_2:
+    integral(t in range(2.6,2.8),r_dust_fluid_continued_des(t)) > 0.0518026639
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_continued_des_2:
+    integral(t in range(2.6,2.8),r_dust_fluid_continued_des(t)) < 0.0518030639
+  expect conditional_result
+  by certified_quadrature
+claim below_fluid_continued_des:
+    0.1689285108 * 0.1039848236 > exp(4*radius) * 0.0993504207 * 0.1730723008
+  expect conditional_result
+  by interval_enclosure
+claim above_fluid_continued_des:
+    0.0505624902 * 0.1039848236 > exp(4*radius) * 0.0993504207 * 0.0518030639
+  expect conditional_result
+  by interval_enclosure
+
+def r_fluid_continued_des_step(z) = 1/sqrt(1+0.2904698636440611*(exp(3.045041932509862*ln(1+z))-1))
+def r_dust_fluid_continued_des_step(z) = 1/sqrt(1+0.3131267489*((1+z)^3-1))
+claim lower_fluid_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_fluid_continued_des_step(t)) > 0.1718125886
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_fluid_continued_des_step(t)) < 0.1718129886
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_fluid_continued_des_step(t)) > 0.1706033297
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_fluid_continued_des_step(t)) < 0.1706037297
+  expect conditional_result
+  by certified_quadrature
+claim lower_fluid_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_fluid_continued_des_step(t)) > 0.1011625050
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_fluid_continued_des_step(t)) < 0.1011629050
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_fluid_continued_des_step(t)) > 0.0998116967
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_fluid_continued_des_step(t)) < 0.0998120967
+  expect conditional_result
+  by certified_quadrature
+claim lower_fluid_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_fluid_continued_des_step(t)) > 0.0495339552
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_fluid_continued_des_step(t)) < 0.0495343552
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_fluid_continued_des_step(t)) > 0.0491853222
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_fluid_continued_des_step(t)) < 0.0491857222
+  expect conditional_result
+  by certified_quadrature
+claim below_fluid_continued_des_step:
+    0.1011625050 * 0.1706033297 > exp(4*radius) * 0.1718129886 * 0.0998120967
+  expect conditional_result
+  by interval_enclosure
+claim above_fluid_continued_des_step:
+    0.1011625050 * 0.0491853222 > exp(4*radius) * 0.0495343552 * 0.0998120967
+  expect conditional_result
+  by interval_enclosure
+
+def r_cpl_continued_des(z) = 1 / sqrt(0.3314711872046765 * (1+z)^3 + (1-0.3314711872046765) * exp(3 * (1 + (-0.815362308286068) + (-1.0709414157244856)) * ln(1+z) - 3 * (-1.0709414157244856) * z / (1+z)))
+def r_dust_cpl_continued_des(z) = 1/sqrt(1+0.3089283039*((1+z)^3-1))
+claim lower_cpl_continued_des_0:
+    integral(t in range(0.2,0.4),r_cpl_continued_des(t)) > 0.1675370199
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_continued_des_0:
+    integral(t in range(0.2,0.4),r_cpl_continued_des(t)) < 0.1675374199
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_continued_des_0:
+    integral(t in range(0.2,0.4),r_dust_cpl_continued_des(t)) > 0.1709129432
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_continued_des_0:
+    integral(t in range(0.2,0.4),r_dust_cpl_continued_des(t)) < 0.1709133432
+  expect conditional_result
+  by certified_quadrature
+claim lower_cpl_continued_des_1:
+    integral(t in range(1.1,1.3),r_cpl_continued_des(t)) > 0.1000249482
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_continued_des_1:
+    integral(t in range(1.1,1.3),r_cpl_continued_des(t)) < 0.1000253482
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_continued_des_1:
+    integral(t in range(1.1,1.3),r_dust_cpl_continued_des(t)) > 0.1003174720
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_continued_des_1:
+    integral(t in range(1.1,1.3),r_dust_cpl_continued_des(t)) < 0.1003178720
+  expect conditional_result
+  by certified_quadrature
+claim lower_cpl_continued_des_2:
+    integral(t in range(2.6,2.8),r_cpl_continued_des(t)) > 0.0485203465
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_continued_des_2:
+    integral(t in range(2.6,2.8),r_cpl_continued_des(t)) < 0.0485207465
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_continued_des_2:
+    integral(t in range(2.6,2.8),r_dust_cpl_continued_des(t)) > 0.0494980495
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_continued_des_2:
+    integral(t in range(2.6,2.8),r_dust_cpl_continued_des(t)) < 0.0494984495
+  expect conditional_result
+  by certified_quadrature
+claim below_cpl_continued_des:
+    0.1000249482 * 0.1709129432 > exp(4*radius) * 0.1675374199 * 0.1003178720
+  expect conditional_result
+  by interval_enclosure
+claim above_cpl_continued_des:
+    0.1000249482 * 0.0494980495 > exp(4*radius) * 0.0485207465 * 0.1003178720
+  expect conditional_result
+  by interval_enclosure
+
+def r_cpl_continued_des_step(z) = 1 / sqrt(0.26046266514551725 * (1+z)^3 + (1-0.26046266514551725) * exp(3 * (1 + (-1.1262778342203197) + (1.0086433588233894)) * ln(1+z) - 3 * (1.0086433588233894) * z / (1+z)))
+def r_dust_cpl_continued_des_step(z) = 1/sqrt(1+0.3137022205*((1+z)^3-1))
+claim lower_cpl_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_cpl_continued_des_step(t)) > 0.1747654907
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_cpl_continued_des_step(t)) < 0.1747658907
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_cpl_continued_des_step(t)) > 0.1705610268
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_cpl_continued_des_step(t)) < 0.1705614268
+  expect conditional_result
+  by certified_quadrature
+claim lower_cpl_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_cpl_continued_des_step(t)) > 0.1011231005
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_cpl_continued_des_step(t)) < 0.1011235005
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_cpl_continued_des_step(t)) > 0.0997429660
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_cpl_continued_des_step(t)) < 0.0997433660
+  expect conditional_result
+  by certified_quadrature
+claim lower_cpl_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_cpl_continued_des_step(t)) > 0.0503543328
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_cpl_continued_des_step(t)) < 0.0503547328
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_cpl_continued_des_step(t)) > 0.0491429176
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_cpl_continued_des_step(t)) < 0.0491433176
+  expect conditional_result
+  by certified_quadrature
+claim below_cpl_continued_des_step:
+    0.1747654907 * 0.0997429660 > exp(4*radius) * 0.1011235005 * 0.1705614268
+  expect conditional_result
+  by interval_enclosure
+claim above_cpl_continued_des_step:
+    0.0503543328 * 0.0997429660 > exp(4*radius) * 0.1011235005 * 0.0491433176
+  expect conditional_result
+  by interval_enclosure
+
+  def length_b4_05_12345_continued_des = (1 - 1 / 3.5)
+  def axis_b4_05_12345_continued_des(z) = (1 - 1 / (1 + z)) / length_b4_05_12345_continued_des
+  def density_b4_05_12345_continued_des(u) = (1 + u * ((102770543654811 / 200000000000000) + u * ((640994803692851 / 200000000000000) + u * ((-2396119916687827 / 1000000000000000) + u * ((-3335597978197699 / 2000000000000000) + u * (26071218566725029 / 10000000000000000))))))
+  def area_b4_05_12345_continued_des(u) = u * (1 + u * ((102770543654811 / 400000000000000) + u * ((640994803692851 / 600000000000000) + u * ((-2396119916687827 / 4000000000000000) + u * ((-3335597978197699 / 10000000000000000) + u * (8690406188908343 / 20000000000000000))))))
+  def r_b4_05_12345_continued_des(z) = 1 / (1 + z)^2 * density_b4_05_12345_continued_des(axis_b4_05_12345_continued_des(z))
+  def radial_b4_05_12345_continued_des(z) = length_b4_05_12345_continued_des * area_b4_05_12345_continued_des(axis_b4_05_12345_continued_des(z))
+def r_dust_b4_05_12345_continued_des(z) = 1/sqrt(1+0.2844284939*((1+z)^3-1))
+claim lower_b4_05_12345_continued_des_0:
+    (radial_b4_05_12345_continued_des(0.4) - radial_b4_05_12345_continued_des(0.2)) > 0.1668233496
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_continued_des_0:
+    (radial_b4_05_12345_continued_des(0.4) - radial_b4_05_12345_continued_des(0.2)) < 0.1668237496
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_continued_des_0:
+    integral(t in range(0.2,0.4),r_dust_b4_05_12345_continued_des(t)) > 0.1727550716
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_continued_des_0:
+    integral(t in range(0.2,0.4),r_dust_b4_05_12345_continued_des(t)) < 0.1727554716
+  expect conditional_result
+  by certified_quadrature
+claim lower_b4_05_12345_continued_des_1:
+    (radial_b4_05_12345_continued_des(1.3) - radial_b4_05_12345_continued_des(1.1)) > 0.0953063277
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_continued_des_1:
+    (radial_b4_05_12345_continued_des(1.3) - radial_b4_05_12345_continued_des(1.1)) < 0.0953067277
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_continued_des_1:
+    integral(t in range(1.1,1.3),r_dust_b4_05_12345_continued_des(t)) > 0.1034305876
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_continued_des_1:
+    integral(t in range(1.1,1.3),r_dust_b4_05_12345_continued_des(t)) < 0.1034309876
+  expect conditional_result
+  by certified_quadrature
+claim lower_b4_05_12345_continued_des_2:
+    (radial_b4_05_12345_continued_des(2.8) - radial_b4_05_12345_continued_des(2.6)) > 0.0496834861
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_continued_des_2:
+    (radial_b4_05_12345_continued_des(2.8) - radial_b4_05_12345_continued_des(2.6)) < 0.0496838861
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_continued_des_2:
+    integral(t in range(2.6,2.8),r_dust_b4_05_12345_continued_des(t)) > 0.0514500821
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_continued_des_2:
+    integral(t in range(2.6,2.8),r_dust_b4_05_12345_continued_des(t)) < 0.0514504821
+  expect conditional_result
+  by certified_quadrature
+claim below_b4_05_12345_continued_des:
+    0.1668233496 * 0.1034305876 > exp(4*radius) * 0.0953067277 * 0.1727554716
+  expect conditional_result
+  by interval_enclosure
+claim above_b4_05_12345_continued_des:
+    0.0496834861 * 0.1034305876 > exp(4*radius) * 0.0953067277 * 0.0514504821
+  expect conditional_result
+  by interval_enclosure
+
+  def length_b4_05_12345_continued_des_step = (1 - 1 / 3.5)
+  def axis_b4_05_12345_continued_des_step(z) = (1 - 1 / (1 + z)) / length_b4_05_12345_continued_des_step
+  def density_b4_05_12345_continued_des_step(u) = (1 + u * ((443993650276367 / 500000000000000) + u * ((2060848635782937 / 1000000000000000) + u * ((-100059781231793 / 100000000000000) + u * ((-66965322963991 / 31250000000000) + u * (6343843781329727 / 2500000000000000))))))
+  def area_b4_05_12345_continued_des_step(u) = u * (1 + u * ((443993650276367 / 1000000000000000) + u * ((686949545260979 / 1000000000000000) + u * ((-100059781231793 / 400000000000000) + u * ((-66965322963991 / 156250000000000) + u * (6343843781329727 / 15000000000000000))))))
+  def r_b4_05_12345_continued_des_step(z) = 1 / (1 + z)^2 * density_b4_05_12345_continued_des_step(axis_b4_05_12345_continued_des_step(z))
+  def radial_b4_05_12345_continued_des_step(z) = length_b4_05_12345_continued_des_step * area_b4_05_12345_continued_des_step(axis_b4_05_12345_continued_des_step(z))
+def r_dust_b4_05_12345_continued_des_step(z) = 1/sqrt(1+0.2898888708*((1+z)^3-1))
+claim lower_b4_05_12345_continued_des_step_0:
+    (radial_b4_05_12345_continued_des_step(0.4) - radial_b4_05_12345_continued_des_step(0.2)) > 0.1719141722
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_continued_des_step_0:
+    (radial_b4_05_12345_continued_des_step(0.4) - radial_b4_05_12345_continued_des_step(0.2)) < 0.1719145722
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_b4_05_12345_continued_des_step(t)) > 0.1723391803
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_b4_05_12345_continued_des_step(t)) < 0.1723395803
+  expect conditional_result
+  by certified_quadrature
+claim lower_b4_05_12345_continued_des_step_1:
+    (radial_b4_05_12345_continued_des_step(1.3) - radial_b4_05_12345_continued_des_step(1.1)) > 0.0977996710
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_continued_des_step_1:
+    (radial_b4_05_12345_continued_des_step(1.3) - radial_b4_05_12345_continued_des_step(1.1)) < 0.0978000710
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_b4_05_12345_continued_des_step(t)) > 0.1027116750
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_b4_05_12345_continued_des_step(t)) < 0.1027120750
+  expect conditional_result
+  by certified_quadrature
+claim lower_b4_05_12345_continued_des_step_2:
+    (radial_b4_05_12345_continued_des_step(2.8) - radial_b4_05_12345_continued_des_step(2.6)) > 0.0508692984
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_continued_des_step_2:
+    (radial_b4_05_12345_continued_des_step(2.8) - radial_b4_05_12345_continued_des_step(2.6)) < 0.0508696984
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_b4_05_12345_continued_des_step(t)) > 0.0509950584
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_b4_05_12345_continued_des_step(t)) < 0.0509954584
+  expect conditional_result
+  by certified_quadrature
+claim below_b4_05_12345_continued_des_step:
+    0.1719141722 * 0.1027116750 > exp(4*radius) * 0.0978000710 * 0.1723395803
+  expect conditional_result
+  by interval_enclosure
+claim above_b4_05_12345_continued_des_step:
+    0.0508692984 * 0.1027116750 > exp(4*radius) * 0.0978000710 * 0.0509954584
+  expect conditional_result
+  by interval_enclosure
+
+  def length_b5_12_123456789abc_continued_des = ((1 - 1 / 3.5^2) / 2)
+  def axis_b5_12_123456789abc_continued_des(z) = ((1 - 1 / (1 + z)^2) / 2) / length_b5_12_123456789abc_continued_des
+  def density_b5_12_123456789abc_continued_des(u) = (1 + u * ((30776334267973521 / 2500000000000000) + u * ((-500239676947708731 / 2500000000000000) + u * ((396076962140399617 / 250000000000000) + u * ((-20796748128024363 / 3125000000000) + u * ((10239315292509627951 / 625000000000000) + u * ((-1156111336896476961 / 50000000000000) + u * ((14634796247870559453 / 1250000000000000) + u * ((21855377977626201921 / 1000000000000000) + u * ((-2680265511557179667 / 50000000000000) + u * ((133080894670648414611 / 2500000000000000) + u * ((-66626476474210278741 / 2500000000000000) + u * (683764834343413681 / 125000000000000)))))))))))))
+  def area_b5_12_123456789abc_continued_des(u) = u * (1 + u * ((30776334267973521 / 5000000000000000) + u * ((-166746558982569577 / 2500000000000000) + u * ((396076962140399617 / 1000000000000000) + u * ((-20796748128024363 / 15625000000000) + u * ((3413105097503209317 / 1250000000000000) + u * ((-165158762413782423 / 50000000000000) + u * ((14634796247870559453 / 10000000000000000) + u * ((2428375330847355769 / 1000000000000000) + u * ((-2680265511557179667 / 500000000000000) + u * ((12098263151877128601 / 2500000000000000) + u * ((-22208825491403426247 / 10000000000000000) + u * (683764834343413681 / 1625000000000000)))))))))))))
+  def r_b5_12_123456789abc_continued_des(z) = 1 / (1 + z)^3 * density_b5_12_123456789abc_continued_des(axis_b5_12_123456789abc_continued_des(z))
+  def radial_b5_12_123456789abc_continued_des(z) = length_b5_12_123456789abc_continued_des * area_b5_12_123456789abc_continued_des(axis_b5_12_123456789abc_continued_des(z))
+def r_dust_b5_12_123456789abc_continued_des(z) = 1/sqrt(1+0.3435932566*((1+z)^3-1))
+claim lower_b5_12_123456789abc_continued_des_0:
+    (radial_b5_12_123456789abc_continued_des(0.4) - radial_b5_12_123456789abc_continued_des(0.2)) > 0.1958021476
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_continued_des_0:
+    (radial_b5_12_123456789abc_continued_des(0.4) - radial_b5_12_123456789abc_continued_des(0.2)) < 0.1958025476
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_continued_des_0:
+    integral(t in range(0.2,0.4),r_dust_b5_12_123456789abc_continued_des(t)) > 0.1684074024
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_continued_des_0:
+    integral(t in range(0.2,0.4),r_dust_b5_12_123456789abc_continued_des(t)) < 0.1684078024
+  expect conditional_result
+  by certified_quadrature
+claim lower_b5_12_123456789abc_continued_des_1:
+    (radial_b5_12_123456789abc_continued_des(1.3) - radial_b5_12_123456789abc_continued_des(1.1)) > 0.1136335540
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_continued_des_1:
+    (radial_b5_12_123456789abc_continued_des(1.3) - radial_b5_12_123456789abc_continued_des(1.1)) < 0.1136339540
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_continued_des_1:
+    integral(t in range(1.1,1.3),r_dust_b5_12_123456789abc_continued_des(t)) > 0.0963572719
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_continued_des_1:
+    integral(t in range(1.1,1.3),r_dust_b5_12_123456789abc_continued_des(t)) < 0.0963576719
+  expect conditional_result
+  by certified_quadrature
+claim lower_b5_12_123456789abc_continued_des_2:
+    (radial_b5_12_123456789abc_continued_des(2.8) - radial_b5_12_123456789abc_continued_des(2.6)) > 0.0547392827
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_continued_des_2:
+    (radial_b5_12_123456789abc_continued_des(2.8) - radial_b5_12_123456789abc_continued_des(2.6)) < 0.0547396827
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_continued_des_2:
+    integral(t in range(2.6,2.8),r_dust_b5_12_123456789abc_continued_des(t)) > 0.0470806709
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_continued_des_2:
+    integral(t in range(2.6,2.8),r_dust_b5_12_123456789abc_continued_des(t)) < 0.0470810709
+  expect conditional_result
+  by certified_quadrature
+claim below_b5_12_123456789abc_continued_des:
+    0.1136335540 * 0.1684074024 > exp(4*radius) * 0.1958025476 * 0.0963576719
+  expect conditional_result
+  by interval_enclosure
+claim above_b5_12_123456789abc_continued_des:
+    0.1136335540 * 0.0470806709 > exp(4*radius) * 0.0547396827 * 0.0963576719
+  expect conditional_result
+  by interval_enclosure
+
+  def length_b5_12_123456789abc_continued_des_step = ((1 - 1 / 3.5^2) / 2)
+  def axis_b5_12_123456789abc_continued_des_step(z) = ((1 - 1 / (1 + z)^2) / 2) / length_b5_12_123456789abc_continued_des_step
+  def density_b5_12_123456789abc_continued_des_step(u) = (1 + u * ((1140164953128693 / 100000000000000) + u * ((-23762268105519528717 / 125000000000000000) + u * ((1212473628939376287 / 781250000000000) + u * ((-40110306126666617457 / 6250000000000000) + u * ((1717935007072609028187 / 125000000000000000) + u * ((-1154974712617171429599 / 125000000000000000) + u * ((-3434086068213874379229 / 125000000000000000) + u * ((2178627105802256994357 / 25000000000000000) + u * ((-2991657287356939648513 / 25000000000000000) + u * ((2899041681100459911687 / 31250000000000000) + u * ((-4914162846289739435751 / 125000000000000000) + u * (886326075155727511611 / 125000000000000000)))))))))))))
+  def area_b5_12_123456789abc_continued_des_step(u) = u * (1 + u * ((1140164953128693 / 200000000000000) + u * ((-7920756035173176239 / 125000000000000000) + u * ((1212473628939376287 / 3125000000000000) + u * ((-40110306126666617457 / 31250000000000000) + u * ((572645002357536342729 / 250000000000000000) + u * ((-164996387516738775657 / 125000000000000000) + u * ((-3434086068213874379229 / 1000000000000000000) + u * ((242069678422472999373 / 25000000000000000) + u * ((-2991657287356939648513 / 250000000000000000) + u * ((263549243736405446517 / 31250000000000000) + u * ((-1638054282096579811917 / 500000000000000000) + u * (886326075155727511611 / 1625000000000000000)))))))))))))
+  def r_b5_12_123456789abc_continued_des_step(z) = 1 / (1 + z)^3 * density_b5_12_123456789abc_continued_des_step(axis_b5_12_123456789abc_continued_des_step(z))
+  def radial_b5_12_123456789abc_continued_des_step(z) = length_b5_12_123456789abc_continued_des_step * area_b5_12_123456789abc_continued_des_step(axis_b5_12_123456789abc_continued_des_step(z))
+def r_dust_b5_12_123456789abc_continued_des_step(z) = 1/sqrt(1+0.342395119*((1+z)^3-1))
+claim lower_b5_12_123456789abc_continued_des_step_0:
+    (radial_b5_12_123456789abc_continued_des_step(0.4) - radial_b5_12_123456789abc_continued_des_step(0.2)) > 0.1957136755
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_continued_des_step_0:
+    (radial_b5_12_123456789abc_continued_des_step(0.4) - radial_b5_12_123456789abc_continued_des_step(0.2)) < 0.1957140755
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_b5_12_123456789abc_continued_des_step(t)) > 0.1684921149
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_continued_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_b5_12_123456789abc_continued_des_step(t)) < 0.1684925149
+  expect conditional_result
+  by certified_quadrature
+claim lower_b5_12_123456789abc_continued_des_step_1:
+    (radial_b5_12_123456789abc_continued_des_step(1.3) - radial_b5_12_123456789abc_continued_des_step(1.1)) > 0.1135258883
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_continued_des_step_1:
+    (radial_b5_12_123456789abc_continued_des_step(1.3) - radial_b5_12_123456789abc_continued_des_step(1.1)) < 0.1135262883
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_b5_12_123456789abc_continued_des_step(t)) > 0.0964864072
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_continued_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_b5_12_123456789abc_continued_des_step(t)) < 0.0964868072
+  expect conditional_result
+  by certified_quadrature
+claim lower_b5_12_123456789abc_continued_des_step_2:
+    (radial_b5_12_123456789abc_continued_des_step(2.8) - radial_b5_12_123456789abc_continued_des_step(2.6)) > 0.0547773208
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_continued_des_step_2:
+    (radial_b5_12_123456789abc_continued_des_step(2.8) - radial_b5_12_123456789abc_continued_des_step(2.6)) < 0.0547777208
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_b5_12_123456789abc_continued_des_step(t)) > 0.0471583945
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_continued_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_b5_12_123456789abc_continued_des_step(t)) < 0.0471587945
+  expect conditional_result
+  by certified_quadrature
+claim below_b5_12_123456789abc_continued_des_step:
+    0.1135258883 * 0.1684921149 > exp(4*radius) * 0.1957140755 * 0.0964868072
+  expect conditional_result
+  by interval_enclosure
+claim above_b5_12_123456789abc_continued_des_step:
+    0.1135258883 * 0.0471583945 > exp(4*radius) * 0.0547777208 * 0.0964868072
+  expect conditional_result
+  by interval_enclosure
+
+def r_fluid_dust025_des(z) = 1/sqrt(1+0.3628686168606109*(exp(2.8457027314058747*ln(1+z))-1))
+def r_dust_fluid_dust025_des(z) = 1/sqrt(1+0.2802960151*((1+z)^3-1))
+claim lower_fluid_dust025_des_0:
+    integral(t in range(0.2,0.4),r_fluid_dust025_des(t)) > 0.1689285108
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_dust025_des_0:
+    integral(t in range(0.2,0.4),r_fluid_dust025_des(t)) < 0.1689289108
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_dust025_des_0:
+    integral(t in range(0.2,0.4),r_dust_fluid_dust025_des(t)) > 0.1730719008
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_dust025_des_0:
+    integral(t in range(0.2,0.4),r_dust_fluid_dust025_des(t)) < 0.1730723008
+  expect conditional_result
+  by certified_quadrature
+claim lower_fluid_dust025_des_1:
+    integral(t in range(1.1,1.3),r_fluid_dust025_des(t)) > 0.0993500207
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_dust025_des_1:
+    integral(t in range(1.1,1.3),r_fluid_dust025_des(t)) < 0.0993504207
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_dust025_des_1:
+    integral(t in range(1.1,1.3),r_dust_fluid_dust025_des(t)) > 0.1039848236
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_dust025_des_1:
+    integral(t in range(1.1,1.3),r_dust_fluid_dust025_des(t)) < 0.1039852236
+  expect conditional_result
+  by certified_quadrature
+claim lower_fluid_dust025_des_2:
+    integral(t in range(2.6,2.8),r_fluid_dust025_des(t)) > 0.0505624902
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_dust025_des_2:
+    integral(t in range(2.6,2.8),r_fluid_dust025_des(t)) < 0.0505628902
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_dust025_des_2:
+    integral(t in range(2.6,2.8),r_dust_fluid_dust025_des(t)) > 0.0518026639
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_dust025_des_2:
+    integral(t in range(2.6,2.8),r_dust_fluid_dust025_des(t)) < 0.0518030639
+  expect conditional_result
+  by certified_quadrature
+claim below_fluid_dust025_des:
+    0.1689285108 * 0.1039848236 > exp(4*radius) * 0.0993504207 * 0.1730723008
+  expect conditional_result
+  by interval_enclosure
+claim above_fluid_dust025_des:
+    0.0505624902 * 0.1039848236 > exp(4*radius) * 0.0993504207 * 0.0518030639
+  expect conditional_result
+  by interval_enclosure
+
+def r_fluid_dust025_des_step(z) = 1/sqrt(1+0.2904698636440611*(exp(3.045041932509862*ln(1+z))-1))
+def r_dust_fluid_dust025_des_step(z) = 1/sqrt(1+0.3131267489*((1+z)^3-1))
+claim lower_fluid_dust025_des_step_0:
+    integral(t in range(0.2,0.4),r_fluid_dust025_des_step(t)) > 0.1718125886
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_dust025_des_step_0:
+    integral(t in range(0.2,0.4),r_fluid_dust025_des_step(t)) < 0.1718129886
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_dust025_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_fluid_dust025_des_step(t)) > 0.1706033297
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_dust025_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_fluid_dust025_des_step(t)) < 0.1706037297
+  expect conditional_result
+  by certified_quadrature
+claim lower_fluid_dust025_des_step_1:
+    integral(t in range(1.1,1.3),r_fluid_dust025_des_step(t)) > 0.1011625050
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_dust025_des_step_1:
+    integral(t in range(1.1,1.3),r_fluid_dust025_des_step(t)) < 0.1011629050
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_dust025_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_fluid_dust025_des_step(t)) > 0.0998116967
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_dust025_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_fluid_dust025_des_step(t)) < 0.0998120967
+  expect conditional_result
+  by certified_quadrature
+claim lower_fluid_dust025_des_step_2:
+    integral(t in range(2.6,2.8),r_fluid_dust025_des_step(t)) > 0.0495339552
+  expect conditional_result
+  by certified_quadrature
+claim upper_fluid_dust025_des_step_2:
+    integral(t in range(2.6,2.8),r_fluid_dust025_des_step(t)) < 0.0495343552
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_fluid_dust025_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_fluid_dust025_des_step(t)) > 0.0491853222
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_fluid_dust025_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_fluid_dust025_des_step(t)) < 0.0491857222
+  expect conditional_result
+  by certified_quadrature
+claim below_fluid_dust025_des_step:
+    0.1011625050 * 0.1706033297 > exp(4*radius) * 0.1718129886 * 0.0998120967
+  expect conditional_result
+  by interval_enclosure
+claim above_fluid_dust025_des_step:
+    0.1011625050 * 0.0491853222 > exp(4*radius) * 0.0495343552 * 0.0998120967
+  expect conditional_result
+  by interval_enclosure
+
+def r_cpl_canonical_des(z) = 1 / sqrt(0.2933303639532811 * (1+z)^3 + (1-0.2933303639532811) * exp(3 * (1 + (-0.8674763523988954) + (-0.17967830866911338)) * ln(1+z) - 3 * (-0.17967830866911338) * z / (1+z)))
+def r_dust_cpl_canonical_des(z) = 1/sqrt(1+0.2785252499*((1+z)^3-1))
+claim lower_cpl_canonical_des_0:
+    integral(t in range(0.2,0.4),r_cpl_canonical_des(t)) > 0.1681854906
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_canonical_des_0:
+    integral(t in range(0.2,0.4),r_cpl_canonical_des(t)) < 0.1681858906
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_canonical_des_0:
+    integral(t in range(0.2,0.4),r_dust_cpl_canonical_des(t)) > 0.1732082147
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_canonical_des_0:
+    integral(t in range(0.2,0.4),r_dust_cpl_canonical_des(t)) < 0.1732086147
+  expect conditional_result
+  by certified_quadrature
+claim lower_cpl_canonical_des_1:
+    integral(t in range(1.1,1.3),r_cpl_canonical_des(t)) > 0.1004244106
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_canonical_des_1:
+    integral(t in range(1.1,1.3),r_cpl_canonical_des(t)) < 0.1004248106
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_canonical_des_1:
+    integral(t in range(1.1,1.3),r_dust_cpl_canonical_des(t)) > 0.1042250572
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_canonical_des_1:
+    integral(t in range(1.1,1.3),r_dust_cpl_canonical_des(t)) < 0.1042254572
+  expect conditional_result
+  by certified_quadrature
+claim lower_cpl_canonical_des_2:
+    integral(t in range(2.6,2.8),r_cpl_canonical_des(t)) > 0.0504493463
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_canonical_des_2:
+    integral(t in range(2.6,2.8),r_cpl_canonical_des(t)) < 0.0504497463
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_canonical_des_2:
+    integral(t in range(2.6,2.8),r_dust_cpl_canonical_des(t)) > 0.0519559795
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_canonical_des_2:
+    integral(t in range(2.6,2.8),r_dust_cpl_canonical_des(t)) < 0.0519563795
+  expect conditional_result
+  by certified_quadrature
+claim below_cpl_canonical_des:
+    0.1681854906 * 0.1042250572 > exp(4*radius) * 0.1004248106 * 0.1732086147
+  expect conditional_result
+  by interval_enclosure
+claim above_cpl_canonical_des:
+    0.0504493463 * 0.1042250572 > exp(4*radius) * 0.1004248106 * 0.0519563795
+  expect conditional_result
+  by interval_enclosure
+
+def r_cpl_canonical_des_step(z) = 1 / sqrt(0.17947257228210597 * (1+z)^3 + (1-0.17947257228210597) * exp(3 * (1 + (-0.999995) + (1.219997611902157)) * ln(1+z) - 3 * (1.219997611902157) * z / (1+z)))
+def r_dust_cpl_canonical_des_step(z) = 1/sqrt(1+0.315105826*((1+z)^3-1))
+claim lower_cpl_canonical_des_step_0:
+    integral(t in range(0.2,0.4),r_cpl_canonical_des_step(t)) > 0.1743482871
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_canonical_des_step_0:
+    integral(t in range(0.2,0.4),r_cpl_canonical_des_step(t)) < 0.1743486871
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_canonical_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_cpl_canonical_des_step(t)) > 0.1704579841
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_canonical_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_cpl_canonical_des_step(t)) < 0.1704583841
+  expect conditional_result
+  by certified_quadrature
+claim lower_cpl_canonical_des_step_1:
+    integral(t in range(1.1,1.3),r_cpl_canonical_des_step(t)) > 0.1012491184
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_canonical_des_step_1:
+    integral(t in range(1.1,1.3),r_cpl_canonical_des_step(t)) < 0.1012495184
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_canonical_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_cpl_canonical_des_step(t)) > 0.0995759220
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_canonical_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_cpl_canonical_des_step(t)) < 0.0995763220
+  expect conditional_result
+  by certified_quadrature
+claim lower_cpl_canonical_des_step_2:
+    integral(t in range(2.6,2.8),r_cpl_canonical_des_step(t)) > 0.0501591737
+  expect conditional_result
+  by certified_quadrature
+claim upper_cpl_canonical_des_step_2:
+    integral(t in range(2.6,2.8),r_cpl_canonical_des_step(t)) < 0.0501595737
+  expect conditional_result
+  by certified_quadrature
+claim lower_dust_cpl_canonical_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_cpl_canonical_des_step(t)) > 0.0490399489
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_cpl_canonical_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_cpl_canonical_des_step(t)) < 0.0490403489
+  expect conditional_result
+  by certified_quadrature
+claim below_cpl_canonical_des_step:
+    0.1743482871 * 0.0995759220 > exp(4*radius) * 0.1012495184 * 0.1704583841
+  expect conditional_result
+  by interval_enclosure
+claim above_cpl_canonical_des_step:
+    0.0501591737 * 0.0995759220 > exp(4*radius) * 0.1012495184 * 0.0490403489
+  expect conditional_result
+  by interval_enclosure
+
+  def length_b4_05_12345_dust025_des = (1 - 1 / 3.5)
+  def axis_b4_05_12345_dust025_des(z) = (1 - 1 / (1 + z)) / length_b4_05_12345_dust025_des
+  def density_b4_05_12345_dust025_des(u) = (1 + u * ((102770543654811 / 200000000000000) + u * ((640994803692851 / 200000000000000) + u * ((-2396119916687827 / 1000000000000000) + u * ((-3335597978197699 / 2000000000000000) + u * (26071218566725029 / 10000000000000000))))))
+  def area_b4_05_12345_dust025_des(u) = u * (1 + u * ((102770543654811 / 400000000000000) + u * ((640994803692851 / 600000000000000) + u * ((-2396119916687827 / 4000000000000000) + u * ((-3335597978197699 / 10000000000000000) + u * (8690406188908343 / 20000000000000000))))))
+  def r_b4_05_12345_dust025_des(z) = 1 / (1 + z)^2 * density_b4_05_12345_dust025_des(axis_b4_05_12345_dust025_des(z))
+  def radial_b4_05_12345_dust025_des(z) = length_b4_05_12345_dust025_des * area_b4_05_12345_dust025_des(axis_b4_05_12345_dust025_des(z))
+def r_dust_b4_05_12345_dust025_des(z) = 1/sqrt(1+0.2844284939*((1+z)^3-1))
+claim lower_b4_05_12345_dust025_des_0:
+    (radial_b4_05_12345_dust025_des(0.4) - radial_b4_05_12345_dust025_des(0.2)) > 0.1668233496
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_dust025_des_0:
+    (radial_b4_05_12345_dust025_des(0.4) - radial_b4_05_12345_dust025_des(0.2)) < 0.1668237496
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_dust025_des_0:
+    integral(t in range(0.2,0.4),r_dust_b4_05_12345_dust025_des(t)) > 0.1727550716
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_dust025_des_0:
+    integral(t in range(0.2,0.4),r_dust_b4_05_12345_dust025_des(t)) < 0.1727554716
+  expect conditional_result
+  by certified_quadrature
+claim lower_b4_05_12345_dust025_des_1:
+    (radial_b4_05_12345_dust025_des(1.3) - radial_b4_05_12345_dust025_des(1.1)) > 0.0953063277
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_dust025_des_1:
+    (radial_b4_05_12345_dust025_des(1.3) - radial_b4_05_12345_dust025_des(1.1)) < 0.0953067277
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_dust025_des_1:
+    integral(t in range(1.1,1.3),r_dust_b4_05_12345_dust025_des(t)) > 0.1034305876
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_dust025_des_1:
+    integral(t in range(1.1,1.3),r_dust_b4_05_12345_dust025_des(t)) < 0.1034309876
+  expect conditional_result
+  by certified_quadrature
+claim lower_b4_05_12345_dust025_des_2:
+    (radial_b4_05_12345_dust025_des(2.8) - radial_b4_05_12345_dust025_des(2.6)) > 0.0496834861
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_dust025_des_2:
+    (radial_b4_05_12345_dust025_des(2.8) - radial_b4_05_12345_dust025_des(2.6)) < 0.0496838861
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_dust025_des_2:
+    integral(t in range(2.6,2.8),r_dust_b4_05_12345_dust025_des(t)) > 0.0514500821
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_dust025_des_2:
+    integral(t in range(2.6,2.8),r_dust_b4_05_12345_dust025_des(t)) < 0.0514504821
+  expect conditional_result
+  by certified_quadrature
+claim below_b4_05_12345_dust025_des:
+    0.1668233496 * 0.1034305876 > exp(4*radius) * 0.0953067277 * 0.1727554716
+  expect conditional_result
+  by interval_enclosure
+claim above_b4_05_12345_dust025_des:
+    0.0496834861 * 0.1034305876 > exp(4*radius) * 0.0953067277 * 0.0514504821
+  expect conditional_result
+  by interval_enclosure
+
+  def length_b4_05_12345_dust025_des_step = (1 - 1 / 3.5)
+  def axis_b4_05_12345_dust025_des_step(z) = (1 - 1 / (1 + z)) / length_b4_05_12345_dust025_des_step
+  def density_b4_05_12345_dust025_des_step(u) = (1 + u * ((1775974682961623 / 2000000000000000) + u * ((1030424239033037 / 500000000000000) + u * ((-1000597567247561 / 1000000000000000) + u * ((-4285780761135209 / 2000000000000000) + u * (1268768702040179 / 500000000000000))))))
+  def area_b4_05_12345_dust025_des_step(u) = u * (1 + u * ((1775974682961623 / 4000000000000000) + u * ((1030424239033037 / 1500000000000000) + u * ((-1000597567247561 / 4000000000000000) + u * ((-4285780761135209 / 10000000000000000) + u * (1268768702040179 / 3000000000000000))))))
+  def r_b4_05_12345_dust025_des_step(z) = 1 / (1 + z)^2 * density_b4_05_12345_dust025_des_step(axis_b4_05_12345_dust025_des_step(z))
+  def radial_b4_05_12345_dust025_des_step(z) = length_b4_05_12345_dust025_des_step * area_b4_05_12345_dust025_des_step(axis_b4_05_12345_dust025_des_step(z))
+def r_dust_b4_05_12345_dust025_des_step(z) = 1/sqrt(1+0.2898888811*((1+z)^3-1))
+claim lower_b4_05_12345_dust025_des_step_0:
+    (radial_b4_05_12345_dust025_des_step(0.4) - radial_b4_05_12345_dust025_des_step(0.2)) > 0.1719141727
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_dust025_des_step_0:
+    (radial_b4_05_12345_dust025_des_step(0.4) - radial_b4_05_12345_dust025_des_step(0.2)) < 0.1719145727
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_dust025_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_b4_05_12345_dust025_des_step(t)) > 0.1723391795
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_dust025_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_b4_05_12345_dust025_des_step(t)) < 0.1723395795
+  expect conditional_result
+  by certified_quadrature
+claim lower_b4_05_12345_dust025_des_step_1:
+    (radial_b4_05_12345_dust025_des_step(1.3) - radial_b4_05_12345_dust025_des_step(1.1)) > 0.0977996712
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_dust025_des_step_1:
+    (radial_b4_05_12345_dust025_des_step(1.3) - radial_b4_05_12345_dust025_des_step(1.1)) < 0.0978000712
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_dust025_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_b4_05_12345_dust025_des_step(t)) > 0.1027116736
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_dust025_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_b4_05_12345_dust025_des_step(t)) < 0.1027120736
+  expect conditional_result
+  by certified_quadrature
+claim lower_b4_05_12345_dust025_des_step_2:
+    (radial_b4_05_12345_dust025_des_step(2.8) - radial_b4_05_12345_dust025_des_step(2.6)) > 0.0508692980
+  expect conditional_result
+  by exact_rational
+claim upper_b4_05_12345_dust025_des_step_2:
+    (radial_b4_05_12345_dust025_des_step(2.8) - radial_b4_05_12345_dust025_des_step(2.6)) < 0.0508696980
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b4_05_12345_dust025_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_b4_05_12345_dust025_des_step(t)) > 0.0509950576
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b4_05_12345_dust025_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_b4_05_12345_dust025_des_step(t)) < 0.0509954576
+  expect conditional_result
+  by certified_quadrature
+claim below_b4_05_12345_dust025_des_step:
+    0.1719141727 * 0.1027116736 > exp(4*radius) * 0.0978000712 * 0.1723395795
+  expect conditional_result
+  by interval_enclosure
+claim above_b4_05_12345_dust025_des_step:
+    0.0508692980 * 0.1027116736 > exp(4*radius) * 0.0978000712 * 0.0509954576
+  expect conditional_result
+  by interval_enclosure
+
+  def length_b5_12_123456789abc_dust025_des = ((1 - 1 / 3.5^2) / 2)
+  def axis_b5_12_123456789abc_dust025_des(z) = ((1 - 1 / (1 + z)^2) / 2) / length_b5_12_123456789abc_dust025_des
+  def density_b5_12_123456789abc_dust025_des(u) = (1 + u * ((265182603473247 / 250000000000000) + u * ((6158032381925721 / 625000000000000) + u * ((-112749496930854663 / 500000000000000) + u * ((4475604725873156007 / 2000000000000000) + u * ((-18895309966227359313 / 1562500000000000) + u * ((514258648110184157103 / 12500000000000000) + u * ((-5846523772017293047089 / 62500000000000000) + u * ((1809344274359297845059 / 12500000000000000) + u * ((-469511024717190160507 / 3125000000000000) + u * ((622500700566821538561 / 6250000000000000) + u * ((-236649123330629585661 / 6250000000000000) + u * (1560858766148097139981 / 250000000000000000)))))))))))))
+  def area_b5_12_123456789abc_dust025_des(u) = u * (1 + u * ((265182603473247 / 500000000000000) + u * ((2052677460641907 / 625000000000000) + u * ((-112749496930854663 / 2000000000000000) + u * ((4475604725873156007 / 10000000000000000) + u * ((-6298436655409119771 / 3125000000000000) + u * ((73465521158597736729 / 12500000000000000) + u * ((-5846523772017293047089 / 500000000000000000) + u * ((201038252706588649451 / 12500000000000000) + u * ((-469511024717190160507 / 31250000000000000) + u * ((56590972778801958051 / 6250000000000000) + u * ((-78883041110209861887 / 25000000000000000) + u * (1560858766148097139981 / 3250000000000000000)))))))))))))
+  def r_b5_12_123456789abc_dust025_des(z) = 1 / (1 + z)^3 * density_b5_12_123456789abc_dust025_des(axis_b5_12_123456789abc_dust025_des(z))
+  def radial_b5_12_123456789abc_dust025_des(z) = length_b5_12_123456789abc_dust025_des * area_b5_12_123456789abc_dust025_des(axis_b5_12_123456789abc_dust025_des(z))
+def r_dust_b5_12_123456789abc_dust025_des(z) = 1/sqrt(1+0.341820273*((1+z)^3-1))
+claim lower_b5_12_123456789abc_dust025_des_0:
+    (radial_b5_12_123456789abc_dust025_des(0.4) - radial_b5_12_123456789abc_dust025_des(0.2)) > 0.1682723180
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_dust025_des_0:
+    (radial_b5_12_123456789abc_dust025_des(0.4) - radial_b5_12_123456789abc_dust025_des(0.2)) < 0.1682727180
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_dust025_des_0:
+    integral(t in range(0.2,0.4),r_dust_b5_12_123456789abc_dust025_des(t)) > 0.1685328053
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_dust025_des_0:
+    integral(t in range(0.2,0.4),r_dust_b5_12_123456789abc_dust025_des(t)) < 0.1685332053
+  expect conditional_result
+  by certified_quadrature
+claim lower_b5_12_123456789abc_dust025_des_1:
+    (radial_b5_12_123456789abc_dust025_des(1.3) - radial_b5_12_123456789abc_dust025_des(1.1)) > 0.0972361379
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_dust025_des_1:
+    (radial_b5_12_123456789abc_dust025_des(1.3) - radial_b5_12_123456789abc_dust025_des(1.1)) < 0.0972365379
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_dust025_des_1:
+    integral(t in range(1.1,1.3),r_dust_b5_12_123456789abc_dust025_des(t)) > 0.0965485487
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_dust025_des_1:
+    integral(t in range(1.1,1.3),r_dust_b5_12_123456789abc_dust025_des(t)) < 0.0965489487
+  expect conditional_result
+  by certified_quadrature
+claim lower_b5_12_123456789abc_dust025_des_2:
+    (radial_b5_12_123456789abc_dust025_des(2.8) - radial_b5_12_123456789abc_dust025_des(2.6)) > 0.0471228749
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_dust025_des_2:
+    (radial_b5_12_123456789abc_dust025_des(2.8) - radial_b5_12_123456789abc_dust025_des(2.6)) < 0.0471232749
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_dust025_des_2:
+    integral(t in range(2.6,2.8),r_dust_b5_12_123456789abc_dust025_des(t)) > 0.0471958218
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_dust025_des_2:
+    integral(t in range(2.6,2.8),r_dust_b5_12_123456789abc_dust025_des(t)) < 0.0471962218
+  expect conditional_result
+  by certified_quadrature
+claim below_b5_12_123456789abc_dust025_des:
+    0.0972361379 * 0.1685328053 > exp(4*radius) * 0.1682727180 * 0.0965489487
+  expect conditional_result
+  by interval_enclosure
+claim above_b5_12_123456789abc_dust025_des:
+    0.0972361379 * 0.0471958218 > exp(4*radius) * 0.0471232749 * 0.0965489487
+  expect conditional_result
+  by interval_enclosure
+
+  def length_b5_12_123456789abc_dust025_des_step = ((1 - 1 / 3.5^2) / 2)
+  def axis_b5_12_123456789abc_dust025_des_step(z) = ((1 - 1 / (1 + z)^2) / 2) / length_b5_12_123456789abc_dust025_des_step
+  def density_b5_12_123456789abc_dust025_des_step(u) = (1 + u * ((1506693558673467 / 1250000000000000) + u * ((-6833834140699863 / 1000000000000000) + u * ((2798669021661073 / 20000000000000) + u * ((-57121931750745807 / 50000000000000) + u * ((210678605878482819 / 39062500000000) + u * ((-37846133790825214701 / 2500000000000000) + u * ((1518996472890584429907 / 62500000000000000) + u * ((-886189372444331742303 / 50000000000000000) + u * ((-31054662689849598943 / 6250000000000000) + u * ((30287653046372442897 / 1562500000000000) + u * ((-20978631291216711381 / 1562500000000000) + u * (798605735677558493647 / 250000000000000000)))))))))))))
+  def area_b5_12_123456789abc_dust025_des_step(u) = u * (1 + u * ((1506693558673467 / 2500000000000000) + u * ((-2277944713566621 / 1000000000000000) + u * ((2798669021661073 / 80000000000000) + u * ((-57121931750745807 / 250000000000000) + u * ((70226201959494273 / 78125000000000) + u * ((-5406590541546459243 / 2500000000000000) + u * ((1518996472890584429907 / 500000000000000000) + u * ((-98465485827147971367 / 50000000000000000) + u * ((-31054662689849598943 / 62500000000000000) + u * ((2753423004215676627 / 1562500000000000) + u * ((-6992877097072237127 / 6250000000000000) + u * (798605735677558493647 / 3250000000000000000)))))))))))))
+  def r_b5_12_123456789abc_dust025_des_step(z) = 1 / (1 + z)^3 * density_b5_12_123456789abc_dust025_des_step(axis_b5_12_123456789abc_dust025_des_step(z))
+  def radial_b5_12_123456789abc_dust025_des_step(z) = length_b5_12_123456789abc_dust025_des_step * area_b5_12_123456789abc_dust025_des_step(axis_b5_12_123456789abc_dust025_des_step(z))
+def r_dust_b5_12_123456789abc_dust025_des_step(z) = 1/sqrt(1+0.341885786*((1+z)^3-1))
+claim lower_b5_12_123456789abc_dust025_des_step_0:
+    (radial_b5_12_123456789abc_dust025_des_step(0.4) - radial_b5_12_123456789abc_dust025_des_step(0.2)) > 0.1712484663
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_dust025_des_step_0:
+    (radial_b5_12_123456789abc_dust025_des_step(0.4) - radial_b5_12_123456789abc_dust025_des_step(0.2)) < 0.1712488663
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_dust025_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_b5_12_123456789abc_dust025_des_step(t)) > 0.1685281664
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_dust025_des_step_0:
+    integral(t in range(0.2,0.4),r_dust_b5_12_123456789abc_dust025_des_step(t)) < 0.1685285664
+  expect conditional_result
+  by certified_quadrature
+claim lower_b5_12_123456789abc_dust025_des_step_1:
+    (radial_b5_12_123456789abc_dust025_des_step(1.3) - radial_b5_12_123456789abc_dust025_des_step(1.1)) > 0.0987921002
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_dust025_des_step_1:
+    (radial_b5_12_123456789abc_dust025_des_step(1.3) - radial_b5_12_123456789abc_dust025_des_step(1.1)) < 0.0987925002
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_dust025_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_b5_12_123456789abc_dust025_des_step(t)) > 0.0965414606
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_dust025_des_step_1:
+    integral(t in range(1.1,1.3),r_dust_b5_12_123456789abc_dust025_des_step(t)) < 0.0965418606
+  expect conditional_result
+  by certified_quadrature
+claim lower_b5_12_123456789abc_dust025_des_step_2:
+    (radial_b5_12_123456789abc_dust025_des_step(2.8) - radial_b5_12_123456789abc_dust025_des_step(2.6)) > 0.0479532973
+  expect conditional_result
+  by exact_rational
+claim upper_b5_12_123456789abc_dust025_des_step_2:
+    (radial_b5_12_123456789abc_dust025_des_step(2.8) - radial_b5_12_123456789abc_dust025_des_step(2.6)) < 0.0479536973
+  expect conditional_result
+  by exact_rational
+claim lower_dust_b5_12_123456789abc_dust025_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_b5_12_123456789abc_dust025_des_step(t)) > 0.0471915519
+  expect conditional_result
+  by certified_quadrature
+claim upper_dust_b5_12_123456789abc_dust025_des_step_2:
+    integral(t in range(2.6,2.8),r_dust_b5_12_123456789abc_dust025_des_step(t)) < 0.0471919519
+  expect conditional_result
+  by certified_quadrature
+claim below_b5_12_123456789abc_dust025_des_step:
+    0.0987921002 * 0.1685281664 > exp(4*radius) * 0.1712488663 * 0.0965418606
+  expect conditional_result
+  by interval_enclosure
+claim above_b5_12_123456789abc_dust025_des_step:
+    0.0987921002 * 0.0471915519 > exp(4*radius) * 0.0479536973 * 0.0965418606
+  expect conditional_result
+  by interval_enclosure
