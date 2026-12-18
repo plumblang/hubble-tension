@@ -1,0 +1,131 @@
+import bridge
+
+-- Two continuous, strictly expanding and strictly increasing counterexamples.
+-- Share the common-intercept p1_16 curve outside [1.484,2.33]. In the gap,
+-- combine 1% of it with 99% of either of two piecewise linear inverse rates.
+-- All abscissae used below are x=1+z. No logarithmic slope cap is assumed.
+def lo_x = 2.484
+def mid_x = 2.965
+def hi_x = 3.33
+def speed = 66.473607612491136
+def outside(x) = 1 / (1 + 0.051482822664084486 * (x^3-1) + 0.59399720904143005 * ln(x))
+def anchor_a = outside(lo_x)
+def anchor_c = outside(mid_x)
+def anchor_b = outside(hi_x)
+def area_gap = 0.2995501677759531
+def half = 0.004
+def short_mass(a,m,b,j) =
+    (j - b*(hi_x-lo_x) - (a-m)*(2.8-lo_x) - (m-b)*(hi_x-half-lo_x))/(mid_x+2*half-hi_x)
+def long_mass(a,m,b,j) =
+    (j - b*(hi_x-lo_x) - (a-m)*half - (m-b)*(3.2-lo_x))/(mid_x-2*half-lo_x)
+def s_mass = short_mass(anchor_a,anchor_c,anchor_b,area_gap)
+def l_mass = long_mass(anchor_a,anchor_c,anchor_b,area_gap)
+claim shared_area: forall a in [0,1], forall m in [0,1], forall b in [0,1], forall j in [0,1],
+    b*(hi_x-lo_x) + (a-m)*(2.8-lo_x) + short_mass(a,m,b,j)*(mid_x+half-lo_x)
+      + (m-b-short_mass(a,m,b,j))*(hi_x-half-lo_x) == j
+    and b*(hi_x-lo_x) + (a-m-long_mass(a,m,b,j))*half
+      + long_mass(a,m,b,j)*(mid_x-half-lo_x) + (m-b)*(3.2-lo_x) == j
+  expect conditional_result
+  by exact_symbolic
+claim positive_masses:
+    anchor_b > 0 and s_mass > 0 and anchor_c-anchor_b-s_mass > 0
+    and l_mass > 0 and anchor_a-anchor_c-l_mass > 0
+  expect conditional_result
+  by interval_enclosure
+
+-- Each falling ramp runs from 1 to 0 and has area t-lo_x.
+def ramp(t,x) = min(1, max(0,(t+half-x)/(2*half)))
+def primitive(t,x) = x-lo_x -
+    (max(0,x-t+half)^2-max(0,x-t-half)^2)/(4*half)
+def short_curve(x) = anchor_b + (anchor_a-anchor_c)*ramp(2.8,x)
+    + s_mass*ramp(mid_x+half,x) + (anchor_c-anchor_b-s_mass)*ramp(hi_x-half,x)
+def long_curve(x) = anchor_b + (anchor_a-anchor_c-l_mass)*ramp(lo_x+half,x)
+    + l_mass*ramp(mid_x-half,x) + (anchor_c-anchor_b)*ramp(3.2,x)
+def short_distance(x) = anchor_b*(x-lo_x) + (anchor_a-anchor_c)*primitive(2.8,x)
+    + s_mass*primitive(mid_x+half,x) + (anchor_c-anchor_b-s_mass)*primitive(hi_x-half,x)
+def long_distance(x) = anchor_b*(x-lo_x) + (anchor_a-anchor_c-l_mass)*primitive(lo_x+half,x)
+    + l_mass*primitive(mid_x-half,x) + (anchor_c-anchor_b)*primitive(3.2,x)
+claim same_operators:
+    abs(short_curve(lo_x)-anchor_a) + abs(long_curve(lo_x)-anchor_a)
+    + abs(short_curve(mid_x)-anchor_c) + abs(long_curve(mid_x)-anchor_c)
+    + abs(short_curve(hi_x)-anchor_b) + abs(long_curve(hi_x)-anchor_b)
+    + abs(short_distance(lo_x)) + abs(long_distance(lo_x))
+    + abs(short_distance(hi_x)-area_gap) + abs(long_distance(hi_x)-area_gap) < 1e-12
+  expect conditional_result
+  by interval_enclosure
+
+-- Average the time kernel of a sharp drop over the ramp's cut positions.
+def log_area(x) = x*ln(x/2.8)-x+2.8
+def accumulated(x) = log_area(min(3.2,max(2.8,x))) + max(0,x-3.2)*ln(3.2/2.8)
+def delay(t) = (accumulated(t+half)-accumulated(t-half))/(2*half)
+claim kernel: forall x in [2.8,3.2], deriv(x,log_area(x)) == ln(x/2.8)
+  expect conditional_result
+  by exact_symbolic
+def short_time = anchor_b*ln(3.2/2.8) + (anchor_a-anchor_c)*delay(2.8)
+    + s_mass*delay(mid_x+half) + (anchor_c-anchor_b-s_mass)*delay(hi_x-half)
+def long_time = anchor_b*ln(3.2/2.8) + (anchor_a-anchor_c-l_mass)*delay(lo_x+half)
+    + l_mass*delay(mid_x-half) + (anchor_c-anchor_b)*delay(3.2)
+def clock_myr = 1000 * (1/(speed*(1 km/s/Mpc)))/(1 Gyr)
+claim separated: 0.99*clock_myr*(long_time-short_time) > 91
+  expect conditional_result
+  by interval_enclosure
+
+def inside(x) = min(hi_x,max(lo_x,x))
+def baseline(z) = z / 8 * sum(i in range(0,4),sum(w in gauss_legendre_8,
+    w["weight"] * outside(1+z*(2*i+1+w["node"])/8)))
+def old_area(x) = baseline(inside(x)-1)-baseline(lo_x-1)
+theory common_sample extends background {
+  override def h = speed
+  override def norm = 30.35979365
+  override def intercept = 43.2061932
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory shorter extends common_sample {
+  override def r(z) = outside(1+z) + 0.99*(short_curve(inside(1+z))-outside(inside(1+z)))
+  override def radial(z) = baseline(z) + 0.99*(short_distance(inside(1+z))-old_area(1+z))
+}
+theory longer extends common_sample {
+  override def r(z) = outside(1+z) + 0.99*(long_curve(inside(1+z))-outside(inside(1+z)))
+  override def radial(z) = baseline(z) + 0.99*(long_distance(inside(1+z))-old_area(1+z))
+}
+compare clocks_short: moresco_2020_cc15 ~ shorter
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare clocks_long: moresco_2020_cc15 ~ longer
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare sn_short: des_dovekie_split_sn ~ shorter
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare sn_long: des_dovekie_split_sn ~ longer
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_short: desi_dr2_bao ~ shorter
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare geometry_long: desi_dr2_bao ~ longer
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
