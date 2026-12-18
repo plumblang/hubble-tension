@@ -123,8 +123,50 @@ def chart(out):
                 ],
             ]
         )
+    envelope = table("radial_network")
+    coverage = []
+    for key, title in [
+        ("all", "All reductions"),
+        ("remove_pair", "Omit DR2 pair"),
+        ("without_dr2", "Omit DR2"),
+        ("remove_neighbourhood", "Omit both regions"),
+        ("bc03", "Clocks alone"),
+    ]:
+        cases_by_scale = []
+        for mode in ("contrasts", "free", "common"):
+            r = at(
+                envelope,
+                panels=key,
+                band="union95",
+                slope="bounded",
+                scale="free" if mode == "common" and key == "bc03" else mode,
+            )
+            cases_by_scale.append([int(r["n"]), float(r["low"]), float(r["high"])])
+        coverage.append([title, cases_by_scale])
+    experiments = table("resolving_totals")
+    future = []
+    for mock in ("des_step", "des"):
+        pair = []
+        for rule in ("matches", "overlaps"):
+            r = at(experiments, mock=mock, rule=rule)
+            pair.append(
+                [
+                    int(r[j])
+                    for j in (
+                        "specifications",
+                        "before_any",
+                        "any",
+                        "both",
+                        "embedded",
+                        "open",
+                    )
+                ]
+            )
+        future.append(pair)
     return (
         PAGE.replace("/*RATIOS*/", json.dumps(data, ensure_ascii=False))
+        .replace("/*COVERAGE*/", json.dumps(coverage, ensure_ascii=False))
+        .replace("/*FUTURE*/", json.dumps(future, ensure_ascii=False))
         .replace("/*FITS*/", json.dumps(cases, ensure_ascii=False))
         .replace("/*AGES*/", json.dumps([ages, predictions], ensure_ascii=False))
         .replace("/*WINDOWS*/", json.dumps(limits, ensure_ascii=False))
@@ -153,16 +195,19 @@ span.num{text-align:right} .num b{font-size:.91rem;color:var(--blue)}.track{heig
 .read{height:24px;border:0;color:var(--soft);font-size:.69rem}.mark{transform:translateX(-50%);position:absolute;bottom:3px}.focus{background:var(--hint)}
 footer{margin-top:11px;line-height:1.48;color:var(--soft);font-size:.79rem}.extra{margin-top:8px}.sub{margin-top:6px}
 .fit{grid-template-columns:26% auto 16% 15% 15%;height:46px;gap:6px}.fit strong{text-align:right;font-weight:550}.fill{border-radius:2px;background:var(--blue);height:9px;max-width:100%}.hdr{color:var(--soft);font-size:.73rem;height:39px;align-items:end;padding-bottom:6px}
-@media(max-width:510px){h2{font-size:1.09rem}.row{grid-template-columns:30% auto 29%;gap:4px;font-size:.73rem;height:62px}.legend{gap:10px;font-size:.68rem}.read{height:26px;font-size:.65rem}small{font-size:.635rem}.num b{font-size:.76rem}.fit{grid-template-columns:25% auto 15% 17% 15%;font-size:.7rem;height:45px}.hdr{font-size:.68rem}.tools{gap:5px}select{padding:5px;font-size:.72rem}nav{margin-bottom:12px;gap:14px}button{font-size:.79rem}}
+@media(max-width:510px){nav{display:grid;grid-template-columns:repeat(3,1fr);row-gap:0!important}h2{font-size:1.09rem}.row{grid-template-columns:30% auto 29%;gap:4px;font-size:.73rem;height:62px}.legend{gap:10px;font-size:.68rem}.read{height:26px;font-size:.65rem}small{font-size:.635rem}.num b{font-size:.76rem}.fit{grid-template-columns:25% auto 15% 17% 15%;font-size:.7rem;height:45px}.hdr{font-size:.68rem}.tools{gap:5px}select{padding:5px;font-size:.72rem}nav{margin-bottom:12px;gap:14px}button{font-size:.79rem}}
 </style></head>
 <body><main>
-<nav aria-label="View"><button aria-pressed="true" id="rates">Rate ratios</button><button aria-pressed="false" id="bins">Finite bins</button><button aria-pressed="false" id="refit">Refits</button><button aria-pressed="false" id="ages">Ages</button></nav>
+<nav aria-label="View"><button aria-pressed="true" id="rates">Rate ratios</button><button aria-pressed="false" id="bins">Finite bins</button><button aria-pressed="false" id="refit">Refits</button><button aria-pressed="false" id="ages">Ages</button><button aria-pressed="false" id="coverage">Coverage</button><button aria-pressed="false" id="future">Forecast</button></nav>
 <h2 id="head"></h2><p class="sub" id="sub"></p>
 <div class="tools"><select aria-label="Redshifts" id="z"><option>Survey redshifts</option><option>Bound to 0.70 / 1.50</option></select>
 <select aria-label="Previous supernova fits" id="cal"><option>Free legacy offset</option><option>Common calibration</option></select>
 <select id="stage" hidden aria-label="Constraints on refits"><option>Through z = 2.81</option><option>57 checks to z = 2.5</option><option>First 23 checks</option></select>
 <select id="span" hidden aria-label="Time interval"><option>Time from 2.2 to 1.8</option><option>Ratio of durations</option></select>
 <select id="uncert" hidden aria-label="Time uncertainties"><option>Adopted covariances</option><option>Any correlation</option></select>
+<select id="depend" aria-label="Treatment of survey correlations" hidden><option>Within-survey covariance</option><option>Any correlation</option><option>Any correlation · shared ruler</option></select>
+<select id="mock" aria-label="Which simulated reference" hidden><option>ΛCDM · survey offset</option><option>ΛCDM · common calibration</option></select>
+<select id="precision" aria-label="Mock measurement rule" hidden><option>Match central readings</option><option>Allow bands to overlap</option></select>
 <select id="err" aria-label="Measurement uncertainty" hidden><option>Exact central values</option><option>95% · uncorrelated errors</option><option>95% · any correlation</option></select></div>
 <div id="plot" aria-live="polite"></div>
 <footer id="note"></footer>
@@ -171,20 +216,59 @@ footer{margin-top:11px;line-height:1.48;color:var(--soft);font-size:.79rem}.extr
 const samples=/*RATIOS*/, families=/*FITS*/, limits=/*WINDOWS*/;
 const $=id=>document.getElementById(id);
 const [durations,clocks]=/*AGES*/;
+const envelope=/*COVERAGE*/,experiments=/*FUTURE*/;
+let coverage=false;
+let future=false;
 let ages=false;
 let costs=false;\nlet windows=false;
 const fixed=(x,k=3)=>x.toFixed(k), pct=x=>((x-.55)/.23*100)+'%', diff=x=>(x>0?'+':'')+fixed(x,2);
 function show(){
   const t=$('z').selectedIndex,c=$('cal').selectedIndex;
-  $('rates').setAttribute('aria-pressed',!costs&&!windows&&!ages);
+  $('rates').setAttribute('aria-pressed',!costs&&!windows&&!ages&&!coverage&&!future);
   $('bins').setAttribute('aria-pressed',windows);
   $('err').hidden=!windows;
-  $('cal').hidden=windows||ages;
+  $('cal').hidden=windows||ages||coverage||future;
   $('stage').hidden=!costs;
   $('ages').setAttribute('aria-pressed',ages);
   $('uncert').hidden=$('span').hidden=!ages;
   $('refit').setAttribute('aria-pressed',costs);
-  $('z').hidden=costs||windows||ages;
+  $('z').hidden=costs||windows||ages||coverage||future;
+  $('depend').hidden=!coverage;
+  $('precision').hidden=$('mock').hidden=!future;
+  $('coverage').setAttribute('aria-pressed',coverage);
+  $('future').setAttribute('aria-pressed',future);
+  if(coverage){
+    const v=$('depend').selectedIndex;
+    const pos=x=>((x-.42)/.62*100)+'%';
+    $('head').textContent="Which observations constrain the ratio?";
+    $('sub').textContent="Simultaneous 95% envelopes for H(0.70) / H(1.50), allowing a log slope of 0 to 2. Each row is a separate test.";
+    let axis="",ticks="";
+    for(const x of [.5,.7,.9]){
+      ticks+='<span class="tick" style="left:'+pos(x)+'"></span>';
+      axis+='<span class="mark" style="left:'+pos(x)+'">'+fixed(x,1)+'</span>';
+    }
+    let h='<div class="row read"><span>Inputs</span><div class="track">'+axis+'</div><span class="num">Ratio</span></div>';
+    envelope.forEach(([name,values],i)=>{
+      const [n,lo,hi]=values[v];
+      h+='<div class="row '+(i?'':'focus')+'"><span><b>'+name+'</b><small>'+n+(v?' entries':' pairs')+'</small></span><div class="track">'+ticks+'<div class="bar" style="left:'+pos(lo)+';right:calc(100% - '+pos(hi)+')"></div></div><span class="num"><b>'+fixed(lo)+' – '+fixed(hi)+'</b></span></div>';
+    });
+    $('plot').innerHTML=h;
+    $('note').textContent='Remove 0.706 and 1.490, all DR2 products, or every bin within 0.1 of either target. Clocks alone leave the full range allowed by the slope. '+(v===0?'Pairwise Gaussian contrasts use each reduction’s covariance.':v===1?'Each reduction can change scale independently.':'All BAO entries share one unknown scale.')+' The counts include overlapping data. A Bonferroni bound allows arbitrary dependence across reductions.';
+    return;
+  }
+  if(future){
+    const j=$('precision').selectedIndex;
+    const [n,before,any,both,inside,open]=experiments[$('mock').selectedIndex][j];
+    $('head').textContent="How many equations can imitate ΛCDM?";
+    $('sub').textContent="Simulation with three mean inverse rates at z = 0.3, 1.7 and 2.7. The input is a fitted ΛCDM prediction.";
+    let h='<div class="row read"><span>Test</span><div></div><span class="num">Of '+n+'</span></div>';
+    for(const [title,detail,k,focus] of [['Fixed fits','Either calibration',before,0],['After refit','Either calibration',any,1],['After refit','Both calibrations',both,0],['Exact subset','Contains ΛCDM',inside,0]]){
+      h+='<div class="row '+(focus?'focus':'')+'"><span><b>'+title+'</b><small>'+detail+'</small></span><div><div class="fill" style="width:'+(k/n*100)+'%"></div></div><span class="num"><b>'+k+'</b><small>'+fixed(100*k/n,0)+'%</small></span></div>';
+    }
+    $('plot').innerHTML=h;
+    $('note').textContent='Each bin is 0.2 wide with a radius of 0.005 in log rate. '+(j?'Both model and reference may move in their bands.':'The simulated reading stays at its centre.')+' Allow one overall normalization and retain the earlier checks. '+(n-any-open)+' misses have conditional bounds. '+(open?'One is unresolved. ':'')+'The sets overlap and include near-duplicates. These are hypothetical readings.';
+    return;
+  }
   if(ages){
     const r=$('span').selectedIndex, u=$('uncert').selectedIndex;
     $('head').textContent=r?"How long are the two intervals relative to each other?":"How much time passed from z = 2.2 to 1.8?";
@@ -259,9 +343,9 @@ function show(){
   $('plot').innerHTML=h;
   $('note').innerHTML='<b>First row</b> · The earlier fits predict '+fixed(a,4)+' for ΛCDM and '+fixed(b,4)+' for the quintic. '+(t?'The slope condition gives a range, with no unique centre. ':'')+'The fits already used DESI DR2. These overlapping reductions share tracers. Each assumes a common uncalibrated ruler and zero cross-bin covariance. ShapeFit uses profile limits.';
 }
-$('stage').onchange=$('span').onchange=$('uncert').onchange=$('z').onchange=$('cal').onchange=$('err').onchange=show;
-for(const id of ['rates','ages','bins','refit']){
-  $(id).onclick=()=>{costs=id==='refit';windows=id==='bins';ages=id==='ages';show()};
+$('depend').onchange=$('precision').onchange=$('mock').onchange=$('stage').onchange=$('span').onchange=$('uncert').onchange=$('z').onchange=$('cal').onchange=$('err').onchange=show;
+for(const id of ['rates','ages','bins','refit','coverage','future']){
+  $(id).onclick=()=>{costs=id==='refit';windows=id==='bins';ages=id==='ages';coverage=id==='coverage';future=id==='future';show()};
 }
 show();
 </script></body></html>

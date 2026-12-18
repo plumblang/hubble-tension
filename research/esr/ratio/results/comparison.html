@@ -20,16 +20,19 @@ span.num{text-align:right} .num b{font-size:.91rem;color:var(--blue)}.track{heig
 .read{height:24px;border:0;color:var(--soft);font-size:.69rem}.mark{transform:translateX(-50%);position:absolute;bottom:3px}.focus{background:var(--hint)}
 footer{margin-top:11px;line-height:1.48;color:var(--soft);font-size:.79rem}.extra{margin-top:8px}.sub{margin-top:6px}
 .fit{grid-template-columns:26% auto 16% 15% 15%;height:46px;gap:6px}.fit strong{text-align:right;font-weight:550}.fill{border-radius:2px;background:var(--blue);height:9px;max-width:100%}.hdr{color:var(--soft);font-size:.73rem;height:39px;align-items:end;padding-bottom:6px}
-@media(max-width:510px){h2{font-size:1.09rem}.row{grid-template-columns:30% auto 29%;gap:4px;font-size:.73rem;height:62px}.legend{gap:10px;font-size:.68rem}.read{height:26px;font-size:.65rem}small{font-size:.635rem}.num b{font-size:.76rem}.fit{grid-template-columns:25% auto 15% 17% 15%;font-size:.7rem;height:45px}.hdr{font-size:.68rem}.tools{gap:5px}select{padding:5px;font-size:.72rem}nav{margin-bottom:12px;gap:14px}button{font-size:.79rem}}
+@media(max-width:510px){nav{display:grid;grid-template-columns:repeat(3,1fr);row-gap:0!important}h2{font-size:1.09rem}.row{grid-template-columns:30% auto 29%;gap:4px;font-size:.73rem;height:62px}.legend{gap:10px;font-size:.68rem}.read{height:26px;font-size:.65rem}small{font-size:.635rem}.num b{font-size:.76rem}.fit{grid-template-columns:25% auto 15% 17% 15%;font-size:.7rem;height:45px}.hdr{font-size:.68rem}.tools{gap:5px}select{padding:5px;font-size:.72rem}nav{margin-bottom:12px;gap:14px}button{font-size:.79rem}}
 </style></head>
 <body><main>
-<nav aria-label="View"><button aria-pressed="true" id="rates">Rate ratios</button><button aria-pressed="false" id="bins">Finite bins</button><button aria-pressed="false" id="refit">Refits</button><button aria-pressed="false" id="ages">Ages</button></nav>
+<nav aria-label="View"><button aria-pressed="true" id="rates">Rate ratios</button><button aria-pressed="false" id="bins">Finite bins</button><button aria-pressed="false" id="refit">Refits</button><button aria-pressed="false" id="ages">Ages</button><button aria-pressed="false" id="coverage">Coverage</button><button aria-pressed="false" id="future">Forecast</button></nav>
 <h2 id="head"></h2><p class="sub" id="sub"></p>
 <div class="tools"><select aria-label="Redshifts" id="z"><option>Survey redshifts</option><option>Bound to 0.70 / 1.50</option></select>
 <select aria-label="Previous supernova fits" id="cal"><option>Free legacy offset</option><option>Common calibration</option></select>
 <select id="stage" hidden aria-label="Constraints on refits"><option>Through z = 2.81</option><option>57 checks to z = 2.5</option><option>First 23 checks</option></select>
 <select id="span" hidden aria-label="Time interval"><option>Time from 2.2 to 1.8</option><option>Ratio of durations</option></select>
 <select id="uncert" hidden aria-label="Time uncertainties"><option>Adopted covariances</option><option>Any correlation</option></select>
+<select id="depend" aria-label="Treatment of survey correlations" hidden><option>Within-survey covariance</option><option>Any correlation</option><option>Any correlation · shared ruler</option></select>
+<select id="mock" aria-label="Which simulated reference" hidden><option>ΛCDM · survey offset</option><option>ΛCDM · common calibration</option></select>
+<select id="precision" aria-label="Mock measurement rule" hidden><option>Match central readings</option><option>Allow bands to overlap</option></select>
 <select id="err" aria-label="Measurement uncertainty" hidden><option>Exact central values</option><option>95% · uncorrelated errors</option><option>95% · any correlation</option></select></div>
 <div id="plot" aria-live="polite"></div>
 <footer id="note"></footer>
@@ -38,21 +41,60 @@ footer{margin-top:11px;line-height:1.48;color:var(--soft);font-size:.79rem}.extr
 const samples=[["DESI DR2 · narrow", "0.706 / 1.490", 0.6696872865, [[0.6257364022, 0.7151551046], [0.6163819135, 0.7151551046]], [[[0.6413522973, 0.6591868501], [0.6357327514, 0.6535385986]], [[0.6390721332, 0.6578946976], [0.6334286134, 0.65224984]]]], ["DESI DR2 · standard", "0.706 / 1.484", 0.6587905219, [[0.6028048807, 0.7162684142], [0.5909350021, 0.7162684142]], [[[0.6433684898, 0.6611819547], [0.6357327514, 0.6535385986]], [[0.6410911689, 0.6598861996], [0.6334286134, 0.65224984]]]], ["DESI DR1 · shape + BAO", "0.706 / 1.491", 0.6384691381, [[0.5785467698, 0.7016769615], [0.5703555868, 0.7016769615]], [[[0.6410171642, 0.658854984], [0.6357327514, 0.6535385986]], [[0.6387365366, 0.6575634446], [0.6334286134, 0.65224984]]]], ["eBOSS · BAO", "0.698 / 1.480", 0.6861776355, [[0.6209145972, 0.7554585716], [0.6110197022, 0.757239263]], [[[0.6416479745, 0.6593673001], [0.6357327514, 0.6535385986]], [[0.6393462063, 0.6580654689], [0.6334286134, 0.65224984]]]], ["eBOSS · shape + BAO", "0.698 / 1.480", 0.6692071225, [[0.6146639507, 0.7266518558], [0.604868666, 0.7283646469]], [[[0.6416479745, 0.6593673001], [0.6357327514, 0.6535385986]], [[0.6393462063, 0.6580654689], [0.6334286134, 0.65224984]]]]], families=[["ΛCDM", [[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], [[1.479910000000018, 0.0, 0.0], [1.479910000000018, 0.0, 0.0], [0.09540700000002289, 0.0, 0.0]]]], ["CPL", [[[1.873104000000012, -2.7191980000000058, 3.1539060000000063], [1.873104000000012, -2.7191980000000058, 3.1539060000000063], [1.7280610000000252, -2.7191980000000058, 3.0088630000000194]], [[4.201487999999927, -6.468710999999985, 0.2528669999999238], [4.201487999999927, -6.468710999999985, 0.2528669999999238], [3.9349009999998543, -6.468710999999985, 1.3707829999998467]]]], ["Mixed cubic", [[[1.5170030000001589, -1.001117000000022, 18.92269699999997], [1.5170030000001589, -1.001117000000022, 18.92269699999997], [1.4401600000001054, -1.001117000000022, 18.845854000000145]], [[1.668184999999994, -0.9492720000000645, 17.645813999999973], [1.668184999999994, -0.9492720000000645, 17.645813999999973], [1.2823419999999714, -0.9492720000000645, 18.644473999999946]]]], ["Quintic", [[[1.5307219999999688, -3.5193879999999353, 16.761891000000105], [1.5307219999999688, -3.5193879999999353, 16.761891000000105], [1.2046399999999267, -3.5193879999999353, 16.435809000000063]], [[2.1285029999999097, -7.889484999999922, 11.509665000000041], [2.1285029999999097, -7.889484999999922, 11.509665000000041], [1.730143999999882, -7.889484999999922, 12.495809000000008]]]], ["Degree 12", [[[4.846418999999969, -8.702788999999939, 28.318821999999955], [4.8236799999999675, -8.702788999999939, 28.296084000000064], [3.949497000000065, -8.702788999999939, 27.421900999999934]], [[5.048612999999932, -13.321237999999994, 22.422657999999956], [5.046090000000049, -13.321237999999994, 22.420134999999846], [4.1352059999999256, -13.321237999999994, 22.893753999999944]]]], ["Free power", [[[1.630779000000075, -1.8199950000000626, 1.8107840000000124], [1.630779000000075, -1.8199950000000626, 1.8107840000000124], [1.4554470000000492, -1.8199950000000626, 1.6354519999999866]], [[0.026192000000037297, -0.2850670000000264, 0.26121499999999287], [0.026192000000037297, -0.2850670000000264, 0.26121499999999287], [0.026192000000037297, -0.2850670000000264, 1.645717999999988]]]]], limits=[["Mean alone", "Any positive weights", [[0.6029142048, 0.7347461805], [0.5633455688, 0.784631114], [0.5496887157, 0.8041250412]]], ["Fixed weights", "Slope can jump", [[0.6326248341, 0.6990691731], [0.5911063202, 0.7465318481], [0.5767764797, 0.7650792104]]], ["Bend up to 20", "Fixed weights", [[0.6520277678, 0.6781408328], [0.6092358594, 0.7241825969], [0.5944665152, 0.7421746986]]], ["Bend up to 2", "Fixed weights", [[0.6596028046, 0.6707167019], [0.6163137544, 0.7162544112], [0.601372825, 0.7340495396]]], ["Constant slope", "Within each bin", [[0.6604713293, 0.6699124529], [0.6171252787, 0.7153955585], [0.602164676, 0.7331693489]]]];
 const $=id=>document.getElementById(id);
 const [durations,clocks]=[[["Narrow + split", "DR2, forest in 3 bins", [[[0.5039494074, 0.8667973325], [0.1920526693, 0.2347905073]], [[0.4184821949, 1.122303056], [0.1818507477, 0.247783442]]]], ["Chains + split", "Rebuilt galaxy bins", [[[0.5007473515, 0.8815174434], [0.1910736529, 0.2388661957]], [[0.4147525841, 1.143476916], [0.1803821723, 0.2527335148]]]], ["Narrow", "DR2, one forest bin", [[[0.4830655896, 0.9030215759], [0.1845548296, 0.2441925136]], [[0.4058322276, 1.157605391], [0.1765963214, 0.2553448551]]]], ["DR2 standard", "One forest bin", [[[0.4651975018, 0.8993764883], [0.1773360385, 0.2461361436]], [[0.3951363257, 1.134474601], [0.1722939371, 0.2532794826]]]], ["DR1", "One forest bin", [[[0.4393924531, 0.8950272151], [0.1652307192, 0.2444371741]], [[0.3711672288, 1.137439327], [0.1588678959, 0.254652652]]]]], [[0.6432962321, 0.2128549957], [0.6387932793, 0.2115462105]]];
+const envelope=[["All reductions", [[495, 0.5761939005, 0.7615614782], [136, 0.5576246938, 0.7879856165], [136, 0.5576246938, 0.7879856165]]], ["Omit DR2 pair", [[360, 0.5564287412, 0.7858543189], [117, 0.5319238877, 0.8232859807], [117, 0.5441320133, 0.8100784424]]], ["Omit DR2", [[139, 0.5626571918, 0.7781394794], [38, 0.5422800608, 0.8087541672], [38, 0.5484556082, 0.8087541672]]], ["Omit both regions", [[300, 0.5086574642, 0.8641501216], [105, 0.4940846957, 0.8831974387], [105, 0.4993056341, 0.8654706931]]], ["Clocks alone", [[105, 0.4624, 1.0], [15, 0.4624, 1.0], [15, 0.4624, 1.0]]]],experiments=[[[155, 40, 118, 107, 41, 0], [155, 46, 139, 124, 41, 0]], [[155, 9, 111, 106, 41, 1], [155, 48, 134, 117, 41, 0]]];
+let coverage=false;
+let future=false;
 let ages=false;
 let costs=false;
 let windows=false;
 const fixed=(x,k=3)=>x.toFixed(k), pct=x=>((x-.55)/.23*100)+'%', diff=x=>(x>0?'+':'')+fixed(x,2);
 function show(){
   const t=$('z').selectedIndex,c=$('cal').selectedIndex;
-  $('rates').setAttribute('aria-pressed',!costs&&!windows&&!ages);
+  $('rates').setAttribute('aria-pressed',!costs&&!windows&&!ages&&!coverage&&!future);
   $('bins').setAttribute('aria-pressed',windows);
   $('err').hidden=!windows;
-  $('cal').hidden=windows||ages;
+  $('cal').hidden=windows||ages||coverage||future;
   $('stage').hidden=!costs;
   $('ages').setAttribute('aria-pressed',ages);
   $('uncert').hidden=$('span').hidden=!ages;
   $('refit').setAttribute('aria-pressed',costs);
-  $('z').hidden=costs||windows||ages;
+  $('z').hidden=costs||windows||ages||coverage||future;
+  $('depend').hidden=!coverage;
+  $('precision').hidden=$('mock').hidden=!future;
+  $('coverage').setAttribute('aria-pressed',coverage);
+  $('future').setAttribute('aria-pressed',future);
+  if(coverage){
+    const v=$('depend').selectedIndex;
+    const pos=x=>((x-.42)/.62*100)+'%';
+    $('head').textContent="Which observations constrain the ratio?";
+    $('sub').textContent="Simultaneous 95% envelopes for H(0.70) / H(1.50), allowing a log slope of 0 to 2. Each row is a separate test.";
+    let axis="",ticks="";
+    for(const x of [.5,.7,.9]){
+      ticks+='<span class="tick" style="left:'+pos(x)+'"></span>';
+      axis+='<span class="mark" style="left:'+pos(x)+'">'+fixed(x,1)+'</span>';
+    }
+    let h='<div class="row read"><span>Inputs</span><div class="track">'+axis+'</div><span class="num">Ratio</span></div>';
+    envelope.forEach(([name,values],i)=>{
+      const [n,lo,hi]=values[v];
+      h+='<div class="row '+(i?'':'focus')+'"><span><b>'+name+'</b><small>'+n+(v?' entries':' pairs')+'</small></span><div class="track">'+ticks+'<div class="bar" style="left:'+pos(lo)+';right:calc(100% - '+pos(hi)+')"></div></div><span class="num"><b>'+fixed(lo)+' – '+fixed(hi)+'</b></span></div>';
+    });
+    $('plot').innerHTML=h;
+    $('note').textContent='Remove 0.706 and 1.490, all DR2 products, or every bin within 0.1 of either target. Clocks alone leave the full range allowed by the slope. '+(v===0?'Pairwise Gaussian contrasts use each reduction’s covariance.':v===1?'Each reduction can change scale independently.':'All BAO entries share one unknown scale.')+' The counts include overlapping data. A Bonferroni bound allows arbitrary dependence across reductions.';
+    return;
+  }
+  if(future){
+    const j=$('precision').selectedIndex;
+    const [n,before,any,both,inside,open]=experiments[$('mock').selectedIndex][j];
+    $('head').textContent="How many equations can imitate ΛCDM?";
+    $('sub').textContent="Simulation with three mean inverse rates at z = 0.3, 1.7 and 2.7. The input is a fitted ΛCDM prediction.";
+    let h='<div class="row read"><span>Test</span><div></div><span class="num">Of '+n+'</span></div>';
+    for(const [title,detail,k,focus] of [['Fixed fits','Either calibration',before,0],['After refit','Either calibration',any,1],['After refit','Both calibrations',both,0],['Exact subset','Contains ΛCDM',inside,0]]){
+      h+='<div class="row '+(focus?'focus':'')+'"><span><b>'+title+'</b><small>'+detail+'</small></span><div><div class="fill" style="width:'+(k/n*100)+'%"></div></div><span class="num"><b>'+k+'</b><small>'+fixed(100*k/n,0)+'%</small></span></div>';
+    }
+    $('plot').innerHTML=h;
+    $('note').textContent='Each bin is 0.2 wide with a radius of 0.005 in log rate. '+(j?'Both model and reference may move in their bands.':'The simulated reading stays at its centre.')+' Allow one overall normalization and retain the earlier checks. '+(n-any-open)+' misses have conditional bounds. '+(open?'One is unresolved. ':'')+'The sets overlap and include near-duplicates. These are hypothetical readings.';
+    return;
+  }
   if(ages){
     const r=$('span').selectedIndex, u=$('uncert').selectedIndex;
     $('head').textContent=r?"How long are the two intervals relative to each other?":"How much time passed from z = 2.2 to 1.8?";
@@ -127,9 +169,9 @@ function show(){
   $('plot').innerHTML=h;
   $('note').innerHTML='<b>First row</b> · The earlier fits predict '+fixed(a,4)+' for ΛCDM and '+fixed(b,4)+' for the quintic. '+(t?'The slope condition gives a range, with no unique centre. ':'')+'The fits already used DESI DR2. These overlapping reductions share tracers. Each assumes a common uncalibrated ruler and zero cross-bin covariance. ShapeFit uses profile limits.';
 }
-$('stage').onchange=$('span').onchange=$('uncert').onchange=$('z').onchange=$('cal').onchange=$('err').onchange=show;
-for(const id of ['rates','ages','bins','refit']){
-  $(id).onclick=()=>{costs=id==='refit';windows=id==='bins';ages=id==='ages';show()};
+$('depend').onchange=$('precision').onchange=$('mock').onchange=$('stage').onchange=$('span').onchange=$('uncert').onchange=$('z').onchange=$('cal').onchange=$('err').onchange=show;
+for(const id of ['rates','ages','bins','refit','coverage','future']){
+  $(id).onclick=()=>{costs=id==='refit';windows=id==='bins';ages=id==='ages';coverage=id==='coverage';future=id==='future';show()};
 }
 show();
 </script></body></html>
