@@ -1,0 +1,337 @@
+import std.math.quadrature (gauss_legendre_8)
+
+-- x = 1+z. A point rate and the two-bin operator are alternative inputs.
+-- The signed target is bounded above by a combination of the moments.
+-- Raise each intercept by 1e-11 to enclose numerical rounding.
+table envelopes(sgn,offset,slope,point,window)
+  | k17 => -1.0, 0.07961494353707387, -0.25194602381985415, 0.0, 0.0
+  | k01 => -1.0, 0.00000000001, 0.0, 0.0, 0.0
+  | k06 => 1.0, 0.00000000001, 0.18649635841413786, 0.0, 0.0
+  | k147 => -1.0, 0.04325659544895501, -0.20896925303011554, 0.02277768851856148, 0.0
+  | k014 => -1.0, -0.05725761525853055, 0.0, 0.05725761526853055, 0.0
+  | k036 => 1.0, 0.04829968258822776, 0.11903870118197624, -0.04829968257822776, 0.0
+  | k015 => -1.0, 0.00000000001, 0.0, 0.0, -1.1089107958200557
+  | k157 => -1.0, 0.05066975339172319, -0.16034732082823802, 0.0, -0.5875172683274774
+  | k026 => 1.0, 0.00000000001, 0.02636718275767485, 0.0, 1.3875189790973348
+table pieces(x,y,left,target,window)
+  | b0 => 2.484, 2.8, 1, 0, 0
+  | b1 => 2.8, 2.825312159, 1, 1, 0
+  | b2 => 2.825312159, 2.965, 1, 1, 1
+  | b3 => 2.965, 3.068688133, 0, 1, 1
+  | b4 => 3.068688133, 3.2, 0, 1, 0
+  | b5 => 3.2, 3.33, 0, 0, 0
+def span(x,l,h) = ln(max(l,min(h,x))/l)
+def slack(i,j,x) = envelopes[i]["offset"] + envelopes[i]["slope"]*(x-2.484)
+    + envelopes[i]["point"]*pieces[j]["left"]
+    + envelopes[i]["window"]*span(x,2.825312159,3.068688133)
+    - envelopes[i]["sgn"]*span(x,2.8,3.2)
+def signed_slope(i,j,x) = envelopes[i]["slope"]*x
+    + envelopes[i]["window"]*pieces[j]["window"] - envelopes[i]["sgn"]*pieces[j]["target"]
+claim no_interior_minimum:
+    sum(i in range(0,9),sum(j in range(0,6),min(0,
+      signed_slope(i,j,pieces[j]["x"])*signed_slope(i,j,pieces[j]["y"])))) == 0
+  expect conditional_result
+  by exact_rational
+claim majorants:
+    sum(i in range(0,9),sum(j in range(0,6),
+      min(0,slack(i,j,pieces[j]["x"])-1e-12) + min(0,slack(i,j,pieces[j]["y"])-1e-12))) > -1e-13
+  expect conditional_result
+  by interval_enclosure
+
+-- q=H0/H. Conditional interpolation for 0 <= d ln H/d ln x <= 2.
+-- On a segment let V'=e V/x - alpha - beta/x. Check its two primitives.
+def flat(x,y,t,a,b) = t+a*(y-x)+b*ln(y/x)
+def falling(x,y,t,a,b) = (x/y)^2*t+a*(x-x^2/y)+b*(1-(x/y)^2)/2
+claim primitives: forall x in [2,4], forall y in [2,4], forall t in [-1,1],
+    forall a in [-3,3], forall b in [-3,3],
+    deriv(x,flat(x,y,t,a,b)) == -a-b/x
+    and deriv(x,falling(x,y,t,a,b)) == 2*falling(x,y,t,a,b)/x-a-b/x
+  expect conditional_result
+  by exact_symbolic
+def recurrence(x,y,t,a,b,f) = (1-f)*flat(x,y,t,a,b)+f*falling(x,y,t,a,b)
+def wrong_sign(f,v) = max(0,(2*f-1)*v)
+def turn(x,y,a,b) = min(max(0,max(a+b/x,a+b/y)),max(0,max(-a-b/x,-a-b/y)))
+def anchor(x) = 1/sqrt(1+0.3062729092*(x^3-1))
+def length = 1000 * (1/(68.32119845*(1 km/s/Mpc)))/(1 Gyr)
+def node(l,h,i,t) = l + (h-l)*(2*i+1+t)/20
+def area(l,h,k) = (h-l)/20 * sum(i in range(0,10),sum(w in gauss_legendre_8,
+    w["weight"]*anchor(node(l,h,i,w["node"]))/node(l,h,i,w["node"])^k))
+def fixed_area = area(2.484,3.33,0)
+def fixed_time = area(2.825312159,3.068688133,1)
+claim quadrature_margin:
+    1.18^3-1 < 0.65 and 0.846/20 < 0.095*0.18*2.484
+    and 4*0.095^16/(1-0.095)+1e-20 < 1e-13
+  expect conditional_result
+  by exact_rational
+-- The continuous argument and the treatment of decimal endpoints
+-- are in the report. A 1e-9 allowance dominates their accumulated error.
+claim margin: 12*3e-12 + 2*3.33^2*3e-12 + 6*1e-13 < 1e-9
+  expect conditional_result
+  by exact_rational
+
+-- omit, sign -1. steep=1 means e=2.
+table omit_lo(x,y,steep,v,t,goal,win,atpoint)
+  | c0 => 2.484, 2.593057534238886, 0.0, 0.020398143090815897, 0.0, 0.0, 0.0, 0.0
+  | c1 => 2.593057534238886, 2.8, 1.0, 0.0, -0.04179558975662512, 0.0, 0.0, 0.0
+  | c2 => 2.8, 2.825312159, 1.0, -0.04179558975662512, -0.03825094677798242, 1.0, 0.0, 0.0
+  | c3 => 2.825312159, 2.965, 1.0, -0.03825094677798242, -0.018882042304795593, 1.0, 1.0, 1.0
+  | c4 => 2.965, 3.068688133, 1.0, -0.018882042304795593, -0.004715658858043958, 1.0, 1.0, 0.0
+  | c5 => 3.068688133, 3.1034983453435303, 1.0, -0.004715658858043958, 0.0, 1.0, 0.0, 0.0
+  | c6 => 3.1034983453435303, 3.2, 0.0, 0.0, 0.012571147238572233, 1.0, 0.0, 0.0
+  | c7 => 3.2, 3.2672109374999896, 0.0, 0.012571147238572233, 0.0, 0.0, 0.0, 0.0
+  | c8 => 3.2672109374999896, 3.33, 1.0, 0.0, -0.011969775849322045, 0.0, 0.0, 0.0
+def const_omit_lo = -(-0.18704020069016614)
+def point_omit_lo = 0.0
+def window_omit_lo = 0.0
+def beta_omit_lo(i) = (-1)*omit_lo[i]["goal"] - window_omit_lo*omit_lo[i]["win"]
+claim partition_omit_lo:
+    omit_lo[0]["x"] == 2.484 and omit_lo[8]["y"] == 3.33
+    and sum(i in range(0,8),abs(omit_lo[i]["y"]-omit_lo[i+1]["x"])) == 0
+    and sum(r in omit_lo, min(0,r["y"]-r["x"])
+       - abs(r["steep"]*(1-r["steep"]))
+       - abs(r["goal"]*(r["y"]-r["x"])-max(0,min(3.2,r["y"])-max(2.8,r["x"])))
+       - abs(r["win"]*(r["y"]-r["x"])-max(0,min(3.068688133,r["y"])-max(2.825312159,r["x"])))
+       - abs(r["atpoint"]*(r["y"]-2.965))) == 0
+    and sum(r in omit_lo,r["atpoint"]) == 1
+  expect conditional_result
+  by exact_rational
+claim adjoint_omit_lo:
+    sum(i in range(0,9),
+      abs(omit_lo[i]["v"]-recurrence(omit_lo[i]["x"],omit_lo[i]["y"],omit_lo[i]["t"],
+          const_omit_lo,beta_omit_lo(i),omit_lo[i]["steep"]))
+      + turn(omit_lo[i]["x"],omit_lo[i]["y"],const_omit_lo,beta_omit_lo(i))
+      + wrong_sign(omit_lo[i]["steep"],omit_lo[i]["v"])
+      + wrong_sign(omit_lo[i]["steep"],omit_lo[i]["t"]))
+    + sum(i in range(0,8),abs(omit_lo[i]["t"]-omit_lo[i+1]["v"]+point_omit_lo*omit_lo[i]["atpoint"])) < 1e-12
+  expect conditional_result
+  by interval_enclosure
+claim limit_omit_lo:
+    abs(const_omit_lo)+abs(window_omit_lo) < 6
+    and length*(omit_lo[0]["v"]*anchor(2.484) - omit_lo[8]["t"]*anchor(3.33)
+      - const_omit_lo*fixed_area + point_omit_lo*anchor(2.965) + window_omit_lo*fixed_time + 1e-9)
+      < -622.95
+  expect conditional_result
+  by interval_enclosure
+
+-- omit, sign 1. steep=1 means e=2.
+table omit_hi(x,y,steep,v,t,goal,win,atpoint)
+  | c0 => 2.484, 2.7148388241485284, 1.0, -0.04810573714757272, 0.0, 0.0, 0.0, 0.0
+  | c1 => 2.7148388241485284, 2.8, 0.0, 0.0, 0.019396444565713773, 0.0, 0.0, 0.0
+  | c2 => 2.8, 2.825312159, 0.0, 0.019396444565713773, 0.016162141997071243, 1.0, 0.0, 0.0
+  | c3 => 2.825312159, 2.9624418292999706, 0.0, 0.016162141997071243, 0.0, 1.0, 1.0, 0.0
+  | c4 => 2.9624418292999706, 2.965, 1.0, 0.0, -0.0002807511783467151, 1.0, 1.0, 1.0
+  | c5 => 2.965, 3.068688133, 1.0, -0.0002807511783467151, -0.011440860286960106, 1.0, 1.0, 0.0
+  | c6 => 3.068688133, 3.2, 1.0, -0.011440860286960106, -0.024959768028421116, 1.0, 0.0, 0.0
+  | c7 => 3.2, 3.313473266578243, 1.0, -0.024959768028421116, 0.0, 0.0, 0.0, 0.0
+  | c8 => 3.313473266578243, 3.33, 0.0, 0.0, 0.003764155032646802, 0.0, 0.0, 0.0
+def const_omit_hi = -(0.2277615870351865)
+def point_omit_hi = 0.0
+def window_omit_hi = 0.0
+def beta_omit_hi(i) = (1)*omit_hi[i]["goal"] - window_omit_hi*omit_hi[i]["win"]
+claim partition_omit_hi:
+    omit_hi[0]["x"] == 2.484 and omit_hi[8]["y"] == 3.33
+    and sum(i in range(0,8),abs(omit_hi[i]["y"]-omit_hi[i+1]["x"])) == 0
+    and sum(r in omit_hi, min(0,r["y"]-r["x"])
+       - abs(r["steep"]*(1-r["steep"]))
+       - abs(r["goal"]*(r["y"]-r["x"])-max(0,min(3.2,r["y"])-max(2.8,r["x"])))
+       - abs(r["win"]*(r["y"]-r["x"])-max(0,min(3.068688133,r["y"])-max(2.825312159,r["x"])))
+       - abs(r["atpoint"]*(r["y"]-2.965))) == 0
+    and sum(r in omit_hi,r["atpoint"]) == 1
+  expect conditional_result
+  by exact_rational
+claim adjoint_omit_hi:
+    sum(i in range(0,9),
+      abs(omit_hi[i]["v"]-recurrence(omit_hi[i]["x"],omit_hi[i]["y"],omit_hi[i]["t"],
+          const_omit_hi,beta_omit_hi(i),omit_hi[i]["steep"]))
+      + turn(omit_hi[i]["x"],omit_hi[i]["y"],const_omit_hi,beta_omit_hi(i))
+      + wrong_sign(omit_hi[i]["steep"],omit_hi[i]["v"])
+      + wrong_sign(omit_hi[i]["steep"],omit_hi[i]["t"]))
+    + sum(i in range(0,8),abs(omit_hi[i]["t"]-omit_hi[i+1]["v"]+point_omit_hi*omit_hi[i]["atpoint"])) < 1e-12
+  expect conditional_result
+  by interval_enclosure
+claim limit_omit_hi:
+    abs(const_omit_hi)+abs(window_omit_hi) < 6
+    and length*(omit_hi[0]["v"]*anchor(2.484) - omit_hi[8]["t"]*anchor(3.33)
+      - const_omit_hi*fixed_area + point_omit_hi*anchor(2.965) + window_omit_hi*fixed_time + 1e-9)
+      < 659.79
+  expect conditional_result
+  by interval_enclosure
+
+-- point, sign -1. steep=1 means e=2.
+table point_lo(x,y,steep,v,t,goal,win,atpoint)
+  | c0 => 2.484, 2.573239909583396, 0.0, 0.009026566890213264, 0.0, 0.0, 0.0, 0.0
+  | c1 => 2.573239909583396, 2.8, 1.0, 0.0, -0.024957889500071002, 0.0, 0.0, 0.0
+  | c2 => 2.8, 2.825312159, 1.0, -0.024957889500071002, -0.018913708567113878, 1.0, 0.0, 0.0
+  | c3 => 2.825312159, 2.9036873576223017, 1.0, -0.018913708567113878, 0.0, 1.0, 1.0, 0.0
+  | c4 => 2.9036873576223017, 2.965, 0.0, 0.0, 0.014693861055345571, 1.0, 1.0, 1.0
+  | c5 => 2.965, 3.068688133, 1.0, -0.04164753358612143, -0.019883945116495723, 1.0, 1.0, 0.0
+  | c6 => 3.068688133, 3.1618464739621586, 1.0, -0.019883945116495723, 0.0, 1.0, 0.0, 0.0
+  | c7 => 3.1618464739621586, 3.2, 0.0, 0.0, 0.008135417859195944, 1.0, 0.0, 0.0
+  | c8 => 3.2, 3.2804296875000105, 0.0, 0.008135417859195944, 0.0, 0.0, 0.0, 0.0
+  | c9 => 3.2804296875000105, 3.33, 1.0, 0.0, -0.005089775652863151, 0.0, 0.0, 0.0
+def const_point_lo = -(-0.1011494401143222)
+def point_point_lo = -0.056341394641467
+def window_point_lo = 0.0
+def beta_point_lo(i) = (-1)*point_lo[i]["goal"] - window_point_lo*point_lo[i]["win"]
+claim partition_point_lo:
+    point_lo[0]["x"] == 2.484 and point_lo[9]["y"] == 3.33
+    and sum(i in range(0,9),abs(point_lo[i]["y"]-point_lo[i+1]["x"])) == 0
+    and sum(r in point_lo, min(0,r["y"]-r["x"])
+       - abs(r["steep"]*(1-r["steep"]))
+       - abs(r["goal"]*(r["y"]-r["x"])-max(0,min(3.2,r["y"])-max(2.8,r["x"])))
+       - abs(r["win"]*(r["y"]-r["x"])-max(0,min(3.068688133,r["y"])-max(2.825312159,r["x"])))
+       - abs(r["atpoint"]*(r["y"]-2.965))) == 0
+    and sum(r in point_lo,r["atpoint"]) == 1
+  expect conditional_result
+  by exact_rational
+claim adjoint_point_lo:
+    sum(i in range(0,10),
+      abs(point_lo[i]["v"]-recurrence(point_lo[i]["x"],point_lo[i]["y"],point_lo[i]["t"],
+          const_point_lo,beta_point_lo(i),point_lo[i]["steep"]))
+      + turn(point_lo[i]["x"],point_lo[i]["y"],const_point_lo,beta_point_lo(i))
+      + wrong_sign(point_lo[i]["steep"],point_lo[i]["v"])
+      + wrong_sign(point_lo[i]["steep"],point_lo[i]["t"]))
+    + sum(i in range(0,9),abs(point_lo[i]["t"]-point_lo[i+1]["v"]+point_point_lo*point_lo[i]["atpoint"])) < 1e-12
+  expect conditional_result
+  by interval_enclosure
+claim limit_point_lo:
+    abs(const_point_lo)+abs(window_point_lo) < 6
+    and length*(point_lo[0]["v"]*anchor(2.484) - point_lo[9]["t"]*anchor(3.33)
+      - const_point_lo*fixed_area + point_point_lo*anchor(2.965) + window_point_lo*fixed_time + 1e-9)
+      < -628.69
+  expect conditional_result
+  by interval_enclosure
+
+-- point, sign 1. steep=1 means e=2.
+table point_hi(x,y,steep,v,t,goal,win,atpoint)
+  | c0 => 2.484, 2.6921826217385303, 1.0, -0.023600399306231694, 0.0, 0.0, 0.0, 0.0
+  | c1 => 2.6921826217385303, 2.8, 0.0, 0.0, 0.013246970515647345, 0.0, 0.0, 0.0
+  | c2 => 2.8, 2.825312159, 0.0, 0.013246970515647345, 0.007357506118964059, 1.0, 0.0, 0.0
+  | c3 => 2.825312159, 2.85742955519469, 0.0, 0.007357506118964059, 0.0, 1.0, 1.0, 0.0
+  | c4 => 2.85742955519469, 2.965, 1.0, 0.0, -0.024640301456453625, 1.0, 1.0, 1.0
+  | c5 => 2.965, 3.068688133, 0.0, 0.021993222323144743, 0.00035973398455530273, 1.0, 1.0, 0.0
+  | c6 => 3.068688133, 3.070460979962806, 0.0, 0.00035973398455530273, 0.0, 1.0, 0.0, 0.0
+  | c7 => 3.070460979962806, 3.2, 1.0, 0.0, -0.026491466576884597, 1.0, 0.0, 0.0
+  | c8 => 3.2, 3.33, 1.0, -0.026491466576884597, -0.012066303358771867, 0.0, 0.0, 0.0
+def const_point_hi = -(0.12286489181291294)
+def point_point_hi = 0.04663352377959837
+def window_point_hi = 0.0
+def beta_point_hi(i) = (1)*point_hi[i]["goal"] - window_point_hi*point_hi[i]["win"]
+claim partition_point_hi:
+    point_hi[0]["x"] == 2.484 and point_hi[8]["y"] == 3.33
+    and sum(i in range(0,8),abs(point_hi[i]["y"]-point_hi[i+1]["x"])) == 0
+    and sum(r in point_hi, min(0,r["y"]-r["x"])
+       - abs(r["steep"]*(1-r["steep"]))
+       - abs(r["goal"]*(r["y"]-r["x"])-max(0,min(3.2,r["y"])-max(2.8,r["x"])))
+       - abs(r["win"]*(r["y"]-r["x"])-max(0,min(3.068688133,r["y"])-max(2.825312159,r["x"])))
+       - abs(r["atpoint"]*(r["y"]-2.965))) == 0
+    and sum(r in point_hi,r["atpoint"]) == 1
+  expect conditional_result
+  by exact_rational
+claim adjoint_point_hi:
+    sum(i in range(0,9),
+      abs(point_hi[i]["v"]-recurrence(point_hi[i]["x"],point_hi[i]["y"],point_hi[i]["t"],
+          const_point_hi,beta_point_hi(i),point_hi[i]["steep"]))
+      + turn(point_hi[i]["x"],point_hi[i]["y"],const_point_hi,beta_point_hi(i))
+      + wrong_sign(point_hi[i]["steep"],point_hi[i]["v"])
+      + wrong_sign(point_hi[i]["steep"],point_hi[i]["t"]))
+    + sum(i in range(0,8),abs(point_hi[i]["t"]-point_hi[i+1]["v"]+point_point_hi*point_hi[i]["atpoint"])) < 1e-12
+  expect conditional_result
+  by interval_enclosure
+claim limit_point_hi:
+    abs(const_point_hi)+abs(window_point_hi) < 6
+    and length*(point_hi[0]["v"]*anchor(2.484) - point_hi[8]["t"]*anchor(3.33)
+      - const_point_hi*fixed_area + point_point_hi*anchor(2.965) + window_point_hi*fixed_time + 1e-9)
+      < 655.22
+  expect conditional_result
+  by interval_enclosure
+
+-- window, sign -1. steep=1 means e=2.
+table window_lo(x,y,steep,v,t,goal,win,atpoint)
+  | c0 => 2.484, 2.5668657193154285, 0.0, 0.0005188013493361549, 0.0, 0.0, 0.0, 0.0
+  | c1 => 2.5668657193154285, 2.8, 1.0, 0.0, -0.0015921618435199723, 0.0, 0.0, 0.0
+  | c2 => 2.8, 2.8045487238276388, 1.0, -0.0015921618435199723, 0.0, 1.0, 0.0, 0.0
+  | c3 => 2.8045487238276388, 2.825312159, 0.0, 0.0, 0.007246219368261409, 1.0, 0.0, 0.0
+  | c4 => 2.825312159, 2.8646156395979316, 0.0, 0.007246219368261409, 0.0, 1.0, 1.0, 0.0
+  | c5 => 2.8646156395979316, 2.965, 1.0, 0.0, -0.018717647170481844, 1.0, 1.0, 1.0
+  | c6 => 2.965, 3.068688133, 1.0, -0.018717647170481844, -0.03875083747590082, 1.0, 1.0, 0.0
+  | c7 => 3.068688133, 3.1976809459270354, 1.0, -0.03875083747590082, 0.0, 1.0, 0.0, 0.0
+  | c8 => 3.1976809459270354, 3.2, 0.0, 0.0, 0.0007104481108639071, 1.0, 0.0, 0.0
+  | c9 => 3.2, 3.3134765624999933, 0.0, 0.0007104481108639071, 0.0, 0.0, 0.0, 0.0
+  | c10 => 3.3134765624999933, 3.33, 1.0, 0.0, -0.00010396494422706193, 0.0, 0.0, 0.0
+def const_window_lo = -(-0.006260747551847545)
+def point_window_lo = 0.0
+def window_window_lo = -1.5066945102760332
+def beta_window_lo(i) = (-1)*window_lo[i]["goal"] - window_window_lo*window_lo[i]["win"]
+claim partition_window_lo:
+    window_lo[0]["x"] == 2.484 and window_lo[10]["y"] == 3.33
+    and sum(i in range(0,10),abs(window_lo[i]["y"]-window_lo[i+1]["x"])) == 0
+    and sum(r in window_lo, min(0,r["y"]-r["x"])
+       - abs(r["steep"]*(1-r["steep"]))
+       - abs(r["goal"]*(r["y"]-r["x"])-max(0,min(3.2,r["y"])-max(2.8,r["x"])))
+       - abs(r["win"]*(r["y"]-r["x"])-max(0,min(3.068688133,r["y"])-max(2.825312159,r["x"])))
+       - abs(r["atpoint"]*(r["y"]-2.965))) == 0
+    and sum(r in window_lo,r["atpoint"]) == 1
+  expect conditional_result
+  by exact_rational
+claim adjoint_window_lo:
+    sum(i in range(0,11),
+      abs(window_lo[i]["v"]-recurrence(window_lo[i]["x"],window_lo[i]["y"],window_lo[i]["t"],
+          const_window_lo,beta_window_lo(i),window_lo[i]["steep"]))
+      + turn(window_lo[i]["x"],window_lo[i]["y"],const_window_lo,beta_window_lo(i))
+      + wrong_sign(window_lo[i]["steep"],window_lo[i]["v"])
+      + wrong_sign(window_lo[i]["steep"],window_lo[i]["t"]))
+    + sum(i in range(0,10),abs(window_lo[i]["t"]-window_lo[i+1]["v"]+point_window_lo*window_lo[i]["atpoint"])) < 1e-12
+  expect conditional_result
+  by interval_enclosure
+claim limit_window_lo:
+    abs(const_window_lo)+abs(window_window_lo) < 6
+    and length*(window_lo[0]["v"]*anchor(2.484) - window_lo[10]["t"]*anchor(3.33)
+      - const_window_lo*fixed_area + point_window_lo*anchor(2.965) + window_window_lo*fixed_time + 1e-9)
+      < -634.06
+  expect conditional_result
+  by interval_enclosure
+
+-- window, sign 1. steep=1 means e=2.
+table window_hi(x,y,steep,v,t,goal,win,atpoint)
+  | c0 => 2.484, 2.8, 0.0, 0.0000012660781422074205, 0.0000012660781422074205, 0.0, 0.0, 0.0
+  | c1 => 2.8, 2.8000035450210423, 0.0, 0.0000012660781422074205, 0.0, 1.0, 0.0, 0.0
+  | c2 => 2.8000035450210423, 2.825312159, 1.0, 0.0, -0.009079629028244919, 1.0, 0.0, 0.0
+  | c3 => 2.825312159, 2.950001034829759, 1.0, -0.009079629028244919, 0.0, 1.0, 1.0, 0.0
+  | c4 => 2.950001034829759, 2.965, 0.0, 0.0, 0.0011129523859058025, 1.0, 1.0, 1.0
+  | c5 => 2.965, 3.068688133, 0.0, 0.0011129523859058025, 0.008656196031506157, 1.0, 1.0, 0.0
+  | c6 => 3.068688133, 3.095366599472626, 0.0, 0.008656196031506157, 0.0, 1.0, 0.0, 0.0
+  | c7 => 3.095366599472626, 3.2, 1.0, 0.0, -0.03437456299701639, 1.0, 0.0, 0.0
+  | c8 => 3.2, 3.33, 1.0, -0.03437456299701639, -0.03722422769703272, 0.0, 0.0, 0.0
+def const_window_hi = -(0.0)
+def point_window_hi = 0.0
+def window_window_hi = 1.2194518198333273
+def beta_window_hi(i) = (1)*window_hi[i]["goal"] - window_window_hi*window_hi[i]["win"]
+claim partition_window_hi:
+    window_hi[0]["x"] == 2.484 and window_hi[8]["y"] == 3.33
+    and sum(i in range(0,8),abs(window_hi[i]["y"]-window_hi[i+1]["x"])) == 0
+    and sum(r in window_hi, min(0,r["y"]-r["x"])
+       - abs(r["steep"]*(1-r["steep"]))
+       - abs(r["goal"]*(r["y"]-r["x"])-max(0,min(3.2,r["y"])-max(2.8,r["x"])))
+       - abs(r["win"]*(r["y"]-r["x"])-max(0,min(3.068688133,r["y"])-max(2.825312159,r["x"])))
+       - abs(r["atpoint"]*(r["y"]-2.965))) == 0
+    and sum(r in window_hi,r["atpoint"]) == 1
+  expect conditional_result
+  by exact_rational
+claim adjoint_window_hi:
+    sum(i in range(0,9),
+      abs(window_hi[i]["v"]-recurrence(window_hi[i]["x"],window_hi[i]["y"],window_hi[i]["t"],
+          const_window_hi,beta_window_hi(i),window_hi[i]["steep"]))
+      + turn(window_hi[i]["x"],window_hi[i]["y"],const_window_hi,beta_window_hi(i))
+      + wrong_sign(window_hi[i]["steep"],window_hi[i]["v"])
+      + wrong_sign(window_hi[i]["steep"],window_hi[i]["t"]))
+    + sum(i in range(0,8),abs(window_hi[i]["t"]-window_hi[i+1]["v"]+point_window_hi*window_hi[i]["atpoint"])) < 1e-12
+  expect conditional_result
+  by interval_enclosure
+claim limit_window_hi:
+    abs(const_window_hi)+abs(window_window_hi) < 6
+    and length*(window_hi[0]["v"]*anchor(2.484) - window_hi[8]["t"]*anchor(3.33)
+      - const_window_hi*fixed_area + point_window_hi*anchor(2.965) + window_window_hi*fixed_time + 1e-9)
+      < 648.28
+  expect conditional_result
+  by interval_enclosure
