@@ -63,6 +63,28 @@ class Review(unittest.TestCase):
         t, a = numbers()
         all_rows = rows("cc_review")
         self.assertEqual(len(all_rows), 2128)
+        self.assertEqual(
+            sum(r["study_status"] == "contradicted" for r in all_rows), 888
+        )
+        self.assertEqual(sum(r["study_status"] == "incomplete" for r in all_rows), 1240)
+        self.assertEqual(
+            [
+                sum(int(r[k]) for r in all_rows)
+                for k in ("compared", "systematics_limited", "conflict")
+            ],
+            [86097, 249, 5158],
+        )
+        passed = {
+            r["model"]
+            for r in rows("menu_audits") + rows("monotone_audits")
+            if r["status"] == "consistent"
+        }
+        kept = [r for r in all_rows if r["model"] in passed]
+        self.assertEqual(len(kept), 180)
+        self.assertEqual(sum(int(r["compared"]) for r in kept), 43 * 180)
+        self.assertAlmostEqual(
+            max(float(r["max_widths"]) for r in kept), 2.061, places=3
+        )
         for (m, theta), record in zip(all_points(OUT), all_rows, strict=True):
             self.assertEqual(m.label, record["model"])
             self.assertEqual(
