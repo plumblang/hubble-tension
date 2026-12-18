@@ -90,7 +90,7 @@ def {e} = ({q}(0,1)-{q}(0,-1))/4
     return text + claim("excluded_" + tag, " and\n    ".join(check), "exact_rational")
 
 
-def source(out, prefix="growth"):
+def source(out, prefix="growth", cones=None):
     matrices, budgets = defaultdict(list), defaultdict(list)
     for r in table(out / f"{prefix}_design.csv"):
         matrices[case(r) + "_" + r["data"]].append(r)
@@ -103,10 +103,11 @@ def source(out, prefix="growth"):
         v = budgets.pop((case(r), r["choice"]))
         if len(v) != 6 - int(r["choice"].startswith("omit_")):
             raise ValueError("budget count")
+        cone = None if cones is None else cones[r["choice"]]
         if r["result"] == "inside":
-            text += positive(r, v)
+            text += positive(r, v, cone)
         elif r["result"] == "conflict":
-            text += negative(r, v)
+            text += negative(r, v, cone)
         else:
             raise ValueError("no certificate")
     if budgets:

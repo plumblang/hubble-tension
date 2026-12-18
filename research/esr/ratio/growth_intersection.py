@@ -54,8 +54,8 @@ def modes(bg, start=START):
     return vals[:2, 0], vals[2:].T
 
 
-def design(bg, obs, w, start=START):
-    now, y = modes(bg, start)
+def design(bg, obs, w, start=START, *, response=None):
+    now, y = modes(bg, start) if response is None else response
 
     def get(z):
         i = np.searchsorted(Z, z)
