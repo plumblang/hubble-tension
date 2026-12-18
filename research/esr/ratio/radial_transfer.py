@@ -21,7 +21,7 @@ FIT = np.searchsorted(GRID, Z)
 PREVIOUS = np.searchsorted(GRID, ZAT)
 
 
-def response(bg, k, tol=2e-10):
+def response(bg, k, tol=2e-10, *, grid=GRID, max_step=np.inf):
     # Set q=delta_phi/y and p=y^2 q', where y=phi', prime=d/d ln a.
     # Differentiating the background field equation removes V_phi_phi.
     # Both field inputs vanish. The columns start with (D,D')=(1,0),(0,1).
@@ -45,7 +45,8 @@ def response(bg, k, tol=2e-10):
         rhs,
         (START, 0.0),
         np.eye(4, 2).ravel(),
-        t_eval=-np.log1p(GRID[::-1]),
+        t_eval=-np.log1p(grid[::-1]),
+        max_step=max_step,
         rtol=tol,
         atol=tol * 1e-4,
         method="DOP853",
