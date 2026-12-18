@@ -72,6 +72,7 @@ late_calculations() {
     prove high_separation high_separation --fit || return 1
     series high_cover menu_summary local_offsets local_sample local_refit local_light local_disks local_repair || return 1
     series pv_data control_fit control_growth control_design local_summary || return 1
+    series relic equal_boxes spectra || return 1
     series radial_vectors time_projection time_envelopes || return 1
     series window_recovery window_growth growth_intersection growth_adjust regular || return 1
 }
@@ -99,6 +100,9 @@ late_proofs() {
     prove local_verify . --adjust --jobs "$jobs" ${subset:+"$subset"} "$@" || return 1
     prove regular_proof regular "$@" || return 1
     prove mode_proof modes "$@" || return 1
+    prove relic_proof relic "$@" || return 1
+    prove equal_proof equal "$@" || return 1
+    prove spectra_proof targeting "$@" || return 1
 }
 later_proofs() {
     late_proofs "$@" || return 1
@@ -111,7 +115,7 @@ later_proofs() {
 root="$out/proofs"
 if [[ $stage == diagnostics ]]; then
     binary="$(cd "$(dirname "$binary")" && pwd)/$(basename "$binary")"
-    for folder in forest clusters strict kinetic recovery; do
+    for folder in forest clusters strict kinetic recovery equal; do
         (
             cd "diagnostics/$folder"
             "$binary" lock --check .
@@ -167,7 +171,7 @@ compare() {
 }
 late_sources() {
     local script
-    for script in high_inputs local_inputs pv_inputs; do
+    for script in high_inputs local_inputs pv_inputs figure_inputs spectra_inputs; do
         python "$script.py" "${base[@]}" ${4:+"$4"} || return 1
     done
 }
