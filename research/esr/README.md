@@ -1,6 +1,6 @@
 # Breaking the ESR expansion histories
 
-The follow-up [JWST clock reduction](chronometry/README.md) tests whether existing spectra can time the proposed interval. The [wider expansion search](expansion/README.md) refits two larger equation families under alternative calibrations, checks overlap in published clocks and derives measurement targets. Both are retrospective development studies.
+The follow-up [JWST clock reduction](chronometry/README.md) tests whether existing spectra can time the proposed interval. The [wider expansion search](expansion/README.md) refits two larger equation families under alternative calibrations, checks overlap in published clocks and derives measurement targets. The [rate-ratio study](ratio/README.md) tests the proposed observation with published radial data, survey windows, common-ruler checks and an acceleration test that allows spatial curvature. All are retrospective development studies.
 
 ## Reproducing the published comparison
 
