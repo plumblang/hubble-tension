@@ -1,0 +1,1227 @@
+import observables
+theory forecast extends history {
+  assume regime.radial, regime.transverse, numeric.distance, calibration.single,
+         regime.template_near_fiducial, ontology.cold_dark_matter
+  predict bao.d_v_over_r_d(z) = amplitude * (z * radial(z)^2 * r(z))^(1/3)
+  predict bao.sdss_mgs_dilation = sdss_mgs_alpha(amplitude * (0.15 * radial(0.15)^2 * r(0.15))^(1/3))
+  predict bao.eboss_elg_dv_over_rd = amplitude * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(amplitude * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(amplitude * radial(2.334))
+  predict bao.d_h_over_d_m(z) = r(z) / radial(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(amplitude * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(amplitude * r(z))
+  predict legacy.da(z) = boss_dr12_dm_coordinate(amplitude * radial(z)) / (1 + z)
+  predict legacy.rate(z) = boss_dr12_h_coordinate(amplitude * r(z))
+}
+
+theory trial_reference_des_cpl extends forecast {
+  override def h = 67.23447507990561
+  override def r(z) = 1 / sqrt(0.32997363694172993 * (1+z)^3 + (1-0.32997363694172993) * exp(3 * (1 + (-0.8144050795526294) + (-1.043466602404074)) * ln(1+z) - 3 * (-1.043466602404074) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare low_reference_des_cpl: gate_low ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_reference_des_cpl: gate_sdss ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_reference_des_cpl: gate_plus ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_reference_des_cpl: gate_dr1 ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_reference_des_cpl: gate_dr1_fs ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_reference_des_cpl: gate_dr1_fs_bao ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_reference_des_cpl: gate_official ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_reference_des_cpl: gate_unified ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_reference_des_cpl: gate_narrow ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_reference_des_cpl: gate_expanded ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_reference_des_cpl: gate_narrow_split ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_reference_des_cpl: gate_chain ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_reference_des_cpl: gate_smooth ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_reference_des_cpl: gate_combined ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_reference_des_cpl: gate_des_mask ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_reference_des_cpl: gate_des_full ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_reference_des_cpl: gate_boss ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_reference_des_cpl: gate_boss_plus ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_reference_des_cpl: gate_dr14 ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare sixdf_reference_des_cpl: sixdf_2011_bao ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_reference_des_cpl: sdss_mgs_bao ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_reference_des_cpl: eboss_dr16_elg_bao ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_reference_des_cpl: eboss_dr16_lya_bao ~ trial_reference_des_cpl
+  at amplitude = 30.121974225440216
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_reference_des_b4_12_123456789abc extends forecast {
+  override def h = 70.70731234786778
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((16059853116253251 / 2500000000000000) + u * ((-6767167685575715187 / 50000000000000000) + u * ((6928540606483538757 / 5000000000000000) + u * ((-71846180908114591143 / 10000000000000000) + u * ((6542685685577025369 / 312500000000000) + u * ((-173701869671289777741 / 5000000000000000) + u * ((371441518723284814431 / 12500000000000000) + u * ((-611064851858189789049 / 100000000000000000) + u * ((-229196926795463891121 / 25000000000000000) + u * ((70201788468021059487 / 12500000000000000) + u * ((2076984148760872191 / 6250000000000000) + u * (-65112556783117967403 / 100000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((16059853116253251 / 5000000000000000) + u * ((-2255722561858571729 / 50000000000000000) + u * ((6928540606483538757 / 20000000000000000) + u * ((-71846180908114591143 / 50000000000000000) + u * ((2180895228525675123 / 625000000000000) + u * ((-24814552810184253963 / 5000000000000000) + u * ((371441518723284814431 / 100000000000000000) + u * ((-67896094650909976561 / 100000000000000000) + u * ((-229196926795463891121 / 250000000000000000) + u * ((6381980769820096317 / 12500000000000000) + u * ((692328049586957397 / 25000000000000000) + u * (-65112556783117967403 / 1300000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare low_reference_des_b4_12_123456789abc: gate_low ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_reference_des_b4_12_123456789abc: gate_sdss ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_reference_des_b4_12_123456789abc: gate_plus ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_reference_des_b4_12_123456789abc: gate_dr1 ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_reference_des_b4_12_123456789abc: gate_dr1_fs ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_reference_des_b4_12_123456789abc: gate_dr1_fs_bao ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_reference_des_b4_12_123456789abc: gate_official ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_reference_des_b4_12_123456789abc: gate_unified ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_reference_des_b4_12_123456789abc: gate_narrow ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_reference_des_b4_12_123456789abc: gate_expanded ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_reference_des_b4_12_123456789abc: gate_narrow_split ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_reference_des_b4_12_123456789abc: gate_chain ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_reference_des_b4_12_123456789abc: gate_smooth ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_reference_des_b4_12_123456789abc: gate_combined ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_reference_des_b4_12_123456789abc: gate_des_mask ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_reference_des_b4_12_123456789abc: gate_des_full ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_reference_des_b4_12_123456789abc: gate_boss ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_reference_des_b4_12_123456789abc: gate_boss_plus ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_reference_des_b4_12_123456789abc: gate_dr14 ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare sixdf_reference_des_b4_12_123456789abc: sixdf_2011_bao ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_reference_des_b4_12_123456789abc: sdss_mgs_bao ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_reference_des_b4_12_123456789abc: eboss_dr16_elg_bao ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_reference_des_b4_12_123456789abc: eboss_dr16_lya_bao ~ trial_reference_des_b4_12_123456789abc
+  at amplitude = 28.66483388354362
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_quintic_des_p1_48 extends forecast {
+  override def h = 69.30839111950368
+  def kernel(z) = 1 + 0.21645774112115912 * ((1+z)^2-1) + 0.24409974679578372 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare low_quintic_des_p1_48: gate_low ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_quintic_des_p1_48: gate_sdss ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_quintic_des_p1_48: gate_plus ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_quintic_des_p1_48: gate_dr1 ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_quintic_des_p1_48: gate_dr1_fs ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_quintic_des_p1_48: gate_dr1_fs_bao ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_quintic_des_p1_48: gate_official ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_quintic_des_p1_48: gate_unified ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_quintic_des_p1_48: gate_narrow ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_quintic_des_p1_48: gate_expanded ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_quintic_des_p1_48: gate_narrow_split ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_quintic_des_p1_48: gate_chain ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_quintic_des_p1_48: gate_smooth ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_quintic_des_p1_48: gate_combined ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_quintic_des_p1_48: gate_des_mask ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_quintic_des_p1_48: gate_des_full ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_quintic_des_p1_48: gate_boss ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_quintic_des_p1_48: gate_boss_plus ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_quintic_des_p1_48: gate_dr14 ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare sixdf_quintic_des_p1_48: sixdf_2011_bao ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_quintic_des_p1_48: sdss_mgs_bao ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_quintic_des_p1_48: eboss_dr16_elg_bao ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_quintic_des_p1_48: eboss_dr16_lya_bao ~ trial_quintic_des_p1_48
+  at amplitude = 29.308146138262636
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_quintic_des_b0_12_123456789abc extends forecast {
+  override def h = 66.25375761535021
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-1496502547064907 / 500000000000000) + u * ((47503592760994227 / 1250000000000000) + u * ((-996764560235034459 / 2500000000000000) + u * ((25203409692596638569 / 10000000000000000) + u * ((-634883206917838861323 / 62500000000000000) + u * ((165783162681659164257 / 6250000000000000) + u * ((-2795188569218673968637 / 62500000000000000) + u * ((74441603147222871351 / 1562500000000000) + u * ((-94505505651219761263 / 3125000000000000) + u * ((1220763505855330135611 / 125000000000000000) + u * ((-4626902516140259847 / 6250000000000000) + u * (-28516377175827906771 / 125000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((-1496502547064907 / 1000000000000000) + u * ((15834530920331409 / 1250000000000000) + u * ((-996764560235034459 / 10000000000000000) + u * ((25203409692596638569 / 50000000000000000) + u * ((-211627735639279620441 / 125000000000000000) + u * ((23683308954522737751 / 6250000000000000) + u * ((-2795188569218673968637 / 500000000000000000) + u * ((8271289238580319039 / 1562500000000000) + u * ((-94505505651219761263 / 31250000000000000) + u * ((110978500532302739601 / 125000000000000000) + u * ((-1542300838713419949 / 25000000000000000) + u * (-28516377175827906771 / 1625000000000000000)))))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare low_quintic_des_b0_12_123456789abc: gate_low ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_quintic_des_b0_12_123456789abc: gate_sdss ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_quintic_des_b0_12_123456789abc: gate_plus ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_quintic_des_b0_12_123456789abc: gate_dr1 ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_quintic_des_b0_12_123456789abc: gate_dr1_fs ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_quintic_des_b0_12_123456789abc: gate_dr1_fs_bao ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_quintic_des_b0_12_123456789abc: gate_official ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_quintic_des_b0_12_123456789abc: gate_unified ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_quintic_des_b0_12_123456789abc: gate_narrow ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_quintic_des_b0_12_123456789abc: gate_expanded ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_quintic_des_b0_12_123456789abc: gate_narrow_split ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_quintic_des_b0_12_123456789abc: gate_chain ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_quintic_des_b0_12_123456789abc: gate_smooth ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_quintic_des_b0_12_123456789abc: gate_combined ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_quintic_des_b0_12_123456789abc: gate_des_mask ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_quintic_des_b0_12_123456789abc: gate_des_full ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_quintic_des_b0_12_123456789abc: gate_boss ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_quintic_des_b0_12_123456789abc: gate_boss_plus ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_quintic_des_b0_12_123456789abc: gate_dr14 ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare sixdf_quintic_des_b0_12_123456789abc: sixdf_2011_bao ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_quintic_des_b0_12_123456789abc: sdss_mgs_bao ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_quintic_des_b0_12_123456789abc: eboss_dr16_elg_bao ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_quintic_des_b0_12_123456789abc: eboss_dr16_lya_bao ~ trial_quintic_des_b0_12_123456789abc
+  at amplitude = 30.53155860649809
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_narrow_mean_des_b4_12_123456789abc extends forecast {
+  override def h = 71.10980148391347
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((16317110104628637 / 2500000000000000) + u * ((-68237642230182998991 / 500000000000000000) + u * ((68929679862796285291 / 50000000000000000) + u * ((-702478973687477271219 / 100000000000000000) + u * ((250199549940222449523 / 12500000000000000) + u * ((-1607893631271866492631 / 50000000000000000) + u * ((3210532457446611313533 / 125000000000000000) + u * ((-54119716439803953543 / 25000000000000000) + u * ((-156420240436661500827 / 12500000000000000) + u * ((871151000824976379981 / 100000000000000000) + u * ((-84594092111671706049 / 50000000000000000) + u * (-52590627713779253341 / 500000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((16317110104628637 / 5000000000000000) + u * ((-22745880743394332997 / 500000000000000000) + u * ((68929679862796285291 / 200000000000000000) + u * ((-702478973687477271219 / 500000000000000000) + u * ((83399849980074149841 / 25000000000000000) + u * ((-229699090181695213233 / 50000000000000000) + u * ((3210532457446611313533 / 1000000000000000000) + u * ((-6013301826644883727 / 25000000000000000) + u * ((-156420240436661500827 / 125000000000000000) + u * ((79195545529543307271 / 100000000000000000) + u * ((-28198030703890568683 / 200000000000000000) + u * (-52590627713779253341 / 6500000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare low_narrow_mean_des_b4_12_123456789abc: gate_low ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_narrow_mean_des_b4_12_123456789abc: gate_sdss ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_narrow_mean_des_b4_12_123456789abc: gate_plus ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_narrow_mean_des_b4_12_123456789abc: gate_dr1 ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_narrow_mean_des_b4_12_123456789abc: gate_dr1_fs ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_narrow_mean_des_b4_12_123456789abc: gate_dr1_fs_bao ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_narrow_mean_des_b4_12_123456789abc: gate_official ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_narrow_mean_des_b4_12_123456789abc: gate_unified ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_narrow_mean_des_b4_12_123456789abc: gate_narrow ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_narrow_mean_des_b4_12_123456789abc: gate_expanded ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_narrow_mean_des_b4_12_123456789abc: gate_narrow_split ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_narrow_mean_des_b4_12_123456789abc: gate_chain ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_narrow_mean_des_b4_12_123456789abc: gate_smooth ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_narrow_mean_des_b4_12_123456789abc: gate_combined ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_narrow_mean_des_b4_12_123456789abc: gate_des_mask ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_narrow_mean_des_b4_12_123456789abc: gate_des_full ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_narrow_mean_des_b4_12_123456789abc: gate_boss ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_narrow_mean_des_b4_12_123456789abc: gate_boss_plus ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_narrow_mean_des_b4_12_123456789abc: gate_dr14 ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare sixdf_narrow_mean_des_b4_12_123456789abc: sixdf_2011_bao ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_narrow_mean_des_b4_12_123456789abc: sdss_mgs_bao ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_narrow_mean_des_b4_12_123456789abc: eboss_dr16_elg_bao ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_narrow_mean_des_b4_12_123456789abc: eboss_dr16_lya_bao ~ trial_narrow_mean_des_b4_12_123456789abc
+  at amplitude = 28.602247367723017
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_reference_des_step_fluid extends forecast {
+  override def h = 68.6335686793076
+  override def r(z) = h * exp(-fluid(1 + z, 3315.0134547070643, 1395.5532949501692, 3.0139565787789304) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare low_reference_des_step_fluid: gate_low ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_reference_des_step_fluid: gate_sdss ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_reference_des_step_fluid: gate_plus ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_reference_des_step_fluid: gate_dr1 ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_reference_des_step_fluid: gate_dr1_fs ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_reference_des_step_fluid: gate_dr1_fs_bao ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_reference_des_step_fluid: gate_official ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_reference_des_step_fluid: gate_unified ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_reference_des_step_fluid: gate_narrow ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_reference_des_step_fluid: gate_expanded ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_reference_des_step_fluid: gate_narrow_split ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_reference_des_step_fluid: gate_chain ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_reference_des_step_fluid: gate_smooth ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_reference_des_step_fluid: gate_combined ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_reference_des_step_fluid: gate_des_mask ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_reference_des_step_fluid: gate_des_full ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_reference_des_step_fluid: gate_boss ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_reference_des_step_fluid: gate_boss_plus ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_reference_des_step_fluid: gate_dr14 ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare sixdf_reference_des_step_fluid: sixdf_2011_bao ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_reference_des_step_fluid: sdss_mgs_bao ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_reference_des_step_fluid: eboss_dr16_elg_bao ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_reference_des_step_fluid: eboss_dr16_lya_bao ~ trial_reference_des_step_fluid
+  at amplitude = 29.543623117736793
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_reference_des_step_b0_12_123456789abc extends forecast {
+  override def h = 68.23222555260143
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-394436483052507 / 250000000000000) + u * ((16857890763535569 / 1250000000000000) + u * ((-46613827068654461 / 250000000000000) + u * ((283906304886112227 / 200000000000000) + u * ((-81471530665354401 / 12500000000000) + u * ((467312400978264585513 / 25000000000000000) + u * ((-422553391314139392219 / 12500000000000000) + u * ((1904189722175361548169 / 50000000000000000) + u * ((-1271362427493252017561 / 50000000000000000) + u * ((437133999748226347479 / 50000000000000000) + u * ((-213897679361814606417 / 250000000000000000) + u * (-19972695557533817059 / 125000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((-394436483052507 / 500000000000000) + u * ((5619296921178523 / 1250000000000000) + u * ((-46613827068654461 / 1000000000000000) + u * ((283906304886112227 / 1000000000000000) + u * ((-27157176888451467 / 25000000000000) + u * ((66758914425466369359 / 25000000000000000) + u * ((-422553391314139392219 / 100000000000000000) + u * ((211576635797262394241 / 50000000000000000) + u * ((-1271362427493252017561 / 500000000000000000) + u * ((39739454522566031589 / 50000000000000000) + u * ((-71299226453938202139 / 1000000000000000000) + u * (-1536361196733370543 / 125000000000000000)))))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare low_reference_des_step_b0_12_123456789abc: gate_low ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_reference_des_step_b0_12_123456789abc: gate_sdss ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_reference_des_step_b0_12_123456789abc: gate_plus ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_reference_des_step_b0_12_123456789abc: gate_dr1 ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_reference_des_step_b0_12_123456789abc: gate_dr1_fs ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_reference_des_step_b0_12_123456789abc: gate_dr1_fs_bao ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_reference_des_step_b0_12_123456789abc: gate_official ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_reference_des_step_b0_12_123456789abc: gate_unified ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_reference_des_step_b0_12_123456789abc: gate_narrow ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_reference_des_step_b0_12_123456789abc: gate_expanded ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_reference_des_step_b0_12_123456789abc: gate_narrow_split ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_reference_des_step_b0_12_123456789abc: gate_chain ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_reference_des_step_b0_12_123456789abc: gate_smooth ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_reference_des_step_b0_12_123456789abc: gate_combined ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_reference_des_step_b0_12_123456789abc: gate_des_mask ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_reference_des_step_b0_12_123456789abc: gate_des_full ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_reference_des_step_b0_12_123456789abc: gate_boss ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_reference_des_step_b0_12_123456789abc: gate_boss_plus ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_reference_des_step_b0_12_123456789abc: gate_dr14 ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare sixdf_reference_des_step_b0_12_123456789abc: sixdf_2011_bao ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_reference_des_step_b0_12_123456789abc: sdss_mgs_bao ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_reference_des_step_b0_12_123456789abc: eboss_dr16_elg_bao ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_reference_des_step_b0_12_123456789abc: eboss_dr16_lya_bao ~ trial_reference_des_step_b0_12_123456789abc
+  at amplitude = 29.700512799774174
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_quintic_des_step_p1_148 extends forecast {
+  override def h = 69.908992369133
+  def kernel(z) = 1 + 0.037245943144974605 * ((1+z)^3-1) + 0.023935351941839562 * ((1+z)^2-1) + 1.5594419280275267 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare low_quintic_des_step_p1_148: gate_low ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_quintic_des_step_p1_148: gate_sdss ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_quintic_des_step_p1_148: gate_plus ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_quintic_des_step_p1_148: gate_dr1 ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_quintic_des_step_p1_148: gate_dr1_fs ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_quintic_des_step_p1_148: gate_dr1_fs_bao ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_quintic_des_step_p1_148: gate_official ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_quintic_des_step_p1_148: gate_unified ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_quintic_des_step_p1_148: gate_narrow ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_quintic_des_step_p1_148: gate_expanded ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_quintic_des_step_p1_148: gate_narrow_split ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_quintic_des_step_p1_148: gate_chain ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_quintic_des_step_p1_148: gate_smooth ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_quintic_des_step_p1_148: gate_combined ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_quintic_des_step_p1_148: gate_des_mask ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_quintic_des_step_p1_148: gate_des_full ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_quintic_des_step_p1_148: gate_boss ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_quintic_des_step_p1_148: gate_boss_plus ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_quintic_des_step_p1_148: gate_dr14 ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare sixdf_quintic_des_step_p1_148: sixdf_2011_bao ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_quintic_des_step_p1_148: sdss_mgs_bao ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_quintic_des_step_p1_148: eboss_dr16_elg_bao ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_quintic_des_step_p1_148: eboss_dr16_lya_bao ~ trial_quintic_des_step_p1_148
+  at amplitude = 29.138024230000003
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_quintic_des_step_b2_05_13 extends forecast {
+  override def h = 70.66520944559292
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * ((2890647198312217 / 2000000000000000) + u * ((-2890647198312217 / 500000000000000) + u * ((13237454707242763 / 1000000000000000) + u * ((-7456160310618329 / 500000000000000) + u * (12021673422924441 / 2000000000000000))))))
+  def area(u) = u * (1 + u * ((2890647198312217 / 4000000000000000) + u * ((-2890647198312217 / 1500000000000000) + u * ((13237454707242763 / 4000000000000000) + u * ((-7456160310618329 / 2500000000000000) + u * (4007224474308147 / 4000000000000000))))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare low_quintic_des_step_b2_05_13: gate_low ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_quintic_des_step_b2_05_13: gate_sdss ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_quintic_des_step_b2_05_13: gate_plus ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_quintic_des_step_b2_05_13: gate_dr1 ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_quintic_des_step_b2_05_13: gate_dr1_fs ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_quintic_des_step_b2_05_13: gate_dr1_fs_bao ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_quintic_des_step_b2_05_13: gate_official ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_quintic_des_step_b2_05_13: gate_unified ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_quintic_des_step_b2_05_13: gate_narrow ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_quintic_des_step_b2_05_13: gate_expanded ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_quintic_des_step_b2_05_13: gate_narrow_split ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_quintic_des_step_b2_05_13: gate_chain ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_quintic_des_step_b2_05_13: gate_smooth ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_quintic_des_step_b2_05_13: gate_combined ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_quintic_des_step_b2_05_13: gate_des_mask ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_quintic_des_step_b2_05_13: gate_des_full ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_quintic_des_step_b2_05_13: gate_boss ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_quintic_des_step_b2_05_13: gate_boss_plus ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_quintic_des_step_b2_05_13: gate_dr14 ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare sixdf_quintic_des_step_b2_05_13: sixdf_2011_bao ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_quintic_des_step_b2_05_13: sdss_mgs_bao ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_quintic_des_step_b2_05_13: eboss_dr16_elg_bao ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_quintic_des_step_b2_05_13: eboss_dr16_lya_bao ~ trial_quintic_des_step_b2_05_13
+  at amplitude = 28.47738696
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_narrow_mean_des_step_b0_12_123456789abc extends forecast {
+  override def h = 68.32674583070065
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-2169644466366027 / 1250000000000000) + u * ((12468060718341459 / 625000000000000) + u * ((-281970110252974913 / 1000000000000000) + u * ((2114848303832150271 / 1000000000000000) + u * ((-117063799754387928057 / 12500000000000000) + u * ((3216572101226634800727 / 125000000000000000) + u * ((-2799320637833404208271 / 62500000000000000) + u * ((616424564508868896363 / 12500000000000000) + u * ((-166532729075902550141 / 5000000000000000) + u * ((317827073337180195591 / 25000000000000000) + u * ((-69609578522311652463 / 31250000000000000) + u * (2401428640957742543 / 31250000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((-2169644466366027 / 2500000000000000) + u * ((4156020239447153 / 625000000000000) + u * ((-281970110252974913 / 4000000000000000) + u * ((2114848303832150271 / 5000000000000000) + u * ((-39021266584795976019 / 25000000000000000) + u * ((459510300175233542961 / 125000000000000000) + u * ((-2799320637833404208271 / 500000000000000000) + u * ((68491618278763210707 / 12500000000000000) + u * ((-166532729075902550141 / 50000000000000000) + u * ((28893370303380017781 / 25000000000000000) + u * ((-23203192840770550821 / 125000000000000000) + u * (2401428640957742543 / 406250000000000000)))))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare low_narrow_mean_des_step_b0_12_123456789abc: gate_low ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_narrow_mean_des_step_b0_12_123456789abc: gate_sdss ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_narrow_mean_des_step_b0_12_123456789abc: gate_plus ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_narrow_mean_des_step_b0_12_123456789abc: gate_dr1 ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_narrow_mean_des_step_b0_12_123456789abc: gate_dr1_fs ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_narrow_mean_des_step_b0_12_123456789abc: gate_dr1_fs_bao ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_narrow_mean_des_step_b0_12_123456789abc: gate_official ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_narrow_mean_des_step_b0_12_123456789abc: gate_unified ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_narrow_mean_des_step_b0_12_123456789abc: gate_narrow ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_narrow_mean_des_step_b0_12_123456789abc: gate_expanded ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_narrow_mean_des_step_b0_12_123456789abc: gate_narrow_split ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_narrow_mean_des_step_b0_12_123456789abc: gate_chain ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_narrow_mean_des_step_b0_12_123456789abc: gate_smooth ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_narrow_mean_des_step_b0_12_123456789abc: gate_combined ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_narrow_mean_des_step_b0_12_123456789abc: gate_des_mask ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_narrow_mean_des_step_b0_12_123456789abc: gate_des_full ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_narrow_mean_des_step_b0_12_123456789abc: gate_boss ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_narrow_mean_des_step_b0_12_123456789abc: gate_boss_plus ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_narrow_mean_des_step_b0_12_123456789abc: gate_dr14 ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare sixdf_narrow_mean_des_step_b0_12_123456789abc: sixdf_2011_bao ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_narrow_mean_des_step_b0_12_123456789abc: sdss_mgs_bao ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_narrow_mean_des_step_b0_12_123456789abc: eboss_dr16_elg_bao ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_narrow_mean_des_step_b0_12_123456789abc: eboss_dr16_lya_bao ~ trial_narrow_mean_des_step_b0_12_123456789abc
+  at amplitude = 29.69556852804241
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
