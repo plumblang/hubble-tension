@@ -68,6 +68,13 @@ REFUSED = (
 
 
 def run(a):
+    if a.future:
+        from window_growth import histories as studies
+
+        tag, inputs = "window_pv", "window_growth"
+    else:
+        tag, inputs = "pv", "control_growth"
+        studies = histories
     lib = Library(a.std)
     b = lib.data("pv_desi_dr1_consensus.table.json")["rows"][0]
     axes = lib.data("pv_desi_dr1_consensus.axes.json")["items"][0]
@@ -83,12 +90,12 @@ def run(a):
     files = {k: (SOURCE / k).read_text() for k in MODULES}
     records = {
         (r["sample"], r["model"], r["law"], float(r["initial"])): r
-        for r in table(a.out / "control_growth.csv")
+        for r in table(a.out / (inputs + ".csv"))
     }
     data = {r[0]: r[4:7] for r in DATA if r[0] in ("desi", "said")}
     text = HEADER
     expected = {}
-    for s, k, law, bg in histories(a):
+    for s, k, law, bg in studies(a):
         shape = f"metric_{s}_{k}_{law}"
         t = bg.r.theta
         text += f"""
@@ -135,7 +142,7 @@ theory {name} extends {shape} {{
 """
                 expected[key] = [s, k, law, row["initial"], label, result, limit, loss]
     files["velocity.plumb"] = text
-    found, digest = project(a, "pv", files, "velocity.plumb")
+    found, digest = project(a, tag, files, "velocity.plumb")
     if set(found) != set(expected) | set(REFUSED):
         raise ValueError("claims")
     rows = []
@@ -156,7 +163,7 @@ theory {name} extends {shape} {{
         ):
             raise ValueError((key, loss, f))
         rows.append([*f[:-1], format(loss, ".10g"), digest])
-    path = a.out / "pv_native.csv"
+    path = a.out / (tag + "_native.csv")
     if a.replay:
         with path.open() as f:
             if list(csv.reader(f))[1:] != [[str(y) for y in row] for row in rows]:
@@ -168,5 +175,10 @@ theory {name} extends {shape} {{
     print(len(rows), "compared or conflicted and", len(REFUSED), "refusals")
 
 
+def flags(p):
+    extra(p)
+    p.add_argument("--future", action="store_true")
+
+
 if __name__ == "__main__":
-    run(options(extra))
+    run(options(flags))
