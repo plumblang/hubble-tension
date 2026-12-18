@@ -134,13 +134,11 @@ def extra(p):
     p.add_argument("--replay", action="store_true")
 
 
-def main():
-    args = options(extra)
+def proof(args, name, text, table):
     root = args.scratch.resolve()
     root.mkdir(parents=True, exist_ok=True)
     binary = args.binary.resolve()
-    src = root / "resolution.plumb"
-    text = content(args.out)
+    src = root / name
     receipt = root / "proof" / "receipt.json"
     if args.replay:
         if src.read_text() != text:
@@ -159,7 +157,7 @@ def main():
         if v["disposition"].get("outcome", {}).get("outcome") != "conditional_result":
             raise ValueError((k, v["disposition"]))
         rows.append([k, doc["envelope"]["body_sha256"]])
-    path = args.out / "resolution.csv"
+    path = args.out / table
     if args.replay:
         with path.open() as f:
             if list(csv.reader(f))[1:] != rows:
@@ -170,4 +168,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    args = options(extra)
+    proof(args, "resolution.plumb", content(args.out), "resolution.csv")

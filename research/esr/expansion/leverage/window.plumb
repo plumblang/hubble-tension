@@ -1,0 +1,66 @@
+-- Conditional on a positive clock density g = 1/H in u = ln(1+z)
+-- with -2 <= d ln g/du <= 0. The envelope argument is in the study.
+def Kclock = (1 / (1 km/s/Mpc)) / (1 Gyr)
+def early = ln(3 / 2.8)
+def late = ln(3.2 / 3)
+def small = Kclock * (early + (1-exp(-2*late))/2)
+def large = Kclock * ((exp(2*early)-1)/2 + late)
+claim point_clock:
+    small / 207 > 0.6118 and large / 193 < 0.702
+    and large / 193 - small / 207 < 0.09
+    and large / 192.98 - small / 207.02 > 0.09
+  expect conditional_result
+  by interval_enclosure
+
+-- The duration within the observed subinterval, divided by g at
+-- its start, lies between mn and mx. y is g(end)/g(start).
+def lspan = ln(2.825312159/2.8)
+def span = ln(3.068688133/2.825312159)
+def rspan = ln(3.2/3.068688133)
+def mn(y) = (1-y)/2+y*(span+ln(y)/2)
+def mx(y) = (1-y)/2+span+ln(y)/2
+def alo = lspan
+def blo = (1-exp(-2*rspan))/2
+def ahi = (exp(2*lspan)-1)/2
+def bhi = rspan
+def lower = 0.563618
+def upper = 0.618623
+def floor_gap(y) = alo + blo*y - lower*mx(y)
+def ceiling_gap(y) = upper*mn(y) - ahi - bhi*y
+claim ratios: exp(-2*span) > 0.8
+  expect conditional_result
+  by interval_enclosure
+claim floor_derivative: forall y in [0.8,1],
+    deriv(y, floor_gap(y)) == blo-lower*(1-y)/(2*y)
+  expect conditional_result
+  by exact_symbolic
+claim ceiling_derivative: forall y in [0.8,1],
+    deriv(y, ceiling_gap(y)) == upper*(span+ln(y)/2)-bhi
+  expect conditional_result
+  by exact_symbolic
+claim curvatures: forall y in [0.8,1],
+    deriv(y,deriv(y, floor_gap(y))) == lower/(2*y^2)
+    and deriv(y,deriv(y, ceiling_gap(y))) == upper/(2*y)
+  expect conditional_result
+  by exact_symbolic
+claim convex: forall y in [0.8,1],
+    lower/(2*y^2) > 0 and upper/(2*y) > 0
+  expect conditional_result
+  by interval_enclosure
+
+-- Substitute the respective stationary points into the convex gaps.
+def y_lo = lower/(lower+2*blo)
+def y_hi = exp(2*(bhi/upper-span))
+claim window_extrema:
+    exp(-2*span) < y_lo and y_lo < 1 and floor_gap(y_lo) > 0
+    and exp(-2*span) < y_hi and y_hi < 1 and ceiling_gap(y_hi) > 0
+  expect conditional_result
+  by interval_enclosure
+claim old_baseline:
+    (1+lower)*0.3387930733 > 0.5297 and (1+upper)*0.5897140268 < 0.9546
+  expect conditional_result
+  by interval_enclosure
+claim required_radius:
+    (1+upper)*(0.4303489494+0.02084) - (1+lower)*(0.4303489494-0.02084) < 0.09
+  expect conditional_result
+  by interval_enclosure
