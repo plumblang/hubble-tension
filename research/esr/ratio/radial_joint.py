@@ -52,6 +52,8 @@ def response(X, m):
 
 
 class Peaks:
+    lower_stop = 1.3399831
+
     def __init__(self, X, mode):
         self.X, self.mode = X, mode
         clock = np.array([k.startswith("bc03.") for k in X.names])
@@ -289,7 +291,12 @@ class Constrained:
             for label, start, ruler in seed:
                 inspect(label + "_given", np.r_[start, ruler], 0, 0)
         for label, start, ruler in seed:
-            if not direction and mode == "linked" and best and best[0] < 1.3399831:
+            if (
+                not direction
+                and mode == "linked"
+                and best
+                and best[0] < radial_test.lower_stop
+            ):
                 break
             eps = np.array([r[-1] for r in masers(panel.result(m, start), f.sample)])
             x0 = np.r_[start, ruler]

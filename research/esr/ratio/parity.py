@@ -62,7 +62,7 @@ def compare(root):
         HERE / "results/comparison.html",
     ]
     receipts = sorted((HERE / "native").rglob("receipt.json"))
-    if len(files) != 660 or len(receipts) != ARCHIVED:
+    if len(files) != 665 or len(receipts) != ARCHIVED:
         raise ValueError("wrong archive size")
     diffs = []
     for paths, base, dest, reader in [
