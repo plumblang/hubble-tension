@@ -84,8 +84,13 @@ def run(args):
     summarize(args.out)
 
 
-def summarize(out):
-    with (out / "nulls.csv").open() as f:
+def summarize(
+    out,
+    source="nulls.csv",
+    target="optimism.csv",
+    keys=("raw_gain", "poly_score_gain", "any_score_gain", "cpl_gain"),
+):
+    with (out / source).open() as f:
         rows = list(csv.DictReader(f))
     summary = []
     for name in ["des", "des_step"]:
@@ -95,7 +100,7 @@ def summarize(out):
             range(n)
         ):
             raise ValueError("missing draw")
-        for key in ("raw_gain", "poly_score_gain", "any_score_gain", "cpl_gain"):
+        for key in keys:
             threshold = float(actual[key])
             vals = np.asarray([float(t[key]) for t in trials])
             k = int((vals >= threshold).sum())
@@ -115,7 +120,7 @@ def summarize(out):
                 ]
             )
     write(
-        out / "optimism.csv",
+        out / target,
         "panel gain observed draws at_least fraction_plus_one mc_lo mc_hi median q95 q99",
         summary,
     )
