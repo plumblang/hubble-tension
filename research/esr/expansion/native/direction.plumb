@@ -1,0 +1,26 @@
+-- Add a compact pulse to r=H0/H from z=2.08 to 2.2, then subtract it
+-- over 2.2 to 2.26 with the same area. Its sign can be reversed.
+def pulse(t) = 231 / 200 * (1 - (2 * t - 1)^10)^2
+
+claim equal_area: integral(t in range(0,1), pulse(t)) == 1
+  expect conditional_result
+  by exact_quadrature
+claim smooth_join: pulse(0) == 0 and pulse(1) == 0
+  expect conditional_result
+  by exact_symbolic
+claim slopes: forall t in [0,1],
+    deriv(t, pulse(t)) == -231 / 5 * (1 - (2 * t - 1)^10) * (2 * t - 1)^9
+  expect conditional_result
+  by exact_symbolic
+claim bounded_pulse: forall t in [0,1], 0 <= pulse(t) <= 231 / 200
+  expect conditional_result
+  by interval_enclosure
+claim positive_history: forall om in [0.29, 0.33],
+    forall z in [2.08,2.26],
+    1 / sqrt(1 + om * ((1+z)^3 - 1)) > 0.014 / 0.06 * 231 / 200
+  expect conditional_result
+  by interval_enclosure
+claim age_change_minimum: forall h in [65,70],
+    977.79 * 0.014 / (3.2 * h) > 0.060
+  expect conditional_result
+  by interval_enclosure

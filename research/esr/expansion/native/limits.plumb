@@ -1,0 +1,61 @@
+-- T(z) = K/H(z). For nonincreasing T in flat FLRW, P and Q are the
+-- left/right interval averages of T/s around the clock. The common, unknown
+-- BAO scale is s = K rd / c. These are algebraic checks of the argument.
+def span_l = 1.965 - 1.484
+def span_r = 2.33 - 1.965
+def log_l = ln(2.965 / 2.8)
+def log_r = ln(3.2 / 2.965)
+
+-- Sufficient for first-order stochastic ordering of the averaging windows.
+claim weighting: span_l > 2.965 * log_l and span_r > 3.2 * log_r
+  expect conditional_result
+  by interval_enclosure
+
+def p = 12.81699964
+def q = 8.631545674846294
+def integral_band = 38.988973961958784 - 30.51190063
+def cap = (integral_band / q - span_r) / span_l
+claim reachable: 1 < cap and cap * q < p
+  expect conditional_result
+  by interval_enclosure
+
+def lower_time(t, g) = t * (log_l + log_r / g)
+def upper_time(t, g) = t * (log_l * g + log_r)
+def clock_time(h) = (1 / (h * (1 km/s/Mpc))) / 1 Gyr
+claim central: lower_time(clock_time(186.5), cap) > 0.61188 and upper_time(clock_time(186.5), cap) < 0.78504
+  expect conditional_result
+  by interval_enclosure
+
+-- If P/Q exceeds g then both cuts below must be positive. a = p-P
+-- and b = Q-q are nonnegative. The two identities show the decomposition.
+def width(P, Q) = span_l * P + span_r * Q
+def cut_l(v, w, g) = w - (g * span_l + span_r) * v
+def cut_r(u, w, g) = (span_l * g + span_r) * u - g * w
+claim left_cut: forall P in [0,50], forall Q in [0,50], forall b in [0,50], forall g in [1,5],
+    cut_l(Q-b, width(P,Q), g) == span_l * (P-g*Q) + (g*span_l+span_r)*b
+  expect conditional_result
+  by exact_symbolic
+claim right_cut: forall P in [0,50], forall Q in [0,50], forall a in [0,50], forall g in [1,5],
+    cut_r(P+a, width(P,Q), g) == span_r * (P-g*Q) + (g*span_l+span_r)*a
+  expect conditional_result
+  by exact_symbolic
+
+-- Separating plane for the 3-coordinate BAO ellipsoid, radius rounded up.
+def gamma_bound = 1.67730
+def dual_weight = 0.9618754 / gamma_bound
+def cp = dual_weight * (span_l * gamma_bound + span_r)
+def cq = -(span_l * gamma_bound + span_r)
+def cw = 1 - gamma_bound * dual_weight
+def projection = cp * p + cq * q + cw * integral_band
+def variance = cp^2 * 0.268336193 + cq^2 * 0.0102136194 + cw^2 * 0.865706056
+    + 2 * cp * cw * 0.195215562 - 2 * cq * cw * 0.0231395216
+claim plane: forall u in [0,50], forall v in [0,50], forall w in [0,50],
+    cut_l(v,w,gamma_bound) + dual_weight * cut_r(u,w,gamma_bound) == cp*u + cq*v + cw*w
+  expect conditional_result
+  by exact_symbolic
+claim separation: dual_weight > 0 and projection + 3.057516 * sqrt(variance) < 0
+  expect conditional_result
+  by interval_enclosure
+claim outer_range: lower_time(clock_time(298.062), gamma_bound) > 0.337 and upper_time(clock_time(74.938), gamma_bound) < 2.249
+  expect conditional_result
+  by interval_enclosure
