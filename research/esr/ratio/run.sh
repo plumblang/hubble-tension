@@ -97,7 +97,7 @@ late_calculations() {
     gas_measurements || return 1
     series gas_refit gas_motion || return 1
     redshift_design || return 1
-    series radial_vectors time_projection time_envelopes radial_network || return 1
+    series radial_vectors time_projection time_envelopes radial_network radial_dust || return 1
     series radial_minimax radial_named radial_bounded radial_evaluate || return 1
     series radial_joint radial_extreme radial_scalar radial_training || return 1
     series radial_growth radial_transfer || return 1
@@ -121,6 +121,7 @@ late_proofs() {
     prove control_proof triples "$@" || return 1
     prove time_proof ages "$@" || return 1
     prove radial_graph_proof network "$@" || return 1
+    prove radial_dust_proof radial_dust "$@" || return 1
     prove radial_fit_proof radial_fit "$@" || return 1
     prove radial_shared_proof radial_shared "$@" || return 1
     prove radial_verify . "$@" || return 1
@@ -269,12 +270,13 @@ fi
 if [[ "$stage" == coverage ]]; then
     export PLUMB_OFFLINE=1
     mkdir -p "$out"
-    series radial_quick
+    series radial_quick radial_dust
     prove radial_graph_proof network
-    for key in radial_network radial_breaks radial_paths radial_cycles radial_reach radial_network_checks; do
+    prove radial_dust_proof radial_dust
+    for key in radial_network radial_breaks radial_paths radial_cycles radial_reach radial_network_checks radial_dust radial_dust_limits radial_dust_drop radial_dust_points radial_dust_weights radial_dust_checks; do
         cmp "results/$key.csv" "$out/$key.csv"
     done
-    python -m unittest test_radial_network
+    RATIO_OUT="$out" python -m unittest test_radial_network test_radial_dust
     exit
 fi
 if [[ "$stage" == gas ]]; then
