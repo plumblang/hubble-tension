@@ -1,0 +1,67 @@
+def ml = 17.35069094
+def hl = 19.45534918
+def mh = 29.587
+def hh = 13.029
+-- SDSS DR16Q catalogue VII/289. A conditional countercheck.
+-- Equal redshift widths treated as point samples, FLRW volume, common
+-- transverse ruler and positive expansion. n includes targeting, angular
+-- exposure, redshift success and population evolution. Constant n between
+-- bins is the assumption under test. Count and exposure cuts in METHODS.
+def apparent(nl,nh) = nh/nl*(ml/mh)^2
+def y(n,d,h) = n*d^2/h
+claim selection: forall l in [0.1,4], forall h in [0.1,4],
+    forall p in [0.1,4], forall q in [0.1,4],
+    y(q,mh,h)/y(p,ml,l)*(ml/mh)^2 == (q/p)*(l/h)
+  expect conditional_result
+  by exact_symbolic
+def combined = apparent(22597,36709)
+def core = apparent(6299,23326)
+def other = apparent(13118,8354)
+def unlabelled = apparent(3180,5029)
+def omit = apparent(22485,36607)
+claim disjoint_0:
+    22597==6299+13118+3180
+  expect conditional_result
+  by exact_rational
+claim disjoint_1:
+    36709==23326+8354+5029
+  expect conditional_result
+  by exact_rational
+claim apparent_rate:
+    0.55866<combined and combined<0.55868 and
+    0.8342<combined*hl/hh and combined*hl/hh<0.8343 and
+    0.0012<omit-combined and omit-combined<0.0013
+  expect conditional_result
+  by exact_rational
+claim targeting:
+    1.273<core and core<1.274 and 0.219<other and other<0.220 and
+    5.814<core/other and core/other<5.815 and
+    core/other>(1+0.70)/(1-0.70)
+  expect conditional_result
+  by exact_rational
+-- Aggregate from each plate with positive margins, retaining zero
+-- cells. Processing and source membership are external. Fixed margins
+-- and random labels within a plate for moments. Independence across
+-- plates only for the sum of variances and conditional Cantelli bound.
+claim score_identity:
+  forall a in [0,5000], forall b in [0,5000], forall c in [0,5000], forall d in [0,5000],
+    b*(a+b+c+d)-(a+b)*(b+d) == b*c-a*d
+  expect conditional_result
+  by exact_symbolic
+def num = 2/4 + 4/8 + 6/9 + 26/13 + 15/14 + 13/15 + 64/16 + 11/17 + 13/18 + 102/19 + 140/20 + 97/21 + 170/22 + 220/23 + 325/24 + 538/25 + 534/26 + 702/27 + 654/28 + 1188/29 + 1188/30 + 1169/31 + 1092/32 + 1278/33 + 1281/34 + 1468/35 + 1091/36 + 1704/37 + 1747/38 + 1209/39 + 952/40 + 1583/41 + 862/42 + 943/43 + 814/44 + 301/45 + 598/46 + 818/47 + 149/48 + 274/49 + 40/50 + 152/51 + 223/52 + 168/53 + 48/56 + 0/60
+def den = 0/4 + 0/8 + 3/9 + 0/13 + 5/14 + 1/15 + 23/16 + 10/17 + 9/18 + 5/19 + 44/20 + 25/21 + 80/22 + 85/23 + 114/24 + 157/25 + 161/26 + 263/27 + 250/28 + 294/29 + 334/30 + 326/31 + 304/32 + 437/33 + 401/34 + 589/35 + 454/36 + 679/37 + 471/38 + 342/39 + 371/40 + 366/41 + 282/42 + 137/43 + 379/44 + 110/45 + 104/46 + 218/47 + 22/48 + 20/49 + 24/50 + 66/51 + 41/52 + 84/53 + 0/56 + 11/60
+def observed = 2/1 + 4/1 + 3/1 + 18/1 + 5/1 + 26/1 + 34/1 + 39/1 + 25/1 + 75/1 + 90/1 + 87/1 + 164/1 + 287/1 + 290/1 + 550/1 + 535/1 + 790/1 + 648/1 + 775/1 + 912/1 + 841/1 + 905/1 + 977/1 + 892/1 + 1250/1 + 1048/1 + 1058/1 + 1071/1 + 798/1 + 767/1 + 1002/1 + 678/1 + 443/1 + 622/1 + 341/1 + 299/1 + 483/1 + 115/1 + 156/1 + 79/1 + 113/1 + 115/1 + 28/1 + 48/1 + 48/1
+def mu = 6/4 + 28/8 + 24/9 + 208/13 + 60/14 + 378/15 + 503/16 + 662/17 + 446/18 + 1328/19 + 1704/20 + 1755/21 + 3518/22 + 6466/23 + 6749/24 + 13369/25 + 13537/26 + 20891/27 + 17740/28 + 21581/29 + 26506/30 + 25228/31 + 28172/32 + 31400/33 + 29448/34 + 42871/35 + 37091/36 + 38121/37 + 39422/38 + 30255/39 + 30099/40 + 39865/41 + 27896/42 + 18243/43 + 26933/44 + 15154/45 + 13260/46 + 22101/47 + 5393/48 + 7390/49 + 3934/50 + 5677/51 + 5798/52 + 1400/53 + 2640/56 + 2891/60
+def varsum = 12/48 + 112/448 + 360/648 + 1240/2028 + 1920/2548 + 560/3150 + 9565/3840 + 3112/4624 + 3130/5508 + 8148/6498 + 28106/7600 + 19916/8820 + 49686/10164 + 62248/11638 + 103989/13248 + 160944/15000 + 172279/16900 + 264972/18954 + 281530/21168 + 433320/23548 + 486750/26100 + 531556/28830 + 530232/31744 + 709312/34848 + 753830/38148 + 1047824/41650 + 783165/45360 + 1276396/49284 + 1116348/53428 + 845132/57798 + 818483/62400 + 1126984/67240 + 760298/72324 + 644820/77658 + 970445/83248 + 315568/89100 + 474760/95220 + 808852/101614 + 108805/108288 + 158008/115248 + 66976/122500 + 222884/130050 + 238732/137904 + 327600/146068 + 21120/172480 + 31801/212400
+def plates = 1/1 + 1/1 + 1/1 + 2/1 + 1/1 + 2/1 + 4/1 + 3/1 + 2/1 + 5/1 + 7/1 + 6/1 + 11/1 + 17/1 + 18/1 + 31/1 + 28/1 + 41/1 + 33/1 + 38/1 + 42/1 + 40/1 + 39/1 + 42/1 + 38/1 + 52/1 + 40/1 + 41/1 + 39/1 + 28/1 + 26/1 + 33/1 + 22/1 + 14/1 + 20/1 + 10/1 + 9/1 + 14/1 + 3/1 + 4/1 + 2/1 + 3/1 + 3/1 + 1/1 + 1/1 + 1/1
+def excess = observed-mu
+claim within_plate:
+    plates==819 and den>0 and 3.192<num/den and num/den<3.193
+    and observed==19536 and excess==num-den and 518.84<excess and excess<518.85
+  expect conditional_result
+  by exact_rational
+claim label_moments:
+    381.69<varsum and varsum<381.70 and
+    varsum/(varsum+excess^2)<0.001416
+  expect conditional_result
+  by exact_rational
