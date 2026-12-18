@@ -6,6 +6,9 @@ import hashlib
 from itertools import batched
 import json
 
+import numpy as np
+from eboss import costs
+
 from audits import call, extra, value
 from dr16 import Z, extractions
 from observations import HERE, options, unique, write
@@ -198,6 +201,58 @@ def jobs(study):
         yield f"batch_{j:03d}", group
 
 
+def recovered(study):
+    with (study.args.out / "eboss_recovery.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    data = {(r["training"], r["model"]): r for r in rows}
+    if len(rows) != len(data):
+        raise ValueError("duplicate refits")
+    keep, others = [], []
+    blocks = list(extractions(study.lib, study.args.cache))
+    for trial in ("des_late", "des_late_step"):
+        p, fits = fitted(study, trial)
+        for name, r in fits.items():
+            row = data.pop((trial, name))
+            if row["status"] in ("fixed_shape", "outside_box", "inside"):
+                continue
+            if study.args.selected and name not in ARCHIVE:
+                continue
+            t = np.array(
+                [
+                    float(row["h"]),
+                    *[float(row[f"p{i}"]) for i in range(1, len(r.theta))],
+                ]
+            )
+            lo, hi, _ = r.model.box()
+            if not np.all((lo <= t) & (t <= hi)):
+                raise ValueError("witness outside parameter box")
+            q = p.result(r.model, t)
+            if abs((q.chi - r.chi) - float(row["training_cost"])) > 1e-5:
+                raise ValueError("stale training loss")
+            entries = {}
+            for block in blocks:
+                values = costs(block, q)
+                if (
+                    values[6] > 9
+                    or abs(values[6] - float(row[block.name + "_chi2"])) > 1e-6
+                ):
+                    raise ValueError("invalid recovery witness")
+                entries[block.name] = dict(
+                    training=trial,
+                    extraction=block.name,
+                    model=name,
+                    radial_chi2=values[6],
+                    radial_scale=values[5],
+                )
+            entry = case("repair_" + trial + "_" + name, q, entries)
+            (keep if name in ARCHIVE else others).append(entry)
+    if data or not keep:
+        raise ValueError("recovery coverage")
+    yield "selected", keep
+    for j, group in enumerate(batched(others, 32)):
+        yield f"batch_{j:03d}", group
+
+
 def audit(args, files, work):
     from fractions import Fraction
 
@@ -277,6 +332,7 @@ def flags(p):
     extra(p)
     p.add_argument("--replay", action="store_true")
     p.add_argument("--selected", action="store_true")
+    p.add_argument("--recovered", action="store_true")
 
 
 def run(args):
@@ -286,10 +342,11 @@ def run(args):
     study = Study(args, write_overlap=False)
     files = common(study)
     records = []
+    items = recovered(study) if args.recovered else jobs(study)
     with ThreadPoolExecutor(max_workers=args.jobs) as workers:
-        for group in workers.map(lambda job: audit(args, files, job), jobs(study)):
+        for group in workers.map(lambda job: audit(args, files, job), items):
             records.extend(group)
-    file = args.out / "dr16_audits.csv"
+    file = args.out / ("dr16_recovered.csv" if args.recovered else "dr16_audits.csv")
     if args.replay:
         with file.open() as f:
             rows = [

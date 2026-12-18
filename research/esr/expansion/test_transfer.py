@@ -132,3 +132,58 @@ class Retrospective(unittest.TestCase):
         for r in refits:
             self.assertLessEqual(float(r["radial_chi2"]), float(r["budget"]) + 1e-6)
             self.assertGreaterEqual(float(r["cost"]), -1e-5)
+
+    def test_repaired(self):
+        from histories import menu
+        from recovery import ratio
+
+        models = {**menu(), **forms()}
+        before = {
+            (r["training"], r["model"])
+            for r in rows("dr16_audits")
+            if r["outcome"] == "conflict"
+        }
+        after = {
+            (r["training"], r["model"], r["extraction"]): r
+            for r in rows("dr16_recovered")
+        }
+        self.assertEqual(len(after), 3942)
+        recovered = rows("eboss_recovery")
+        self.assertEqual(len(recovered), 4256)
+        passed = {
+            r["model"]
+            for r in rows("menu_audits") + rows("monotone_audits")
+            if r["status"] == "consistent"
+        }
+        passed &= {
+            r["model"] for r in rows("offset_audits") if r["status"] == "consistent"
+        }
+        spent = dict.fromkeys(passed, 0)
+        for r in recovered:
+            key = (r["training"], r["model"])
+            self.assertEqual(key in before, r["status"] != "inside")
+            if r["status"] in ("outside_box", "fixed_shape"):
+                self.assertNotIn(r["model"], passed)
+                continue
+            if r["status"] == "refit":
+                for source in ("bao", "plus"):
+                    check = after.pop((*key, source))
+                    self.assertEqual(check["outcome"], "compared")
+                    self.assertAlmostEqual(
+                        float(check["upper"]), float(r[source + "_chi2"]), places=5
+                    )
+            m = models[r["model"]]
+            a, b, _ = m.box()
+            t = np.array(
+                [float(r["h"]), *[float(r[f"p{i}"]) for i in range(1, len(a))]]
+            )
+            self.assertTrue(np.all((a <= t) & (t <= b)))
+            self.assertAlmostEqual(ratio(m, t), float(r["new_ratio"]), places=8)
+            self.assertLess(abs(float(r["direct_error"])), 1e-5)
+            if r["model"] in passed:
+                spent[r["model"]] = max(spent[r["model"]], float(r["training_cost"]))
+        self.assertFalse(after)
+        self.assertEqual(
+            [sum(v > x for v in spent.values()) for x in (0, 1, 9)], [65, 3, 0]
+        )
+        self.assertAlmostEqual(max(spent.values()), 3.39445, places=5)
