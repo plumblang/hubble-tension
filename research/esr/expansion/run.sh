@@ -56,6 +56,7 @@ fi
 if [ "$stage" = all ] || [ "$stage" = audits ]; then
     python audits.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/menu"
     python monotone_audits.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/monotone"
+    python transfer.py "${base[@]}" --offline
     python clock_review.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/review"
     python reliability.py "${base[@]}" --offline
 fi

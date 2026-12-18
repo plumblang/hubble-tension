@@ -57,12 +57,16 @@ def fixed(panel, r):
     return differences
 
 
-def omitted(full, fit, fold, train):
-    idx, mask = {
+def target(full, fold):
+    return {
         "sn": (0, full.sn.sn.z >= 0.8),
         "clocks": (1, full.cc.z > 1.15),
         "lya": (2, full.bao.z >= 2.0),
     }[fold]
+
+
+def omitted(full, fit, fold, train):
+    idx, mask = target(full, fold)
     residual = fixed(full, fit)[idx]
     W = (full.sn.sn.W, full.cc.W, full.bao.block.W)[idx]
     full_cost = np.linalg.norm(W @ residual) ** 2

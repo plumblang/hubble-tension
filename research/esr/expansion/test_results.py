@@ -121,6 +121,54 @@ class Search(unittest.TestCase):
             specific = one("monotone_folds", panel=name, omit="lya", rule="post_p1_34")
             self.assertNotEqual(selected["model"], specific["model"])
 
+    def test_all_omissions(self):
+        transfer = {r["model"]: r for r in rows("transfer")}
+        self.assertEqual(set(transfer), set(menu()) | set(forms()))
+        for file, field in (
+            ("heldout", "delta_to_lcdm"),
+            ("monotone_folds", "difference"),
+        ):
+            for row in rows(file):
+                k = row["panel"] + "_" + row["omit"]
+                self.assertAlmostEqual(
+                    float(transfer[row["model"]][k]), float(row[field]), delta=2e-6
+                )
+        for panel in ("des", "des_step"):
+            data = {
+                r["model"]: r
+                for sub in ("fits", "roots")
+                for r in rows(sub + "/" + panel)
+            }
+            for model, r in transfer.items():
+                for field in ("chi2", "Q"):
+                    change = float(data[model][field]) - float(data["lcdm"][field])
+                    self.assertAlmostEqual(
+                        float(r[panel + "_" + field]), change, delta=1e-5
+                    )
+                self.assertGreaterEqual(
+                    max(float(r[panel + "_" + f]) for f in ("lya", "clocks", "sn")),
+                    -1e-5,
+                )
+        for r in transfer.values():
+            self.assertEqual(float(r["worst"]), float(r[r["where"]]))
+            self.assertEqual(
+                float(r["worst"]),
+                max(
+                    float(r[p + "_" + k])
+                    for p in ("des", "des_step")
+                    for k in ("lya", "clocks", "sn")
+                ),
+            )
+        self.assertEqual(
+            {m for m, r in transfer.items() if float(r["worst"]) <= 1e-5},
+            {"lcdm", "p2_1"},
+        )
+        self.assertEqual(
+            {m for m, r in transfer.items() if 1e-5 < float(r["worst"]) <= 1},
+            {"p1_148", "p2_17", "p2_127", "p2_167", "p2_179"},
+        )
+        self.assertFalse(any(float(r["des_step_Q"]) < -1e-5 for r in transfer.values()))
+
     def test_simulations(self):
         first = rows("nulls")
         second = rows("monotone_nulls")
