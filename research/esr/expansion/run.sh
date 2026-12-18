@@ -15,6 +15,10 @@ export PLUMB_STD=${PLUMB_STD:-"$(cd ../../../../plumb/std && pwd)"}
 export EXPANSION_OUT="$dest" EXPANSION_CACHE="$cache"
 base=(--cache "$cache" --std "$PLUMB_STD" --out "$dest")
 native=(--binary "$binary" --jobs "$jobs")
+if [ "$dest" -ef results ] && [ "$stage" != check ]; then
+    echo 'The tracked results are for replay. Choose a fresh OUT for generation.' >&2
+    exit 2
+fi
 case "$stage" in
     all|base)
         if [ -e "$dest" ] && [ -n "$(ls -A "$dest")" ]; then
@@ -54,8 +58,10 @@ if [ "$stage" = all ] || [ "$stage" = audits ]; then
     python reliability.py "${base[@]}" --offline
 fi
 if [ "$stage" = all ] || [ "$stage" = check ]; then
-    python resolution.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/resolution" --replay
-    python population_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/population" --replay
-    python archive.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/native" --replay
+    receipts="$dest"
+    if [ "$dest" -ef results ]; then receipts=.; fi
+    python resolution.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/resolution" --replay
+    python population_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/population" --replay
+    python archive.py "${base[@]}" --offline "${native[@]}" --scratch "$receipts/native" --replay
     python -m unittest test_search test_results test_population
 fi
