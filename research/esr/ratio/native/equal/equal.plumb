@@ -1,0 +1,261 @@
+-- Melia, Qin and Zhang, Fig. 5 and eq. 13. Flat FLRW, point redshifts,
+-- positive H and fixed solid angle. Conditional on equal volume-averaged
+-- selected densities. Omitting common c/H0, angle and factor 1/3.
+def V(t,w) = integral(z in range(0,t), 1/sqrt(1+w*((1+z)^3-1)))^3
+def U(t) = ln(1+t)^3
+def C(t,r) = U(t+0.1*(1+r))-2*U(t+0.1)+U(t)
+def L(t,r,w) = V(t+0.1*(1+r),w)-2*V(t+0.1,w)+V(t,w)
+claim box_identity: forall a in [0,2], forall b in [0,2], forall d in [0,2],
+  (d^3-b^3)-(b^3-a^3) == d^3-2*b^3+a^3
+  expect conditional_result
+  by exact_symbolic
+-- If volume or effective density can change, counts alone are degenerate.
+def count(n,v) = n*v
+claim rescale: forall n in [0.1,10], forall v in [0.1,10], forall u in [0.1,10],
+  count(n*v/u,u) == count(n,v)
+  expect conditional_result
+  by exact_symbolic
+claim coast_0_lo:
+    C(0.3,0.730981) < 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_0_hi:
+    C(0.3,0.731021) > 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_1_lo:
+    C(0.4,0.787753) < 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_1_hi:
+    C(0.4,0.787793) > 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_2_lo:
+    C(0.5,0.828204) < 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_2_hi:
+    C(0.5,0.828244) > 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_3_lo:
+    C(0.6,0.858182) < 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_3_hi:
+    C(0.6,0.858222) > 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_4_lo:
+    C(0.7,0.881077) < 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_4_hi:
+    C(0.7,0.881117) > 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_5_lo:
+    C(0.8,0.898987) < 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_5_hi:
+    C(0.8,0.899027) > 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_6_lo:
+    C(0.9,0.913276) < 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_6_hi:
+    C(0.9,0.913316) > 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_7_lo:
+    C(1.0,0.924865) < 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_7_hi:
+    C(1.0,0.924905) > 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_8_lo:
+    C(1.1,0.934396) < 0
+  expect conditional_result
+  by interval_enclosure
+claim coast_8_hi:
+    C(1.1,0.934436) > 0
+  expect conditional_result
+  by interval_enclosure
+claim dust_0_lo:
+    L(0.3,0.772271,1) < 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_0_hi:
+    L(0.3,0.772311,1) > 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_1_lo:
+    L(0.4,0.831766,1) < 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_1_hi:
+    L(0.4,0.831806,1) > 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_2_lo:
+    L(0.5,0.873277,1) < 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_2_hi:
+    L(0.5,0.873317,1) > 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_3_lo:
+    L(0.6,0.903318,1) < 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_3_hi:
+    L(0.6,0.903358,1) > 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_4_lo:
+    L(0.7,0.925677,1) < 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_4_hi:
+    L(0.7,0.925717,1) > 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_5_lo:
+    L(0.8,0.942697,1) < 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_5_hi:
+    L(0.8,0.942737,1) > 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_6_lo:
+    L(0.9,0.955893,1) < 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_6_hi:
+    L(0.9,0.955933,1) > 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_7_lo:
+    L(1.0,0.966282,1) < 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_7_hi:
+    L(1.0,0.966322,1) > 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_8_lo:
+    L(1.1,0.974567,1) < 0
+  expect conditional_result
+  by certified_quadrature
+claim dust_8_hi:
+    L(1.1,0.974607,1) > 0
+  expect conditional_result
+  by certified_quadrature
+claim table_0_lo:
+    L(0.3,0.699324,0.22) < 0
+  expect conditional_result
+  by certified_quadrature
+claim table_0_hi:
+    L(0.3,0.699364,0.22) > 0
+  expect conditional_result
+  by certified_quadrature
+claim table_1_lo:
+    L(0.4,0.758994,0.22) < 0
+  expect conditional_result
+  by certified_quadrature
+claim table_1_hi:
+    L(0.4,0.759034,0.22) > 0
+  expect conditional_result
+  by certified_quadrature
+claim table_2_lo:
+    L(0.5,0.803655,0.22) < 0
+  expect conditional_result
+  by certified_quadrature
+claim table_2_hi:
+    L(0.5,0.803695,0.22) > 0
+  expect conditional_result
+  by certified_quadrature
+claim table_3_lo:
+    L(0.6,0.83828,0.22) < 0
+  expect conditional_result
+  by certified_quadrature
+claim table_3_hi:
+    L(0.6,0.83832,0.22) > 0
+  expect conditional_result
+  by certified_quadrature
+claim table_4_lo:
+    L(0.7,0.865781,0.22) < 0
+  expect conditional_result
+  by certified_quadrature
+claim table_4_hi:
+    L(0.7,0.865821,0.22) > 0
+  expect conditional_result
+  by certified_quadrature
+claim table_5_lo:
+    L(0.8,0.888009,0.22) < 0
+  expect conditional_result
+  by certified_quadrature
+claim table_5_hi:
+    L(0.8,0.888049,0.22) > 0
+  expect conditional_result
+  by certified_quadrature
+claim table_6_lo:
+    L(0.9,0.90621,0.22) < 0
+  expect conditional_result
+  by certified_quadrature
+claim table_6_hi:
+    L(0.9,0.90625,0.22) > 0
+  expect conditional_result
+  by certified_quadrature
+claim table_7_lo:
+    L(1.0,0.921266,0.22) < 0
+  expect conditional_result
+  by certified_quadrature
+claim table_7_hi:
+    L(1.0,0.921306,0.22) > 0
+  expect conditional_result
+  by certified_quadrature
+claim table_8_lo:
+    L(1.1,0.933823,0.22) < 0
+  expect conditional_result
+  by certified_quadrature
+claim table_8_hi:
+    L(1.1,0.933863,0.22) > 0
+  expect conditional_result
+  by certified_quadrature
+-- Figure 3 digitization only. Interpolate reported density linearly,
+-- convert back to counts with fiducial flat Omega_m=0.315. Use the two
+-- transverse points with one comoving ruler. No absolute distance.
+def vpoint(t) = integral(z in range(0,t), 1/sqrt(1+0.315*((1+z)^3-1)))^2
+    /sqrt(1+0.315*((1+t)^3-1))
+def ml = 17.35069094
+def hl = 19.45534918
+def mh = 29.587
+def hh = 13.029
+def nl = 0.44*4.039277351459075+0.56*4.266309414553705
+def nh = 0.6*3.991013809820155+0.4*3.7023860260020776
+def R = nh*vpoint(1.49)/(nl*vpoint(0.706))*(ml/mh)^2
+claim interpolation_0:
+    0.5990<R
+  expect conditional_result
+  by certified_quadrature
+claim interpolation_1:
+    R<0.5991
+  expect conditional_result
+  by certified_quadrature
+claim interpolation_2:
+    0.8944<R*hl/hh
+  expect conditional_result
+  by certified_quadrature
+claim interpolation_3:
+    R*hl/hh<0.8946
+  expect conditional_result
+  by certified_quadrature
