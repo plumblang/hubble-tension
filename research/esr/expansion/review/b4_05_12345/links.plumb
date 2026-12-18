@@ -1,0 +1,62 @@
+import std.cosmology.lcdm
+
+-- No joint score. The rate approximation requires the stellar calibration
+-- and selection to transfer to each frozen curve at effective redshift.
+assumption regime.rate_transfer: regime
+    "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85."
+assumption stat.table_width: statistical
+    "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood."
+assumption stat.sensitivity_box: statistical
+    "Sensitivity only. Allow one quoted systematic excursion in either direction, without a probability interpretation. The statistical width remains Gaussian."
+inference lega_parent: cosmo.posterior_lineage {
+}
+inference lega_training: cosmo.posterior_lineage {
+  derived from lega_parent
+}
+inference salt_parent: cosmo.posterior_lineage {
+}
+inference vandels_parent: cosmo.posterior_lineage {
+}
+
+-- Borghi et al. arXiv 2110.04304v2 Eq. 2. 140 LEGA-C galaxies.
+role review.lick: km/s/Mpc
+inference lick: review.lick = 98.8 +- 33.6 km/s/Mpc {
+  assuming stat.table_width
+  derived from lega_training
+  conditioned on age_rate requires regime.stellar_clock, regime.rate_transfer
+}
+-- Jiao et al. arXiv 2205.05701v3 pp. 16-17. 350 from the same parent.
+-- 113.1 + [-11.3,+29.1] is (113.1+8.9) +/- 20.2. Profile that box.
+role review.spectra: km/s/Mpc
+bounded spectra_sensitivity: abs(delta) <= 20.2 km/s/Mpc assuming stat.sensitivity_box
+inference spectra: review.spectra = 122 +- 15.1 km/s/Mpc {
+  assuming stat.table_width
+  shared spectra_sensitivity along 1
+  derived from lega_parent
+  conditioned on age_rate requires regime.stellar_clock, regime.rate_transfer
+}
+-- Jimenez et al. arXiv 2306.11425v1 Sec. 2 and Eq. 3.2.
+role review.photometry: km/s/Mpc
+bounded photo_sensitivity: abs(delta) <= 7.3 km/s/Mpc assuming stat.sensitivity_box
+inference photometry: review.photometry = 105 +- 7.9 km/s/Mpc {
+  assuming stat.table_width
+  shared photo_sensitivity along 1
+  derived from lega_training
+  conditioned on age_rate requires regime.stellar_clock, regime.rate_transfer
+}
+-- SALT BCGs, arXiv 2506.03836v1 Eq. 6. No use of projected H0.
+role review.salt: km/s/Mpc
+bounded salt_sensitivity: abs(delta) <= 7.3 km/s/Mpc assuming stat.sensitivity_box
+inference salt_rate: review.salt = 72.1 +- 33.9 km/s/Mpc {
+  assuming stat.table_width
+  shared salt_sensitivity along 1
+  derived from salt_parent
+  conditioned on age_rate requires regime.stellar_clock, regime.rate_transfer
+}
+-- VANDELS, arXiv 2305.16387v1. Reuses the age bins in the original pilot.
+role review.vandels: km/s/Mpc
+inference vandels_rate: review.vandels = 135 +- 65 km/s/Mpc {
+  assuming stat.table_width
+  derived from vandels_parent
+  conditioned on age_rate requires regime.stellar_clock, regime.rate_transfer
+}

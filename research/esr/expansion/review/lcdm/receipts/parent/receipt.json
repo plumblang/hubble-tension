@@ -1,0 +1,201 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-d9ca9efc2fb2d8b0724640ff286cf2371643a73653c2a01e79481eeecdb1ad5f",
+    "timestamp_utc": "unix:1797560961",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "test.plumb",
+    "workspace_lock_sha256": "8343a96e2647b30bc5bc8a824c3723f27b638af758fc465a7c12a39d7247d84f",
+    "audit": {
+      "theory": "test_curve",
+      "scope": "duplicate_sample"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "7435cfeabc58c3c26cfa1291437b848df9509b8edc0988c23d36e75b6f979f5b",
+    "ir_sha256": "534538504fa14b74c67c03bca9ed829f096a2f1933933e814b3026744371aa2d",
+    "body_sha256": "a124b5571f438db2b132f8a3ae9107a501d183d86598b18576480a483b44c169",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "parent",
+        "theory": "test_curve",
+        "free_parameters": []
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "fixed_point",
+        "theory": "test_curve",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "resolve_overlap",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 47,
+        "candidate_assumptions": 2,
+        "dropped_assumptions": 0,
+        "price": 47
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      }
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 2,
+        "open_premises": 2,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
+        "regime.rate_transfer",
+        "regime.stellar_clock"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:duplicate_sample::common_parent:missing_data:duplicate_sample::common_parent",
+        "kind": "missing_data",
+        "block": "duplicate_sample::common_parent",
+        "resolution_paths": [
+          {
+            "action": "supply_empirical_input",
+            "target": "duplicate_sample::common_parent",
+            "reason": "unknown_dataset_dependence"
+          }
+        ],
+        "summary": "`lick` and `spectra` both read the shared lineage origin `lega_parent`, so the joint comparison would count it twice"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.rate_transfer",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.rate_transfer` (regime_approximation) is not discharged: Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "534538504fa14b74c67c03bca9ed829f096a2f1933933e814b3026744371aa2d",
+    "scope_id": "duplicate_sample",
+    "coverage": {
+      "total_obligations": 1,
+      "incomplete": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "duplicate_sample::common_parent"
+    },
+    "findings": {
+      "duplicate_sample::common_parent": {
+        "obligation_id": "duplicate_sample::common_parent",
+        "observed": [
+          {
+            "name": "lick",
+            "symbol": "links.lick",
+            "lineage": {
+              "origins": [
+                "links.lega_parent",
+                "links.lega_training"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "spectra",
+            "symbol": "links.spectra",
+            "lineage": {
+              "origins": [
+                "links.lega_parent"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`lick` and `spectra` both read the shared lineage origin `lega_parent`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.lick, candidate test_curve.review.spectra"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.lick, candidate test_curve.review.spectra"
+            },
+            "stat.sensitivity_box": {
+              "id": "stat.sensitivity_box",
+              "kind": "statistical_model",
+              "statement": "Sensitivity only. Allow one quoted systematic excursion in either direction, without a probability interpretation. The statistical width remains Gaussian.",
+              "introduced_by": "spectra_sensitivity"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "lick"
+            }
+          }
+        },
+        "active_biases": [
+          "lick.noise",
+          "spectra.noise",
+          "spectra.shared.spectra_sensitivity"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "overlap.class": "SharedLineage",
+          "overlap.count": "1",
+          "overlap.first": "links.lega_parent"
+        }
+      }
+    }
+  }
+}

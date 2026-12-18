@@ -1,0 +1,55 @@
+import history
+
+theory test_curve extends review_curve {
+  override def h = 65.97827105
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((23096261 / 200000000) + u * ((1897081 / 250000) + u * ((-1904660033 / 100000000) + u * ((182762749 / 8000000) + u * (-1865281071 / 200000000))))))
+  def area(u) = u * (1 + u * ((23096261 / 400000000) + u * ((1897081 / 750000) + u * ((-1904660033 / 400000000) + u * ((182762749 / 40000000) + u * (-621760357 / 400000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict review.r01 = rate(0.07) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r02 = rate(0.09) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r03 = rate(0.12) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r04 = rate(0.12) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r05 = rate(0.17) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r06 = rate(0.179) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r07 = rate(0.199) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r08 = rate(0.2) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r09 = rate(0.27) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r10 = rate(0.28) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r11 = rate(0.352) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r12 = rate(0.38) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r13 = rate(0.4) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r14 = rate(0.4004) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r15 = rate(0.4247) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r16 = rate(0.4497) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r17 = rate(0.46) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r18 = rate(0.47) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r19 = rate(0.4783) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r20 = rate(0.48) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r21 = rate(0.5929) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r22 = rate(0.67) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r23 = rate(0.6797) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r24 = rate(0.75) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r25 = rate(0.7812) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r26 = rate(0.8) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r27 = rate(0.83) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r28 = rate(0.8754) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r29 = rate(0.88) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r30 = rate(0.9) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r31 = rate(1.037) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r32 = rate(1.26) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r33 = rate(1.3) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r34 = rate(1.363) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r35 = rate(1.43) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r36 = rate(1.53) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r37 = rate(1.75) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.r38 = rate(1.965) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.lick = rate(0.75) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.spectra = rate(0.8) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.photometry = rate(0.75) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.salt = rate(0.5) assuming regime.stellar_clock, regime.rate_transfer
+  predict review.vandels = rate(1.26) assuming regime.stellar_clock, regime.rate_transfer
+}
+audit rowwise: test_curve against review_rates

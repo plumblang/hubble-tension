@@ -56,6 +56,7 @@ fi
 if [ "$stage" = all ] || [ "$stage" = audits ]; then
     python audits.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/menu"
     python monotone_audits.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/monotone"
+    python clock_review.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/review"
     python reliability.py "${base[@]}" --offline
 fi
 if [ "$stage" = all ] || [ "$stage" = check ]; then
@@ -65,5 +66,6 @@ if [ "$stage" = all ] || [ "$stage" = check ]; then
     python leverage.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/leverage" --replay
     python population_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/population" --replay
     python archive.py "${base[@]}" --offline "${native[@]}" --scratch "$receipts/native" --replay
-    python -m unittest test_search test_results test_population test_leverage
+    python clock_review.py "${base[@]}" --offline "${native[@]}" --scratch "$receipts/review" --selected --replay
+    python -m unittest test_search test_results test_population test_leverage test_review
 fi

@@ -1,0 +1,4019 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-f3a0a0704d145e233816dfd1afa36c8a943fa9cbbd4750a73f817495d7b745f7",
+    "timestamp_utc": "unix:1797560960",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "test.plumb",
+    "workspace_lock_sha256": "4685a95b05db1a7c2748ca056cb52babad79c42dfa0df030742392a102373a4f",
+    "audit": {
+      "theory": "test_curve",
+      "scope": "review_rates"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "99d75121081491abed780016c7c750815b40f1c002f73df8a1dbe9a590caf68a",
+    "ir_sha256": "b7d49245ef76447840d6f14fa0aec115d6c0326636a3ef17b3306f59b5b05ab6",
+    "body_sha256": "fd70029a5b1dfba29229e52d437a7fd366b4696ba980dc5794474063838c3608",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "rowwise",
+        "theory": "test_curve",
+        "free_parameters": []
+      },
+      "empirical": "conflict",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "fixed_point",
+        "theory": "test_curve",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [
+        "review_rates::r31",
+        "review_rates::r33",
+        "review_rates::r35",
+        "review_rates::r36",
+        "review_rates::r37"
+      ],
+      "uncertainty": {
+        "systematics_limited": {
+          "review_rates::c": {
+            "evidence": "feasible_witness",
+            "limited_by": [
+              "photo_sensitivity"
+            ]
+          }
+        },
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "contradicted",
+      "secondary_statuses": [
+        "incomplete",
+        "systematics_limited"
+      ],
+      "next_action": "review_point",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 43,
+        "candidate_assumptions": 2,
+        "dropped_assumptions": 0,
+        "price": 43
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      }
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 2,
+        "open_premises": 2,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
+        "regime.rate_transfer",
+        "regime.stellar_clock"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:regime.rate_transfer",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.rate_transfer` (regime_approximation) is not discharged: Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "b7d49245ef76447840d6f14fa0aec115d6c0326636a3ef17b3306f59b5b05ab6",
+    "scope_id": "review_rates",
+    "coverage": {
+      "total_obligations": 44,
+      "incomplete": 0,
+      "joint_excluded": [
+        "review_rates::r03",
+        "review_rates::r05",
+        "review_rates::r07",
+        "review_rates::r08",
+        "review_rates::r09",
+        "review_rates::r10",
+        "review_rates::r11",
+        "review_rates::r13",
+        "review_rates::r14",
+        "review_rates::r15",
+        "review_rates::r16",
+        "review_rates::r17",
+        "review_rates::r19",
+        "review_rates::r21",
+        "review_rates::r22",
+        "review_rates::r23",
+        "review_rates::r25",
+        "review_rates::r26",
+        "review_rates::r27",
+        "review_rates::r28",
+        "review_rates::r29",
+        "review_rates::r30",
+        "review_rates::r31",
+        "review_rates::r33",
+        "review_rates::r35",
+        "review_rates::r36",
+        "review_rates::r37",
+        "review_rates::r38",
+        "review_rates::a",
+        "review_rates::b",
+        "review_rates::c",
+        "review_rates::e"
+      ],
+      "counts": {
+        "compared": 38,
+        "conflict": 5,
+        "systematics_limited": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "review_rates::a": {
+        "obligation_id": "review_rates::a",
+        "observed": [
+          {
+            "name": "lick",
+            "symbol": "links.lick",
+            "lineage": {
+              "origins": [
+                "links.lega_parent",
+                "links.lega_training"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "65ee2c3aecfb7d48bfe3017bd8ba36650f008f5d97963686a0726d5615dc68ab",
+          "data_sha256": "e8e8664019d3737d935dc5b4577945d602f80547cc525e8c1b84863fc92992c0",
+          "uncertainty_sha256": "3ad2c3b8a97257e492ee7361d39fd5b163b77f1db0992e1f75ce3af246747ac1",
+          "conditions_sha256": "8d98eaf32e3cc09c886e575bdc9f14afea7cc08ff23114b37591ad47eac295c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "3b72f1485d61fca8182fc29e6215d6eab11ea055dd4838ed386d6271f9608ea6",
+              "prediction_sha256": "e6e8b373320b1e079f1959268adfd285b431d379dfd570e4678d6c708dbe29c2",
+              "covariance_sha256": "8013cdb57241e23254a031c5cd9e5023807c8fb1342283e4ff85de87735c7e85",
+              "axis_sha256": "9989421f9084dd8bebf5618df63bfd7cd72da44da803c02634cf19771f950d15",
+              "value": "17004052289770569/50176000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.lick"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.lick"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "lick"
+            }
+          }
+        },
+        "active_biases": [
+          "lick.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.lick",
+        "measures": {
+          "chi2": "17004052289770569/50176000000000000",
+          "chi2_min": {
+            "lo": "17004052289770569/50176000000000000",
+            "hi": "17004052289770569/50176000000000000"
+          }
+        }
+      },
+      "review_rates::b": {
+        "obligation_id": "review_rates::b",
+        "observed": [
+          {
+            "name": "spectra",
+            "symbol": "links.spectra",
+            "lineage": {
+              "origins": [
+                "links.lega_parent"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "6276c47a66ce95edf922143d53acbbde00ec331134bd611df7aba4ae21c4684d",
+          "data_sha256": "dc2b0b38c7b9cd2fdc072b86f732081d9ec2c877166ee574baa35e3d7d6c634e",
+          "uncertainty_sha256": "067254c8fa7dbe7ce0e09d8475889ccee01da4435f1807ab2bb479d170331a74",
+          "conditions_sha256": "0cc0321df00114ec3041158ab91853e78336ab569351ec83890cca396b83db4b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "c6111c73c9c1c4d491d2bbc344d26706f6866f4f566ae5929e679ecac25a3948",
+              "prediction_sha256": "82684abdb2644d3c3fe588bd00bbc05dae8e5e701db6f709de049eb576d8684c",
+              "covariance_sha256": "45cd0c63bb10107a2345ee54d4ee436ded181cad443037ef5e48a4481b2424ce",
+              "axis_sha256": "0b906d2f2be269c4696fcd9a400a1076f82ae21520ec69243ac3b6850ed62386",
+              "value": "731364920815935121/91204000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.spectra"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.spectra"
+            },
+            "stat.sensitivity_box": {
+              "id": "stat.sensitivity_box",
+              "kind": "statistical_model",
+              "statement": "Sensitivity only. Allow one quoted systematic excursion in either direction, without a probability interpretation. The statistical width remains Gaussian.",
+              "introduced_by": "spectra_sensitivity"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "spectra"
+            }
+          }
+        },
+        "active_biases": [
+          "spectra.noise",
+          "spectra.shared.spectra_sensitivity"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.spectra",
+        "measures": {
+          "chi2": "731364920815935121/91204000000000000",
+          "chi2_min": {
+            "lo": "203580321927935121/91204000000000000",
+            "hi": "203580321927935121/91204000000000000"
+          }
+        }
+      },
+      "review_rates::c": {
+        "obligation_id": "review_rates::c",
+        "observed": [
+          {
+            "name": "photometry",
+            "symbol": "links.photometry",
+            "lineage": {
+              "origins": [
+                "links.lega_parent",
+                "links.lega_training"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "1a4182b9a6e8b3bf2156a781bc2c4cb3c6940f9878b7e6ff44a81c1d8718ea30",
+          "data_sha256": "376cc52184e6c4bedcef0e9b1a239f8921a613acc1359ea2592d0dd20f69b8b8",
+          "uncertainty_sha256": "3b08fb49fdbfa906937fc9231fa382b9569ff3934db15cf37a56982b41a96ec8",
+          "conditions_sha256": "9b25a8a34d0a048606ed389b76359dce6c16e79650e14f43dbc9654097877f7e"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "systematics_limited",
+            "evidence": "feasible_witness",
+            "limited_by": [
+              "photo_sensitivity"
+            ],
+            "detail": "chi2 without systematics >= 265429763335935121/24964000000000000, feasible chi2 with systematics <= 136307725123935121/24964000000000000"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.photometry"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.photometry"
+            },
+            "stat.sensitivity_box": {
+              "id": "stat.sensitivity_box",
+              "kind": "statistical_model",
+              "statement": "Sensitivity only. Allow one quoted systematic excursion in either direction, without a probability interpretation. The statistical width remains Gaussian.",
+              "introduced_by": "photo_sensitivity"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "photometry"
+            }
+          }
+        },
+        "active_biases": [
+          "photometry.noise",
+          "photometry.shared.photo_sensitivity"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.photometry",
+        "measures": {
+          "chi2_no_sys.lo": "265429763335935121/24964000000000000",
+          "chi2_with_sys.hi": "136307725123935121/24964000000000000",
+          "witness.systematic.photo_sensitivity": {
+            "lo": "659480112754486909292907/2787593149816327892691964784081045188247552",
+            "hi": "1318960225508973818585815/5575186299632655785383929568162090376495104"
+          }
+        }
+      },
+      "review_rates::d": {
+        "obligation_id": "review_rates::d",
+        "observed": [
+          {
+            "name": "salt_rate",
+            "symbol": "links.salt_rate",
+            "lineage": {
+              "origins": [
+                "links.salt_parent"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "fa6e86d572d66d75522aeef6688e4370f3ad7a12056d4a9439ef5220cc617f68",
+          "data_sha256": "9ce51618147d11451c30dbd696c76861a734f6dee1556c05f134fd78bfcd888c",
+          "uncertainty_sha256": "342d92e1393660f764bfcac71eaecea981fe20f3d9f08f6c34c13b77920aebf0",
+          "conditions_sha256": "16f2fb22cd4617b4c961b53b48fbf07300508761e09d27b26c40eb8f7bb92637"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "748c362a212d72a2e4531961dc3b8235dceb2b7ae7f7fcb1987e8665e5066e8d",
+              "prediction_sha256": "5684e849c3a599f0f8d5bf8f9aed1a038ee3655875b9f5dc6b7072963cbeac7f",
+              "covariance_sha256": "2394eb766b9a0e0b2f66d15c4ec8d9235c451d466ddfb6a84ebb0e784be1f8a0",
+              "axis_sha256": "77c10d29834c83052e7c763e2adc713808d0ba6395aa290a21d1d7ed2bb3c5dd",
+              "value": "2265799317770569/51076000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.salt"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.salt"
+            },
+            "stat.sensitivity_box": {
+              "id": "stat.sensitivity_box",
+              "kind": "statistical_model",
+              "statement": "Sensitivity only. Allow one quoted systematic excursion in either direction, without a probability interpretation. The statistical width remains Gaussian.",
+              "introduced_by": "salt_sensitivity"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "salt_rate"
+            }
+          }
+        },
+        "active_biases": [
+          "salt_rate.noise",
+          "salt_rate.shared.salt_sensitivity"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.salt",
+        "measures": {
+          "chi2": "2265799317770569/51076000000000000",
+          "chi2_min": {
+            "lo": "0",
+            "hi": "0"
+          }
+        }
+      },
+      "review_rates::e": {
+        "obligation_id": "review_rates::e",
+        "observed": [
+          {
+            "name": "vandels_rate",
+            "symbol": "links.vandels_rate",
+            "lineage": {
+              "origins": [
+                "links.vandels_parent"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "afc12e2301f2668d0d06fb9ab88a29b0bfb60c404745726e91f64795b5b816d2",
+          "data_sha256": "600c523121a18a55a373ad55058779c193f2ce31b578f755084d580fdbbe2c6a",
+          "uncertainty_sha256": "cc28da778a92469d8fdebb2aa63eec5474640d25a13824bbd18374666aab422b",
+          "conditions_sha256": "19d2b218b89be120331ed3a3b38bd2fe2796322a1a9de9ef8736de29fb0325c8"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "a0dc5e91ff038b9a31a400231a78458bc1bc24ff8f6cc89d9168d533a4f14231",
+              "prediction_sha256": "56a4ed28b0b9e4258b2b3c8185073991eb24d0aacca2737e508648106fcac152",
+              "covariance_sha256": "7a69204a541a8d093456937a55dc565688f38d6683d098e965d02b03ac018ee4",
+              "axis_sha256": "a3cdb8b841baad9c7efe57ee9dd69694a120f64fc586d16d897a307f3a7f2692",
+              "value": "1243668276535935121/1690000000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.vandels"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.vandels"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "vandels_rate"
+            }
+          }
+        },
+        "active_biases": [
+          "vandels_rate.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.vandels",
+        "measures": {
+          "chi2": "1243668276535935121/1690000000000000000",
+          "chi2_min": {
+            "lo": "1243668276535935121/1690000000000000000",
+            "hi": "1243668276535935121/1690000000000000000"
+          }
+        }
+      },
+      "review_rates::global_joint": {
+        "obligation_id": "review_rates::global_joint",
+        "observed": [
+          {
+            "name": "table_r01",
+            "symbol": "tables.table_r01",
+            "lineage": {
+              "origins": [
+                "tables.zhang14"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "table_r02",
+            "symbol": "tables.table_r02",
+            "lineage": {
+              "origins": [
+                "tables.simon05"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "table_r04",
+            "symbol": "tables.table_r04",
+            "lineage": {
+              "origins": [
+                "tables.desi_archive"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "table_r06",
+            "symbol": "tables.table_r06",
+            "lineage": {
+              "origins": [
+                "tables.moresco12"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "table_r12",
+            "symbol": "tables.table_r12",
+            "lineage": {
+              "origins": [
+                "tables.moresco16"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "table_r18",
+            "symbol": "tables.table_r18",
+            "lineage": {
+              "origins": [
+                "tables.ratsimbazafy17"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "table_r20",
+            "symbol": "tables.table_r20",
+            "lineage": {
+              "origins": [
+                "tables.stern10"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "table_r24",
+            "symbol": "tables.table_r24",
+            "lineage": {
+              "origins": [
+                "links.lega_parent",
+                "links.lega_training"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "table_r32",
+            "symbol": "tables.table_r32",
+            "lineage": {
+              "origins": [
+                "links.vandels_parent"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "table_r34",
+            "symbol": "tables.table_r34",
+            "lineage": {
+              "origins": [
+                "tables.moresco15"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "salt_rate",
+            "symbol": "links.salt_rate",
+            "lineage": {
+              "origins": [
+                "links.salt_parent"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc",
+            "km/s/Mpc",
+            "km/s/Mpc",
+            "km/s/Mpc",
+            "km/s/Mpc",
+            "km/s/Mpc",
+            "km/s/Mpc",
+            "km/s/Mpc",
+            "km/s/Mpc",
+            "km/s/Mpc",
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "6fb657b494b32e2101a8956484a1b26f80b9009f60ac9e98001a8b24dcb18e94",
+          "data_sha256": "851030dc4eac4f39f195375cf72f0fa1eb88b5105b6fc1e090f703c1c76e192c",
+          "uncertainty_sha256": "128d984729058d250f2a8980aecab6b288a4e4d9554589f160e1dea5570396dd",
+          "conditions_sha256": "4c6002763d14a3d43dc3cdf3f06cf13da7df0fb8c192b51005490dc3c9dc8815"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer);age_rate(regime.stellar_clock,regime.rate_transfer);age_rate(regime.stellar_clock,regime.rate_transfer);age_rate(regime.stellar_clock,regime.rate_transfer);age_rate(regime.stellar_clock,regime.rate_transfer);age_rate(regime.stellar_clock,regime.rate_transfer);age_rate(regime.stellar_clock,regime.rate_transfer);age_rate(regime.stellar_clock,regime.rate_transfer);age_rate(regime.stellar_clock,regime.rate_transfer);age_rate(regime.stellar_clock,regime.rate_transfer);age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "5c2565977fc3a2a2dd8415878a4cd0bfcba4ab9472ab5c29f03961cb66bed935;ed7519807d47e759bf3c0b2d974ddaee5f8c813ae68bffd91c5f720926949028;696fe808ca930baba1fa0aa624e051bcd70521edbf9d8ad36b82dbebdb871ef4;4fe2515b9d93296a7df0b0723c804f8b2d6988a12d43854f9fecc30c79272f76;ac7569920032e85085203d048ca45eb595e141efe9c8e259520c729b4ff9e3f7;933e627c89bc0908d03dfdd35faa4c68720a324af32ab6e11256828541be77c0;1497258f1a35971287dfceb58150abab53f4fee2010b8f4f778dee1a9d209c04;591f7c840300b99e940ece77eced7e031a4eaf5c64b2ec854602c19b3435edc1;81ab40fd8cc94ec8fc636a6fc722b63738ab9b46ad18ffabce83c36b13183990;665995195e8ef101ff6a3373b35af56d910fb4df017e1d2967997e66316a2143;748c362a212d72a2e4531961dc3b8235dceb2b7ae7f7fcb1987e8665e5066e8d",
+              "prediction_sha256": "79e8716da6091781a78fb84062c9ad64b0d5604f8482eefcefcbf4846acb5ef6",
+              "covariance_sha256": "039eaee07d77f05a6a1a60f22d7577159b22bf3028bbdc13630562165d07ff86",
+              "axis_sha256": "cb9da850b385f9ca54b921862a202f955238659e8fdd920b89645fa80574e4fb;f2afd30d2bc4a712022611489525d33b7869579511920a458b5845753c49f7b5;f4d2861d0aca6074d25fb1e76e01a8cff4dd5122b686a23460fa4f4f1bda80f6;33e640d430d6cf2ac2d0135fb6349a31eea9ad8cfed13d12b2709008cb48c570;40c06a2ce781bb330f52df546bcb8481da3f7053f9a239948c1406a555916bdc;d18c8b0208e7fa8006749aa8850b0b518c7a113cafa73696bb46449d9db68e03;3259541dcb729f79370d491ed43fadde996b79c565314d984dd5d634c90e0bff;8a99fca2e3a70cdadbdb463ecb779cf644b34e0717e57f76b16c7ea267b509c7;f0c27b1ff010514419ea94d8b0d06fa4df6b904cc7f0cd0698a948db5c15ad68;e19eea7f2f6e4419d452879c7cb3d3ecfafc86a47e2b827fd216920607939e6b;77c10d29834c83052e7c763e2adc713808d0ba6395aa290a21d1d7ed2bb3c5dd",
+              "value": "29657569743551518743210137073120859/2323093242957701760000000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r01, candidate test_curve.review.r02, candidate test_curve.review.r04, candidate test_curve.review.r06, candidate test_curve.review.r12, candidate test_curve.review.r18, candidate test_curve.review.r20, candidate test_curve.review.r24, candidate test_curve.review.r32, candidate test_curve.review.r34, candidate test_curve.review.salt"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r01, candidate test_curve.review.r02, candidate test_curve.review.r04, candidate test_curve.review.r06, candidate test_curve.review.r12, candidate test_curve.review.r18, candidate test_curve.review.r20, candidate test_curve.review.r24, candidate test_curve.review.r32, candidate test_curve.review.r34, candidate test_curve.review.salt"
+            },
+            "stat.sensitivity_box": {
+              "id": "stat.sensitivity_box",
+              "kind": "statistical_model",
+              "statement": "Sensitivity only. Allow one quoted systematic excursion in either direction, without a probability interpretation. The statistical width remains Gaussian.",
+              "introduced_by": "salt_sensitivity"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r01"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r01.noise",
+          "table_r02.noise",
+          "table_r04.noise",
+          "table_r06.noise",
+          "table_r12.noise",
+          "table_r18.noise",
+          "table_r20.noise",
+          "table_r24.noise",
+          "table_r32.noise",
+          "table_r34.noise",
+          "salt_rate.noise",
+          "salt_rate.shared.salt_sensitivity"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r01,test_curve.review.r02,test_curve.review.r04,test_curve.review.r06,test_curve.review.r12,test_curve.review.r18,test_curve.review.r20,test_curve.review.r24,test_curve.review.r32,test_curve.review.r34,test_curve.review.salt",
+        "measures": {
+          "chi2": "29657569743551518743210137073120859/2323093242957701760000000000000000",
+          "chi2_min": {
+            "lo": "2314551980293361497558017191611/181932276839040000000000000000",
+            "hi": "2314551980293361497558017191611/181932276839040000000000000000"
+          },
+          "joint.blocks": "review_rates::r01,review_rates::r02,review_rates::r04,review_rates::r06,review_rates::r12,review_rates::r18,review_rates::r20,review_rates::r24,review_rates::r32,review_rates::r34,review_rates::d",
+          "joint.excluded": "review_rates::r03: `table_r01` and `table_r03` both read the shared lineage origin `zhang14`, so the joint comparison would count it twice; review_rates::r05: `table_r02` and `table_r05` both read the shared lineage origin `simon05`, so the joint comparison would count it twice; review_rates::r07: `table_r06` and `table_r07` both read the shared lineage origin `moresco12`, so the joint comparison would count it twice; review_rates::r08: `table_r01` and `table_r08` both read the shared lineage origin `zhang14`, so the joint comparison would count it twice; review_rates::r09: `table_r02` and `table_r09` both read the shared lineage origin `simon05`, so the joint comparison would count it twice; review_rates::r10: `table_r01` and `table_r10` both read the shared lineage origin `zhang14`, so the joint comparison would count it twice; review_rates::r11: `table_r06` and `table_r11` both read the shared lineage origin `moresco12`, so the joint comparison would count it twice; review_rates::r13: `table_r02` and `table_r13` both read the shared lineage origin `simon05`, so the joint comparison would count it twice; review_rates::r14: `table_r12` and `table_r14` both read the shared lineage origin `moresco16`, so the joint comparison would count it twice; review_rates::r15: `table_r12` and `table_r15` both read the shared lineage origin `moresco16`, so the joint comparison would count it twice; review_rates::r16: `table_r12` and `table_r16` both read the shared lineage origin `moresco16`, so the joint comparison would count it twice; review_rates::r17: `table_r04` and `table_r17` both read the shared lineage origin `desi_archive`, so the joint comparison would count it twice; review_rates::r19: `table_r12` and `table_r19` both read the shared lineage origin `moresco16`, so the joint comparison would count it twice; review_rates::r21: `table_r06` and `table_r21` both read the shared lineage origin `moresco12`, so the joint comparison would count it twice; review_rates::r22: `table_r04` and `table_r22` both read the shared lineage origin `desi_archive`, so the joint comparison would count it twice; review_rates::r23: `table_r06` and `table_r23` both read the shared lineage origin `moresco12`, so the joint comparison would count it twice; review_rates::r25: `table_r06` and `table_r25` both read the shared lineage origin `moresco12`, so the joint comparison would count it twice; review_rates::r26: `table_r24` and `table_r26` both read the shared lineage origin `lega_parent`, so the joint comparison would count it twice; review_rates::r27: `table_r04` and `table_r27` both read the shared lineage origin `desi_archive`, so the joint comparison would count it twice; review_rates::r28: `table_r06` and `table_r28` both read the shared lineage origin `moresco12`, so the joint comparison would count it twice; review_rates::r29: `table_r20` and `table_r29` both read the shared lineage origin `stern10`, so the joint comparison would count it twice; review_rates::r30: `table_r02` and `table_r30` both read the shared lineage origin `simon05`, so the joint comparison would count it twice; review_rates::r31: `table_r06` and `table_r31` both read the shared lineage origin `moresco12`, so the joint comparison would count it twice; review_rates::r33: `table_r02` and `table_r33` both read the shared lineage origin `simon05`, so the joint comparison would count it twice; review_rates::r35: `table_r02` and `table_r35` both read the shared lineage origin `simon05`, so the joint comparison would count it twice; review_rates::r36: `table_r02` and `table_r36` both read the shared lineage origin `simon05`, so the joint comparison would count it twice; review_rates::r37: `table_r02` and `table_r37` both read the shared lineage origin `simon05`, so the joint comparison would count it twice; review_rates::r38: `table_r34` and `table_r38` both read the shared lineage origin `moresco15`, so the joint comparison would count it twice; review_rates::a: `table_r24` and `lick` both read the shared lineage origin `lega_parent`, the shared lineage origin `lega_training`, so the joint comparison would count it twice; review_rates::b: `table_r24` and `spectra` both read the shared lineage origin `lega_parent`, so the joint comparison would count it twice; review_rates::c: `table_r24` and `photometry` both read the shared lineage origin `lega_parent`, the shared lineage origin `lega_training`, so the joint comparison would count it twice; review_rates::e: `table_r32` and `vandels_rate` both read the shared lineage origin `vandels_parent`, so the joint comparison would count it twice",
+          "q_dmap": {
+            "lo": "-52845009102550375520729/13109602146863463422045391421440000000000000000",
+            "hi": "179004278019882726432709/52438408587453853688181565685760000000000000000"
+          },
+          "salt_rate.chi2.hi": "2265799317770569/51076000000000000",
+          "table_r01.chi2.hi": "41943547495935121/153664000000000000",
+          "table_r02.chi2.hi": "41943547495935121/57600000000000000",
+          "table_r04.chi2.hi": "510768000431329/144000000000000",
+          "table_r06.chi2.hi": "7191250135935121/6400000000000000",
+          "table_r12.chi2.hi": "5654853655935121/72900000000000000",
+          "table_r18.chi2.hi": "38102556295935121/984064000000000000",
+          "table_r20.chi2.hi": "126166159815935121/1537600000000000000",
+          "table_r24.chi2.hi": "17004052289770569/50176000000000000",
+          "table_r32.chi2.hi": "1243668276535935121/1690000000000000000",
+          "table_r34.chi2.hi": "289874115281770569/50176000000000000"
+        }
+      },
+      "review_rates::r01": {
+        "obligation_id": "review_rates::r01",
+        "observed": [
+          {
+            "name": "table_r01",
+            "symbol": "tables.table_r01",
+            "lineage": {
+              "origins": [
+                "tables.zhang14"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "648e389622d3be4ce7e536d60dbbc2a6427e43d6664bff61bb623b686a6a5aeb",
+          "data_sha256": "28f7841b28114935fc18a021fdc0d258916fe4b8f2ed4830e746b465806994cb",
+          "uncertainty_sha256": "82f44188efc057058fe0e94ad37697e64d8abc50ddff662f7cdbe406be7df316",
+          "conditions_sha256": "0034aa4f4b085caeae4a5e2b19a70d6857eb7474e10cf039eeb59b6c48b59a74"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "5c2565977fc3a2a2dd8415878a4cd0bfcba4ab9472ab5c29f03961cb66bed935",
+              "prediction_sha256": "e7390fddaf2b3067957785f8427c7c4a1c6981f1788480e83f00ccb472493708",
+              "covariance_sha256": "191331e0f613b2a1e867011a7050c3c07db266b45071d33e997310d1db150130",
+              "axis_sha256": "cb9da850b385f9ca54b921862a202f955238659e8fdd920b89645fa80574e4fb",
+              "value": "41943547495935121/153664000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r01"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r01"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r01"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r01.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r01",
+        "measures": {
+          "chi2": "41943547495935121/153664000000000000",
+          "chi2_min": {
+            "lo": "41943547495935121/153664000000000000",
+            "hi": "41943547495935121/153664000000000000"
+          }
+        }
+      },
+      "review_rates::r02": {
+        "obligation_id": "review_rates::r02",
+        "observed": [
+          {
+            "name": "table_r02",
+            "symbol": "tables.table_r02",
+            "lineage": {
+              "origins": [
+                "tables.simon05"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "a6fd090ccd856401b047e4c354f638fca3400a1ccf5a7ce26c07f670054a000f",
+          "data_sha256": "0a5bd78b46aa31c1fc022a9cee3876f0f2ad5387b1b43306c6a343436142b932",
+          "uncertainty_sha256": "e71d561d493b105f96d64565228c8a8647a3df781b77b34535877a4a12164595",
+          "conditions_sha256": "f13864b06a43bd96fe9afeb7e13f07e5ab5a7085944e18d1fae3faa90eb5e828"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "ed7519807d47e759bf3c0b2d974ddaee5f8c813ae68bffd91c5f720926949028",
+              "prediction_sha256": "f1e8f908db9dbb9c938f091e9a541825fb828c3136d64e500f54cc9d8d76370b",
+              "covariance_sha256": "f142a13aa3ab0208274c65bc3b215f7b0abacfa1f83ecc9467537d183f9ca91e",
+              "axis_sha256": "f2afd30d2bc4a712022611489525d33b7869579511920a458b5845753c49f7b5",
+              "value": "41943547495935121/57600000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r02"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r02"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r02"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r02.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r02",
+        "measures": {
+          "chi2": "41943547495935121/57600000000000000",
+          "chi2_min": {
+            "lo": "41943547495935121/57600000000000000",
+            "hi": "41943547495935121/57600000000000000"
+          }
+        }
+      },
+      "review_rates::r03": {
+        "obligation_id": "review_rates::r03",
+        "observed": [
+          {
+            "name": "table_r03",
+            "symbol": "tables.table_r03",
+            "lineage": {
+              "origins": [
+                "tables.zhang14"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "87e4c67ffbba8bad4f57efbe3410ef74526d93f1af11c8db14077601067f800b",
+          "data_sha256": "0b84ba0ed9eeeb58d5c5497639a69d1f9d75bb7ac147ba57bd5ee21cc11db343",
+          "uncertainty_sha256": "04db4a04cf20195bf640465425a737115e224f9bfc30498d99137027531c1809",
+          "conditions_sha256": "fc101dcc335b8f9501a7e9b0f885bd8555c371be42119226dc592a73c7416c16"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "66196218730459f0f031ef11f893662dd9bacceade5e1fe6c9e21db41cbb4a0c",
+              "prediction_sha256": "c46bdfa04508a9b76fb24a5a0cc10dcc73e81a5330cce24d10e05367c9d200b8",
+              "covariance_sha256": "3ea2cf9b25f91fa6ad68ddbd777532ea39e9447d4cb6a7d720d2869bf0febfd0",
+              "axis_sha256": "2ebb85a700d4d681dc54d21fd7d915bba7eafbdb846967be0b589bae61bbcac6",
+              "value": "45284367319935121/274576000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r03"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r03"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r03"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r03.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r03",
+        "measures": {
+          "chi2": "45284367319935121/274576000000000000",
+          "chi2_min": {
+            "lo": "45284367319935121/274576000000000000",
+            "hi": "45284367319935121/274576000000000000"
+          }
+        }
+      },
+      "review_rates::r04": {
+        "obligation_id": "review_rates::r04",
+        "observed": [
+          {
+            "name": "table_r04",
+            "symbol": "tables.table_r04",
+            "lineage": {
+              "origins": [
+                "tables.desi_archive"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "6d1ebf9bad4b12eb799935d9da9c3ebea67c160c76a1641c6f668463fcf6b167",
+          "data_sha256": "0801af61b527ec85439339914e71696af1a03659c825e854665b364b9d9ad68a",
+          "uncertainty_sha256": "7eceba0970b5afb917490ee270fb0dbfd809fa3432a42a5bef84c15d7d83cc72",
+          "conditions_sha256": "c3b860d8f63084c60f5a51835ac10a368907a14de506567e1209d45d0ccdf5c2"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "696fe808ca930baba1fa0aa624e051bcd70521edbf9d8ad36b82dbebdb871ef4",
+              "prediction_sha256": "678c5369168309db02dc97502f850496b1f8ea733fe6bda5e8aad771c975926b",
+              "covariance_sha256": "778c8ac096bc0405160c291b993df9c9a7ec8ec0572ecb8553c6d0fd3e092bb2",
+              "axis_sha256": "f4d2861d0aca6074d25fb1e76e01a8cff4dd5122b686a23460fa4f4f1bda80f6",
+              "value": "510768000431329/144000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r04"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r04"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r04"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r04.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r04",
+        "measures": {
+          "chi2": "510768000431329/144000000000000",
+          "chi2_min": {
+            "lo": "510768000431329/144000000000000",
+            "hi": "510768000431329/144000000000000"
+          }
+        }
+      },
+      "review_rates::r05": {
+        "obligation_id": "review_rates::r05",
+        "observed": [
+          {
+            "name": "table_r05",
+            "symbol": "tables.table_r05",
+            "lineage": {
+              "origins": [
+                "tables.simon05"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "610df61287f4a81c4fc2d7836306869fec153f30a633a4b41a739bf61973371f",
+          "data_sha256": "25d58d3949fa40d756b7a82a15ef615603977befc94b41f67d1a11f67ac8c5d4",
+          "uncertainty_sha256": "228657b637451d8c23f3ba7a5c7b5e93476d105a8743d215f8bbab026a40dcc3",
+          "conditions_sha256": "d901d93d21c9fb5a46582cde2259bd42e2daaba149b6b2051dd1d03766e1ca67"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "0895d4648d7d8bb8c803f1635d9fcae62a55e70d1dcf0afc223188054b2e1bef",
+              "prediction_sha256": "104d3055186145ea2252e21ea7c8a40b73c98454121e3bd57307b2da1b2a6bc4",
+              "covariance_sha256": "62b1e5bbd998d294a30cba5457838688349a3cebb1ef866be762bb717179d46c",
+              "axis_sha256": "9463b973212ce9b2f28feef1bb8b2329585c580747013667eef2b70074b0b981",
+              "value": "5654853655935121/25600000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r05"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r05"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r05"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r05.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r05",
+        "measures": {
+          "chi2": "5654853655935121/25600000000000000",
+          "chi2_min": {
+            "lo": "5654853655935121/25600000000000000",
+            "hi": "5654853655935121/25600000000000000"
+          }
+        }
+      },
+      "review_rates::r06": {
+        "obligation_id": "review_rates::r06",
+        "observed": [
+          {
+            "name": "table_r06",
+            "symbol": "tables.table_r06",
+            "lineage": {
+              "origins": [
+                "tables.moresco12"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "ddcdc0ea30bfc781e4ff8aa288ec56f562ea904e998843396cb5d80b862603a5",
+          "data_sha256": "71411c84c86e67162734b8bb55e3368e3ef3bcee916b0ac1bd22ac9b63d50ff8",
+          "uncertainty_sha256": "99f697b3be3ce13477c3e2d0565c854f8956b09159b711dbc1ee1ae3af93b615",
+          "conditions_sha256": "486f0eb87a3d2dca441ddf0737e6b4c5405b339ab8db09328e076c4ddf25c92f"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "4fe2515b9d93296a7df0b0723c804f8b2d6988a12d43854f9fecc30c79272f76",
+              "prediction_sha256": "a88d4acfba26d8b5de6a5eefbe23975a1831693ac065aa44c8612d40f048e75f",
+              "covariance_sha256": "6d844bd0b2dd1c0bca0c56dc0459f65cde7976adf736465187aa6da4c4af6c4a",
+              "axis_sha256": "33e640d430d6cf2ac2d0135fb6349a31eea9ad8cfed13d12b2709008cb48c570",
+              "value": "7191250135935121/6400000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r06"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r06"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r06"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r06.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r06",
+        "measures": {
+          "chi2": "7191250135935121/6400000000000000",
+          "chi2_min": {
+            "lo": "7191250135935121/6400000000000000",
+            "hi": "7191250135935121/6400000000000000"
+          }
+        }
+      },
+      "review_rates::r07": {
+        "obligation_id": "review_rates::r07",
+        "observed": [
+          {
+            "name": "table_r07",
+            "symbol": "tables.table_r07",
+            "lineage": {
+              "origins": [
+                "tables.moresco12"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "5ef5571124b3d8dad1797adaa370ab1ef686bd86a48b280c896ca8e3c0257900",
+          "data_sha256": "5680d3b73b7683bc2af5eba0f48ef1c201ef6d67ec60c9c785f37fc4fdca1256",
+          "uncertainty_sha256": "12936340712f4f7c68d387cc58050990eb839ae0bc8d4bc3623428aadc473203",
+          "conditions_sha256": "458cc68f546ae24cc281d28091b64781e30c36f322ce9faedc065a28223df433"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "83f2c12c22b05ed2e939760be4f98fab4cc531a4bdc0a82ba90e8664ca21b802",
+              "prediction_sha256": "f553b099cacbc239d735823c52d2e72eb7d8d4e32e4a8143228d28607c19ac68",
+              "covariance_sha256": "7c85577fb43618801bef6453c423e2f80a922af270ce5fb64e7a51b413c860ac",
+              "axis_sha256": "41201e88dbef0bc57a2e8650ea92fe434f15a7443a689a35339b851f552a25e7",
+              "value": "7191250135935121/10000000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r07"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r07"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r07"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r07.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r07",
+        "measures": {
+          "chi2": "7191250135935121/10000000000000000",
+          "chi2_min": {
+            "lo": "7191250135935121/10000000000000000",
+            "hi": "7191250135935121/10000000000000000"
+          }
+        }
+      },
+      "review_rates::r08": {
+        "obligation_id": "review_rates::r08",
+        "observed": [
+          {
+            "name": "table_r08",
+            "symbol": "tables.table_r08",
+            "lineage": {
+              "origins": [
+                "tables.zhang14"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "31a59d31033be024c3b30ae28a93a020307f9260b0e21522a5d56e2b808bf08c",
+          "data_sha256": "c5329b6fafe1f1e5522f9905aa5b91077d090aeaea8fe2532e5f20de5dccaa85",
+          "uncertainty_sha256": "f8e95bebffe44a3d91d779b4426495c053c50084619938779ea105ae2281312e",
+          "conditions_sha256": "c586fdd4e10dc1ea819400bc417555a66015c129c420ff5aee7b62f64cd3b468"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "0ae7d6fe1ffa689b1725b0d09d73e18a7b6c6f9f357e81bffb7338723f1babaf",
+              "prediction_sha256": "86fea302d6f6bff89a05d05adb17e46538f7d936b87c6d4f99ca07ab3035a341",
+              "covariance_sha256": "15d46e30fec62f727b209c8d55bf6520fd07e1ae2a0f529be2531c559f9e8af8",
+              "axis_sha256": "69d9315e0b0ee6a829025f7fa436bdf6826409cd971c687114a94086de2a82cd",
+              "value": "16078554211935121/350464000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r08"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r08"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r08"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r08.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r08",
+        "measures": {
+          "chi2": "16078554211935121/350464000000000000",
+          "chi2_min": {
+            "lo": "16078554211935121/350464000000000000",
+            "hi": "16078554211935121/350464000000000000"
+          }
+        }
+      },
+      "review_rates::r09": {
+        "obligation_id": "review_rates::r09",
+        "observed": [
+          {
+            "name": "table_r09",
+            "symbol": "tables.table_r09",
+            "lineage": {
+              "origins": [
+                "tables.simon05"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "e5b409df26359853d9658b50a398b6ef5d3ec744870f0d79cfa28fd67840e3e1",
+          "data_sha256": "2024d042ba5e84ed3462453722774572cbb1577a82cd0b37f9bdae97d785bef8",
+          "uncertainty_sha256": "f679ecb93852addfb08d1e62b05a7a9616b7ccd8981886801254040851f8e873",
+          "conditions_sha256": "29205295e4b05d0b05a29964124d8ce0859dab344a5074ad84375d0e8777a6e8"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "41e59adc6301b4efdb4fb97e4842c659987fcf6946e2883a7469dddd40a63319",
+              "prediction_sha256": "fcff054d7a63bf65222f707e36ba900789dfbfafa9e7bae613880089eac4fa7f",
+              "covariance_sha256": "9d93cd2ed0d95249718145fc8fc4abc7ff293c238be1920c38320a5550eb3609",
+              "axis_sha256": "8190aabff7abd578570bbfe5d2f118cf1bf85de7357e19ac953f642294b07d7a",
+              "value": "40962265631329/1600000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r09"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r09"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r09"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r09.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r09",
+        "measures": {
+          "chi2": "40962265631329/1600000000000000",
+          "chi2_min": {
+            "lo": "40962265631329/1600000000000000",
+            "hi": "40962265631329/1600000000000000"
+          }
+        }
+      },
+      "review_rates::r10": {
+        "obligation_id": "review_rates::r10",
+        "observed": [
+          {
+            "name": "table_r10",
+            "symbol": "tables.table_r10",
+            "lineage": {
+              "origins": [
+                "tables.zhang14"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "d698818d49c2110810677f70ef3435fc4915287928741ee749488f87a2602150",
+          "data_sha256": "63cc77cc5910a2570789c7a1f6f7493a8474f3bcc3b30accd1d04415e879ffcf",
+          "uncertainty_sha256": "a6684e64e29052f483e0b535682a177c6cbcd4082d116164075ed47673d73802",
+          "conditions_sha256": "ecf2344cc81d48bf76b6742b7eaa2c58594606025ae80871c8d6a817761dbb13"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "fe89acbc017d0c9529a1b879548dafaa61a423adc3a06e7d68c31cce0220522e",
+              "prediction_sha256": "fd7f6fcbe106353f13b69372c52c8abdeb29e118d8f2060be0e6b0ec0cd16bae",
+              "covariance_sha256": "e16c7f4781f1e1d5a2f9c479893ab3b6797e5188ad7d2ccd3fb932a9c04e90ce",
+              "axis_sha256": "61838439f4026ef56cd1e51d914121ef3f573b363366d6469760796f187a3352",
+              "value": "36556966207935121/535824000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r10"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r10"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r10"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r10.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r10",
+        "measures": {
+          "chi2": "36556966207935121/535824000000000000",
+          "chi2_min": {
+            "lo": "36556966207935121/535824000000000000",
+            "hi": "36556966207935121/535824000000000000"
+          }
+        }
+      },
+      "review_rates::r11": {
+        "obligation_id": "review_rates::r11",
+        "observed": [
+          {
+            "name": "table_r11",
+            "symbol": "tables.table_r11",
+            "lineage": {
+              "origins": [
+                "tables.moresco12"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "7ccf8deb93d0fc15da21ffd4d9d03d0d38af04f50c5bcc5560bcffd123caea1a",
+          "data_sha256": "e6807fdec0984ba2b8713f1020b44b77ac723906f5d4d69208377b3a588fc4de",
+          "uncertainty_sha256": "dd35a2f9f7eeca92970d653a60d716bd271d822d3a795136bd8ea1e54f8d2975",
+          "conditions_sha256": "4e61a72be23f740db8f6803c1029cc766a17fffb7f6eb43740aeb2be03dcb3b1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "9b367efa6beeddf13f7710f0434ef8936af970d8c5e748cac60a8920da7a2221",
+              "prediction_sha256": "ca2a26da667159e2bcc08f75b3c165feba57a7697126d403b14f5ce0589b5352",
+              "covariance_sha256": "bff2e20fd3cbf8d333e822afa4173d25ca2972d9ad7702e6d9f983f4a6b4df70",
+              "axis_sha256": "d61d34e3e4f9497443e2017e8d1030e3ada703aa0f32adf1647b1bf8edfbd588",
+              "value": "5654853655935121/78400000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r11"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r11"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r11"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r11.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r11",
+        "measures": {
+          "chi2": "5654853655935121/78400000000000000",
+          "chi2_min": {
+            "lo": "5654853655935121/78400000000000000",
+            "hi": "5654853655935121/78400000000000000"
+          }
+        }
+      },
+      "review_rates::r12": {
+        "obligation_id": "review_rates::r12",
+        "observed": [
+          {
+            "name": "table_r12",
+            "symbol": "tables.table_r12",
+            "lineage": {
+              "origins": [
+                "tables.moresco16"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "a42bfce6bfd28d7e625ed930a4ab21f8d767757dd2bd727fc92547f10f0ab189",
+          "data_sha256": "a592b2b059429a5baaac47a038c403e42c6cef7dec02ece52252c4f3ccbf3461",
+          "uncertainty_sha256": "97f30e4fd4a5030285bd951468d3365811d44a70ce744f885f77a0a1f38cd590",
+          "conditions_sha256": "3c6cfc6801e432cd1feb381c107f577db18585a08d7e4a0c6bb702fe82639582"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "ac7569920032e85085203d048ca45eb595e141efe9c8e259520c729b4ff9e3f7",
+              "prediction_sha256": "9962f1b0066d577414e929f135fff5d408b4db8d927b6a89926d7f99e51b2b7b",
+              "covariance_sha256": "e5b19785606b55b2fe5073a1ec985abc1e9477faff164d81ec647b81a27daf9d",
+              "axis_sha256": "40c06a2ce781bb330f52df546bcb8481da3f7053f9a239948c1406a555916bdc",
+              "value": "5654853655935121/72900000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r12"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r12"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r12"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r12.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r12",
+        "measures": {
+          "chi2": "5654853655935121/72900000000000000",
+          "chi2_min": {
+            "lo": "5654853655935121/72900000000000000",
+            "hi": "5654853655935121/72900000000000000"
+          }
+        }
+      },
+      "review_rates::r13": {
+        "obligation_id": "review_rates::r13",
+        "observed": [
+          {
+            "name": "table_r13",
+            "symbol": "tables.table_r13",
+            "lineage": {
+              "origins": [
+                "tables.simon05"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "d0034bd76b05791ba0848ac15521d91336231908d86fdf835ca9c73bd479969f",
+          "data_sha256": "774e0f53d261704a92c461a1a78623bfb24f476cb1c9ee08f202306108b824a9",
+          "uncertainty_sha256": "4e0251ebde85e3bc3ff121b7cf1242fda946a21e57c6db7846b1c9aba0245759",
+          "conditions_sha256": "ee9b05d5ddb956aaceded14be5ecd5b40fa9766d2779d7349157c343b996c2b5"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "84b9a23fa71ae59dbcbf3bf3484575ff455079555cf95d6c3888d8d22f4752e7",
+              "prediction_sha256": "fc85dc40fc7a89cdbea4228d0963a116e2226f25413dca8484695eb735d2d2dd",
+              "covariance_sha256": "f6fe6bef3dc34dda404b17fbdc58832527951cc5b5330c19a5bc7771e6fc9d50",
+              "axis_sha256": "15562513943900b250a3782653117a9da5bbac4eb88894f957a6ddd71c3a3c60",
+              "value": "99350258935935121/115600000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r13"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r13"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r13"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r13.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r13",
+        "measures": {
+          "chi2": "99350258935935121/115600000000000000",
+          "chi2_min": {
+            "lo": "99350258935935121/115600000000000000",
+            "hi": "99350258935935121/115600000000000000"
+          }
+        }
+      },
+      "review_rates::r14": {
+        "obligation_id": "review_rates::r14",
+        "observed": [
+          {
+            "name": "table_r14",
+            "symbol": "tables.table_r14",
+            "lineage": {
+              "origins": [
+                "tables.moresco16"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "c18c6d885817c75b419c3889ec63558821f9d3303a288a7f499324f0b50b5bc0",
+          "data_sha256": "48d14442209be775e53c8d8b0a2d9984da43c66083857cde43c9294b1b6d6819",
+          "uncertainty_sha256": "1cffb8e68d46eb5b1c146750699e4a3ca48309318febceb5117f19afa01bf77c",
+          "conditions_sha256": "77c6019da15c850f05fcf72d5cfbddfe598cc578bcde8e5b3128bd5f12c8f3d1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "afa9d4c47e7b86dd2abd498506670e406d9465e274b4cdf71588e87f0e2d1e60",
+              "prediction_sha256": "3f0036d4730abcb4ca1a76477e37ad6bf365dc015b2a15d998eb2ac6fc670087",
+              "covariance_sha256": "8f30c4cf02eeae945330a5543db2975e70a6b1681022d1a623199e3991151585",
+              "axis_sha256": "bbbda31cbef3775f7dbadc35c0d94e805fc694821baa27230db92aaa6c7a4a8a",
+              "value": "6945159224689/144000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r14"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r14"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r14"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r14.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r14",
+        "measures": {
+          "chi2": "6945159224689/144000000000000",
+          "chi2_min": {
+            "lo": "6945159224689/144000000000000",
+            "hi": "6945159224689/144000000000000"
+          }
+        }
+      },
+      "review_rates::r15": {
+        "obligation_id": "review_rates::r15",
+        "observed": [
+          {
+            "name": "table_r15",
+            "symbol": "tables.table_r15",
+            "lineage": {
+              "origins": [
+                "tables.moresco16"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "20e44e4a9fab14c81eb6062f5652c902065d9483379c40f32572b12840576bb2",
+          "data_sha256": "5c4cb3025887b8574ccf39b763844557605129cf33af6c05588b9568efcf2730",
+          "uncertainty_sha256": "f5715d8e51918bb4300723ce092a3af4b1fda45e7f19221d49d89d15fca084e0",
+          "conditions_sha256": "50d6a8ec3b28d2e76c66e131bf3bc32c11fd83fa548741f18bec21491add7759"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "631be546dfc61398110ad91c2e25fac8dc79d243351c8d15a9266870be13a587",
+              "prediction_sha256": "de25828c213d9340c84136a96638d58539307976a179c6bbcb0c1dc15ae03e90",
+              "covariance_sha256": "156e8bc13124bbfab0ba45e8ea6ed0dfcf1e43e73a29e584167707c4bab770cf",
+              "axis_sha256": "871b886ec50dde4a03511a438cc2622d2116448ec55f55a980b150ac90baa85c",
+              "value": "24711450459935121/50176000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r15"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r15"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r15"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r15.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r15",
+        "measures": {
+          "chi2": "24711450459935121/50176000000000000",
+          "chi2_min": {
+            "lo": "24711450459935121/50176000000000000",
+            "hi": "24711450459935121/50176000000000000"
+          }
+        }
+      },
+      "review_rates::r16": {
+        "obligation_id": "review_rates::r16",
+        "observed": [
+          {
+            "name": "table_r16",
+            "symbol": "tables.table_r16",
+            "lineage": {
+              "origins": [
+                "tables.moresco16"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "19ca7b48e13b60777e807c273975ea84033beae9df5ee04770a90d9cd146b998",
+          "data_sha256": "a779ec666c73d4b18ff5d23785fa772cdff3f391f105e428403b7badf32266a0",
+          "uncertainty_sha256": "e451f6ab7f6415777a1e91d57a1b25fbc85d67f011c2c40fd8d3ec520fd7ffb5",
+          "conditions_sha256": "485f4ea1896a76173038348ea6d14ae9a3af55af07591d7db5c068c56302c54c"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "380a6e505068dd5e7e62754e090fa16e8c041ed9cdea2cf05588fbc1ad877e3e",
+              "prediction_sha256": "80a8bfc87a43bf4545437e0274b57eac9faa78dcbf091a64b936d9df8e4eb17c",
+              "covariance_sha256": "b00e3b6149ae8dbcd0d12073626ba5225ef80b494d64694c508a65779e37a3d3",
+              "axis_sha256": "da5b21ce2022e66fcb39eb0960afe80a622ffbfb02bf69092afd162669a947f1",
+              "value": "8172085329770569/7396000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r16"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r16"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r16"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r16.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r16",
+        "measures": {
+          "chi2": "8172085329770569/7396000000000000",
+          "chi2_min": {
+            "lo": "8172085329770569/7396000000000000",
+            "hi": "8172085329770569/7396000000000000"
+          }
+        }
+      },
+      "review_rates::r17": {
+        "obligation_id": "review_rates::r17",
+        "observed": [
+          {
+            "name": "table_r17",
+            "symbol": "tables.table_r17",
+            "lineage": {
+              "origins": [
+                "tables.desi_archive"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "d04564fb51a79f27e214e238ba30bb92d89a13bfeb8a97c691792db051fca807",
+          "data_sha256": "a48fa16e510ee07d7e956a709c17f81a172f42c4c59330f5f39eca47552752a7",
+          "uncertainty_sha256": "29d2954d71cd4d4c1b85cd0227fa9a876ec8817a7b60e83535f4e0c83e6a87d7",
+          "conditions_sha256": "6f2487bfea6a0ce6da9f3abfdc7b2d24fc977d4b0e3bedf684509eede25060ea"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "48800ef00e98f1f30e1c3e7370ebd9a07c710598545852a1e125ad80b0844b31",
+              "prediction_sha256": "ed7640c2e1ee0dbf68038ad5ae169f9a7d119da1bdf17865c95f4c5cac4724a7",
+              "covariance_sha256": "6429a2391c3e6f50edebee19d0ce9fc7aa8cda3e7e7e83f566696e0439e8092d",
+              "axis_sha256": "232127f9c9a2c14ccb831ee7d8b68dfc9b62202b6433220da7d4d85eccce51f4",
+              "value": "3794509118570569/6756840000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r17"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r17"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r17"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r17.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r17",
+        "measures": {
+          "chi2": "3794509118570569/6756840000000000",
+          "chi2_min": {
+            "lo": "3794509118570569/6756840000000000",
+            "hi": "3794509118570569/6756840000000000"
+          }
+        }
+      },
+      "review_rates::r18": {
+        "obligation_id": "review_rates::r18",
+        "observed": [
+          {
+            "name": "table_r18",
+            "symbol": "tables.table_r18",
+            "lineage": {
+              "origins": [
+                "tables.ratsimbazafy17"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "38f89c18395d11f846f07f8679d50407b6bd71921808dbcefe2622ec8f98b1a8",
+          "data_sha256": "18215c2122f5e6fe60e2d8fa1012ab13e6c76515ddee203cea27db8ce3d55ca7",
+          "uncertainty_sha256": "11e8fa61dc500a7eedf660f018374b954864b387c93635ff57de1a77708d33ed",
+          "conditions_sha256": "32fba1793a94147db258f2b4e9aebca6e660b57d520e0a6769333544920829fd"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "933e627c89bc0908d03dfdd35faa4c68720a324af32ab6e11256828541be77c0",
+              "prediction_sha256": "ab9b23f2740ad38b1df979232b9de116f4db8c1640cb75c00f548f8cca992460",
+              "covariance_sha256": "887215f6a4338b09139284318851e48b0a701c5ae3ff4f7af3faa002d60515cf",
+              "axis_sha256": "d18c8b0208e7fa8006749aa8850b0b518c7a113cafa73696bb46449d9db68e03",
+              "value": "38102556295935121/984064000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r18"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r18"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r18"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r18.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r18",
+        "measures": {
+          "chi2": "38102556295935121/984064000000000000",
+          "chi2_min": {
+            "lo": "38102556295935121/984064000000000000",
+            "hi": "38102556295935121/984064000000000000"
+          }
+        }
+      },
+      "review_rates::r19": {
+        "obligation_id": "review_rates::r19",
+        "observed": [
+          {
+            "name": "table_r19",
+            "symbol": "tables.table_r19",
+            "lineage": {
+              "origins": [
+                "tables.moresco16"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "6d7670950cae1337298ab635c5d1c39b7039c3cab7fbad894560cb1190fa4d31",
+          "data_sha256": "b18093c90289cfd66194707b8242a3bcde672b56d46692ed8ced0514e182e2dd",
+          "uncertainty_sha256": "594259aeffaed27028b5f80e3f40d343abb5edaff4afc045d94c70dc5c86bed5",
+          "conditions_sha256": "c563184712e6b3d8ad7edc847c1e14adb1d00bfd5fd922b2ce48ba8c1a7db0d7"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "52840790b48376d93e9ae3824f127f810742c122ca12c4618397252b540ef6b9",
+              "prediction_sha256": "366e91be3e74173a33e1dedfcd22fe613c55065f55019291ade9768172a85609",
+              "covariance_sha256": "fb7a542a78482f272a0e6a5c01ba5907d3274294567eb2df1da73f000a7171ba",
+              "axis_sha256": "49f94a453da755e94c8d47f7c26e998d53d079bdb2aad11c3d0b406b00272e1a",
+              "value": "1102157731935121/32400000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r19"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r19"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r19"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r19.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r19",
+        "measures": {
+          "chi2": "1102157731935121/32400000000000000",
+          "chi2_min": {
+            "lo": "1102157731935121/32400000000000000",
+            "hi": "1102157731935121/32400000000000000"
+          }
+        }
+      },
+      "review_rates::r20": {
+        "obligation_id": "review_rates::r20",
+        "observed": [
+          {
+            "name": "table_r20",
+            "symbol": "tables.table_r20",
+            "lineage": {
+              "origins": [
+                "tables.stern10"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "4d70d78a12192e346df725026be1a63ef7c8876acadeb2ae95323d98b71c6aac",
+          "data_sha256": "94cffb2842a7ec675d61faf39034882d08350c94798df9844d72361eaa9016d8",
+          "uncertainty_sha256": "559eb3409b49d46d5b93abbb9ebc511f48e11aa0c1265c8b62999d665c0cab3c",
+          "conditions_sha256": "8dd044d3edfa80ce9e4c478bb41b709a0ecc650dcf9bcb8889595642c55e7818"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "1497258f1a35971287dfceb58150abab53f4fee2010b8f4f778dee1a9d209c04",
+              "prediction_sha256": "b644750f569623767dfd5694fd89d0f0130236e00fbb3e28bc6429372e12f59c",
+              "covariance_sha256": "a244ea626a53290f93db6225ddc36dc95664d58c1f44e65c775d5398c2343ffe",
+              "axis_sha256": "3259541dcb729f79370d491ed43fadde996b79c565314d984dd5d634c90e0bff",
+              "value": "126166159815935121/1537600000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r20"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r20"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r20"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r20.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r20",
+        "measures": {
+          "chi2": "126166159815935121/1537600000000000000",
+          "chi2_min": {
+            "lo": "126166159815935121/1537600000000000000",
+            "hi": "126166159815935121/1537600000000000000"
+          }
+        }
+      },
+      "review_rates::r21": {
+        "obligation_id": "review_rates::r21",
+        "observed": [
+          {
+            "name": "table_r21",
+            "symbol": "tables.table_r21",
+            "lineage": {
+              "origins": [
+                "tables.moresco12"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "102c7505aa172d58f9b51ae3aafce8e9decd4579f4df0099286be578b644f751",
+          "data_sha256": "ee47b3e926d281ddf3e402fa85300c4f28692457f1a5e642b346c2942444e209",
+          "uncertainty_sha256": "46e731ce856abf2e36c745a8c83837933e35f64ff13eccf44e5e7604d9bc2707",
+          "conditions_sha256": "fa47c0b133cb06fecb5381e2c091b49d5c7972663bc6d5427a93627ab5c0f930"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "303423f542b83be983aadc3dfe99db89925bcad5b41b2c327b1ab311d7fe3b2a",
+              "prediction_sha256": "74073c7de2e1369a9f96d9f4ebdfbf5ee7aee14e7dcc189de164d5baeb7d1123",
+              "covariance_sha256": "31bc999cd201eb84499e34acd68fd32c3c53f125a3f48c6f268e039984ab1777",
+              "axis_sha256": "bdfe1dc1f0f7e6bd18cc39c32c6b6c8fe2e1a1f49506205eff96eaa2ffa46c40",
+              "value": "245221812895935121/67600000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r21"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r21"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r21"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r21.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r21",
+        "measures": {
+          "chi2": "245221812895935121/67600000000000000",
+          "chi2_min": {
+            "lo": "245221812895935121/67600000000000000",
+            "hi": "245221812895935121/67600000000000000"
+          }
+        }
+      },
+      "review_rates::r22": {
+        "obligation_id": "review_rates::r22",
+        "observed": [
+          {
+            "name": "table_r22",
+            "symbol": "tables.table_r22",
+            "lineage": {
+              "origins": [
+                "tables.desi_archive"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "14ca769ceea77242a0e300c164b58bc402f9ee34023092fb92f84f54f877062e",
+          "data_sha256": "75ebd7cccab5ef8e83627aa8d80b8079b277ca0b834dcb53be0b0d1156efcc77",
+          "uncertainty_sha256": "ce29947861a737dabb4c54ae0bd1b243844dc716aa7aecf48d0af76975b46ab1",
+          "conditions_sha256": "5835e8156fb7f4fa73edebd980f4d886482b48ac0c53e3e4d4432547120a64bf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "fc7136f92289e03826f06f33bfaafb069ffa29d1f498ccabd9b07110aeb80758",
+              "prediction_sha256": "46d7e329a54b9587c709f452a3a9c1b3a3fca44b4358c050bea7d0b8a5014d37",
+              "covariance_sha256": "1a1f170576d90d67b053b9a4b3b348963bbea41f8529053248069e4e031749a6",
+              "axis_sha256": "ddc612945f882329ac366d0a0991f89478d4c0f2d17e72f7644b5ecb8a087ac1",
+              "value": "647057366698335121/127020960000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r22"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r22"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r22"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r22.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r22",
+        "measures": {
+          "chi2": "647057366698335121/127020960000000000",
+          "chi2_min": {
+            "lo": "647057366698335121/127020960000000000",
+            "hi": "647057366698335121/127020960000000000"
+          }
+        }
+      },
+      "review_rates::r23": {
+        "obligation_id": "review_rates::r23",
+        "observed": [
+          {
+            "name": "table_r23",
+            "symbol": "tables.table_r23",
+            "lineage": {
+              "origins": [
+                "tables.moresco12"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "229d57e42b42c170ba396ec7e3aeabf9bf0ef83ab5dd43132a5fc659d86aea49",
+          "data_sha256": "54f69fdebc4a02045d9eb9f11b5e6c15b2a4e4c7a9cada4f3b6a6242b3f41bd6",
+          "uncertainty_sha256": "5f91ee0df6dc1682e51f0055704b6bb5f6492e8d068137c7074a99c821d90b29",
+          "conditions_sha256": "218403024eeb3879f95ac3c015da6c6dda7e88f7a9ff1ad524283ced66810e9d"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "19370ae922ea49b81027037097f610033db47e75aa906329c1027b56b7b39248",
+              "prediction_sha256": "caa2b1f9ab066a0b254553b58b663bc319fc47db2340b7f9457e6c32e3ffd07c",
+              "covariance_sha256": "37a697e11cd4a4fedf2f9d72911a2627781b5d10e2d6fe2ec518c2fa996f1a4b",
+              "axis_sha256": "3d33930360c460926e64f33a67baf6c7338a44bff559eafeca519c3865a8bc85",
+              "value": "65126407615935121/25600000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r23"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r23"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r23"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r23.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r23",
+        "measures": {
+          "chi2": "65126407615935121/25600000000000000",
+          "chi2_min": {
+            "lo": "65126407615935121/25600000000000000",
+            "hi": "65126407615935121/25600000000000000"
+          }
+        }
+      },
+      "review_rates::r24": {
+        "obligation_id": "review_rates::r24",
+        "observed": [
+          {
+            "name": "table_r24",
+            "symbol": "tables.table_r24",
+            "lineage": {
+              "origins": [
+                "links.lega_parent",
+                "links.lega_training"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "8c37bdceee861282787023519fe4e2b31ffeb3751abc5b2a38a3cd893b1c8ce0",
+          "data_sha256": "7495f486a5638734153c217607935c450852df58b1c323ca220de44f2c79f86c",
+          "uncertainty_sha256": "00a9a9639a90f2c5904aa137500df0e4617c6dab5fa8d3b5af41eb377226186e",
+          "conditions_sha256": "66c6730aa4884a1457b5ca4a2b843c57ed4d5e6c43b7bf7b7a2aa96868d4377b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "591f7c840300b99e940ece77eced7e031a4eaf5c64b2ec854602c19b3435edc1",
+              "prediction_sha256": "b3ba13ce78fe1b20321ce63c67dc297dec136e44e4dd517ad3623d289f73f804",
+              "covariance_sha256": "6c4a64b8f75bd2d5c2e1a090718c038db542c00e8fc82564c80a2314ace6e32a",
+              "axis_sha256": "8a99fca2e3a70cdadbdb463ecb779cf644b34e0717e57f76b16c7ea267b509c7",
+              "value": "17004052289770569/50176000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r24"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r24"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r24"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r24.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r24",
+        "measures": {
+          "chi2": "17004052289770569/50176000000000000",
+          "chi2_min": {
+            "lo": "17004052289770569/50176000000000000",
+            "hi": "17004052289770569/50176000000000000"
+          }
+        }
+      },
+      "review_rates::r25": {
+        "obligation_id": "review_rates::r25",
+        "observed": [
+          {
+            "name": "table_r25",
+            "symbol": "tables.table_r25",
+            "lineage": {
+              "origins": [
+                "tables.moresco12"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "8f63d2325562d99c161e40c692a3444e8ee4108d2b3912a19c1b5c882dbfb6ee",
+          "data_sha256": "27b0e50f9f1352c9ebcaa1fdda8d8fee0932c7fad464ccda4444a2f8bc038f0d",
+          "uncertainty_sha256": "0a27763f445475d12e32b0fe441f88d0fc2ade3899c308cce9a4ba89bcd1c858",
+          "conditions_sha256": "93b7a1ea06e83a5d99123267bc71e4998c104fbf08c6d0930b0c74675cd065b3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "d761f3bc8b2fec35cdbeb10e3f2a99e5f5d539263660cfc8c2a491cec0bf7f76",
+              "prediction_sha256": "ed2ed948b3967b3193b4d6793e31d37b3773d256e2e67654d0fb1f60683dddb6",
+              "covariance_sha256": "c792de32dd2b8591485a351e231ac6937856485304e9f47b59edb01ad297212d",
+              "axis_sha256": "d28dc1c805e605e84ef9fe69b804e9e89a30736fdb3173321b0de12c8746dc76",
+              "value": "265429763335935121/57600000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r25"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r25"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r25"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r25.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r25",
+        "measures": {
+          "chi2": "265429763335935121/57600000000000000",
+          "chi2_min": {
+            "lo": "265429763335935121/57600000000000000",
+            "hi": "265429763335935121/57600000000000000"
+          }
+        }
+      },
+      "review_rates::r26": {
+        "obligation_id": "review_rates::r26",
+        "observed": [
+          {
+            "name": "table_r26",
+            "symbol": "tables.table_r26",
+            "lineage": {
+              "origins": [
+                "links.lega_parent"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "d9526b8f5246e554e20a7142598f4c880768fa6af6dccc11af6e0f925d2a8527",
+          "data_sha256": "5d721233396f0c46426aafbc805d1069a8269bd2513e6120224e0bad1c0f7a25",
+          "uncertainty_sha256": "73e752dab525985cb4e27918c7fba0af30472a067bd0677d5f766087f9cfd1b6",
+          "conditions_sha256": "7481d43d0bd0ec58181cde5481e57f1f041c3db6b13e21d786c0024dae4adc7a"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "ea7c4c80d362cf2d46f8c7f624aa78418a92bb1bd2c42d5d13e992428b364cf4",
+              "prediction_sha256": "c5e641140e283006923c8d1073440e5345747123e2040874a542389a8c52387a",
+              "covariance_sha256": "ca88c41c8a05a46cd8588b4db35afd6224d1c377871e31e1e29bd3e532cabaf9",
+              "axis_sha256": "4a98bc47ae960c8499f83300129184fbd024c0c79654c397179c3ded4faaae10",
+              "value": "458598161899935121/254419360000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r26"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r26"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r26"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r26.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r26",
+        "measures": {
+          "chi2": "458598161899935121/254419360000000000",
+          "chi2_min": {
+            "lo": "458598161899935121/254419360000000000",
+            "hi": "458598161899935121/254419360000000000"
+          }
+        }
+      },
+      "review_rates::r27": {
+        "obligation_id": "review_rates::r27",
+        "observed": [
+          {
+            "name": "table_r27",
+            "symbol": "tables.table_r27",
+            "lineage": {
+              "origins": [
+                "tables.desi_archive"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "ce7f1367cfde60b3b3133c4a9aa9447e1964ef07afd1869df3884eee6ee9c474",
+          "data_sha256": "b37810afb9c49fa2074da41e6a3e5906c07b08bf5e6dae0b8f17049bf436722b",
+          "uncertainty_sha256": "917b4470011c4da04360a56bbab375a14a0fd50a687c4e6ce4e0b7b5a921f3d1",
+          "conditions_sha256": "4c2d3abf9ddb7eaaadf8d11331265111785b1c1910065e893fd731d2825f3663"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "35e218cdae748f3a843dc4175f8a7faca64f0e3e2ec5fc77a0531f8da42ff6f0",
+              "prediction_sha256": "e1d494e4abca49e62cb0fb90b89ab2eda0a80f101600ab38953f729f4b4ac644",
+              "covariance_sha256": "4bc937fbe851dfd9b3ca3a43b0e41496dd02043c027e6815b71333bb621dbf87",
+              "axis_sha256": "8cd16f1bcf590306ec5f62c08cf11fb8a9d3eab538be6562ca330d4c6f918bba",
+              "value": "337327200779135121/131478760000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r27"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r27"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r27"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r27.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r27",
+        "measures": {
+          "chi2": "337327200779135121/131478760000000000",
+          "chi2_min": {
+            "lo": "337327200779135121/131478760000000000",
+            "hi": "337327200779135121/131478760000000000"
+          }
+        }
+      },
+      "review_rates::r28": {
+        "obligation_id": "review_rates::r28",
+        "observed": [
+          {
+            "name": "table_r28",
+            "symbol": "tables.table_r28",
+            "lineage": {
+              "origins": [
+                "tables.moresco12"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "7d6a768a26f92b2081df9d090f3758e44f7c6f7e97a3f00539f34f41a580d7d0",
+          "data_sha256": "6f403e3b622118cef8360afd92f26eb7e69ffb0a518738e4c2dd20abeb779353",
+          "uncertainty_sha256": "c985ced79c29e31eb09156fc77160b01961710ff1dadcc5745e56c8148434454",
+          "conditions_sha256": "448c41ff764e3950302f85eefdf182c0a5b477e230f5eef436914e645549ac34"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "42578843bb8f729fe595bb19778a234d28be4ad2ecd252dddd0a23d01a43fccf",
+              "prediction_sha256": "3d655f849029eedce34df9addf922d45680266ad1ab2d7218d41508a4d5d5934",
+              "covariance_sha256": "dc8d166884820f894c29b27025af594917bc33709a2c48ba77213141a2d0adf7",
+              "axis_sha256": "5c581701b8eecfea1fd464ff84cb52eb1f5dbb0928fac97cde9be85caf4ebe5f",
+              "value": "837588772135935121/115600000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r28"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r28"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r28"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r28.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r28",
+        "measures": {
+          "chi2": "837588772135935121/115600000000000000",
+          "chi2_min": {
+            "lo": "837588772135935121/115600000000000000",
+            "hi": "837588772135935121/115600000000000000"
+          }
+        }
+      },
+      "review_rates::r29": {
+        "obligation_id": "review_rates::r29",
+        "observed": [
+          {
+            "name": "table_r29",
+            "symbol": "tables.table_r29",
+            "lineage": {
+              "origins": [
+                "tables.stern10"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "91206b950ac5aba6a221037a7dca1b4fa9340ce773bbc86181703a63cd12768f",
+          "data_sha256": "15fca3e57ebf6a395c483c29dae2335103658b24902239f63e6f5c2c03d51e68",
+          "uncertainty_sha256": "9dbdedd05c3dcb298c89ecbcb01b5d8f1eb1b122ff1f8c9afbfb15a269871695",
+          "conditions_sha256": "a825b32b72418a3ba756fdd36f66afc0120dea202f21b03288712c8692d32b35"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "24ac3e9123f672d993775a429d3763a0884d9a43cc80a6ddd90ee41ba15b4221",
+              "prediction_sha256": "40e30613eb673735ef56baca8e662090049303f4b7bb2b1928a172285f387993",
+              "covariance_sha256": "9436f5f9017a20876c1a15739477e3fe4b3973b3256e0794ef1ec557fd33c7b2",
+              "axis_sha256": "d31a9a63828ab16362afe1b1b14955335760764fae7e2ce1ac3170620f1410cd",
+              "value": "46310506735935121/640000000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r29"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r29"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r29"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r29.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r29",
+        "measures": {
+          "chi2": "46310506735935121/640000000000000000",
+          "chi2_min": {
+            "lo": "46310506735935121/640000000000000000",
+            "hi": "46310506735935121/640000000000000000"
+          }
+        }
+      },
+      "review_rates::r30": {
+        "obligation_id": "review_rates::r30",
+        "observed": [
+          {
+            "name": "table_r30",
+            "symbol": "tables.table_r30",
+            "lineage": {
+              "origins": [
+                "tables.simon05"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "7b985643be8ab56947b17182a3f8615e025456d2948a80000e431134f7d70ed8",
+          "data_sha256": "cb98bd263f908d2465cf4fcccc4ce7e5931f2e6eefb468956b431b040869ae60",
+          "uncertainty_sha256": "3e911ee0121dadb316843280031aa95e4efe1673e1ae038902999e3918e6be9a",
+          "conditions_sha256": "30d56a5d353a00769722e291a64423368c504d0ef1c4da94c5544e825213a5b0"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "26c439c78af59a5a5df9b363e52692d78cf9f777c2149d767b8889bc42db2119",
+              "prediction_sha256": "ddbd92e6257a09d3e2d20861502abd0840f5e2d296e3c1e5719cd9486e9a5b1a",
+              "covariance_sha256": "428ca0d150e34fabbd79438c9dee85e0ed7fc6055b7bc4de8b03d30bcd53f253",
+              "axis_sha256": "985b6453e5a3b83f2156750c231d13140677c2a3275579d6751112fa0af1f3a6",
+              "value": "570325168615935121/211600000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r30"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r30"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r30"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r30.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r30",
+        "measures": {
+          "chi2": "570325168615935121/211600000000000000",
+          "chi2_min": {
+            "lo": "570325168615935121/211600000000000000",
+            "hi": "570325168615935121/211600000000000000"
+          }
+        }
+      },
+      "review_rates::r31": {
+        "obligation_id": "review_rates::r31",
+        "observed": [
+          {
+            "name": "table_r31",
+            "symbol": "tables.table_r31",
+            "lineage": {
+              "origins": [
+                "tables.moresco12"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "07aa3e9c91fd8ecec6d2192da86830d3f84c50ae56501c37b532960222d0bff2",
+          "data_sha256": "16aa34f3b5793185d3d438876f08e844de786f5508df9700995c2422edc4d844",
+          "uncertainty_sha256": "026777c3929fef877d87d2642daf7aaaf3c91737a089850660e47c3cbee11263",
+          "conditions_sha256": "f6aeae30f8f56bf69c66aa79a3bf6e77e5ea980a9c4eef0b7bc2a4712a7a0d9d"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [table_r31]; joint chi2 >= 2235619334895935121/160000000000000000"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r31"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r31"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r31"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r31.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r31",
+        "measures": {
+          "chi2_min": {
+            "lo": "2235619334895935121/160000000000000000",
+            "hi": "2235619334895935121/160000000000000000"
+          },
+          "conflict_core": "table_r31",
+          "conflict_core.assumptions": "regime.rate_transfer,regime.stellar_clock,stat.table_width",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "table_r31",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "2235619334895935121/160000000000000000"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "regime.rate_transfer"
+            ],
+            [
+              "regime.stellar_clock"
+            ],
+            [
+              "stat.table_width"
+            ]
+          ],
+          "complete": true
+        }
+      },
+      "review_rates::r32": {
+        "obligation_id": "review_rates::r32",
+        "observed": [
+          {
+            "name": "table_r32",
+            "symbol": "tables.table_r32",
+            "lineage": {
+              "origins": [
+                "links.vandels_parent"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "6a92c161a7504e6dcf26a92a3fe168d79bfad0243819fb12fe54584c6e71d878",
+          "data_sha256": "c9544f9e195dc4c733bff74686b17cb0be01ed8dba975b3509846b91f151dc9e",
+          "uncertainty_sha256": "cdfb6b6a476d43ce052e47397bb347be269de2e3a90b2695cb6323f482683894",
+          "conditions_sha256": "19b84e91b10ae9cfd57b50a3ba0592b03696c696dcb39867496cf568b69ee515"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "81ab40fd8cc94ec8fc636a6fc722b63738ab9b46ad18ffabce83c36b13183990",
+              "prediction_sha256": "70811beda4378a7085ae567190e9b631dc6ec01b9093a2cfce2f634171a4d8b2",
+              "covariance_sha256": "edc7dd150d0257d6345c2db8b711cadb32be0f873882af4e2415a20e2228839e",
+              "axis_sha256": "f0c27b1ff010514419ea94d8b0d06fa4df6b904cc7f0cd0698a948db5c15ad68",
+              "value": "1243668276535935121/1690000000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r32"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r32"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r32"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r32.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r32",
+        "measures": {
+          "chi2": "1243668276535935121/1690000000000000000",
+          "chi2_min": {
+            "lo": "1243668276535935121/1690000000000000000",
+            "hi": "1243668276535935121/1690000000000000000"
+          }
+        }
+      },
+      "review_rates::r33": {
+        "obligation_id": "review_rates::r33",
+        "observed": [
+          {
+            "name": "table_r33",
+            "symbol": "tables.table_r33",
+            "lineage": {
+              "origins": [
+                "tables.simon05"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "c6bc87240752f45f4e28d07c70b9f40eb68850911f54f1514a88b44297009af6",
+          "data_sha256": "2e2bcd1ed8ce418e69eb2e017c25e1c63b615664a7d2670b27e6b263fc8cc6f9",
+          "uncertainty_sha256": "717561b3422c1cc5d7f5c17afbfed76cec45c39e53bd174544faa1843bc91208",
+          "conditions_sha256": "5001c8d8b278ed7a3b1263f73d2aa1125441ed2f8035d4f8062bf47391a8dd1e"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [table_r33]; joint chi2 >= 3151330641055935121/115600000000000000"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r33"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r33"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r33"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r33.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r33",
+        "measures": {
+          "chi2_min": {
+            "lo": "3151330641055935121/115600000000000000",
+            "hi": "3151330641055935121/115600000000000000"
+          },
+          "conflict_core": "table_r33",
+          "conflict_core.assumptions": "regime.rate_transfer,regime.stellar_clock,stat.table_width",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "table_r33",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "3151330641055935121/115600000000000000"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "regime.rate_transfer"
+            ],
+            [
+              "regime.stellar_clock"
+            ],
+            [
+              "stat.table_width"
+            ]
+          ],
+          "complete": true
+        }
+      },
+      "review_rates::r34": {
+        "obligation_id": "review_rates::r34",
+        "observed": [
+          {
+            "name": "table_r34",
+            "symbol": "tables.table_r34",
+            "lineage": {
+              "origins": [
+                "tables.moresco15"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "9b9c3a02176f0fe0af0e7e60bc67507a44625f72c623d2a1d0b8ed53f4f56630",
+          "data_sha256": "f8828560f5d5b51c67bd1f1622ee8c36b1c73a05941db0ce33031313ee7b3c2b",
+          "uncertainty_sha256": "1f816388d8cb9eb84832cbefdea9dc53ea5a4f2d4ecab034db23b5b729c15388",
+          "conditions_sha256": "896277f812d83d4b5db84b63081c3f59e8e742b4703dcc34cb29dc3b012c1336"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "665995195e8ef101ff6a3373b35af56d910fb4df017e1d2967997e66316a2143",
+              "prediction_sha256": "afbeb5944f461d8266225eeb408df5f957f4889f398140ab0f56e1a8b1c54a59",
+              "covariance_sha256": "0b5b5d1f8bfa0edf23bd546d0648d4dd19c82c2687c84b924625bec272fd232c",
+              "axis_sha256": "e19eea7f2f6e4419d452879c7cb3d3ecfafc86a47e2b827fd216920607939e6b",
+              "value": "289874115281770569/50176000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r34"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r34"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r34"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r34.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r34",
+        "measures": {
+          "chi2": "289874115281770569/50176000000000000",
+          "chi2_min": {
+            "lo": "289874115281770569/50176000000000000",
+            "hi": "289874115281770569/50176000000000000"
+          }
+        }
+      },
+      "review_rates::r35": {
+        "obligation_id": "review_rates::r35",
+        "observed": [
+          {
+            "name": "table_r35",
+            "symbol": "tables.table_r35",
+            "lineage": {
+              "origins": [
+                "tables.simon05"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "63f01fe27adc43d4d21cd574428cb1579d5b2acfcf1963bc92caa07d716c7064",
+          "data_sha256": "ddc7014d7f2a5588faf7df38198339c75bba9ea47c7f4fc0697d37eabbbe2357",
+          "uncertainty_sha256": "00a3a97bd6e8b54dfb4169bf4738a0e3f4cb6c837609dcf7ebb504060dea579c",
+          "conditions_sha256": "6d6acf4d4d00dd68b1ba0bff1a31f45906264d898613274951703b5297264645"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [table_r35]; joint chi2 >= 3822802195015935121/129600000000000000"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r35"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r35"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r35"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r35.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r35",
+        "measures": {
+          "chi2_min": {
+            "lo": "3822802195015935121/129600000000000000",
+            "hi": "3822802195015935121/129600000000000000"
+          },
+          "conflict_core": "table_r35",
+          "conflict_core.assumptions": "regime.rate_transfer,regime.stellar_clock,stat.table_width",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "table_r35",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "3822802195015935121/129600000000000000"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "regime.rate_transfer"
+            ],
+            [
+              "regime.stellar_clock"
+            ],
+            [
+              "stat.table_width"
+            ]
+          ],
+          "complete": true
+        }
+      },
+      "review_rates::r36": {
+        "obligation_id": "review_rates::r36",
+        "observed": [
+          {
+            "name": "table_r36",
+            "symbol": "tables.table_r36",
+            "lineage": {
+              "origins": [
+                "tables.simon05"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "dd0b3a016e4b1eff600f8721930118af3346bdab9da003838c84a98466f83f05",
+          "data_sha256": "550f67a9c5869099b72b0e364593e79435183475533a23de4d190403ebe39677",
+          "uncertainty_sha256": "8a252767ea8e08de87c614628b1ad37a90cf16592bc267d5ba63b0257847b471",
+          "conditions_sha256": "aabc7c56860036e322ed698b31265c30341424a6cda24057a9a6d7114f7f7cdf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [table_r36]; joint chi2 >= 30136898545631329/1600000000000000"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r36"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r36"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r36"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r36.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r36",
+        "measures": {
+          "chi2_min": {
+            "lo": "30136898545631329/1600000000000000",
+            "hi": "30136898545631329/1600000000000000"
+          },
+          "conflict_core": "table_r36",
+          "conflict_core.assumptions": "regime.rate_transfer,regime.stellar_clock,stat.table_width",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "table_r36",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "30136898545631329/1600000000000000"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "regime.rate_transfer"
+            ],
+            [
+              "regime.stellar_clock"
+            ],
+            [
+              "stat.table_width"
+            ]
+          ],
+          "complete": true
+        }
+      },
+      "review_rates::r37": {
+        "obligation_id": "review_rates::r37",
+        "observed": [
+          {
+            "name": "table_r37",
+            "symbol": "tables.table_r37",
+            "lineage": {
+              "origins": [
+                "tables.simon05"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "bff2b124570c4ebe24f640cd0de8c45f5af84e154cb77eff620af7bafded0e53",
+          "data_sha256": "5d7f273877ae626050d2b0cd279a55c1dcf7dd818b1579f4bd263d9aac0655ec",
+          "uncertainty_sha256": "2d3e4c9c84be8bdf3ac5f700d5708b1fe5a21a3c978833315e29364e8025eb57",
+          "conditions_sha256": "b4fd63d48232b79c395b3f91f21a49f4908317c667390223808b26c85c5ef1c5"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [table_r37]; joint chi2 >= 6028000956015935121/640000000000000000"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r37"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r37"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r37"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r37.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r37",
+        "measures": {
+          "chi2_min": {
+            "lo": "6028000956015935121/640000000000000000",
+            "hi": "6028000956015935121/640000000000000000"
+          },
+          "conflict_core": "table_r37",
+          "conflict_core.assumptions": "regime.rate_transfer,regime.stellar_clock,stat.table_width",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "table_r37",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "6028000956015935121/640000000000000000"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "regime.rate_transfer"
+            ],
+            [
+              "regime.stellar_clock"
+            ],
+            [
+              "stat.table_width"
+            ]
+          ],
+          "complete": true
+        }
+      },
+      "review_rates::r38": {
+        "obligation_id": "review_rates::r38",
+        "observed": [
+          {
+            "name": "table_r38",
+            "symbol": "tables.table_r38",
+            "lineage": {
+              "origins": [
+                "tables.moresco15"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "0acee01d582f68e79276335f69ae2d5a5af880df96a893c3d43de0858cc76844",
+          "data_sha256": "2a7bc92c6afe05ee95ceb9f49ea3f9bcaa6eba4ab9675c34fae1c0ed8e2dd755",
+          "uncertainty_sha256": "d8620c2d00dee8811d0c7358a513b85b9c9119186091c4881fa18bf69314c900",
+          "conditions_sha256": "7ef8c436316ccc224c14faf0d20306d67a828e0c393611af834b59b56e3007d0"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "age_rate(regime.stellar_clock,regime.rate_transfer)",
+              "observation_sha256": "819a4e70304f674a91fc171e3cef413b5c5e23c10eafa09688a8c83ffd98c63b",
+              "prediction_sha256": "7121564dd9c8bab691518846c6c9261802e27adc71ca23633b10bfd8c4d196b6",
+              "covariance_sha256": "cfa772bf4301aaeccd4a291b250446a376a40938c33eb529785cc870dad3b941",
+              "axis_sha256": "65708be9d5c5b3b6af522bf1cdecda50209b752e3d714703487b5a571056d255",
+              "value": "4601877724195935121/1016064000000000000",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "regime.rate_transfer": {
+              "id": "regime.rate_transfer",
+              "kind": "regime_approximation",
+              "statement": "Sensitivity only. Each compressed slope has the response H(z_eff). Bin width, selection, SPS and training transfer unchanged. The photometric inference also requires approximate linearity of age vs z from 0.65 to 0.85.",
+              "introduced_by": "candidate test_curve.review.r38"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate test_curve.review.r38"
+            },
+            "stat.table_width": {
+              "id": "stat.table_width",
+              "kind": "statistical_model",
+              "statement": "One row at a time. Use the tabulated width as a local Gaussian scale, including any systematics already combined by the source. No independent joint likelihood.",
+              "introduced_by": "table_r38"
+            }
+          }
+        },
+        "active_biases": [
+          "table_r38.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "test_curve.review.r38",
+        "measures": {
+          "chi2": "4601877724195935121/1016064000000000000",
+          "chi2_min": {
+            "lo": "4601877724195935121/1016064000000000000",
+            "hi": "4601877724195935121/1016064000000000000"
+          }
+        }
+      }
+    }
+  }
+}
