@@ -1,0 +1,250 @@
+import points
+import std.cosmology.lss.boss_dr12
+import std.cosmology.lss.eboss_dr16_qso
+import std.cosmology.lss.growth
+
+assumption regime.growth_ode: regime
+    "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred."
+assumption calibration.growth_normalization: calibration
+    "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check."
+
+-- Omega_m from the reference fit, f(z=2.5) = 0.5. Only the five listed redshifts.
+theory dust_lcdm_f5 extends history_des_lcdm {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.growth_ode, calibration.growth_normalization
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8538728339 * (
+      if z == 0.38 then 0.5459276223 else
+      if z == 0.51 then 0.5399976358 else
+      if z == 0.61 then 0.5305151046 else
+      if z == 0.698 then 0.5195762818 else
+      if z == 1.48 then 0.3841878961 else 1 / 0)
+}
+compare boss_lcdm_f5: boss_dr12_bao_rsd ~ dust_lcdm_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  by gaussian_ldlt
+compare qso_lcdm_f5: eboss_dr16_qso_bao_rsd ~ dust_lcdm_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+compare lrg_lcdm_f5: eboss_lrg_dr16_bao_rsd ~ dust_lcdm_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+
+-- Omega_m from the reference fit, f(z=2.5) = 1. Only the five listed redshifts.
+theory dust_lcdm_f10 extends history_des_lcdm {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.growth_ode, calibration.growth_normalization
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7880355577 * (
+      if z == 0.38 then 0.584236515 else
+      if z == 0.51 then 0.5834095517 else
+      if z == 0.61 then 0.5779164651 else
+      if z == 0.698 then 0.5705396061 else
+      if z == 1.48 then 0.4694328389 else 1 / 0)
+}
+compare boss_lcdm_f10: boss_dr12_bao_rsd ~ dust_lcdm_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  by gaussian_ldlt
+compare qso_lcdm_f10: eboss_dr16_qso_bao_rsd ~ dust_lcdm_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+compare lrg_lcdm_f10: eboss_lrg_dr16_bao_rsd ~ dust_lcdm_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+
+-- Omega_m from the reference fit, f(z=2.5) = 1.5. Only the five listed redshifts.
+theory dust_lcdm_f15 extends history_des_lcdm {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.growth_ode, calibration.growth_normalization
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7483757658 * (
+      if z == 0.38 then 0.6105097904 else
+      if z == 0.51 then 0.6131826186 else
+      if z == 0.61 then 0.6104256011 else
+      if z == 0.698 then 0.6054916331 else
+      if z == 1.48 then 0.527896128 else 1 / 0)
+}
+compare boss_lcdm_f15: boss_dr12_bao_rsd ~ dust_lcdm_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  by gaussian_ldlt
+compare qso_lcdm_f15: eboss_dr16_qso_bao_rsd ~ dust_lcdm_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+compare lrg_lcdm_f15: eboss_lrg_dr16_bao_rsd ~ dust_lcdm_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+
+-- Omega_m 0.25, f(z=2.5) = 0.5. Only the five listed redshifts.
+theory dust_scalar025_f5 extends history_des_b4_05_12345 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.growth_ode, calibration.growth_normalization
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.968280658 * (
+      if z == 0.38 then 0.4778584597 else
+      if z == 0.51 then 0.4753251634 else
+      if z == 0.61 then 0.4700201415 else
+      if z == 0.698 then 0.4640371994 else
+      if z == 1.48 then 0.3798474362 else 1 / 0)
+}
+compare boss_scalar025_f5: boss_dr12_bao_rsd ~ dust_scalar025_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  by gaussian_ldlt
+compare qso_scalar025_f5: eboss_dr16_qso_bao_rsd ~ dust_scalar025_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+compare lrg_scalar025_f5: eboss_lrg_dr16_bao_rsd ~ dust_scalar025_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+
+-- Omega_m 0.25, f(z=2.5) = 1. Only the five listed redshifts.
+theory dust_scalar025_f10 extends history_des_b4_05_12345 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.growth_ode, calibration.growth_normalization
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8706960868 * (
+      if z == 0.38 then 0.5237976065 else
+      if z == 0.51 then 0.5267916957 else
+      if z == 0.61 then 0.5257839657 else
+      if z == 0.698 then 0.5236907351 else
+      if z == 1.48 then 0.47817529 else 1 / 0)
+}
+compare boss_scalar025_f10: boss_dr12_bao_rsd ~ dust_scalar025_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  by gaussian_ldlt
+compare qso_scalar025_f10: eboss_dr16_qso_bao_rsd ~ dust_scalar025_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+compare lrg_scalar025_f10: eboss_lrg_dr16_bao_rsd ~ dust_scalar025_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+
+-- Omega_m 0.25, f(z=2.5) = 1.5. Only the five listed redshifts.
+theory dust_scalar025_f15 extends history_des_b4_05_12345 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.growth_ode, calibration.growth_normalization
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8151709252 * (
+      if z == 0.38 then 0.5547828784 else
+      if z == 0.51 then 0.5615051071 else
+      if z == 0.61 then 0.5633958365 else
+      if z == 0.698 then 0.5639261586 else
+      if z == 1.48 then 0.5444959665 else 1 / 0)
+}
+compare boss_scalar025_f15: boss_dr12_bao_rsd ~ dust_scalar025_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  by gaussian_ldlt
+compare qso_scalar025_f15: eboss_dr16_qso_bao_rsd ~ dust_scalar025_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+compare lrg_scalar025_f15: eboss_lrg_dr16_bao_rsd ~ dust_scalar025_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+
+-- Omega_m 0.30, f(z=2.5) = 0.5. Only the five listed redshifts.
+theory dust_scalar030_f5 extends history_restricted {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.growth_ode, calibration.growth_normalization
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8875000869 * (
+      if z == 0.38 then 0.5246378511 else
+      if z == 0.51 then 0.5193233103 else
+      if z == 0.61 then 0.5112610151 else
+      if z == 0.698 then 0.5023334599 else
+      if z == 1.48 then 0.3875022953 else 1 / 0)
+}
+compare boss_scalar030_f5: boss_dr12_bao_rsd ~ dust_scalar030_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  by gaussian_ldlt
+compare qso_scalar030_f5: eboss_dr16_qso_bao_rsd ~ dust_scalar030_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+compare lrg_scalar030_f5: eboss_lrg_dr16_bao_rsd ~ dust_scalar030_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+
+-- Omega_m 0.30, f(z=2.5) = 1. Only the five listed redshifts.
+theory dust_scalar030_f10 extends history_restricted {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.growth_ode, calibration.growth_normalization
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8139579024 * (
+      if z == 0.38 then 0.5647301495 else
+      if z == 0.51 then 0.5645366981 else
+      if z == 0.61 then 0.5604970349 else
+      if z == 0.698 then 0.5552087314 else
+      if z == 1.48 then 0.4767478171 else 1 / 0)
+}
+compare boss_scalar030_f10: boss_dr12_bao_rsd ~ dust_scalar030_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  by gaussian_ldlt
+compare qso_scalar030_f10: eboss_dr16_qso_bao_rsd ~ dust_scalar030_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+compare lrg_scalar030_f10: eboss_lrg_dr16_bao_rsd ~ dust_scalar030_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+
+-- Omega_m 0.30, f(z=2.5) = 1.5. Only the five listed redshifts.
+theory dust_scalar030_f15 extends history_restricted {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.growth_ode, calibration.growth_normalization
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7703148969 * (
+      if z == 0.38 then 0.59208443 else
+      if z == 0.51 then 0.5953850091 else
+      if z == 0.61 then 0.5940899181 else
+      if z == 0.698 then 0.591284613 else
+      if z == 1.48 then 0.5376384902 else 1 / 0)
+}
+compare boss_scalar030_f15: boss_dr12_bao_rsd ~ dust_scalar030_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  by gaussian_ldlt
+compare qso_scalar030_f15: eboss_dr16_qso_bao_rsd ~ dust_scalar030_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+compare lrg_scalar030_f15: eboss_lrg_dr16_bao_rsd ~ dust_scalar030_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  by gaussian_ldlt
+
+compare no_template: eboss_dr16_qso_bao_rsd ~ dust_lcdm_f10
+  expect blocked incompatible_conditioning from regime.eboss_dr16_qso_template
+  by gaussian_ldlt
+compare shared_cmass: boss_dr12_bao_rsd, eboss_lrg_dr16_bao_rsd ~ dust_lcdm_f10
+  expect blocked unknown_dataset_dependence
+  by gaussian_ldlt

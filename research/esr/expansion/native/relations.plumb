@@ -1,0 +1,35 @@
+-- These identities justify transformations, without validating any transfer.
+-- GC and Hubble-flow likelihoods are not part of the strain-only posterior.
+-- Complete the velocity square. d = v_rec - c z, u = measured flow,
+-- t = latent flow. Both factors condition on the same t.
+def var_sum = 72^2 + 150^2
+claim common_velocity: forall d in [-13000,4000], forall u in [-1000,1000],
+    forall t in [-1000,1000],
+    var_sum * (150^2 * (d-t)^2 + 72^2 * (t-u)^2)
+    == 72^2 * 150^2 * (d-u)^2 + (var_sum*t - 150^2*d - 72^2*u)^2
+  expect conditional_result
+  by exact_symbolic
+
+-- The scale cancels for two radial BAO observations using a common ruler.
+claim radial_invariant: forall s in [0.1,100], forall r in [0.001,1], forall t in [0.001,1],
+    (s*t)*r == (s*r)*t
+  expect conditional_result
+  by exact_symbolic
+
+-- x=1+z=1/a. r=q*a^2 in the p=1 branch. Cross multiply the reference ratio.
+claim squared_ratio: forall a in [0.28,1], forall om in [0,1], forall q in [0,50],
+    (a^2*q)^2 * (om + (1-om)*a^3) == a^3 * q^2 * (om*a + (1-om)*a^4)
+  expect conditional_result
+  by exact_symbolic
+claim node_jacobian: forall z in [0,2.5], forall t in [0,1],
+    deriv(t,z*t^3) == 3*z*t^2
+  expect conditional_result
+  by exact_symbolic
+
+-- Write the independently penalized extra step as a single scalar. s,t
+-- are variances, b the unrestricted conditional step and x the tested step.
+claim step_square: forall s in [0,1], forall t in [0,1],
+    forall b in [-5,5], forall x in [-5,5],
+    (s+t)*(t*(x-b)^2+s*x^2) == ((s+t)*x-t*b)^2+s*t*b^2
+  expect conditional_result
+  by exact_symbolic

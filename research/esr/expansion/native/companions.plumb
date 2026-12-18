@@ -1,0 +1,1092 @@
+import points
+import std.astronomy.ladder.megamaser_2020
+import std.cosmology.lss.sixdf_2011_bao
+import std.cosmology.lss.eboss_dr16_elg
+import std.cosmology.lss.eboss_dr16_lya
+
+-- Each comparison stands alone. No combined likelihood with overlapping samples.
+assumption calibration.tmj: calibration
+    "Within each velocity group the weighted 0.55 and 0.70 stacks trace the same formation times, stellar evolution and selection."
+assumption stat.tmj_width: statistical
+    "Use independent stack scales equal to the full public dt widths, as in the paper's code. Conditional sensitivity only."
+assumption regime.maser: regime
+    "The central mass and host share redshift. Use exact angular diameter distance for this flat late history."
+role tmj.contrast: Gyr
+table cohort(z, age, spread, wt)
+  | v250280_i72 => 0.5265332096826426, 3.881017612524462, 0.5928253608744685, 0.03408378333379803
+  | v250280_i73 => 0.5297058616326635, 3.826614481409002, 0.6339438828132722, 0.02980572660609669
+  | v250280_i74 => 0.5326660263082058, 3.7994129158512724, 0.5837685304545563, 0.03514956749593981
+  | v250280_i75 => 0.5357743921631888, 4.017025440313112, 0.6248165553923162, 0.03068289176283244
+  | v250280_i76 => 0.5388725105321185, 3.881017612524462, 0.5848491993708169, 0.03501979061953535
+  | v250280_i77 => 0.5421917020421582, 4.017025440313112, 0.6861122904309807, 0.025445497510638144
+  | v250280_i78 => 0.5456183053432316, 3.6906066536203523, 0.5867821058501228, 0.03478945471987093
+  | v250280_i79 => 0.5488988993298716, 3.908219178082192, 0.6365936289661747, 0.029558117336022646
+  | v250280_i80 => 0.55242357831876, 3.772211350293542, 0.6073927313833805, 0.0324684953945423
+  | v250280_i81 => 0.5557673639742613, 3.826614481409002, 0.626397966062501, 0.030528162644394435
+  | v250280_i82 => 0.5592075431666419, 3.6362035225048928, 0.47283252444654034, 0.05357801995680812
+  | v250280_i83 => 0.5626253375404026, 3.6090019569471625, 0.541424090351843, 0.040862618543059614
+  | v250280_i84 => 0.5662430528564453, 3.7450097847358124, 0.5938110106085652, 0.03397072786676302
+  | v250280_i85 => 0.5696155884318116, 3.7994129158512724, 0.6083850571012865, 0.03236266423892042
+  | v250280_i86 => 0.5732300034605751, 3.6362035225048928, 0.5241988087495648, 0.043592249966899935
+  | v250280_i109 => 0.6757412144804045, 2.9289628180039142, 0.4405450263038513, -0.04682864425165766
+  | v250280_i110 => 0.6821091440856184, 2.901761252446184, 0.37994656963865525, -0.06295745067626084
+  | v250280_i111 => 0.6883413535915952, 3.092172211350294, 0.41889351922912166, -0.05179465049061564
+  | v250280_i112 => 0.6946618144662077, 2.901761252446184, 0.39756382382758026, -0.05750140698324399
+  | v250280_i113 => 0.7013809731256436, 2.901761252446184, 0.413685813270781, -0.05310689792460935
+  | v250280_i114 => 0.708547916036535, 2.874559686888454, 0.3121466354289182, -0.09327706520205943
+  | v250280_i115 => 0.7160172986854719, 2.7929549902152644, 0.29965834479438724, -0.10121373159943449
+  | v250280_i116 => 0.7237699857532107, 2.7929549902152644, 0.4057009921275374, -0.05521792086824043
+  | v280320_i76 => 0.5254882950456395, 4.234637964774951, 0.6738452595363418, 0.02435839069126378
+  | v280320_i77 => 0.5289542395020744, 4.56105675146771, 0.6861960760560448, 0.023489430443064566
+  | v280320_i78 => 0.5322963257481113, 4.452250489236791, 0.7089780496929379, 0.022004087743679596
+  | v280320_i79 => 0.5355338387319142, 4.6426614481409, 0.753597834803978, 0.019475546937256626
+  | v280320_i80 => 0.5388980198337834, 4.58825831702544, 0.7012440852961825, 0.02249212687035467
+  | v280320_i81 => 0.5422350442710678, 4.452250489236791, 0.7014718739110508, 0.022477521527651714
+  | v280320_i82 => 0.5454499262013777, 4.261839530332681, 0.6304841470316918, 0.027824066634602705
+  | v280320_i83 => 0.5488780318859577, 4.28904109589041, 0.617013187204253, 0.029052268859239103
+  | v280320_i84 => 0.5526233261076723, 4.343444227005871, 0.6736233823603941, 0.024374439602729617
+  | v280320_i85 => 0.5564026920457151, 4.47945205479452, 0.6683045377495143, 0.02476396188951365
+  | v280320_i86 => 0.560198459278106, 4.425048923679061, 0.7073200994685083, 0.02210736330042796
+  | v280320_i87 => 0.5635642918744217, 4.207436399217221, 0.5836532471677747, 0.032468268949879
+  | v280320_i88 => 0.5668405577689513, 4.098630136986301, 0.6290561882868388, 0.027950531377926396
+  | v280320_i89 => 0.5704454523517283, 4.28904109589041, 0.6077676814113966, 0.02994289188478834
+  | v280320_i90 => 0.574520304460599, 4.261839530332681, 0.7164763131176315, 0.021545931398993932
+  | v280320_i112 => 0.6775561077166826, 3.3913894324853233, 0.4702439242483005, -0.04525232642197253
+  | v280320_i113 => 0.6838640872637782, 3.3097847358121335, 0.4159743680875345, -0.05783012830147391
+  | v280320_i114 => 0.6902449310359366, 3.500195694716243, 0.4561392663591981, -0.04809416375062893
+  | v280320_i115 => 0.6967830469817697, 3.3097847358121335, 0.4406609803693313, -0.051532131282887146
+  | v280320_i116 => 0.7038541168159269, 3.2009784735812135, 0.43103055784157984, -0.05386059864909805
+  | v280320_i117 => 0.7113187712511447, 3.2553816046966735, 0.379825720200206, -0.0693615128787984
+  | v280320_i118 => 0.7189575839216877, 3.2009784735812135, 0.4547147723654854, -0.04839596682651272
+  | v320355_i32 => 0.5298071881994453, 4.83307240704501, 0.7652940593042734, 0.01995841060345032
+  | v320355_i33 => 0.5378281607805457, 5.050684931506849, 0.8359883630212996, 0.01672561797889677
+  | v320355_i34 => 0.5458861545325099, 5.02348336594912, 0.8344216132431646, 0.016788486580540194
+  | v320355_i35 => 0.5545678288758975, 4.86027397260274, 0.8566702832272899, 0.01592777943914674
+  | v320355_i36 => 0.5628497753534866, 4.86027397260274, 0.8829649702335187, 0.01499324676475343
+  | v320355_i37 => 0.571809906893795, 4.72426614481409, 0.776593165584317, 0.019381862525719003
+  | v320355_i47 => 0.6799071223412744, 3.7450097847358124, 0.5629545806290266, -0.029590718973871055
+  | v320355_i48 => 0.693825857839509, 3.7178082191780826, 0.4976111825442713, -0.037872325134165705
+  | v320355_i49 => 0.7083515226405512, 3.7450097847358124, 0.5081873843604048, -0.036312359784469714
+def stack_age = sum(s in cohort, s["wt"] * s["age"])
+def stack_var = sum(s in cohort, (s["wt"] * s["spread"])^2)
+inference stack_contrast: tmj.contrast {
+  value stack_age * 1 Gyr
+  noise gaussian(sigma = sqrt(stack_var) * 1 Gyr) assuming stat.tmj_width
+  derived from benchmark.desi_lrg_ages
+  conditioned on matched requires calibration.tmj, regime.stellar_clock
+}
+table band_250280_l(z, age, spread)
+  | i72 => 0.5265332096826426, 3.881017612524462, 0.5928253608744685
+  | i73 => 0.5297058616326635, 3.826614481409002, 0.6339438828132722
+  | i74 => 0.5326660263082058, 3.7994129158512724, 0.5837685304545563
+  | i75 => 0.5357743921631888, 4.017025440313112, 0.6248165553923162
+  | i76 => 0.5388725105321185, 3.881017612524462, 0.5848491993708169
+  | i77 => 0.5421917020421582, 4.017025440313112, 0.6861122904309807
+  | i78 => 0.5456183053432316, 3.6906066536203523, 0.5867821058501228
+  | i79 => 0.5488988993298716, 3.908219178082192, 0.6365936289661747
+  | i80 => 0.55242357831876, 3.772211350293542, 0.6073927313833805
+  | i81 => 0.5557673639742613, 3.826614481409002, 0.626397966062501
+  | i82 => 0.5592075431666419, 3.6362035225048928, 0.47283252444654034
+  | i83 => 0.5626253375404026, 3.6090019569471625, 0.541424090351843
+  | i84 => 0.5662430528564453, 3.7450097847358124, 0.5938110106085652
+  | i85 => 0.5696155884318116, 3.7994129158512724, 0.6083850571012865
+  | i86 => 0.5732300034605751, 3.6362035225048928, 0.5241988087495648
+table band_250280_h(z, age, spread)
+  | i109 => 0.6757412144804045, 2.9289628180039142, 0.4405450263038513
+  | i110 => 0.6821091440856184, 2.901761252446184, 0.37994656963865525
+  | i111 => 0.6883413535915952, 3.092172211350294, 0.41889351922912166
+  | i112 => 0.6946618144662077, 2.901761252446184, 0.39756382382758026
+  | i113 => 0.7013809731256436, 2.901761252446184, 0.413685813270781
+  | i114 => 0.708547916036535, 2.874559686888454, 0.3121466354289182
+  | i115 => 0.7160172986854719, 2.7929549902152644, 0.29965834479438724
+  | i116 => 0.7237699857532107, 2.7929549902152644, 0.4057009921275374
+table band_280320_l(z, age, spread)
+  | i76 => 0.5254882950456395, 4.234637964774951, 0.6738452595363418
+  | i77 => 0.5289542395020744, 4.56105675146771, 0.6861960760560448
+  | i78 => 0.5322963257481113, 4.452250489236791, 0.7089780496929379
+  | i79 => 0.5355338387319142, 4.6426614481409, 0.753597834803978
+  | i80 => 0.5388980198337834, 4.58825831702544, 0.7012440852961825
+  | i81 => 0.5422350442710678, 4.452250489236791, 0.7014718739110508
+  | i82 => 0.5454499262013777, 4.261839530332681, 0.6304841470316918
+  | i83 => 0.5488780318859577, 4.28904109589041, 0.617013187204253
+  | i84 => 0.5526233261076723, 4.343444227005871, 0.6736233823603941
+  | i85 => 0.5564026920457151, 4.47945205479452, 0.6683045377495143
+  | i86 => 0.560198459278106, 4.425048923679061, 0.7073200994685083
+  | i87 => 0.5635642918744217, 4.207436399217221, 0.5836532471677747
+  | i88 => 0.5668405577689513, 4.098630136986301, 0.6290561882868388
+  | i89 => 0.5704454523517283, 4.28904109589041, 0.6077676814113966
+  | i90 => 0.574520304460599, 4.261839530332681, 0.7164763131176315
+table band_280320_h(z, age, spread)
+  | i112 => 0.6775561077166826, 3.3913894324853233, 0.4702439242483005
+  | i113 => 0.6838640872637782, 3.3097847358121335, 0.4159743680875345
+  | i114 => 0.6902449310359366, 3.500195694716243, 0.4561392663591981
+  | i115 => 0.6967830469817697, 3.3097847358121335, 0.4406609803693313
+  | i116 => 0.7038541168159269, 3.2009784735812135, 0.43103055784157984
+  | i117 => 0.7113187712511447, 3.2553816046966735, 0.379825720200206
+  | i118 => 0.7189575839216877, 3.2009784735812135, 0.4547147723654854
+table band_320355_l(z, age, spread)
+  | i32 => 0.5298071881994453, 4.83307240704501, 0.7652940593042734
+  | i33 => 0.5378281607805457, 5.050684931506849, 0.8359883630212996
+  | i34 => 0.5458861545325099, 5.02348336594912, 0.8344216132431646
+  | i35 => 0.5545678288758975, 4.86027397260274, 0.8566702832272899
+  | i36 => 0.5628497753534866, 4.86027397260274, 0.8829649702335187
+  | i37 => 0.571809906893795, 4.72426614481409, 0.776593165584317
+table band_320355_h(z, age, spread)
+  | i47 => 0.6799071223412744, 3.7450097847358124, 0.5629545806290266
+  | i48 => 0.693825857839509, 3.7178082191780826, 0.4976111825442713
+  | i49 => 0.7083515226405512, 3.7450097847358124, 0.5081873843604048
+def equal_time = (0.022222222222222223) * sum(a in band_250280_l, a["age"]) + (-0.041666666666666664) * sum(a in band_250280_h, a["age"]) + (0.022222222222222223) * sum(a in band_280320_l, a["age"]) + (-0.047619047619047616) * sum(a in band_280320_h, a["age"]) + (0.05555555555555555) * sum(a in band_320355_l, a["age"]) + (-0.1111111111111111) * sum(a in band_320355_h, a["age"])
+def equal_var = (0.022222222222222223)^2 * sum(a in band_250280_l, a["spread"]^2) + (-0.041666666666666664)^2 * sum(a in band_250280_h, a["spread"]^2) + (0.022222222222222223)^2 * sum(a in band_280320_l, a["spread"]^2) + (-0.047619047619047616)^2 * sum(a in band_280320_h, a["spread"]^2) + (0.05555555555555555)^2 * sum(a in band_320355_l, a["spread"]^2) + (-0.1111111111111111)^2 * sum(a in band_320355_h, a["spread"]^2)
+
+role tmj.balanced: Gyr
+inference equal_contrast: tmj.balanced {
+  value equal_time * 1 Gyr
+  noise gaussian(sigma = sqrt(equal_var) * 1 Gyr) assuming stat.tmj_width
+  derived from benchmark.desi_lrg_ages
+  conditioned on matched requires calibration.tmj, regime.stellar_clock
+}
+
+theory trial_des_lcdm extends history_des_lcdm {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.033998853967166835
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.02772087726123907
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.022366174446572473
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_lcdm: stack_contrast ~ trial_des_lcdm
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_lcdm: equal_contrast ~ trial_des_lcdm
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_lcdm: moresco_2020_cc15_bounded ~ trial_des_lcdm
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_lcdm: sixdf_2011_bao ~ trial_des_lcdm
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_lcdm: eboss_dr16_lya_bao ~ trial_des_lcdm
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_lcdm: eboss_dr16_elg_bao ~ trial_des_lcdm
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_lcdm: mcp2020_ugc3789_distance ~ trial_des_lcdm
+  by exclusion_contour
+compare ngc6264_des_lcdm: mcp2020_ngc6264_distance ~ trial_des_lcdm
+  by exclusion_contour
+compare ngc6323_des_lcdm: mcp2020_ngc6323_distance ~ trial_des_lcdm
+  by exclusion_contour
+compare ngc5765b_des_lcdm: mcp2020_ngc5765b_distance ~ trial_des_lcdm
+  by exclusion_contour
+compare cgcg074064_des_lcdm: mcp2020_cgcg074064_distance ~ trial_des_lcdm
+  by exclusion_contour
+compare flow_des_lcdm: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_lcdm
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_stretch extends history_des_stretch {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.03175694798475943
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.026023002886883834
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.02413017270640074
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.01946524158497648
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_stretch: stack_contrast ~ trial_des_stretch
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_stretch: equal_contrast ~ trial_des_stretch
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_stretch: moresco_2020_cc15_bounded ~ trial_des_stretch
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_stretch: sixdf_2011_bao ~ trial_des_stretch
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_stretch: eboss_dr16_lya_bao ~ trial_des_stretch
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_stretch: eboss_dr16_elg_bao ~ trial_des_stretch
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_stretch: mcp2020_ugc3789_distance ~ trial_des_stretch
+  by exclusion_contour
+compare ngc6264_des_stretch: mcp2020_ngc6264_distance ~ trial_des_stretch
+  by exclusion_contour
+compare ngc6323_des_stretch: mcp2020_ngc6323_distance ~ trial_des_stretch
+  by exclusion_contour
+compare ngc5765b_des_stretch: mcp2020_ngc5765b_distance ~ trial_des_stretch
+  by exclusion_contour
+compare cgcg074064_des_stretch: mcp2020_cgcg074064_distance ~ trial_des_stretch
+  by exclusion_contour
+compare flow_des_stretch: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_stretch
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_fluid extends history_des_fluid {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.033998853967166835
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.026023002886883834
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.027451854075979755
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.02214803270866247
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_fluid: stack_contrast ~ trial_des_fluid
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_fluid: equal_contrast ~ trial_des_fluid
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_fluid: moresco_2020_cc15_bounded ~ trial_des_fluid
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_fluid: sixdf_2011_bao ~ trial_des_fluid
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_fluid: eboss_dr16_lya_bao ~ trial_des_fluid
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_fluid: eboss_dr16_elg_bao ~ trial_des_fluid
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_fluid: mcp2020_ugc3789_distance ~ trial_des_fluid
+  by exclusion_contour
+compare ngc6264_des_fluid: mcp2020_ngc6264_distance ~ trial_des_fluid
+  by exclusion_contour
+compare ngc6323_des_fluid: mcp2020_ngc6323_distance ~ trial_des_fluid
+  by exclusion_contour
+compare ngc5765b_des_fluid: mcp2020_ngc5765b_distance ~ trial_des_fluid
+  by exclusion_contour
+compare cgcg074064_des_fluid: mcp2020_cgcg074064_distance ~ trial_des_fluid
+  by exclusion_contour
+compare flow_des_fluid: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_fluid
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_cpl extends history_des_cpl {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.02602300288688383
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.027298564370343687
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.02201851844606406
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_cpl: stack_contrast ~ trial_des_cpl
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_cpl: equal_contrast ~ trial_des_cpl
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_cpl: moresco_2020_cc15_bounded ~ trial_des_cpl
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_cpl: sixdf_2011_bao ~ trial_des_cpl
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_cpl: eboss_dr16_lya_bao ~ trial_des_cpl
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_cpl: eboss_dr16_elg_bao ~ trial_des_cpl
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_cpl: mcp2020_ugc3789_distance ~ trial_des_cpl
+  by exclusion_contour
+compare ngc6264_des_cpl: mcp2020_ngc6264_distance ~ trial_des_cpl
+  by exclusion_contour
+compare ngc6323_des_cpl: mcp2020_ngc6323_distance ~ trial_des_cpl
+  by exclusion_contour
+compare ngc5765b_des_cpl: mcp2020_ngc5765b_distance ~ trial_des_cpl
+  by exclusion_contour
+compare cgcg074064_des_cpl: mcp2020_cgcg074064_distance ~ trial_des_cpl
+  by exclusion_contour
+compare flow_des_cpl: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_cpl
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_b2_02_12 extends history_des_b2_02_12 {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.02733723029839925
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.022053588790488167
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_b2_02_12: stack_contrast ~ trial_des_b2_02_12
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_b2_02_12: equal_contrast ~ trial_des_b2_02_12
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_b2_02_12: moresco_2020_cc15_bounded ~ trial_des_b2_02_12
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_b2_02_12: sixdf_2011_bao ~ trial_des_b2_02_12
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_b2_02_12: eboss_dr16_lya_bao ~ trial_des_b2_02_12
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_b2_02_12: eboss_dr16_elg_bao ~ trial_des_b2_02_12
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_b2_02_12: mcp2020_ugc3789_distance ~ trial_des_b2_02_12
+  by exclusion_contour
+compare ngc6264_des_b2_02_12: mcp2020_ngc6264_distance ~ trial_des_b2_02_12
+  by exclusion_contour
+compare ngc6323_des_b2_02_12: mcp2020_ngc6323_distance ~ trial_des_b2_02_12
+  by exclusion_contour
+compare ngc5765b_des_b2_02_12: mcp2020_ngc5765b_distance ~ trial_des_b2_02_12
+  by exclusion_contour
+compare cgcg074064_des_b2_02_12: mcp2020_cgcg074064_distance ~ trial_des_b2_02_12
+  by exclusion_contour
+compare flow_des_b2_02_12: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b2_02_12
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_b4_05_12345 extends history_des_b4_05_12345 {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.011073994396483468
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.0339988539671649
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.026023002886885634
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.027160508263793702
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.021861939538782925
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_b4_05_12345: stack_contrast ~ trial_des_b4_05_12345
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_b4_05_12345: equal_contrast ~ trial_des_b4_05_12345
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_b4_05_12345: moresco_2020_cc15_bounded ~ trial_des_b4_05_12345
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_b4_05_12345: sixdf_2011_bao ~ trial_des_b4_05_12345
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_b4_05_12345: eboss_dr16_lya_bao ~ trial_des_b4_05_12345
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_b4_05_12345: eboss_dr16_elg_bao ~ trial_des_b4_05_12345
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_b4_05_12345: mcp2020_ugc3789_distance ~ trial_des_b4_05_12345
+  by exclusion_contour
+compare ngc6264_des_b4_05_12345: mcp2020_ngc6264_distance ~ trial_des_b4_05_12345
+  by exclusion_contour
+compare ngc6323_des_b4_05_12345: mcp2020_ngc6323_distance ~ trial_des_b4_05_12345
+  by exclusion_contour
+compare ngc5765b_des_b4_05_12345: mcp2020_ngc5765b_distance ~ trial_des_b4_05_12345
+  by exclusion_contour
+compare cgcg074064_des_b4_05_12345: mcp2020_cgcg074064_distance ~ trial_des_b4_05_12345
+  by exclusion_contour
+compare flow_des_b4_05_12345: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b4_05_12345
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_b5_12_123456789abc extends history_des_b5_12_123456789abc {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.01146178152456115
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.03399885396716704
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.02602300288688384
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.027452579711847207
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.022373435854078853
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_b5_12_123456789abc: stack_contrast ~ trial_des_b5_12_123456789abc
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_b5_12_123456789abc: equal_contrast ~ trial_des_b5_12_123456789abc
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_b5_12_123456789abc: moresco_2020_cc15_bounded ~ trial_des_b5_12_123456789abc
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_b5_12_123456789abc: sixdf_2011_bao ~ trial_des_b5_12_123456789abc
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_b5_12_123456789abc: eboss_dr16_lya_bao ~ trial_des_b5_12_123456789abc
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_b5_12_123456789abc: eboss_dr16_elg_bao ~ trial_des_b5_12_123456789abc
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_b5_12_123456789abc: mcp2020_ugc3789_distance ~ trial_des_b5_12_123456789abc
+  by exclusion_contour
+compare ngc6264_des_b5_12_123456789abc: mcp2020_ngc6264_distance ~ trial_des_b5_12_123456789abc
+  by exclusion_contour
+compare ngc6323_des_b5_12_123456789abc: mcp2020_ngc6323_distance ~ trial_des_b5_12_123456789abc
+  by exclusion_contour
+compare ngc5765b_des_b5_12_123456789abc: mcp2020_ngc5765b_distance ~ trial_des_b5_12_123456789abc
+  by exclusion_contour
+compare cgcg074064_des_b5_12_123456789abc: mcp2020_cgcg074064_distance ~ trial_des_b5_12_123456789abc
+  by exclusion_contour
+compare flow_des_b5_12_123456789abc: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b5_12_123456789abc
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_step_lcdm extends history_des_step_lcdm {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.02602300288688384
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.027862009077727356
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.02248004289148348
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_step_lcdm: stack_contrast ~ trial_des_step_lcdm
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_step_lcdm: equal_contrast ~ trial_des_step_lcdm
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_step_lcdm: moresco_2020_cc15_bounded ~ trial_des_step_lcdm
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_step_lcdm: sixdf_2011_bao ~ trial_des_step_lcdm
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_step_lcdm: eboss_dr16_lya_bao ~ trial_des_step_lcdm
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_step_lcdm: eboss_dr16_elg_bao ~ trial_des_step_lcdm
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_step_lcdm: mcp2020_ugc3789_distance ~ trial_des_step_lcdm
+  by exclusion_contour
+compare ngc6264_des_step_lcdm: mcp2020_ngc6264_distance ~ trial_des_step_lcdm
+  by exclusion_contour
+compare ngc6323_des_step_lcdm: mcp2020_ngc6323_distance ~ trial_des_step_lcdm
+  by exclusion_contour
+compare ngc5765b_des_step_lcdm: mcp2020_ngc5765b_distance ~ trial_des_step_lcdm
+  by exclusion_contour
+compare cgcg074064_des_step_lcdm: mcp2020_cgcg074064_distance ~ trial_des_step_lcdm
+  by exclusion_contour
+compare flow_des_step_lcdm: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_lcdm
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_step_stretch extends history_des_step_stretch {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.032080660819306814
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.02602300288688383
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.024372447128912438
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.019658871875692933
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_step_stretch: stack_contrast ~ trial_des_step_stretch
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_step_stretch: equal_contrast ~ trial_des_step_stretch
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_step_stretch: moresco_2020_cc15_bounded ~ trial_des_step_stretch
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_step_stretch: sixdf_2011_bao ~ trial_des_step_stretch
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_step_stretch: eboss_dr16_lya_bao ~ trial_des_step_stretch
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_step_stretch: eboss_dr16_elg_bao ~ trial_des_step_stretch
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_step_stretch: mcp2020_ugc3789_distance ~ trial_des_step_stretch
+  by exclusion_contour
+compare ngc6264_des_step_stretch: mcp2020_ngc6264_distance ~ trial_des_step_stretch
+  by exclusion_contour
+compare ngc6323_des_step_stretch: mcp2020_ngc6323_distance ~ trial_des_step_stretch
+  by exclusion_contour
+compare ngc5765b_des_step_stretch: mcp2020_ngc5765b_distance ~ trial_des_step_stretch
+  by exclusion_contour
+compare cgcg074064_des_step_stretch: mcp2020_cgcg074064_distance ~ trial_des_step_stretch
+  by exclusion_contour
+compare flow_des_step_stretch: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_stretch
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_step_fluid extends history_des_step_fluid {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.011073994396483452
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.033998853967166835
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.02776043447034221
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.022397746751085378
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_step_fluid: stack_contrast ~ trial_des_step_fluid
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_step_fluid: equal_contrast ~ trial_des_step_fluid
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_step_fluid: moresco_2020_cc15_bounded ~ trial_des_step_fluid
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_step_fluid: sixdf_2011_bao ~ trial_des_step_fluid
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_step_fluid: eboss_dr16_lya_bao ~ trial_des_step_fluid
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_step_fluid: eboss_dr16_elg_bao ~ trial_des_step_fluid
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_step_fluid: mcp2020_ugc3789_distance ~ trial_des_step_fluid
+  by exclusion_contour
+compare ngc6264_des_step_fluid: mcp2020_ngc6264_distance ~ trial_des_step_fluid
+  by exclusion_contour
+compare ngc6323_des_step_fluid: mcp2020_ngc6323_distance ~ trial_des_step_fluid
+  by exclusion_contour
+compare ngc5765b_des_step_fluid: mcp2020_ngc5765b_distance ~ trial_des_step_fluid
+  by exclusion_contour
+compare cgcg074064_des_step_fluid: mcp2020_cgcg074064_distance ~ trial_des_step_fluid
+  by exclusion_contour
+compare flow_des_step_fluid: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_fluid
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_step_cpl extends history_des_step_cpl {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.027807242402372468
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.02243680362237967
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_step_cpl: stack_contrast ~ trial_des_step_cpl
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_step_cpl: equal_contrast ~ trial_des_step_cpl
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_step_cpl: moresco_2020_cc15_bounded ~ trial_des_step_cpl
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_step_cpl: sixdf_2011_bao ~ trial_des_step_cpl
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_step_cpl: eboss_dr16_lya_bao ~ trial_des_step_cpl
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_step_cpl: eboss_dr16_elg_bao ~ trial_des_step_cpl
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_step_cpl: mcp2020_ugc3789_distance ~ trial_des_step_cpl
+  by exclusion_contour
+compare ngc6264_des_step_cpl: mcp2020_ngc6264_distance ~ trial_des_step_cpl
+  by exclusion_contour
+compare ngc6323_des_step_cpl: mcp2020_ngc6323_distance ~ trial_des_step_cpl
+  by exclusion_contour
+compare ngc5765b_des_step_cpl: mcp2020_ngc5765b_distance ~ trial_des_step_cpl
+  by exclusion_contour
+compare cgcg074064_des_step_cpl: mcp2020_cgcg074064_distance ~ trial_des_step_cpl
+  by exclusion_contour
+compare flow_des_step_cpl: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_cpl
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_step_b2_02_12 extends history_des_step_b2_02_12 {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.011073994396483456
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.027533421867245663
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.022212747041780164
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_step_b2_02_12: stack_contrast ~ trial_des_step_b2_02_12
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_step_b2_02_12: equal_contrast ~ trial_des_step_b2_02_12
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_step_b2_02_12: moresco_2020_cc15_bounded ~ trial_des_step_b2_02_12
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_step_b2_02_12: sixdf_2011_bao ~ trial_des_step_b2_02_12
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_step_b2_02_12: eboss_dr16_lya_bao ~ trial_des_step_b2_02_12
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_step_b2_02_12: eboss_dr16_elg_bao ~ trial_des_step_b2_02_12
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_step_b2_02_12: mcp2020_ugc3789_distance ~ trial_des_step_b2_02_12
+  by exclusion_contour
+compare ngc6264_des_step_b2_02_12: mcp2020_ngc6264_distance ~ trial_des_step_b2_02_12
+  by exclusion_contour
+compare ngc6323_des_step_b2_02_12: mcp2020_ngc6323_distance ~ trial_des_step_b2_02_12
+  by exclusion_contour
+compare ngc5765b_des_step_b2_02_12: mcp2020_ngc5765b_distance ~ trial_des_step_b2_02_12
+  by exclusion_contour
+compare cgcg074064_des_step_b2_02_12: mcp2020_cgcg074064_distance ~ trial_des_step_b2_02_12
+  by exclusion_contour
+compare flow_des_step_b2_02_12: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b2_02_12
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_step_b4_05_12345 extends history_des_step_b4_05_12345 {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.01107399439648346
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.033998853967166856
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.02602300288688402
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.02795277626334709
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.022529762525302796
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_step_b4_05_12345: stack_contrast ~ trial_des_step_b4_05_12345
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_step_b4_05_12345: equal_contrast ~ trial_des_step_b4_05_12345
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_step_b4_05_12345: moresco_2020_cc15_bounded ~ trial_des_step_b4_05_12345
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_step_b4_05_12345: sixdf_2011_bao ~ trial_des_step_b4_05_12345
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_step_b4_05_12345: eboss_dr16_lya_bao ~ trial_des_step_b4_05_12345
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_step_b4_05_12345: eboss_dr16_elg_bao ~ trial_des_step_b4_05_12345
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_step_b4_05_12345: mcp2020_ugc3789_distance ~ trial_des_step_b4_05_12345
+  by exclusion_contour
+compare ngc6264_des_step_b4_05_12345: mcp2020_ngc6264_distance ~ trial_des_step_b4_05_12345
+  by exclusion_contour
+compare ngc6323_des_step_b4_05_12345: mcp2020_ngc6323_distance ~ trial_des_step_b4_05_12345
+  by exclusion_contour
+compare ngc5765b_des_step_b4_05_12345: mcp2020_ngc5765b_distance ~ trial_des_step_b4_05_12345
+  by exclusion_contour
+compare cgcg074064_des_step_b4_05_12345: mcp2020_cgcg074064_distance ~ trial_des_step_b4_05_12345
+  by exclusion_contour
+compare flow_des_step_b4_05_12345: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b4_05_12345
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_des_step_b5_12_123456789abc extends history_des_step_b5_12_123456789abc {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.011543970411479067
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.03399885396716693
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.026023002886883844
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.02788791231072821
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.022683176446710692
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_des_step_b5_12_123456789abc: stack_contrast ~ trial_des_step_b5_12_123456789abc
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_des_step_b5_12_123456789abc: equal_contrast ~ trial_des_step_b5_12_123456789abc
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_des_step_b5_12_123456789abc: moresco_2020_cc15_bounded ~ trial_des_step_b5_12_123456789abc
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_des_step_b5_12_123456789abc: sixdf_2011_bao ~ trial_des_step_b5_12_123456789abc
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_des_step_b5_12_123456789abc: eboss_dr16_lya_bao ~ trial_des_step_b5_12_123456789abc
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_des_step_b5_12_123456789abc: eboss_dr16_elg_bao ~ trial_des_step_b5_12_123456789abc
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_des_step_b5_12_123456789abc: mcp2020_ugc3789_distance ~ trial_des_step_b5_12_123456789abc
+  by exclusion_contour
+compare ngc6264_des_step_b5_12_123456789abc: mcp2020_ngc6264_distance ~ trial_des_step_b5_12_123456789abc
+  by exclusion_contour
+compare ngc6323_des_step_b5_12_123456789abc: mcp2020_ngc6323_distance ~ trial_des_step_b5_12_123456789abc
+  by exclusion_contour
+compare ngc5765b_des_step_b5_12_123456789abc: mcp2020_ngc5765b_distance ~ trial_des_step_b5_12_123456789abc
+  by exclusion_contour
+compare cgcg074064_des_step_b5_12_123456789abc: mcp2020_cgcg074064_distance ~ trial_des_step_b5_12_123456789abc
+  by exclusion_contour
+compare flow_des_step_b5_12_123456789abc: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b5_12_123456789abc
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
+
+theory trial_restricted extends history_restricted {
+  assume calibration.tmj, regime.geometry, regime.stellar_clock, numeric.integration,
+      regime.maser, calibration.mcp2020_disks, stat.mcp2020_fiducial_flow,
+      regime.template_near_fiducial, ontology.cold_dark_matter
+  def age_shift(z): Gyr = (ln(1.55)-ln(1+z))/2 * sum(k in gauss_legendre_8,
+      k["weight"] * clock_element(ln(1.55) + ln((1+z)/1.55) * (k["node"]+1)/2))
+  def clock_element(t): Gyr = r(exp(t) - 1) / (h * (1 km/s/Mpc))
+  predict tmj.contrast = sum(s in cohort, s["wt"] * age_shift(s["z"]))
+  predict tmj.balanced = (0.022222222222222223) * sum(a in band_250280_l, age_shift(a["z"])) + (-0.041666666666666664) * sum(a in band_250280_h, age_shift(a["z"])) + (0.022222222222222223) * sum(a in band_280320_l, age_shift(a["z"])) + (-0.047619047619047616) * sum(a in band_280320_h, age_shift(a["z"])) + (0.05555555555555555) * sum(a in band_320355_l, age_shift(a["z"])) + (-0.1111111111111111) * sum(a in band_320355_h, age_shift(a["z"]))
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  predict bao.eboss_elg_dv_over_rd = norm * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(norm * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(norm * radial(2.334))
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_recession = c * z_ugc3789
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_recession = c * z_ngc6264
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_recession = c * z_ngc6323
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  def z_ngc5765b = 0.027161902175186055
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  def z_cgcg074064 = 0.021880092565512304
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+}
+compare age_restricted: stack_contrast ~ trial_restricted
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare equal_restricted: equal_contrast ~ trial_restricted
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare box_restricted: moresco_2020_cc15_bounded ~ trial_restricted
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  by gaussian_ldlt
+compare sixdf_restricted: sixdf_2011_bao ~ trial_restricted
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 3.841
+  by gaussian_ldlt
+compare forest_restricted: eboss_dr16_lya_bao ~ trial_restricted
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+compare elg_restricted: eboss_dr16_elg_bao ~ trial_restricted
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare ugc3789_restricted: mcp2020_ugc3789_distance ~ trial_restricted
+  by exclusion_contour
+compare ngc6264_restricted: mcp2020_ngc6264_distance ~ trial_restricted
+  by exclusion_contour
+compare ngc6323_restricted: mcp2020_ngc6323_distance ~ trial_restricted
+  by exclusion_contour
+compare ngc5765b_restricted: mcp2020_ngc5765b_distance ~ trial_restricted
+  by exclusion_contour
+compare cgcg074064_restricted: mcp2020_cgcg074064_distance ~ trial_restricted
+  by exclusion_contour
+compare flow_restricted: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_restricted
+  accept chi2 <= 11.0705
+  by gaussian_ldlt
