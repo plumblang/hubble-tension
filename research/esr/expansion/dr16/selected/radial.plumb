@@ -1,0 +1,57 @@
+import std.cosmology.lss.eboss_dr16_qso
+import std.cosmology.lss.growth
+import std.cosmology.flrw
+import std.math.quadrature (gauss_legendre_8)
+import models
+
+assumption regime.late_radial: regime
+    "Expansion in FLRW, at the two effective redshifts, with a single unknown positive c/(H0 r_d) and 0 <= z <= 2.5."
+assumption regime.bao_only: regime
+    "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging."
+assumption stat.radial_blocks: statistical
+    "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion."
+
+artifact pair_axes: Axes
+  from "axes.json"
+  rows 2
+
+artifact plus_values: Table
+  from "plus.table.json"
+  axes pair_axes
+  rows 2
+artifact plus_cov: Matrix
+  from "plus.cov.json"
+  axes pair_axes
+
+inference dr16_plus: Vector[pair_axes, Dimensionless] {
+  derived from eboss_lrg_dr16_catalogue, benchmark.eboss_dr16_qso_clustering
+  value plus_values["value"]
+  noise gaussian(cov = plus_cov) assuming stat.radial_blocks
+  conditioned on radial_plus requires regime.template_near_fiducial,
+      ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+}
+
+artifact bao_values: Table
+  from "bao.table.json"
+  axes pair_axes
+  rows 2
+artifact bao_cov: Matrix
+  from "bao.cov.json"
+  axes pair_axes
+
+inference dr16_bao: Vector[pair_axes, Dimensionless] {
+  derived from eboss_lrg_dr16_catalogue, benchmark.eboss_dr16_qso_clustering
+  value bao_values["value"]
+  noise gaussian(cov = bao_cov) assuming stat.radial_blocks
+  conditioned on radial_bao requires regime.template_near_fiducial,
+      ontology.cold_dark_matter, regime.bao_only
+}
+
+theory distance_law {
+  param amplitude
+  def h = 70
+  def r(z) = 1
+  def radial(z) = z
+  predict bao.d_h_over_r_d(z) = amplitude * r(z)
+      assuming regime.late_radial, regime.template_near_fiducial, ontology.cold_dark_matter
+}

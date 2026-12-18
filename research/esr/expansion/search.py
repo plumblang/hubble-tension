@@ -39,14 +39,15 @@ FOLDS = ("lya", "clocks", "sn")
 
 
 class Study:
-    def __init__(self, args):
+    def __init__(self, args, *, write_overlap=True):
         self.args = args
         self.lib = get_data(args)
         self.sn = read_sn(args.cache)
         self.cc, self.extra = clocks(self.lib, args.cache)
         self.bao = self.lib.block("desi_dr2_bao")
         self.photometry = {}
-        overlap(args.out, self.sn)
+        if write_overlap:
+            overlap(args.out, self.sn)
 
     def panel(self, plan, nodes=80):
         key = plan.sn, plan.step, plan.omit == "sn", nodes

@@ -1,0 +1,460 @@
+import radial
+
+compare missing_reconstruction: dr16_plus ~ distance_law
+  at amplitude = 15
+  accept chi2 <= 9
+  expect blocked incompatible_conditioning
+  by gaussian_ldlt
+compare overlapping_reductions: dr16_bao, dr16_plus ~ distance_law
+  at amplitude = 15
+  assuming regime.bao_only, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by gaussian_ldlt
+theory expansion_des_late_constant extends distance_law {
+  override def h = 79.24006195
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare des_late_constant_bao: dr16_bao ~ expansion_des_late_constant
+  at amplitude = 16.40084764
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+compare des_late_constant_plus: dr16_plus ~ expansion_des_late_constant
+  at amplitude = 16.49562993
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+
+theory expansion_des_late_lcdm extends distance_law {
+  override def h = 67.28453147
+  override def r(z) = 1 / E_flat(z, 0.33050204)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_lcdm_bao: dr16_bao ~ expansion_des_late_lcdm
+  at amplitude = 29.89791316
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_lcdm_plus: dr16_plus ~ expansion_des_late_lcdm
+  at amplitude = 30.39215942
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_stretch extends distance_law {
+  override def h = 67.83850376
+  override def r(z) = h * exp(-stretch(1 + z, 4602.062592395533, 0.1670140599) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_stretch_bao: dr16_bao ~ expansion_des_late_stretch
+  at amplitude = 27.83717972
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_stretch_plus: dr16_plus ~ expansion_des_late_stretch
+  at amplitude = 28.20384412
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_cpl extends distance_law {
+  override def h = 65.65610438
+  override def r(z) = 1 / sqrt(0.4444866529 * (1+z)^3 + (1-0.4444866529) * exp(3 * (1 + (-0.6653856436) + (-5.0)) * ln(1+z) - 3 * (-5.0) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_cpl_bao: dr16_bao ~ expansion_des_late_cpl
+  at amplitude = 30.75717744
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+compare des_late_cpl_plus: dr16_plus ~ expansion_des_late_cpl
+  at amplitude = 31.3101933
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+
+theory expansion_des_late_b4_05_12345 extends distance_law {
+  override def h = 65.69588462
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((126125063 / 100000000) + u * ((-2546985071 / 500000000) + u * ((1897363041 / 62500000) + u * ((-52590662799 / 1000000000) + u * (14418495019 / 500000000))))))
+  def area(u) = u * (1 + u * ((126125063 / 200000000) + u * ((-2546985071 / 1500000000) + u * ((1897363041 / 250000000) + u * ((-52590662799 / 5000000000) + u * (14418495019 / 3000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare des_late_b4_05_12345_bao: dr16_bao ~ expansion_des_late_b4_05_12345
+  at amplitude = 31.00128046
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+compare des_late_b4_05_12345_plus: dr16_plus ~ expansion_des_late_b4_05_12345
+  at amplitude = 31.56603786
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+
+theory expansion_des_late_b5_12_123456789abc extends distance_law {
+  override def h = 75.50033538
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((2884464741 / 250000000) + u * ((-47899112151 / 250000000) + u * ((80337752737 / 50000000) + u * ((-742485899331 / 100000000) + u * ((2604649812237 / 125000000) + u * ((-347427650031 / 10000000) + u * ((1649502656109 / 62500000) + u * ((26989000309161 / 2000000000) + u * ((-24025343361151 / 500000000) + u * ((40800388638867 / 1000000000) + u * ((-7037682596643 / 500000000) + u * (2718300975521 / 2000000000)))))))))))))
+  def area(u) = u * (1 + u * ((2884464741 / 500000000) + u * ((-15966370717 / 250000000) + u * ((80337752737 / 200000000) + u * ((-742485899331 / 500000000) + u * ((868216604079 / 250000000) + u * ((-49632521433 / 10000000) + u * ((1649502656109 / 500000000) + u * ((2998777812129 / 2000000000) + u * ((-24025343361151 / 5000000000) + u * ((3709126239897 / 1000000000) + u * ((-2345894198881 / 2000000000) + u * (2718300975521 / 26000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare des_late_b5_12_123456789abc_bao: dr16_bao ~ expansion_des_late_b5_12_123456789abc
+  at amplitude = 26.53126139
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+compare des_late_b5_12_123456789abc_plus: dr16_plus ~ expansion_des_late_b5_12_123456789abc
+  at amplitude = 27.03164016
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+
+theory expansion_des_late_p2_17 extends distance_law {
+  override def h = 67.44203728565934
+  def kernel(z) = 1 + 0.2900427426813113 * ((1+z)^3-1) + 0.30016214623416854 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_p2_17_bao: dr16_bao ~ expansion_des_late_p2_17
+  at amplitude = 29.45073004
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_p2_17_plus: dr16_plus ~ expansion_des_late_p2_17
+  at amplitude = 29.92062956
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_p2_127 extends distance_law {
+  override def h = 67.44203481122412
+  def kernel(z) = 1 + 0.29004280606404687 * ((1+z)^3-1) + 0.0000000000000002601111387671737 * (sqrt(1+z)-1) + 0.3001617385588092 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_p2_127_bao: dr16_bao ~ expansion_des_late_p2_127
+  at amplitude = 29.45073091
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_p2_127_plus: dr16_plus ~ expansion_des_late_p2_127
+  at amplitude = 29.92063047
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_p1_148 extends distance_law {
+  override def h = 67.19249506528737
+  def kernel(z) = 1 + 0.001800620622972607 * ((1+z)^3-1) + 0.2655637874777252 * ((1+z)^2-1) + 0.0000000000000000000000024743837242051293 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_p1_148_bao: dr16_bao ~ expansion_des_late_p1_148
+  at amplitude = 29.83104099
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_p1_148_plus: dr16_plus ~ expansion_des_late_p1_148
+  at amplitude = 30.32718988
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_p2_167 extends distance_law {
+  override def h = 67.44203481009752
+  def kernel(z) = 1 + 0.2900428061038111 * ((1+z)^3-1) + 0.00000000000000008793060960112167 * (ln(1+z)) + 0.3001617382921006 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_p2_167_bao: dr16_bao ~ expansion_des_late_p2_167
+  at amplitude = 29.45073091
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_p2_167_plus: dr16_plus ~ expansion_des_late_p2_167
+  at amplitude = 29.92063047
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_p2_179 extends distance_law {
+  override def h = 67.44203480138455
+  def kernel(z) = 1 + 0.2900428063271921 * ((1+z)^3-1) + 0.30016173685468317 * (z/(1+z)) + 0.00000000000000005991486777567704 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_p2_179_bao: dr16_bao ~ expansion_des_late_p2_179
+  at amplitude = 29.45073092
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_p2_179_plus: dr16_plus ~ expansion_des_late_p2_179
+  at amplitude = 29.92063048
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_step_constant extends distance_law {
+  override def h = 79.24006195
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare des_late_step_constant_bao: dr16_bao ~ expansion_des_late_step_constant
+  at amplitude = 16.40084764
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+compare des_late_step_constant_plus: dr16_plus ~ expansion_des_late_step_constant
+  at amplitude = 16.49562993
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+
+theory expansion_des_late_step_lcdm extends distance_law {
+  override def h = 68.50453697
+  override def r(z) = 1 / E_flat(z, 0.3020370663)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_step_lcdm_bao: dr16_bao ~ expansion_des_late_step_lcdm
+  at amplitude = 29.07372958
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_step_lcdm_plus: dr16_plus ~ expansion_des_late_step_lcdm
+  at amplitude = 29.54737475
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_step_stretch extends distance_law {
+  override def h = 67.6832638
+  override def r(z) = h * exp(-stretch(1 + z, 4581.024198620391, 0.1686567908) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_step_stretch_bao: dr16_bao ~ expansion_des_late_step_stretch
+  at amplitude = 27.97419288
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_step_stretch_plus: dr16_plus ~ expansion_des_late_step_stretch
+  at amplitude = 28.34468163
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_step_cpl extends distance_law {
+  override def h = 66.71003943
+  override def r(z) = 1 / sqrt(0.4398646319 * (1+z)^3 + (1-0.4398646319) * exp(3 * (1 + (-0.8986149256) + (-4.558712418)) * ln(1+z) - 3 * (-4.558712418) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_step_cpl_bao: dr16_bao ~ expansion_des_late_step_cpl
+  at amplitude = 30.44864587
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+compare des_late_step_cpl_plus: dr16_plus ~ expansion_des_late_step_cpl
+  at amplitude = 30.99937584
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+
+theory expansion_des_late_step_b4_05_12345 extends distance_law {
+  override def h = 66.93363708
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((70705719 / 50000000) + u * ((-480884691 / 100000000) + u * ((679006217 / 25000000) + u * ((-9284983547 / 200000000) + u * (12684483827 / 500000000))))))
+  def area(u) = u * (1 + u * ((70705719 / 100000000) + u * ((-160294897 / 100000000) + u * ((679006217 / 100000000) + u * ((-9284983547 / 1000000000) + u * (12684483827 / 3000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare des_late_step_b4_05_12345_bao: dr16_bao ~ expansion_des_late_step_b4_05_12345
+  at amplitude = 30.46264757
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+compare des_late_step_b4_05_12345_plus: dr16_plus ~ expansion_des_late_step_b4_05_12345
+  at amplitude = 31.01368222
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+
+theory expansion_des_late_step_b5_12_123456789abc extends distance_law {
+  override def h = 75.66697918
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((1345327881 / 125000000) + u * ((-22883606691 / 125000000) + u * ((3155580901 / 2000000) + u * ((-1439154535797 / 200000000) + u * ((230077025397747 / 12500000000) + u * ((-278699757846279 / 12500000000) + u * ((-51293665005759 / 6250000000) + u * ((706859152364079 / 10000000000) + u * ((-33091151261707 / 312500000) + u * ((1895059609629351 / 25000000000) + u * ((-320488612454721 / 12500000000) + u * (147290572847857 / 50000000000)))))))))))))
+  def area(u) = u * (1 + u * ((1345327881 / 250000000) + u * ((-7627868897 / 125000000) + u * ((3155580901 / 8000000) + u * ((-1439154535797 / 1000000000) + u * ((76692341799249 / 25000000000) + u * ((-39814251120897 / 12500000000) + u * ((-51293665005759 / 50000000000) + u * ((78539905818231 / 10000000000) + u * ((-33091151261707 / 3125000000) + u * ((172278146329941 / 25000000000) + u * ((-106829537484907 / 50000000000) + u * (147290572847857 / 650000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare des_late_step_b5_12_123456789abc_bao: dr16_bao ~ expansion_des_late_step_b5_12_123456789abc
+  at amplitude = 26.52702326
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+compare des_late_step_b5_12_123456789abc_plus: dr16_plus ~ expansion_des_late_step_b5_12_123456789abc
+  at amplitude = 27.02772283
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+
+theory expansion_des_late_step_p2_17 extends distance_law {
+  override def h = 68.50453770014522
+  def kernel(z) = 1 + 0.3020370604762584 * ((1+z)^3-1) + 0.000000000000000480472467308962 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_step_p2_17_bao: dr16_bao ~ expansion_des_late_step_p2_17
+  at amplitude = 29.07372941
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_step_p2_17_plus: dr16_plus ~ expansion_des_late_step_p2_17
+  at amplitude = 29.54737457
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_step_p2_127 extends distance_law {
+  override def h = 68.50453700104565
+  def kernel(z) = 1 + 0.30203706608251735 * ((1+z)^3-1) + 0.0000000000000000011755858069184811 * (sqrt(1+z)-1) + 0.0000000000000000004201581930416059 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_step_p2_127_bao: dr16_bao ~ expansion_des_late_step_p2_127
+  at amplitude = 29.07372957
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_step_p2_127_plus: dr16_plus ~ expansion_des_late_step_p2_127
+  at amplitude = 29.54737474
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_step_p1_148 extends distance_law {
+  override def h = 67.64683961760639
+  def kernel(z) = 1 + 0.07483273715288932 * ((1+z)^3-1) + 0.0848180961422703 * ((1+z)^2-1) + 0.14307733021887856 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_step_p1_148_bao: dr16_bao ~ expansion_des_late_step_p1_148
+  at amplitude = 29.78458898
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+compare des_late_step_p1_148_plus: dr16_plus ~ expansion_des_late_step_p1_148
+  at amplitude = 30.32824104
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect conflict
+  by gaussian_ldlt
+
+theory expansion_des_late_step_p2_167 extends distance_law {
+  override def h = 68.50453699758451
+  def kernel(z) = 1 + 0.30203706611136055 * ((1+z)^3-1) + 0.000000000000000018856014727137354 * (ln(1+z)) + 0.00000000000000035441756434162496 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_step_p2_167_bao: dr16_bao ~ expansion_des_late_step_p2_167
+  at amplitude = 29.07372957
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_step_p2_167_plus: dr16_plus ~ expansion_des_late_step_p2_167
+  at amplitude = 29.54737474
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+
+theory expansion_des_late_step_p2_179 extends distance_law {
+  override def h = 68.50453700082804
+  def kernel(z) = 1 + 0.30203706608441294 * ((1+z)^3-1) + 0.0000000000000000004228768723743649 * (z/(1+z)) + 0.00000000000000000001095518780766538 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_late_step_p2_179_bao: dr16_bao ~ expansion_des_late_step_p2_179
+  at amplitude = 29.07372957
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.bao_only
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt
+compare des_late_step_p2_179_plus: dr16_plus ~ expansion_des_late_step_p2_179
+  at amplitude = 29.54737474
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.eboss_gr_reconstruction, regime.eboss_dr16_qso_template
+  accept chi2 <= 9
+  expect compared
+  by gaussian_ldlt

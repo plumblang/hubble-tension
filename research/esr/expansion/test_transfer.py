@@ -103,3 +103,32 @@ class Retrospective(unittest.TestCase):
         for r in rows("transfer"):
             if float(r["worst"]) <= 1:
                 self.assertIn(r["model"], common & shifted)
+
+    def test_radial_reductions(self):
+        expected = {
+            (r["training"], r["extraction"], r["model"]): r for r in rows("eboss")
+        }
+        native = rows("dr16_audits")
+        self.assertEqual(len(expected), 2 * 2 * 2128)
+        self.assertEqual(len(native), len(expected))
+        failures = set()
+        for r in native:
+            key = (r["training"], r["extraction"], r["model"])
+            e = expected.pop(key)
+            chi = float(e["radial_chi2"])
+            self.assertLessEqual(float(e["min_abs_pull"]), abs(float(e["pull_zero"])))
+            self.assertLessEqual(abs(float(e["pull_zero"])), float(e["max_abs_pull"]))
+            self.assertAlmostEqual(chi, float(e["pull_zero"]) ** 2, delta=2e-6)
+            self.assertLessEqual(chi, float(e["joint_chi2"]) + 1e-6)
+            self.assertEqual(chi > 9, r["outcome"] == "conflict")
+            for k in ("lower", "upper"):
+                self.assertAlmostEqual(float(r[k]), chi, delta=1e-5)
+            if chi > 9:
+                failures.add(r["model"])
+        self.assertEqual(len(failures), 1490)
+        self.assertEqual(len({r["body_sha256"] for r in native}), 134)
+        refits = rows("eboss_refits")
+        self.assertEqual(len(refits), 72)
+        for r in refits:
+            self.assertLessEqual(float(r["radial_chi2"]), float(r["budget"]) + 1e-6)
+            self.assertGreaterEqual(float(r["cost"]), -1e-5)

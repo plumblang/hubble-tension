@@ -1,0 +1,3648 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-55b0ce33509bdacda1f5dc7663b6e497a026d9e5d17ab25527eb71fae0eac2e5",
+    "timestamp_utc": "unix:1797562785",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "cases.plumb",
+    "workspace_lock_sha256": "b668b80ee41f5bf2717be940345779608cb3a09eaa411779aa118f949e0486a7",
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "9ca25ec8611511156cf2e24e96a12b95bddd1f793c48a18ceba91092aa687689",
+    "ir_sha256": "45310da03361829ab8cd2cc8b7a666f2e158535ed456b2f90dfd940d21b595a1",
+    "body_sha256": "573e57c58835537e30e58aba3bffd31d0c929a3b89a610e055fec45165197d5d",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 1,
+        "open_premises": 5,
+        "tested_domain": 18
+      },
+      "open_premise_ids": [
+        "regime.bao_only",
+        "regime.eboss_dr16_qso_template",
+        "regime.eboss_gr_reconstruction",
+        "regime.late_radial",
+        "regime.template_near_fiducial"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:missing_reconstruction:broken_premise:dr16_plus",
+        "kind": "broken_premise",
+        "block": "missing_reconstruction",
+        "observation": "dr16_plus",
+        "theory": "distance_law",
+        "missing_premises": [
+          "regime.eboss_dr16_qso_template",
+          "regime.eboss_gr_reconstruction"
+        ],
+        "resolution_paths": [
+          {
+            "action": "grant_premises",
+            "observation": "dr16_plus",
+            "missing_premises": [
+              "regime.eboss_dr16_qso_template",
+              "regime.eboss_gr_reconstruction"
+            ]
+          }
+        ],
+        "summary": "`dr16_plus` requires `regime.eboss_dr16_qso_template`, `regime.eboss_gr_reconstruction`, which the model does not grant"
+      },
+      {
+        "id": "goal:overlapping_reductions:missing_data:overlapping_reductions",
+        "kind": "missing_data",
+        "block": "overlapping_reductions",
+        "resolution_paths": [
+          {
+            "action": "supply_empirical_input",
+            "target": "overlapping_reductions",
+            "reason": "unknown_dataset_dependence"
+          }
+        ],
+        "summary": "`dr16_bao` and `dr16_plus` both read the opaque lineage tag `benchmark.boss_dr12_high_z_cmass`, the opaque lineage tag `benchmark.eboss_dr16_lrg`, the opaque lineage tag `benchmark.eboss_dr16_qso_clustering`, the shared lineage origin `eboss_lrg_dr16_catalogue`, so the joint comparison would count it twice"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.bao_only",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.bao_only` (regime_approximation) is not discharged: DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.eboss_dr16_qso_template",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.eboss_dr16_qso_template` (regime_approximation) is not discharged: The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.eboss_gr_reconstruction",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.eboss_gr_reconstruction` (regime_approximation) is not discharged: The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.late_radial",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.late_radial` (regime_approximation) is not discharged: Expansion in FLRW, at the two effective redshifts, with a single unknown positive c/(H0 r_d) and 0 <= z <= 2.5."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "45310da03361829ab8cd2cc8b7a666f2e158535ed456b2f90dfd940d21b595a1",
+    "coverage": {
+      "total_obligations": 46,
+      "counts": {
+        "blocked": 2,
+        "compared": 26,
+        "conflict": 18
+      },
+      "first_blocked": "missing_reconstruction"
+    },
+    "findings": {
+      "des_late_b4_05_12345_bao": {
+        "obligation_id": "des_late_b4_05_12345_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 2853280135367450917965640312178205955411550861633494702312126704759129244971056389732409496003528257579618487782377/264679687466984423779303957170218825196565336339795376193615559173036797106380773711200000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_b4_05_12345_bao::fixed.amplitude": {
+              "id": "des_late_b4_05_12345_bao::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 31.00128046",
+              "introduced_by": "des_late_b4_05_12345_bao"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "2853280135367450917965640312178205955411550861633494702312126704759129244971056389732409496003528257579618487782377/264679687466984423779303957170218825196565336339795376193615559173036797106380773711200000000000000000000000000000"
+        }
+      },
+      "des_late_b4_05_12345_plus": {
+        "obligation_id": "des_late_b4_05_12345_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 398113917248660852706448985671914007448365119892091579645425567458094351889028321001600441311475039016074492931543/36514588298071971464258394278145371930239490812019840701658664332331279053178568508160000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_b4_05_12345_plus::fixed.amplitude": {
+              "id": "des_late_b4_05_12345_plus::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 31.56603786",
+              "introduced_by": "des_late_b4_05_12345_plus"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "398113917248660852706448985671914007448365119892091579645425567458094351889028321001600441311475039016074492931543/36514588298071971464258394278145371930239490812019840701658664332331279053178568508160000000000000000000000000000"
+        }
+      },
+      "des_late_b5_12_123456789abc_bao": {
+        "obligation_id": "des_late_b5_12_123456789abc_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 2353550647512675631387144854519996450240072856249708844467321791832115008731600471897000776315554756352249034606792464624232098463310246905508105704818018993439972253339135387397998252487433813820970264319462829525393748358349178525285444290317464281291728677269599844696148901504986800930897740607910460531160544932742724374547498125353/150146782245988336580846590839284281561744278462169944264813308244179548074636572393197076026099656546774427643661187514823128928493022458904550633315708873522586919131519733202813442735007034889602112940252921608541668398327569240686355504755536924072149652027508437729967765154870341724780101632000000000000000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_b5_12_123456789abc_bao::fixed.amplitude": {
+              "id": "des_late_b5_12_123456789abc_bao::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 26.53126139",
+              "introduced_by": "des_late_b5_12_123456789abc_bao"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "2353550647512675631387144854519996450240072856249708844467321791832115008731600471897000776315554756352249034606792464624232098463310246905508105704818018993439972253339135387397998252487433813820970264319462829525393748358349178525285444290317464281291728677269599844696148901504986800930897740607910460531160544932742724374547498125353/150146782245988336580846590839284281561744278462169944264813308244179548074636572393197076026099656546774427643661187514823128928493022458904550633315708873522586919131519733202813442735007034889602112940252921608541668398327569240686355504755536924072149652027508437729967765154870341724780101632000000000000000000000000000000000000000"
+        }
+      },
+      "des_late_b5_12_123456789abc_plus": {
+        "obligation_id": "des_late_b5_12_123456789abc_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 12276553295988522823511757146908629918967301795170046027427349793701554923283604926281838589795992293621532040372800313301752473964019250918025491565198967611184668514909076844257038585535204906209112977218057404791428534747033651967499841967399206024414588434936697365552791694454365632635104762072453257569099877743292150090970452543/728222961836058720519132484993238051658429760786563212503380322026039026154064412985777526712679984621668880440340183878015236158660607098291201797072735293086774149028612216538730431919429706690425522162150063138476052041281252517840487359881932885914557589561626510100640437995640324144653926400000000000000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_b5_12_123456789abc_plus::fixed.amplitude": {
+              "id": "des_late_b5_12_123456789abc_plus::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 27.03164016",
+              "introduced_by": "des_late_b5_12_123456789abc_plus"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "12276553295988522823511757146908629918967301795170046027427349793701554923283604926281838589795992293621532040372800313301752473964019250918025491565198967611184668514909076844257038585535204906209112977218057404791428534747033651967499841967399206024414588434936697365552791694454365632635104762072453257569099877743292150090970452543/728222961836058720519132484993238051658429760786563212503380322026039026154064412985777526712679984621668880440340183878015236158660607098291201797072735293086774149028612216538730431919429706690425522162150063138476052041281252517840487359881932885914557589561626510100640437995640324144653926400000000000000000000000000000000000000"
+        }
+      },
+      "des_late_constant_bao": {
+        "obligation_id": "des_late_constant_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 1080966202939909592772661461359800787/17294947196443269575436000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_constant_bao::fixed.amplitude": {
+              "id": "des_late_constant_bao::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 16.40084764",
+              "introduced_by": "des_late_constant_bao"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "1080966202939909592772661461359800787/17294947196443269575436000000000000"
+        }
+      },
+      "des_late_constant_plus": {
+        "obligation_id": "des_late_constant_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 7344218385473716970132804479107968083/75493591906634395809417500000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_constant_plus::fixed.amplitude": {
+              "id": "des_late_constant_plus::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 16.49562993",
+              "introduced_by": "des_late_constant_plus"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "7344218385473716970132804479107968083/75493591906634395809417500000000000"
+        }
+      },
+      "des_late_cpl_bao": {
+        "obligation_id": "des_late_cpl_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [170331846427485223067/18446744073709551616, 42582961606871305767/4611686018427387904] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_cpl_bao::fixed.amplitude": {
+              "id": "des_late_cpl_bao::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 30.75717744",
+              "introduced_by": "des_late_cpl_bao"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "170331846427485223067/18446744073709551616",
+            "hi": "42582961606871305767/4611686018427387904"
+          }
+        }
+      },
+      "des_late_cpl_plus": {
+        "obligation_id": "des_late_cpl_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [41816029589834556765/4611686018427387904, 167264118359338227061/18446744073709551616] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_cpl_plus::fixed.amplitude": {
+              "id": "des_late_cpl_plus::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 31.3101933",
+              "introduced_by": "des_late_cpl_plus"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "41816029589834556765/4611686018427387904",
+            "hi": "167264118359338227061/18446744073709551616"
+          }
+        }
+      },
+      "des_late_lcdm_bao": {
+        "obligation_id": "des_late_lcdm_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "6e290472c262ddaa3657a002dcb0237487756e90dfe5ba71a7c885d748338ebd",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "46728236250915122403/18446744073709551616",
+                "hi": "11682059062728780601/4611686018427387904"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "46728236250915122403/18446744073709551616",
+            "hi": "11682059062728780601/4611686018427387904"
+          }
+        }
+      },
+      "des_late_lcdm_plus": {
+        "obligation_id": "des_late_lcdm_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "e15130bd5a77058f1a290c9273aa3aa79f936965906ed3f96b3203db3488b5a9",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "3859192266161497301/2305843009213693952",
+                "hi": "30873538129291978409/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "3859192266161497301/2305843009213693952",
+            "hi": "30873538129291978409/18446744073709551616"
+          }
+        }
+      },
+      "des_late_p1_148_bao": {
+        "obligation_id": "des_late_p1_148_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "94e4d160254698499d3b348cdf0646b6bf66ffda3bc4a1b7fadf8d2701cfe17b",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": "609138515859295041816116527133157892074444331064496587535613127570072808126566714550404200503011432759206477611257131881104081329246708499114197301607623710636374689844943982309105581403348253767353553695309817747/213289661631771715875710015943369967708105777454115888479400814690431643020201578909790908213146210617900824290145963299883622874345224688640749079694422877062877759741561293013868509666580921338274316000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "609138515859295041816116527133157892074444331064496587535613127570072808126566714550404200503011432759206477611257131881104081329246708499114197301607623710636374689844943982309105581403348253767353553695309817747/213289661631771715875710015943369967708105777454115888479400814690431643020201578909790908213146210617900824290145963299883622874345224688640749079694422877062877759741561293013868509666580921338274316000000000000"
+        }
+      },
+      "des_late_p1_148_plus": {
+        "obligation_id": "des_late_p1_148_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "dac113d6eee4c98263cbfe527110decb1d7f52f6576f41bb3b0a1c669ac1e07c",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": "8137634018350310304583724198231495421636907909308104891922293443608510362345727606850547472076826621131278301720048522777080254800282120546882957769371157160250670287641037464568460635553207906140795574126153034/4091411967376173132149366001709269722605426961318689684259895302026912737436051419671075774636188611723976265242979787046501429593178688740433712364177156762667280488728025379447727435548699785740415213623046875",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "8137634018350310304583724198231495421636907909308104891922293443608510362345727606850547472076826621131278301720048522777080254800282120546882957769371157160250670287641037464568460635553207906140795574126153034/4091411967376173132149366001709269722605426961318689684259895302026912737436051419671075774636188611723976265242979787046501429593178688740433712364177156762667280488728025379447727435548699785740415213623046875"
+        }
+      },
+      "des_late_p2_127_bao": {
+        "obligation_id": "des_late_p2_127_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "9b941756f5bc8e65b9975821e112f9472e0cd68b2a64a94438db75be17356eda",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "19794616221675658425/18446744073709551616",
+                "hi": "9897308110837829213/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "19794616221675658425/18446744073709551616",
+            "hi": "9897308110837829213/9223372036854775808"
+          }
+        }
+      },
+      "des_late_p2_127_plus": {
+        "obligation_id": "des_late_p2_127_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "2878612f31a04b9603c36d71ae53030716cd8a5884429c7edbb458a123a2743b",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "1861494361009420695/4611686018427387904",
+                "hi": "7445977444037682781/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "1861494361009420695/4611686018427387904",
+            "hi": "7445977444037682781/18446744073709551616"
+          }
+        }
+      },
+      "des_late_p2_167_bao": {
+        "obligation_id": "des_late_p2_167_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "49d92781ee7bc4a2e523a0d1f8fe64190b7bf0c8b89da989087d5c21a23ccb46",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "19794616242880244025/18446744073709551616",
+                "hi": "9897308121440122013/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "19794616242880244025/18446744073709551616",
+            "hi": "9897308121440122013/9223372036854775808"
+          }
+        }
+      },
+      "des_late_p2_167_plus": {
+        "obligation_id": "des_late_p2_167_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "a5e9d62827e74ecbfa4034651ed959abb7615e1b48862dc599e719db5be832e0",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "7445977459438094029/18446744073709551616",
+                "hi": "3722988729719047015/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "7445977459438094029/18446744073709551616",
+            "hi": "3722988729719047015/9223372036854775808"
+          }
+        }
+      },
+      "des_late_p2_179_bao": {
+        "obligation_id": "des_late_p2_179_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "0bd78f1b4b3ef8208d1583c64e0b0396614e1128a044cdb07c85cf5bdf498e4f",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "9897308180201080413/9223372036854775808",
+                "hi": "19794616360402160827/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "9897308180201080413/9223372036854775808",
+            "hi": "19794616360402160827/18446744073709551616"
+          }
+        }
+      },
+      "des_late_p2_179_plus": {
+        "obligation_id": "des_late_p2_179_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "79277f34f821ab83da19fbddf843c527d226232fadc53f6fc96fb127908b1b82",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "1861494386197901671/4611686018427387904",
+                "hi": "7445977544791606685/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "1861494386197901671/4611686018427387904",
+            "hi": "7445977544791606685/18446744073709551616"
+          }
+        }
+      },
+      "des_late_p2_17_bao": {
+        "obligation_id": "des_late_p2_17_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "46b308c9e3b76b36aceadd4bd04328694b59ab86d34da50f0b22accf31872659",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "19794582880459269409/18446744073709551616",
+                "hi": "9897291440229634705/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "19794582880459269409/18446744073709551616",
+            "hi": "9897291440229634705/9223372036854775808"
+          }
+        }
+      },
+      "des_late_p2_17_plus": {
+        "obligation_id": "des_late_p2_17_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "b814ed1965e32995f174edbac4afae32a1d8dab3cc5e19cd58d88012cf7e40e4",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "7445953229075364321/18446744073709551616",
+                "hi": "3722976614537682161/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "7445953229075364321/18446744073709551616",
+            "hi": "3722976614537682161/9223372036854775808"
+          }
+        }
+      },
+      "des_late_step_b4_05_12345_bao": {
+        "obligation_id": "des_late_step_b4_05_12345_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 10509252850969531549327007501011839635345014906408228712420547775128251222868682344689283264103561808205082651241113/1058718749867937695117215828680875300786261345359181504774462236692147188425523094844800000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_step_b4_05_12345_bao::fixed.amplitude": {
+              "id": "des_late_step_b4_05_12345_bao::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 30.46264757",
+              "introduced_by": "des_late_step_b4_05_12345_bao"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "10509252850969531549327007501011839635345014906408228712420547775128251222868682344689283264103561808205082651241113/1058718749867937695117215828680875300786261345359181504774462236692147188425523094844800000000000000000000000000000"
+        }
+      },
+      "des_late_step_b4_05_12345_plus": {
+        "obligation_id": "des_late_step_b4_05_12345_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 29239970893618965113941062014242850924015577704467846240842011698597956844854355863215403548473777091291647794345143/2957681652143829688604929936529775126349398755773607096834351810918833603307464049160960000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_step_b4_05_12345_plus::fixed.amplitude": {
+              "id": "des_late_step_b4_05_12345_plus::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 31.01368222",
+              "introduced_by": "des_late_step_b4_05_12345_plus"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "29239970893618965113941062014242850924015577704467846240842011698597956844854355863215403548473777091291647794345143/2957681652143829688604929936529775126349398755773607096834351810918833603307464049160960000000000000000000000000000"
+        }
+      },
+      "des_late_step_b5_12_123456789abc_bao": {
+        "obligation_id": "des_late_step_b5_12_123456789abc_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 370744510454208821456600671255091271014256729503750525502555940294393736335581231919644013010757030339277069206418385197643915375535801514198592234746586834905274423690159707483115515084912656965044508463076485450388769807156500377603973742164149430632928871072946469718236865214085266560000045102078238098279643670397557009720642604379913/23460434725935677590757279818638168994022543509714053791377079413153054386661964436437043129078071335433504319322060549191113895077034759203836036455579511487904206114299958312939600427344849201500330146914519001334635687238682693857243047618052644386273383129298193395307463305448490894496890880000000000000000000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_step_b5_12_123456789abc_bao::fixed.amplitude": {
+              "id": "des_late_step_b5_12_123456789abc_bao::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 26.52702326",
+              "introduced_by": "des_late_step_b5_12_123456789abc_bao"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "370744510454208821456600671255091271014256729503750525502555940294393736335581231919644013010757030339277069206418385197643915375535801514198592234746586834905274423690159707483115515084912656965044508463076485450388769807156500377603973742164149430632928871072946469718236865214085266560000045102078238098279643670397557009720642604379913/23460434725935677590757279818638168994022543509714053791377079413153054386661964436437043129078071335433504319322060549191113895077034759203836036455579511487904206114299958312939600427344849201500330146914519001334635687238682693857243047618052644386273383129298193395307463305448490894496890880000000000000000000000000000000000000000000"
+        }
+      },
+      "des_late_step_b5_12_123456789abc_plus": {
+        "obligation_id": "des_late_step_b5_12_123456789abc_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 17843919666575085855019225543092845037857706533431687928953362672385206367479753930091074371275909038515407895951998914165212259309668032850895383422346032859550875255382638124173314936846119981618950132032608471562668919039157269610975589579895427587597772579440885665245388823531147908186359360536435311900169715720268422058948163973590127/1048641065043924557547550778390262794388138855532651026004867663717496197661852754699519638466259177855203187834089864784341940068471274221539330587784738822044954774601201591815771821963978777634212751913496090919405514939445003625690301798229983355716962928968742174544922230713722066768301654016000000000000000000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_step_b5_12_123456789abc_plus::fixed.amplitude": {
+              "id": "des_late_step_b5_12_123456789abc_plus::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 27.02772283",
+              "introduced_by": "des_late_step_b5_12_123456789abc_plus"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "17843919666575085855019225543092845037857706533431687928953362672385206367479753930091074371275909038515407895951998914165212259309668032850895383422346032859550875255382638124173314936846119981618950132032608471562668919039157269610975589579895427587597772579440885665245388823531147908186359360536435311900169715720268422058948163973590127/1048641065043924557547550778390262794388138855532651026004867663717496197661852754699519638466259177855203187834089864784341940068471274221539330587784738822044954774601201591815771821963978777634212751913496090919405514939445003625690301798229983355716962928968742174544922230713722066768301654016000000000000000000000000000000000000000000"
+        }
+      },
+      "des_late_step_constant_bao": {
+        "obligation_id": "des_late_step_constant_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 1080966202939909592772661461359800787/17294947196443269575436000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_step_constant_bao::fixed.amplitude": {
+              "id": "des_late_step_constant_bao::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 16.40084764",
+              "introduced_by": "des_late_step_constant_bao"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "1080966202939909592772661461359800787/17294947196443269575436000000000000"
+        }
+      },
+      "des_late_step_constant_plus": {
+        "obligation_id": "des_late_step_constant_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 7344218385473716970132804479107968083/75493591906634395809417500000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_step_constant_plus::fixed.amplitude": {
+              "id": "des_late_step_constant_plus::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 16.49562993",
+              "introduced_by": "des_late_step_constant_plus"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "7344218385473716970132804479107968083/75493591906634395809417500000000000"
+        }
+      },
+      "des_late_step_cpl_bao": {
+        "obligation_id": "des_late_step_cpl_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [182907315694500216339/18446744073709551616, 45726828923625054085/4611686018427387904] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_step_cpl_bao::fixed.amplitude": {
+              "id": "des_late_step_cpl_bao::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 30.44864587",
+              "introduced_by": "des_late_step_cpl_bao"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "182907315694500216339/18446744073709551616",
+            "hi": "45726828923625054085/4611686018427387904"
+          }
+        }
+      },
+      "des_late_step_cpl_plus": {
+        "obligation_id": "des_late_step_cpl_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [182126722461819177413/18446744073709551616, 91063361230909588707/9223372036854775808] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_step_cpl_plus::fixed.amplitude": {
+              "id": "des_late_step_cpl_plus::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 30.99937584",
+              "introduced_by": "des_late_step_cpl_plus"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "182126722461819177413/18446744073709551616",
+            "hi": "91063361230909588707/9223372036854775808"
+          }
+        }
+      },
+      "des_late_step_lcdm_bao": {
+        "obligation_id": "des_late_step_lcdm_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "0eb465103d26072925b96de0b6da40dab4980d2095507889842d451107edb8c5",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "8514446902676312557/4611686018427387904",
+                "hi": "34057787610705250229/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "8514446902676312557/4611686018427387904",
+            "hi": "34057787610705250229/18446744073709551616"
+          }
+        }
+      },
+      "des_late_step_lcdm_plus": {
+        "obligation_id": "des_late_step_lcdm_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "8cb0c20b26a1ec5fb5ca94da4570d2394a6a4c98a6cdab5b1fb6f1b3751d8605",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "19109215864710123093/18446744073709551616",
+                "hi": "9554607932355061547/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "19109215864710123093/18446744073709551616",
+            "hi": "9554607932355061547/9223372036854775808"
+          }
+        }
+      },
+      "des_late_step_p1_148_bao": {
+        "obligation_id": "des_late_step_p1_148_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 860554026228526489314096056560198619011449609259359464015456255229736186775426551950886856756294840277057317383943125420453330077937379927209043/78063471496280484165187630959672534512877323991440060525917149437524345777700600085777063276120094810438476185072840894014169793804000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_step_p1_148_bao::fixed.amplitude": {
+              "id": "des_late_step_p1_148_bao::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 29.78458898",
+              "introduced_by": "des_late_step_p1_148_bao"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "860554026228526489314096056560198619011449609259359464015456255229736186775426551950886856756294840277057317383943125420453330077937379927209043/78063471496280484165187630959672534512877323991440060525917149437524345777700600085777063276120094810438476185072840894014169793804000000000000"
+        }
+      },
+      "des_late_step_p1_148_plus": {
+        "obligation_id": "des_late_step_p1_148_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 1862570021308205420426265328914397626029015840833814401708138229999657141438192171685547471746039204713561700541075230418663930256217461657594/166382925793819113118126649352098255996743360317629545428572997116973250057550677042922510409245628188824068167387630868383637634598388671875 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "des_late_step_p1_148_plus::fixed.amplitude": {
+              "id": "des_late_step_p1_148_plus::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 30.32824104",
+              "introduced_by": "des_late_step_p1_148_plus"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "1862570021308205420426265328914397626029015840833814401708138229999657141438192171685547471746039204713561700541075230418663930256217461657594/166382925793819113118126649352098255996743360317629545428572997116973250057550677042922510409245628188824068167387630868383637634598388671875"
+        }
+      },
+      "des_late_step_p2_127_bao": {
+        "obligation_id": "des_late_step_p2_127_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "bdef3407234c2303e5d173e0cf1f9d34bc1dc1f6404d86cf6e49896a768ebd77",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "34057787515595939925/18446744073709551616",
+                "hi": "17028893757797969963/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "34057787515595939925/18446744073709551616",
+            "hi": "17028893757797969963/9223372036854775808"
+          }
+        }
+      },
+      "des_late_step_p2_127_plus": {
+        "obligation_id": "des_late_step_p2_127_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "1e8d74a11b4b60468c9738a792deb5465f8848c4e88dc192577e154c910ac3e2",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "19109215780298343225/18446744073709551616",
+                "hi": "9554607890149171613/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "19109215780298343225/18446744073709551616",
+            "hi": "9554607890149171613/9223372036854775808"
+          }
+        }
+      },
+      "des_late_step_p2_167_bao": {
+        "obligation_id": "des_late_step_p2_167_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "d2b35d4c0d76f04c1f17cb65f17ecabef384ef93a195f476fce1ebbeb8b9f196",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "34057787528209607683/18446744073709551616",
+                "hi": "8514446882052401921/4611686018427387904"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "34057787528209607683/18446744073709551616",
+            "hi": "8514446882052401921/4611686018427387904"
+          }
+        }
+      },
+      "des_late_step_p2_167_plus": {
+        "obligation_id": "des_late_step_p2_167_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "22157bb6f2fdf231f7fc992f76944d4b7abb8093174b0f13bf624a36ea0ac950",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "19109215791493273965/18446744073709551616",
+                "hi": "9554607895746636983/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "19109215791493273965/18446744073709551616",
+            "hi": "9554607895746636983/9223372036854775808"
+          }
+        }
+      },
+      "des_late_step_p2_179_bao": {
+        "obligation_id": "des_late_step_p2_179_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "d487c0562dbae80ab5aea320937468c345598274e6f335f6cde2d24a77290d65",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "34057787516424917609/18446744073709551616",
+                "hi": "17028893758212458805/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "34057787516424917609/18446744073709551616",
+            "hi": "17028893758212458805/9223372036854775808"
+          }
+        }
+      },
+      "des_late_step_p2_179_plus": {
+        "obligation_id": "des_late_step_p2_179_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "19729d01faff49460056f9991ae3dfade3930d580f88ec20d3166d76df9c80e3",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "9554607890517040337/9223372036854775808",
+                "hi": "19109215781034080675/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "9554607890517040337/9223372036854775808",
+            "hi": "19109215781034080675/18446744073709551616"
+          }
+        }
+      },
+      "des_late_step_p2_17_bao": {
+        "obligation_id": "des_late_step_p2_17_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "01220cc7a4f95c3278a856135b06aefdf9e3d84532fa2492839e37563dc31d6a",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "17028892531935991017/9223372036854775808",
+                "hi": "34057785063871982035/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "17028892531935991017/9223372036854775808",
+            "hi": "34057785063871982035/18446744073709551616"
+          }
+        }
+      },
+      "des_late_step_p2_17_plus": {
+        "obligation_id": "des_late_step_p2_17_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "cd2bb6fc2b456759e57e265cf0b7537bfdff4ce3fb4bd9db6100134f659e9e3f",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "19109213604334923613/18446744073709551616",
+                "hi": "9554606802167461807/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "19109213604334923613/18446744073709551616",
+            "hi": "9554606802167461807/9223372036854775808"
+          }
+        }
+      },
+      "des_late_step_stretch_bao": {
+        "obligation_id": "des_late_step_stretch_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "b5ac5ce61a72456881d5ad175ae935d080fa66174661bf5c992e27b6aa65bc8b",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "40031178571928882017/18446744073709551616",
+                "hi": "20015589285964441009/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "40031178571928882017/18446744073709551616",
+            "hi": "20015589285964441009/9223372036854775808"
+          }
+        }
+      },
+      "des_late_step_stretch_plus": {
+        "obligation_id": "des_late_step_stretch_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "cfe0f824957b72ca02e065bfde3e07c714fd90b3afce0dfd6591d0bfea521385",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "6253348525146241201/1152921504606846976",
+                "hi": "100053576402339859217/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "6253348525146241201/1152921504606846976",
+            "hi": "100053576402339859217/18446744073709551616"
+          }
+        }
+      },
+      "des_late_stretch_bao": {
+        "obligation_id": "des_late_stretch_bao",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "377bde55fdc14630d1ce10fa0fc9366305243b19f2882d14bd708c9d2f41aed7",
+          "data_sha256": "0e712914d8bd2e8220356dbe78b09d577043706e41e658aac94e9a9c7db99833",
+          "uncertainty_sha256": "70c0cdb4d68f44870f3c06991e47e7a2d7d3625d1da29fb29ea6c59f3149eb92",
+          "conditions_sha256": "86606b1248443b3734254e421c8292a0ee2f8c98938bcd867b27a25c9c56d0de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_bao(regime.template_near_fiducial,ontology.cold_dark_matter,regime.bao_only)",
+              "observation_sha256": "0b80422ac932df94bea7d70bde9b780b55edd94e5b3c42368da549f48e9e81f0",
+              "prediction_sha256": "f1b46a6fb21ed671e63714fef0e7f41878162bfea199ce0b49239b58ee8af156",
+              "covariance_sha256": "16273edb2921de1e27544578040f5200ea67784ac3ac9ce9e345e36f6e151837",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "681761867611292883/288230376151711744",
+                "hi": "43632759527122744513/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "681761867611292883/288230376151711744",
+            "hi": "43632759527122744513/18446744073709551616"
+          }
+        }
+      },
+      "des_late_stretch_plus": {
+        "obligation_id": "des_late_stretch_plus",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "add5fc30be4c39f8ab7ce4ab06059fe2ec8620b2512500ead6facd179c8b07f9",
+          "data_sha256": "a6f88890f211597cdc2d2ce98287fd112ae9346435478d7130bf1e154039b5d7",
+          "uncertainty_sha256": "a9914da3b2f9a5a360351a20a3b61c2a088258ae4da91005b22d5655417fafcf",
+          "conditions_sha256": "550559956d19c698e83d5a172390e2a39c92693d8a4c276660535ae9917324b6"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "radial_plus(regime.template_near_fiducial,ontology.cold_dark_matter,regime.eboss_gr_reconstruction,regime.eboss_dr16_qso_template)",
+              "observation_sha256": "ab870debffb24677d8d030031be32fa239d7d368db617bde561311ea4068e2ef",
+              "prediction_sha256": "75c18c76ad4937db1b064f80fbd070f0d1874698565804a4fe0445033c1402dd",
+              "covariance_sha256": "11518b91d1b32cfdfd8a68d09c208687b9ee35ab4428aa1a9b27d5a66b192e47",
+              "axis_sha256": "6702d1d754f198f32a19abea198b5b94b74fae0c411156da19b183e67b941fb6",
+              "value": {
+                "lo": "26681904539229239035/4611686018427387904",
+                "hi": "106727618156916956141/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "26681904539229239035/4611686018427387904",
+            "hi": "106727618156916956141/18446744073709551616"
+          }
+        }
+      },
+      "missing_reconstruction": {
+        "obligation_id": "missing_reconstruction",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.eboss_gr_reconstruction",
+          "detail": "`dr16_plus` is conditioned on `radial_plus` requiring `regime.eboss_gr_reconstruction`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.late_radial": {
+              "id": "regime.late_radial",
+              "kind": "regime_approximation",
+              "statement": "Expansion in FLRW, at the two effective redshifts, with a single unknown positive c/(H0 r_d) and 0 <= z <= 2.5.",
+              "introduced_by": "distance_law.bao.d_h_over_r_d"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_plus"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_plus"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "distance_law.bao.d_h_over_r_d",
+        "measures": {
+          "conditioning.missing.dr16_plus": "regime.eboss_dr16_qso_template,regime.eboss_gr_reconstruction"
+        }
+      },
+      "overlapping_reductions": {
+        "obligation_id": "overlapping_reductions",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`dr16_bao` and `dr16_plus` both read the opaque lineage tag `benchmark.boss_dr12_high_z_cmass`, the opaque lineage tag `benchmark.eboss_dr16_lrg`, the opaque lineage tag `benchmark.eboss_dr16_qso_clustering`, the shared lineage origin `eboss_lrg_dr16_catalogue`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.bao_only": {
+              "id": "regime.bao_only",
+              "kind": "regime_approximation",
+              "statement": "DR16 BAO-only LRG and QSO extraction transfers, including the reconstruction template and window averaging.",
+              "introduced_by": "dr16_bao"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "dr16_plus"
+            },
+            "regime.late_radial": {
+              "id": "regime.late_radial",
+              "kind": "regime_approximation",
+              "statement": "Expansion in FLRW, at the two effective redshifts, with a single unknown positive c/(H0 r_d) and 0 <= z <= 2.5.",
+              "introduced_by": "distance_law.bao.d_h_over_r_d"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "dr16_bao"
+            },
+            "stat.radial_blocks": {
+              "id": "stat.radial_blocks",
+              "kind": "statistical_model",
+              "statement": "Use each radial marginal with reported total variance, setting the cross-sample covariance to zero as in Alam et al. Eq. 23 and discussion.",
+              "introduced_by": "dr16_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "dr16_bao.noise",
+          "dr16_plus.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "measures": {
+          "overlap.class": "SharedLineage",
+          "overlap.count": "4",
+          "overlap.first": "benchmark.boss_dr12_high_z_cmass, benchmark.eboss_dr16_lrg, benchmark.eboss_dr16_qso_clustering, std.cosmology.lss.growth.eboss_lrg_dr16_catalogue"
+        }
+      }
+    },
+    "expectations": {
+      "des_late_b4_05_12345_bao": true,
+      "des_late_b4_05_12345_plus": true,
+      "des_late_b5_12_123456789abc_bao": true,
+      "des_late_b5_12_123456789abc_plus": true,
+      "des_late_constant_bao": true,
+      "des_late_constant_plus": true,
+      "des_late_cpl_bao": true,
+      "des_late_cpl_plus": true,
+      "des_late_lcdm_bao": true,
+      "des_late_lcdm_plus": true,
+      "des_late_p1_148_bao": true,
+      "des_late_p1_148_plus": true,
+      "des_late_p2_127_bao": true,
+      "des_late_p2_127_plus": true,
+      "des_late_p2_167_bao": true,
+      "des_late_p2_167_plus": true,
+      "des_late_p2_179_bao": true,
+      "des_late_p2_179_plus": true,
+      "des_late_p2_17_bao": true,
+      "des_late_p2_17_plus": true,
+      "des_late_step_b4_05_12345_bao": true,
+      "des_late_step_b4_05_12345_plus": true,
+      "des_late_step_b5_12_123456789abc_bao": true,
+      "des_late_step_b5_12_123456789abc_plus": true,
+      "des_late_step_constant_bao": true,
+      "des_late_step_constant_plus": true,
+      "des_late_step_cpl_bao": true,
+      "des_late_step_cpl_plus": true,
+      "des_late_step_lcdm_bao": true,
+      "des_late_step_lcdm_plus": true,
+      "des_late_step_p1_148_bao": true,
+      "des_late_step_p1_148_plus": true,
+      "des_late_step_p2_127_bao": true,
+      "des_late_step_p2_127_plus": true,
+      "des_late_step_p2_167_bao": true,
+      "des_late_step_p2_167_plus": true,
+      "des_late_step_p2_179_bao": true,
+      "des_late_step_p2_179_plus": true,
+      "des_late_step_p2_17_bao": true,
+      "des_late_step_p2_17_plus": true,
+      "des_late_step_stretch_bao": true,
+      "des_late_step_stretch_plus": true,
+      "des_late_stretch_bao": true,
+      "des_late_stretch_plus": true,
+      "missing_reconstruction": true,
+      "overlapping_reductions": true
+    }
+  }
+}
