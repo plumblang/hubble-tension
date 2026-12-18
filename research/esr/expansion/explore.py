@@ -60,6 +60,35 @@ def data(folder):
     return panels
 
 
+def clocks(folder):
+    with (folder / "age_disks.csv").open() as f:
+        disks = {
+            (r["panel"], r["model"]): (
+                float(r["h_lo"]),
+                float(r["h_hi"]),
+                r["status"] in ("scale", "refit"),
+            )
+            for r in csv.DictReader(f)
+        }
+    with (folder / "age_matches.csv").open() as f:
+        table = list(csv.DictReader(f))
+    return [
+        [
+            [
+                LABELS.get(row["model"], ""),
+                float(row["H0"]),
+                1000 * float(row["dt_Gyr"]),
+                float(row["optimum"]),
+                float(row["clock_weight"]),
+                *disks[key, row["model"]],
+            ]
+            for row in table
+            if row["panel"] == key
+        ]
+        for key in ("des", "des_step")
+    ]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("file", type=Path)
@@ -67,10 +96,13 @@ def main():
     a = p.parse_args()
     if a.file.suffix != ".html":
         raise ValueError("supply an HTML output file")
+
+    def serialize(value):
+        return json.dumps(value, allow_nan=False, separators=(",", ":"))
+
     a.file.write_text(
-        HTML.replace(
-            "__PANELS__",
-            json.dumps(data(a.results), allow_nan=False, separators=(",", ":")),
+        HTML.replace("__PANELS__", serialize(data(a.results))).replace(
+            "__CLOCKS__", serialize(clocks(a.results))
         )
     )
 
@@ -95,31 +127,84 @@ h2{font-size:16px;font-weight:640;margin:0}button{font:inherit;color:inherit;cur
 .track:before{content:"";position:absolute;left:6.25%;top:-3px;height:16px;border-left:1px solid var(--sub)}
 .track i{display:block;position:absolute;height:100%;border-radius:2px;background:var(--focus)}
 .small{color:var(--sub);font-size:12px}.line{margin:13px 0 11px;border-top:1px solid var(--edge)}
-#plot{height:164px;width:100%;display:block;overflow:visible}svg text{font:12px var(--font-sans,system-ui);fill:var(--sub)}
-#takeaway{min-height:39px;font-size:13px;margin:6px 0}#info{font-size:13px}
+#plot,#retained{height:164px;width:100%;display:block;overflow:visible}svg text{font:12px var(--font-sans,system-ui);fill:var(--sub)}
+#takeaway{min-height:39px;font-size:13px;margin:6px 0}#info,#costs{font-size:13px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub)}.legend span:before{content:"";display:inline-block;width:15px;border-top:2px solid var(--focus);vertical-align:middle;margin-right:5px}
-.legend span:first-child:before{border-top:2px dashed var(--sub)}
+#expansion .legend span:first-child:before{border-top:2px dashed var(--sub)}
+#times .legend span:last-child:before{border-top:2px dashed var(--alt)}
+#times .legend{justify-content:space-between;gap:6px}
+#times input{margin:0}
 label{display:flex;align-items:center;gap:12px;font-size:13px;margin-top:2px}input{flex:1;min-width:60px;accent-color:var(--focus)}
-#z{min-width:49px;text-align:right}.strip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-top:4px}
-@media(max-width:520px){.row{grid-template-columns:76px 1fr 40px 44px 43px 46px;font-size:12px;gap:4px;padding:5px 3px}.keys{font-size:11px}.choice button{font-size:12px;padding:4px 8px}.caption{display:none}#takeaway{min-height:57px}.head{gap:6px}#info{font-size:12px}.legend{gap:8px}}
+#z,#duration{min-width:49px;text-align:right}.strip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-top:4px}
+@media(max-width:520px){.row{grid-template-columns:76px 1fr 40px 44px 43px 46px;font-size:12px;gap:4px;padding:5px 3px}.keys{font-size:11px}.choice button{font-size:12px;padding:4px 8px}.caption{display:none}#takeaway{min-height:57px}.head{gap:6px}#info,#costs{font-size:12px}.legend{gap:8px}}
 </style></head>
 <body><main>
 <div class="head"><h2>Does extra flexibility help?</h2><div class="choice" aria-label="Supernova calibration"><button id="base" aria-pressed="true">Shared zero point</button><button id="step" aria-pressed="false">Allow offset</button></div></div>
 <p class="small">1,820 light curves · 15 correlated clocks · 13 BAO coordinates with a free ruler scale</p>
 <div class="row keys"><span>History</span><span style="text-align:left;grid-column:span 2">χ² saved</span><span>ΔQ</span><span>Δt <span class="caption">in </span>Myr</span><span>Lyα χ²</span></div>
 <div id="table"></div>
-<p class="small">More χ² saved means a better fit. Negative ΔQ favours the alternative after complexity costs. Δt spans z = 1.8 to 2.2. The last column tests predictions for two Lyα measurements left out of the fit. Lower is better.</p>
+<p class="small">Select any alternative. Positive χ² saved means a better fit. Negative ΔQ favours the alternative after complexity costs. Δt spans z = 1.8 to 2.2. The last column scores two Lyα measurements omitted from a separate refit. Lower is better.</p>
 <p id="takeaway" aria-live="polite"></p>
 <div class="line"></div>
-<div class="head"><h2>Expansion relative to ΛCDM</h2><div class="legend"><span>ΛCDM</span><span id="chosen">Square root</span></div></div>
+<div class="head"><h2>What would a clock tell us?</h2><div class="choice" aria-label="Chart"><button id="ages" aria-pressed="true">Exact time</button><button id="rates" aria-pressed="false">Expansion rate</button></div></div>
+<div id="times">
+<p class="small">Assume an exact time from z = 2.2 to 1.8. Adjust H₀ alone. Count shapes within 9 χ² of their fits, then apply the five maser distance intervals and velocity budget.</p>
+<div class="legend"><span id="train"></span><span id="anchored"></span></div>
+<svg id="retained" role="img" aria-label="Fraction of passing shapes matching an assumed time in Myr within the additional chi-squared budget"></svg>
+<label for="age">Time <input type="range" id="age" min="500" max="800" step="1" value="680"><output id="duration" for="age"></output></label>
+<div class="strip" id="costs" aria-live="polite"></div>
+<p class="small" id="explain"></p>
+</div>
+<div id="expansion" hidden>
+<div class="head" style="margin-top:9px"><span>Expansion relative to ΛCDM</span><div class="legend"><span>ΛCDM</span><span id="chosen">Square root</span></div></div>
 <p class="small">Select a history above, then move the redshift slider. The band marks the clock interval.</p>
 <svg id="plot" role="img" aria-label="Percent change in the fitted expansion rate against redshift, relative to the matching reference fit"></svg>
 <label for="slider">Redshift <input type="range" id="slider" min="0" max="250" step="1" value="200"><output id="z" for="slider"></output></label>
 <div id="info" class="strip" aria-live="polite"></div>
 <p class="small" id="clock"></p>
-</main><script>
+</div></main><script>
 const panels=__PANELS__, el=id=>document.getElementById(id), signed=(x,n=2)=>(x<0?"−":x>0?"+":"")+Math.abs(x).toFixed(n);
 let mode=0,pick=5;
+const clocks=__CLOCKS__;
+function fitAt(row,t){
+ const [name,h,time,best,w,lo,hi]=row,H=h*time/t;
+ return {name,H,disks:H>=lo&&H<=hi,cost:H<40||H>110?Infinity:Math.max(0,w*((H-best)**2-(h-best)**2))};
+}
+const counts=clocks.map(rows=>Array.from({length:301},(_,i)=>rows.filter(row=>fitAt(row,i+500).cost<=9).length));
+const anchors=clocks.map(rows=>Array.from({length:301},(_,i)=>rows.filter(row=>{const test=fitAt(row,i+500);return test.cost<=9&&test.disks;}).length));
+function view(ages){
+ el("ages").setAttribute("aria-pressed",ages);
+ el("rates").setAttribute("aria-pressed",!ages);
+ el("times").hidden=!ages;el("expansion").hidden=ages;
+ renderPlot();
+}
+function renderPlot(){
+ if(el("times").hidden){graph();return}
+ const points=counts[mode], disks=anchors[mode], rows=clocks[mode], t=+el("age").value;
+ const svg=el("retained"), width=Math.max(235,svg.getBoundingClientRect().width),X=i=>43+(width-63)*i/300,Y=n=>134-119*n/rows.length;
+ const first=points.indexOf(rows.length),last=points.lastIndexOf(rows.length);
+ let lines=`<rect x="${X(first)}" y="10" width="${X(last)-X(first)}" height="124" fill="var(--focus)" opacity=".09"/>`;
+ for(const n of [0, .25, .5, .75, 1]){
+  const y=Y(n*rows.length);
+  lines+=`<line x1="43" x2="${X(300)}" y1="${y}" y2="${y}" stroke="var(--edge)"/><text x="36" text-anchor="end" y="${y+4}">${n*100}%</text>`;
+ }
+ for(let i=0;i<=300;i+=width<410?75:50) lines+=`<text x="${X(i)}" text-anchor="middle" y="155">${i+500}</text>`;
+ lines+=`<polyline points="${points.map((n,i)=>X(i)+","+Y(n)).join(" ")}" fill="none" stroke="var(--focus)" stroke-width="2.4" stroke-linejoin="round"/><line x1="${X(t-500)}" x2="${X(t-500)}" y1="10" y2="134" stroke="var(--sub)" opacity=".65"/><circle cx="${X(t-500)}" cy="${Y(points[t-500])}" r="4.4" fill="var(--focus)" />`;
+ lines+=`<polyline points="${disks.map((n,i)=>X(i)+","+Y(n)).join(" ")}" fill="none" stroke="var(--alt)" stroke-width="2.3" stroke-dasharray="5 3" stroke-linejoin="round"/><circle cx="${X(t-500)}" cy="${Y(disks[t-500])}" r="4" fill="var(--alt)" />`;
+ el("train").textContent=`Training data · ${points[t-500]} of ${rows.length}`;
+ el("anchored").textContent=`With masers · ${disks[t-500]} of ${rows.length}`;
+ svg.innerHTML=lines;
+ el("duration").value=t+" Myr";
+ const selected=panels[mode][pick].name;
+ const summary=["ΛCDM",selected].map(name=>{
+  const r=fitAt(rows.find(row=>row[0]===name),t);
+  return `<span>${name} H₀ <b>${r.H.toFixed(2)}</b> · +${r.cost.toFixed(2)} χ²</span>`;
+ });
+ el("costs").innerHTML=summary.join("");
+ el("explain").textContent=`Every passing shape can match ${500+first}–${500+last} Myr before masers. H₀ is in km/s/Mpc. ${t===680?`Refitting the shapes at this illustrative time raises the count with masers to ${rows.filter(row=>row[7]).length}.`:"Changing the shape can recover some failures."} No new clock was measured.`;
+}
+el("age").oninput=renderPlot;
+el("ages").onclick=()=>view(true);el("rates").onclick=()=>view(false);
 function choose(i){pick=i; draw();el("r"+i).focus({preventScroll:true})}
 function update(i){mode=i;draw()}
 el("step").onclick=()=>update(1);el("base").onclick=()=>update(0);
@@ -133,7 +218,7 @@ function draw(){
  const q=p[pick];
  const offset=mode?"Each fit allows a legacy offset. "+q.name+" fits "+signed(q.step/1000,3)+" mag.":"All light curves share one zero point.";
  el("takeaway").textContent=offset+" "+q.name+" predicts the omitted Lyα pair "+(q.lya>ref.lya?"worse":"better")+" than ΛCDM by "+Math.abs(q.lya-ref.lya).toFixed(2)+" in χ².";
- graph();
+ renderPlot();
 }
 function graph(){
  const p=panels[mode],ref=p[0],q=p[pick], j=+el("slider").value, diff=q.rate.map((v,i)=>100*(v/ref.rate[i]-1));
@@ -151,7 +236,7 @@ function graph(){
  el("info").innerHTML=`<span>ΛCDM <b>${ref.rate[j].toFixed(2)}</b></span><span>${q.name} <b>${q.rate[j].toFixed(2)}</b> km/s/Mpc</span><span>Difference <b>${signed(diff[j])}%</b></span>`;
  el("clock").textContent="Fitted time difference "+signed(q.age-ref.age,1)+" Myr. For scale, adding a dust match replaced three galaxies and reduced the JWST stellar age difference by 227 Myr in GALAXEV. These are exploratory fits.";
 }
-el("slider").oninput=graph; window.addEventListener("resize",graph);draw();
+el("slider").oninput=graph; window.addEventListener("resize",renderPlot);draw();
 </script></body></html>"""
 
 if __name__ == "__main__":

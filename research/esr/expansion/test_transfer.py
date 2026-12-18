@@ -54,6 +54,26 @@ class Retrospective(unittest.TestCase):
                             entry["lya"], float(r["conditional_chi2"]), delta=2e-6
                         )
 
+    def test_clock_plot(self):
+        from explore import LABELS, clocks
+        from test_search import OUT
+
+        for panel, (n, anchored, refitted) in zip(
+            clocks(OUT), ((180, 8, 151), (203, 53, 176)), strict=True
+        ):
+            self.assertEqual(len(panel), n)
+            self.assertCountEqual([r[0] for r in panel if r[0]], LABELS.values())
+            with_disks = 0
+            for _, h, t, best, w, lo, hi, found in panel:
+                required = h * t / 680
+                self.assertTrue(40 <= required <= 110)
+                self.assertLess(w * ((required - best) ** 2 - (h - best) ** 2), 3.55)
+                if lo <= required <= hi:
+                    with_disks += 1
+                    self.assertTrue(found)
+            self.assertEqual(with_disks, anchored)
+            self.assertEqual(sum(r[-1] for r in panel), refitted)
+
     def test_profiles(self):
         summaries = rows("near_profiles")
         self.assertEqual(len(summaries), 240)
