@@ -37,13 +37,16 @@ def block(name, data):
     return f"def {name}(d,v) = {tree(terms)}\n"
 
 
-def positive(r, rows):
+def positive(r, rows, cone=None):
     tag = case(r) + "_" + r["choice"]
     d, v = F(r["displacement"]), F(r["velocity"])
     if r["choice"] != "expanded":
         if r["initial"] and abs(d * F(r["initial"]) - v) < F(1, 10**8):
             v = d * F(r["initial"])
         check = f"{lit(d)}>0 and {lit(d)}<=2*{lit(v)} and 2*{lit(v)}<=3*{lit(d)}"
+        if cone:
+            l, h = map(lit, cone)
+            check = f"{lit(d)}>0 and {l}*{lit(d)}<={lit(v)} and {lit(v)}<={h}*{lit(d)}"
     else:
         check = f"{lit(d)}>=0 and {lit(v)}>=0 and {lit(d)}+{lit(v)}>0"
     tests = [
@@ -52,12 +55,15 @@ def positive(r, rows):
     return claim("point_" + tag, " and\n    ".join([check, *tests]), "exact_rational")
 
 
-def negative(r, rows):
+def negative(r, rows, cone=None):
     tag = case(r) + "_" + r["choice"]
     coeff = [F(z["weight"]) for z in rows]
     a, b = (F(r[k]) for k in ("tilt1", "tilt2"))
     check = [f"{lit(y)}>=0" for y in [*coeff, a, b]]
     xy = "x,y" if r["choice"] == "expanded" else "x+y,(x+3*y)/2"
+    if cone:
+        l, h = map(lit, cone)
+        xy = f"x+y,{l}*x+{h}*y"
     terms = []
     for p, v in zip(rows, coeff, strict=True):
         den = lit(F(p["cut"]))
