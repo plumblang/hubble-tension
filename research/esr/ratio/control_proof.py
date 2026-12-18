@@ -51,7 +51,7 @@ def target(name, k, t):
     raise ValueError(k)
 
 
-def bracket(name, k, y, exact):
+def bracket(name, k, y, exact, radius=2e-7):
     lo, hi = BINS[k]
     if exact:
         expr = f"(radial_{name}({hi}) - radial_{name}({lo}))"
@@ -62,7 +62,7 @@ def bracket(name, k, y, exact):
     txt = ""
     limits = []
     for sign, op, tag in [(-1, ">", "lower"), (1, "<", "upper")]:
-        edge = f"{y / 5 + sign * 2e-7:.10f}"
+        edge = f"{y / 5 + sign * radius:.10f}"
         if Decimal(edge) <= 0:
             raise ValueError("log domain")
         limits.append(edge)
