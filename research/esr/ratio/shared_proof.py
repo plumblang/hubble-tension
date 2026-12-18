@@ -112,7 +112,7 @@ def proposals(b, geom):
             yield "refit", row["sample"], row["model"], theta, float(row["amplitude"])
 
 
-def make(b, geom, candidates=proposals, render=expansion):
+def make(b, geom, candidates=proposals, render=expansion, models=MODELS):
     blocks = data(geom)
     files = source(blocks)
     files["observables.plumb"] = (
@@ -129,7 +129,7 @@ def make(b, geom, candidates=proposals, render=expansion):
     expected = {}
     for kind, s, k, t, a in candidates(b, geom):
         tag = f"{kind}_{s}_{k}"
-        m = MODELS[k]
+        m = models[k]
         txt += f"""
 theory trial_{tag} extends forecast {{
   override def h = {literal(t[0])}
@@ -173,9 +173,9 @@ theory trial_{tag} extends forecast {{
     return files, expected
 
 
-def batch(b, geom, candidates, label, render=expansion):
+def batch(b, geom, candidates, label, render=expansion, models=MODELS):
     args = b.args
-    files, expected = make(b, geom, candidates, render)
+    files, expected = make(b, geom, candidates, render, models)
     found, digest = project(args, label, files, "joint.plumb")
     if set(found) != set(expected):
         raise ValueError("mixed release checks")

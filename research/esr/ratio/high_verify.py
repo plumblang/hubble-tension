@@ -66,11 +66,11 @@ def positive(key, m, t):
     return text + claim(key + "_domain", f"{u} > 1 and " + " and ".join(widths))
 
 
-def source(group, data):
+def source(group, data, models=MODELS):
     text = ""
     expected = set()
     for kind, s, k, t, a in group:
-        m = MODELS[k]
+        m = models[k]
         key = f"{kind}_{s}_{k}"
         text += functions(key, m, t, render)
         r = data[s, k]

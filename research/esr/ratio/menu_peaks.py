@@ -32,7 +32,7 @@ def compress(d, n=18):
     return z, proj
 
 
-def candle(tag, k, d, m, t):
+def candle(tag, k, d, m, t, *, bind=False):
     value, residual = d.check(m, t)
     z, w = compress(d)
     ref = (MAG * w) @ np.log(m.evaluate(z, t)[1] / np.log1p(z))
@@ -44,15 +44,18 @@ def candle(tag, k, d, m, t):
     )
     name = tag + "_" + k
     text = f"def {name}_mag = (5/ln(10))*{pred}\n"
+    # Expanding the transformed lens distance twice reaches the call limit.
+    mag = "v" if bind else name + "_mag"
+    prefix = f"let v = {name}_mag in " if bind else ""
     text += claim(
         name + "_limits",
-        f"""({name}_mag - ({literal(value)}))^2 < 1/10000000000000000
-    and ({name}_mag - {literal(d.mean)})^2 < (4.2 * {literal(d.sigma)})^2""",
+        f"""{prefix}({mag} - ({literal(value)}))^2 < 1/10000000000000000
+    and ({mag} - {literal(d.mean)})^2 < (4.2 * {literal(d.sigma)})^2""",
     )
     return text
 
 
-def verifier(args, separate=False):
+def verifier(args, separate=False, models=MODELS, *, bind=False):
     data = list(profiles(args.out))
     z = np.array([p.z for p in data])
     pivot = float(table(args.out / "cluster_convention.csv")[2]["amplitude"])
@@ -73,7 +76,7 @@ def verifier(args, separate=False):
         expected = {}
         for law, s, k, t, a in group:
             tag = f"{law if separate else prefix(args)}_{s}_{k}"
-            m = MODELS[k]
+            m = models[k]
             text += functions(tag, m, t, render)
             text += f"def {tag}_amplitude = {literal(a)}\n"
             expected[tag] = [s, k]
@@ -92,7 +95,7 @@ def verifier(args, separate=False):
                 }
                 text += cell(tag, g, [row], sets=NAMES)
             for key, d in phot.items():
-                text += candle(tag, key, d, m, t)
+                text += candle(tag, key, d, m, t, bind=bind)
         found, digest = project(args, name, {"suite.plumb": text}, "suite.plumb")
         checks = {
             tag + "_" + k + "_limits"
