@@ -24,10 +24,8 @@ SAMPLE = np.searchsorted(ZAT, COORDS)
 
 
 class Field(Background):
-    def coefficients(self, N):
+    def derivatives(self, N, mass):
         _h, a, *q = self.r.theta
-        N = np.asarray(N)
-        mass = self.om * np.exp(-3 * N)
         if self.r.model.name == "fluid":
             n = q[0]
             u = a * np.exp(-n * N)
@@ -46,6 +44,12 @@ class Field(Background):
             d3 = -27 * mass + u * (l**3 + 3 * l * t + t)
         else:
             raise ValueError("unspecified field")
+        return F, d1, d2, d3
+
+    def coefficients(self, N):
+        N = np.asarray(N)
+        mass = self.om * np.exp(-3 * N)
+        F, d1, d2, d3 = self.derivatives(N, mass)
         J = -d1 / 3 - mass
         if np.min(J) <= 0 or np.min(F - mass) <= 0:
             raise ValueError("noncanonical")
@@ -116,13 +120,13 @@ def derivatives(bg, k=0.0, tol=1.0e-9):
         yield ini, F / D[0]
 
 
-def run(a):
+def run(a, cases=histories, prefix="control"):
     lib = Library(a.std)
     obs = {k: lib.block(k) for k in (BOSS, LRG, QSO)}
     wiggle = wiggle_cov(a)
     fields, surveys, velocities, perturb = [], [], [], []
     N = np.linspace(-np.log1p(2.81), 0.0, 10001)
-    for s, k, law, bg in histories(a):
+    for s, k, law, bg in cases(a):
         print(s, k, law, flush=True)
         # The two original simple equations are tested only within 2.5.
         n = N if law != "prior025" else np.linspace(START, 0, 10001)
@@ -223,7 +227,7 @@ def run(a):
     ]:
         if len(rows[0]) != 3 + len(header.split()):
             raise ValueError(name)
-        write(a.out / f"control_{name}.csv", "sample model law " + header, rows)
+        write(a.out / f"{prefix}_{name}.csv", "sample model law " + header, rows)
 
 
 if __name__ == "__main__":
