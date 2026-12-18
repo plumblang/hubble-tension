@@ -1,0 +1,137 @@
+-- Flat positive histories on 0 <= z <= 2.5 with one shape.
+-- y=ln(E^2). For both models y_p(z) is increasing in z, so the
+-- integral of H(2.33)/H(t) rises with p and H(0.7)/H(1.5) falls.
+-- The calculus, inverse ordering and estimator interpretation are premises.
+-- Input F endpoints and covariance brackets are checked by survivors.plumb.
+-- The optional matter test fixes GR, flatness, separately conserved dust
+-- and a residual canonical scalar. J = (rho_X+p_X)/rho_crit,0 must be
+-- nonnegative. The point x=1.75 alone gives a necessary condition.
+def y_exp(p,z) = p*z
+def y_idx(p,z) = ln(1+z)*exp(p*ln(1+z))
+def f_exp(p) = 2*(exp(2.33*p/2)-1)/p
+def f_idx(p) = integral(t in range(0,2.33), exp((y_idx(p,2.33)-y_idx(p,t))/2))
+def r_exp(p) = exp((y_exp(p,0.7)-y_exp(p,1.5))/2)
+def r_idx(p) = exp((y_idx(p,0.7)-y_idx(p,1.5))/2)
+def cap_exp(p) = p*exp(0.75*p)/(3*1.75^2)
+def cap_idx(p) = exp(y_idx(p,0.75))*exp(p*ln(1.75))*(1+p*ln(1.75))/(3*1.75^3)
+def rho(f,m) = f-m
+def press(f,d) = -d/3-f
+def kin(d,m) = -d/3-m
+def potential(f,d,m) = f + d/6 - m/2
+claim scalar: forall f in [0,200], forall d in [-1000,1000], forall m in [0,50],
+    rho(f,m) + press(f,d) == kin(d,m) and
+    rho(f,m) - kin(d,m)/2 == potential(f,d,m)
+  expect conditional_result
+  by exact_symbolic
+claim index_order: forall p in [0,3], forall t in [0,1.3],
+    exp(p*t)*(2+p*t) > 0 and exp(p*t)*(1+p*t) > 0
+  expect conditional_result
+  by interval_enclosure
+def combined_exp_left = 1.007221
+def combined_exp_right = 1.093683
+claim combined_exp_low:
+    f_exp(combined_exp_left)<4.433999
+  expect conditional_result
+  by interval_enclosure
+claim combined_exp_high:
+    f_exp(combined_exp_right)>4.710001
+  expect conditional_result
+  by interval_enclosure
+claim combined_exp_brackets:
+    r_exp(combined_exp_left) < 0.668387 and r_exp(combined_exp_right) > 0.645665 and 0.645665 > 0.642892
+  expect conditional_result
+  by interval_enclosure
+claim combined_exp_dust:
+    forall p in [0,1.093683], cap_exp(p) < 0.293 and 0.293 < 0.30
+  expect conditional_result
+  by interval_enclosure
+def combined_idx_left = 0.558971
+def combined_idx_right = 0.615925
+claim combined_idx_low:
+    f_idx(combined_idx_left)<4.433999
+  expect conditional_result
+  by certified_quadrature
+claim combined_idx_high:
+    f_idx(combined_idx_right)>4.710001
+  expect conditional_result
+  by certified_quadrature
+claim combined_idx_brackets:
+    r_idx(combined_idx_left) < 0.665187 and r_idx(combined_idx_right) > 0.64552 and 0.64552 > 0.642892
+  expect conditional_result
+  by interval_enclosure
+claim combined_idx_dust:
+    forall p in [0,0.615925], cap_idx(p) < 0.272 and 0.272 < 0.30
+  expect conditional_result
+  by interval_enclosure
+def dr2_exp_left = 0.940464
+def dr2_exp_right = 1.125423
+claim dr2_exp_low:
+    f_exp(dr2_exp_left)<4.234292
+  expect conditional_result
+  by interval_enclosure
+claim dr2_exp_high:
+    f_exp(dr2_exp_right)>4.81653
+  expect conditional_result
+  by interval_enclosure
+claim dr2_exp_brackets:
+    r_exp(dr2_exp_left) < 0.686475 and r_exp(dr2_exp_right) > 0.63752
+  expect conditional_result
+  by interval_enclosure
+claim dr2_exp_dust:
+    forall p in [0,1.125423], cap_exp(p) < 0.293 and 0.293 < 0.30
+  expect conditional_result
+  by interval_enclosure
+def dr2_idx_left = 0.512058
+def dr2_idx_right = 0.635866
+claim dr2_idx_low:
+    f_idx(dr2_idx_left)<4.234292
+  expect conditional_result
+  by certified_quadrature
+claim dr2_idx_high:
+    f_idx(dr2_idx_right)>4.81653
+  expect conditional_result
+  by certified_quadrature
+claim dr2_idx_brackets:
+    r_idx(dr2_idx_left) < 0.680933 and r_idx(dr2_idx_right) > 0.638496
+  expect conditional_result
+  by interval_enclosure
+claim dr2_idx_dust:
+    forall p in [0,0.635866], cap_idx(p) < 0.272 and 0.272 < 0.30
+  expect conditional_result
+  by interval_enclosure
+def dr2_any_exp_left = 0.923472
+def dr2_any_exp_right = 1.141905
+claim dr2_any_exp_low:
+    f_exp(dr2_any_exp_left)<4.18523
+  expect conditional_result
+  by interval_enclosure
+claim dr2_any_exp_high:
+    f_exp(dr2_any_exp_right)>4.872993
+  expect conditional_result
+  by interval_enclosure
+claim dr2_any_exp_brackets:
+    r_exp(dr2_any_exp_left) < 0.691157 and r_exp(dr2_any_exp_right) > 0.633331
+  expect conditional_result
+  by interval_enclosure
+claim dr2_any_exp_dust:
+    forall p in [0,1.141905], cap_exp(p) < 0.293 and 0.293 < 0.30
+  expect conditional_result
+  by interval_enclosure
+def dr2_any_idx_left = 0.499664
+def dr2_any_idx_right = 0.646031
+claim dr2_any_idx_low:
+    f_idx(dr2_any_idx_left)<4.18523
+  expect conditional_result
+  by certified_quadrature
+claim dr2_any_idx_high:
+    f_idx(dr2_any_idx_right)>4.872993
+  expect conditional_result
+  by certified_quadrature
+claim dr2_any_idx_brackets:
+    r_idx(dr2_any_idx_left) < 0.685024 and r_idx(dr2_any_idx_right) > 0.634888
+  expect conditional_result
+  by interval_enclosure
+claim dr2_any_idx_dust:
+    forall p in [0,0.646031], cap_idx(p) < 0.272 and 0.272 < 0.30
+  expect conditional_result
+  by interval_enclosure
