@@ -1,0 +1,39 @@
+import std.cosmology.expansion.dovekie
+import std.cosmology.time_delays
+
+assumption regime.geometry: regime
+    "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5."
+assumption calibration.unknown_scale: calibration
+    "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior."
+assumption calibration.free_step: calibration
+    "A constant legacy magnitude shift, allowed only in the stress comparison. No independent scale prior."
+assumption numeric.integration: numerical
+    "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature."
+
+scope des_geometry {
+  allow regime.geometry, calibration.unknown_scale, calibration.free_step, numeric.integration,
+      calibration.dovekie_split, calibration.cc_bc03, regime.stellar_clock,
+      ontology.cold_dark_matter, regime.template_near_fiducial
+  check clocks: moresco_2020_cc15 accept chi2 <= 25
+  check sn: des_dovekie_split_sn accept chi2 <= 27
+  check geometry: desi_dr2_bao accept chi2 <= 25
+}
+
+scope pp_geometry {
+  allow regime.geometry, calibration.unknown_scale, numeric.integration,
+      calibration.pantheon_disjoint, calibration.cc_bc03, regime.stellar_clock,
+      ontology.cold_dark_matter, regime.template_near_fiducial
+  check clocks: moresco_2020_cc15 accept chi2 <= 25
+  check sn: pantheon_plus_disjoint_sn accept chi2 <= 40
+  check geometry: desi_dr2_bao accept chi2 <= 25
+}
+
+scope lenses {
+  allow regime.geometry, numeric.integration,
+      ontology.b1608_lensing_gravity, regime.b1608_lens_profile, regime.b1608_stellar_kinematics,
+      calibration.b1608_external_convergence, stat.he0435_posterior_transfer,
+      ontology.he0435_lensing_gravity, regime.he0435_lens_profile, regime.he0435_stellar_kinematics,
+      regime.he0435_effective_distance, calibration.he0435_external_convergence
+  check b1608: bonvin_2017_b1608_656_dt accept chi2 <= 3.841
+  check he0435: bonvin_2017_he0435_1223_dt accept chi2 <= 3.841
+}
