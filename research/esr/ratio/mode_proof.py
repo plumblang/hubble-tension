@@ -44,7 +44,7 @@ def source(a):
     }
     for tag, s, k, law, bg in cases(a):
         _now, _y, blocks = design(bg, obs, w)
-        row = dict(stage=tag, sample=s, model=k, law=law)
+        row = {"stage": tag, "sample": s, "model": k, "law": law}
         text += definitions(row, blocks)
         for label, u in [("zero", 0.0), ("half", 0.5)]:
             cone = u, 1.0
@@ -61,7 +61,7 @@ def source(a):
                 tilt2=str(f.tilt[1]),
             )
             budgets = [
-                dict(data=n, weight=str(lam), cut=str(CUTS[n]))
+                {"data": n, "weight": str(lam), "cut": str(CUTS[n])}
                 for n, lam in zip(blocks, f.weights, strict=True)
             ]
             result = prior[case(row), "said" if not u else "said_half"]
@@ -90,7 +90,7 @@ def source(a):
             velocity=str(d * init),
         )
         text += definitions(prompt, blocks)
-        text += positive(prompt, [dict(data=n, cut=str(CUTS[n])) for n in blocks])
+        text += positive(prompt, [{"data": n, "cut": str(CUTS[n])} for n in blocks])
     return text
 
 

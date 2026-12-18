@@ -1,6 +1,7 @@
 """Three necessary inequalities for the expanding dust + Lambda growing mode."""
 
 from fractions import Fraction as F
+from itertools import pairwise
 
 from forest_proof import ALGEBRA
 from forest_ratio import cases
@@ -89,7 +90,7 @@ def qmin = 0.943*smax
         f"lam>0 and mean>qmin and varq>0 and (mean-qmin)^2>{lit(CUTS['qso'])}*varq",
         "exact_rational",
     )
-    for i, (lo, hi) in enumerate(zip(GRID[:-1], GRID[1:], strict=True)):
+    for i, (lo, hi) in enumerate(pairwise(GRID)):
         text += claim(
             "cell_" + str(i),
             f"""0 < {lo} and {lo} < {hi} and {hi} <= 1 and
