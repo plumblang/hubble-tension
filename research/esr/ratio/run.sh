@@ -247,13 +247,24 @@ if [[ "$stage" == clusters ]]; then
     peak_proofs
     exit
 fi
-if [[ "$stage" != all && "$stage" != direct && "$stage" != sources && "$stage" != gas ]]; then
+if [[ "$stage" != all && "$stage" != direct && "$stage" != sources && "$stage" != gas && "$stage" != coverage ]]; then
     echo "Unknown STAGE $stage" >&2
     exit 2
 fi
 if [[ -z "$out" || "$out" -ef results || ( -e "$out" && -n "$(ls -A "$out")" ) ]]; then
     echo 'Choose a new or empty OUT directory outside results.' >&2
     exit 2
+fi
+if [[ "$stage" == coverage ]]; then
+    export PLUMB_OFFLINE=1
+    mkdir -p "$out"
+    series radial_quick
+    prove radial_graph_proof network
+    for key in radial_network radial_breaks radial_paths radial_cycles radial_reach radial_network_checks; do
+        cmp "results/$key.csv" "$out/$key.csv"
+    done
+    python -m unittest test_radial_network
+    exit
 fi
 if [[ "$stage" == gas ]]; then
     # Short conditional replay. Copy the archived histories, including
