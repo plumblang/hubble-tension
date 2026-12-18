@@ -39,12 +39,13 @@ if [ "$stage" = all ] || [ "$stage" = base ]; then
     for step in search validation refit shape direction bounds brackets candles calibration surveys \
         sensitivity stacks replace_clocks physics convex growth instability external slopes disk_refit \
         forecasts radial siren indistinguishable monotone populations distinguish certificate \
-        wang pooled mass injection; do
+        wang pooled mass injection finite_clock; do
         echo "Running $step"
         python "$step.py" "${base[@]}" --offline
     done
     python inventory.py "${base[@]}" --offline --binary "$binary"
     python resolution.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/resolution"
+    python leverage.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/leverage"
     python population_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/population"
     python archive.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/native"
 fi
@@ -61,7 +62,8 @@ if [ "$stage" = all ] || [ "$stage" = check ]; then
     receipts="$dest"
     if [ "$dest" -ef results ]; then receipts=.; fi
     python resolution.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/resolution" --replay
+    python leverage.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/leverage" --replay
     python population_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/population" --replay
     python archive.py "${base[@]}" --offline "${native[@]}" --scratch "$receipts/native" --replay
-    python -m unittest test_search test_results test_population
+    python -m unittest test_search test_results test_population test_leverage
 fi
