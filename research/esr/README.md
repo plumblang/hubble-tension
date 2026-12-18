@@ -1,5 +1,7 @@
 # Breaking the ESR expansion histories
 
+The follow-up [JWST clock reduction](chronometry/README.md) tests whether existing spectra can time the proposed interval. The [wider expansion search](expansion/README.md) refits two larger equation families under alternative calibrations, checks overlap in published clocks and derives measurement targets. Both are retrospective development studies.
+
 ## Reproducing the published comparison
 
 Run here with Python 3.12. The first run downloads about 120 MB to a cache outside the checkout. Reuse it with `--offline`.
