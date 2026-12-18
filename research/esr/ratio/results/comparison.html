@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which expansion rates can the data distinguish?</title>
+<style>
+:root {color-scheme: light dark; --ink:var(--foreground,light-dark(#19313f,#e3eef4)); --soft:color-mix(in srgb,var(--ink) 70%,transparent); --line:color-mix(in srgb,var(--ink) 16%,transparent); --blue:light-dark(#13627b,#72ceec); --amber:light-dark(#b34415,#ffad76); --dark:light-dark(#2650b2,#a5bdff); --hint:color-mix(in srgb,var(--blue) 8%,transparent)}
+body{margin:0;color:var(--ink);font:14px/1.42 var(--font-sans,system-ui),sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box} main{max-width:820px;margin:auto}h2,h3,p{margin:0} h2{font-size:1.21rem;letter-spacing:-.03em;line-height:1.25}p{color:var(--soft);font-size:.83rem}
+nav,.tools, .legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{border-bottom:1px solid var(--line);gap:19px;margin-bottom:15px}
+button,select{cursor:pointer;color:inherit;background:transparent;line-height:1.2;font-weight:550;font-family:inherit}
+button{padding:7px 0 9px;border:none;border-bottom:2px solid transparent;font-size:.86rem;color:var(--soft)}
+button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.tools{margin:12px 0 5px;gap:8px}select{font-size:.79rem;padding:6px 8px;background-color:var(--card,light-dark(white,#253240));border:1px solid var(--line);border-radius:6px;max-width:100%}
+.legend{font-size:.75rem;gap:18px;margin:13px 0 3px;color:var(--soft)}.legend>span{display:flex;gap:6px;align-items:center}
+.dot,.square,.ring{display:inline-block;flex:none;width:9px;height:9px;background:var(--blue);border-radius:50%}.square{background:var(--amber);border-radius:1px;transform:rotate(45deg);width:8px;height:8px}.ring{background:var(--dark);border-radius:0}
+.row{display:grid;grid-template-columns:31% auto 22%;align-items:center;gap:10px;border-bottom:1px solid var(--line);height:57px;font-size:.81rem;line-height:1.22}
+.row b{font-weight:590} small{display:block;font-size:.72rem;color:var(--soft);padding-top:3px;letter-spacing:.002em}
+span.num{text-align:right} .num b{font-size:.91rem;color:var(--blue)}.track{height:100%;position:relative}.tick{width:1px;position:absolute;top:0;bottom:0;background:var(--line)}
+.bar{position:absolute;height:3px;border-radius:2px;top:calc(50% - 2px);background:var(--blue)}.bar:before,.bar:after{top:-3px;width:1.5px;content:"";height:9px;background:var(--blue);position:absolute}.bar:after{right:0}.bar:before{left:0}
+.track i{position:absolute;margin-left:-4.5px;top:calc(50% - 5px)}.track .square{top:calc(50% + 4px);margin-left:-4px}.track .ring{top:calc(50% - 13px)}
+.read{height:24px;border:0;color:var(--soft);font-size:.69rem}.mark{transform:translateX(-50%);position:absolute;bottom:3px}.focus{background:var(--hint)}
+footer{margin-top:11px;line-height:1.48;color:var(--soft);font-size:.79rem}.extra{margin-top:8px}.sub{margin-top:6px}
+.fit{grid-template-columns:26% auto 16% 15% 15%;height:46px;gap:6px}.fit strong{text-align:right;font-weight:550}.fill{border-radius:2px;background:var(--blue);height:9px;max-width:100%}.hdr{color:var(--soft);font-size:.73rem;height:39px;align-items:end;padding-bottom:6px}
+@media(max-width:510px){h2{font-size:1.09rem}.row{grid-template-columns:30% auto 29%;gap:4px;font-size:.73rem;height:62px}.legend{gap:10px;font-size:.68rem}.read{height:26px;font-size:.65rem}small{font-size:.635rem}.num b{font-size:.76rem}.fit{grid-template-columns:25% auto 15% 17% 15%;font-size:.7rem;height:45px}.hdr{font-size:.68rem}.tools{gap:5px}select{padding:5px;font-size:.72rem}nav{margin-bottom:12px;gap:14px}button{font-size:.79rem}}
+</style></head>
+<body><main>
+<nav aria-label="View"><button aria-pressed="true" id="rates">Rate ratios</button><button aria-pressed="false" id="bins">Finite bins</button><button aria-pressed="false" id="refit">Refits</button><button aria-pressed="false" id="ages">Ages</button></nav>
+<h2 id="head"></h2><p class="sub" id="sub"></p>
+<div class="tools"><select aria-label="Redshifts" id="z"><option>Survey redshifts</option><option>Bound to 0.70 / 1.50</option></select>
+<select aria-label="Previous supernova fits" id="cal"><option>Free legacy offset</option><option>Common calibration</option></select>
+<select id="stage" hidden aria-label="Constraints on refits"><option>Through z = 2.81</option><option>57 checks to z = 2.5</option><option>First 23 checks</option></select>
+<select id="span" hidden aria-label="Time interval"><option>Time from 2.2 to 1.8</option><option>Ratio of durations</option></select>
+<select id="uncert" hidden aria-label="Time uncertainties"><option>Adopted covariances</option><option>Any correlation</option></select>
+<select id="err" aria-label="Measurement uncertainty" hidden><option>Exact central values</option><option>95% · uncorrelated errors</option><option>95% · any correlation</option></select></div>
+<div id="plot" aria-live="polite"></div>
+<footer id="note"></footer>
+</main>
+<script>
+const samples=[["DESI DR2 · narrow", "0.706 / 1.490", 0.6696872865, [[0.6257364022, 0.7151551046], [0.6163819135, 0.7151551046]], [[[0.6413522973, 0.6591868501], [0.6357327514, 0.6535385986]], [[0.6390721332, 0.6578946976], [0.6334286134, 0.65224984]]]], ["DESI DR2 · standard", "0.706 / 1.484", 0.6587905219, [[0.6028048807, 0.7162684142], [0.5909350021, 0.7162684142]], [[[0.6433684898, 0.6611819547], [0.6357327514, 0.6535385986]], [[0.6410911689, 0.6598861996], [0.6334286134, 0.65224984]]]], ["DESI DR1 · shape + BAO", "0.706 / 1.491", 0.6384691381, [[0.5785467698, 0.7016769615], [0.5703555868, 0.7016769615]], [[[0.6410171642, 0.658854984], [0.6357327514, 0.6535385986]], [[0.6387365366, 0.6575634446], [0.6334286134, 0.65224984]]]], ["eBOSS · BAO", "0.698 / 1.480", 0.6861776355, [[0.6209145972, 0.7554585716], [0.6110197022, 0.757239263]], [[[0.6416479745, 0.6593673001], [0.6357327514, 0.6535385986]], [[0.6393462063, 0.6580654689], [0.6334286134, 0.65224984]]]], ["eBOSS · shape + BAO", "0.698 / 1.480", 0.6692071225, [[0.6146639507, 0.7266518558], [0.604868666, 0.7283646469]], [[[0.6416479745, 0.6593673001], [0.6357327514, 0.6535385986]], [[0.6393462063, 0.6580654689], [0.6334286134, 0.65224984]]]]], families=[["ΛCDM", [[[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], [[1.479910000000018, 0.0, 0.0], [1.479910000000018, 0.0, 0.0], [0.09540700000002289, 0.0, 0.0]]]], ["CPL", [[[1.873104000000012, -2.7191980000000058, 3.1539060000000063], [1.873104000000012, -2.7191980000000058, 3.1539060000000063], [1.7280610000000252, -2.7191980000000058, 3.0088630000000194]], [[4.201487999999927, -6.468710999999985, 0.2528669999999238], [4.201487999999927, -6.468710999999985, 0.2528669999999238], [3.9349009999998543, -6.468710999999985, 1.3707829999998467]]]], ["Mixed cubic", [[[1.5170030000001589, -1.001117000000022, 18.92269699999997], [1.5170030000001589, -1.001117000000022, 18.92269699999997], [1.4401600000001054, -1.001117000000022, 18.845854000000145]], [[1.668184999999994, -0.9492720000000645, 17.645813999999973], [1.668184999999994, -0.9492720000000645, 17.645813999999973], [1.2823419999999714, -0.9492720000000645, 18.644473999999946]]]], ["Quintic", [[[1.5307219999999688, -3.5193879999999353, 16.761891000000105], [1.5307219999999688, -3.5193879999999353, 16.761891000000105], [1.2046399999999267, -3.5193879999999353, 16.435809000000063]], [[2.1285029999999097, -7.889484999999922, 11.509665000000041], [2.1285029999999097, -7.889484999999922, 11.509665000000041], [1.730143999999882, -7.889484999999922, 12.495809000000008]]]], ["Degree 12", [[[4.846418999999969, -8.702788999999939, 28.318821999999955], [4.8236799999999675, -8.702788999999939, 28.296084000000064], [3.949497000000065, -8.702788999999939, 27.421900999999934]], [[5.048612999999932, -13.321237999999994, 22.422657999999956], [5.046090000000049, -13.321237999999994, 22.420134999999846], [4.1352059999999256, -13.321237999999994, 22.893753999999944]]]], ["Free power", [[[1.630779000000075, -1.8199950000000626, 1.8107840000000124], [1.630779000000075, -1.8199950000000626, 1.8107840000000124], [1.4554470000000492, -1.8199950000000626, 1.6354519999999866]], [[0.026192000000037297, -0.2850670000000264, 0.26121499999999287], [0.026192000000037297, -0.2850670000000264, 0.26121499999999287], [0.026192000000037297, -0.2850670000000264, 1.645717999999988]]]]], limits=[["Mean alone", "Any positive weights", [[0.6029142048, 0.7347461805], [0.5633455688, 0.784631114], [0.5496887157, 0.8041250412]]], ["Fixed weights", "Slope can jump", [[0.6326248341, 0.6990691731], [0.5911063202, 0.7465318481], [0.5767764797, 0.7650792104]]], ["Bend up to 20", "Fixed weights", [[0.6520277678, 0.6781408328], [0.6092358594, 0.7241825969], [0.5944665152, 0.7421746986]]], ["Bend up to 2", "Fixed weights", [[0.6596028046, 0.6707167019], [0.6163137544, 0.7162544112], [0.601372825, 0.7340495396]]], ["Constant slope", "Within each bin", [[0.6604713293, 0.6699124529], [0.6171252787, 0.7153955585], [0.602164676, 0.7331693489]]]];
+const $=id=>document.getElementById(id);
+const [durations,clocks]=[[["Narrow + split", "DR2, forest in 3 bins", [[[0.5039494074, 0.8667973325], [0.1920526693, 0.2347905073]], [[0.4184821949, 1.122303056], [0.1818507477, 0.247783442]]]], ["Chains + split", "Rebuilt galaxy bins", [[[0.5007473515, 0.8815174434], [0.1910736529, 0.2388661957]], [[0.4147525841, 1.143476916], [0.1803821723, 0.2527335148]]]], ["Narrow", "DR2, one forest bin", [[[0.4830655896, 0.9030215759], [0.1845548296, 0.2441925136]], [[0.4058322276, 1.157605391], [0.1765963214, 0.2553448551]]]], ["DR2 standard", "One forest bin", [[[0.4651975018, 0.8993764883], [0.1773360385, 0.2461361436]], [[0.3951363257, 1.134474601], [0.1722939371, 0.2532794826]]]], ["DR1", "One forest bin", [[[0.4393924531, 0.8950272151], [0.1652307192, 0.2444371741]], [[0.3711672288, 1.137439327], [0.1588678959, 0.254652652]]]]], [[0.6432962321, 0.2128549957], [0.6387932793, 0.2115462105]]];
+let ages=false;
+let costs=false;
+let windows=false;
+const fixed=(x,k=3)=>x.toFixed(k), pct=x=>((x-.55)/.23*100)+'%', diff=x=>(x>0?'+':'')+fixed(x,2);
+function show(){
+  const t=$('z').selectedIndex,c=$('cal').selectedIndex;
+  $('rates').setAttribute('aria-pressed',!costs&&!windows&&!ages);
+  $('bins').setAttribute('aria-pressed',windows);
+  $('err').hidden=!windows;
+  $('cal').hidden=windows||ages;
+  $('stage').hidden=!costs;
+  $('ages').setAttribute('aria-pressed',ages);
+  $('uncert').hidden=$('span').hidden=!ages;
+  $('refit').setAttribute('aria-pressed',costs);
+  $('z').hidden=costs||windows||ages;
+  if(ages){
+    const r=$('span').selectedIndex, u=$('uncert').selectedIndex;
+    $('head').textContent=r?"How long are the two intervals relative to each other?":"How much time passed from z = 2.2 to 1.8?";
+    $('sub').textContent=r?"Divide the duration from 2.2 to 1.8 by the duration from 1.5 to 0.7. The common radial ruler cancels.":"Use radial BAO and 9–10 nearby stellar clock measurements. The absolute ruler length stays free.";
+    const pos=x=>(100*(r?(x-.15)/.12:(x-.3)/.94))+'%';
+    let ticks='',axis='';
+    for(const x of (r?[.16,.19,.22,.25]:[.4,.65,.9,1.15])){
+      ticks+='<span class="tick" style="left:'+pos(x)+'"></span>';
+      axis+='<span class="mark" style="left:'+pos(x)+'">'+fixed(x,2)+'</span>';
+    }
+    let h='<div class="legend"><span>Offset fits</span><span><i class="ring"></i>ΛCDM '+fixed(clocks[0][r],4)+'</span><span><i class="square"></i>Free power '+fixed(clocks[1][r],4)+'</span></div>';
+    h+='<div class="row read"><span>BAO reduction</span><div class="track">'+axis+'</div><span class="num">95% '+(r?'range':'range · Gyr')+'</span></div>';
+    durations.forEach(([name,detail,points],j)=>{
+      const [lo,hi]=points[u][r];
+      h+='<div class="row '+(j===0?'focus':'')+'"><span><b>'+name+'</b><small>'+detail+'</small></span><div class="track">'+ticks+'<div class="bar" style="left:'+pos(lo)+';right:calc(100% - '+pos(hi)+')"></div>';
+      h+='<i class="ring" style="left:'+pos(clocks[0][r])+'"></i><i class="square" style="left:'+pos(clocks[1][r])+'"></i></div><span class="num">'+fixed(lo)+'–'+fixed(hi)+'</span></div>';
+    });
+    $('plot').innerHTML=h;
+    $('note').textContent='The intervals overlap in data and use a log slope of H between 0 and 2. '+(u?'The outer envelopes allow unknown correlations.':'The split forest uses mock correlations and other unreported BAO correlations are set to zero.')+' These are indirect time estimates, conditional on effective redshifts and measurement transfer.';
+    return;
+  }
+  if(windows) {
+    const e=$('err').selectedIndex;
+    $('head').textContent='What if the two measurements average over redshift?';
+    $('sub').textContent='Bounds on H(0.70) / H(1.50) from the narrow DESI pair, allowing a log slope of 0 to 2 in each bin.';
+    const pos=x=>((x-.53)/.29*100)+'%';
+    let ticks='',axis='';
+    for(const x of [.55,.61,.67,.73,.79]){
+      ticks+='<span class="tick" style="left:'+pos(x)+'"></span>';
+      axis+='<span class="mark" style="left:'+pos(x)+'">'+fixed(x,2)+'</span>';
+    }
+    let h='<div class="legend"><span>Point ratios from the earlier offset fits</span><span><i class="ring"></i>ΛCDM</span><span><i class="square"></i>Quintic</span></div>';
+    h+='<div class="row read"><span>Assumption</span><div class="track">'+axis+'</div><span class="num">Range</span></div>';
+    const [a,b]=samples[0][4][0][1];
+    for(const [title,note,vals] of limits){
+      const [lo,hi]=vals[e];
+      h+='<div class="row '+(title==="Fixed weights"?'focus':'')+'"><span><b>'+title+'</b><small>'+note+'</small></span><div class="track">'+ticks+'<div class="bar" style="left:'+pos(lo)+';right:calc(100% - '+pos(hi)+')"></div>';
+      h+='<i class="ring" title="ΛCDM '+fixed(a,4)+'" style="left:'+pos(a)+'"></i><i class="square" title="Quintic '+fixed(b,4)+'" style="left:'+pos(b)+'"></i></div><span class="num"><b>'+fixed(lo)+' – '+fixed(hi)+'</b></span></div>';
+    }
+    $('plot').innerHTML=h;
+    $('note').innerHTML='The bins cover 0.6–0.8 and 1.4–1.6. We model averages of radial dilations. Fixed weights use a density proxy. Bend limits the change of log slope per unit ln(1+z). Symbols mark reference ratios only. '+(e?'These envelopes include Gaussian measurement errors.':'Exact averages are hypothetical. The actual response remains uncertain.');
+    return;
+  }
+  if(costs){
+    $('head').textContent="How far must each fit move?";
+    $('sub').textContent="Fit clocks and supernovae. Require one curve and one ruler to meet the selected limits.";
+    let h='<div class="row fit hdr"><span>Equation</span><span></span><strong>Refit cost</strong><strong>Initial Δχ²</strong><strong>Final ΔQ</strong></div>';
+    for(const [name,vals] of families){
+      const [loss,raw,q]=vals[c][$('stage').selectedIndex];
+      h+='<div class="row fit"><b>'+name+'</b><div><div class="fill" style="width:'+(loss/5.2*100)+'%"></div></div><strong>'+fixed(loss,2)+'</strong><strong>'+diff(raw)+'</strong><strong>'+diff(q)+'</strong></div>';
+    }
+    $('plot').innerHTML=h;
+    $('note').innerHTML="Bars give the increase in training χ² for a feasible refit. Initial Δχ² and final penalized score ΔQ are relative to ΛCDM under the same calibration. Lower is better. The overlapping checks impose separate limits and never contribute a summed score.";
+    return;
+  }
+  $('head').textContent=t?"A bound on H(0.70) / H(1.50)":"Can existing measurements separate the curves?";
+  $('sub').textContent=t?"Allow the logarithmic slope of H to range from 0 to 2 across the two short gaps.":"Each row measures H at the lower redshift divided by H at the higher one.";
+  let h='<div class="legend"><span><i class="dot"></i>'+(t?'95% envelope':'Estimate and 95% interval')+'</span><span><i class="ring"></i>ΛCDM</span><span><i class="square"></i>Quintic</span></div>';
+  let ticks="",axis="";
+  for(const x of [.56,.61,.66,.71,.76]){
+    ticks+='<span class="tick" style="left:'+pct(x)+'"></span>';
+    axis+='<span class="mark" style="left:'+pct(x)+'">'+fixed(x,2)+'</span>';
+  }
+  h+='<div class="row read"><span>Survey · z pair</span><div class="track">'+axis+'</div><span class="num">Ratio</span></div>';
+  samples.forEach(([name,z,v,bounds,predictions],i)=>{
+    const [lo,hi]=bounds[t], [a,b]=predictions[c][t];
+    h+='<div class="row '+(i?'':'focus')+'"><span><b>'+name+'</b><small>'+z+'</small></span><div class="track">'+ticks+'<div class="bar" style="left:'+pct(lo)+';right:calc(100% - '+pct(hi)+')"></div>';
+    if(!t)h+='<i class="dot" style="left:'+pct(v)+'"></i>';
+    h+='<i class="ring" title="ΛCDM '+fixed(a,4)+'" style="left:'+pct(a)+'"></i><i class="square" title="Quintic '+fixed(b,4)+'" style="left:'+pct(b)+'"></i></div><span class="num"><b>'+(t?'':fixed(v))+'</b><small>'+fixed(lo)+' – '+fixed(hi)+'</small></span></div>';
+  });
+  const [a,b]=samples[0][4][c][t];
+  $('plot').innerHTML=h;
+  $('note').innerHTML='<b>First row</b> · The earlier fits predict '+fixed(a,4)+' for ΛCDM and '+fixed(b,4)+' for the quintic. '+(t?'The slope condition gives a range, with no unique centre. ':'')+'The fits already used DESI DR2. These overlapping reductions share tracers. Each assumes a common uncalibrated ruler and zero cross-bin covariance. ShapeFit uses profile limits.';
+}
+$('stage').onchange=$('span').onchange=$('uncert').onchange=$('z').onchange=$('cal').onchange=$('err').onchange=show;
+for(const id of ['rates','ages','bins','refit']){
+  $(id).onclick=()=>{costs=id==='refit';windows=id==='bins';ages=id==='ages';show()};
+}
+show();
+</script></body></html>
