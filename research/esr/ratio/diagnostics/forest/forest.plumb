@@ -1,0 +1,210 @@
+-- Conditional flat LCDM. E2 = H(z)^2/H0^2, w is the matter fraction.
+-- Positive square root. Same redshift and angular transfer as forest_limits.
+-- Forward distance uses the continuous integral. The proof checks the signs at
+-- the endpoints. The monotone-integral implication is explained in METHODS.
+def hi = 2.33
+def c3(t) = (1+t)^3 - 1
+def e2(w,t) = 1 + w*c3(t)
+def R2(w) = e2(w,0.7) / e2(w,1.5)
+def inv_m(r) = (1-r^2) / (r^2*c3(1.5)-c3(0.7))
+def measured(w) = integral(t in range(0,hi), sqrt(e2(w,hi)/e2(w,t)))
+
+claim positive: forall w in [0,1], forall t in [0,2.33], e2(w,t) > 0
+  expect conditional_result
+  by interval_enclosure
+claim ordering: forall w in [0,1], forall v in [0,1], forall t in [0,2.33],
+  e2(v,hi)*e2(w,t)-e2(w,hi)*e2(v,t) ==
+    (v-w)*(hi-t)*((1+hi)^2+(1+t)*(1+hi)+(1+t)^2)
+  expect conditional_result
+  by exact_symbolic
+claim decreasing: forall w in [0,1], forall v in [0,1],
+  e2(w,0.7)*e2(v,1.5)-e2(v,0.7)*e2(w,1.5) == (v-w)*(c3(1.5)-c3(0.7))
+  expect conditional_result
+  by exact_symbolic
+claim recover: forall r in [0.56,0.8], R2(inv_m(r)) == r^2
+  expect conditional_result
+  by exact_symbolic
+def combined_residual(f) = ((4.572-f)^2 - 9*0.046^2)
+def combined_ceiling_omega = inv_m(0.642892)
+claim combined_ceiling_criterion:
+    0 < combined_ceiling_omega and combined_ceiling_omega < 1 and 4.433999999 < 4.572 and combined_residual(4.433999999) > 0
+  expect conditional_result
+  by interval_enclosure
+claim combined_ceiling_integral:
+    measured(combined_ceiling_omega) < 4.433999999
+  expect conditional_result
+  by certified_quadrature
+def combined_floor_omega = inv_m(0.6152)
+claim combined_floor_criterion:
+    0 < combined_floor_omega and combined_floor_omega < 1 and 4.710000001 > 4.572 and combined_residual(4.710000001) > 0
+  expect conditional_result
+  by interval_enclosure
+claim combined_floor_integral:
+    measured(combined_floor_omega) > 4.710000001
+  expect conditional_result
+  by certified_quadrature
+def smooth_residual(f) = ((4.578-f)^2 - 9*0.052^2)
+def smooth_ceiling_omega = inv_m(0.644209)
+claim smooth_ceiling_criterion:
+    0 < smooth_ceiling_omega and smooth_ceiling_omega < 1 and 4.4219999990000005 < 4.578 and smooth_residual(4.4219999990000005) > 0
+  expect conditional_result
+  by interval_enclosure
+claim smooth_ceiling_integral:
+    measured(smooth_ceiling_omega) < 4.4219999990000005
+  expect conditional_result
+  by certified_quadrature
+def smooth_floor_omega = inv_m(0.613022)
+claim smooth_floor_criterion:
+    0 < smooth_floor_omega and smooth_floor_omega < 1 and 4.734000001 > 4.578 and smooth_residual(4.734000001) > 0
+  expect conditional_result
+  by interval_enclosure
+claim smooth_floor_integral:
+    measured(smooth_floor_omega) > 4.734000001
+  expect conditional_result
+  by certified_quadrature
+claim dr1_leading:
+    8.52256583^2 - 9*0.0291860447 > 0
+  expect conditional_result
+  by interval_enclosure
+def dr1_residual(f) = ((39.70838281-8.52256583*f)^2 - 9*(0.889752928+0.0291860447*f^2-2*f*(-0.076947712)))
+def dr1_ceiling_omega = inv_m(0.675795)
+claim dr1_ceiling_criterion:
+    0 < dr1_ceiling_omega and dr1_ceiling_omega < 1 and 4.157188290915846 < (39.70838281/8.52256583) and dr1_residual(4.157188290915846) > 0
+  expect conditional_result
+  by interval_enclosure
+claim dr1_ceiling_integral:
+    measured(dr1_ceiling_omega) < 4.157188290915846
+  expect conditional_result
+  by certified_quadrature
+def dr1_floor_omega = inv_m(0.576495)
+claim dr1_floor_criterion:
+    0 < dr1_floor_omega and dr1_floor_omega < 1 and 5.214181704314044 > (39.70838281/8.52256583) and dr1_residual(5.214181704314044) > 0
+  expect conditional_result
+  by interval_enclosure
+claim dr1_floor_integral:
+    measured(dr1_floor_omega) > 5.214181704314044
+  expect conditional_result
+  by certified_quadrature
+claim dr1_any_leading:
+    8.52256583^2 - 9*0.0291860447 > 0
+  expect conditional_result
+  by interval_enclosure
+def dr1_any_residual(f) = ((39.70838281-8.52256583*f)^2 - 9*(0.889752928+0.0291860447*f^2-2*f*(-sqrt(0.889752928*0.0291860447))))
+def dr1_any_ceiling_omega = inv_m(0.685689)
+claim dr1_any_ceiling_criterion:
+    0 < dr1_any_ceiling_omega and dr1_any_ceiling_omega < 1 and 4.081708948465475 < (39.70838281/8.52256583) and dr1_any_residual(4.081708948465475) > 0
+  expect conditional_result
+  by interval_enclosure
+claim dr1_any_ceiling_integral:
+    measured(dr1_any_ceiling_omega) < 4.081708948465475
+  expect conditional_result
+  by certified_quadrature
+def dr1_any_floor_omega = inv_m(0.570641)
+claim dr1_any_floor_criterion:
+    0 < dr1_any_floor_omega and dr1_any_floor_omega < 1 and 5.310602838514326 > (39.70838281/8.52256583) and dr1_any_residual(5.310602838514326) > 0
+  expect conditional_result
+  by interval_enclosure
+claim dr1_any_floor_integral:
+    measured(dr1_any_floor_omega) > 5.310602838514326
+  expect conditional_result
+  by certified_quadrature
+claim dr2_leading:
+    8.631545674846294^2 - 9*0.0102136194 > 0
+  expect conditional_result
+  by interval_enclosure
+def dr2_residual(f) = ((38.988973961958784-8.631545674846294*f)^2 - 9*(0.282685779+0.0102136194*f^2-2*f*(-0.0231395216)))
+def dr2_ceiling_omega = inv_m(0.666098)
+claim dr2_ceiling_criterion:
+    0 < dr2_ceiling_omega and dr2_ceiling_omega < 1 and 4.234293929453467 < (38.988973961958784/8.631545674846294) and dr2_residual(4.234293929453467) > 0
+  expect conditional_result
+  by interval_enclosure
+claim dr2_ceiling_integral:
+    measured(dr2_ceiling_omega) < 4.234293929453467
+  expect conditional_result
+  by certified_quadrature
+def dr2_floor_omega = inv_m(0.605803)
+claim dr2_floor_criterion:
+    0 < dr2_floor_omega and dr2_floor_omega < 1 and 4.816528846937418 > (38.988973961958784/8.631545674846294) and dr2_residual(4.816528846937418) > 0
+  expect conditional_result
+  by interval_enclosure
+claim dr2_floor_integral:
+    measured(dr2_floor_omega) > 4.816528846937418
+  expect conditional_result
+  by certified_quadrature
+claim dr2_any_leading:
+    8.631545674846294^2 - 9*0.0102136194 > 0
+  expect conditional_result
+  by interval_enclosure
+def dr2_any_residual(f) = ((38.988973961958784-8.631545674846294*f)^2 - 9*(0.282685779+0.0102136194*f^2-2*f*(-sqrt(0.282685779*0.0102136194))))
+def dr2_any_ceiling_omega = inv_m(0.672221)
+claim dr2_any_ceiling_criterion:
+    0 < dr2_any_ceiling_omega and dr2_any_ceiling_omega < 1 and 4.185231693826585 < (38.988973961958784/8.631545674846294) and dr2_any_residual(4.185231693826585) > 0
+  expect conditional_result
+  by interval_enclosure
+claim dr2_any_ceiling_integral:
+    measured(dr2_any_ceiling_omega) < 4.185231693826585
+  expect conditional_result
+  by certified_quadrature
+def dr2_any_floor_omega = inv_m(0.601099)
+claim dr2_any_floor_criterion:
+    0 < dr2_any_floor_omega and dr2_any_floor_omega < 1 and 4.872991592700133 > (38.988973961958784/8.631545674846294) and dr2_any_residual(4.872991592700133) > 0
+  expect conditional_result
+  by interval_enclosure
+claim dr2_any_floor_integral:
+    measured(dr2_any_floor_omega) > 4.872991592700133
+  expect conditional_result
+  by certified_quadrature
+claim full_leading:
+    8.6^2 - 9*0.0043560000000000005 > 0
+  expect conditional_result
+  by interval_enclosure
+def full_residual(f) = ((39.32-8.6*f)^2 - 9*(0.10890000000000001+0.0043560000000000005*f^2-2*f*(0.004900500000000001)))
+def full_ceiling_omega = inv_m(0.642622)
+claim full_ceiling_criterion:
+    0 < full_ceiling_omega and full_ceiling_omega < 1 and 4.436470196221823 < (39.32/8.6) and full_residual(4.436470196221823) > 0
+  expect conditional_result
+  by interval_enclosure
+claim full_ceiling_integral:
+    measured(full_ceiling_omega) < 4.436470196221823
+  expect conditional_result
+  by certified_quadrature
+def full_floor_omega = inv_m(0.615074)
+claim full_floor_criterion:
+    0 < full_floor_omega and full_floor_omega < 1 and 4.711372191730818 > (39.32/8.6) and full_residual(4.711372191730818) > 0
+  expect conditional_result
+  by interval_enclosure
+claim full_floor_integral:
+    measured(full_floor_omega) > 4.711372191730818
+  expect conditional_result
+  by certified_quadrature
+claim full_any_leading:
+    8.6^2 - 9*0.0043560000000000005 > 0
+  expect conditional_result
+  by interval_enclosure
+def full_any_residual(f) = ((39.32-8.6*f)^2 - 9*(0.10890000000000001+0.0043560000000000005*f^2-2*f*(-sqrt(0.10890000000000001*0.0043560000000000005))))
+def full_any_ceiling_omega = inv_m(0.651554)
+claim full_any_ceiling_criterion:
+    0 < full_any_ceiling_omega and full_any_ceiling_omega < 1 and 4.356671969902482 < (39.32/8.6) and full_any_residual(4.356671969902482) > 0
+  expect conditional_result
+  by interval_enclosure
+claim full_any_ceiling_integral:
+    measured(full_any_ceiling_omega) < 4.356671969902482
+  expect conditional_result
+  by certified_quadrature
+def full_any_floor_omega = inv_m(0.607416)
+claim full_any_floor_criterion:
+    0 < full_any_floor_omega and full_any_floor_omega < 1 and 4.797667223089975 > (39.32/8.6) and full_any_residual(4.797667223089975) > 0
+  expect conditional_result
+  by interval_enclosure
+claim full_any_floor_integral:
+    measured(full_any_floor_omega) > 4.797667223089975
+  expect conditional_result
+  by certified_quadrature
+claim quintic_level:
+    4.351754 < measured(inv_m(0.6521179459)) and measured(inv_m(0.6521179459)) < 4.351756
+  expect conditional_result
+  by certified_quadrature
+claim nonoverlap:
+    0.6521179459 - 3*0.003075 > 0.642892
+  expect conditional_result
+  by interval_enclosure
