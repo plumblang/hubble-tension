@@ -98,6 +98,7 @@ late_calculations() {
     series gas_refit gas_motion || return 1
     redshift_design || return 1
     series radial_vectors time_projection time_envelopes radial_network || return 1
+    series radial_minimax radial_named radial_bounded radial_evaluate || return 1
     series window_recovery window_growth growth_intersection growth_adjust regular || return 1
 }
 late_proofs() {
@@ -118,6 +119,7 @@ late_proofs() {
     prove control_proof triples "$@" || return 1
     prove time_proof ages "$@" || return 1
     prove radial_graph_proof network "$@" || return 1
+    prove radial_fit_proof radial_fit "$@" || return 1
     prove local_verify . --future --jobs "$jobs" ${subset:+"$subset"} "$@" || return 1
     prove pv_proof . --future "$@" || return 1
     prove window_proof recovery "$@" || return 1
