@@ -77,22 +77,35 @@ def points(out):
             yield "orbit", key + "_" + r["side"], "mapped", t, float(r["scale"])
 
 
-def run(a):
-    b = Bench(a)
-    group = list(points(a.out))
-    models = {"mapped": Native()}
-    rows = batch(b, geometry(b), lambda _b, _g: group, "pair_geometry", models=models)
-    if len(rows) != 6 * 27:
+def verify(b, group, prefix, *, models=None):
+    a = b.args
+    transformed = models is None
+    if transformed:
+        models = {"mapped": Native()}
+    rows = batch(
+        b, geometry(b), lambda _b, _g: group, prefix + "_geometry", models=models
+    )
+    if len(rows) != len(group) * 27:
         raise ValueError("omitted comparison")
-    peaks = verifier(a, True, models, bind=True)(group, "pair_peaks")
+    peaks = verifier(a, True, models, bind=True)(group, prefix + "_peaks")
     data = {}
     for _, s, k, t, A in group:
-        u, v = np.ravel(models[k].evaluate([2.81], t)) * A
+        if transformed:
+            u, v = np.ravel(models[k].evaluate([2.81], t)) * A
+        else:
+            from continuation import extension
+
+            u, v = extension(models[k])(t)[0][:2] * A
         data[s, k] = {"U": u, "V": v, "result": "within"}
     text, expected = source(group, data, models)
-    top = header(a).replace("Same polynomial coordinate", "Same transformed distance")
-    text = top + IDENTITIES + text
-    expected.update(["delay_product", "delay_order", "single_distance"])
+    top = header(a)
+    if transformed:
+        top = (
+            top.replace("Same polynomial coordinate", "Same transformed distance")
+            + IDENTITIES
+        )
+        expected.update(["delay_product", "delay_order", "single_distance"])
+    text = top + text
     for part, s, k, t, _ in group:
         tag = f"{part}_{s}_{k}"
         value = literal(ratio(models[k], t))
@@ -101,18 +114,24 @@ def run(a):
         text += claim(
             key, f"({tag}_r(1.5)/{tag}_r(0.7)-({value}))^2 < 1/100000000000000000000"
         )
-    found, digest = project(a, "pair_forest", {"pair.plumb": text}, "pair.plumb")
+    found, digest = project(a, prefix + "_forest", {"pair.plumb": text}, "pair.plumb")
     if set(found) != expected or any(
         r["disposition"].get("outcome", {}).get("outcome") != "conditional_result"
         for r in found.values()
     ):
         raise ValueError("missing joint claims")
-    archive = [[s, "pair_geometry", g] for _, s, _, k, _, _, _, g in rows if k == "low"]
+    archive = [
+        [s, prefix + "_geometry", g] for _, s, _, k, _, _, _, g in rows if k == "low"
+    ]
     archive.extend([s, p, g] for s, _, p, g in peaks)
-    archive.extend([s, "pair_forest", digest] for _, s, _, _, _ in group)
-    path = a.out / "pair_checks.csv"
-    if len(archive) != 18:
+    archive.extend([s, prefix + "_forest", digest] for _, s, _, _, _ in group)
+    if len(archive) != 3 * len(group):
         raise ValueError("reduced ledger")
+    return archive
+
+
+def save(a, archive, filename):
+    path = a.out / filename
     if a.replay:
         with path.open() as f:
             if list(csv.reader(f))[1:] != archive:
@@ -122,4 +141,5 @@ def run(a):
 
 
 if __name__ == "__main__":
-    run(options(extra))
+    args = options(extra)
+    save(args, verify(Bench(args), list(points(args.out)), "pair"), "pair_checks.csv")

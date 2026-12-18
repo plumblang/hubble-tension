@@ -1,0 +1,333 @@
+-- Conditional high-redshift challenge. Same transformed distance
+-- and coefficients through z=2.81. Keep the original scale for frozen
+-- predictions. A refit has its own common scale and a new receipt.
+-- Compare to the weighted moments of the combined split forest chain.
+-- Template transfer, effective redshift, Gaussian approximation, distance
+-- laws and quadrature are external conditions. Each claim checks the
+-- recorded pattern of outcomes. It can affirm the indicated failure.
+import std.cosmology.flrw (E_flat)
+import std.math.quadrature (gauss_legendre_8)
+def exponential(x, a, b) = ln(a) - x * ln(b)
+def indexpower(x, a, b) = ln(a) + exp(b * ln(x)) * ln(x)
+def fluid(x, a, b, d) = ln(a + b * exp(d * ln(x)))
+def uobs = 7.222006560311143
+def vobs = 40.606486423635126
+def uu = 0.02830688659439652
+def uv = -0.0834330818785343
+def vv = 1.0231128392487545
+def budget = 11.829158081900806
+
+def qjoint(x,y) = vv*x^2 - 2*uv*x*y + uu*y^2
+def qangular(h,d) = (h*vobs-d*uobs)^2
+def vangular(h,d) = h^2*vv + d^2*uu - 2*h*d*uv
+
+-- Flat FLRW, geometric optics. For 0 < x < y the time-delay distance
+-- is c/H0 times xy/(y-x). Clear the positive distance differences.
+-- This is conditional on the transfer of the inferred lens distances.
+def lens_map(x,b) = x/(1+b*x)
+claim delay_product: forall x in [0,2.81], forall y in [0,2.81], forall b in [-0.25,0.25],
+  lens_map(x,b)*lens_map(y,b)*(y-x) == x*y*(lens_map(y,b)-lens_map(x,b))
+  expect conditional_result
+  by exact_symbolic
+claim delay_order: forall x in [0,2.81], forall y in [0,2.81], forall b in [-0.25,0.25],
+  (lens_map(y,b)-lens_map(x,b))*(1+b*x)*(1+b*y)==y-x
+  expect conditional_result
+  by exact_symbolic
+claim single_distance: forall x in [0,2.81], forall b in [-0.25,0.25],
+  (1+b*x)*lens_map(x,b)==x
+  expect conditional_result
+  by exact_symbolic
+def orbit_linear_free_minimax_mapped_h = 68.5
+def orbit_linear_free_minimax_mapped_seed_inverse(z) = 1 / E_flat(z, 0.43001730917454745)
+def orbit_linear_free_minimax_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_free_minimax_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_free_minimax_mapped_lens_factor(z) = 1 + (-0.06538314543481279) * orbit_linear_free_minimax_mapped_seed_distance(z)
+def orbit_linear_free_minimax_mapped_r(z) = orbit_linear_free_minimax_mapped_seed_inverse(z) / orbit_linear_free_minimax_mapped_lens_factor(z)^2
+def orbit_linear_free_minimax_mapped_radial(z) = orbit_linear_free_minimax_mapped_seed_distance(z) / orbit_linear_free_minimax_mapped_lens_factor(z)
+def orbit_linear_free_minimax_mapped_u = 30.235187981036127*orbit_linear_free_minimax_mapped_r(2.81)
+def orbit_linear_free_minimax_mapped_v = 30.235187981036127*orbit_linear_free_minimax_mapped_radial(2.81)
+claim orbit_linear_free_minimax_mapped_coordinates:
+    orbit_linear_free_minimax_mapped_u>0 and orbit_linear_free_minimax_mapped_v>0 and (orbit_linear_free_minimax_mapped_u-7.310056083074372)^2 < 1/100000000000000 and (orbit_linear_free_minimax_mapped_v-42.68087939086561)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_free_minimax_mapped_within:
+    (orbit_linear_free_minimax_mapped_u-uobs)^2 < 9*uu and (orbit_linear_free_minimax_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_free_minimax_mapped_u-uobs,orbit_linear_free_minimax_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_free_minimax_mapped_u,orbit_linear_free_minimax_mapped_v) < 9*vangular(orbit_linear_free_minimax_mapped_u,orbit_linear_free_minimax_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_free_des_mapped_h = 67.37876847724371
+def orbit_linear_free_des_mapped_seed_inverse(z) = 1 / E_flat(z, 0.3722549212980552)
+def orbit_linear_free_des_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_free_des_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_free_des_mapped_lens_factor(z) = 1 + (-0.030902904368744134) * orbit_linear_free_des_mapped_seed_distance(z)
+def orbit_linear_free_des_mapped_r(z) = orbit_linear_free_des_mapped_seed_inverse(z) / orbit_linear_free_des_mapped_lens_factor(z)^2
+def orbit_linear_free_des_mapped_radial(z) = orbit_linear_free_des_mapped_seed_distance(z) / orbit_linear_free_des_mapped_lens_factor(z)
+def orbit_linear_free_des_mapped_u = 30.003769845856866*orbit_linear_free_des_mapped_r(2.81)
+def orbit_linear_free_des_mapped_v = 30.003769845856866*orbit_linear_free_des_mapped_radial(2.81)
+claim orbit_linear_free_des_mapped_coordinates:
+    orbit_linear_free_des_mapped_u>0 and orbit_linear_free_des_mapped_v>0 and (orbit_linear_free_des_mapped_u-7.093856152679632)^2 < 1/100000000000000 and (orbit_linear_free_des_mapped_v-42.294278797267175)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_free_des_mapped_within:
+    (orbit_linear_free_des_mapped_u-uobs)^2 < 9*uu and (orbit_linear_free_des_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_free_des_mapped_u-uobs,orbit_linear_free_des_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_free_des_mapped_u,orbit_linear_free_des_mapped_v) < 9*vangular(orbit_linear_free_des_mapped_u,orbit_linear_free_des_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_free_des_step_mapped_h = 68.57599438160531
+def orbit_linear_free_des_step_mapped_seed_inverse(z) = 1 / E_flat(z, 0.3137745595662265)
+def orbit_linear_free_des_step_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_free_des_step_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_free_des_step_mapped_lens_factor(z) = 1 + (-0.00990634374619817) * orbit_linear_free_des_step_mapped_seed_distance(z)
+def orbit_linear_free_des_step_mapped_r(z) = orbit_linear_free_des_step_mapped_seed_inverse(z) / orbit_linear_free_des_step_mapped_lens_factor(z)^2
+def orbit_linear_free_des_step_mapped_radial(z) = orbit_linear_free_des_step_mapped_seed_distance(z) / orbit_linear_free_des_step_mapped_lens_factor(z)
+def orbit_linear_free_des_step_mapped_u = 29.30445046670003*orbit_linear_free_des_step_mapped_r(2.81)
+def orbit_linear_free_des_step_mapped_v = 29.30445046670003*orbit_linear_free_des_step_mapped_radial(2.81)
+claim orbit_linear_free_des_step_mapped_coordinates:
+    orbit_linear_free_des_step_mapped_u>0 and orbit_linear_free_des_step_mapped_v>0 and (orbit_linear_free_des_step_mapped_u-7.097931469048101)^2 < 1/100000000000000 and (orbit_linear_free_des_step_mapped_v-42.242864250731984)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_free_des_step_mapped_within:
+    (orbit_linear_free_des_step_mapped_u-uobs)^2 < 9*uu and (orbit_linear_free_des_step_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_free_des_step_mapped_u-uobs,orbit_linear_free_des_step_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_free_des_step_mapped_u,orbit_linear_free_des_step_mapped_v) < 9*vangular(orbit_linear_free_des_step_mapped_u,orbit_linear_free_des_step_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_free_small_mapped_h = 68.5
+def orbit_linear_free_small_mapped_seed_inverse(z) = 1 / E_flat(z, 0.41794400509635515)
+def orbit_linear_free_small_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_free_small_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_free_small_mapped_lens_factor(z) = 1 + (-0.04624691259444605) * orbit_linear_free_small_mapped_seed_distance(z)
+def orbit_linear_free_small_mapped_r(z) = orbit_linear_free_small_mapped_seed_inverse(z) / orbit_linear_free_small_mapped_lens_factor(z)^2
+def orbit_linear_free_small_mapped_radial(z) = orbit_linear_free_small_mapped_seed_distance(z) / orbit_linear_free_small_mapped_lens_factor(z)
+def orbit_linear_free_small_mapped_u = 30.485616690922303*orbit_linear_free_small_mapped_r(2.81)
+def orbit_linear_free_small_mapped_v = 30.485616690922303*orbit_linear_free_small_mapped_radial(2.81)
+claim orbit_linear_free_small_mapped_coordinates:
+    orbit_linear_free_small_mapped_u>0 and orbit_linear_free_small_mapped_v>0 and (orbit_linear_free_small_mapped_u-7.091972069887278)^2 < 1/100000000000000 and (orbit_linear_free_small_mapped_v-42.29778163695896)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_free_small_mapped_within:
+    (orbit_linear_free_small_mapped_u-uobs)^2 < 9*uu and (orbit_linear_free_small_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_free_small_mapped_u-uobs,orbit_linear_free_small_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_free_small_mapped_u,orbit_linear_free_small_mapped_v) < 9*vangular(orbit_linear_free_small_mapped_u,orbit_linear_free_small_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_free_large_mapped_h = 68.5
+def orbit_linear_free_large_mapped_seed_inverse(z) = 1 / E_flat(z, 0.27522901497057095)
+def orbit_linear_free_large_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_free_large_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_free_large_mapped_lens_factor(z) = 1 + (0.0) * orbit_linear_free_large_mapped_seed_distance(z)
+def orbit_linear_free_large_mapped_r(z) = orbit_linear_free_large_mapped_seed_inverse(z) / orbit_linear_free_large_mapped_lens_factor(z)^2
+def orbit_linear_free_large_mapped_radial(z) = orbit_linear_free_large_mapped_seed_distance(z) / orbit_linear_free_large_mapped_lens_factor(z)
+def orbit_linear_free_large_mapped_u = 29.13323286790012*orbit_linear_free_large_mapped_r(2.81)
+def orbit_linear_free_large_mapped_v = 29.13323286790012*orbit_linear_free_large_mapped_radial(2.81)
+claim orbit_linear_free_large_mapped_coordinates:
+    orbit_linear_free_large_mapped_u>0 and orbit_linear_free_large_mapped_v>0 and (orbit_linear_free_large_mapped_u-7.29547427642658)^2 < 1/100000000000000 and (orbit_linear_free_large_mapped_v-42.999590249613966)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_free_large_mapped_within:
+    (orbit_linear_free_large_mapped_u-uobs)^2 < 9*uu and (orbit_linear_free_large_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_free_large_mapped_u-uobs,orbit_linear_free_large_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_free_large_mapped_u,orbit_linear_free_large_mapped_v) < 9*vangular(orbit_linear_free_large_mapped_u,orbit_linear_free_large_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_low_minimax_mapped_h = 68.5
+def orbit_linear_low_minimax_mapped_seed_inverse(z) = 1 / E_flat(z, 0.5215727875411106)
+def orbit_linear_low_minimax_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_low_minimax_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_low_minimax_mapped_lens_factor(z) = 1 + (-0.08782540787121355) * orbit_linear_low_minimax_mapped_seed_distance(z)
+def orbit_linear_low_minimax_mapped_r(z) = orbit_linear_low_minimax_mapped_seed_inverse(z) / orbit_linear_low_minimax_mapped_lens_factor(z)^2
+def orbit_linear_low_minimax_mapped_radial(z) = orbit_linear_low_minimax_mapped_seed_distance(z) / orbit_linear_low_minimax_mapped_lens_factor(z)
+def orbit_linear_low_minimax_mapped_u = 31.045507868500533*orbit_linear_low_minimax_mapped_r(2.81)
+def orbit_linear_low_minimax_mapped_v = 31.045507868500533*orbit_linear_low_minimax_mapped_radial(2.81)
+claim orbit_linear_low_minimax_mapped_coordinates:
+    orbit_linear_low_minimax_mapped_u>0 and orbit_linear_low_minimax_mapped_v>0 and (orbit_linear_low_minimax_mapped_u-7.185662318858533)^2 < 1/100000000000000 and (orbit_linear_low_minimax_mapped_v-42.258918176009715)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_low_minimax_mapped_within:
+    (orbit_linear_low_minimax_mapped_u-uobs)^2 < 9*uu and (orbit_linear_low_minimax_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_low_minimax_mapped_u-uobs,orbit_linear_low_minimax_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_low_minimax_mapped_u,orbit_linear_low_minimax_mapped_v) < 9*vangular(orbit_linear_low_minimax_mapped_u,orbit_linear_low_minimax_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_low_des_mapped_h = 67.39425477529024
+def orbit_linear_low_des_mapped_seed_inverse(z) = 1 / E_flat(z, 0.3783088202487802)
+def orbit_linear_low_des_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_low_des_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_low_des_mapped_lens_factor(z) = 1 + (-0.03531337636941925) * orbit_linear_low_des_mapped_seed_distance(z)
+def orbit_linear_low_des_mapped_r(z) = orbit_linear_low_des_mapped_seed_inverse(z) / orbit_linear_low_des_mapped_lens_factor(z)^2
+def orbit_linear_low_des_mapped_radial(z) = orbit_linear_low_des_mapped_seed_distance(z) / orbit_linear_low_des_mapped_lens_factor(z)
+def orbit_linear_low_des_mapped_u = 29.84877648342045*orbit_linear_low_des_mapped_r(2.81)
+def orbit_linear_low_des_mapped_v = 29.84877648342045*orbit_linear_low_des_mapped_radial(2.81)
+claim orbit_linear_low_des_mapped_coordinates:
+    orbit_linear_low_des_mapped_u>0 and orbit_linear_low_des_mapped_v>0 and (orbit_linear_low_des_mapped_u-7.087594592253814)^2 < 1/100000000000000 and (orbit_linear_low_des_mapped_v-42.12235220877794)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_low_des_mapped_within:
+    (orbit_linear_low_des_mapped_u-uobs)^2 < 9*uu and (orbit_linear_low_des_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_low_des_mapped_u-uobs,orbit_linear_low_des_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_low_des_mapped_u,orbit_linear_low_des_mapped_v) < 9*vangular(orbit_linear_low_des_mapped_u,orbit_linear_low_des_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_low_des_step_mapped_h = 67.77186892158069
+def orbit_linear_low_des_step_mapped_seed_inverse(z) = 1 / E_flat(z, 0.3527476630239018)
+def orbit_linear_low_des_step_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_low_des_step_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_low_des_step_mapped_lens_factor(z) = 1 + (-0.02408198028054656) * orbit_linear_low_des_step_mapped_seed_distance(z)
+def orbit_linear_low_des_step_mapped_r(z) = orbit_linear_low_des_step_mapped_seed_inverse(z) / orbit_linear_low_des_step_mapped_lens_factor(z)^2
+def orbit_linear_low_des_step_mapped_radial(z) = orbit_linear_low_des_step_mapped_seed_distance(z) / orbit_linear_low_des_step_mapped_lens_factor(z)
+def orbit_linear_low_des_step_mapped_u = 29.776913630338786*orbit_linear_low_des_step_mapped_r(2.81)
+def orbit_linear_low_des_step_mapped_v = 29.776913630338786*orbit_linear_low_des_step_mapped_radial(2.81)
+claim orbit_linear_low_des_step_mapped_coordinates:
+    orbit_linear_low_des_step_mapped_u>0 and orbit_linear_low_des_step_mapped_v>0 and (orbit_linear_low_des_step_mapped_u-7.093726824834334)^2 < 1/100000000000000 and (orbit_linear_low_des_step_mapped_v-42.276717792495006)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_low_des_step_mapped_within:
+    (orbit_linear_low_des_step_mapped_u-uobs)^2 < 9*uu and (orbit_linear_low_des_step_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_low_des_step_mapped_u-uobs,orbit_linear_low_des_step_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_low_des_step_mapped_u,orbit_linear_low_des_step_mapped_v) < 9*vangular(orbit_linear_low_des_step_mapped_u,orbit_linear_low_des_step_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_high_minimax_mapped_h = 68.79287722885384
+def orbit_linear_high_minimax_mapped_seed_inverse(z) = 1 / E_flat(z, 0.33111487493157443)
+def orbit_linear_high_minimax_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_high_minimax_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_high_minimax_mapped_lens_factor(z) = 1 + (-0.026269668621832654) * orbit_linear_high_minimax_mapped_seed_distance(z)
+def orbit_linear_high_minimax_mapped_r(z) = orbit_linear_high_minimax_mapped_seed_inverse(z) / orbit_linear_high_minimax_mapped_lens_factor(z)^2
+def orbit_linear_high_minimax_mapped_radial(z) = orbit_linear_high_minimax_mapped_seed_distance(z) / orbit_linear_high_minimax_mapped_lens_factor(z)
+def orbit_linear_high_minimax_mapped_u = 29.321691468506142*orbit_linear_high_minimax_mapped_r(2.81)
+def orbit_linear_high_minimax_mapped_v = 29.321691468506142*orbit_linear_high_minimax_mapped_radial(2.81)
+claim orbit_linear_high_minimax_mapped_coordinates:
+    orbit_linear_high_minimax_mapped_u>0 and orbit_linear_high_minimax_mapped_v>0 and (orbit_linear_high_minimax_mapped_u-7.25343266600068)^2 < 1/100000000000000 and (orbit_linear_high_minimax_mapped_v-42.58386372009392)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_high_minimax_mapped_within:
+    (orbit_linear_high_minimax_mapped_u-uobs)^2 < 9*uu and (orbit_linear_high_minimax_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_high_minimax_mapped_u-uobs,orbit_linear_high_minimax_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_high_minimax_mapped_u,orbit_linear_high_minimax_mapped_v) < 9*vangular(orbit_linear_high_minimax_mapped_u,orbit_linear_high_minimax_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_high_des_mapped_h = 68.79287722885384
+def orbit_linear_high_des_mapped_seed_inverse(z) = 1 / E_flat(z, 0.33111487503293274)
+def orbit_linear_high_des_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_high_des_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_high_des_mapped_lens_factor(z) = 1 + (-0.02626966867097143) * orbit_linear_high_des_mapped_seed_distance(z)
+def orbit_linear_high_des_mapped_r(z) = orbit_linear_high_des_mapped_seed_inverse(z) / orbit_linear_high_des_mapped_lens_factor(z)^2
+def orbit_linear_high_des_mapped_radial(z) = orbit_linear_high_des_mapped_seed_distance(z) / orbit_linear_high_des_mapped_lens_factor(z)
+def orbit_linear_high_des_mapped_u = 29.571200139265713*orbit_linear_high_des_mapped_r(2.81)
+def orbit_linear_high_des_mapped_v = 29.571200139265713*orbit_linear_high_des_mapped_radial(2.81)
+claim orbit_linear_high_des_mapped_coordinates:
+    orbit_linear_high_des_mapped_u>0 and orbit_linear_high_des_mapped_v>0 and (orbit_linear_high_des_mapped_u-7.315154696699877)^2 < 1/100000000000000 and (orbit_linear_high_des_mapped_v-42.94622491660324)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_high_des_mapped_within:
+    (orbit_linear_high_des_mapped_u-uobs)^2 < 9*uu and (orbit_linear_high_des_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_high_des_mapped_u-uobs,orbit_linear_high_des_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_high_des_mapped_u,orbit_linear_high_des_mapped_v) < 9*vangular(orbit_linear_high_des_mapped_u,orbit_linear_high_des_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_high_des_step_mapped_h = 68.79287722885384
+def orbit_linear_high_des_step_mapped_seed_inverse(z) = 1 / E_flat(z, 0.33111487503293274)
+def orbit_linear_high_des_step_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_high_des_step_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_high_des_step_mapped_lens_factor(z) = 1 + (-0.02626966867097143) * orbit_linear_high_des_step_mapped_seed_distance(z)
+def orbit_linear_high_des_step_mapped_r(z) = orbit_linear_high_des_step_mapped_seed_inverse(z) / orbit_linear_high_des_step_mapped_lens_factor(z)^2
+def orbit_linear_high_des_step_mapped_radial(z) = orbit_linear_high_des_step_mapped_seed_distance(z) / orbit_linear_high_des_step_mapped_lens_factor(z)
+def orbit_linear_high_des_step_mapped_u = 29.571200139265713*orbit_linear_high_des_step_mapped_r(2.81)
+def orbit_linear_high_des_step_mapped_v = 29.571200139265713*orbit_linear_high_des_step_mapped_radial(2.81)
+claim orbit_linear_high_des_step_mapped_coordinates:
+    orbit_linear_high_des_step_mapped_u>0 and orbit_linear_high_des_step_mapped_v>0 and (orbit_linear_high_des_step_mapped_u-7.315154696699877)^2 < 1/100000000000000 and (orbit_linear_high_des_step_mapped_v-42.94622491660324)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_high_des_step_mapped_within:
+    (orbit_linear_high_des_step_mapped_u-uobs)^2 < 9*uu and (orbit_linear_high_des_step_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_high_des_step_mapped_u-uobs,orbit_linear_high_des_step_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_high_des_step_mapped_u,orbit_linear_high_des_step_mapped_v) < 9*vangular(orbit_linear_high_des_step_mapped_u,orbit_linear_high_des_step_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_lcdm_minimax_mapped_h = 68.5
+def orbit_linear_lcdm_minimax_mapped_seed_inverse(z) = 1 / E_flat(z, 0.2752290149755522)
+def orbit_linear_lcdm_minimax_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_lcdm_minimax_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_lcdm_minimax_mapped_lens_factor(z) = 1 + (0.0) * orbit_linear_lcdm_minimax_mapped_seed_distance(z)
+def orbit_linear_lcdm_minimax_mapped_r(z) = orbit_linear_lcdm_minimax_mapped_seed_inverse(z) / orbit_linear_lcdm_minimax_mapped_lens_factor(z)^2
+def orbit_linear_lcdm_minimax_mapped_radial(z) = orbit_linear_lcdm_minimax_mapped_seed_distance(z) / orbit_linear_lcdm_minimax_mapped_lens_factor(z)
+def orbit_linear_lcdm_minimax_mapped_u = 28.876927055813525*orbit_linear_lcdm_minimax_mapped_r(2.81)
+def orbit_linear_lcdm_minimax_mapped_v = 28.876927055813525*orbit_linear_lcdm_minimax_mapped_radial(2.81)
+claim orbit_linear_lcdm_minimax_mapped_coordinates:
+    orbit_linear_lcdm_minimax_mapped_u>0 and orbit_linear_lcdm_minimax_mapped_v>0 and (orbit_linear_lcdm_minimax_mapped_u-7.231290789848146)^2 < 1/100000000000000 and (orbit_linear_lcdm_minimax_mapped_v-42.62129220920489)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_lcdm_minimax_mapped_within:
+    (orbit_linear_lcdm_minimax_mapped_u-uobs)^2 < 9*uu and (orbit_linear_lcdm_minimax_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_lcdm_minimax_mapped_u-uobs,orbit_linear_lcdm_minimax_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_lcdm_minimax_mapped_u,orbit_linear_lcdm_minimax_mapped_v) < 9*vangular(orbit_linear_lcdm_minimax_mapped_u,orbit_linear_lcdm_minimax_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_lcdm_des_mapped_h = 69.1259109954813
+def orbit_linear_lcdm_des_mapped_seed_inverse(z) = 1 / E_flat(z, 0.287776851265278)
+def orbit_linear_lcdm_des_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_lcdm_des_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_lcdm_des_mapped_lens_factor(z) = 1 + (0.0) * orbit_linear_lcdm_des_mapped_seed_distance(z)
+def orbit_linear_lcdm_des_mapped_r(z) = orbit_linear_lcdm_des_mapped_seed_inverse(z) / orbit_linear_lcdm_des_mapped_lens_factor(z)^2
+def orbit_linear_lcdm_des_mapped_radial(z) = orbit_linear_lcdm_des_mapped_seed_distance(z) / orbit_linear_lcdm_des_mapped_lens_factor(z)
+def orbit_linear_lcdm_des_mapped_u = 28.973139588358368*orbit_linear_lcdm_des_mapped_r(2.81)
+def orbit_linear_lcdm_des_mapped_v = 28.973139588358368*orbit_linear_lcdm_des_mapped_radial(2.81)
+claim orbit_linear_lcdm_des_mapped_coordinates:
+    orbit_linear_lcdm_des_mapped_u>0 and orbit_linear_lcdm_des_mapped_v>0 and (orbit_linear_lcdm_des_mapped_u-7.105164592292139)^2 < 1/100000000000000 and (orbit_linear_lcdm_des_mapped_v-42.22204667957595)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_lcdm_des_mapped_within:
+    (orbit_linear_lcdm_des_mapped_u-uobs)^2 < 9*uu and (orbit_linear_lcdm_des_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_lcdm_des_mapped_u-uobs,orbit_linear_lcdm_des_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_lcdm_des_mapped_u,orbit_linear_lcdm_des_mapped_v) < 9*vangular(orbit_linear_lcdm_des_mapped_u,orbit_linear_lcdm_des_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_linear_lcdm_des_step_mapped_h = 69.12598064634079
+def orbit_linear_lcdm_des_step_mapped_seed_inverse(z) = 1 / E_flat(z, 0.2877768512644063)
+def orbit_linear_lcdm_des_step_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_linear_lcdm_des_step_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_linear_lcdm_des_step_mapped_lens_factor(z) = 1 + (0.0) * orbit_linear_lcdm_des_step_mapped_seed_distance(z)
+def orbit_linear_lcdm_des_step_mapped_r(z) = orbit_linear_lcdm_des_step_mapped_seed_inverse(z) / orbit_linear_lcdm_des_step_mapped_lens_factor(z)^2
+def orbit_linear_lcdm_des_step_mapped_radial(z) = orbit_linear_lcdm_des_step_mapped_seed_distance(z) / orbit_linear_lcdm_des_step_mapped_lens_factor(z)
+def orbit_linear_lcdm_des_step_mapped_u = 28.97313707140856*orbit_linear_lcdm_des_step_mapped_r(2.81)
+def orbit_linear_lcdm_des_step_mapped_v = 28.97313707140856*orbit_linear_lcdm_des_step_mapped_radial(2.81)
+claim orbit_linear_lcdm_des_step_mapped_coordinates:
+    orbit_linear_lcdm_des_step_mapped_u>0 and orbit_linear_lcdm_des_step_mapped_v>0 and (orbit_linear_lcdm_des_step_mapped_u-7.105163975063566)^2 < 1/100000000000000 and (orbit_linear_lcdm_des_step_mapped_v-42.22204301170599)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_lcdm_des_step_mapped_within:
+    (orbit_linear_lcdm_des_step_mapped_u-uobs)^2 < 9*uu and (orbit_linear_lcdm_des_step_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_linear_lcdm_des_step_mapped_u-uobs,orbit_linear_lcdm_des_step_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_linear_lcdm_des_step_mapped_u,orbit_linear_lcdm_des_step_mapped_v) < 9*vangular(orbit_linear_lcdm_des_step_mapped_u,orbit_linear_lcdm_des_step_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_free_minimax_mapped_ratio:
+    (orbit_linear_free_minimax_mapped_r(1.5)/orbit_linear_free_minimax_mapped_r(0.7)-(0.6392613083989226))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_free_des_mapped_ratio:
+    (orbit_linear_free_des_mapped_r(1.5)/orbit_linear_free_des_mapped_r(0.7)-(0.6333324583581021))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_free_des_step_mapped_ratio:
+    (orbit_linear_free_des_step_mapped_r(1.5)/orbit_linear_free_des_step_mapped_r(0.7)-(0.6367625139833398))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_free_small_mapped_ratio:
+    (orbit_linear_free_small_mapped_r(1.5)/orbit_linear_free_small_mapped_r(0.7)-(0.631582879975928))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_free_large_mapped_ratio:
+    (orbit_linear_free_large_mapped_r(1.5)/orbit_linear_free_large_mapped_r(0.7)-(0.642891232442778))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_low_minimax_mapped_ratio:
+    (orbit_linear_low_minimax_mapped_r(1.5)/orbit_linear_low_minimax_mapped_r(0.7)-(0.6343035468358504))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_low_des_mapped_ratio:
+    (orbit_linear_low_des_mapped_r(1.5)/orbit_linear_low_des_mapped_r(0.7)-(0.6343035468380798))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_low_des_step_mapped_ratio:
+    (orbit_linear_low_des_step_mapped_r(1.5)/orbit_linear_low_des_step_mapped_r(0.7)-(0.6343035468358502))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_high_minimax_mapped_ratio:
+    (orbit_linear_high_minimax_mapped_r(1.5)/orbit_linear_high_minimax_mapped_r(0.7)-(0.6410871223725224))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_high_des_mapped_ratio:
+    (orbit_linear_high_des_mapped_r(1.5)/orbit_linear_high_des_mapped_r(0.7)-(0.6410871223725223))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_high_des_step_mapped_ratio:
+    (orbit_linear_high_des_step_mapped_r(1.5)/orbit_linear_high_des_step_mapped_r(0.7)-(0.6410871223725223))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_lcdm_minimax_mapped_ratio:
+    (orbit_linear_lcdm_minimax_mapped_r(1.5)/orbit_linear_lcdm_minimax_mapped_r(0.7)-(0.6428912324411348))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_lcdm_des_mapped_ratio:
+    (orbit_linear_lcdm_des_mapped_r(1.5)/orbit_linear_lcdm_des_mapped_r(0.7)-(0.6388849702822056))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_linear_lcdm_des_step_mapped_ratio:
+    (orbit_linear_lcdm_des_step_mapped_r(1.5)/orbit_linear_lcdm_des_step_mapped_r(0.7)-(0.638884970282475))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure

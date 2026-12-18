@@ -1,0 +1,123 @@
+-- Conditional high-redshift challenge. Same transformed distance
+-- and coefficients through z=2.81. Keep the original scale for frozen
+-- predictions. A refit has its own common scale and a new receipt.
+-- Compare to the weighted moments of the combined split forest chain.
+-- Template transfer, effective redshift, Gaussian approximation, distance
+-- laws and quadrature are external conditions. Each claim checks the
+-- recorded pattern of outcomes. It can affirm the indicated failure.
+import std.cosmology.flrw (E_flat)
+import std.math.quadrature (gauss_legendre_8)
+def exponential(x, a, b) = ln(a) - x * ln(b)
+def indexpower(x, a, b) = ln(a) + exp(b * ln(x)) * ln(x)
+def fluid(x, a, b, d) = ln(a + b * exp(d * ln(x)))
+def uobs = 7.222006560311143
+def vobs = 40.606486423635126
+def uu = 0.02830688659439652
+def uv = -0.0834330818785343
+def vv = 1.0231128392487545
+def budget = 11.829158081900806
+
+def qjoint(x,y) = vv*x^2 - 2*uv*x*y + uu*y^2
+def qangular(h,d) = (h*vobs-d*uobs)^2
+def vangular(h,d) = h^2*vv + d^2*uu - 2*h*d*uv
+
+-- Flat FLRW, geometric optics. For 0 < x < y the time-delay distance
+-- is c/H0 times xy/(y-x). Clear the positive distance differences.
+-- This is conditional on the transfer of the inferred lens distances.
+def lens_map(x,b) = x/(1+b*x)
+claim delay_product: forall x in [0,2.81], forall y in [0,2.81], forall b in [-0.25,0.25],
+  lens_map(x,b)*lens_map(y,b)*(y-x) == x*y*(lens_map(y,b)-lens_map(x,b))
+  expect conditional_result
+  by exact_symbolic
+claim delay_order: forall x in [0,2.81], forall y in [0,2.81], forall b in [-0.25,0.25],
+  (lens_map(y,b)-lens_map(x,b))*(1+b*x)*(1+b*y)==y-x
+  expect conditional_result
+  by exact_symbolic
+claim single_distance: forall x in [0,2.81], forall b in [-0.25,0.25],
+  (1+b*x)*lens_map(x,b)==x
+  expect conditional_result
+  by exact_symbolic
+def orbit_quadratic_free_minimax_mapped_h = 68.5
+def orbit_quadratic_free_minimax_mapped_seed_inverse(z) = 1 / E_flat(z, 0.5776200167612865)
+def orbit_quadratic_free_minimax_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_quadratic_free_minimax_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_quadratic_free_minimax_mapped_lens_factor(z) = 1 + (-0.1128631999696206) * orbit_quadratic_free_minimax_mapped_seed_distance(z)
+def orbit_quadratic_free_minimax_mapped_r(z) = orbit_quadratic_free_minimax_mapped_seed_inverse(z) / orbit_quadratic_free_minimax_mapped_lens_factor(z)^2
+def orbit_quadratic_free_minimax_mapped_radial(z) = orbit_quadratic_free_minimax_mapped_seed_distance(z) / orbit_quadratic_free_minimax_mapped_lens_factor(z)
+def orbit_quadratic_free_minimax_mapped_u = 31.25168960537478*orbit_quadratic_free_minimax_mapped_r(2.81)
+def orbit_quadratic_free_minimax_mapped_v = 31.25168960537478*orbit_quadratic_free_minimax_mapped_radial(2.81)
+claim orbit_quadratic_free_minimax_mapped_coordinates:
+    orbit_quadratic_free_minimax_mapped_u>0 and orbit_quadratic_free_minimax_mapped_v>0 and (orbit_quadratic_free_minimax_mapped_u-7.303489316176832)^2 < 1/100000000000000 and (orbit_quadratic_free_minimax_mapped_v-42.387245687497426)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_quadratic_free_minimax_mapped_within:
+    (orbit_quadratic_free_minimax_mapped_u-uobs)^2 < 9*uu and (orbit_quadratic_free_minimax_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_quadratic_free_minimax_mapped_u-uobs,orbit_quadratic_free_minimax_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_quadratic_free_minimax_mapped_u,orbit_quadratic_free_minimax_mapped_v) < 9*vangular(orbit_quadratic_free_minimax_mapped_u,orbit_quadratic_free_minimax_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_quadratic_low_minimax_mapped_h = 68.5
+def orbit_quadratic_low_minimax_mapped_seed_inverse(z) = 1 / E_flat(z, 0.5215727875410964)
+def orbit_quadratic_low_minimax_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_quadratic_low_minimax_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_quadratic_low_minimax_mapped_lens_factor(z) = 1 + (-0.0878254078712084) * orbit_quadratic_low_minimax_mapped_seed_distance(z)
+def orbit_quadratic_low_minimax_mapped_r(z) = orbit_quadratic_low_minimax_mapped_seed_inverse(z) / orbit_quadratic_low_minimax_mapped_lens_factor(z)^2
+def orbit_quadratic_low_minimax_mapped_radial(z) = orbit_quadratic_low_minimax_mapped_seed_distance(z) / orbit_quadratic_low_minimax_mapped_lens_factor(z)
+def orbit_quadratic_low_minimax_mapped_u = 31.045507868500508*orbit_quadratic_low_minimax_mapped_r(2.81)
+def orbit_quadratic_low_minimax_mapped_v = 31.045507868500508*orbit_quadratic_low_minimax_mapped_radial(2.81)
+claim orbit_quadratic_low_minimax_mapped_coordinates:
+    orbit_quadratic_low_minimax_mapped_u>0 and orbit_quadratic_low_minimax_mapped_v>0 and (orbit_quadratic_low_minimax_mapped_u-7.185662318858537)^2 < 1/100000000000000 and (orbit_quadratic_low_minimax_mapped_v-42.25891817600979)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_quadratic_low_minimax_mapped_within:
+    (orbit_quadratic_low_minimax_mapped_u-uobs)^2 < 9*uu and (orbit_quadratic_low_minimax_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_quadratic_low_minimax_mapped_u-uobs,orbit_quadratic_low_minimax_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_quadratic_low_minimax_mapped_u,orbit_quadratic_low_minimax_mapped_v) < 9*vangular(orbit_quadratic_low_minimax_mapped_u,orbit_quadratic_low_minimax_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_quadratic_high_minimax_mapped_h = 68.5
+def orbit_quadratic_high_minimax_mapped_seed_inverse(z) = 1 / E_flat(z, 0.331114874931574)
+def orbit_quadratic_high_minimax_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_quadratic_high_minimax_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_quadratic_high_minimax_mapped_lens_factor(z) = 1 + (-0.026269668621832276) * orbit_quadratic_high_minimax_mapped_seed_distance(z)
+def orbit_quadratic_high_minimax_mapped_r(z) = orbit_quadratic_high_minimax_mapped_seed_inverse(z) / orbit_quadratic_high_minimax_mapped_lens_factor(z)^2
+def orbit_quadratic_high_minimax_mapped_radial(z) = orbit_quadratic_high_minimax_mapped_seed_distance(z) / orbit_quadratic_high_minimax_mapped_lens_factor(z)
+def orbit_quadratic_high_minimax_mapped_u = 29.069480496236118*orbit_quadratic_high_minimax_mapped_r(2.81)
+def orbit_quadratic_high_minimax_mapped_v = 29.069480496236118*orbit_quadratic_high_minimax_mapped_radial(2.81)
+claim orbit_quadratic_high_minimax_mapped_coordinates:
+    orbit_quadratic_high_minimax_mapped_u>0 and orbit_quadratic_high_minimax_mapped_v>0 and (orbit_quadratic_high_minimax_mapped_u-7.1910421553116155)^2 < 1/100000000000000 and (orbit_quadratic_high_minimax_mapped_v-42.21757797278651)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_quadratic_high_minimax_mapped_within:
+    (orbit_quadratic_high_minimax_mapped_u-uobs)^2 < 9*uu and (orbit_quadratic_high_minimax_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_quadratic_high_minimax_mapped_u-uobs,orbit_quadratic_high_minimax_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_quadratic_high_minimax_mapped_u,orbit_quadratic_high_minimax_mapped_v) < 9*vangular(orbit_quadratic_high_minimax_mapped_u,orbit_quadratic_high_minimax_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+def orbit_quadratic_lcdm_minimax_mapped_h = 68.5
+def orbit_quadratic_lcdm_minimax_mapped_seed_inverse(z) = 1 / E_flat(z, 0.2752290149755527)
+def orbit_quadratic_lcdm_minimax_mapped_seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * orbit_quadratic_lcdm_minimax_mapped_seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+def orbit_quadratic_lcdm_minimax_mapped_lens_factor(z) = 1 + (0.0) * orbit_quadratic_lcdm_minimax_mapped_seed_distance(z)
+def orbit_quadratic_lcdm_minimax_mapped_r(z) = orbit_quadratic_lcdm_minimax_mapped_seed_inverse(z) / orbit_quadratic_lcdm_minimax_mapped_lens_factor(z)^2
+def orbit_quadratic_lcdm_minimax_mapped_radial(z) = orbit_quadratic_lcdm_minimax_mapped_seed_distance(z) / orbit_quadratic_lcdm_minimax_mapped_lens_factor(z)
+def orbit_quadratic_lcdm_minimax_mapped_u = 28.876927055813525*orbit_quadratic_lcdm_minimax_mapped_r(2.81)
+def orbit_quadratic_lcdm_minimax_mapped_v = 28.876927055813525*orbit_quadratic_lcdm_minimax_mapped_radial(2.81)
+claim orbit_quadratic_lcdm_minimax_mapped_coordinates:
+    orbit_quadratic_lcdm_minimax_mapped_u>0 and orbit_quadratic_lcdm_minimax_mapped_v>0 and (orbit_quadratic_lcdm_minimax_mapped_u-7.23129078984814)^2 < 1/100000000000000 and (orbit_quadratic_lcdm_minimax_mapped_v-42.62129220920485)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_quadratic_lcdm_minimax_mapped_within:
+    (orbit_quadratic_lcdm_minimax_mapped_u-uobs)^2 < 9*uu and (orbit_quadratic_lcdm_minimax_mapped_v-vobs)^2 < 9*vv and qjoint(orbit_quadratic_lcdm_minimax_mapped_u-uobs,orbit_quadratic_lcdm_minimax_mapped_v-vobs) < budget*(uu*vv-uv^2) and qangular(orbit_quadratic_lcdm_minimax_mapped_u,orbit_quadratic_lcdm_minimax_mapped_v) < 9*vangular(orbit_quadratic_lcdm_minimax_mapped_u,orbit_quadratic_lcdm_minimax_mapped_v)
+  expect conditional_result
+  by interval_enclosure
+claim orbit_quadratic_free_minimax_mapped_ratio:
+    (orbit_quadratic_free_minimax_mapped_r(1.5)/orbit_quadratic_free_minimax_mapped_r(0.7)-(0.6383273559460169))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_quadratic_low_minimax_mapped_ratio:
+    (orbit_quadratic_low_minimax_mapped_r(1.5)/orbit_quadratic_low_minimax_mapped_r(0.7)-(0.6343035468358501))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_quadratic_high_minimax_mapped_ratio:
+    (orbit_quadratic_high_minimax_mapped_r(1.5)/orbit_quadratic_high_minimax_mapped_r(0.7)-(0.6410871223725225))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+claim orbit_quadratic_lcdm_minimax_mapped_ratio:
+    (orbit_quadratic_lcdm_minimax_mapped_r(1.5)/orbit_quadratic_lcdm_minimax_mapped_r(0.7)-(0.6428912324411346))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure

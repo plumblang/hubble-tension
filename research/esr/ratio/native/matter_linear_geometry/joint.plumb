@@ -1,0 +1,2003 @@
+import observables
+theory forecast extends history {
+  assume regime.radial, regime.transverse, numeric.distance, calibration.single,
+         regime.template_near_fiducial, ontology.cold_dark_matter
+  predict bao.d_v_over_r_d(z) = amplitude * (z * radial(z)^2 * r(z))^(1/3)
+  predict bao.sdss_mgs_dilation = sdss_mgs_alpha(amplitude * (0.15 * radial(0.15)^2 * r(0.15))^(1/3))
+  predict bao.eboss_elg_dv_over_rd = amplitude * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(amplitude * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(amplitude * radial(2.334))
+  predict bao.d_h_over_d_m(z) = r(z) / radial(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(amplitude * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(amplitude * r(z))
+  predict legacy.da(z) = boss_dr12_dm_coordinate(amplitude * radial(z)) / (1 + z)
+  predict legacy.rate(z) = boss_dr12_h_coordinate(amplitude * r(z))
+}
+
+theory trial_orbit_linear_free_minimax_mapped extends forecast {
+  override def h = 68.5
+  def seed_inverse(z) = 1 / E_flat(z, 0.43001730917454745)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (-0.06538314543481279) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_free_minimax_mapped: gate_low ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_free_minimax_mapped: gate_sdss ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_free_minimax_mapped: gate_plus ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_free_minimax_mapped: gate_dr1 ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_free_minimax_mapped: gate_dr1_fs ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_free_minimax_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_free_minimax_mapped: gate_official ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_free_minimax_mapped: gate_unified ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_free_minimax_mapped: gate_narrow ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_free_minimax_mapped: gate_expanded ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_free_minimax_mapped: gate_narrow_split ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_free_minimax_mapped: gate_chain ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_free_minimax_mapped: gate_smooth ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_free_minimax_mapped: gate_combined ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_free_minimax_mapped: gate_des_mask ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_free_minimax_mapped: gate_des_full ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_free_minimax_mapped: gate_boss ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_free_minimax_mapped: gate_boss_plus ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_free_minimax_mapped: gate_dr14 ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_free_minimax_mapped: gate_radial_official ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_free_minimax_mapped: gate_radial_narrow ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_free_minimax_mapped: gate_radial_expanded ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_free_minimax_mapped: gate_radial_chain ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_free_minimax_mapped: sixdf_2011_bao ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_free_minimax_mapped: sdss_mgs_bao ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_free_minimax_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_free_minimax_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_free_minimax_mapped
+  at amplitude = 30.235187981036127
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_free_des_mapped extends forecast {
+  override def h = 67.37876847724371
+  def seed_inverse(z) = 1 / E_flat(z, 0.3722549212980552)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (-0.030902904368744134) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_free_des_mapped: gate_low ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_free_des_mapped: gate_sdss ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_free_des_mapped: gate_plus ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_free_des_mapped: gate_dr1 ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_free_des_mapped: gate_dr1_fs ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_free_des_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_free_des_mapped: gate_official ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_free_des_mapped: gate_unified ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_free_des_mapped: gate_narrow ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_free_des_mapped: gate_expanded ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_free_des_mapped: gate_narrow_split ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_free_des_mapped: gate_chain ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_free_des_mapped: gate_smooth ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_free_des_mapped: gate_combined ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_free_des_mapped: gate_des_mask ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_free_des_mapped: gate_des_full ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_free_des_mapped: gate_boss ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_free_des_mapped: gate_boss_plus ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_free_des_mapped: gate_dr14 ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_free_des_mapped: gate_radial_official ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_free_des_mapped: gate_radial_narrow ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_free_des_mapped: gate_radial_expanded ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_free_des_mapped: gate_radial_chain ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_free_des_mapped: sixdf_2011_bao ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_free_des_mapped: sdss_mgs_bao ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_free_des_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_free_des_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_free_des_mapped
+  at amplitude = 30.003769845856866
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_free_des_step_mapped extends forecast {
+  override def h = 68.57599438160531
+  def seed_inverse(z) = 1 / E_flat(z, 0.3137745595662265)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (-0.00990634374619817) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_free_des_step_mapped: gate_low ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_free_des_step_mapped: gate_sdss ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_free_des_step_mapped: gate_plus ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_free_des_step_mapped: gate_dr1 ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_free_des_step_mapped: gate_dr1_fs ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_free_des_step_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_free_des_step_mapped: gate_official ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_free_des_step_mapped: gate_unified ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_free_des_step_mapped: gate_narrow ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_free_des_step_mapped: gate_expanded ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_free_des_step_mapped: gate_narrow_split ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_free_des_step_mapped: gate_chain ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_free_des_step_mapped: gate_smooth ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_free_des_step_mapped: gate_combined ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_free_des_step_mapped: gate_des_mask ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_free_des_step_mapped: gate_des_full ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_free_des_step_mapped: gate_boss ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_free_des_step_mapped: gate_boss_plus ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_free_des_step_mapped: gate_dr14 ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_free_des_step_mapped: gate_radial_official ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_free_des_step_mapped: gate_radial_narrow ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_free_des_step_mapped: gate_radial_expanded ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_free_des_step_mapped: gate_radial_chain ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_free_des_step_mapped: sixdf_2011_bao ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_free_des_step_mapped: sdss_mgs_bao ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_free_des_step_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_free_des_step_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_free_des_step_mapped
+  at amplitude = 29.30445046670003
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_free_small_mapped extends forecast {
+  override def h = 68.5
+  def seed_inverse(z) = 1 / E_flat(z, 0.41794400509635515)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (-0.04624691259444605) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_free_small_mapped: gate_low ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_free_small_mapped: gate_sdss ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_free_small_mapped: gate_plus ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_free_small_mapped: gate_dr1 ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_free_small_mapped: gate_dr1_fs ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_free_small_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_free_small_mapped: gate_official ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_free_small_mapped: gate_unified ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_free_small_mapped: gate_narrow ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_free_small_mapped: gate_expanded ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_free_small_mapped: gate_narrow_split ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_free_small_mapped: gate_chain ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_free_small_mapped: gate_smooth ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_free_small_mapped: gate_combined ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_free_small_mapped: gate_des_mask ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_free_small_mapped: gate_des_full ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_free_small_mapped: gate_boss ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_free_small_mapped: gate_boss_plus ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_free_small_mapped: gate_dr14 ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_free_small_mapped: gate_radial_official ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_free_small_mapped: gate_radial_narrow ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_free_small_mapped: gate_radial_expanded ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_free_small_mapped: gate_radial_chain ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_free_small_mapped: sixdf_2011_bao ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_free_small_mapped: sdss_mgs_bao ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_free_small_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_free_small_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_free_small_mapped
+  at amplitude = 30.485616690922303
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_free_large_mapped extends forecast {
+  override def h = 68.5
+  def seed_inverse(z) = 1 / E_flat(z, 0.27522901497057095)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (0.0) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_free_large_mapped: gate_low ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_free_large_mapped: gate_sdss ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_free_large_mapped: gate_plus ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_free_large_mapped: gate_dr1 ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_free_large_mapped: gate_dr1_fs ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_free_large_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_free_large_mapped: gate_official ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_free_large_mapped: gate_unified ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_free_large_mapped: gate_narrow ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_free_large_mapped: gate_expanded ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_free_large_mapped: gate_narrow_split ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_free_large_mapped: gate_chain ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_free_large_mapped: gate_smooth ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_free_large_mapped: gate_combined ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_free_large_mapped: gate_des_mask ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_free_large_mapped: gate_des_full ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_free_large_mapped: gate_boss ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_free_large_mapped: gate_boss_plus ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_free_large_mapped: gate_dr14 ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_free_large_mapped: gate_radial_official ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_free_large_mapped: gate_radial_narrow ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_free_large_mapped: gate_radial_expanded ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_free_large_mapped: gate_radial_chain ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_free_large_mapped: sixdf_2011_bao ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_free_large_mapped: sdss_mgs_bao ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_free_large_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_free_large_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_free_large_mapped
+  at amplitude = 29.13323286790012
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_low_minimax_mapped extends forecast {
+  override def h = 68.5
+  def seed_inverse(z) = 1 / E_flat(z, 0.5215727875411106)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (-0.08782540787121355) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_low_minimax_mapped: gate_low ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_low_minimax_mapped: gate_sdss ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_low_minimax_mapped: gate_plus ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_low_minimax_mapped: gate_dr1 ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_low_minimax_mapped: gate_dr1_fs ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_low_minimax_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_low_minimax_mapped: gate_official ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_low_minimax_mapped: gate_unified ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_low_minimax_mapped: gate_narrow ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_low_minimax_mapped: gate_expanded ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_low_minimax_mapped: gate_narrow_split ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_low_minimax_mapped: gate_chain ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_low_minimax_mapped: gate_smooth ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_low_minimax_mapped: gate_combined ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_low_minimax_mapped: gate_des_mask ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_low_minimax_mapped: gate_des_full ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_low_minimax_mapped: gate_boss ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_low_minimax_mapped: gate_boss_plus ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_low_minimax_mapped: gate_dr14 ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_low_minimax_mapped: gate_radial_official ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_low_minimax_mapped: gate_radial_narrow ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_low_minimax_mapped: gate_radial_expanded ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_low_minimax_mapped: gate_radial_chain ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_low_minimax_mapped: sixdf_2011_bao ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_low_minimax_mapped: sdss_mgs_bao ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_low_minimax_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_low_minimax_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_low_minimax_mapped
+  at amplitude = 31.045507868500533
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_low_des_mapped extends forecast {
+  override def h = 67.39425477529024
+  def seed_inverse(z) = 1 / E_flat(z, 0.3783088202487802)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (-0.03531337636941925) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_low_des_mapped: gate_low ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_low_des_mapped: gate_sdss ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_low_des_mapped: gate_plus ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_low_des_mapped: gate_dr1 ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_low_des_mapped: gate_dr1_fs ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_low_des_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_low_des_mapped: gate_official ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_low_des_mapped: gate_unified ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_low_des_mapped: gate_narrow ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_low_des_mapped: gate_expanded ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_low_des_mapped: gate_narrow_split ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_low_des_mapped: gate_chain ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_low_des_mapped: gate_smooth ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_low_des_mapped: gate_combined ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_low_des_mapped: gate_des_mask ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_low_des_mapped: gate_des_full ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_low_des_mapped: gate_boss ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_low_des_mapped: gate_boss_plus ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_low_des_mapped: gate_dr14 ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_low_des_mapped: gate_radial_official ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_low_des_mapped: gate_radial_narrow ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_low_des_mapped: gate_radial_expanded ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_low_des_mapped: gate_radial_chain ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_low_des_mapped: sixdf_2011_bao ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_low_des_mapped: sdss_mgs_bao ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_low_des_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_low_des_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_low_des_mapped
+  at amplitude = 29.84877648342045
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_low_des_step_mapped extends forecast {
+  override def h = 67.77186892158069
+  def seed_inverse(z) = 1 / E_flat(z, 0.3527476630239018)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (-0.02408198028054656) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_low_des_step_mapped: gate_low ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_low_des_step_mapped: gate_sdss ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_low_des_step_mapped: gate_plus ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_low_des_step_mapped: gate_dr1 ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_low_des_step_mapped: gate_dr1_fs ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_low_des_step_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_low_des_step_mapped: gate_official ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_low_des_step_mapped: gate_unified ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_low_des_step_mapped: gate_narrow ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_low_des_step_mapped: gate_expanded ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_low_des_step_mapped: gate_narrow_split ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_low_des_step_mapped: gate_chain ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_low_des_step_mapped: gate_smooth ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_low_des_step_mapped: gate_combined ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_low_des_step_mapped: gate_des_mask ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_low_des_step_mapped: gate_des_full ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_low_des_step_mapped: gate_boss ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_low_des_step_mapped: gate_boss_plus ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_low_des_step_mapped: gate_dr14 ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_low_des_step_mapped: gate_radial_official ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_low_des_step_mapped: gate_radial_narrow ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_low_des_step_mapped: gate_radial_expanded ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_low_des_step_mapped: gate_radial_chain ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_low_des_step_mapped: sixdf_2011_bao ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_low_des_step_mapped: sdss_mgs_bao ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_low_des_step_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_low_des_step_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_low_des_step_mapped
+  at amplitude = 29.776913630338786
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_high_minimax_mapped extends forecast {
+  override def h = 68.79287722885384
+  def seed_inverse(z) = 1 / E_flat(z, 0.33111487493157443)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (-0.026269668621832654) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_high_minimax_mapped: gate_low ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_high_minimax_mapped: gate_sdss ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_high_minimax_mapped: gate_plus ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_high_minimax_mapped: gate_dr1 ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_high_minimax_mapped: gate_dr1_fs ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_high_minimax_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_high_minimax_mapped: gate_official ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_high_minimax_mapped: gate_unified ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_high_minimax_mapped: gate_narrow ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_high_minimax_mapped: gate_expanded ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_high_minimax_mapped: gate_narrow_split ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_high_minimax_mapped: gate_chain ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_high_minimax_mapped: gate_smooth ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_high_minimax_mapped: gate_combined ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_high_minimax_mapped: gate_des_mask ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_high_minimax_mapped: gate_des_full ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_high_minimax_mapped: gate_boss ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_high_minimax_mapped: gate_boss_plus ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_high_minimax_mapped: gate_dr14 ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_high_minimax_mapped: gate_radial_official ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_high_minimax_mapped: gate_radial_narrow ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_high_minimax_mapped: gate_radial_expanded ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_high_minimax_mapped: gate_radial_chain ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_high_minimax_mapped: sixdf_2011_bao ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_high_minimax_mapped: sdss_mgs_bao ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_high_minimax_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_high_minimax_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_high_minimax_mapped
+  at amplitude = 29.321691468506142
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_high_des_mapped extends forecast {
+  override def h = 68.79287722885384
+  def seed_inverse(z) = 1 / E_flat(z, 0.33111487503293274)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (-0.02626966867097143) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_high_des_mapped: gate_low ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_high_des_mapped: gate_sdss ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_high_des_mapped: gate_plus ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_high_des_mapped: gate_dr1 ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_high_des_mapped: gate_dr1_fs ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_high_des_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_high_des_mapped: gate_official ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_high_des_mapped: gate_unified ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_high_des_mapped: gate_narrow ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_high_des_mapped: gate_expanded ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_high_des_mapped: gate_narrow_split ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_high_des_mapped: gate_chain ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_high_des_mapped: gate_smooth ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_high_des_mapped: gate_combined ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_high_des_mapped: gate_des_mask ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_high_des_mapped: gate_des_full ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_high_des_mapped: gate_boss ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_high_des_mapped: gate_boss_plus ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_high_des_mapped: gate_dr14 ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_high_des_mapped: gate_radial_official ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_high_des_mapped: gate_radial_narrow ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_high_des_mapped: gate_radial_expanded ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_high_des_mapped: gate_radial_chain ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_high_des_mapped: sixdf_2011_bao ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_high_des_mapped: sdss_mgs_bao ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_high_des_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_high_des_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_high_des_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_high_des_step_mapped extends forecast {
+  override def h = 68.79287722885384
+  def seed_inverse(z) = 1 / E_flat(z, 0.33111487503293274)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (-0.02626966867097143) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_high_des_step_mapped: gate_low ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_high_des_step_mapped: gate_sdss ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_high_des_step_mapped: gate_plus ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_high_des_step_mapped: gate_dr1 ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_high_des_step_mapped: gate_dr1_fs ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_high_des_step_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_high_des_step_mapped: gate_official ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_high_des_step_mapped: gate_unified ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_high_des_step_mapped: gate_narrow ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_high_des_step_mapped: gate_expanded ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_high_des_step_mapped: gate_narrow_split ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_high_des_step_mapped: gate_chain ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_high_des_step_mapped: gate_smooth ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_high_des_step_mapped: gate_combined ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_high_des_step_mapped: gate_des_mask ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_high_des_step_mapped: gate_des_full ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_high_des_step_mapped: gate_boss ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_high_des_step_mapped: gate_boss_plus ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_high_des_step_mapped: gate_dr14 ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_high_des_step_mapped: gate_radial_official ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_high_des_step_mapped: gate_radial_narrow ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_high_des_step_mapped: gate_radial_expanded ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_high_des_step_mapped: gate_radial_chain ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_high_des_step_mapped: sixdf_2011_bao ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_high_des_step_mapped: sdss_mgs_bao ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_high_des_step_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_high_des_step_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_high_des_step_mapped
+  at amplitude = 29.571200139265713
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_lcdm_minimax_mapped extends forecast {
+  override def h = 68.5
+  def seed_inverse(z) = 1 / E_flat(z, 0.2752290149755522)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (0.0) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_lcdm_minimax_mapped: gate_low ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_lcdm_minimax_mapped: gate_sdss ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_lcdm_minimax_mapped: gate_plus ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_lcdm_minimax_mapped: gate_dr1 ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_lcdm_minimax_mapped: gate_dr1_fs ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_lcdm_minimax_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_lcdm_minimax_mapped: gate_official ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_lcdm_minimax_mapped: gate_unified ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_lcdm_minimax_mapped: gate_narrow ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_lcdm_minimax_mapped: gate_expanded ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_lcdm_minimax_mapped: gate_narrow_split ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_lcdm_minimax_mapped: gate_chain ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_lcdm_minimax_mapped: gate_smooth ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_lcdm_minimax_mapped: gate_combined ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_lcdm_minimax_mapped: gate_des_mask ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_lcdm_minimax_mapped: gate_des_full ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_lcdm_minimax_mapped: gate_boss ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_lcdm_minimax_mapped: gate_boss_plus ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_lcdm_minimax_mapped: gate_dr14 ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_lcdm_minimax_mapped: gate_radial_official ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_lcdm_minimax_mapped: gate_radial_narrow ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_lcdm_minimax_mapped: gate_radial_expanded ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_lcdm_minimax_mapped: gate_radial_chain ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_lcdm_minimax_mapped: sixdf_2011_bao ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_lcdm_minimax_mapped: sdss_mgs_bao ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_lcdm_minimax_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_lcdm_minimax_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_lcdm_minimax_mapped
+  at amplitude = 28.876927055813525
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_lcdm_des_mapped extends forecast {
+  override def h = 69.1259109954813
+  def seed_inverse(z) = 1 / E_flat(z, 0.287776851265278)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (0.0) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_lcdm_des_mapped: gate_low ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_lcdm_des_mapped: gate_sdss ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_lcdm_des_mapped: gate_plus ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_lcdm_des_mapped: gate_dr1 ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_lcdm_des_mapped: gate_dr1_fs ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_lcdm_des_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_lcdm_des_mapped: gate_official ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_lcdm_des_mapped: gate_unified ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_lcdm_des_mapped: gate_narrow ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_lcdm_des_mapped: gate_expanded ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_lcdm_des_mapped: gate_narrow_split ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_lcdm_des_mapped: gate_chain ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_lcdm_des_mapped: gate_smooth ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_lcdm_des_mapped: gate_combined ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_lcdm_des_mapped: gate_des_mask ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_lcdm_des_mapped: gate_des_full ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_lcdm_des_mapped: gate_boss ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_lcdm_des_mapped: gate_boss_plus ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_lcdm_des_mapped: gate_dr14 ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_lcdm_des_mapped: gate_radial_official ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_lcdm_des_mapped: gate_radial_narrow ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_lcdm_des_mapped: gate_radial_expanded ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_lcdm_des_mapped: gate_radial_chain ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_lcdm_des_mapped: sixdf_2011_bao ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_lcdm_des_mapped: sdss_mgs_bao ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_lcdm_des_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_lcdm_des_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_lcdm_des_mapped
+  at amplitude = 28.973139588358368
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_orbit_linear_lcdm_des_step_mapped extends forecast {
+  override def h = 69.12598064634079
+  def seed_inverse(z) = 1 / E_flat(z, 0.2877768512644063)
+  def seed_distance(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * seed_inverse(z * (2 * i + 1 + w["node"]) / 8)))
+  def lens_factor(z) = 1 + (0.0) * seed_distance(z)
+  override def r(z) = seed_inverse(z) / lens_factor(z)^2
+  override def radial(z) = seed_distance(z) / lens_factor(z)
+}
+compare low_orbit_linear_lcdm_des_step_mapped: gate_low ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 16.251340813956197
+  by gaussian_ldlt
+compare sdss_orbit_linear_lcdm_des_step_mapped: gate_sdss ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare plus_orbit_linear_lcdm_des_step_mapped: gate_plus ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.legacy
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare dr1_orbit_linear_lcdm_des_step_mapped: gate_dr1 ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 30.097266729568574
+  by gaussian_ldlt
+compare dr1_fs_orbit_linear_lcdm_des_step_mapped: gate_dr1_fs ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare dr1_fs_bao_orbit_linear_lcdm_des_step_mapped: gate_dr1_fs_bao ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer
+  accept chi2 <= 28.51310874842273
+  by gaussian_ldlt
+compare official_orbit_linear_lcdm_des_step_mapped: gate_official ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare unified_orbit_linear_lcdm_des_step_mapped: gate_unified ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 31.657093249667607
+  by gaussian_ldlt
+compare narrow_orbit_linear_lcdm_des_step_mapped: gate_narrow ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 37.702575398092314
+  by gaussian_ldlt
+compare expanded_orbit_linear_lcdm_des_step_mapped: gate_expanded ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare narrow_split_orbit_linear_lcdm_des_step_mapped: gate_narrow_split ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 40.63336855003161
+  by gaussian_ldlt
+compare chain_orbit_linear_lcdm_des_step_mapped: gate_chain ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+  accept chi2 <= 39.17450942666592
+  by gaussian_ldlt
+compare smooth_orbit_linear_lcdm_des_step_mapped: gate_smooth ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare combined_orbit_linear_lcdm_des_step_mapped: gate_combined ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_mask_orbit_linear_lcdm_des_step_mapped: gate_des_mask ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.mask
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare des_full_orbit_linear_lcdm_des_step_mapped: gate_des_full ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.angular
+  accept chi2 <= 8.999999999999998
+  by gaussian_ldlt
+compare boss_orbit_linear_lcdm_des_step_mapped: gate_boss ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare boss_plus_orbit_linear_lcdm_des_step_mapped: gate_boss_plus ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 20.062086165714042
+  by gaussian_ldlt
+compare dr14_orbit_linear_lcdm_des_step_mapped: gate_dr14 ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer
+  accept chi2 <= 23.574591022671058
+  by gaussian_ldlt
+compare radial_official_orbit_linear_lcdm_des_step_mapped: gate_radial_official ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model
+  accept chi2 <= 18.205315
+  by gaussian_ldlt
+compare radial_narrow_orbit_linear_lcdm_des_step_mapped: gate_radial_narrow ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_expanded_orbit_linear_lcdm_des_step_mapped: gate_radial_expanded ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare radial_chain_orbit_linear_lcdm_des_step_mapped: gate_radial_chain ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.survey_transfer, regime.lya_model, regime.chain
+  accept chi2 <= 21.846582
+  by gaussian_ldlt
+compare sixdf_orbit_linear_lcdm_des_step_mapped: sixdf_2011_bao ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_orbit_linear_lcdm_des_step_mapped: sdss_mgs_bao ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_orbit_linear_lcdm_des_step_mapped: eboss_dr16_elg_bao ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_orbit_linear_lcdm_des_step_mapped: eboss_dr16_lya_bao ~ trial_orbit_linear_lcdm_des_step_mapped
+  at amplitude = 28.97313707140856
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour

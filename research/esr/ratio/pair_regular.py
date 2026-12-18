@@ -1,6 +1,5 @@
 """Test whether the initial growth needed by existing data can come from earlier dust."""
 
-
 import numpy as np
 from scipy.integrate import solve_ivp
 
