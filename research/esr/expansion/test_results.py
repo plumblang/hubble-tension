@@ -361,6 +361,12 @@ class Resolution(unittest.TestCase):
                 (1 + X[:, :, m.support] @ b) ** (-1 / m.root) @ (3 * t**2 * weights)
             )
             expected = m.evaluate(z, np.r_[70.0, b])[1]
+            if m.label == "p3_2":
+                raw = z * (
+                    (1 + atoms(z[:, None] * t)[:, :, m.support] @ b) ** (-1 / m.root)
+                    @ weights
+                )
+                self.assertGreater(max(abs(raw / expected - 1)), 1e-8)
             self.assertLess(max(abs(pred / expected - 1)), 1e-10, m.label)
 
 
