@@ -1,0 +1,381 @@
+import std.cosmology.lss.boss_dr12
+import std.cosmology.lss.sixdf_2011_bao
+import std.cosmology.lss.sdss_mgs
+import std.cosmology.lss.eboss_dr16_elg
+import std.cosmology.lss.eboss_dr16_lya
+import std.cosmology.lss.desi_dr1_full_shape
+import std.cosmology.lss.growth
+import std.cosmology.lss.eboss_dr16_qso
+import std.cosmology.lss.desi_dr2_bao
+import std.cosmology.flrw
+import std.math.quadrature (gauss_legendre_8)
+import models
+
+assumption regime.legacy: regime
+    "Use the two low-redshift BOSS DR12 BAO bins retained in the SDSS DR16 likelihood, with their cross-covariance. Reconstruction and effective-redshift transfer are premises."
+assumption regime.survey_transfer: regime
+    "Adopt the fiducial transfer for each indicated catalogue including reconstruction, redshift selection, released BAO or marginalized full-shape likelihood, velocity assumptions and templates. The background alone does not establish that transfer."
+assumption regime.angular: regime
+    "DES Y6 full angular BAO selection and calibration apply."
+assumption regime.chain: regime
+    "Use the reconstructed unified-tracer quadratic from the public chain as a sensitivity alternative to the printed compression."
+role legacy.da(z: cosmo.redshift) "DR14 numeric angular diameter distance times r_d,fid/r_d in Mpc."
+role legacy.rate(z: cosmo.redshift) "DR14 numeric H times r_d/r_d,fid in km/s/Mpc."
+role ap.d_m_over_d_h(z: cosmo.redshift) "Transverse divided by radial comoving distance, D_M / D_H."
+
+assumption regime.radial: regime
+    "Standard cosmological redshift, positive H on [0, 2.5], D_H = c/H. Replace each estimator by its value at the effective redshift."
+assumption regime.transverse: regime
+    "Flat FLRW, D_M = (c/H0) integral of H0/H from zero to z."
+assumption calibration.single: calibration
+    "One positive uncalibrated amplitude c/(H0 r_d) per fit. No standard value of the ruler."
+assumption numeric.distance: numerical
+    "Polynomial primitive or composite Gauss-Legendre integral. Independently cross-checked against a second quadrature."
+assumption regime.unified: regime
+    "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX."
+assumption regime.lya_model: regime
+    "Forest anisotropy, continuum, velocities and broadband template port to this history. No new prediction for growth."
+assumption regime.mask: regime
+    "DES Y6 angular BAO template and photometric-redshift selection transfer. 2601.14864v2 Eq. 27, DR1tiles cut."
+assumption stat.between: statistical
+    "Use the printed or released Gaussian covariance within each panel, including available off-diagonal entries. Unreleased cross-bin terms are set to zero. Alternative reductions share objects. Never add their scores."
+inference y6_angular_galaxies: cosmo.posterior_lineage {
+}
+
+artifact gate_low_axes: Axes
+  from "gate_low.axes.json"
+  rows 4
+artifact gate_low_values: Table
+  from "gate_low.table.json"
+  axes gate_low_axes
+  rows 4
+artifact gate_low_cov: Matrix
+  from "gate_low.cov.json"
+  axes gate_low_axes
+inference gate_low: Vector[gate_low_axes, Dimensionless] {
+  derived from boss_dr12_catalogue
+  value gate_low_values["value"]
+  noise gaussian(cov = gate_low_cov) assuming stat.between
+  conditioned on survey_gate_low requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.legacy
+}
+
+artifact gate_sdss_axes: Axes
+  from "gate_sdss.axes.json"
+  rows 8
+artifact gate_sdss_values: Table
+  from "gate_sdss.table.json"
+  axes gate_sdss_axes
+  rows 8
+artifact gate_sdss_cov: Matrix
+  from "gate_sdss.cov.json"
+  axes gate_sdss_axes
+inference gate_sdss: Vector[gate_sdss_axes, Dimensionless] {
+  derived from boss_dr12_catalogue, eboss_lrg_dr16_catalogue, benchmark.eboss_dr16_qso_clustering
+  value gate_sdss_values["value"]
+  noise gaussian(cov = gate_sdss_cov) assuming stat.between
+  conditioned on survey_gate_sdss requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.legacy
+}
+
+artifact gate_plus_axes: Axes
+  from "gate_plus.axes.json"
+  rows 8
+artifact gate_plus_values: Table
+  from "gate_plus.table.json"
+  axes gate_plus_axes
+  rows 8
+artifact gate_plus_cov: Matrix
+  from "gate_plus.cov.json"
+  axes gate_plus_axes
+inference gate_plus: Vector[gate_plus_axes, Dimensionless] {
+  derived from boss_dr12_catalogue, eboss_lrg_dr16_catalogue, benchmark.eboss_dr16_qso_clustering
+  value gate_plus_values["value"]
+  noise gaussian(cov = gate_plus_cov) assuming stat.between
+  conditioned on survey_gate_plus requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.legacy
+}
+
+artifact gate_dr1_axes: Axes
+  from "gate_dr1.axes.json"
+  rows 12
+artifact gate_dr1_values: Table
+  from "gate_dr1.table.json"
+  axes gate_dr1_axes
+  rows 12
+artifact gate_dr1_cov: Matrix
+  from "gate_dr1.cov.json"
+  axes gate_dr1_axes
+inference gate_dr1: Vector[gate_dr1_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers, benchmark.sdss_desi_lya_forest_volume
+  value gate_dr1_values["value"]
+  noise gaussian(cov = gate_dr1_cov) assuming stat.between
+  conditioned on survey_gate_dr1 requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.lya_model
+}
+
+artifact gate_dr1_fs_axes: Axes
+  from "gate_dr1_fs.axes.json"
+  rows 11
+artifact gate_dr1_fs_values: Table
+  from "gate_dr1_fs.table.json"
+  axes gate_dr1_fs_axes
+  rows 11
+artifact gate_dr1_fs_cov: Matrix
+  from "gate_dr1_fs.cov.json"
+  axes gate_dr1_fs_axes
+inference gate_dr1_fs: Vector[gate_dr1_fs_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers
+  value gate_dr1_fs_values["value"]
+  noise gaussian(cov = gate_dr1_fs_cov) assuming stat.between
+  conditioned on survey_gate_dr1_fs requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer
+}
+
+artifact gate_dr1_fs_bao_axes: Axes
+  from "gate_dr1_fs_bao.axes.json"
+  rows 11
+artifact gate_dr1_fs_bao_values: Table
+  from "gate_dr1_fs_bao.table.json"
+  axes gate_dr1_fs_bao_axes
+  rows 11
+artifact gate_dr1_fs_bao_cov: Matrix
+  from "gate_dr1_fs_bao.cov.json"
+  axes gate_dr1_fs_bao_axes
+inference gate_dr1_fs_bao: Vector[gate_dr1_fs_bao_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers
+  value gate_dr1_fs_bao_values["value"]
+  noise gaussian(cov = gate_dr1_fs_bao_cov) assuming stat.between
+  conditioned on survey_gate_dr1_fs_bao requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer
+}
+
+artifact gate_official_axes: Axes
+  from "gate_official.axes.json"
+  rows 13
+artifact gate_official_values: Table
+  from "gate_official.table.json"
+  axes gate_official_axes
+  rows 13
+artifact gate_official_cov: Matrix
+  from "gate_official.cov.json"
+  axes gate_official_axes
+inference gate_official: Vector[gate_official_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers, benchmark.sdss_desi_lya_forest_volume
+  value gate_official_values["value"]
+  noise gaussian(cov = gate_official_cov) assuming stat.between
+  conditioned on survey_gate_official requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.lya_model
+}
+
+artifact gate_unified_axes: Axes
+  from "gate_unified.axes.json"
+  rows 13
+artifact gate_unified_values: Table
+  from "gate_unified.table.json"
+  axes gate_unified_axes
+  rows 13
+artifact gate_unified_cov: Matrix
+  from "gate_unified.cov.json"
+  axes gate_unified_axes
+inference gate_unified: Vector[gate_unified_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers, benchmark.sdss_desi_lya_forest_volume
+  value gate_unified_values["value"]
+  noise gaussian(cov = gate_unified_cov) assuming stat.between
+  conditioned on survey_gate_unified requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.lya_model
+}
+
+artifact gate_narrow_axes: Axes
+  from "gate_narrow.axes.json"
+  rows 17
+artifact gate_narrow_values: Table
+  from "gate_narrow.table.json"
+  axes gate_narrow_axes
+  rows 17
+artifact gate_narrow_cov: Matrix
+  from "gate_narrow.cov.json"
+  axes gate_narrow_axes
+inference gate_narrow: Vector[gate_narrow_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers, benchmark.sdss_desi_lya_forest_volume
+  value gate_narrow_values["value"]
+  noise gaussian(cov = gate_narrow_cov) assuming stat.between
+  conditioned on survey_gate_narrow requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.lya_model, regime.unified
+}
+
+artifact gate_expanded_axes: Axes
+  from "gate_expanded.axes.json"
+  rows 18
+artifact gate_expanded_values: Table
+  from "gate_expanded.table.json"
+  axes gate_expanded_axes
+  rows 18
+artifact gate_expanded_cov: Matrix
+  from "gate_expanded.cov.json"
+  axes gate_expanded_axes
+inference gate_expanded: Vector[gate_expanded_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers, benchmark.sdss_desi_lya_forest_volume, y6_angular_galaxies
+  value gate_expanded_values["value"]
+  noise gaussian(cov = gate_expanded_cov) assuming stat.between
+  conditioned on survey_gate_expanded requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.lya_model, regime.unified, regime.mask
+}
+
+artifact gate_narrow_split_axes: Axes
+  from "gate_narrow_split.axes.json"
+  rows 19
+artifact gate_narrow_split_values: Table
+  from "gate_narrow_split.table.json"
+  axes gate_narrow_split_axes
+  rows 19
+artifact gate_narrow_split_cov: Matrix
+  from "gate_narrow_split.cov.json"
+  axes gate_narrow_split_axes
+inference gate_narrow_split: Vector[gate_narrow_split_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers, benchmark.sdss_desi_lya_forest_volume
+  value gate_narrow_split_values["value"]
+  noise gaussian(cov = gate_narrow_split_cov) assuming stat.between
+  conditioned on survey_gate_narrow_split requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.lya_model, regime.unified
+}
+
+artifact gate_chain_axes: Axes
+  from "gate_chain.axes.json"
+  rows 18
+artifact gate_chain_values: Table
+  from "gate_chain.table.json"
+  axes gate_chain_axes
+  rows 18
+artifact gate_chain_cov: Matrix
+  from "gate_chain.cov.json"
+  axes gate_chain_axes
+inference gate_chain: Vector[gate_chain_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers, benchmark.sdss_desi_lya_forest_volume, y6_angular_galaxies
+  value gate_chain_values["value"]
+  noise gaussian(cov = gate_chain_cov) assuming stat.between
+  conditioned on survey_gate_chain requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.lya_model, regime.chain, regime.mask
+}
+
+artifact gate_smooth_axes: Axes
+  from "gate_smooth.axes.json"
+  rows 1
+artifact gate_smooth_values: Table
+  from "gate_smooth.table.json"
+  axes gate_smooth_axes
+  rows 1
+artifact gate_smooth_cov: Matrix
+  from "gate_smooth.cov.json"
+  axes gate_smooth_axes
+inference gate_smooth: Vector[gate_smooth_axes, Dimensionless] {
+  derived from benchmark.sdss_desi_lya_forest_volume
+  value gate_smooth_values["value"]
+  noise gaussian(cov = gate_smooth_cov) assuming stat.between
+  conditioned on survey_gate_smooth requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.lya_model
+}
+
+artifact gate_combined_axes: Axes
+  from "gate_combined.axes.json"
+  rows 1
+artifact gate_combined_values: Table
+  from "gate_combined.table.json"
+  axes gate_combined_axes
+  rows 1
+artifact gate_combined_cov: Matrix
+  from "gate_combined.cov.json"
+  axes gate_combined_axes
+inference gate_combined: Vector[gate_combined_axes, Dimensionless] {
+  derived from benchmark.sdss_desi_lya_forest_volume
+  value gate_combined_values["value"]
+  noise gaussian(cov = gate_combined_cov) assuming stat.between
+  conditioned on survey_gate_combined requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.lya_model
+}
+
+artifact gate_des_mask_axes: Axes
+  from "gate_des_mask.axes.json"
+  rows 1
+artifact gate_des_mask_values: Table
+  from "gate_des_mask.table.json"
+  axes gate_des_mask_axes
+  rows 1
+artifact gate_des_mask_cov: Matrix
+  from "gate_des_mask.cov.json"
+  axes gate_des_mask_axes
+inference gate_des_mask: Vector[gate_des_mask_axes, Dimensionless] {
+  derived from y6_angular_galaxies
+  value gate_des_mask_values["value"]
+  noise gaussian(cov = gate_des_mask_cov) assuming stat.between
+  conditioned on survey_gate_des_mask requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.mask
+}
+
+artifact gate_des_full_axes: Axes
+  from "gate_des_full.axes.json"
+  rows 1
+artifact gate_des_full_values: Table
+  from "gate_des_full.table.json"
+  axes gate_des_full_axes
+  rows 1
+artifact gate_des_full_cov: Matrix
+  from "gate_des_full.cov.json"
+  axes gate_des_full_axes
+inference gate_des_full: Vector[gate_des_full_axes, Dimensionless] {
+  derived from y6_angular_galaxies
+  value gate_des_full_values["value"]
+  noise gaussian(cov = gate_des_full_cov) assuming stat.between
+  conditioned on survey_gate_des_full requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.angular
+}
+
+artifact gate_boss_axes: Axes
+  from "gate_boss.axes.json"
+  rows 6
+artifact gate_boss_values: Table
+  from "gate_boss.table.json"
+  axes gate_boss_axes
+  rows 6
+artifact gate_boss_cov: Matrix
+  from "gate_boss.cov.json"
+  axes gate_boss_axes
+inference gate_boss: Vector[gate_boss_axes, Dimensionless] {
+  derived from boss_dr12_catalogue
+  value gate_boss_values["value"]
+  noise gaussian(cov = gate_boss_cov) assuming stat.between
+  conditioned on survey_gate_boss requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+}
+
+artifact gate_boss_plus_axes: Axes
+  from "gate_boss_plus.axes.json"
+  rows 6
+artifact gate_boss_plus_values: Table
+  from "gate_boss_plus.table.json"
+  axes gate_boss_plus_axes
+  rows 6
+artifact gate_boss_plus_cov: Matrix
+  from "gate_boss_plus.cov.json"
+  axes gate_boss_plus_axes
+inference gate_boss_plus: Vector[gate_boss_plus_axes, Dimensionless] {
+  derived from boss_dr12_catalogue
+  value gate_boss_plus_values["value"]
+  noise gaussian(cov = gate_boss_plus_cov) assuming stat.between
+  conditioned on survey_gate_boss_plus requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer, regime.boss_dr12_reconstruction_and_rsd
+}
+
+artifact gate_dr14_axes: Axes
+  from "gate_dr14.axes.json"
+  rows 8
+artifact gate_dr14_values: Table
+  from "gate_dr14.table.json"
+  axes gate_dr14_axes
+  rows 8
+artifact gate_dr14_cov: Matrix
+  from "gate_dr14.cov.json"
+  axes gate_dr14_axes
+inference gate_dr14: Vector[gate_dr14_axes, Dimensionless] {
+  derived from benchmark.eboss_dr16_qso_clustering
+  value gate_dr14_values["value"]
+  noise gaussian(cov = gate_dr14_cov) assuming stat.between
+  conditioned on survey_gate_dr14 requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.survey_transfer
+}
+
+theory history {
+  param amplitude
+  def h = 70
+  def r(z) = 1
+  def radial(z) = z
+  predict bao.d_h_over_r_d(z) = amplitude * r(z)
+    assuming regime.radial, calibration.single, regime.template_near_fiducial, ontology.cold_dark_matter
+  predict bao.d_m_over_r_d(z) = amplitude * radial(z)
+    assuming regime.radial, regime.transverse, calibration.single, numeric.distance,
+             regime.template_near_fiducial, ontology.cold_dark_matter
+  predict ap.d_m_over_d_h(z) = radial(z) / r(z)
+    assuming regime.radial, regime.transverse, numeric.distance,
+             regime.template_near_fiducial, ontology.cold_dark_matter
+}
