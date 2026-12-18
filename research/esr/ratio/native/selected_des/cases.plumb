@@ -1,0 +1,1000 @@
+import observables
+
+compare no_template_transfer: radial_pair ~ history
+  at amplitude = 15
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 9
+  expect blocked incompatible_conditioning
+  by gaussian_ldlt
+compare reused_forest: broadband, full_forest ~ history
+  at amplitude = 15
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by gaussian_ldlt
+
+theory fit_absent_pair_lcdm extends history {
+  override def h = 68.13708945898924
+  override def r(z) = 1 / E_flat(z, 0.31054064858651265)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_pair_lcdm: radial_pair ~ fit_absent_pair_lcdm
+  at amplitude = 29.403962220014616
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_lcdm: distance_pair ~ fit_absent_pair_lcdm
+  at amplitude = 29.87855864
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_lcdm extends history {
+  override def h = 67.85944337026923
+  override def r(z) = 1 / E_flat(z, 0.317004465647944)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare broadband_absent_forest_lcdm: broadband ~ fit_absent_forest_lcdm
+  at amplitude = 29.87532952
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare full_forest_absent_forest_lcdm: full_forest ~ fit_absent_forest_lcdm
+  at amplitude = 29.87532952
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+compare split_forest_absent_forest_lcdm: split_forest ~ fit_absent_forest_lcdm
+  at amplitude = 29.87532952
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_lcdm extends history {
+  override def h = 68.24003153620231
+  override def r(z) = 1 / E_flat(z, 0.30815262725590115)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare des_cut_narrow_lcdm: des_cut ~ fit_narrow_lcdm
+  at amplitude = 29.74458063
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_lcdm extends history {
+  override def h = 68.17771183362602
+  override def r(z) = 1 / E_flat(z, 0.30959776175625564)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare full_forest_narrow_full_lcdm: full_forest ~ fit_narrow_full_lcdm
+  at amplitude = 29.79148069
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_pair_p1_148 extends history {
+  override def h = 67.82822492234266
+  def kernel(z) = 1 + 0.00000000000000000000000029767837589242733 * ((1+z)^3-1) + 0.2234659561849652 * ((1+z)^2-1) + 0.45787784028465656 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_pair_p1_148: radial_pair ~ fit_absent_pair_p1_148
+  at amplitude = 29.53271670110253
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_p1_148: distance_pair ~ fit_absent_pair_p1_148
+  at amplitude = 29.97316728
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_p1_148 extends history {
+  override def h = 67.68936598657149
+  def kernel(z) = 1 + 0.0000000000000000018512325878262467 * ((1+z)^3-1) + 0.23802716531634666 * ((1+z)^2-1) + 0.30060790476067717 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare broadband_absent_forest_p1_148: broadband ~ fit_absent_forest_p1_148
+  at amplitude = 29.92837101
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare full_forest_absent_forest_p1_148: full_forest ~ fit_absent_forest_p1_148
+  at amplitude = 29.92837101
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+compare split_forest_absent_forest_p1_148: split_forest ~ fit_absent_forest_p1_148
+  at amplitude = 29.92837101
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_p1_148 extends history {
+  override def h = 67.80262966642698
+  def kernel(z) = 1 + 0.00000000000000000000020944300894284194 * ((1+z)^3-1) + 0.21899891121785744 * ((1+z)^2-1) + 0.5198564366823666 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_cut_narrow_p1_148: des_cut ~ fit_narrow_p1_148
+  at amplitude = 29.90227595
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_p1_148 extends history {
+  override def h = 67.83114939707868
+  def kernel(z) = 1 + 0.000000000000000000011298464959840952 * ((1+z)^3-1) + 0.22488824288956555 * ((1+z)^2-1) + 0.4391882331452261 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare full_forest_narrow_full_p1_148: full_forest ~ fit_narrow_full_p1_148
+  at amplitude = 29.91519957
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_pair_p2_17 extends history {
+  override def h = 67.32094896233602
+  def kernel(z) = 1 + 0.3061621028735346 * ((1+z)^3-1) + 0.19318721309296963 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_pair_p2_17: radial_pair ~ fit_absent_pair_p2_17
+  at amplitude = 29.751365320216742
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_p2_17: distance_pair ~ fit_absent_pair_p2_17
+  at amplitude = 30.16893331
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_p2_17 extends history {
+  override def h = 67.23017452504794
+  def kernel(z) = 1 + 0.299872327857064 * ((1+z)^3-1) + 0.2622219752993905 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare broadband_absent_forest_p2_17: broadband ~ fit_absent_forest_p2_17
+  at amplitude = 30.11981542
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare full_forest_absent_forest_p2_17: full_forest ~ fit_absent_forest_p2_17
+  at amplitude = 30.11981542
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+compare split_forest_absent_forest_p2_17: split_forest ~ fit_absent_forest_p2_17
+  at amplitude = 30.11981542
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_p2_17 extends history {
+  override def h = 67.24620878780445
+  def kernel(z) = 1 + 0.30371761812199183 * ((1+z)^3-1) + 0.2277943015205828 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_cut_narrow_p2_17: des_cut ~ fit_narrow_p2_17
+  at amplitude = 30.11644662
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_p2_17 extends history {
+  override def h = 67.29430356673747
+  def kernel(z) = 1 + 0.30861038386101197 * ((1+z)^3-1) + 0.1784254448829222 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare full_forest_narrow_full_p2_17: full_forest ~ fit_narrow_full_p2_17
+  at amplitude = 30.13457019
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_pair_cpl extends history {
+  override def h = 67.20516802271806
+  override def r(z) = 1 / sqrt(0.3187679783072397 * (1+z)^3 + (1-0.3187679783072397) * exp(3 * (1 + (-0.8604756621901992) + (-0.53936682649038)) * ln(1+z) - 3 * (-0.53936682649038) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_pair_cpl: radial_pair ~ fit_absent_pair_cpl
+  at amplitude = 29.692645945120884
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_cpl: distance_pair ~ fit_absent_pair_cpl
+  at amplitude = 30.20852586
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_cpl extends history {
+  override def h = 67.14699746681838
+  override def r(z) = 1 / sqrt(0.3166824418569926 * (1+z)^3 + (1-0.3166824418569926) * exp(3 * (1 + (-0.8645322721944725) + (-0.45344794901343877)) * ln(1+z) - 3 * (-0.45344794901343877) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare broadband_absent_forest_cpl: broadband ~ fit_absent_forest_cpl
+  at amplitude = 30.14322798
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare full_forest_absent_forest_cpl: full_forest ~ fit_absent_forest_cpl
+  at amplitude = 30.14322798
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+compare split_forest_absent_forest_cpl: split_forest ~ fit_absent_forest_cpl
+  at amplitude = 30.14322798
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_cpl extends history {
+  override def h = 67.16922212044702
+  override def r(z) = 1 / sqrt(0.3122671208812992 * (1+z)^3 + (1-0.3122671208812992) * exp(3 * (1 + (-0.8651037874735297) + (-0.3844397821254694)) * ln(1+z) - 3 * (-0.3844397821254694) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare des_cut_narrow_cpl: des_cut ~ fit_narrow_cpl
+  at amplitude = 30.14083628
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_cpl extends history {
+  override def h = 67.12289268440307
+  override def r(z) = 1 / sqrt(0.32128890696082857 * (1+z)^3 + (1-0.32128890696082857) * exp(3 * (1 + (-0.8506733904873788) + (-0.6046221866795168)) * ln(1+z) - 3 * (-0.6046221866795168) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare full_forest_narrow_full_cpl: full_forest ~ fit_narrow_full_cpl
+  at amplitude = 30.18325488
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_pair_p1_34 extends history {
+  override def h = 67.2698300020687
+  def kernel(z) = 1 + 0.14828742797976738 * (z) + 0.21378338695228102 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_pair_p1_34: radial_pair ~ fit_absent_pair_p1_34
+  at amplitude = 29.66920364995833
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_p1_34: distance_pair ~ fit_absent_pair_p1_34
+  at amplitude = 30.17909312
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_p1_34 extends history {
+  override def h = 67.21793421748927
+  def kernel(z) = 1 + 0.12776585263332518 * (z) + 0.2221974221836809 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare broadband_absent_forest_p1_34: broadband ~ fit_absent_forest_p1_34
+  at amplitude = 30.11121705
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare full_forest_absent_forest_p1_34: full_forest ~ fit_absent_forest_p1_34
+  at amplitude = 30.11121705
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+compare split_forest_absent_forest_p1_34: split_forest ~ fit_absent_forest_p1_34
+  at amplitude = 30.11121705
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_p1_34 extends history {
+  override def h = 67.17553284624012
+  def kernel(z) = 1 + 0.16586736669591998 * (z) + 0.20884272240690455 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_cut_narrow_p1_34: des_cut ~ fit_narrow_p1_34
+  at amplitude = 30.13543854
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_p1_34 extends history {
+  override def h = 67.24620633013308
+  def kernel(z) = 1 + 0.14689247823731755 * (z) + 0.2146848689415606 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare full_forest_narrow_full_p1_34: full_forest ~ fit_narrow_full_p1_34
+  at amplitude = 30.13325483
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_pair_b4_05_12345 extends history {
+  override def h = 66.2649516943724
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((100729036870657 / 250000000000000) + u * ((4769046027575641 / 1000000000000000) + u * ((-9353254892870819 / 1000000000000000) + u * ((9748373437073813 / 1000000000000000) + u * (-33596740442509343 / 10000000000000000))))))
+  def area(u) = u * (1 + u * ((100729036870657 / 500000000000000) + u * ((4769046027575641 / 3000000000000000) + u * ((-9353254892870819 / 4000000000000000) + u * ((9748373437073813 / 5000000000000000) + u * (-33596740442509343 / 60000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_absent_pair_b4_05_12345: radial_pair ~ fit_absent_pair_b4_05_12345
+  at amplitude = 30.172031791955288
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_b4_05_12345: distance_pair ~ fit_absent_pair_b4_05_12345
+  at amplitude = 30.64788558
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_b4_05_12345 extends history {
+  override def h = 65.87544960291291
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((20768148256277 / 200000000000000) + u * ((1540741695828257 / 200000000000000) + u * ((-780964719252969 / 40000000000000) + u * ((47498653894671467 / 2000000000000000) + u * (-99679025289885023 / 10000000000000000))))))
+  def area(u) = u * (1 + u * ((20768148256277 / 400000000000000) + u * ((1540741695828257 / 600000000000000) + u * ((-780964719252969 / 160000000000000) + u * ((47498653894671467 / 10000000000000000) + u * (-99679025289885023 / 60000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare broadband_absent_forest_b4_05_12345: broadband ~ fit_absent_forest_b4_05_12345
+  at amplitude = 30.74291353
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare full_forest_absent_forest_b4_05_12345: full_forest ~ fit_absent_forest_b4_05_12345
+  at amplitude = 30.74291353
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect conflict
+  by gaussian_ldlt
+compare split_forest_absent_forest_b4_05_12345: split_forest ~ fit_absent_forest_b4_05_12345
+  at amplitude = 30.74291353
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_b4_05_12345 extends history {
+  override def h = 66.02912323592021
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((21101145361839 / 100000000000000) + u * ((66386979047381 / 10000000000000) + u * ((-391822615866749 / 25000000000000) + u * ((36156905880094353 / 2000000000000000) + u * (-2824926948204747 / 400000000000000))))))
+  def area(u) = u * (1 + u * ((21101145361839 / 200000000000000) + u * ((66386979047381 / 30000000000000) + u * ((-391822615866749 / 100000000000000) + u * ((36156905880094353 / 10000000000000000) + u * (-941642316068249 / 800000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare des_cut_narrow_b4_05_12345: des_cut ~ fit_narrow_b4_05_12345
+  at amplitude = 30.68580723
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_b4_05_12345 extends history {
+  override def h = 65.92101300844092
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((99096137090593 / 1000000000000000) + u * ((962802550616357 / 125000000000000) + u * ((-3863154317539497 / 200000000000000) + u * ((11547588205629189 / 500000000000000) + u * (-94258417633864953 / 10000000000000000))))))
+  def area(u) = u * (1 + u * ((99096137090593 / 2000000000000000) + u * ((962802550616357 / 375000000000000) + u * ((-3863154317539497 / 800000000000000) + u * ((11547588205629189 / 2500000000000000) + u * (-31419472544621651 / 20000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare full_forest_narrow_full_b4_05_12345: full_forest ~ fit_narrow_full_b4_05_12345
+  at amplitude = 30.76486646
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_pair_b5_12_123456789abc extends history {
+  override def h = 78.3623175140468
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((30858857584281201 / 2500000000000000) + u * ((-25057371671354624481 / 125000000000000000) + u * ((2418672871666297807 / 1562500000000000) + u * ((-295612613234463463983 / 50000000000000000) + u * ((269433568942453679247 / 25000000000000000) + u * ((-52145411663057952393 / 25000000000000000) + u * ((-3745646243251291093473 / 125000000000000000) + u * ((1205197871445727462809 / 20000000000000000) + u * ((-660527438946911201787 / 12500000000000000) + u * ((200158280617839653967 / 10000000000000000) + u * ((-458371034898987519 / 1250000000000000) + u * (-614306535797096513369 / 500000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((30858857584281201 / 5000000000000000) + u * ((-8352457223784874827 / 125000000000000000) + u * ((2418672871666297807 / 6250000000000000) + u * ((-295612613234463463983 / 250000000000000000) + u * ((89811189647484559749 / 50000000000000000) + u * ((-7449344523293993199 / 25000000000000000) + u * ((-3745646243251291093473 / 1000000000000000000) + u * ((133910874605080829201 / 20000000000000000) + u * ((-660527438946911201787 / 125000000000000000) + u * ((18196207328894513997 / 10000000000000000) + u * ((-152790344966329173 / 5000000000000000) + u * (-614306535797096513369 / 6500000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_absent_pair_b5_12_123456789abc: radial_pair ~ fit_absent_pair_b5_12_123456789abc
+  at amplitude = 25.680557512921602
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_b5_12_123456789abc: distance_pair ~ fit_absent_pair_b5_12_123456789abc
+  at amplitude = 26.04024766
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_b5_12_123456789abc extends history {
+  override def h = 79.00805835744737
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((32553374662792581 / 2500000000000000) + u * ((-51978712129071838869 / 250000000000000000) + u * ((38099755515538841619 / 25000000000000000) + u * ((-128380723132007335473 / 25000000000000000) + u * ((761844978291537707787 / 125000000000000000) + u * ((324706018429998096969 / 31250000000000000) + u * ((-5390754821229863762919 / 125000000000000000) + u * ((2638896989270070389157 / 50000000000000000) + u * ((-464124917549858825469 / 25000000000000000) + u * ((-3846680632456148227389 / 250000000000000000) + u * ((119441746787816076159 / 7812500000000000) + u * (-913600152327847467973 / 250000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((32553374662792581 / 5000000000000000) + u * ((-17326237376357279623 / 250000000000000000) + u * ((38099755515538841619 / 100000000000000000) + u * ((-128380723132007335473 / 125000000000000000) + u * ((253948326097179235929 / 250000000000000000) + u * ((46386574061428299567 / 31250000000000000) + u * ((-5390754821229863762919 / 1000000000000000000) + u * ((293210776585563376573 / 50000000000000000) + u * ((-464124917549858825469 / 250000000000000000) + u * ((-349698239314195293399 / 250000000000000000) + u * ((39813915595938692053 / 31250000000000000) + u * (-913600152327847467973 / 3250000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare broadband_absent_forest_b5_12_123456789abc: broadband ~ fit_absent_forest_b5_12_123456789abc
+  at amplitude = 25.74862946
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+compare full_forest_absent_forest_b5_12_123456789abc: full_forest ~ fit_absent_forest_b5_12_123456789abc
+  at amplitude = 25.74862946
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect conflict
+  by gaussian_ldlt
+compare split_forest_absent_forest_b5_12_123456789abc: split_forest ~ fit_absent_forest_b5_12_123456789abc
+  at amplitude = 25.74862946
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_narrow_b5_12_123456789abc extends history {
+  override def h = 78.31667991904303
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((3125765975845377 / 250000000000000) + u * ((-50553425734297764729 / 250000000000000000) + u * ((38399264691225991729 / 25000000000000000) + u * ((-281113047241674861411 / 50000000000000000) + u * ((282706864614052938081 / 31250000000000000) + u * ((286502049140432815767 / 125000000000000000) + u * ((-2063878996532108902641 / 62500000000000000) + u * ((5197812408123755419197 / 100000000000000000) + u * ((-791360563703932800699 / 25000000000000000) + u * ((-10369762101313608279 / 125000000000000000) + u * ((520059100934195189829 / 62500000000000000) + u * (-1294979027454149751269 / 500000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((3125765975845377 / 500000000000000) + u * ((-16851141911432588243 / 250000000000000000) + u * ((38399264691225991729 / 100000000000000000) + u * ((-281113047241674861411 / 250000000000000000) + u * ((94235621538017646027 / 62500000000000000) + u * ((40928864162918973681 / 125000000000000000) + u * ((-2063878996532108902641 / 500000000000000000) + u * ((577534712013750602133 / 100000000000000000) + u * ((-791360563703932800699 / 250000000000000000) + u * ((-942705645573964389 / 125000000000000000) + u * ((173353033644731729943 / 250000000000000000) + u * (-1294979027454149751269 / 6500000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare des_cut_narrow_b5_12_123456789abc: des_cut ~ fit_narrow_b5_12_123456789abc
+  at amplitude = 25.94386171
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_b5_12_123456789abc extends history {
+  override def h = 77.88456388522756
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((1514555152185369 / 125000000000000) + u * ((-24745106674039058967 / 125000000000000000) + u * ((19300616143802533617 / 12500000000000000) + u * ((-149276708273115551403 / 25000000000000000) + u * ((279087223963845101409 / 25000000000000000) + u * ((-88700635885878599121 / 25000000000000000) + u * ((-3190197531721250921211 / 125000000000000000) + u * ((2530949764840215221349 / 50000000000000000) + u * ((-996205572331080178551 / 25000000000000000) + u * ((249893047564864824417 / 25000000000000000) + u * ((89806416063774884547 / 25000000000000000) + u * (-456937038663768021959 / 250000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((1514555152185369 / 250000000000000) + u * ((-8248368891346352989 / 125000000000000000) + u * ((19300616143802533617 / 50000000000000000) + u * ((-149276708273115551403 / 125000000000000000) + u * ((93029074654615033803 / 50000000000000000) + u * ((-12671519412268371303 / 25000000000000000) + u * ((-3190197531721250921211 / 1000000000000000000) + u * ((281216640537801691261 / 50000000000000000) + u * ((-996205572331080178551 / 250000000000000000) + u * ((22717549778624074947 / 25000000000000000) + u * ((29935472021258294849 / 100000000000000000) + u * (-456937038663768021959 / 3250000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare full_forest_narrow_full_b5_12_123456789abc: full_forest ~ fit_narrow_full_b5_12_123456789abc
+  at amplitude = 26.10397996
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_pair_stretch extends history {
+  override def h = 59.38105247146687
+  override def r(z) = h * exp(-stretch(1 + z, 3526.109392619102, 0.22515859171185387) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_pair_stretch: radial_pair ~ fit_absent_pair_stretch
+  at amplitude = 32.85695416116128
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_stretch: distance_pair ~ fit_absent_pair_stretch
+  at amplitude = 32.37443511
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_stretch extends history {
+  override def h = 64.13880600403974
+  override def r(z) = h * exp(-stretch(1 + z, 4113.786435623843, 0.19756881061823456) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare broadband_absent_forest_stretch: broadband ~ fit_absent_forest_stretch
+  at amplitude = 31.1251613
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+compare full_forest_absent_forest_stretch: full_forest ~ fit_absent_forest_stretch
+  at amplitude = 31.1251613
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect conflict
+  by gaussian_ldlt
+compare split_forest_absent_forest_stretch: split_forest ~ fit_absent_forest_stretch
+  at amplitude = 31.1251613
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_narrow_stretch extends history {
+  override def h = 59.396649001998185
+  override def r(z) = h * exp(-stretch(1 + z, 3527.961912666572, 0.22475752173750727) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare des_cut_narrow_stretch: des_cut ~ fit_narrow_stretch
+  at amplitude = 32.34547415
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_stretch extends history {
+  override def h = 58.050115619533194
+  override def r(z) = h * exp(-stretch(1 + z, 3369.815923441172, 0.2311747025923836) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare full_forest_narrow_full_stretch: full_forest ~ fit_narrow_full_stretch
+  at amplitude = 32.74479038
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_absent_pair_constant extends history {
+  override def h = 79.24006194593254
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare radial_pair_absent_pair_constant: radial_pair ~ fit_absent_pair_constant
+  at amplitude = 16.680539025946484
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+compare distance_pair_absent_pair_constant: distance_pair ~ fit_absent_pair_constant
+  at amplitude = 15.66595031
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_absent_forest_constant extends history {
+  override def h = 79.24006194593254
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare broadband_absent_forest_constant: broadband ~ fit_absent_forest_constant
+  at amplitude = 20.66899702
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+compare full_forest_absent_forest_constant: full_forest ~ fit_absent_forest_constant
+  at amplitude = 20.66899702
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect conflict
+  by gaussian_ldlt
+compare split_forest_absent_forest_constant: split_forest ~ fit_absent_forest_constant
+  at amplitude = 20.66899702
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_narrow_constant extends history {
+  override def h = 79.24006194593254
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare des_cut_narrow_constant: des_cut ~ fit_narrow_constant
+  at amplitude = 16.35315836
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_narrow_full_constant extends history {
+  override def h = 79.24006194593254
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare full_forest_narrow_full_constant: full_forest ~ fit_narrow_full_constant
+  at amplitude = 15.18974669
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_absent_pair_fluid extends history {
+  override def h = 67.56794345421714
+  override def r(z) = h * exp(-fluid(1 + z, 2990.9825368255833, 1574.4444458067017, 2.907674280564754) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_pair_fluid: radial_pair ~ fit_absent_pair_fluid
+  at amplitude = 29.71512976576994
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_fluid: distance_pair ~ fit_absent_pair_fluid
+  at amplitude = 30.08188297
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_fluid extends history {
+  override def h = 67.42535193662296
+  override def r(z) = h * exp(-fluid(1 + z, 2824.069988674496, 1722.1080951029703, 2.78583954218581) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare broadband_absent_forest_fluid: broadband ~ fit_absent_forest_fluid
+  at amplitude = 30.05959979
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+compare full_forest_absent_forest_fluid: full_forest ~ fit_absent_forest_fluid
+  at amplitude = 30.05959979
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect conflict
+  by gaussian_ldlt
+compare split_forest_absent_forest_fluid: split_forest ~ fit_absent_forest_fluid
+  at amplitude = 30.05959979
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_fluid extends history {
+  override def h = 67.51890125184698
+  override def r(z) = h * exp(-fluid(1 + z, 2956.3086839457674, 1602.493342310897, 2.8849373770039026) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare des_cut_narrow_fluid: des_cut ~ fit_narrow_fluid
+  at amplitude = 30.01907431
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_fluid extends history {
+  override def h = 67.62520997762707
+  override def r(z) = h * exp(-fluid(1 + z, 3024.6845236630884, 1548.4845008550622, 2.928394933967718) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare full_forest_narrow_full_fluid: full_forest ~ fit_narrow_full_fluid
+  at amplitude = 30.01320297
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_pair_p2_1 extends history {
+  override def h = 68.13708943785193
+  def kernel(z) = 1 + 0.31054065424832983 * ((1+z)^3-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_pair_p2_1: radial_pair ~ fit_absent_pair_p2_1
+  at amplitude = 29.403962384129077
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_p2_1: distance_pair ~ fit_absent_pair_p2_1
+  at amplitude = 29.87855877
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_p2_1 extends history {
+  override def h = 67.85944335590553
+  def kernel(z) = 1 + 0.3170044665017867 * ((1+z)^3-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare broadband_absent_forest_p2_1: broadband ~ fit_absent_forest_p2_1
+  at amplitude = 29.87532953
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare full_forest_absent_forest_p2_1: full_forest ~ fit_absent_forest_p2_1
+  at amplitude = 29.87532953
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+compare split_forest_absent_forest_p2_1: split_forest ~ fit_absent_forest_p2_1
+  at amplitude = 29.87532953
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_p2_1 extends history {
+  override def h = 68.24003144619972
+  def kernel(z) = 1 + 0.3081526381230506 * ((1+z)^3-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare des_cut_narrow_p2_1: des_cut ~ fit_narrow_p2_1
+  at amplitude = 29.74458087
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_p2_1 extends history {
+  override def h = 68.17771184266208
+  def kernel(z) = 1 + 0.3095977655784718 * ((1+z)^3-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare full_forest_narrow_full_p2_1: full_forest ~ fit_narrow_full_p2_1
+  at amplitude = 29.79148078
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_pair_b4_12_123456789abc extends history {
+  override def h = 70.93825719046406
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((7992381012884319 / 1250000000000000) + u * ((-16876619114172750867 / 125000000000000000) + u * ((17484007101501690717 / 12500000000000000) + u * ((-46459345005867424257 / 6250000000000000) + u * ((280367836467372680103 / 12500000000000000) + u * ((-94588099451953162671 / 2500000000000000) + u * ((1645220825046674283177 / 62500000000000000) + u * ((550952420225373599301 / 25000000000000000) + u * ((-815826163061121802601 / 12500000000000000) + u * ((1509688231820660178639 / 25000000000000000) + u * ((-16593783128680162401 / 625000000000000) + u * (579812217405811006713 / 125000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((7992381012884319 / 2500000000000000) + u * ((-5625539704724250289 / 125000000000000000) + u * ((17484007101501690717 / 50000000000000000) + u * ((-46459345005867424257 / 31250000000000000) + u * ((93455945489124226701 / 25000000000000000) + u * ((-13512585635993308953 / 2500000000000000) + u * ((1645220825046674283177 / 500000000000000000) + u * ((61216935580597066589 / 25000000000000000) + u * ((-815826163061121802601 / 125000000000000000) + u * ((137244384710969107149 / 25000000000000000) + u * ((-5531261042893387467 / 2500000000000000) + u * (579812217405811006713 / 1625000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_absent_pair_b4_12_123456789abc: radial_pair ~ fit_absent_pair_b4_12_123456789abc
+  at amplitude = 28.30948859048821
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_b4_12_123456789abc: distance_pair ~ fit_absent_pair_b4_12_123456789abc
+  at amplitude = 28.71059759
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_b4_12_123456789abc extends history {
+  override def h = 70.3883655134772
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((7573462452402417 / 1250000000000000) + u * ((-16415808697642658667 / 125000000000000000) + u * ((4546795705848169873 / 3125000000000000) + u * ((-433493877270424557807 / 50000000000000000) + u * ((196587408837809826243 / 6250000000000000) + u * ((-227496606996222554991 / 3125000000000000) + u * ((168695453176286330349 / 1562500000000000) + u * ((-247365707756779707777 / 2500000000000000) + u * ((312978217563653064907 / 6250000000000000) + u * ((-553966420773434546031 / 62500000000000000) + u * ((-148175742412384705173 / 62500000000000000) + u * (20642587639909787801 / 25000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((7573462452402417 / 2500000000000000) + u * ((-5471936232547552889 / 125000000000000000) + u * ((4546795705848169873 / 12500000000000000) + u * ((-433493877270424557807 / 250000000000000000) + u * ((65529136279269942081 / 12500000000000000) + u * ((-32499515285174650713 / 3125000000000000) + u * ((168695453176286330349 / 12500000000000000) + u * ((-27485078639642189753 / 2500000000000000) + u * ((312978217563653064907 / 62500000000000000) + u * ((-50360583706675867821 / 62500000000000000) + u * ((-49391914137461568391 / 250000000000000000) + u * (20642587639909787801 / 325000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare broadband_absent_forest_b4_12_123456789abc: broadband ~ fit_absent_forest_b4_12_123456789abc
+  at amplitude = 28.77940612
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+compare full_forest_absent_forest_b4_12_123456789abc: full_forest ~ fit_absent_forest_b4_12_123456789abc
+  at amplitude = 28.77940612
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect conflict
+  by gaussian_ldlt
+compare split_forest_absent_forest_b4_12_123456789abc: split_forest ~ fit_absent_forest_b4_12_123456789abc
+  at amplitude = 28.77940612
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_narrow_b4_12_123456789abc extends history {
+  override def h = 70.37430423944976
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((15014937148791699 / 2500000000000000) + u * ((-16343215431835434417 / 125000000000000000) + u * ((4547992924499363823 / 3125000000000000) + u * ((-217268697972941582913 / 25000000000000000) + u * ((98351431449217546941 / 3125000000000000) + u * ((-904077680353473996447 / 12500000000000000) + u * ((330435868437449778267 / 3125000000000000) + u * ((-235918256711685623361 / 2500000000000000) + u * ((112584661283704632671 / 2500000000000000) + u * ((-58730057423599715307 / 10000000000000000) + u * ((-644960632473266343 / 200000000000000) + u * (226955178740391449999 / 250000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((15014937148791699 / 5000000000000000) + u * ((-5447738477278478139 / 125000000000000000) + u * ((4547992924499363823 / 12500000000000000) + u * ((-217268697972941582913 / 125000000000000000) + u * ((32783810483072515647 / 6250000000000000) + u * ((-129153954336210570921 / 12500000000000000) + u * ((330435868437449778267 / 25000000000000000) + u * ((-26213139634631735929 / 2500000000000000) + u * ((112584661283704632671 / 25000000000000000) + u * ((-5339096129418155937 / 10000000000000000) + u * ((-214986877491088781 / 800000000000000) + u * (226955178740391449999 / 3250000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare des_cut_narrow_b4_12_123456789abc: des_cut ~ fit_narrow_b4_12_123456789abc
+  at amplitude = 28.80449309
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_b4_12_123456789abc extends history {
+  override def h = 70.49317262987995
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((7585088232702189 / 1250000000000000) + u * ((-6571438822388356191 / 50000000000000000) + u * ((7275839348867499311 / 5000000000000000) + u * ((-5417842209080413563 / 625000000000000) + u * ((19656198512171450361 / 625000000000000) + u * ((-364041009677328166029 / 5000000000000000) + u * ((843975742187561146119 / 7812500000000000) + u * ((-2477388980514893095629 / 25000000000000000) + u * ((314349446895580380867 / 6250000000000000) + u * ((-2269852862622896024331 / 250000000000000000) + u * ((-281031792875194079979 / 125000000000000000) + u * (99688815990609186273 / 125000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((7585088232702189 / 2500000000000000) + u * ((-2190479607462785397 / 50000000000000000) + u * ((7275839348867499311 / 20000000000000000) + u * ((-5417842209080413563 / 3125000000000000) + u * ((6552066170723816787 / 1250000000000000) + u * ((-52005858525332595147 / 5000000000000000) + u * ((843975742187561146119 / 62500000000000000) + u * ((-275265442279432566181 / 25000000000000000) + u * ((314349446895580380867 / 62500000000000000) + u * ((-206350260238445093121 / 250000000000000000) + u * ((-93677264291731359993 / 500000000000000000) + u * (99688815990609186273 / 1625000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare full_forest_narrow_full_b4_12_123456789abc: full_forest ~ fit_narrow_full_b4_12_123456789abc
+  at amplitude = 28.7865987
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_pair_b0_12_123456789abc extends history {
+  override def h = 66.25292048142552
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-1770499461522219 / 500000000000000) + u * ((13565135453728089 / 250000000000000) + u * ((-1408626193435284021 / 2500000000000000) + u * ((8021657153969447769 / 2500000000000000) + u * ((-13745336374187903331 / 1250000000000000) + u * ((1487304461983432646631 / 62500000000000000) + u * ((-1028003902308087369093 / 31250000000000000) + u * ((1417811552749969871967 / 50000000000000000) + u * ((-175369564797800283383 / 12500000000000000) + u * ((15182318209468164051 / 5000000000000000) + u * ((4858683275679531627 / 31250000000000000) + u * (-59948786723144258867 / 500000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((-1770499461522219 / 1000000000000000) + u * ((4521711817909363 / 250000000000000) + u * ((-1408626193435284021 / 10000000000000000) + u * ((8021657153969447769 / 12500000000000000) + u * ((-4581778791395967777 / 2500000000000000) + u * ((212472065997633235233 / 62500000000000000) + u * ((-1028003902308087369093 / 250000000000000000) + u * ((157534616972218874663 / 50000000000000000) + u * ((-175369564797800283383 / 125000000000000000) + u * ((1380210746315287641 / 5000000000000000) + u * ((1619561091893177209 / 125000000000000000) + u * (-59948786723144258867 / 6500000000000000000)))))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_absent_pair_b0_12_123456789abc: radial_pair ~ fit_absent_pair_b0_12_123456789abc
+  at amplitude = 30.24350388382324
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+compare distance_pair_absent_pair_b0_12_123456789abc: distance_pair ~ fit_absent_pair_b0_12_123456789abc
+  at amplitude = 30.64899383
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 16.251340813956197
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_forest_b0_12_123456789abc extends history {
+  override def h = 66.0973946398805
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-4621601175651519 / 1250000000000000) + u * ((34561141462490313 / 625000000000000) + u * ((-256961675481736203 / 500000000000000) + u * ((24251771906576555517 / 10000000000000000) + u * ((-1898131732231036599 / 312500000000000) + u * ((1743207801904150814463 / 250000000000000000) + u * ((25919004088118160261 / 15625000000000000) + u * ((-156863078969446459863 / 10000000000000000) + u * ((511419354605632408463 / 25000000000000000) + u * ((-631605296651350283097 / 50000000000000000) + u * ((931506902397597940683 / 250000000000000000) + u * (-95972318660903065967 / 250000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((-4621601175651519 / 2500000000000000) + u * ((11520380487496771 / 625000000000000) + u * ((-256961675481736203 / 2000000000000000) + u * ((24251771906576555517 / 50000000000000000) + u * ((-632710577410345533 / 625000000000000) + u * ((249029685986307259209 / 250000000000000000) + u * ((25919004088118160261 / 125000000000000000) + u * ((-17429230996605162207 / 10000000000000000) + u * ((511419354605632408463 / 250000000000000000) + u * ((-57418663331940934827 / 50000000000000000) + u * ((310502300799199313561 / 1000000000000000000) + u * (-95972318660903065967 / 3250000000000000000)))))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare broadband_absent_forest_b0_12_123456789abc: broadband ~ fit_absent_forest_b0_12_123456789abc
+  at amplitude = 30.62888624
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+compare full_forest_absent_forest_b0_12_123456789abc: full_forest ~ fit_absent_forest_b0_12_123456789abc
+  at amplitude = 30.62888624
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect conflict
+  by gaussian_ldlt
+compare split_forest_absent_forest_b0_12_123456789abc: split_forest ~ fit_absent_forest_b0_12_123456789abc
+  at amplitude = 30.62888624
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 16.251340813956197
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_narrow_b0_12_123456789abc extends history {
+  override def h = 66.03873170322896
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-4591180821157371 / 1250000000000000) + u * ((136391579883933561 / 2500000000000000) + u * ((-126291707869634857 / 250000000000000) + u * ((23726890132202632617 / 10000000000000000) + u * ((-7365752015766120009 / 1250000000000000) + u * ((822677560446195315939 / 125000000000000000) + u * ((69031755269185239531 / 31250000000000000) + u * ((-403864942796494171641 / 25000000000000000) + u * ((102739725345932324771 / 5000000000000000) + u * ((-308613545698395781701 / 25000000000000000) + u * ((429257508509186516301 / 125000000000000000) + u * (-150043253036662248627 / 500000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((-4591180821157371 / 2500000000000000) + u * ((45463859961311187 / 2500000000000000) + u * ((-126291707869634857 / 1000000000000000) + u * ((23726890132202632617 / 50000000000000000) + u * ((-2455250671922040003 / 2500000000000000) + u * ((117525365778027902277 / 125000000000000000) + u * ((69031755269185239531 / 250000000000000000) + u * ((-44873882532943796849 / 25000000000000000) + u * ((102739725345932324771 / 50000000000000000) + u * ((-28055776881672343791 / 25000000000000000) + u * ((143085836169728838767 / 500000000000000000) + u * (-11541788695127865279 / 500000000000000000)))))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare des_cut_narrow_b0_12_123456789abc: des_cut ~ fit_narrow_b0_12_123456789abc
+  at amplitude = 30.62563542
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_narrow_full_b0_12_123456789abc extends history {
+  override def h = 66.1502095800876
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-9561958239996927 / 2500000000000000) + u * ((305531940362688303 / 5000000000000000) + u * ((-7703759993068052639 / 12500000000000000) + u * ((10410544843481864169 / 3125000000000000) + u * ((-66571488496979059077 / 6250000000000000) + u * ((527001021498872009859 / 25000000000000000) + u * ((-64199845137784956831 / 2500000000000000) + u * ((883508312531009900691 / 50000000000000000) + u * ((-10966849584995640127 / 2500000000000000) + u * ((-56248318516600613997 / 25000000000000000) + u * ((4450177641671531517 / 2500000000000000) + u * (-20972783324754339521 / 62500000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((-9561958239996927 / 5000000000000000) + u * ((101843980120896101 / 5000000000000000) + u * ((-7703759993068052639 / 50000000000000000) + u * ((10410544843481864169 / 15625000000000000) + u * ((-22190496165659686359 / 12500000000000000) + u * ((75285860214124572837 / 25000000000000000) + u * ((-64199845137784956831 / 20000000000000000) + u * ((98167590281223322299 / 50000000000000000) + u * ((-10966849584995640127 / 25000000000000000) + u * ((-5113483501509146727 / 25000000000000000) + u * ((1483392547223843839 / 10000000000000000) + u * (-20972783324754339521 / 812500000000000000)))))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare full_forest_narrow_full_b0_12_123456789abc: full_forest ~ fit_narrow_full_b0_12_123456789abc
+  at amplitude = 30.65214257
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 11.829158081900806
+  expect compared
+  by gaussian_ldlt

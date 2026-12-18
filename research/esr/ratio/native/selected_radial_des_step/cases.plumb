@@ -1,0 +1,342 @@
+import observables
+
+compare no_template_transfer: radial_pair ~ history
+  at amplitude = 15
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 9
+  expect blocked incompatible_conditioning
+  by gaussian_ldlt
+compare reused_forest: broadband, full_forest ~ history
+  at amplitude = 15
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+  accept chi2 <= 9
+  expect blocked unknown_dataset_dependence
+  by gaussian_ldlt
+
+theory fit_absent_rulers_lcdm extends history {
+  override def h = 68.50453697467549
+  override def r(z) = 1 / E_flat(z, 0.30203706630925636)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_rulers_lcdm: radial_pair ~ fit_absent_rulers_lcdm
+  at amplitude = 29.156255874460154
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_lcdm extends history {
+  override def h = 68.75338410840968
+  override def r(z) = 1 / E_flat(z, 0.29630919774020925)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_radial_pair_only_lcdm: radial_pair ~ fit_radial_pair_only_lcdm
+  at amplitude = 28.98800271704609
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_rulers_constant extends history {
+  override def h = 79.24006194593254
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare radial_pair_absent_rulers_constant: radial_pair ~ fit_absent_rulers_constant
+  at amplitude = 16.680539025946484
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_constant extends history {
+  override def h = 79.24006194643809
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare radial_pair_radial_pair_only_constant: radial_pair ~ fit_radial_pair_only_constant
+  at amplitude = 16.680539025946484
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_absent_rulers_p1_48 extends history {
+  override def h = 68.15966484806314
+  def kernel(z) = 1 + 0.254012904388802 * ((1+z)^2-1) + 0.0000000000004929746034260216 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_rulers_p1_48: radial_pair ~ fit_absent_rulers_p1_48
+  at amplitude = 29.215158385058675
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_p1_48 extends history {
+  override def h = 68.94120247946127
+  def kernel(z) = 1 + 0.1950309005830625 * ((1+z)^2-1) + 0.5937535392174613 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_radial_pair_only_p1_48: radial_pair ~ fit_radial_pair_only_p1_48
+  at amplitude = 28.76512356165694
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_rulers_p1_248 extends history {
+  override def h = 68.15966481701243
+  def kernel(z) = 1 + 0.00000000000000024006568375607123 * (sqrt(1+z)-1) + 0.2540129044583518 * ((1+z)^2-1) + 0.000000000000025852044689164736 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_rulers_p1_248: radial_pair ~ fit_absent_rulers_p1_248
+  at amplitude = 29.215158388114638
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_p1_248 extends history {
+  override def h = 68.94120253797333
+  def kernel(z) = 1 + 0.0000000000000000007017871014992866 * (sqrt(1+z)-1) + 0.19503090249392216 * ((1+z)^2-1) + 0.5937535197099465 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_radial_pair_only_p1_248: radial_pair ~ fit_radial_pair_only_p1_248
+  at amplitude = 28.76512357564798
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_rulers_p1_348 extends history {
+  override def h = 68.15966482152457
+  def kernel(z) = 1 + 0.000000000000000050991213761200686 * (z) + 0.2540129044382946 * ((1+z)^2-1) + 0.00000000000006701270096162703 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_rulers_p1_348: radial_pair ~ fit_absent_rulers_p1_348
+  at amplitude = 29.215158387232997
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_p1_348 extends history {
+  override def h = 68.94120254697461
+  def kernel(z) = 1 + 0.00000000000000000013646564667019014 * (z) + 0.19503090287221647 * ((1+z)^2-1) + 0.5937535159221954 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_radial_pair_only_p1_348: radial_pair ~ fit_radial_pair_only_p1_348
+  at amplitude = 28.765123578689206
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_rulers_p1_123456789 extends history {
+  override def h = 68.64991471998539
+  def kernel(z) = 1 + 0.03995357068569657 * ((1+z)^3-1) + 0.00000000000017659268726269216 * (sqrt(1+z)-1) + 0.000000000000000039852006855662436 * (z) + 0.07376540881678843 * ((1+z)^2-1) + 0.6256788428399574 * (ln(1+z)^2) + 0.00000000000016304520553550826 * (ln(1+z)) + 0.00000000000000031988521580877317 * (z/(1+z)) + 0.000000000000008020204165810322 * ((z/(1+z))^2) + 0.0000000000000876196137110669 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_rulers_p1_123456789: radial_pair ~ fit_absent_rulers_p1_123456789
+  at amplitude = 29.511495069125267
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_p1_123456789 extends history {
+  override def h = 69.89916773239362
+  def kernel(z) = 1 + 0.000000000000000000000006574377920609223 * ((1+z)^3-1) + 0.0000000000004813486375611514 * (sqrt(1+z)-1) + 0.000000000000003690403203396858 * (z) + 0.0000000000000000003786226317011858 * ((1+z)^2-1) + 1.2480960938687866 * (ln(1+z)^2) + 0.2087862688519219 * (ln(1+z)) + 0.00000000000000043545262481952117 * (z/(1+z)) + 0.0000000000000000004537042371963153 * ((z/(1+z))^2) + 0.0000000000000000028335899523049107 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_radial_pair_only_p1_123456789: radial_pair ~ fit_radial_pair_only_p1_123456789
+  at amplitude = 28.67490753613294
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_rulers_p1_148 extends history {
+  override def h = 67.64683961760639
+  def kernel(z) = 1 + 0.07483273715288932 * ((1+z)^3-1) + 0.0848180961422703 * ((1+z)^2-1) + 0.14307733021887856 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_absent_rulers_p1_148: radial_pair ~ fit_absent_rulers_p1_148
+  at amplitude = 29.797783603632027
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_p1_148 extends history {
+  override def h = 69.95375379268728
+  def kernel(z) = 1 + 0.03655744918885715 * ((1+z)^3-1) + 0.022212961651662592 * ((1+z)^2-1) + 1.591576786118112 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare radial_pair_radial_pair_only_p1_148: radial_pair ~ fit_radial_pair_only_p1_148
+  at amplitude = 28.511514525800205
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_rulers_b4_05_12345 extends history {
+  override def h = 66.93363708053292
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((707057189248803 / 500000000000000) + u * ((-300552931372813 / 62500000000000) + u * ((13580124333410287 / 500000000000000) + u * ((-46424917726681987 / 1000000000000000) + u * (7927802391260433 / 312500000000000))))))
+  def area(u) = u * (1 + u * ((707057189248803 / 1000000000000000) + u * ((-300552931372813 / 187500000000000) + u * ((13580124333410287 / 2000000000000000) + u * ((-46424917726681987 / 5000000000000000) + u * (2642600797086811 / 625000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_absent_rulers_b4_05_12345: radial_pair ~ fit_absent_rulers_b4_05_12345
+  at amplitude = 30.50167519075316
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_b4_05_12345 extends history {
+  override def h = 67.84019138852894
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((269591355602427 / 200000000000000) + u * ((-1074125870718289 / 250000000000000) + u * ((2680250158281971 / 100000000000000) + u * ((-61714686870155811 / 1250000000000000) + u * (147174668606179907 / 5000000000000000))))))
+  def area(u) = u * (1 + u * ((269591355602427 / 400000000000000) + u * ((-1074125870718289 / 750000000000000) + u * ((2680250158281971 / 400000000000000) + u * ((-61714686870155811 / 6250000000000000) + u * (147174668606179907 / 30000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_radial_pair_only_b4_05_12345: radial_pair ~ fit_radial_pair_only_b4_05_12345
+  at amplitude = 29.71619673408543
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_rulers_b2_10_79 extends history {
+  override def h = 62.86992508822961
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * ((787611247138353 / 6250000000000) + u * ((-2362833741415059 / 6250000000000) + u * ((46451273900127931 / 125000000000000) + u * (-14946824014593811 / 125000000000000)))))))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * ((787611247138353 / 50000000000000) + u * ((-262537082379451 / 6250000000000) + u * ((46451273900127931 / 1250000000000000) + u * (-14946824014593811 / 1375000000000000)))))))))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_absent_rulers_b2_10_79: radial_pair ~ fit_absent_rulers_b2_10_79
+  at amplitude = 30.20842915311305
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_b2_10_79 extends history {
+  override def h = 61.53466987613592
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * ((2208372286787247 / 25000000000000) + u * ((-6625116860361741 / 25000000000000) + u * ((2552475595387026547 / 10000000000000000) + u * (-785777765957228947 / 10000000000000000)))))))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * ((2208372286787247 / 200000000000000) + u * ((-736124095595749 / 25000000000000) + u * ((2552475595387026547 / 100000000000000000) + u * (-785777765957228947 / 110000000000000000)))))))))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_radial_pair_only_b2_10_79: radial_pair ~ fit_radial_pair_only_b2_10_79
+  at amplitude = 31.72365899484837
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_rulers_b2_12_8b extends history {
+  override def h = 62.90748145324867
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * ((911229115121400537 / 2000000000000000) + u * ((-911229115121400537 / 500000000000000) + u * ((2733687345364201611 / 1000000000000000) + u * ((-4567328367964834323 / 2500000000000000) + u * (4600876745038329237 / 10000000000000000)))))))))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * ((101247679457933393 / 2000000000000000) + u * ((-911229115121400537 / 5000000000000000) + u * ((248517031396745601 / 1000000000000000) + u * ((-1522442789321611441 / 10000000000000000) + u * (4600876745038329237 / 130000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_absent_rulers_b2_12_8b: radial_pair ~ fit_absent_rulers_b2_12_8b
+  at amplitude = 30.43848150041617
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_b2_12_8b extends history {
+  override def h = 61.571338517384405
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * ((575901553076546103 / 2000000000000000) + u * ((-575901553076546103 / 500000000000000) + u * ((1727704659229638309 / 1000000000000000) + u * ((-14526531394497141321 / 12500000000000000) + u * (14913509097247607559 / 50000000000000000)))))))))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * (0 + u * ((63989061452949567 / 2000000000000000) + u * ((-575901553076546103 / 5000000000000000) + u * ((157064059929967119 / 1000000000000000) + u * ((-4842177131499047107 / 50000000000000000) + u * (14913509097247607559 / 650000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_radial_pair_only_b2_12_8b: radial_pair ~ fit_radial_pair_only_b2_12_8b
+  at amplitude = 31.88113348963283
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt
+
+theory fit_absent_rulers_b5_10_123456789a extends history {
+  override def h = 73.72214266052006
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((7924854076545123 / 1000000000000000) + u * ((-2109682804884091497 / 20000000000000000) + u * ((1624400822317168587 / 2500000000000000) + u * ((-1027221381177398883 / 625000000000000) + u * ((11581085505676179717 / 12500000000000000) + u * ((5404415057806837443 / 1562500000000000) + u * ((-42567860430503827563 / 6250000000000000) + u * ((208534542351087248901 / 50000000000000000) + u * ((-15039652278897001829 / 50000000000000000) + u * (-33989997324257659939 / 100000000000000000)))))))))))
+  def area(u) = u * (1 + u * ((7924854076545123 / 2000000000000000) + u * ((-703227601628030499 / 20000000000000000) + u * ((1624400822317168587 / 10000000000000000) + u * ((-1027221381177398883 / 3125000000000000) + u * ((3860361835225393239 / 25000000000000000) + u * ((772059293972405349 / 1562500000000000) + u * ((-42567860430503827563 / 50000000000000000) + u * ((23170504705676360989 / 50000000000000000) + u * ((-15039652278897001829 / 500000000000000000) + u * (-33989997324257659939 / 1100000000000000000)))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_absent_rulers_b5_10_123456789a: radial_pair ~ fit_absent_rulers_b5_10_123456789a
+  at amplitude = 27.47333820352461
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect conflict
+  by gaussian_ldlt
+
+theory fit_radial_pair_only_b5_10_123456789a extends history {
+  override def h = 75.52881248789475
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((1100435965619101 / 125000000000000) + u * ((-769131228899192247 / 6250000000000000) + u * ((313868194328428911 / 390625000000000) + u * ((-29094316810927907007 / 12500000000000000) + u * ((20522924216732630133 / 7812500000000000) + u * ((47757438645213874689 / 50000000000000000) + u * ((-55775881781591254233 / 12500000000000000) + u * ((12848728123914443703 / 5000000000000000) + u * ((10553287960729409807 / 20000000000000000) + u * (-281492344771857433097 / 500000000000000000)))))))))))
+  def area(u) = u * (1 + u * ((1100435965619101 / 250000000000000) + u * ((-256377076299730749 / 6250000000000000) + u * ((313868194328428911 / 1562500000000000) + u * ((-29094316810927907007 / 62500000000000000) + u * ((6840974738910876711 / 15625000000000000) + u * ((6822491235030553527 / 50000000000000000) + u * ((-55775881781591254233 / 100000000000000000) + u * ((1427636458212715967 / 5000000000000000) + u * ((10553287960729409807 / 200000000000000000) + u * (-281492344771857433097 / 5500000000000000000)))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare radial_pair_radial_pair_only_b5_10_123456789a: radial_pair ~ fit_radial_pair_only_b5_10_123456789a
+  at amplitude = 26.51714186093186
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+  accept chi2 <= 9.0
+  expect compared
+  by gaussian_ldlt

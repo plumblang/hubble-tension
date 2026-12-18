@@ -1,0 +1,1884 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-303f44d77be917ece6b2ebe552862bc4f4b66926e208e89f0666ef605bb96c60",
+    "timestamp_utc": "unix:1797592297",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "cases.plumb",
+    "workspace_lock_sha256": "b7ea395bdefe5dd67154ecc761797d506d6e3d54c3cbe648357c5681732fbbf7",
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "5a98c24f522e6234ad52843e36f5794609be4f17bd0c964cc187c31bc012f24a",
+    "ir_sha256": "3ff6674baf51fae9fe2fa3fb22701bd682a7085fcaf9dfe30d4c0ac4814ac499",
+    "body_sha256": "2be2bbc0c9d54596c1255cc1ecd3d9ae6a82b0a5e489a8cc6b5e1582d5844dc4",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 2,
+        "open_premises": 6,
+        "tested_domain": 8
+      },
+      "open_premise_ids": [
+        "numeric.distance",
+        "regime.lya_model",
+        "regime.radial",
+        "regime.template_near_fiducial",
+        "regime.transverse",
+        "regime.unified"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:no_template_transfer:broken_premise:radial_pair",
+        "kind": "broken_premise",
+        "block": "no_template_transfer",
+        "observation": "radial_pair",
+        "theory": "history",
+        "missing_premises": [
+          "regime.unified"
+        ],
+        "resolution_paths": [
+          {
+            "action": "grant_premises",
+            "observation": "radial_pair",
+            "missing_premises": [
+              "regime.unified"
+            ]
+          }
+        ],
+        "summary": "`radial_pair` requires `regime.unified`, which the model does not grant"
+      },
+      {
+        "id": "goal:reused_forest:missing_data:reused_forest",
+        "kind": "missing_data",
+        "block": "reused_forest",
+        "resolution_paths": [
+          {
+            "action": "supply_empirical_input",
+            "target": "reused_forest",
+            "reason": "unknown_dataset_dependence"
+          }
+        ],
+        "summary": "`broadband` and `full_forest` both read the opaque lineage tag `benchmark.sdss_desi_lya_forest_volume`, so the joint comparison would count it twice"
+      },
+      {
+        "id": "goal:module:unproved_assumption:numeric.distance",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "resolution_paths": [
+          {
+            "action": "discharge_assumption",
+            "assumption_id": "numeric.distance",
+            "needs_statement": true,
+            "suggested_checkers": [
+              "certified_quadrature",
+              "ode_residual",
+              "ode_enclosure",
+              "interval_enclosure",
+              "lean"
+            ]
+          }
+        ],
+        "summary": "`numeric.distance` (numerical_approximation) is not discharged: Polynomial primitive or composite Gauss-Legendre integral. Independently cross-checked against a second quadrature."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.lya_model",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.lya_model` (regime_approximation) is not discharged: Forest anisotropy, continuum, velocities and broadband template port to this history. No new prediction for growth."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.radial",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.radial` (regime_approximation) is not discharged: Standard cosmological redshift, positive H on [0, 2.5], D_H = c/H. Replace each estimator by its value at the effective redshift."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.transverse",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.transverse` (regime_approximation) is not discharged: Flat FLRW, D_M = (c/H0) integral of H0/H from zero to z."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.unified",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.unified` (regime_approximation) is not discharged: LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "3ff6674baf51fae9fe2fa3fb22701bd682a7085fcaf9dfe30d4c0ac4814ac499",
+    "coverage": {
+      "total_obligations": 24,
+      "counts": {
+        "blocked": 2,
+        "compared": 14,
+        "conflict": 8
+      },
+      "first_blocked": "no_template_transfer"
+    },
+    "findings": {
+      "no_template_transfer": {
+        "obligation_id": "no_template_transfer",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.unified",
+          "detail": "`radial_pair` is conditioned on `survey_radial_pair` requiring `regime.unified`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.single": {
+              "id": "calibration.single",
+              "kind": "calibration_and_instrument",
+              "statement": "One positive uncalibrated amplitude c/(H0 r_d) per fit. No standard value of the ruler.",
+              "introduced_by": "history.bao.d_h_over_r_d"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.radial": {
+              "id": "regime.radial",
+              "kind": "regime_approximation",
+              "statement": "Standard cosmological redshift, positive H on [0, 2.5], D_H = c/H. Replace each estimator by its value at the effective redshift.",
+              "introduced_by": "history.bao.d_h_over_r_d"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "conditioning.missing.radial_pair": "regime.unified"
+        }
+      },
+      "radial_pair_absent_rulers_b2_10_79": {
+        "obligation_id": "radial_pair_absent_rulers_b2_10_79",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [265902930717548898599/18446744073709551616, 33237866339693612325/2305843009213693952] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "radial_pair_absent_rulers_b2_10_79::fixed.amplitude": {
+              "id": "radial_pair_absent_rulers_b2_10_79::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 30.20842915311305",
+              "introduced_by": "radial_pair_absent_rulers_b2_10_79"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "265902930717548898599/18446744073709551616",
+            "hi": "33237866339693612325/2305843009213693952"
+          }
+        }
+      },
+      "radial_pair_absent_rulers_b2_12_8b": {
+        "obligation_id": "radial_pair_absent_rulers_b2_12_8b",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [235944538987780693131/18446744073709551616, 235944538987780693133/18446744073709551616] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "radial_pair_absent_rulers_b2_12_8b::fixed.amplitude": {
+              "id": "radial_pair_absent_rulers_b2_12_8b::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 30.43848150041617",
+              "introduced_by": "radial_pair_absent_rulers_b2_12_8b"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "235944538987780693131/18446744073709551616",
+            "hi": "235944538987780693133/18446744073709551616"
+          }
+        }
+      },
+      "radial_pair_absent_rulers_b4_05_12345": {
+        "obligation_id": "radial_pair_absent_rulers_b4_05_12345",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 10825661754274597865831396945965566953346792382299261686178378864432211408263112889833933455895382110095469670882672200394397826338684251/723019076432797823563926288338389405302693731203524208145173179778184994998711019163513183593750000000000000000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "radial_pair_absent_rulers_b4_05_12345::fixed.amplitude": {
+              "id": "radial_pair_absent_rulers_b4_05_12345::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 30.50167519075316",
+              "introduced_by": "radial_pair_absent_rulers_b4_05_12345"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "10825661754274597865831396945965566953346792382299261686178378864432211408263112889833933455895382110095469670882672200394397826338684251/723019076432797823563926288338389405302693731203524208145173179778184994998711019163513183593750000000000000000000000000000000000000000"
+        }
+      },
+      "radial_pair_absent_rulers_b5_10_123456789a": {
+        "obligation_id": "radial_pair_absent_rulers_b5_10_123456789a",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 13097862275790777167570051863964402400593461695959972118375058711365713525740959876593080599630149104325487850935271063100856428072015668278753146179985758097030426829916781878299651514855370809550569996671650738173123598178695575602618335549906667144325694503841610841772953092951382454566811709724927523195077207887926088821287412699/736606610938429521351078902852769843431811045789969512200970254273564742792516880322415893062846563842724646466976409337577297633227938416346496930449341696344419828281094395801435854632530245088885579691414138522491715077882730118549276760578103242003674835651494333562160963416099548339843750000000000000000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "radial_pair_absent_rulers_b5_10_123456789a::fixed.amplitude": {
+              "id": "radial_pair_absent_rulers_b5_10_123456789a::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 27.47333820352461",
+              "introduced_by": "radial_pair_absent_rulers_b5_10_123456789a"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "13097862275790777167570051863964402400593461695959972118375058711365713525740959876593080599630149104325487850935271063100856428072015668278753146179985758097030426829916781878299651514855370809550569996671650738173123598178695575602618335549906667144325694503841610841772953092951382454566811709724927523195077207887926088821287412699/736606610938429521351078902852769843431811045789969512200970254273564742792516880322415893062846563842724646466976409337577297633227938416346496930449341696344419828281094395801435854632530245088885579691414138522491715077882730118549276760578103242003674835651494333562160963416099548339843750000000000000000000000000000000000000000"
+        }
+      },
+      "radial_pair_absent_rulers_constant": {
+        "obligation_id": "radial_pair_absent_rulers_constant",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 81741982071036308358884579387950405459/510978287044437500000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "radial_pair_absent_rulers_constant::fixed.amplitude": {
+              "id": "radial_pair_absent_rulers_constant::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 16.680539025946484",
+              "introduced_by": "radial_pair_absent_rulers_constant"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "81741982071036308358884579387950405459/510978287044437500000000000000000000"
+        }
+      },
+      "radial_pair_absent_rulers_lcdm": {
+        "obligation_id": "radial_pair_absent_rulers_lcdm",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "8d53959bc2d52ddface1d2c6a6f64070b8626f6efca4feb1e5d366c37cab3351",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": {
+                "lo": "31417914340389816715/18446744073709551616",
+                "hi": "7854478585097454179/4611686018427387904"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "31417914340389816715/18446744073709551616",
+            "hi": "7854478585097454179/4611686018427387904"
+          }
+        }
+      },
+      "radial_pair_absent_rulers_p1_123456789": {
+        "obligation_id": "radial_pair_absent_rulers_p1_123456789",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [51403637904450889057/4611686018427387904, 205614551617803556229/18446744073709551616] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "radial_pair_absent_rulers_p1_123456789::fixed.amplitude": {
+              "id": "radial_pair_absent_rulers_p1_123456789::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 29.511495069125267",
+              "introduced_by": "radial_pair_absent_rulers_p1_123456789"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "51403637904450889057/4611686018427387904",
+            "hi": "205614551617803556229/18446744073709551616"
+          }
+        }
+      },
+      "radial_pair_absent_rulers_p1_148": {
+        "obligation_id": "radial_pair_absent_rulers_p1_148",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 14687762503258084753529624749424147677273752287921107822778279453778011994998395683291347395422364667382733314736605024236627710646314729/821596366379817508522064366649195180389090085987370157085336072369112140411749326049504684739068979504925920683062516140590973955000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "radial_pair_absent_rulers_p1_148::fixed.amplitude": {
+              "id": "radial_pair_absent_rulers_p1_148::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 29.797783603632027",
+              "introduced_by": "radial_pair_absent_rulers_p1_148"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "14687762503258084753529624749424147677273752287921107822778279453778011994998395683291347395422364667382733314736605024236627710646314729/821596366379817508522064366649195180389090085987370157085336072369112140411749326049504684739068979504925920683062516140590973955000000"
+        }
+      },
+      "radial_pair_absent_rulers_p1_248": {
+        "obligation_id": "radial_pair_absent_rulers_p1_248",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "33381ff5636431a7ad9f4a08a140bb494ad1da16e5016d9fce57206fc0ba4156",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": {
+                "lo": "32082934084738037939/18446744073709551616",
+                "hi": "8020733521184509485/4611686018427387904"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "32082934084738037939/18446744073709551616",
+            "hi": "8020733521184509485/4611686018427387904"
+          }
+        }
+      },
+      "radial_pair_absent_rulers_p1_348": {
+        "obligation_id": "radial_pair_absent_rulers_p1_348",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "4567fcf0268f82476f6a2262f7cd90288d53951c130a2a523b4652464b8febf5",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": "609180180334410406364262182797017016286492854449257696020567971335752771719616421875755625662022023023503172572164671550798156272078011947677982865570711143903075545625822146697721/350260698135852940210489493725365276802828842720777206797094082993135291134924325180575654617633863530931564890121946932229356969851529229062799801251870505550531599145743795000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "609180180334410406364262182797017016286492854449257696020567971335752771719616421875755625662022023023503172572164671550798156272078011947677982865570711143903075545625822146697721/350260698135852940210489493725365276802828842720777206797094082993135291134924325180575654617633863530931564890121946932229356969851529229062799801251870505550531599145743795000000"
+        }
+      },
+      "radial_pair_absent_rulers_p1_48": {
+        "obligation_id": "radial_pair_absent_rulers_p1_48",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "a5d1860ac1ec9ebafe82c8c3a0b8f17a33ff4a7afc2b6a6b497ee04635c3ba38",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": "4197632170025517462309404716689515723232641840337672462397234954022926932501741324885320023892416345007716845540908401408246170352985295611953584178489/2413515122250352561872398029537426793683387707285589078780666950012486800033997310897582425456232564220621245110957289606443009199916790087799155000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "4197632170025517462309404716689515723232641840337672462397234954022926932501741324885320023892416345007716845540908401408246170352985295611953584178489/2413515122250352561872398029537426793683387707285589078780666950012486800033997310897582425456232564220621245110957289606443009199916790087799155000000"
+        }
+      },
+      "radial_pair_radial_pair_only_b2_10_79": {
+        "obligation_id": "radial_pair_radial_pair_only_b2_10_79",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "af4dd350682851ede6c11779b1566460c74342a3a085f9f134ee50487647e3bf",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": {
+                "lo": "8209187647419778567/18446744073709551616",
+                "hi": "1026148455927472321/2305843009213693952"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "8209187647419778567/18446744073709551616",
+            "hi": "1026148455927472321/2305843009213693952"
+          }
+        }
+      },
+      "radial_pair_radial_pair_only_b2_12_8b": {
+        "obligation_id": "radial_pair_radial_pair_only_b2_12_8b",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "7410946e5ffcea57a3a58630bdec0122e8655578ed2bde18e8937673102721e9",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": {
+                "lo": "12362894470544575065/18446744073709551616",
+                "hi": "6181447235272287533/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "12362894470544575065/18446744073709551616",
+            "hi": "6181447235272287533/9223372036854775808"
+          }
+        }
+      },
+      "radial_pair_radial_pair_only_b4_05_12345": {
+        "obligation_id": "radial_pair_radial_pair_only_b4_05_12345",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "05ac6ac8799920b9338213fec434add512e08a96f4780967de478663b289f420",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": "37036016031189404783479057249390474352344527122119652862540153272015055089846222399540577579607585183916623202054955290706673158072589091/527080906719509613378102264198685876465663730047369147737831248058296861354060332970201110839843750000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "37036016031189404783479057249390474352344527122119652862540153272015055089846222399540577579607585183916623202054955290706673158072589091/527080906719509613378102264198685876465663730047369147737831248058296861354060332970201110839843750000000000000000000000000000000000000000"
+        }
+      },
+      "radial_pair_radial_pair_only_b5_10_123456789a": {
+        "obligation_id": "radial_pair_radial_pair_only_b5_10_123456789a",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "b4007e5b6d639e797ddfa68373e105b8bfd144ff62f7f6ff379e1a5d75aaeb32",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": "380796153818890650292598298406615809064741392778582463512957687182754609318797260294638109409593800816495126544258725754000459241881858396386984256228735201242458459585455138181523411003526411019277503957551066547387859751097209026780813788584340698798912802560382660816056050227458169253143877623186506750397695507614746069697701899/10358530466321665143999547071367075923259842831421446265326144200722004195519768629533973496196279804038315340941855756309680747967267883979872613084443867604843403835202889940957691705769956571562453464410511322972539743282725892292099204445629576840676677376349139065717888548038899898529052734375000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "380796153818890650292598298406615809064741392778582463512957687182754609318797260294638109409593800816495126544258725754000459241881858396386984256228735201242458459585455138181523411003526411019277503957551066547387859751097209026780813788584340698798912802560382660816056050227458169253143877623186506750397695507614746069697701899/10358530466321665143999547071367075923259842831421446265326144200722004195519768629533973496196279804038315340941855756309680747967267883979872613084443867604843403835202889940957691705769956571562453464410511322972539743282725892292099204445629576840676677376349139065717888548038899898529052734375000000000000000000000000000000000000"
+        }
+      },
+      "radial_pair_radial_pair_only_constant": {
+        "obligation_id": "radial_pair_radial_pair_only_constant",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 81741982071036308358884579387950405459/510978287044437500000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "radial_pair_radial_pair_only_constant::fixed.amplitude": {
+              "id": "radial_pair_radial_pair_only_constant::fixed.amplitude",
+              "kind": "parameter_domain",
+              "statement": "amplitude = 16.680539025946484",
+              "introduced_by": "radial_pair_radial_pair_only_constant"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "81741982071036308358884579387950405459/510978287044437500000000000000000000"
+        }
+      },
+      "radial_pair_radial_pair_only_lcdm": {
+        "obligation_id": "radial_pair_radial_pair_only_lcdm",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "de9909b95b7bd93ad9dd2b341eb62e41fe2709e669802c74cb3299cd533f3282",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": {
+                "lo": "27951566253576194329/18446744073709551616",
+                "hi": "13975783126788097165/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "27951566253576194329/18446744073709551616",
+            "hi": "13975783126788097165/9223372036854775808"
+          }
+        }
+      },
+      "radial_pair_radial_pair_only_p1_123456789": {
+        "obligation_id": "radial_pair_radial_pair_only_p1_123456789",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "f1adf4cc0e25f3ea0e031457b90a7cee5d0795f870bcf5c6fb46e6e525130053",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": {
+                "lo": "4592948920452673453/18446744073709551616",
+                "hi": "2296474460226336727/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "4592948920452673453/18446744073709551616",
+            "hi": "2296474460226336727/9223372036854775808"
+          }
+        }
+      },
+      "radial_pair_radial_pair_only_p1_148": {
+        "obligation_id": "radial_pair_radial_pair_only_p1_148",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "e4b7331b98c8d4ee195cec682c9770e7dd3fa6c46e3407864b8f7aef7787fa03",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": "5236716601352164682398532789260425137892217192343932151163154259428604342158354628243667573732651887974607701743470035576528588210849/26809099678056190948263579986018180026787576998514771450140425266395914461757605648198359952604973039844628072944563104111621355000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "5236716601352164682398532789260425137892217192343932151163154259428604342158354628243667573732651887974607701743470035576528588210849/26809099678056190948263579986018180026787576998514771450140425266395914461757605648198359952604973039844628072944563104111621355000000"
+        }
+      },
+      "radial_pair_radial_pair_only_p1_248": {
+        "obligation_id": "radial_pair_radial_pair_only_p1_248",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "db7043fcae7989b58b21d7ebec6a42dc80217b42972fd20f7b4a63072de53acd",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": {
+                "lo": "2074360704968221447/18446744073709551616",
+                "hi": "259295088121027681/2305843009213693952"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": {
+            "lo": "2074360704968221447/18446744073709551616",
+            "hi": "259295088121027681/2305843009213693952"
+          }
+        }
+      },
+      "radial_pair_radial_pair_only_p1_348": {
+        "obligation_id": "radial_pair_radial_pair_only_p1_348",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "2161e51961182008d0a5b16f73802c0215175481dbb070d6898ada12c9ca3200",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": "175043271453399511080806460655475011146684757612726924973529571036544167379762036516533392794120525405097143149516876111014717021855553884932537967531374823487552507425282526193512992615129/1556613705857235233764884273312747816454653928206715335108220681098739154501496261335339451990044316502375073931642751315939089609474657207946125170863355192090907307697700361005231955000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "175043271453399511080806460655475011146684757612726924973529571036544167379762036516533392794120525405097143149516876111014717021855553884932537967531374823487552507425282526193512992615129/1556613705857235233764884273312747816454653928206715335108220681098739154501496261335339451990044316502375073931642751315939089609474657207946125170863355192090907307697700361005231955000000"
+        }
+      },
+      "radial_pair_radial_pair_only_p1_48": {
+        "obligation_id": "radial_pair_radial_pair_only_p1_48",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "ab992dffe042dad8165acf4061d70208457d163480ff78d7a671df3777195467",
+          "data_sha256": "cc1af6133227e61a2681e70bc260d993be3ffacebedc951ca8f4a0d33af00aff",
+          "uncertainty_sha256": "6794f33b45d00b71e1814efa0b26d8fc8bf32d45d52b35c5546103fa134bd1b8",
+          "conditions_sha256": "0819147f21514b5f51de03cce194ab11093cf5d0e492ebeac1bcb7e11ee885cf"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "survey_radial_pair(regime.template_near_fiducial,ontology.cold_dark_matter,regime.unified)",
+              "observation_sha256": "9ed6ebdddc05cdc228ecc4b957f9e00d0767bd5562ede6654c7484bf84d6e33d",
+              "prediction_sha256": "8f064116107a7201e7f5378155f1e0f383ea7929381c69142d4eb61affc49fda",
+              "covariance_sha256": "2789b496632a53b3116394fc37bfb1670dd6d0f63f85e8bd76dd17e282775632",
+              "axis_sha256": "e6fa4f5e9bfc14518a407ab011ecebfd58a5122380075457d2b320d85d36f664",
+              "value": "2457183270392799977844616845471543968225196633084494418500775305683712764024496119279911561360279719944312303/21851088689901102319721697899449571980079331052982690487038817925383179705541651977906102373511268751685000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "radial_pair"
+            },
+            "regime.unified": {
+              "id": "regime.unified",
+              "kind": "regime_approximation",
+              "statement": "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX.",
+              "introduced_by": "radial_pair"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "radial_pair"
+            }
+          }
+        },
+        "active_biases": [
+          "radial_pair.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history.bao.d_h_over_r_d",
+        "measures": {
+          "chi2": "2457183270392799977844616845471543968225196633084494418500775305683712764024496119279911561360279719944312303/21851088689901102319721697899449571980079331052982690487038817925383179705541651977906102373511268751685000000"
+        }
+      },
+      "reused_forest": {
+        "obligation_id": "reused_forest",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`broadband` and `full_forest` both read the opaque lineage tag `benchmark.sdss_desi_lya_forest_volume`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.single": {
+              "id": "calibration.single",
+              "kind": "calibration_and_instrument",
+              "statement": "One positive uncalibrated amplitude c/(H0 r_d) per fit. No standard value of the ruler.",
+              "introduced_by": "history.bao.d_h_over_r_d"
+            },
+            "numeric.distance": {
+              "id": "numeric.distance",
+              "kind": "numerical_approximation",
+              "statement": "Polynomial primitive or composite Gauss-Legendre integral. Independently cross-checked against a second quadrature.",
+              "introduced_by": "history.ap.d_m_over_d_h"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "broadband"
+            },
+            "regime.lya_model": {
+              "id": "regime.lya_model",
+              "kind": "regime_approximation",
+              "statement": "Forest anisotropy, continuum, velocities and broadband template port to this history. No new prediction for growth.",
+              "introduced_by": "broadband"
+            },
+            "regime.radial": {
+              "id": "regime.radial",
+              "kind": "regime_approximation",
+              "statement": "Standard cosmological redshift, positive H on [0, 2.5], D_H = c/H. Replace each estimator by its value at the effective redshift.",
+              "introduced_by": "history.ap.d_m_over_d_h"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "broadband"
+            },
+            "regime.transverse": {
+              "id": "regime.transverse",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, D_M = (c/H0) integral of H0/H from zero to z.",
+              "introduced_by": "history.ap.d_m_over_d_h"
+            },
+            "stat.between": {
+              "id": "stat.between",
+              "kind": "statistical_model",
+              "statement": "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions.",
+              "introduced_by": "broadband"
+            }
+          }
+        },
+        "active_biases": [
+          "broadband.noise",
+          "full_forest.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "measures": {
+          "overlap.class": "SharedLineage",
+          "overlap.count": "1",
+          "overlap.first": "benchmark.sdss_desi_lya_forest_volume"
+        }
+      }
+    },
+    "expectations": {
+      "no_template_transfer": true,
+      "radial_pair_absent_rulers_b2_10_79": true,
+      "radial_pair_absent_rulers_b2_12_8b": true,
+      "radial_pair_absent_rulers_b4_05_12345": true,
+      "radial_pair_absent_rulers_b5_10_123456789a": true,
+      "radial_pair_absent_rulers_constant": true,
+      "radial_pair_absent_rulers_lcdm": true,
+      "radial_pair_absent_rulers_p1_123456789": true,
+      "radial_pair_absent_rulers_p1_148": true,
+      "radial_pair_absent_rulers_p1_248": true,
+      "radial_pair_absent_rulers_p1_348": true,
+      "radial_pair_absent_rulers_p1_48": true,
+      "radial_pair_radial_pair_only_b2_10_79": true,
+      "radial_pair_radial_pair_only_b2_12_8b": true,
+      "radial_pair_radial_pair_only_b4_05_12345": true,
+      "radial_pair_radial_pair_only_b5_10_123456789a": true,
+      "radial_pair_radial_pair_only_constant": true,
+      "radial_pair_radial_pair_only_lcdm": true,
+      "radial_pair_radial_pair_only_p1_123456789": true,
+      "radial_pair_radial_pair_only_p1_148": true,
+      "radial_pair_radial_pair_only_p1_248": true,
+      "radial_pair_radial_pair_only_p1_348": true,
+      "radial_pair_radial_pair_only_p1_48": true,
+      "reused_forest": true
+    }
+  }
+}

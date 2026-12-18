@@ -1,0 +1,142 @@
+import std.cosmology.lss.desi_dr2_bao
+import std.cosmology.flrw
+import std.math.quadrature (gauss_legendre_8)
+import models
+
+role ap.d_m_over_d_h(z: cosmo.redshift) "Transverse divided by radial comoving distance, D_M / D_H."
+
+assumption regime.radial: regime
+    "Standard cosmological redshift, positive H on [0, 2.5], D_H = c/H. Replace each estimator by its value at the effective redshift."
+assumption regime.transverse: regime
+    "Flat FLRW, D_M = (c/H0) integral of H0/H from zero to z."
+assumption calibration.single: calibration
+    "One positive uncalibrated amplitude c/(H0 r_d) per fit. No standard value of the ruler."
+assumption numeric.distance: numerical
+    "Polynomial primitive or composite Gauss-Legendre integral. Independently cross-checked against a second quadrature."
+assumption regime.unified: regime
+    "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX."
+assumption regime.lya_model: regime
+    "Forest anisotropy, continuum, velocities and broadband template port to this history. No new prediction for growth."
+assumption regime.mask: regime
+    "DES Y6 angular BAO template and photometric-redshift selection transfer. 2601.14864v2 Eq. 27, DR1tiles cut."
+assumption stat.between: statistical
+    "Each distinct-redshift marginal is Gaussian with its tabulated covariance. Set unavailable cross-bin terms to zero. Do not pool reductions."
+inference y6_angular_galaxies: cosmo.posterior_lineage {
+}
+
+artifact radial_pair_axes: Axes
+  from "radial_pair.axes.json"
+  rows 2
+artifact radial_pair_values: Table
+  from "radial_pair.table.json"
+  axes radial_pair_axes
+  rows 2
+artifact radial_pair_cov: Matrix
+  from "radial_pair.cov.json"
+  axes radial_pair_axes
+inference radial_pair: Vector[radial_pair_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers
+  value radial_pair_values["value"]
+  noise gaussian(cov = radial_pair_cov) assuming stat.between
+  conditioned on survey_radial_pair requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+}
+
+artifact distance_pair_axes: Axes
+  from "distance_pair.axes.json"
+  rows 4
+artifact distance_pair_values: Table
+  from "distance_pair.table.json"
+  axes distance_pair_axes
+  rows 4
+artifact distance_pair_cov: Matrix
+  from "distance_pair.cov.json"
+  axes distance_pair_axes
+inference distance_pair: Vector[distance_pair_axes, Dimensionless] {
+  derived from desi_dr1_dr2_tracers
+  value distance_pair_values["value"]
+  noise gaussian(cov = distance_pair_cov) assuming stat.between
+  conditioned on survey_distance_pair requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.unified
+}
+
+artifact broadband_axes: Axes
+  from "broadband.axes.json"
+  rows 1
+artifact broadband_values: Table
+  from "broadband.table.json"
+  axes broadband_axes
+  rows 1
+artifact broadband_cov: Matrix
+  from "broadband.cov.json"
+  axes broadband_axes
+inference broadband: Vector[broadband_axes, Dimensionless] {
+  derived from benchmark.sdss_desi_lya_forest_volume
+  value broadband_values["value"]
+  noise gaussian(cov = broadband_cov) assuming stat.between
+  conditioned on survey_broadband requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+}
+
+artifact full_forest_axes: Axes
+  from "full_forest.axes.json"
+  rows 2
+artifact full_forest_values: Table
+  from "full_forest.table.json"
+  axes full_forest_axes
+  rows 2
+artifact full_forest_cov: Matrix
+  from "full_forest.cov.json"
+  axes full_forest_axes
+inference full_forest: Vector[full_forest_axes, Dimensionless] {
+  derived from benchmark.sdss_desi_lya_forest_volume
+  value full_forest_values["value"]
+  noise gaussian(cov = full_forest_cov) assuming stat.between
+  conditioned on survey_full_forest requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+}
+
+artifact split_forest_axes: Axes
+  from "split_forest.axes.json"
+  rows 4
+artifact split_forest_values: Table
+  from "split_forest.table.json"
+  axes split_forest_axes
+  rows 4
+artifact split_forest_cov: Matrix
+  from "split_forest.cov.json"
+  axes split_forest_axes
+inference split_forest: Vector[split_forest_axes, Dimensionless] {
+  derived from benchmark.sdss_desi_lya_forest_volume
+  value split_forest_values["value"]
+  noise gaussian(cov = split_forest_cov) assuming stat.between
+  conditioned on survey_split_forest requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model
+}
+
+artifact des_cut_axes: Axes
+  from "des_cut.axes.json"
+  rows 1
+artifact des_cut_values: Table
+  from "des_cut.table.json"
+  axes des_cut_axes
+  rows 1
+artifact des_cut_cov: Matrix
+  from "des_cut.cov.json"
+  axes des_cut_axes
+inference des_cut: Vector[des_cut_axes, Dimensionless] {
+  derived from y6_angular_galaxies
+  value des_cut_values["value"]
+  noise gaussian(cov = des_cut_cov) assuming stat.between
+  conditioned on survey_des_cut requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.mask
+}
+
+theory history {
+  param amplitude
+  def h = 70
+  def r(z) = 1
+  def radial(z) = z
+  predict bao.d_h_over_r_d(z) = amplitude * r(z)
+    assuming regime.radial, calibration.single, regime.template_near_fiducial, ontology.cold_dark_matter
+  predict bao.d_m_over_r_d(z) = amplitude * radial(z)
+    assuming regime.radial, regime.transverse, calibration.single, numeric.distance,
+             regime.template_near_fiducial, ontology.cold_dark_matter
+  predict ap.d_m_over_d_h(z) = radial(z) / r(z)
+    assuming regime.radial, regime.transverse, numeric.distance,
+             regime.template_near_fiducial, ontology.cold_dark_matter
+}
