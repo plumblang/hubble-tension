@@ -1,0 +1,233 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-05edd2ce78ef9e5669c6d3d93648f33b918a176c75a57b887435a3860ae9d1b3",
+    "timestamp_utc": "unix:1797559976",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "test_published.plumb",
+    "workspace_lock_sha256": "a691801645d36848867b5bbfb508ffc5ef9f2fa7a475a9f6db20bdee3c8708e1",
+    "audit": {
+      "theory": "clock_stretch",
+      "scope": "order_published"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "70a59ade37afb0f4b3a71eccc66b824db4f889d224aa97e671f6235fd45da25b",
+    "ir_sha256": "ab850d2fe55ffb7d5bc4551ba5f99d39a17fb5fcdf689c78d95d412edc3cafa0",
+    "body_sha256": "4ff96410a28932fb59c5e7e364b87ee7af6c100d5933076a6bd86f9b69f510a5",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "clock_stretch_published",
+        "theory": "clock_stretch",
+        "free_parameters": []
+      },
+      "empirical": "conflict",
+      "coverage": "complete",
+      "tested_domain": {
+        "kind": "fixed_point",
+        "theory": "clock_stretch",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [
+        "order_published::contrast"
+      ],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "contradicted",
+      "next_action": "review_point",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 107,
+        "candidate_assumptions": 4,
+        "dropped_assumptions": 0,
+        "price": 107
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      }
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 2,
+        "open_premises": 3,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
+        "numeric.clock",
+        "regime.stable",
+        "regime.time"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:numeric.clock",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.clock` (numerical_approximation) is not discharged: Gauss-Legendre 8 at these frozen histories checked against an independent integration to 1e-6 Gyr."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stable",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.stable` (regime_approximation) is not discharged: One constant formation term per mass group. No drift from selection."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.time",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.time` (regime_approximation) is not discharged: Cosmological redshift, comoving proper time, known redshifts and the expanding branch. Integral on 0 <= z <= 0.2."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "ab850d2fe55ffb7d5bc4551ba5f99d39a17fb5fcdf689c78d95d412edc3cafa0",
+    "scope_id": "order_published",
+    "coverage": {
+      "total_obligations": 1,
+      "incomplete": 0,
+      "counts": {
+        "conflict": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "order_published::contrast": {
+        "obligation_id": "order_published::contrast",
+        "observed": [
+          {
+            "name": "split_published",
+            "symbol": "published.split_published",
+            "lineage": {
+              "origins": [
+                "observations.wang_archive"
+              ],
+              "tags": [],
+              "definitions": [
+                "observations.observed"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr"
+          ],
+          "rows_sha256": "4d4b1c097b68b03efb07d854b0653fe2fd32bfdf35cb94151278990cabdb659b",
+          "data_sha256": "617e9fa3baad0bb90b454e32be43a0d2e3d19f9cbf068b2273a05b9415344d88",
+          "uncertainty_sha256": "f2379479f9d577978b0be46d1fddfa54ad85355f6c3794678a4dd35c25395a48",
+          "conditions_sha256": "b4d50e6ad3aad6486962b66816d6a5620dd4d8502d496a284dccc6b2951fff55"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [split_published]; joint chi2 >= 240996648178710113518312180164625105581/10633823966279326983230456482242756608"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.onset": {
+              "id": "calibration.onset",
+              "kind": "calibration_and_instrument",
+              "statement": "Wang, Lei & Fan arXiv 2601.07345v2 Figs 4 and 5. Median delayed-exponential onset ages measure proper time at the group mean z minus a formation term. No differential age calibration error.",
+              "introduced_by": "candidate clock_stretch.galaxy.split"
+            },
+            "numeric.clock": {
+              "id": "numeric.clock",
+              "kind": "numerical_approximation",
+              "statement": "Gauss-Legendre 8 at these frozen histories checked against an independent integration to 1e-6 Gyr.",
+              "introduced_by": "candidate clock_stretch.galaxy.split"
+            },
+            "regime.stable": {
+              "id": "regime.stable",
+              "kind": "regime_approximation",
+              "statement": "One constant formation term per mass group. No drift from selection.",
+              "introduced_by": "candidate clock_stretch.galaxy.split"
+            },
+            "regime.time": {
+              "id": "regime.time",
+              "kind": "regime_approximation",
+              "statement": "Cosmological redshift, comoving proper time, known redshifts and the expanding branch. Integral on 0 <= z <= 0.2.",
+              "introduced_by": "candidate clock_stretch.galaxy.split"
+            },
+            "stat.published": {
+              "id": "stat.published",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian diagnostic using the eight reported MAD over square root n scales.",
+              "introduced_by": "split_published"
+            }
+          }
+        },
+        "active_biases": [
+          "split_published.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "clock_stretch.galaxy.split",
+        "measures": {
+          "chi2_min": {
+            "lo": "240996648178710113518312180164625105581/10633823966279326983230456482242756608",
+            "hi": "240996648178710113518349697947490759447/10633823966279326983230456482242756608"
+          },
+          "conflict_core": "split_published",
+          "conflict_core.assumptions": "calibration.onset,numeric.clock,regime.stable,regime.time,stat.published",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "split_published",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "240996648178710113518312180164625105581/10633823966279326983230456482242756608"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "calibration.onset"
+            ],
+            [
+              "numeric.clock"
+            ],
+            [
+              "regime.stable"
+            ],
+            [
+              "regime.time"
+            ],
+            [
+              "stat.published"
+            ]
+          ],
+          "complete": true
+        }
+      }
+    }
+  }
+}

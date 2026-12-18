@@ -34,12 +34,14 @@ if [ "$stage" = all ] || [ "$stage" = base ]; then
     python fetch.py "${base[@]}" ${4:+"$4"}
     for step in search validation refit shape direction bounds brackets candles calibration surveys \
         sensitivity stacks replace_clocks physics convex growth instability external slopes disk_refit \
-        forecasts radial siren indistinguishable monotone populations distinguish certificate; do
+        forecasts radial siren indistinguishable monotone populations distinguish certificate \
+        wang pooled mass injection; do
         echo "Running $step"
         python "$step.py" "${base[@]}" --offline
     done
     python inventory.py "${base[@]}" --offline --binary "$binary"
     python resolution.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/resolution"
+    python population_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/population"
     python archive.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/native"
 fi
 if [ "$stage" = all ] || [ "$stage" = simulations ]; then
@@ -53,6 +55,7 @@ if [ "$stage" = all ] || [ "$stage" = audits ]; then
 fi
 if [ "$stage" = all ] || [ "$stage" = check ]; then
     python resolution.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/resolution" --replay
+    python population_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/population" --replay
     python archive.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/native" --replay
-    python -m unittest test_search test_results
+    python -m unittest test_search test_results test_population
 fi

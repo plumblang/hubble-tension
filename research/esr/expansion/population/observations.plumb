@@ -1,0 +1,26 @@
+import identity
+import std.cosmology.lcdm
+import std.math.quadrature (gauss_legendre_8)
+import std.cosmology.flrw (cosmo.posterior_lineage)
+
+role galaxy.split: Gyr
+inference wang_archive: cosmo.posterior_lineage {
+}
+assumption calibration.onset: calibration
+    "Wang, Lei & Fan arXiv 2601.07345v2 Figs 4 and 5. Median delayed-exponential onset ages measure proper time at the group mean z minus a formation term. No differential age calibration error."
+assumption regime.stable: regime
+    "One constant formation term per mass group. No drift from selection."
+assumption regime.ordered: regime
+    "Positive nondecreasing H. In log(1+z) a trailing segment then takes no greater share of the interval than its share of the log span."
+assumption regime.drift: regime
+    "Sensitivity only. Replace constant formation by an unknown shift in the population contrast of up to one Gyr in either direction."
+assumption regime.time: regime
+    "Cosmological redshift, comoving proper time, known redshifts and the expanding branch. Integral on 0 <= z <= 0.2."
+assumption numeric.clock: numerical
+    "Gauss-Legendre 8 at these frozen histories checked against an independent integration to 1e-6 Gyr."
+assumption stat.published: statistical
+    "Independent Gaussian diagnostic using the eight reported MAD over square root n scales."
+assumption stat.reselect: statistical
+    "Gaussian diagnostic with covariance from 4096 galaxy resamples repeating the mass and redshift cuts. Endpoints fixed at the observed means in the comparison."
+
+def observed = diagnostic(7.733933008, 6.617132442, 8.874835324, 8.536577117, 7.950139983)

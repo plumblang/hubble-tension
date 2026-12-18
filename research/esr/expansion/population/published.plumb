@@ -1,0 +1,17 @@
+import observations
+
+def variance_published = (1.0) * (1.0) * (0.0023405214233350492)
+    + (-1.0) * (-1.0) * (0.005866439556353864)
+    + (-0.222) * (-0.222) * (0.00512637449610214)
+    + (-0.778) * (-0.778) * (0.001256054966527158)
+    + (1.0) * (1.0) * (0.0027015350298637457)
+inference split_published: galaxy.split {
+  value observed * 1 Gyr
+  noise gaussian(sigma = sqrt(variance_published) * 1 Gyr) assuming stat.published
+  derived from wang_archive
+  conditioned on common_time requires calibration.onset
+}
+scope order_published {
+  allow calibration.onset, regime.stable, regime.ordered, regime.drift, regime.time, numeric.clock
+  check contrast: split_published accept chi2 <= 9
+}

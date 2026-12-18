@@ -1,0 +1,49 @@
+-- Figure 4 groups. L2 < H2 < L4 < H4. H1 precedes L2.
+-- In u=ln(1+z), elapsed time per du is K/H, nonincreasing if H increases.
+-- The last fraction of H1 to H2 then contributes at most that time fraction.
+-- Round the log-span ratio upwards to give the null extra room.
+claim fraction_bound:
+    ln((1+0.1001522949)/(1+0.09283060575)) < 0.222 * ln((1+0.1001522949)/(1+0.06746031425))
+  expect conditional_result
+  by interval_enclosure
+
+def diagnostic(l2,l4,h1,h2,h4) = (l2-l4) - (h2-h4) - 0.222 * (h1-h2)
+claim offsets_cancel: forall l2 in [0,20], forall l4 in [0,20],
+    forall h1 in [0,20], forall h2 in [0,20], forall h4 in [0,20],
+    forall a in [-10,10], forall b in [-10,10],
+    diagnostic(l2+a,l4+a,h1+b,h2+b,h4+b) == diagnostic(l2,l4,h1,h2,h4)
+  expect conditional_result
+  by exact_symbolic
+
+-- s is the duration H1 to H2, b the slack in the inequality above.
+-- t is time at H2, w the duration H2 to L4, e the duration L4 to H4.
+claim common_curve: forall s in [0,20], forall b in [0,20],
+    forall t in [0,20], forall w in [0,20], forall e in [0,20],
+    diagnostic(t + 0.222*s - b, t-w, t+s, t, t-w-e) == -b-e
+  expect conditional_result
+  by exact_symbolic
+claim necessary: forall b in [0,20], forall e in [0,20], -b-e <= 0
+  expect conditional_result
+  by interval_enclosure
+
+-- For a fixed redshift baseline g, H_i=g/t and error propagation through
+-- the reciprocal use t^4/(g^2 sigma_t^2) as the inverse variance weight.
+claim ratio_sensitivity: forall t in [0.01,5], forall g in [1,200],
+    deriv(t,g/t)*t^2 == -g
+  expect conditional_result
+  by exact_symbolic
+claim weighted_numerator: forall t in [0.01,5], forall g in [1,200],
+    (g/t)*t^4 == g*t^3
+  expect conditional_result
+  by exact_symbolic
+
+-- A delayed exponential has SFR proportional to x exp(-x) in age units tau.
+-- The two antiderivatives give the mass and its first time moment.
+claim formed_mass: forall x in [0,100],
+    deriv(x,1-(1+x)*exp(-x)) == x*exp(-x)
+  expect conditional_result
+  by exact_symbolic
+claim formed_moment: forall x in [0,100],
+    deriv(x,2-(2+2*x+x^2)*exp(-x)) == x^2*exp(-x)
+  expect conditional_result
+  by exact_symbolic

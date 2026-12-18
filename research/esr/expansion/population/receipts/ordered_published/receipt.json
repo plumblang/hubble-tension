@@ -1,0 +1,254 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-d41c1117d96b02deb455b0932f8a4f45a9bdb951e1df599f22acb098e47494d3",
+    "timestamp_utc": "unix:1797559973",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "test_published.plumb",
+    "workspace_lock_sha256": "a691801645d36848867b5bbfb508ffc5ef9f2fa7a475a9f6db20bdee3c8708e1",
+    "audit": {
+      "theory": "ordered",
+      "scope": "order_published"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "9e827b5a665a255021d7b4ee1cded3064e3242efa23355c4ec3c27ace1106b93",
+    "ir_sha256": "ade884b9e31e84e15a94bda56c6ca45a72355260ffaa99c21dad7f5967093b85",
+    "body_sha256": "7217deed2369a96b4e0a6831c3b0eea240b127684716c949de0fdd3b5757e3f2",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "ordered_published",
+        "theory": "ordered",
+        "free_parameters": [
+          "slack"
+        ]
+      },
+      "empirical": "conflict",
+      "coverage": "complete",
+      "tested_domain": {
+        "kind": "declared_domain",
+        "theory": "ordered",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {
+          "slack": {
+            "lo": "0 Gyr",
+            "hi": "40 Gyr"
+          }
+        },
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [
+        "order_published::contrast"
+      ],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "contradicted",
+      "next_action": "review_conflict",
+      "complexity": {
+        "free_parameters": 1,
+        "numeric_literals": 0,
+        "candidate_assumptions": 4,
+        "dropped_assumptions": 0,
+        "price": 1
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      }
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 2,
+        "open_premises": 3,
+        "tested_domain": 1
+      },
+      "open_premise_ids": [
+        "regime.ordered",
+        "regime.stable",
+        "regime.time"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:regime.ordered",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.ordered` (regime_approximation) is not discharged: Positive nondecreasing H. In log(1+z) a trailing segment then takes no greater share of the interval than its share of the log span."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stable",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.stable` (regime_approximation) is not discharged: One constant formation term per mass group. No drift from selection."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.time",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.time` (regime_approximation) is not discharged: Cosmological redshift, comoving proper time, known redshifts and the expanding branch. Integral on 0 <= z <= 0.2."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "ade884b9e31e84e15a94bda56c6ca45a72355260ffaa99c21dad7f5967093b85",
+    "scope_id": "order_published",
+    "coverage": {
+      "total_obligations": 1,
+      "incomplete": 0,
+      "counts": {
+        "conflict": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "order_published::contrast": {
+        "obligation_id": "order_published::contrast",
+        "observed": [
+          {
+            "name": "split_published",
+            "symbol": "published.split_published",
+            "lineage": {
+              "origins": [
+                "observations.wang_archive"
+              ],
+              "tags": [],
+              "definitions": [
+                "observations.observed"
+              ],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr"
+          ],
+          "rows_sha256": "4d4b1c097b68b03efb07d854b0653fe2fd32bfdf35cb94151278990cabdb659b",
+          "data_sha256": "617e9fa3baad0bb90b454e32be43a0d2e3d19f9cbf068b2273a05b9415344d88",
+          "uncertainty_sha256": "f2379479f9d577978b0be46d1fddfa54ad85355f6c3794678a4dd35c25395a48",
+          "conditions_sha256": "b4d50e6ad3aad6486962b66816d6a5620dd4d8502d496a284dccc6b2951fff55"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [split_published]; joint chi2 >= 1155573732027249512460421323388657515998619690214779553548876120064/66464105257113020801206430223687740258820292724668979644775390625"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.onset": {
+              "id": "calibration.onset",
+              "kind": "calibration_and_instrument",
+              "statement": "Wang, Lei & Fan arXiv 2601.07345v2 Figs 4 and 5. Median delayed-exponential onset ages measure proper time at the group mean z minus a formation term. No differential age calibration error.",
+              "introduced_by": "candidate ordered.galaxy.split"
+            },
+            "order_published::contrast::box.slack": {
+              "id": "order_published::contrast::box.slack",
+              "kind": "parameter_domain",
+              "statement": "slack in [0, 40] Gyr",
+              "introduced_by": "ordered"
+            },
+            "regime.ordered": {
+              "id": "regime.ordered",
+              "kind": "regime_approximation",
+              "statement": "Positive nondecreasing H. In log(1+z) a trailing segment then takes no greater share of the interval than its share of the log span.",
+              "introduced_by": "candidate ordered.galaxy.split"
+            },
+            "regime.stable": {
+              "id": "regime.stable",
+              "kind": "regime_approximation",
+              "statement": "One constant formation term per mass group. No drift from selection.",
+              "introduced_by": "candidate ordered.galaxy.split"
+            },
+            "regime.time": {
+              "id": "regime.time",
+              "kind": "regime_approximation",
+              "statement": "Cosmological redshift, comoving proper time, known redshifts and the expanding branch. Integral on 0 <= z <= 0.2.",
+              "introduced_by": "candidate ordered.galaxy.split"
+            },
+            "stat.published": {
+              "id": "stat.published",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian diagnostic using the eight reported MAD over square root n scales.",
+              "introduced_by": "split_published"
+            }
+          }
+        },
+        "active_biases": [
+          "split_published.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "ordered.galaxy.split",
+        "measures": {
+          "at.slack": {
+            "lo": "0",
+            "hi": "40"
+          },
+          "at.slack.unit": "Gyr",
+          "chi2_min": {
+            "lo": "1155573732027249512460421323388657515998619690214779553548876120064/66464105257113020801206430223687740258820292724668979644775390625",
+            "hi": "288893433006812378115105330847164378999654922553694888387219030016/16616026314278255200301576085422319693192083862364292144775390625"
+          },
+          "conflict_core": "split_published",
+          "conflict_core.assumptions": "calibration.onset,order_published::contrast::box.slack,regime.ordered,regime.stable,regime.time,stat.published",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "split_published",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "1155573732027249512460421323388657515998619690214779553548876120064/66464105257113020801206430223687740258820292724668979644775390625"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "calibration.onset"
+            ],
+            [
+              "order_published::contrast::box.slack"
+            ],
+            [
+              "regime.ordered"
+            ],
+            [
+              "regime.stable"
+            ],
+            [
+              "regime.time"
+            ],
+            [
+              "stat.published"
+            ]
+          ],
+          "complete": true
+        }
+      }
+    }
+  }
+}

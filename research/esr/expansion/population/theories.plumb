@@ -1,0 +1,110 @@
+import observations
+import models
+
+theory ordered {
+  param slack in [0,40] Gyr
+  predict galaxy.split = -slack assuming regime.stable, regime.ordered, calibration.onset, regime.time
+}
+theory unlinked {
+  def illustrative_scale = 1
+}
+theory time_curve {
+  def h = 70
+  def r(z) = 1
+  def radial(z) = z
+  def age(z) = -z/2 * sum(row in gauss_legendre_8,
+      let t = z*(row["node"]+1)/2 in row["weight"] * r(t)/(1+t))
+}
+
+theory clock_lcdm extends time_curve {
+  override def h = 68.32119845
+  override def r(z) = 1 / E_flat(z, 0.3062729092)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict galaxy.split = diagnostic(age(0.09283060575), age(0.1752406973), age(0.06746031425), age(0.1001522949), age(0.180501469)) / (h * (1 km/s/Mpc))
+    assuming regime.stable, regime.time, calibration.onset, numeric.clock
+}
+
+theory free_formation extends time_curve {
+  override def h = 68.32119845
+  param shift in [-1,1] Gyr
+  override def r(z) = 1 / E_flat(z, 0.3062729092)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict galaxy.split = diagnostic(age(0.09283060575), age(0.1752406973), age(0.06746031425), age(0.1001522949), age(0.180501469)) / (h * (1 km/s/Mpc)) + shift
+    assuming regime.drift, regime.time, calibration.onset, numeric.clock
+}
+
+theory clock_stretch extends time_curve {
+  override def h = 59.41013646
+  override def r(z) = h * exp(-stretch(1 + z, 3529.5643141958208, 0.2241115786) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict galaxy.split = diagnostic(age(0.09283060575), age(0.1752406973), age(0.06746031425), age(0.1001522949), age(0.180501469)) / (h * (1 km/s/Mpc))
+    assuming regime.stable, regime.time, calibration.onset, numeric.clock
+}
+
+theory clock_fluid extends time_curve {
+  override def h = 67.64137091
+  override def r(z) = h * exp(-fluid(1 + z, 2986.572108466548, 1588.782950117647, 2.889712291) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict galaxy.split = diagnostic(age(0.09283060575), age(0.1752406973), age(0.06746031425), age(0.1001522949), age(0.180501469)) / (h * (1 km/s/Mpc))
+    assuming regime.stable, regime.time, calibration.onset, numeric.clock
+}
+
+theory clock_cpl extends time_curve {
+  override def h = 67.16825153
+  override def r(z) = 1 / sqrt(0.3138999934 * (1+z)^3 + (1-0.3138999934) * exp(3 * (1 + (-0.8475262498) + (-0.5122900945)) * ln(1+z) - 3 * (-0.5122900945) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict galaxy.split = diagnostic(age(0.09283060575), age(0.1752406973), age(0.06746031425), age(0.1001522949), age(0.180501469)) / (h * (1 km/s/Mpc))
+    assuming regime.stable, regime.time, calibration.onset, numeric.clock
+}
+
+theory clock_b2_02_12 extends time_curve {
+  override def h = 67.32886102
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * ((285257551 / 500000000) + u * (-6426431219 / 10000000000)))
+  def area(u) = u * (1 + u * ((285257551 / 1000000000) + u * (-6426431219 / 30000000000)))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict galaxy.split = diagnostic(age(0.09283060575), age(0.1752406973), age(0.06746031425), age(0.1001522949), age(0.180501469)) / (h * (1 km/s/Mpc))
+    assuming regime.stable, regime.time, calibration.onset, numeric.clock
+}
+
+theory clock_b4_05_12345 extends time_curve {
+  override def h = 65.97827105
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((23096261 / 200000000) + u * ((1897081 / 250000) + u * ((-1904660033 / 100000000) + u * ((182762749 / 8000000) + u * (-1865281071 / 200000000))))))
+  def area(u) = u * (1 + u * ((23096261 / 400000000) + u * ((1897081 / 750000) + u * ((-1904660033 / 400000000) + u * ((182762749 / 40000000) + u * (-621760357 / 400000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict galaxy.split = diagnostic(age(0.09283060575), age(0.1752406973), age(0.06746031425), age(0.1001522949), age(0.180501469)) / (h * (1 km/s/Mpc))
+    assuming regime.stable, regime.time, calibration.onset, numeric.clock
+}
+
+theory clock_b5_12_123456789abc extends time_curve {
+  override def h = 79.03298864
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((1637337393 / 125000000) + u * ((-26095711323 / 125000000) + u * ((76160246107 / 50000000) + u * ((-1016100478899 / 200000000) + u * ((144044852787 / 25000000) + u * ((2845127038677 / 250000000) + u * ((-5613205773681 / 125000000) + u * ((1098045729099 / 20000000) + u * ((-252290346693 / 12500000) + u * ((-149100679233 / 10000000) + u * ((3895253511099 / 250000000) + u * (-3861246624771 / 1000000000)))))))))))))
+  def area(u) = u * (1 + u * ((1637337393 / 250000000) + u * ((-8698570441 / 125000000) + u * ((76160246107 / 200000000) + u * ((-1016100478899 / 1000000000) + u * ((48014950929 / 50000000) + u * ((406446719811 / 250000000) + u * ((-5613205773681 / 1000000000) + u * ((122005081011 / 20000000) + u * ((-252290346693 / 125000000) + u * ((-13554607203 / 10000000) + u * ((1298417837033 / 1000000000) + u * (-3861246624771 / 13000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict galaxy.split = diagnostic(age(0.09283060575), age(0.1752406973), age(0.06746031425), age(0.1001522949), age(0.180501469)) / (h * (1 km/s/Mpc))
+    assuming regime.stable, regime.time, calibration.onset, numeric.clock
+}
+
+theory clock_p1_34 extends time_curve {
+  override def h = 67.26409625472702
+  def kernel(z) = 1 + 0.16085097805210993 * (z) + 0.2092404609233283 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict galaxy.split = diagnostic(age(0.09283060575), age(0.1752406973), age(0.06746031425), age(0.1001522949), age(0.180501469)) / (h * (1 km/s/Mpc))
+    assuming regime.stable, regime.time, calibration.onset, numeric.clock
+}
