@@ -1,0 +1,92 @@
+-- Conditional high-redshift challenge. Same polynomial coordinate
+-- and coefficients through z=2.81. Keep the original scale for frozen
+-- predictions. A refit has its own common scale and a new receipt.
+-- Compare to the weighted moments of the combined split forest chain.
+-- Template transfer, effective redshift, Gaussian approximation, distance
+-- laws and quadrature are external conditions. Each claim checks the
+-- recorded pattern of outcomes. It can affirm the indicated failure.
+import std.cosmology.flrw (E_flat)
+import std.math.quadrature (gauss_legendre_8)
+def exponential(x, a, b) = ln(a) - x * ln(b)
+def indexpower(x, a, b) = ln(a) + exp(b * ln(x)) * ln(x)
+def fluid(x, a, b, d) = ln(a + b * exp(d * ln(x)))
+def uobs = 7.222006560311143
+def vobs = 40.606486423635126
+def uu = 0.02830688659439652
+def uv = -0.0834330818785343
+def vv = 1.0231128392487545
+def budget = 11.829158081900806
+
+def qjoint(x,y) = vv*x^2 - 2*uv*x*y + uu*y^2
+def qangular(h,d) = (h*vobs-d*uobs)^2
+def vangular(h,d) = h^2*vv + d^2*uu - 2*h*d*uv
+def shape_dust_des_lcdm_h = 68.56674291992677
+def shape_dust_des_lcdm_r(z) = 1 / E_flat(z, 0.3006029653233051)
+def shape_dust_des_lcdm_radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * shape_dust_des_lcdm_r(z * (2 * i + 1 + w["node"]) / 8)))
+def shape_dust_des_lcdm_u = 29.333953201165794*shape_dust_des_lcdm_r(2.81)
+def shape_dust_des_lcdm_v = 29.333953201165794*shape_dust_des_lcdm_radial(2.81)
+claim shape_dust_des_lcdm_coordinates:
+    shape_dust_des_lcdm_u>0 and shape_dust_des_lcdm_v>0 and (shape_dust_des_lcdm_u-7.047553734156753)^2 < 1/100000000000000 and (shape_dust_des_lcdm_v-42.2136249121409)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim shape_dust_des_lcdm_within:
+    (shape_dust_des_lcdm_u-uobs)^2 < 9*uu and (shape_dust_des_lcdm_v-vobs)^2 < 9*vv and qjoint(shape_dust_des_lcdm_u-uobs,shape_dust_des_lcdm_v-vobs) < budget*(uu*vv-uv^2) and qangular(shape_dust_des_lcdm_u,shape_dust_des_lcdm_v) < 9*vangular(shape_dust_des_lcdm_u,shape_dust_des_lcdm_v)
+  expect conditional_result
+  by interval_enclosure
+def shape_dust_des_step_lcdm_h = 68.56674228944662
+def shape_dust_des_step_lcdm_r(z) = 1 / E_flat(z, 0.30060296532233527)
+def shape_dust_des_step_lcdm_radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * shape_dust_des_step_lcdm_r(z * (2 * i + 1 + w["node"]) / 8)))
+def shape_dust_des_step_lcdm_u = 29.333952931041626*shape_dust_des_step_lcdm_r(2.81)
+def shape_dust_des_step_lcdm_v = 29.333952931041626*shape_dust_des_step_lcdm_radial(2.81)
+claim shape_dust_des_step_lcdm_coordinates:
+    shape_dust_des_step_lcdm_u>0 and shape_dust_des_step_lcdm_v>0 and (shape_dust_des_step_lcdm_u-7.047553669269477)^2 < 1/100000000000000 and (shape_dust_des_step_lcdm_v-42.213624523452644)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim shape_dust_des_step_lcdm_within:
+    (shape_dust_des_step_lcdm_u-uobs)^2 < 9*uu and (shape_dust_des_step_lcdm_v-vobs)^2 < 9*vv and qjoint(shape_dust_des_step_lcdm_u-uobs,shape_dust_des_step_lcdm_v-vobs) < budget*(uu*vv-uv^2) and qangular(shape_dust_des_step_lcdm_u,shape_dust_des_step_lcdm_v) < 9*vangular(shape_dust_des_step_lcdm_u,shape_dust_des_step_lcdm_v)
+  expect conditional_result
+  by interval_enclosure
+def shape_dust030_des_fluid_h = 68.434894521444
+def shape_dust030_des_fluid_r(z) = shape_dust030_des_fluid_h * exp(-fluid(1 + z, 3249.5679760537832, 1433.7668121073818, 2.987885628852375) / 2)
+def shape_dust030_des_fluid_radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * shape_dust030_des_fluid_r(z * (2 * i + 1 + w["node"]) / 8)))
+def shape_dust030_des_fluid_u = 29.40149498660271*shape_dust030_des_fluid_r(2.81)
+def shape_dust030_des_fluid_v = 29.40149498660271*shape_dust030_des_fluid_radial(2.81)
+claim shape_dust030_des_fluid_coordinates:
+    shape_dust030_des_fluid_u>0 and shape_dust030_des_fluid_v>0 and (shape_dust030_des_fluid_u-7.057944804428853)^2 < 1/100000000000000 and (shape_dust030_des_fluid_v-42.22444249104152)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim shape_dust030_des_fluid_within:
+    (shape_dust030_des_fluid_u-uobs)^2 < 9*uu and (shape_dust030_des_fluid_v-vobs)^2 < 9*vv and qjoint(shape_dust030_des_fluid_u-uobs,shape_dust030_des_fluid_v-vobs) < budget*(uu*vv-uv^2) and qangular(shape_dust030_des_fluid_u,shape_dust030_des_fluid_v) < 9*vangular(shape_dust030_des_fluid_u,shape_dust030_des_fluid_v)
+  expect conditional_result
+  by interval_enclosure
+def shape_dust030_des_step_fluid_h = 68.57179552364735
+def shape_dust030_des_step_fluid_r(z) = shape_dust030_des_step_fluid_h * exp(-fluid(1 + z, 3293.640088201581, 1408.4510531353217, 3.004685572245963) / 2)
+def shape_dust030_des_step_fluid_radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * shape_dust030_des_step_fluid_r(z * (2 * i + 1 + w["node"]) / 8)))
+def shape_dust030_des_step_fluid_u = 29.353201973279017*shape_dust030_des_step_fluid_r(2.81)
+def shape_dust030_des_step_fluid_v = 29.353201973279017*shape_dust030_des_step_fluid_radial(2.81)
+claim shape_dust030_des_step_fluid_coordinates:
+    shape_dust030_des_step_fluid_u>0 and shape_dust030_des_step_fluid_v>0 and (shape_dust030_des_step_fluid_u-7.042778427088239)^2 < 1/100000000000000 and (shape_dust030_des_step_fluid_v-42.231728462094274)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim shape_dust030_des_step_fluid_within:
+    (shape_dust030_des_step_fluid_u-uobs)^2 < 9*uu and (shape_dust030_des_step_fluid_v-vobs)^2 < 9*vv and qjoint(shape_dust030_des_step_fluid_u-uobs,shape_dust030_des_step_fluid_v-vobs) < budget*(uu*vv-uv^2) and qangular(shape_dust030_des_step_fluid_u,shape_dust030_des_step_fluid_v) < 9*vangular(shape_dust030_des_step_fluid_u,shape_dust030_des_step_fluid_v)
+  expect conditional_result
+  by interval_enclosure
+def shape_canonical_des_cpl_h = 68.22201647149164
+def shape_canonical_des_cpl_r(z) = 1 / sqrt(0.04783878294317421 * (1+z)^3 + (1-0.04783878294317421) * exp(3 * (1 + (-0.7661695718369776) + (1.0195333616047162)) * ln(1+z) - 3 * (1.0195333616047162) * z / (1+z)))
+def shape_canonical_des_cpl_radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * shape_canonical_des_cpl_r(z * (2 * i + 1 + w["node"]) / 8)))
+def shape_canonical_des_cpl_u = 29.74658005225758*shape_canonical_des_cpl_r(2.81)
+def shape_canonical_des_cpl_v = 29.74658005225758*shape_canonical_des_cpl_radial(2.81)
+claim shape_canonical_des_cpl_coordinates:
+    shape_canonical_des_cpl_u>0 and shape_canonical_des_cpl_v>0 and (shape_canonical_des_cpl_u-7.031152798751717)^2 < 1/100000000000000 and (shape_canonical_des_cpl_v-42.46096671483604)^2 < 1/100000000000000
+  expect conditional_result
+  by interval_enclosure
+claim shape_canonical_des_cpl_within:
+    (shape_canonical_des_cpl_u-uobs)^2 < 9*uu and (shape_canonical_des_cpl_v-vobs)^2 < 9*vv and qjoint(shape_canonical_des_cpl_u-uobs,shape_canonical_des_cpl_v-vobs) < budget*(uu*vv-uv^2) and qangular(shape_canonical_des_cpl_u,shape_canonical_des_cpl_v) < 9*vangular(shape_canonical_des_cpl_u,shape_canonical_des_cpl_v)
+  expect conditional_result
+  by interval_enclosure

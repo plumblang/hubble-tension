@@ -1,0 +1,2982 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-04cd597f0030ba2162e5d96080336da559d00404c8f26bcd14a3db10e7d4af42",
+    "timestamp_utc": "unix:1797607634",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "disks.plumb",
+    "workspace_lock_sha256": "a684cf80fc62a3d77af5a29f0ba2eebf252600ac65ad839fa90e50a36d4223d9",
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "476d9b566855e56818095757676ecbaf8abda08c0271e6b27af40fc77af3b70a",
+    "ir_sha256": "e3ffe9947c3c808411fbd5519da5f7831de368b7314788c5c8be948eae99a897",
+    "body_sha256": "5ddbd211be6cedd3f2caec4b8855a7923075dd3f584eefe01e4874e080154571",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 3,
+        "open_premises": 3,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
+        "numeric.integration",
+        "regime.geometry",
+        "regime.maser"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:numeric.integration",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "resolution_paths": [
+          {
+            "action": "discharge_assumption",
+            "assumption_id": "numeric.integration",
+            "needs_statement": true,
+            "suggested_checkers": [
+              "certified_quadrature",
+              "ode_residual",
+              "ode_enclosure",
+              "interval_enclosure",
+              "lean"
+            ]
+          }
+        ],
+        "summary": "`numeric.integration` (numerical_approximation) is not discharged: Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.geometry",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.geometry` (regime_approximation) is not discharged: Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.maser",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.maser` (regime_approximation) is not discharged: Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "e3ffe9947c3c808411fbd5519da5f7831de368b7314788c5c8be948eae99a897",
+    "coverage": {
+      "total_obligations": 30,
+      "counts": {
+        "compared": 30
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "cgcg074064_shape_canonical_des_cpl_given": {
+        "obligation_id": "cgcg074064_shape_canonical_des_cpl_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "191a5d1133aed6d869d3419103ad93b9d6ed7638dc0fc7e1b5bdd1e7a267bfa6",
+          "data_sha256": "23ed667cec49206bf617824a43d66ed0d322f8a1e03354952de70b14121ea8d0",
+          "uncertainty_sha256": "10a6c3ab381cf1fe5a4a8a2815441ff6910c2f288e40f7e37cb1750d503b5941",
+          "conditions_sha256": "9f183c6f23098965d686759d690ae8ba222d9c5629f967d2808a60150f7725c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=402/5,upper=191/2,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "46f29c7377ece924c367326bb03dfbd67f231a9ce1c8d43882711b101251f439",
+              "prediction_sha256": "f94bec027da8d7de1011da75e92e22f04ceabea15555b0933780f034912bb38b",
+              "axis_sha256": "183a67c822a38299aa020d662c31bb29799ebc7244c8ea7e0a2f8333724974b3",
+              "value": {
+                "lo": "1761664040592518158893/18446744073709551616",
+                "hi": "880832020296259079447/9223372036854775808"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_cgcg074064_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_cgcg074064_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_cgcg074064_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_canonical_des_cpl_given.maser.cgcg074064_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "402/5",
+            "hi": "191/2"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "1761664040592518158893/18446744073709551616",
+            "hi": "880832020296259079447/9223372036854775808"
+          },
+          "relative_prediction": {
+            "lo": "1761664040592518158893/18446744073709551616",
+            "hi": "880832020296259079447/9223372036854775808"
+          }
+        }
+      },
+      "cgcg074064_shape_dust030_des_fluid_given": {
+        "obligation_id": "cgcg074064_shape_dust030_des_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "191a5d1133aed6d869d3419103ad93b9d6ed7638dc0fc7e1b5bdd1e7a267bfa6",
+          "data_sha256": "23ed667cec49206bf617824a43d66ed0d322f8a1e03354952de70b14121ea8d0",
+          "uncertainty_sha256": "10a6c3ab381cf1fe5a4a8a2815441ff6910c2f288e40f7e37cb1750d503b5941",
+          "conditions_sha256": "9f183c6f23098965d686759d690ae8ba222d9c5629f967d2808a60150f7725c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=402/5,upper=191/2,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "46f29c7377ece924c367326bb03dfbd67f231a9ce1c8d43882711b101251f439",
+              "prediction_sha256": "bc6b55aca5d79682ad3020c39f797a20109c86277255f8ac5001a00d7883b5db",
+              "axis_sha256": "183a67c822a38299aa020d662c31bb29799ebc7244c8ea7e0a2f8333724974b3",
+              "value": {
+                "lo": "1761664040592518086125/18446744073709551616",
+                "hi": "880832020296259043063/9223372036854775808"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_cgcg074064_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_cgcg074064_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_cgcg074064_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust030_des_fluid_given.maser.cgcg074064_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "402/5",
+            "hi": "191/2"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "1761664040592518086125/18446744073709551616",
+            "hi": "880832020296259043063/9223372036854775808"
+          },
+          "relative_prediction": {
+            "lo": "1761664040592518086125/18446744073709551616",
+            "hi": "880832020296259043063/9223372036854775808"
+          }
+        }
+      },
+      "cgcg074064_shape_dust030_des_step_fluid_given": {
+        "obligation_id": "cgcg074064_shape_dust030_des_step_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "191a5d1133aed6d869d3419103ad93b9d6ed7638dc0fc7e1b5bdd1e7a267bfa6",
+          "data_sha256": "23ed667cec49206bf617824a43d66ed0d322f8a1e03354952de70b14121ea8d0",
+          "uncertainty_sha256": "10a6c3ab381cf1fe5a4a8a2815441ff6910c2f288e40f7e37cb1750d503b5941",
+          "conditions_sha256": "9f183c6f23098965d686759d690ae8ba222d9c5629f967d2808a60150f7725c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=402/5,upper=191/2,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "46f29c7377ece924c367326bb03dfbd67f231a9ce1c8d43882711b101251f439",
+              "prediction_sha256": "b63f86e7193ad3d067d952b9fc09c2306621911b9ac9d66bd58c4b998589e1b2",
+              "axis_sha256": "183a67c822a38299aa020d662c31bb29799ebc7244c8ea7e0a2f8333724974b3",
+              "value": {
+                "lo": "110104002537032368149/1152921504606846976",
+                "hi": "1761664040592517890385/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_cgcg074064_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_cgcg074064_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_cgcg074064_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust030_des_step_fluid_given.maser.cgcg074064_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "402/5",
+            "hi": "191/2"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "110104002537032368149/1152921504606846976",
+            "hi": "1761664040592517890385/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "110104002537032368149/1152921504606846976",
+            "hi": "1761664040592517890385/18446744073709551616"
+          }
+        }
+      },
+      "cgcg074064_shape_dust_des_lcdm_given": {
+        "obligation_id": "cgcg074064_shape_dust_des_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "191a5d1133aed6d869d3419103ad93b9d6ed7638dc0fc7e1b5bdd1e7a267bfa6",
+          "data_sha256": "23ed667cec49206bf617824a43d66ed0d322f8a1e03354952de70b14121ea8d0",
+          "uncertainty_sha256": "10a6c3ab381cf1fe5a4a8a2815441ff6910c2f288e40f7e37cb1750d503b5941",
+          "conditions_sha256": "9f183c6f23098965d686759d690ae8ba222d9c5629f967d2808a60150f7725c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=402/5,upper=191/2,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "46f29c7377ece924c367326bb03dfbd67f231a9ce1c8d43882711b101251f439",
+              "prediction_sha256": "336f40b429824ac53432751d314f5df653e93fd7d78f835f2244d3f7312b7fd1",
+              "axis_sha256": "183a67c822a38299aa020d662c31bb29799ebc7244c8ea7e0a2f8333724974b3",
+              "value": {
+                "lo": "1761664040592518409377/18446744073709551616",
+                "hi": "880832020296259204689/9223372036854775808"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_cgcg074064_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_cgcg074064_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_cgcg074064_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust_des_lcdm_given.maser.cgcg074064_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "402/5",
+            "hi": "191/2"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "1761664040592518409377/18446744073709551616",
+            "hi": "880832020296259204689/9223372036854775808"
+          },
+          "relative_prediction": {
+            "lo": "1761664040592518409377/18446744073709551616",
+            "hi": "880832020296259204689/9223372036854775808"
+          }
+        }
+      },
+      "cgcg074064_shape_dust_des_step_lcdm_given": {
+        "obligation_id": "cgcg074064_shape_dust_des_step_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "191a5d1133aed6d869d3419103ad93b9d6ed7638dc0fc7e1b5bdd1e7a267bfa6",
+          "data_sha256": "23ed667cec49206bf617824a43d66ed0d322f8a1e03354952de70b14121ea8d0",
+          "uncertainty_sha256": "10a6c3ab381cf1fe5a4a8a2815441ff6910c2f288e40f7e37cb1750d503b5941",
+          "conditions_sha256": "9f183c6f23098965d686759d690ae8ba222d9c5629f967d2808a60150f7725c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=402/5,upper=191/2,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "46f29c7377ece924c367326bb03dfbd67f231a9ce1c8d43882711b101251f439",
+              "prediction_sha256": "dfe2e43878a3be4dc49d6f010fd16046868b6cc9ec2ac333fadb093300525ec9",
+              "axis_sha256": "183a67c822a38299aa020d662c31bb29799ebc7244c8ea7e0a2f8333724974b3",
+              "value": {
+                "lo": "1761664040592518365407/18446744073709551616",
+                "hi": "55052001268516198919/576460752303423488"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_cgcg074064_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_cgcg074064_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_cgcg074064_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust_des_step_lcdm_given.maser.cgcg074064_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "402/5",
+            "hi": "191/2"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "1761664040592518365407/18446744073709551616",
+            "hi": "55052001268516198919/576460752303423488"
+          },
+          "relative_prediction": {
+            "lo": "1761664040592518365407/18446744073709551616",
+            "hi": "55052001268516198919/576460752303423488"
+          }
+        }
+      },
+      "flow_shape_canonical_des_cpl_given": {
+        "obligation_id": "flow_shape_canonical_des_cpl_given",
+        "comparison_inputs": {
+          "units": [
+            "km/s",
+            "km/s",
+            "km/s",
+            "km/s",
+            "km/s"
+          ],
+          "rows_sha256": "acc890a566f17a69bb035ee8042769e53a2e2a1b4aeb709bfcb2b8fa99b33e11",
+          "data_sha256": "2e1caced94b6b8e688e3123d7beeed678ee1358f26128527e84982488afff81a",
+          "uncertainty_sha256": "fad9fa3e3ab4e9db76f43251164dec18ec151df8d0d60a72ea8a2f2a0b9c7ed7",
+          "conditions_sha256": "f6ad9331585999b62620b50b3651b5f3b7f305f5ea78eb4e3765c8dcf113dadc"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow)",
+              "observation_sha256": "e5f1a9ff465528ce1f08308777a95be1b81bc7a96c2dde3ca8b2f82805bd8ce6;894c2ce755c8ad426a16a38fbed97a8b743eb9b50ce19c0c0820485f7a9c614c;06acbd71e0a2f0e966432d6b7f1a0e41c65d7fa63e9d1aac6aa287d6e6e19b5f;0b9592a5572683dc21bb26b92fb0460bb13fed34cb4700c39c4e140ab043c70b;d29ceaf2b7aba79804916de1a8300f9b726781746cc021a6eec387b8d350e6f5",
+              "prediction_sha256": "2474ccfe0f02b22bdc9ea7d1db27c2030c58c257997d15366631ee373bf8dcf3",
+              "covariance_sha256": "a1789aab40ab4050c345f392846e486c4c917a65b314cb9574e9cdfa366b2d87",
+              "axis_sha256": "5aca70eb8878317c865eef54079ea3ac82c04123bf5c899093b117eb5303954c;8a912c37b98e763061a178446040a6c9f4354e1ae492c8b2d2f47eee6b06d222;2b6c72062243c25ac0d1d3e38857746ad22692fe9a8eaa2e9cda3c3eb0b5eab8;5cb39f30896d2f4f5e607ac3304b281bbb58a6f3774455be45882bed29f36750;95bc16cbe0041151efc053ee9b34d1322a4c09d7bf7c3d8b4bc7b5028f3045ab",
+              "value": "10726092157087141309518672794397058598032609179781006791748640429/2347768563736824674632264000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ugc3789_velocity"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp2020_ugc3789_velocity"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ugc3789_velocity.noise",
+          "mcp2020_ugc3789_velocity.shared.mcp2020_ugc3789_flow",
+          "mcp2020_ngc6264_velocity.noise",
+          "mcp2020_ngc6264_velocity.shared.mcp2020_ngc6264_flow",
+          "mcp2020_ngc6323_velocity.noise",
+          "mcp2020_ngc6323_velocity.shared.mcp2020_ngc6323_flow",
+          "mcp2020_ngc5765b_velocity.noise",
+          "mcp2020_ngc5765b_velocity.shared.mcp2020_ngc5765b_flow",
+          "mcp2020_cgcg074064_velocity.noise",
+          "mcp2020_cgcg074064_velocity.shared.mcp2020_cgcg074064_flow"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "mcp_shape_canonical_des_cpl_given.maser.ugc3789_recession,mcp_shape_canonical_des_cpl_given.maser.ngc6264_recession,mcp_shape_canonical_des_cpl_given.maser.ngc6323_recession,mcp_shape_canonical_des_cpl_given.maser.ngc5765b_recession,mcp_shape_canonical_des_cpl_given.maser.cgcg074064_recession",
+        "measures": {
+          "chi2": "10726092157087141309518672794397058598032609179781006791748640429/2347768563736824674632264000000000000000000000000000000000000000"
+        }
+      },
+      "flow_shape_dust030_des_fluid_given": {
+        "obligation_id": "flow_shape_dust030_des_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "km/s",
+            "km/s",
+            "km/s",
+            "km/s",
+            "km/s"
+          ],
+          "rows_sha256": "acc890a566f17a69bb035ee8042769e53a2e2a1b4aeb709bfcb2b8fa99b33e11",
+          "data_sha256": "2e1caced94b6b8e688e3123d7beeed678ee1358f26128527e84982488afff81a",
+          "uncertainty_sha256": "fad9fa3e3ab4e9db76f43251164dec18ec151df8d0d60a72ea8a2f2a0b9c7ed7",
+          "conditions_sha256": "f6ad9331585999b62620b50b3651b5f3b7f305f5ea78eb4e3765c8dcf113dadc"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow)",
+              "observation_sha256": "e5f1a9ff465528ce1f08308777a95be1b81bc7a96c2dde3ca8b2f82805bd8ce6;894c2ce755c8ad426a16a38fbed97a8b743eb9b50ce19c0c0820485f7a9c614c;06acbd71e0a2f0e966432d6b7f1a0e41c65d7fa63e9d1aac6aa287d6e6e19b5f;0b9592a5572683dc21bb26b92fb0460bb13fed34cb4700c39c4e140ab043c70b;d29ceaf2b7aba79804916de1a8300f9b726781746cc021a6eec387b8d350e6f5",
+              "prediction_sha256": "8cbe784085a14bde71674394046c8252ab78b977e55edab725428fc1be460101",
+              "covariance_sha256": "a1789aab40ab4050c345f392846e486c4c917a65b314cb9574e9cdfa366b2d87",
+              "axis_sha256": "5aca70eb8878317c865eef54079ea3ac82c04123bf5c899093b117eb5303954c;8a912c37b98e763061a178446040a6c9f4354e1ae492c8b2d2f47eee6b06d222;2b6c72062243c25ac0d1d3e38857746ad22692fe9a8eaa2e9cda3c3eb0b5eab8;5cb39f30896d2f4f5e607ac3304b281bbb58a6f3774455be45882bed29f36750;95bc16cbe0041151efc053ee9b34d1322a4c09d7bf7c3d8b4bc7b5028f3045ab",
+              "value": "9319230844553950388228346650910443116926394382272219082884972393/2347768563736824674632264000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ugc3789_velocity"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp2020_ugc3789_velocity"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ugc3789_velocity.noise",
+          "mcp2020_ugc3789_velocity.shared.mcp2020_ugc3789_flow",
+          "mcp2020_ngc6264_velocity.noise",
+          "mcp2020_ngc6264_velocity.shared.mcp2020_ngc6264_flow",
+          "mcp2020_ngc6323_velocity.noise",
+          "mcp2020_ngc6323_velocity.shared.mcp2020_ngc6323_flow",
+          "mcp2020_ngc5765b_velocity.noise",
+          "mcp2020_ngc5765b_velocity.shared.mcp2020_ngc5765b_flow",
+          "mcp2020_cgcg074064_velocity.noise",
+          "mcp2020_cgcg074064_velocity.shared.mcp2020_cgcg074064_flow"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "mcp_shape_dust030_des_fluid_given.maser.ugc3789_recession,mcp_shape_dust030_des_fluid_given.maser.ngc6264_recession,mcp_shape_dust030_des_fluid_given.maser.ngc6323_recession,mcp_shape_dust030_des_fluid_given.maser.ngc5765b_recession,mcp_shape_dust030_des_fluid_given.maser.cgcg074064_recession",
+        "measures": {
+          "chi2": "9319230844553950388228346650910443116926394382272219082884972393/2347768563736824674632264000000000000000000000000000000000000000"
+        }
+      },
+      "flow_shape_dust030_des_step_fluid_given": {
+        "obligation_id": "flow_shape_dust030_des_step_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "km/s",
+            "km/s",
+            "km/s",
+            "km/s",
+            "km/s"
+          ],
+          "rows_sha256": "acc890a566f17a69bb035ee8042769e53a2e2a1b4aeb709bfcb2b8fa99b33e11",
+          "data_sha256": "2e1caced94b6b8e688e3123d7beeed678ee1358f26128527e84982488afff81a",
+          "uncertainty_sha256": "fad9fa3e3ab4e9db76f43251164dec18ec151df8d0d60a72ea8a2f2a0b9c7ed7",
+          "conditions_sha256": "f6ad9331585999b62620b50b3651b5f3b7f305f5ea78eb4e3765c8dcf113dadc"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow)",
+              "observation_sha256": "e5f1a9ff465528ce1f08308777a95be1b81bc7a96c2dde3ca8b2f82805bd8ce6;894c2ce755c8ad426a16a38fbed97a8b743eb9b50ce19c0c0820485f7a9c614c;06acbd71e0a2f0e966432d6b7f1a0e41c65d7fa63e9d1aac6aa287d6e6e19b5f;0b9592a5572683dc21bb26b92fb0460bb13fed34cb4700c39c4e140ab043c70b;d29ceaf2b7aba79804916de1a8300f9b726781746cc021a6eec387b8d350e6f5",
+              "prediction_sha256": "e88415ed8c5ffbab9bd69300b1e533d858f024dd61fb1401f0d04ebacfa965fb",
+              "covariance_sha256": "a1789aab40ab4050c345f392846e486c4c917a65b314cb9574e9cdfa366b2d87",
+              "axis_sha256": "5aca70eb8878317c865eef54079ea3ac82c04123bf5c899093b117eb5303954c;8a912c37b98e763061a178446040a6c9f4354e1ae492c8b2d2f47eee6b06d222;2b6c72062243c25ac0d1d3e38857746ad22692fe9a8eaa2e9cda3c3eb0b5eab8;5cb39f30896d2f4f5e607ac3304b281bbb58a6f3774455be45882bed29f36750;95bc16cbe0041151efc053ee9b34d1322a4c09d7bf7c3d8b4bc7b5028f3045ab",
+              "value": "269852606526444099903202036542859931349693752313282615307279094397/73367767616775771082258250000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ugc3789_velocity"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp2020_ugc3789_velocity"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ugc3789_velocity.noise",
+          "mcp2020_ugc3789_velocity.shared.mcp2020_ugc3789_flow",
+          "mcp2020_ngc6264_velocity.noise",
+          "mcp2020_ngc6264_velocity.shared.mcp2020_ngc6264_flow",
+          "mcp2020_ngc6323_velocity.noise",
+          "mcp2020_ngc6323_velocity.shared.mcp2020_ngc6323_flow",
+          "mcp2020_ngc5765b_velocity.noise",
+          "mcp2020_ngc5765b_velocity.shared.mcp2020_ngc5765b_flow",
+          "mcp2020_cgcg074064_velocity.noise",
+          "mcp2020_cgcg074064_velocity.shared.mcp2020_cgcg074064_flow"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "mcp_shape_dust030_des_step_fluid_given.maser.ugc3789_recession,mcp_shape_dust030_des_step_fluid_given.maser.ngc6264_recession,mcp_shape_dust030_des_step_fluid_given.maser.ngc6323_recession,mcp_shape_dust030_des_step_fluid_given.maser.ngc5765b_recession,mcp_shape_dust030_des_step_fluid_given.maser.cgcg074064_recession",
+        "measures": {
+          "chi2": "269852606526444099903202036542859931349693752313282615307279094397/73367767616775771082258250000000000000000000000000000000000000000"
+        }
+      },
+      "flow_shape_dust_des_lcdm_given": {
+        "obligation_id": "flow_shape_dust_des_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "km/s",
+            "km/s",
+            "km/s",
+            "km/s",
+            "km/s"
+          ],
+          "rows_sha256": "acc890a566f17a69bb035ee8042769e53a2e2a1b4aeb709bfcb2b8fa99b33e11",
+          "data_sha256": "2e1caced94b6b8e688e3123d7beeed678ee1358f26128527e84982488afff81a",
+          "uncertainty_sha256": "fad9fa3e3ab4e9db76f43251164dec18ec151df8d0d60a72ea8a2f2a0b9c7ed7",
+          "conditions_sha256": "f6ad9331585999b62620b50b3651b5f3b7f305f5ea78eb4e3765c8dcf113dadc"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow)",
+              "observation_sha256": "e5f1a9ff465528ce1f08308777a95be1b81bc7a96c2dde3ca8b2f82805bd8ce6;894c2ce755c8ad426a16a38fbed97a8b743eb9b50ce19c0c0820485f7a9c614c;06acbd71e0a2f0e966432d6b7f1a0e41c65d7fa63e9d1aac6aa287d6e6e19b5f;0b9592a5572683dc21bb26b92fb0460bb13fed34cb4700c39c4e140ab043c70b;d29ceaf2b7aba79804916de1a8300f9b726781746cc021a6eec387b8d350e6f5",
+              "prediction_sha256": "0f243d92c1fe0cdfef5a76bf52310f3d4a9a86a3ba3a39bc06c0f121bd1b6f41",
+              "covariance_sha256": "a1789aab40ab4050c345f392846e486c4c917a65b314cb9574e9cdfa366b2d87",
+              "axis_sha256": "5aca70eb8878317c865eef54079ea3ac82c04123bf5c899093b117eb5303954c;8a912c37b98e763061a178446040a6c9f4354e1ae492c8b2d2f47eee6b06d222;2b6c72062243c25ac0d1d3e38857746ad22692fe9a8eaa2e9cda3c3eb0b5eab8;5cb39f30896d2f4f5e607ac3304b281bbb58a6f3774455be45882bed29f36750;95bc16cbe0041151efc053ee9b34d1322a4c09d7bf7c3d8b4bc7b5028f3045ab",
+              "value": "5410834058663199100301731001572198905371864671228673030005319833/1467355352335515421645165000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ugc3789_velocity"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp2020_ugc3789_velocity"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ugc3789_velocity.noise",
+          "mcp2020_ugc3789_velocity.shared.mcp2020_ugc3789_flow",
+          "mcp2020_ngc6264_velocity.noise",
+          "mcp2020_ngc6264_velocity.shared.mcp2020_ngc6264_flow",
+          "mcp2020_ngc6323_velocity.noise",
+          "mcp2020_ngc6323_velocity.shared.mcp2020_ngc6323_flow",
+          "mcp2020_ngc5765b_velocity.noise",
+          "mcp2020_ngc5765b_velocity.shared.mcp2020_ngc5765b_flow",
+          "mcp2020_cgcg074064_velocity.noise",
+          "mcp2020_cgcg074064_velocity.shared.mcp2020_cgcg074064_flow"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "mcp_shape_dust_des_lcdm_given.maser.ugc3789_recession,mcp_shape_dust_des_lcdm_given.maser.ngc6264_recession,mcp_shape_dust_des_lcdm_given.maser.ngc6323_recession,mcp_shape_dust_des_lcdm_given.maser.ngc5765b_recession,mcp_shape_dust_des_lcdm_given.maser.cgcg074064_recession",
+        "measures": {
+          "chi2": "5410834058663199100301731001572198905371864671228673030005319833/1467355352335515421645165000000000000000000000000000000000000000"
+        }
+      },
+      "flow_shape_dust_des_step_lcdm_given": {
+        "obligation_id": "flow_shape_dust_des_step_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "km/s",
+            "km/s",
+            "km/s",
+            "km/s",
+            "km/s"
+          ],
+          "rows_sha256": "acc890a566f17a69bb035ee8042769e53a2e2a1b4aeb709bfcb2b8fa99b33e11",
+          "data_sha256": "2e1caced94b6b8e688e3123d7beeed678ee1358f26128527e84982488afff81a",
+          "uncertainty_sha256": "fad9fa3e3ab4e9db76f43251164dec18ec151df8d0d60a72ea8a2f2a0b9c7ed7",
+          "conditions_sha256": "f6ad9331585999b62620b50b3651b5f3b7f305f5ea78eb4e3765c8dcf113dadc"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow);mcp2020_cmb_flow(calibration.mcp2020_disks,stat.mcp2020_fiducial_flow)",
+              "observation_sha256": "e5f1a9ff465528ce1f08308777a95be1b81bc7a96c2dde3ca8b2f82805bd8ce6;894c2ce755c8ad426a16a38fbed97a8b743eb9b50ce19c0c0820485f7a9c614c;06acbd71e0a2f0e966432d6b7f1a0e41c65d7fa63e9d1aac6aa287d6e6e19b5f;0b9592a5572683dc21bb26b92fb0460bb13fed34cb4700c39c4e140ab043c70b;d29ceaf2b7aba79804916de1a8300f9b726781746cc021a6eec387b8d350e6f5",
+              "prediction_sha256": "7abe6d3a517b548a2f07bfb14043e86091675f44c2dcbe5ebc8176c6bcb65191",
+              "covariance_sha256": "a1789aab40ab4050c345f392846e486c4c917a65b314cb9574e9cdfa366b2d87",
+              "axis_sha256": "5aca70eb8878317c865eef54079ea3ac82c04123bf5c899093b117eb5303954c;8a912c37b98e763061a178446040a6c9f4354e1ae492c8b2d2f47eee6b06d222;2b6c72062243c25ac0d1d3e38857746ad22692fe9a8eaa2e9cda3c3eb0b5eab8;5cb39f30896d2f4f5e607ac3304b281bbb58a6f3774455be45882bed29f36750;95bc16cbe0041151efc053ee9b34d1322a4c09d7bf7c3d8b4bc7b5028f3045ab",
+              "value": "7311940637246050925540306874017084934337112125810483087101997209/1982912638291237056277250000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ugc3789_velocity"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp2020_ugc3789_velocity"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ugc3789_velocity.noise",
+          "mcp2020_ugc3789_velocity.shared.mcp2020_ugc3789_flow",
+          "mcp2020_ngc6264_velocity.noise",
+          "mcp2020_ngc6264_velocity.shared.mcp2020_ngc6264_flow",
+          "mcp2020_ngc6323_velocity.noise",
+          "mcp2020_ngc6323_velocity.shared.mcp2020_ngc6323_flow",
+          "mcp2020_ngc5765b_velocity.noise",
+          "mcp2020_ngc5765b_velocity.shared.mcp2020_ngc5765b_flow",
+          "mcp2020_cgcg074064_velocity.noise",
+          "mcp2020_cgcg074064_velocity.shared.mcp2020_cgcg074064_flow"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "mcp_shape_dust_des_step_lcdm_given.maser.ugc3789_recession,mcp_shape_dust_des_step_lcdm_given.maser.ngc6264_recession,mcp_shape_dust_des_step_lcdm_given.maser.ngc6323_recession,mcp_shape_dust_des_step_lcdm_given.maser.ngc5765b_recession,mcp_shape_dust_des_step_lcdm_given.maser.cgcg074064_recession",
+        "measures": {
+          "chi2": "7311940637246050925540306874017084934337112125810483087101997209/1982912638291237056277250000000000000000000000000000000000000000"
+        }
+      },
+      "ngc5765b_shape_canonical_des_cpl_given": {
+        "obligation_id": "ngc5765b_shape_canonical_des_cpl_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "cf36ab53693e727726c0347cabe2475832d4893c60b614c055030b2ede10e903",
+          "data_sha256": "77a1c72832e56601afeec862bf74f58d9dd35508646904e560161e2d414c8c5d",
+          "uncertainty_sha256": "5e86b78c787ba65530880a2661134c28fca74bf582e5064d4832503dba5adbe2",
+          "conditions_sha256": "ef074c428bc4b232d9b05112a0227a7dc8a2ac2e63b838a9a72639c2b935b77f"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=1071/10,upper=588/5,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "e8a1b0612c93065d5cd8f7943b3d2f601ee3a65a63574dcd452fc75cea294808",
+              "prediction_sha256": "37e25ac7b90eece6b01bcb2c9011b3fa26940f31d072ea8ada19ed5880a124df",
+              "axis_sha256": "174202b06ee0d98598924158436712b5205d5d45f1c978365804702964fa1101",
+              "value": {
+                "lo": "2169337084621498933071/18446744073709551616",
+                "hi": "135583567788843683317/1152921504606846976"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc5765b_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc5765b_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc5765b_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_canonical_des_cpl_given.maser.ngc5765b_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "1071/10",
+            "hi": "588/5"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "2169337084621498933071/18446744073709551616",
+            "hi": "135583567788843683317/1152921504606846976"
+          },
+          "relative_prediction": {
+            "lo": "2169337084621498933071/18446744073709551616",
+            "hi": "135583567788843683317/1152921504606846976"
+          }
+        }
+      },
+      "ngc5765b_shape_dust030_des_fluid_given": {
+        "obligation_id": "ngc5765b_shape_dust030_des_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "cf36ab53693e727726c0347cabe2475832d4893c60b614c055030b2ede10e903",
+          "data_sha256": "77a1c72832e56601afeec862bf74f58d9dd35508646904e560161e2d414c8c5d",
+          "uncertainty_sha256": "5e86b78c787ba65530880a2661134c28fca74bf582e5064d4832503dba5adbe2",
+          "conditions_sha256": "ef074c428bc4b232d9b05112a0227a7dc8a2ac2e63b838a9a72639c2b935b77f"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=1071/10,upper=588/5,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "e8a1b0612c93065d5cd8f7943b3d2f601ee3a65a63574dcd452fc75cea294808",
+              "prediction_sha256": "3ff7bda99e650a32599d37d96a4089635c587619f09bb96370435a7caf98a62d",
+              "axis_sha256": "174202b06ee0d98598924158436712b5205d5d45f1c978365804702964fa1101",
+              "value": {
+                "lo": "271167135577687318381/2305843009213693952",
+                "hi": "2169337084621498547049/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc5765b_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc5765b_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc5765b_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust030_des_fluid_given.maser.ngc5765b_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "1071/10",
+            "hi": "588/5"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "271167135577687318381/2305843009213693952",
+            "hi": "2169337084621498547049/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "271167135577687318381/2305843009213693952",
+            "hi": "2169337084621498547049/18446744073709551616"
+          }
+        }
+      },
+      "ngc5765b_shape_dust030_des_step_fluid_given": {
+        "obligation_id": "ngc5765b_shape_dust030_des_step_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "cf36ab53693e727726c0347cabe2475832d4893c60b614c055030b2ede10e903",
+          "data_sha256": "77a1c72832e56601afeec862bf74f58d9dd35508646904e560161e2d414c8c5d",
+          "uncertainty_sha256": "5e86b78c787ba65530880a2661134c28fca74bf582e5064d4832503dba5adbe2",
+          "conditions_sha256": "ef074c428bc4b232d9b05112a0227a7dc8a2ac2e63b838a9a72639c2b935b77f"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=1071/10,upper=588/5,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "e8a1b0612c93065d5cd8f7943b3d2f601ee3a65a63574dcd452fc75cea294808",
+              "prediction_sha256": "5b33f2c6bdcbf84f73552d94b22f6297dc4431ae6713fab39926d8bc700f1215",
+              "axis_sha256": "174202b06ee0d98598924158436712b5205d5d45f1c978365804702964fa1101",
+              "value": {
+                "lo": "1084668542310749263167/9223372036854775808",
+                "hi": "2169337084621498526335/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc5765b_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc5765b_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc5765b_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust030_des_step_fluid_given.maser.ngc5765b_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "1071/10",
+            "hi": "588/5"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "1084668542310749263167/9223372036854775808",
+            "hi": "2169337084621498526335/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "1084668542310749263167/9223372036854775808",
+            "hi": "2169337084621498526335/18446744073709551616"
+          }
+        }
+      },
+      "ngc5765b_shape_dust_des_lcdm_given": {
+        "obligation_id": "ngc5765b_shape_dust_des_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "cf36ab53693e727726c0347cabe2475832d4893c60b614c055030b2ede10e903",
+          "data_sha256": "77a1c72832e56601afeec862bf74f58d9dd35508646904e560161e2d414c8c5d",
+          "uncertainty_sha256": "5e86b78c787ba65530880a2661134c28fca74bf582e5064d4832503dba5adbe2",
+          "conditions_sha256": "ef074c428bc4b232d9b05112a0227a7dc8a2ac2e63b838a9a72639c2b935b77f"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=1071/10,upper=588/5,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "e8a1b0612c93065d5cd8f7943b3d2f601ee3a65a63574dcd452fc75cea294808",
+              "prediction_sha256": "c8e97906bdf907a73eca6bf8d4c134a04f95b9dc42183150a6acd30e1df529d2",
+              "axis_sha256": "174202b06ee0d98598924158436712b5205d5d45f1c978365804702964fa1101",
+              "value": {
+                "lo": "2169337084621498375929/18446744073709551616",
+                "hi": "1084668542310749187965/9223372036854775808"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc5765b_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc5765b_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc5765b_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust_des_lcdm_given.maser.ngc5765b_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "1071/10",
+            "hi": "588/5"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "2169337084621498375929/18446744073709551616",
+            "hi": "1084668542310749187965/9223372036854775808"
+          },
+          "relative_prediction": {
+            "lo": "2169337084621498375929/18446744073709551616",
+            "hi": "1084668542310749187965/9223372036854775808"
+          }
+        }
+      },
+      "ngc5765b_shape_dust_des_step_lcdm_given": {
+        "obligation_id": "ngc5765b_shape_dust_des_step_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "cf36ab53693e727726c0347cabe2475832d4893c60b614c055030b2ede10e903",
+          "data_sha256": "77a1c72832e56601afeec862bf74f58d9dd35508646904e560161e2d414c8c5d",
+          "uncertainty_sha256": "5e86b78c787ba65530880a2661134c28fca74bf582e5064d4832503dba5adbe2",
+          "conditions_sha256": "ef074c428bc4b232d9b05112a0227a7dc8a2ac2e63b838a9a72639c2b935b77f"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=1071/10,upper=588/5,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "e8a1b0612c93065d5cd8f7943b3d2f601ee3a65a63574dcd452fc75cea294808",
+              "prediction_sha256": "33536da15fb4277b4e1ecda3825fa0960a7c2e6fa433d9c7ce33b6cc2e119dc3",
+              "axis_sha256": "174202b06ee0d98598924158436712b5205d5d45f1c978365804702964fa1101",
+              "value": {
+                "lo": "2169337084621499542909/18446744073709551616",
+                "hi": "1084668542310749771455/9223372036854775808"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc5765b_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc5765b_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc5765b_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust_des_step_lcdm_given.maser.ngc5765b_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "1071/10",
+            "hi": "588/5"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "2169337084621499542909/18446744073709551616",
+            "hi": "1084668542310749771455/9223372036854775808"
+          },
+          "relative_prediction": {
+            "lo": "2169337084621499542909/18446744073709551616",
+            "hi": "1084668542310749771455/9223372036854775808"
+          }
+        }
+      },
+      "ngc6264_shape_canonical_des_cpl_given": {
+        "obligation_id": "ngc6264_shape_canonical_des_cpl_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "fc3c0abfab5d5ac4162b454e4bdfd5f1f2fb472b0f19ba89dafc513394c8f3c0",
+          "data_sha256": "e46734db889ffb9b663bda87effc721fa38cb026f7642341b80c5c8f28b769ca",
+          "uncertainty_sha256": "ffea733fc5216b6be1adf1ebdc112d9c1fdcb21b4cc26c557659fa157e8e62d2",
+          "conditions_sha256": "41b71e31e5f18d164f8cfdcd5a3744d97db09690df9f49eea7d553cb162a6ab0"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=1151/10,upper=1531/10,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "8993008a772599554ade74a7dbf9fe0f8df9bf7b48d6cede147db5c28a45e012",
+              "prediction_sha256": "d53631c25506de5c20cc3c6b4ec32f75a8dde9d9fa2e74d41a662b730b13d9ad",
+              "axis_sha256": "8efae4a81d627fb0f0c7bff90b082d1a8c920b0b4536495ea98c1351a0156867",
+              "value": {
+                "lo": "330814412865875353959/2305843009213693952",
+                "hi": "2646515302927002831673/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc6264_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc6264_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc6264_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_canonical_des_cpl_given.maser.ngc6264_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "1151/10",
+            "hi": "1531/10"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "330814412865875353959/2305843009213693952",
+            "hi": "2646515302927002831673/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "330814412865875353959/2305843009213693952",
+            "hi": "2646515302927002831673/18446744073709551616"
+          }
+        }
+      },
+      "ngc6264_shape_dust030_des_fluid_given": {
+        "obligation_id": "ngc6264_shape_dust030_des_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "fc3c0abfab5d5ac4162b454e4bdfd5f1f2fb472b0f19ba89dafc513394c8f3c0",
+          "data_sha256": "e46734db889ffb9b663bda87effc721fa38cb026f7642341b80c5c8f28b769ca",
+          "uncertainty_sha256": "ffea733fc5216b6be1adf1ebdc112d9c1fdcb21b4cc26c557659fa157e8e62d2",
+          "conditions_sha256": "41b71e31e5f18d164f8cfdcd5a3744d97db09690df9f49eea7d553cb162a6ab0"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=1151/10,upper=1531/10,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "8993008a772599554ade74a7dbf9fe0f8df9bf7b48d6cede147db5c28a45e012",
+              "prediction_sha256": "9f96c5eaa66905447221ffeaebef700791361297700ba043f06c37cfc976e574",
+              "axis_sha256": "8efae4a81d627fb0f0c7bff90b082d1a8c920b0b4536495ea98c1351a0156867",
+              "value": {
+                "lo": "1318149112042760445349/9223372036854775808",
+                "hi": "2636298224085520890699/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc6264_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc6264_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc6264_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust030_des_fluid_given.maser.ngc6264_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "1151/10",
+            "hi": "1531/10"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "1318149112042760445349/9223372036854775808",
+            "hi": "2636298224085520890699/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "1318149112042760445349/9223372036854775808",
+            "hi": "2636298224085520890699/18446744073709551616"
+          }
+        }
+      },
+      "ngc6264_shape_dust030_des_step_fluid_given": {
+        "obligation_id": "ngc6264_shape_dust030_des_step_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "fc3c0abfab5d5ac4162b454e4bdfd5f1f2fb472b0f19ba89dafc513394c8f3c0",
+          "data_sha256": "e46734db889ffb9b663bda87effc721fa38cb026f7642341b80c5c8f28b769ca",
+          "uncertainty_sha256": "ffea733fc5216b6be1adf1ebdc112d9c1fdcb21b4cc26c557659fa157e8e62d2",
+          "conditions_sha256": "41b71e31e5f18d164f8cfdcd5a3744d97db09690df9f49eea7d553cb162a6ab0"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=1151/10,upper=1531/10,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "8993008a772599554ade74a7dbf9fe0f8df9bf7b48d6cede147db5c28a45e012",
+              "prediction_sha256": "d80e8d884e7512d15812e06b7aa1e8e688017bf3f92ab5325e79a567ce31e766",
+              "axis_sha256": "8efae4a81d627fb0f0c7bff90b082d1a8c920b0b4536495ea98c1351a0156867",
+              "value": {
+                "lo": "657839904082868583415/4611686018427387904",
+                "hi": "2631359616331474333661/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc6264_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc6264_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc6264_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust030_des_step_fluid_given.maser.ngc6264_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "1151/10",
+            "hi": "1531/10"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "657839904082868583415/4611686018427387904",
+            "hi": "2631359616331474333661/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "657839904082868583415/4611686018427387904",
+            "hi": "2631359616331474333661/18446744073709551616"
+          }
+        }
+      },
+      "ngc6264_shape_dust_des_lcdm_given": {
+        "obligation_id": "ngc6264_shape_dust_des_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "fc3c0abfab5d5ac4162b454e4bdfd5f1f2fb472b0f19ba89dafc513394c8f3c0",
+          "data_sha256": "e46734db889ffb9b663bda87effc721fa38cb026f7642341b80c5c8f28b769ca",
+          "uncertainty_sha256": "ffea733fc5216b6be1adf1ebdc112d9c1fdcb21b4cc26c557659fa157e8e62d2",
+          "conditions_sha256": "41b71e31e5f18d164f8cfdcd5a3744d97db09690df9f49eea7d553cb162a6ab0"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=1151/10,upper=1531/10,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "8993008a772599554ade74a7dbf9fe0f8df9bf7b48d6cede147db5c28a45e012",
+              "prediction_sha256": "582b0a521019422ff86171779d7d18040c37a1dc9c4a4ce69c5caf8b487e9c54",
+              "axis_sha256": "8efae4a81d627fb0f0c7bff90b082d1a8c920b0b4536495ea98c1351a0156867",
+              "value": {
+                "lo": "2631514490110135835135/18446744073709551616",
+                "hi": "5139676738496359053/36028797018963968"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc6264_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc6264_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc6264_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust_des_lcdm_given.maser.ngc6264_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "1151/10",
+            "hi": "1531/10"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "2631514490110135835135/18446744073709551616",
+            "hi": "5139676738496359053/36028797018963968"
+          },
+          "relative_prediction": {
+            "lo": "2631514490110135835135/18446744073709551616",
+            "hi": "5139676738496359053/36028797018963968"
+          }
+        }
+      },
+      "ngc6264_shape_dust_des_step_lcdm_given": {
+        "obligation_id": "ngc6264_shape_dust_des_step_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "fc3c0abfab5d5ac4162b454e4bdfd5f1f2fb472b0f19ba89dafc513394c8f3c0",
+          "data_sha256": "e46734db889ffb9b663bda87effc721fa38cb026f7642341b80c5c8f28b769ca",
+          "uncertainty_sha256": "ffea733fc5216b6be1adf1ebdc112d9c1fdcb21b4cc26c557659fa157e8e62d2",
+          "conditions_sha256": "41b71e31e5f18d164f8cfdcd5a3744d97db09690df9f49eea7d553cb162a6ab0"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=1151/10,upper=1531/10,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "8993008a772599554ade74a7dbf9fe0f8df9bf7b48d6cede147db5c28a45e012",
+              "prediction_sha256": "e60a968c0c2149d14b6dab1045e67015730d01d93bb5cc47026b0bce44868575",
+              "axis_sha256": "8efae4a81d627fb0f0c7bff90b082d1a8c920b0b4536495ea98c1351a0156867",
+              "value": {
+                "lo": "2631514514307320714015/18446744073709551616",
+                "hi": "82234828572103772313/576460752303423488"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc6264_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc6264_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc6264_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust_des_step_lcdm_given.maser.ngc6264_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "1151/10",
+            "hi": "1531/10"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "2631514514307320714015/18446744073709551616",
+            "hi": "82234828572103772313/576460752303423488"
+          },
+          "relative_prediction": {
+            "lo": "2631514514307320714015/18446744073709551616",
+            "hi": "82234828572103772313/576460752303423488"
+          }
+        }
+      },
+      "ngc6323_shape_canonical_des_cpl_given": {
+        "obligation_id": "ngc6323_shape_canonical_des_cpl_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "0cd567bfcb22ed62738d01eefb04039b01c78cfedf9e49514b1f96a63787eb2d",
+          "data_sha256": "f380b0444176ba31c243bfd5e0e7d7035fba8e9f152d3915edc386c13b15c4d1",
+          "uncertainty_sha256": "bd036050c30f18a793edac835a3a8e68274658ec917607dcde148a1c17edf821",
+          "conditions_sha256": "b75839f2d8f1c12bbe76215dc8402f66576d9f6f76a1f92f15341d26bd92c6c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=432/5,upper=717/5,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "20fe10f45cfb39f61c93d78a77155ee1d9a3695c882f553c72fe23776fa90677",
+              "prediction_sha256": "fe92e0bad806742f45c14db9f7cb97620a30452cec3544f218d7e7b567faf8dd",
+              "axis_sha256": "d4f22739715003f7022e595096899f9fccf841707f9b69058e53020b1c4f46f2",
+              "value": {
+                "lo": "511222595514757772385/4611686018427387904",
+                "hi": "2044890382059031089541/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc6323_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc6323_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc6323_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_canonical_des_cpl_given.maser.ngc6323_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "432/5",
+            "hi": "717/5"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "511222595514757772385/4611686018427387904",
+            "hi": "2044890382059031089541/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "511222595514757772385/4611686018427387904",
+            "hi": "2044890382059031089541/18446744073709551616"
+          }
+        }
+      },
+      "ngc6323_shape_dust030_des_fluid_given": {
+        "obligation_id": "ngc6323_shape_dust030_des_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "0cd567bfcb22ed62738d01eefb04039b01c78cfedf9e49514b1f96a63787eb2d",
+          "data_sha256": "f380b0444176ba31c243bfd5e0e7d7035fba8e9f152d3915edc386c13b15c4d1",
+          "uncertainty_sha256": "bd036050c30f18a793edac835a3a8e68274658ec917607dcde148a1c17edf821",
+          "conditions_sha256": "b75839f2d8f1c12bbe76215dc8402f66576d9f6f76a1f92f15341d26bd92c6c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=432/5,upper=717/5,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "20fe10f45cfb39f61c93d78a77155ee1d9a3695c882f553c72fe23776fa90677",
+              "prediction_sha256": "568eabf6c397de532f62979b52715f714b87bbf93f674926a876d97b2c6013d6",
+              "axis_sha256": "d4f22739715003f7022e595096899f9fccf841707f9b69058e53020b1c4f46f2",
+              "value": {
+                "lo": "127331994101456089545/1152921504606846976",
+                "hi": "2037311905623297432721/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc6323_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc6323_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc6323_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust030_des_fluid_given.maser.ngc6323_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "432/5",
+            "hi": "717/5"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "127331994101456089545/1152921504606846976",
+            "hi": "2037311905623297432721/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "127331994101456089545/1152921504606846976",
+            "hi": "2037311905623297432721/18446744073709551616"
+          }
+        }
+      },
+      "ngc6323_shape_dust030_des_step_fluid_given": {
+        "obligation_id": "ngc6323_shape_dust030_des_step_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "0cd567bfcb22ed62738d01eefb04039b01c78cfedf9e49514b1f96a63787eb2d",
+          "data_sha256": "f380b0444176ba31c243bfd5e0e7d7035fba8e9f152d3915edc386c13b15c4d1",
+          "uncertainty_sha256": "bd036050c30f18a793edac835a3a8e68274658ec917607dcde148a1c17edf821",
+          "conditions_sha256": "b75839f2d8f1c12bbe76215dc8402f66576d9f6f76a1f92f15341d26bd92c6c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=432/5,upper=717/5,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "20fe10f45cfb39f61c93d78a77155ee1d9a3695c882f553c72fe23776fa90677",
+              "prediction_sha256": "2e30743b85a843c8be4ed68ee2d141464e370c28e87787e0ffb4f95a7c974dfe",
+              "axis_sha256": "d4f22739715003f7022e595096899f9fccf841707f9b69058e53020b1c4f46f2",
+              "value": {
+                "lo": "508359279111006164197/4611686018427387904",
+                "hi": "2033437116444024656789/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc6323_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc6323_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc6323_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust030_des_step_fluid_given.maser.ngc6323_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "432/5",
+            "hi": "717/5"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "508359279111006164197/4611686018427387904",
+            "hi": "2033437116444024656789/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "508359279111006164197/4611686018427387904",
+            "hi": "2033437116444024656789/18446744073709551616"
+          }
+        }
+      },
+      "ngc6323_shape_dust_des_lcdm_given": {
+        "obligation_id": "ngc6323_shape_dust_des_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "0cd567bfcb22ed62738d01eefb04039b01c78cfedf9e49514b1f96a63787eb2d",
+          "data_sha256": "f380b0444176ba31c243bfd5e0e7d7035fba8e9f152d3915edc386c13b15c4d1",
+          "uncertainty_sha256": "bd036050c30f18a793edac835a3a8e68274658ec917607dcde148a1c17edf821",
+          "conditions_sha256": "b75839f2d8f1c12bbe76215dc8402f66576d9f6f76a1f92f15341d26bd92c6c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=432/5,upper=717/5,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "20fe10f45cfb39f61c93d78a77155ee1d9a3695c882f553c72fe23776fa90677",
+              "prediction_sha256": "4a2d3d796b7cae4883079ac8035a758d25fe7457a7fc71fed0c155f2a888e929",
+              "axis_sha256": "d4f22739715003f7022e595096899f9fccf841707f9b69058e53020b1c4f46f2",
+              "value": {
+                "lo": "2033563719823182610451/18446744073709551616",
+                "hi": "508390929955795652613/4611686018427387904"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc6323_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc6323_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc6323_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust_des_lcdm_given.maser.ngc6323_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "432/5",
+            "hi": "717/5"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "2033563719823182610451/18446744073709551616",
+            "hi": "508390929955795652613/4611686018427387904"
+          },
+          "relative_prediction": {
+            "lo": "2033563719823182610451/18446744073709551616",
+            "hi": "508390929955795652613/4611686018427387904"
+          }
+        }
+      },
+      "ngc6323_shape_dust_des_step_lcdm_given": {
+        "obligation_id": "ngc6323_shape_dust_des_step_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "0cd567bfcb22ed62738d01eefb04039b01c78cfedf9e49514b1f96a63787eb2d",
+          "data_sha256": "f380b0444176ba31c243bfd5e0e7d7035fba8e9f152d3915edc386c13b15c4d1",
+          "uncertainty_sha256": "bd036050c30f18a793edac835a3a8e68274658ec917607dcde148a1c17edf821",
+          "conditions_sha256": "b75839f2d8f1c12bbe76215dc8402f66576d9f6f76a1f92f15341d26bd92c6c3"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=432/5,upper=717/5,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "20fe10f45cfb39f61c93d78a77155ee1d9a3695c882f553c72fe23776fa90677",
+              "prediction_sha256": "5b492e001e779cb9788a3eaa7d915bbd391ca50194865b5fba4cffa08257105e",
+              "axis_sha256": "d4f22739715003f7022e595096899f9fccf841707f9b69058e53020b1c4f46f2",
+              "value": {
+                "lo": "2033563738522105368155/18446744073709551616",
+                "hi": "508390934630526342039/4611686018427387904"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ngc6323_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ngc6323_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ngc6323_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust_des_step_lcdm_given.maser.ngc6323_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "432/5",
+            "hi": "717/5"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "2033563738522105368155/18446744073709551616",
+            "hi": "508390934630526342039/4611686018427387904"
+          },
+          "relative_prediction": {
+            "lo": "2033563738522105368155/18446744073709551616",
+            "hi": "508390934630526342039/4611686018427387904"
+          }
+        }
+      },
+      "ugc3789_shape_canonical_des_cpl_given": {
+        "obligation_id": "ugc3789_shape_canonical_des_cpl_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "fa871f698a2784aef9b114a5a277b6b4b8bd87c6de7c748c6a14eca29f57f7a5",
+          "data_sha256": "49d66ee01163c2b2250072786839e1e05c8d6989f83420ac2ae5b5993e67c668",
+          "uncertainty_sha256": "7433ef4a0dbbf89fd9a21a1c8f9bc948790faccee5a519e315031df54a099136",
+          "conditions_sha256": "cbefbbd43c6002c0051966b2819d6564558d3726c097c614f4161f284eb9d9de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=95/2,upper=56,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "f42bf40426f4456a33c0ea3a010ce6d933ad76637e6fc879100a8596a8391286",
+              "prediction_sha256": "b1bc428862867d8cb2a12b5d841b06d0c719fcfa91d4f19145eeff391c325bca",
+              "axis_sha256": "c83f84ef7519b9435f486f99e025414e59a03de1b329315e1336b1da376b726c",
+              "value": {
+                "lo": "442916355296408516477/9223372036854775808",
+                "hi": "885832710592817032955/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ugc3789_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ugc3789_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_canonical_des_cpl_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ugc3789_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_canonical_des_cpl_given.maser.ugc3789_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "95/2",
+            "hi": "56"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "442916355296408516477/9223372036854775808",
+            "hi": "885832710592817032955/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "442916355296408516477/9223372036854775808",
+            "hi": "885832710592817032955/18446744073709551616"
+          }
+        }
+      },
+      "ugc3789_shape_dust030_des_fluid_given": {
+        "obligation_id": "ugc3789_shape_dust030_des_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "fa871f698a2784aef9b114a5a277b6b4b8bd87c6de7c748c6a14eca29f57f7a5",
+          "data_sha256": "49d66ee01163c2b2250072786839e1e05c8d6989f83420ac2ae5b5993e67c668",
+          "uncertainty_sha256": "7433ef4a0dbbf89fd9a21a1c8f9bc948790faccee5a519e315031df54a099136",
+          "conditions_sha256": "cbefbbd43c6002c0051966b2819d6564558d3726c097c614f4161f284eb9d9de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=95/2,upper=56,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "f42bf40426f4456a33c0ea3a010ce6d933ad76637e6fc879100a8596a8391286",
+              "prediction_sha256": "0db6437fc1d25388fe68164a1816215999f56bcc42aae37e8d719394c03e5b07",
+              "axis_sha256": "c83f84ef7519b9435f486f99e025414e59a03de1b329315e1336b1da376b726c",
+              "value": {
+                "lo": "882836967541076806203/18446744073709551616",
+                "hi": "220709241885269201551/4611686018427387904"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ugc3789_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ugc3789_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust030_des_fluid_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ugc3789_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust030_des_fluid_given.maser.ugc3789_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "95/2",
+            "hi": "56"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "882836967541076806203/18446744073709551616",
+            "hi": "220709241885269201551/4611686018427387904"
+          },
+          "relative_prediction": {
+            "lo": "882836967541076806203/18446744073709551616",
+            "hi": "220709241885269201551/4611686018427387904"
+          }
+        }
+      },
+      "ugc3789_shape_dust030_des_step_fluid_given": {
+        "obligation_id": "ugc3789_shape_dust030_des_step_fluid_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "fa871f698a2784aef9b114a5a277b6b4b8bd87c6de7c748c6a14eca29f57f7a5",
+          "data_sha256": "49d66ee01163c2b2250072786839e1e05c8d6989f83420ac2ae5b5993e67c668",
+          "uncertainty_sha256": "7433ef4a0dbbf89fd9a21a1c8f9bc948790faccee5a519e315031df54a099136",
+          "conditions_sha256": "cbefbbd43c6002c0051966b2819d6564558d3726c097c614f4161f284eb9d9de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=95/2,upper=56,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "f42bf40426f4456a33c0ea3a010ce6d933ad76637e6fc879100a8596a8391286",
+              "prediction_sha256": "a5be07436d9f573f81c8e106e070ea8022aca75d44f1a21a3f8d90f79103be9e",
+              "axis_sha256": "c83f84ef7519b9435f486f99e025414e59a03de1b329315e1336b1da376b726c",
+              "value": {
+                "lo": "881110137418454977463/18446744073709551616",
+                "hi": "110138767177306872183/2305843009213693952"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ugc3789_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ugc3789_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust030_des_step_fluid_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ugc3789_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust030_des_step_fluid_given.maser.ugc3789_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "95/2",
+            "hi": "56"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "881110137418454977463/18446744073709551616",
+            "hi": "110138767177306872183/2305843009213693952"
+          },
+          "relative_prediction": {
+            "lo": "881110137418454977463/18446744073709551616",
+            "hi": "110138767177306872183/2305843009213693952"
+          }
+        }
+      },
+      "ugc3789_shape_dust_des_lcdm_given": {
+        "obligation_id": "ugc3789_shape_dust_des_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "fa871f698a2784aef9b114a5a277b6b4b8bd87c6de7c748c6a14eca29f57f7a5",
+          "data_sha256": "49d66ee01163c2b2250072786839e1e05c8d6989f83420ac2ae5b5993e67c668",
+          "uncertainty_sha256": "7433ef4a0dbbf89fd9a21a1c8f9bc948790faccee5a519e315031df54a099136",
+          "conditions_sha256": "cbefbbd43c6002c0051966b2819d6564558d3726c097c614f4161f284eb9d9de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=95/2,upper=56,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "f42bf40426f4456a33c0ea3a010ce6d933ad76637e6fc879100a8596a8391286",
+              "prediction_sha256": "4005ad99e3b8a48fa4a21a80e97143cf3aee0fd73678da0991fc292e6413c268",
+              "axis_sha256": "c83f84ef7519b9435f486f99e025414e59a03de1b329315e1336b1da376b726c",
+              "value": {
+                "lo": "440585363871093489993/9223372036854775808",
+                "hi": "881170727742186979987/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ugc3789_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ugc3789_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust_des_lcdm_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ugc3789_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust_des_lcdm_given.maser.ugc3789_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "95/2",
+            "hi": "56"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "440585363871093489993/9223372036854775808",
+            "hi": "881170727742186979987/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "440585363871093489993/9223372036854775808",
+            "hi": "881170727742186979987/18446744073709551616"
+          }
+        }
+      },
+      "ugc3789_shape_dust_des_step_lcdm_given": {
+        "obligation_id": "ugc3789_shape_dust_des_step_lcdm_given",
+        "comparison_inputs": {
+          "units": [
+            "Mpc"
+          ],
+          "rows_sha256": "fa871f698a2784aef9b114a5a277b6b4b8bd87c6de7c748c6a14eca29f57f7a5",
+          "data_sha256": "49d66ee01163c2b2250072786839e1e05c8d6989f83420ac2ae5b5993e67c668",
+          "uncertainty_sha256": "7433ef4a0dbbf89fd9a21a1c8f9bc948790faccee5a519e315031df54a099136",
+          "conditions_sha256": "cbefbbd43c6002c0051966b2819d6564558d3726c097c614f4161f284eb9d9de"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "interval_membership",
+              "conditioning": "mcp2020_disk_reduction(calibration.mcp2020_disks);published_interval(lower=95/2,upper=56,level=17/25,assuming={\"std.astronomy.ladder.megamaser_2020::stat.mcp2020_equal_tails\":[\"statistical_model\",\"Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.\"]})",
+              "observation_sha256": "f42bf40426f4456a33c0ea3a010ce6d933ad76637e6fc879100a8596a8391286",
+              "prediction_sha256": "6b885730e3a24fe1e4b3efb347e622cccb615fc8a08df7d2d29c556e7bdd47f3",
+              "axis_sha256": "c83f84ef7519b9435f486f99e025414e59a03de1b329315e1336b1da376b726c",
+              "value": {
+                "lo": "110146341980584249623/2305843009213693952",
+                "hi": "881170735844673996985/18446744073709551616"
+              },
+              "unit": "Mpc"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.mcp2020_disks": {
+              "id": "calibration.mcp2020_disks",
+              "kind": "calibration_and_instrument",
+              "statement": "Infer host angular-diameter distance and recession velocity from orbital disk fits to maser positions, line velocities and accelerations. Use the CMB frame and optical redshift convention.",
+              "introduced_by": "mcp2020_ugc3789_distance"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "regime.maser": {
+              "id": "regime.maser",
+              "kind": "regime_approximation",
+              "statement": "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            },
+            "stat.mcp2020_equal_tails": {
+              "id": "stat.mcp2020_equal_tails",
+              "kind": "statistical_model",
+              "statement": "Use the tabulated marginal 16th and 84th posterior percentiles for interval membership.",
+              "introduced_by": "mcp2020_ugc3789_distance"
+            },
+            "stat.mcp2020_fiducial_flow": {
+              "id": "stat.mcp2020_fiducial_flow",
+              "kind": "statistical_model",
+              "statement": "Pesce et al. Eq. (4) and Table 2 method (1). Each host has an independent zero-mean Gaussian peculiar velocity with the same 250 km/s dispersion. Use a diagonal flow covariance and no reconstructed-flow correction.",
+              "introduced_by": "mcp_shape_dust_des_step_lcdm_given"
+            }
+          }
+        },
+        "active_biases": [
+          "mcp2020_ugc3789_distance.noise"
+        ],
+        "checker_id": "exclusion_contour",
+        "bridge_id": "mcp_shape_dust_des_step_lcdm_given.maser.ugc3789_distance",
+        "measures": {
+          "contour.unit": "Mpc",
+          "interval": {
+            "lo": "95/2",
+            "hi": "56"
+          },
+          "interval.level": "17/25",
+          "predicted": {
+            "lo": "110146341980584249623/2305843009213693952",
+            "hi": "881170735844673996985/18446744073709551616"
+          },
+          "relative_prediction": {
+            "lo": "110146341980584249623/2305843009213693952",
+            "hi": "881170735844673996985/18446744073709551616"
+          }
+        }
+      }
+    },
+    "expectations": {
+      "cgcg074064_shape_canonical_des_cpl_given": true,
+      "cgcg074064_shape_dust030_des_fluid_given": true,
+      "cgcg074064_shape_dust030_des_step_fluid_given": true,
+      "cgcg074064_shape_dust_des_lcdm_given": true,
+      "cgcg074064_shape_dust_des_step_lcdm_given": true,
+      "flow_shape_canonical_des_cpl_given": true,
+      "flow_shape_dust030_des_fluid_given": true,
+      "flow_shape_dust030_des_step_fluid_given": true,
+      "flow_shape_dust_des_lcdm_given": true,
+      "flow_shape_dust_des_step_lcdm_given": true,
+      "ngc5765b_shape_canonical_des_cpl_given": true,
+      "ngc5765b_shape_dust030_des_fluid_given": true,
+      "ngc5765b_shape_dust030_des_step_fluid_given": true,
+      "ngc5765b_shape_dust_des_lcdm_given": true,
+      "ngc5765b_shape_dust_des_step_lcdm_given": true,
+      "ngc6264_shape_canonical_des_cpl_given": true,
+      "ngc6264_shape_dust030_des_fluid_given": true,
+      "ngc6264_shape_dust030_des_step_fluid_given": true,
+      "ngc6264_shape_dust_des_lcdm_given": true,
+      "ngc6264_shape_dust_des_step_lcdm_given": true,
+      "ngc6323_shape_canonical_des_cpl_given": true,
+      "ngc6323_shape_dust030_des_fluid_given": true,
+      "ngc6323_shape_dust030_des_step_fluid_given": true,
+      "ngc6323_shape_dust_des_lcdm_given": true,
+      "ngc6323_shape_dust_des_step_lcdm_given": true,
+      "ugc3789_shape_canonical_des_cpl_given": true,
+      "ugc3789_shape_dust030_des_fluid_given": true,
+      "ugc3789_shape_dust030_des_step_fluid_given": true,
+      "ugc3789_shape_dust_des_lcdm_given": true,
+      "ugc3789_shape_dust_des_step_lcdm_given": true
+    }
+  }
+}

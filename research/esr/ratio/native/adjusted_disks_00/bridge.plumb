@@ -1,0 +1,16 @@
+import panel
+import models
+
+-- The functions below are replaced together for a frozen, dimensionless
+-- inverse rate r=H0/H and radial distance integral on 0 <= z <= 2.5.
+theory background {
+  def h = 70
+  def norm = 1
+  def intercept = 0
+  def step = 0
+  def r(z) = 1
+  def radial(z) = z
+  def mag_curve(z): mag = (intercept + 5 * log10((1 + z) * radial(z))) * 1 mag
+  def lens_scale(l, s): Mpc =
+      c / (h * (1 km/s/Mpc)) * radial(l) * radial(s) / (radial(s) - radial(l))
+}

@@ -34,7 +34,33 @@ def groups(args):
 
 def run(b):
     a = b.args
-    geom = geometry(b)
+    if a.future or a.adjust:
+        tag = "adjusted" if a.adjust else "window"
+        filename = "growth_adjust.csv" if a.adjust else "window_recovery.csv"
+        data = table(a.out / filename)
+        if a.adjust:
+            data = [dict(r, mode=r["freedom"]) for r in data]
+        prior = {}
+        parts = []
+        for mode in ["shape", "scale"] if a.adjust else ["same_ruler", "ratios"]:
+            group = []
+            for r in data:
+                if r["mode"] != mode or r["seed"] == "open":
+                    continue
+                key = (mode + "_" + r["law"], r["sample"], r["model"])
+                prior[key] = dict(r, mcp=r["disks"])
+                theta = np.array(
+                    [
+                        float(r[k])
+                        for k in ["h", *[f"p{j}" for j in range(1, 13)]]
+                        if r.get(k)
+                    ]
+                )
+                group.append((*key, theta, float(r["amplitude"])))
+            if group:
+                parts.append(group)
+        verify_groups(b, tag, prior, parts, tag + "_verified.csv")
+        return
     tag = "control" if a.controls else "nearby"
     prior = {
         (r.get("law", "repair"), r["sample"], r["model"]): r
@@ -42,9 +68,21 @@ def run(b):
             a.out / ("control_fit.csv" if a.controls else "local_repair.csv")
         )
     }
+    parts = [list(controls(a.out))] if a.controls else list(groups(a))
+    verify_groups(
+        b,
+        tag,
+        prior,
+        parts,
+        "control_verified.csv" if a.controls else "local_verified.csv",
+    )
+
+
+def verify_groups(b, tag, prior, parts, filename):
+    a = b.args
+    geom = geometry(b)
     project_peaks = peaks(a, separate=True)
     front = header(a)
-    parts = [list(controls(a.out))] if a.controls else list(groups(a))
     theta = {(law, s, k): t for group in parts for law, s, k, t, A in group}
     disk = velocities(a, hosts(a), theta, tag + "_disks")
 
@@ -72,7 +110,7 @@ def run(b):
         ):
             raise ValueError("high checks")
         d = ""
-        if i or a.controls:
+        if i or a.controls or a.future or a.adjust:
             rows = [
                 dict(
                     prior[law, s, k],
@@ -96,11 +134,11 @@ def run(b):
         parts = parts[:1]
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:
         records = [r for part in pool.map(verify, enumerate(parts)) for r in part]
-    path = a.out / ("control_verified.csv" if a.controls else "local_verified.csv")
+    path = a.out / filename
     if a.replay:
         with path.open() as f:
             old = list(csv.reader(f))[1:]
-        if records != [r for r in old if not a.selected or r[0] != "repair"]:
+        if records != [r for r in old if not a.selected or r[3] == f"{tag}_00"]:
             raise ValueError("nearby replay")
     elif a.selected:
         raise ValueError("selected only in replay")
@@ -112,7 +150,10 @@ def run(b):
 
 def flags(p):
     parse(p)
-    p.add_argument("--controls", action="store_true")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--controls", action="store_true")
+    group.add_argument("--future", action="store_true")
+    group.add_argument("--adjust", action="store_true")
 
 
 if __name__ == "__main__":
