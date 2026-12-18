@@ -173,7 +173,7 @@ class Bounds:
             raise ValueError("missing common scale")
 
 
-def fit(p, box, m, starts):
+def fit(p, box, m, starts, *, equality=None):
     full = p.predictor(m)
     model = box.pool.at(m)
     low, high, _ = m.box()
@@ -196,6 +196,15 @@ def fit(p, box, m, starts):
         return state
 
     bound = {"type": "ineq", "fun": lambda v: cuts(v)[1], "jac": lambda v: cuts(v)[2]}
+    constraints = [bound]
+    if equality is not None:
+        constraints.append(
+            {
+                "type": "eq",
+                "fun": lambda v: equality(v * scale)[0],
+                "jac": lambda v: equality(v * scale)[1] * scale,
+            }
+        )
     best = None
     for name, x in starts:
         result = minimize(
@@ -204,12 +213,14 @@ def fit(p, box, m, starts):
             jac=True,
             bounds=list(zip(l, u, strict=True)),
             method="SLSQP",
-            constraints=[bound],
+            constraints=constraints,
             options={"ftol": 1.0e-10, "maxiter": 160},
         )
         for label, val in [(name, x), (name + "_refit", result.x * scale)]:
             val = np.clip(val, np.r_[low, 1e-5], np.r_[high, 1e5])
             slack, _ = box.scores(val, model)
+            if equality is not None and abs(equality(val)[0]) > 2e-10:
+                continue
             if np.min(slack) < 0.5 * GUARD:
                 continue
             f = p.result(m, val[:-1])
