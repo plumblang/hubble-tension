@@ -10,6 +10,7 @@ ARCHIVES = (
     "curvature",
     "dr16",
     "envelopes",
+    "interpolation",
     "leverage",
     "limit",
     "masers",
@@ -20,6 +21,7 @@ ARCHIVES = (
     "resolution",
     "review",
     "scalar",
+    "support",
 )
 
 
@@ -31,8 +33,8 @@ def payload(path):
 def compare(study):
     tables = sorted((HERE / "results").rglob("*.csv"))
     receipts = sorted(p for d in ARCHIVES for p in (HERE / d).rglob("receipt.json"))
-    if (len(tables), len(receipts)) != (192, 106):
-        raise ValueError("expected 192 archived tables and 106 receipts")
+    if (len(tables), len(receipts)) != (197, 108):
+        raise ValueError("expected 197 archived tables and 108 receipts")
     differences = []
     for paths, base, read in [
         (tables, HERE / "results", Path.read_bytes),
