@@ -1,0 +1,1714 @@
+import bridge
+import std.cosmology.lss.boss_dr12
+import std.cosmology.lss.eboss_dr16_qso
+import std.cosmology.lss.growth
+import std.cosmology.lss.peculiar_velocities
+import std.cosmology.lss.desi_dr1_peculiar_velocities
+import std.cosmology.lss.sixdf_2011_bao (sixdf_2011_bao)
+
+assumption regime.late_dust: regime
+    "Flat GR and conserved cold matter. Use the smooth subhorizon approximation, conditional on the specified late growing initial mode and the external ODE solution only at the tabulated redshifts."
+assumption calibration.boss_amplitude: calibration
+    "Use the fitted BOSS amplitude as exact for each fixed-point check. BOSS is training. Separate sensitivity tables propagate its uncertainty."
+
+theory velocity_probe {
+  param fsig
+  assume regime.velocity_index
+  predict growth.f_sigma8 = fsig
+}
+compare missing_velocity_template: desi_dr1_pv_fsigma8 ~ velocity_probe
+  at fsig = 0.45
+  accept chi2 <= 3.841
+  expect blocked incompatible_conditioning from regime.desi_dr1_pv_templates
+  by gaussian_ldlt
+compare missing_velocity_field: said_2020_fsigma8 ~ velocity_probe
+  at fsig = 0.35
+  accept chi2 <= 3.841
+  expect blocked incompatible_conditioning from calibration.said_2020_field_and_distances
+  by gaussian_ldlt
+compare overlapping_local_velocities: said_2020_fsigma8, sixdf_2011_bao ~ velocity_probe
+  expect blocked unknown_dataset_dependence
+  by gaussian_ldlt
+compare overlapping_desi_volumes: desi_dr1_pv_fsigma8, desi_dr2_bao ~ velocity_probe
+  expect blocked unknown_dataset_dependence
+  by gaussian_ldlt
+
+theory metric_des_lcdm_dust extends background {
+  override def h = 68.05586714466237
+  override def norm = 29.835018663092622
+  override def r(z) = 1 / E_flat(z, 0.31242804847626976)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.31242804847626976, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_lcdm_dust_f5 extends metric_des_lcdm_dust {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.853114863 * (
+    if z == 0.035 then 0.5116645919492949 else
+    if z == 0.07 then 0.5202520577785309 else
+    if z == 0.38 then 0.5491522756860902 else
+    if z == 0.51 then 0.5423533502059845 else
+    if z == 0.61 then 0.5322810294043547 else
+    if z == 0.698 then 0.5208866263611096 else
+    if z == 1.48 then 0.38353257814454716 else 1 / 0)
+}
+compare boss_metric_des_lcdm_dust_f5: boss_dr12_bao_rsd ~ metric_des_lcdm_dust_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_lcdm_dust_f5: eboss_dr16_qso_bao_rsd ~ metric_des_lcdm_dust_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_lcdm_dust_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_lcdm_dust_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_lcdm_dust_f5: desi_dr1_pv_fsigma8 ~ metric_des_lcdm_dust_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_lcdm_dust_f5: said_2020_fsigma8 ~ metric_des_lcdm_dust_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.31242804847626976, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_lcdm_dust_f10 extends metric_des_lcdm_dust {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7877509253 * (
+    if z == 0.035 then 0.5368696397942807 else
+    if z == 0.07 then 0.5467518241026373 else
+    if z == 0.38 then 0.5874011504248753 else
+    if z == 0.51 then 0.5856691659993194 else
+    if z == 0.61 then 0.5795584389809025 else
+    if z == 0.698 then 0.5717017442736623 else
+    if z == 1.48 then 0.46843162764141905 else 1 / 0)
+}
+compare boss_metric_des_lcdm_dust_f10: boss_dr12_bao_rsd ~ metric_des_lcdm_dust_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_lcdm_dust_f10: eboss_dr16_qso_bao_rsd ~ metric_des_lcdm_dust_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_lcdm_dust_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_lcdm_dust_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_lcdm_dust_f10: desi_dr1_pv_fsigma8 ~ metric_des_lcdm_dust_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_lcdm_dust_f10: said_2020_fsigma8 ~ metric_des_lcdm_dust_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.31242804847626976, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_lcdm_dust_f15 extends metric_des_lcdm_dust {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7483505281 * (
+    if z == 0.035 then 0.5541521618071363 else
+    if z == 0.07 then 0.56492210481976 else
+    if z == 0.38 then 0.6136275247489977 else
+    if z == 0.51 then 0.6153698253496662 else
+    if z == 0.61 then 0.6119754721380141 else
+    if z == 0.698 then 0.6065445027286621 else
+    if z == 1.48 then 0.5266449546235424 else 1 / 0)
+}
+compare boss_metric_des_lcdm_dust_f15: boss_dr12_bao_rsd ~ metric_des_lcdm_dust_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_lcdm_dust_f15: eboss_dr16_qso_bao_rsd ~ metric_des_lcdm_dust_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_lcdm_dust_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_lcdm_dust_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_lcdm_dust_f15: desi_dr1_pv_fsigma8 ~ metric_des_lcdm_dust_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_lcdm_dust_f15: said_2020_fsigma8 ~ metric_des_lcdm_dust_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+theory metric_des_step_lcdm_dust extends background {
+  override def h = 68.50453697467549
+  override def norm = 29.523755996560503
+  override def r(z) = 1 / E_flat(z, 0.30203706630925636)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.30203706630925636, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_step_lcdm_dust_f5 extends metric_des_step_lcdm_dust {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8501570491 * (
+    if z == 0.035 then 0.502157647353927 else
+    if z == 0.07 then 0.511086933864128 else
+    if z == 0.38 then 0.5436605852974705 else
+    if z == 0.51 then 0.538332703264396 else
+    if z == 0.61 then 0.5292609397547784 else
+    if z == 0.698 then 0.5186405569783066 else
+    if z == 1.48 then 0.3846402739614657 else 1 / 0)
+}
+compare boss_metric_des_step_lcdm_dust_f5: boss_dr12_bao_rsd ~ metric_des_step_lcdm_dust_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_lcdm_dust_f5: eboss_dr16_qso_bao_rsd ~ metric_des_step_lcdm_dust_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_step_lcdm_dust_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_step_lcdm_dust_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_lcdm_dust_f5: desi_dr1_pv_fsigma8 ~ metric_des_step_lcdm_dust_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_lcdm_dust_f5: said_2020_fsigma8 ~ metric_des_step_lcdm_dust_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.30203706630925636, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_step_lcdm_dust_f10 extends metric_des_step_lcdm_dust {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7843044164 * (
+    if z == 0.035 then 0.5273224614685428 else
+    if z == 0.07 then 0.537558156015778 else
+    if z == 0.38 then 0.5820112178703785 else
+    if z == 0.51 then 0.5818115856770019 else
+    if z == 0.61 then 0.5767487946408599 else
+    if z == 0.698 then 0.5697074143478962 else
+    if z == 1.48 then 0.47012813496677763 else 1 / 0)
+}
+compare boss_metric_des_step_lcdm_dust_f10: boss_dr12_bao_rsd ~ metric_des_step_lcdm_dust_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_lcdm_dust_f10: eboss_dr16_qso_bao_rsd ~ metric_des_step_lcdm_dust_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_step_lcdm_dust_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_step_lcdm_dust_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_lcdm_dust_f10: desi_dr1_pv_fsigma8 ~ metric_des_step_lcdm_dust_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_lcdm_dust_f10: said_2020_fsigma8 ~ metric_des_step_lcdm_dust_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.30203706630925636, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_step_lcdm_dust_f15 extends metric_des_step_lcdm_dust {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7446544866 * (
+    if z == 0.035 then 0.5445838333125835 else
+    if z == 0.07 then 0.5557156360052868 else
+    if z == 0.38 then 0.6083171753187456 else
+    if z == 0.51 then 0.6116351779860512 else
+    if z == 0.61 then 0.609322272733369 else
+    if z == 0.698 then 0.6047358476972652 else
+    if z == 1.48 then 0.5287670643164408 else 1 / 0)
+}
+compare boss_metric_des_step_lcdm_dust_f15: boss_dr12_bao_rsd ~ metric_des_step_lcdm_dust_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_lcdm_dust_f15: eboss_dr16_qso_bao_rsd ~ metric_des_step_lcdm_dust_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_lcdm_dust_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_step_lcdm_dust_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_lcdm_dust_f15: desi_dr1_pv_fsigma8 ~ metric_des_step_lcdm_dust_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_lcdm_dust_f15: said_2020_fsigma8 ~ metric_des_step_lcdm_dust_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+theory metric_des_fluid_dust025 extends background {
+  override def h = 67.45122517907242
+  override def norm = 30.05174032372141
+  override def r(z) = h * exp(-fluid(1 + z, 2898.7361243224755, 1650.931653835458, 2.8457027314058747) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.25, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_fluid_dust025_f5 extends metric_des_fluid_dust025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.9588726093 * (
+    if z == 0.035 then 0.4435080989697525 else
+    if z == 0.07 then 0.45142070701529446 else
+    if z == 0.38 then 0.48388564707217924 else
+    if z == 0.51 then 0.48231432624048115 else
+    if z == 0.61 then 0.4770972078145398 else
+    if z == 0.698 then 0.47033620160495676 else
+    if z == 1.48 then 0.37310150591673813 else 1 / 0)
+}
+compare boss_metric_des_fluid_dust025_f5: boss_dr12_bao_rsd ~ metric_des_fluid_dust025_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_fluid_dust025_f5: eboss_dr16_qso_bao_rsd ~ metric_des_fluid_dust025_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_fluid_dust025_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_fluid_dust025_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_fluid_dust025_f5: desi_dr1_pv_fsigma8 ~ metric_des_fluid_dust025_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_fluid_dust025_f5: said_2020_fsigma8 ~ metric_des_fluid_dust025_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.25, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_fluid_dust025_f10 extends metric_des_fluid_dust025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8661290373 * (
+    if z == 0.035 then 0.4731336570611545 else
+    if z == 0.07 then 0.4825154784310641 else
+    if z == 0.38 then 0.5281052013461051 else
+    if z == 0.51 then 0.5320965304303278 else
+    if z == 0.61 then 0.5311956903063735 else
+    if z == 0.698 then 0.5282679766732847 else
+    if z == 1.48 then 0.4673356489406813 else 1 / 0)
+}
+compare boss_metric_des_fluid_dust025_f10: boss_dr12_bao_rsd ~ metric_des_fluid_dust025_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_fluid_dust025_f10: eboss_dr16_qso_bao_rsd ~ metric_des_fluid_dust025_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_fluid_dust025_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_fluid_dust025_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_fluid_dust025_f10: desi_dr1_pv_fsigma8 ~ metric_des_fluid_dust025_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_fluid_dust025_f10: said_2020_fsigma8 ~ metric_des_fluid_dust025_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.25, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_fluid_dust025_f15 extends metric_des_fluid_dust025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8125055528 * (
+    if z == 0.035 then 0.49330658330325955 else
+    if z == 0.07 then 0.5036888358527251 else
+    if z == 0.38 then 0.5582156149313787 else
+    if z == 0.51 then 0.5659947182785644 else
+    if z == 0.61 then 0.568032960806074 else
+    if z == 0.698 then 0.5677154504363787 else
+    if z == 1.48 then 0.5315024879533001 else 1 / 0)
+}
+compare boss_metric_des_fluid_dust025_f15: boss_dr12_bao_rsd ~ metric_des_fluid_dust025_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_fluid_dust025_f15: eboss_dr16_qso_bao_rsd ~ metric_des_fluid_dust025_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_fluid_dust025_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_fluid_dust025_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_fluid_dust025_f15: desi_dr1_pv_fsigma8 ~ metric_des_fluid_dust025_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_fluid_dust025_f15: said_2020_fsigma8 ~ metric_des_fluid_dust025_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+theory metric_des_fluid_dust030 extends background {
+  override def h = 67.37146701667572
+  override def norm = 30.03862458897267
+  override def r(z) = h * exp(-fluid(1 + z, 2952.374960920463, 1586.539607058562, 2.908823737573775) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.3, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_fluid_dust030_f5 extends metric_des_fluid_dust030 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8835309354 * (
+    if z == 0.035 then 0.49674173255117915 else
+    if z == 0.07 then 0.5046472730599202 else
+    if z == 0.38 then 0.5310195551471839 else
+    if z == 0.51 then 0.5248785791887879 else
+    if z == 0.61 then 0.5158007483598719 else
+    if z == 0.698 then 0.505532277254274 else
+    if z == 1.48 then 0.3803138944127526 else 1 / 0)
+}
+compare boss_metric_des_fluid_dust030_f5: boss_dr12_bao_rsd ~ metric_des_fluid_dust030_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_fluid_dust030_f5: eboss_dr16_qso_bao_rsd ~ metric_des_fluid_dust030_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_fluid_dust030_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_fluid_dust030_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_fluid_dust030_f5: desi_dr1_pv_fsigma8 ~ metric_des_fluid_dust030_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_fluid_dust030_f5: said_2020_fsigma8 ~ metric_des_fluid_dust030_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.3, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_fluid_dust030_f10 extends metric_des_fluid_dust030 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8114982601 * (
+    if z == 0.035 then 0.5232336076809929 else
+    if z == 0.07 then 0.5324627154061042 else
+    if z == 0.38 then 0.5707695812766655 else
+    if z == 0.51 then 0.5697536066316409 else
+    if z == 0.61 then 0.5646804660262075 else
+    if z == 0.698 then 0.5579883425811494 else
+    if z == 1.48 then 0.46735555354253727 else 1 / 0)
+}
+compare boss_metric_des_fluid_dust030_f10: boss_dr12_bao_rsd ~ metric_des_fluid_dust030_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_fluid_dust030_f10: eboss_dr16_qso_bao_rsd ~ metric_des_fluid_dust030_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_fluid_dust030_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_fluid_dust030_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_fluid_dust030_f10: desi_dr1_pv_fsigma8 ~ metric_des_fluid_dust030_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_fluid_dust030_f10: said_2020_fsigma8 ~ metric_des_fluid_dust030_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.3, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_fluid_dust030_f15 extends metric_des_fluid_dust030 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7684810626 * (
+    if z == 0.035 then 0.5413835319815188 else
+    if z == 0.07 then 0.5515194326258201 else
+    if z == 0.38 then 0.598002835308657 else
+    if z == 0.51 then 0.6004980649638938 else
+    if z == 0.61 then 0.5981685891253786 else
+    if z == 0.698 then 0.59392666744947 else
+    if z == 1.48 then 0.5269889134484157 else 1 / 0)
+}
+compare boss_metric_des_fluid_dust030_f15: boss_dr12_bao_rsd ~ metric_des_fluid_dust030_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_fluid_dust030_f15: eboss_dr16_qso_bao_rsd ~ metric_des_fluid_dust030_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_fluid_dust030_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_fluid_dust030_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_fluid_dust030_f15: desi_dr1_pv_fsigma8 ~ metric_des_fluid_dust030_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_fluid_dust030_f15: said_2020_fsigma8 ~ metric_des_fluid_dust030_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+theory metric_des_cpl_canonical extends background {
+  override def h = 67.4373384054487
+  override def norm = 29.835018663092622
+  override def r(z) = 1 / sqrt(0.2933303639532811 * (1+z)^3 + (1-0.2933303639532811) * exp(3 * (1 + (-0.8674763523988954) + (-0.17967830866911338)) * ln(1+z) - 3 * (-0.17967830866911338) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.2933303639532811, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_cpl_canonical_f5 extends metric_des_cpl_canonical {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8755200648 * (
+    if z == 0.035 then 0.48907361344343764 else
+    if z == 0.07 then 0.4962241975145164 else
+    if z == 0.38 then 0.5244055026913627 else
+    if z == 0.51 then 0.5210088280433826 else
+    if z == 0.61 then 0.514042158786188 else
+    if z == 0.698 then 0.5054638652804524 else
+    if z == 1.48 then 0.38533882556842397 else 1 / 0)
+}
+compare boss_metric_des_cpl_canonical_f5: boss_dr12_bao_rsd ~ metric_des_cpl_canonical_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_cpl_canonical_f5: eboss_dr16_qso_bao_rsd ~ metric_des_cpl_canonical_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_cpl_canonical_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_cpl_canonical_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_cpl_canonical_f5: desi_dr1_pv_fsigma8 ~ metric_des_cpl_canonical_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_cpl_canonical_f5: said_2020_fsigma8 ~ metric_des_cpl_canonical_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.2933303639532811, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_cpl_canonical_f10 extends metric_des_cpl_canonical {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8046460969 * (
+    if z == 0.035 then 0.515099775303132 else
+    if z == 0.07 then 0.5235047587951078 else
+    if z == 0.38 then 0.5633611125039698 else
+    if z == 0.51 then 0.5651248179122557 else
+    if z == 0.61 then 0.5622263101826185 else
+    if z == 0.698 then 0.5572984663326644 else
+    if z == 1.48 then 0.4725967884147941 else 1 / 0)
+}
+compare boss_metric_des_cpl_canonical_f10: boss_dr12_bao_rsd ~ metric_des_cpl_canonical_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_cpl_canonical_f10: eboss_dr16_qso_bao_rsd ~ metric_des_cpl_canonical_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_cpl_canonical_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_cpl_canonical_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_cpl_canonical_f10: desi_dr1_pv_fsigma8 ~ metric_des_cpl_canonical_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_cpl_canonical_f10: said_2020_fsigma8 ~ metric_des_cpl_canonical_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.2933303639532811, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_cpl_canonical_f15 extends metric_des_cpl_canonical {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7622006558 * (
+    if z == 0.035 then 0.5329666200518229 else
+    if z == 0.07 then 0.5422327431857804 else
+    if z == 0.38 then 0.5901039659590666 else
+    if z == 0.51 then 0.5954102494012012 else
+    if z == 0.61 then 0.5953045165270076 else
+    if z == 0.698 then 0.5928826901841441 else
+    if z == 1.48 then 0.532498993114348 else 1 / 0)
+}
+compare boss_metric_des_cpl_canonical_f15: boss_dr12_bao_rsd ~ metric_des_cpl_canonical_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_cpl_canonical_f15: eboss_dr16_qso_bao_rsd ~ metric_des_cpl_canonical_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_cpl_canonical_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_cpl_canonical_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_cpl_canonical_f15: desi_dr1_pv_fsigma8 ~ metric_des_cpl_canonical_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_cpl_canonical_f15: said_2020_fsigma8 ~ metric_des_cpl_canonical_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+theory metric_des_cpl_buffer extends background {
+  override def h = 67.44293856181739
+  override def norm = 29.835018663092622
+  override def r(z) = 1 / sqrt(0.2915956376159934 * (1+z)^3 + (1-0.2915956376159934) * exp(3 * (1 + (-0.8683445623351534) + (-0.1513836895028704)) * ln(1+z) - 3 * (-0.1513836895028704) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.2915956376159934, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_cpl_buffer_f5 extends metric_des_cpl_buffer {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8782308946 * (
+    if z == 0.035 then 0.4873069285925506 else
+    if z == 0.07 then 0.4944939691824258 else
+    if z == 0.38 then 0.5228131765862164 else
+    if z == 0.51 then 0.5194943188494556 else
+    if z == 0.61 then 0.5126152948765663 else
+    if z == 0.698 then 0.5041326324224433 else
+    if z == 1.48 then 0.3850814648438489 else 1 / 0)
+}
+compare boss_metric_des_cpl_buffer_f5: boss_dr12_bao_rsd ~ metric_des_cpl_buffer_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_cpl_buffer_f5: eboss_dr16_qso_bao_rsd ~ metric_des_cpl_buffer_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_cpl_buffer_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_cpl_buffer_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_cpl_buffer_f5: desi_dr1_pv_fsigma8 ~ metric_des_cpl_buffer_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_cpl_buffer_f5: said_2020_fsigma8 ~ metric_des_cpl_buffer_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.2915956376159934, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_cpl_buffer_f10 extends metric_des_cpl_buffer {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8067425534 * (
+    if z == 0.035 then 0.5134275163162674 else
+    if z == 0.07 then 0.5218750668710687 else
+    if z == 0.38 then 0.5619025912489384 else
+    if z == 0.51 then 0.5637517250675527 else
+    if z == 0.61 then 0.5609458564325001 else
+    if z == 0.698 then 0.556117880327312 else
+    if z == 1.48 then 0.47254410048032963 else 1 / 0)
+}
+compare boss_metric_des_cpl_buffer_f10: boss_dr12_bao_rsd ~ metric_des_cpl_buffer_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_cpl_buffer_f10: eboss_dr16_qso_bao_rsd ~ metric_des_cpl_buffer_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_cpl_buffer_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_cpl_buffer_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_cpl_buffer_f10: desi_dr1_pv_fsigma8 ~ metric_des_cpl_buffer_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_cpl_buffer_f10: said_2020_fsigma8 ~ metric_des_cpl_buffer_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.2915956376159934, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_cpl_buffer_f15 extends metric_des_cpl_buffer {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7639658582 * (
+    if z == 0.035 then 0.5313577989435757 else
+    if z == 0.07 then 0.5406706171625169 else
+    if z == 0.38 then 0.5887352284028975 else
+    if z == 0.51 then 0.594131891480177 else
+    if z == 0.61 then 0.5941220099478965 else
+    if z == 0.698 then 0.5918027660291237 else
+    if z == 1.48 then 0.5325821743888838 else 1 / 0)
+}
+compare boss_metric_des_cpl_buffer_f15: boss_dr12_bao_rsd ~ metric_des_cpl_buffer_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_cpl_buffer_f15: eboss_dr16_qso_bao_rsd ~ metric_des_cpl_buffer_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_cpl_buffer_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_cpl_buffer_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_cpl_buffer_f15: desi_dr1_pv_fsigma8 ~ metric_des_cpl_buffer_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_cpl_buffer_f15: said_2020_fsigma8 ~ metric_des_cpl_buffer_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+theory metric_des_step_fluid_dust025 extends background {
+  override def h = 68.61749978168099
+  override def norm = 29.598037260178703
+  override def r(z) = h * exp(-fluid(1 + z, 3340.7242183783505, 1367.6370579106406, 3.045041932509862) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.25, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_step_fluid_dust025_f5 extends metric_des_step_fluid_dust025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.9272137645 * (
+    if z == 0.035 then 0.4472593557417451 else
+    if z == 0.07 then 0.45636865968402496 else
+    if z == 0.38 then 0.49575778464491793 else
+    if z == 0.51 then 0.4948736788449186 else
+    if z == 0.61 then 0.4894523956105369 else
+    if z == 0.698 then 0.48210629740740396 else
+    if z == 1.48 then 0.37475548545901977 else 1 / 0)
+}
+compare boss_metric_des_step_fluid_dust025_f5: boss_dr12_bao_rsd ~ metric_des_step_fluid_dust025_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_fluid_dust025_f5: eboss_dr16_qso_bao_rsd ~ metric_des_step_fluid_dust025_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_step_fluid_dust025_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_step_fluid_dust025_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_fluid_dust025_f5: desi_dr1_pv_fsigma8 ~ metric_des_step_fluid_dust025_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_fluid_dust025_f5: said_2020_fsigma8 ~ metric_des_step_fluid_dust025_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.25, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_step_fluid_dust025_f10 extends metric_des_step_fluid_dust025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8389961545 * (
+    if z == 0.035 then 0.4764494815539502 else
+    if z == 0.07 then 0.4870803812007929 else
+    if z == 0.38 then 0.5401185589454156 else
+    if z == 0.51 then 0.5449941586960636 else
+    if z == 0.61 then 0.5440144619154571 else
+    if z == 0.698 then 0.5405890760711939 else
+    if z == 1.48 then 0.46920965237877915 else 1 / 0)
+}
+compare boss_metric_des_step_fluid_dust025_f10: boss_dr12_bao_rsd ~ metric_des_step_fluid_dust025_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_fluid_dust025_f10: eboss_dr16_qso_bao_rsd ~ metric_des_step_fluid_dust025_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_fluid_dust025_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_step_fluid_dust025_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_fluid_dust025_f10: desi_dr1_pv_fsigma8 ~ metric_des_step_fluid_dust025_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_fluid_dust025_f10: said_2020_fsigma8 ~ metric_des_step_fluid_dust025_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.25, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_step_fluid_dust025_f15 extends metric_des_step_fluid_dust025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7880931224 * (
+    if z == 0.035 then 0.4962240056932769 else
+    if z == 0.07 then 0.507885693325884 else
+    if z == 0.38 then 0.5701702691671521 else
+    if z == 0.51 then 0.5789477170009303 else
+    if z == 0.61 then 0.5809769232689832 else
+    if z == 0.698 then 0.5802075801455568 else
+    if z == 1.48 then 0.5331965709632072 else 1 / 0)
+}
+compare boss_metric_des_step_fluid_dust025_f15: boss_dr12_bao_rsd ~ metric_des_step_fluid_dust025_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_fluid_dust025_f15: eboss_dr16_qso_bao_rsd ~ metric_des_step_fluid_dust025_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_fluid_dust025_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_step_fluid_dust025_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_fluid_dust025_f15: desi_dr1_pv_fsigma8 ~ metric_des_step_fluid_dust025_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_fluid_dust025_f15: said_2020_fsigma8 ~ metric_des_step_fluid_dust025_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+theory metric_des_step_fluid_dust030 extends background {
+  override def h = 68.45077034925711
+  override def norm = 29.66867585977104
+  override def r(z) = h * exp(-fluid(1 + z, 3294.4486560288974, 1391.059305377839, 3.031522402806583) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.3, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_step_fluid_dust030_f5 extends metric_des_step_fluid_dust030 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8585156026 * (
+    if z == 0.035 then 0.5000939066970074 else
+    if z == 0.07 then 0.5090659890495363 else
+    if z == 0.38 then 0.5418268131338895 else
+    if z == 0.51 then 0.5364742176866184 else
+    if z == 0.61 then 0.527363239763131 else
+    if z == 0.698 then 0.5167053075977467 else
+    if z == 1.48 then 0.3830312156262716 else 1 / 0)
+}
+compare boss_metric_des_step_fluid_dust030_f5: boss_dr12_bao_rsd ~ metric_des_step_fluid_dust030_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_fluid_dust030_f5: eboss_dr16_qso_bao_rsd ~ metric_des_step_fluid_dust030_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_step_fluid_dust030_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_step_fluid_dust030_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_fluid_dust030_f5: desi_dr1_pv_fsigma8 ~ metric_des_step_fluid_dust030_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_fluid_dust030_f5: said_2020_fsigma8 ~ metric_des_step_fluid_dust030_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.3, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_step_fluid_dust030_f10 extends metric_des_step_fluid_dust030 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7907440411 * (
+    if z == 0.035 then 0.5257194149611134 else
+    if z == 0.07 then 0.5360238610137004 else
+    if z == 0.38 then 0.5808740476094536 else
+    if z == 0.51 then 0.5807204275095305 else
+    if z == 0.61 then 0.5756640601332486 else
+    if z == 0.698 then 0.5686186379177863 else
+    if z == 1.48 then 0.46937777690345156 else 1 / 0)
+}
+compare boss_metric_des_step_fluid_dust030_f10: boss_dr12_bao_rsd ~ metric_des_step_fluid_dust030_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_fluid_dust030_f10: eboss_dr16_qso_bao_rsd ~ metric_des_step_fluid_dust030_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_step_fluid_dust030_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_step_fluid_dust030_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_fluid_dust030_f10: desi_dr1_pv_fsigma8 ~ metric_des_step_fluid_dust030_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_fluid_dust030_f10: said_2020_fsigma8 ~ metric_des_step_fluid_dust030_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.3, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_step_fluid_dust030_f15 extends metric_des_step_fluid_dust030 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7501363732 * (
+    if z == 0.035 then 0.5432541936616193 else
+    if z == 0.07 then 0.55447033685552 else
+    if z == 0.38 then 0.6075929172739756 else
+    if z == 0.51 then 0.6109968025021644 else
+    if z == 0.61 then 0.6087148854091408 else
+    if z == 0.698 then 0.604141397091434 else
+    if z == 1.48 then 0.5284621793644869 else 1 / 0)
+}
+compare boss_metric_des_step_fluid_dust030_f15: boss_dr12_bao_rsd ~ metric_des_step_fluid_dust030_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_fluid_dust030_f15: eboss_dr16_qso_bao_rsd ~ metric_des_step_fluid_dust030_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_fluid_dust030_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_step_fluid_dust030_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_fluid_dust030_f15: desi_dr1_pv_fsigma8 ~ metric_des_step_fluid_dust030_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_fluid_dust030_f15: said_2020_fsigma8 ~ metric_des_step_fluid_dust030_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+theory metric_des_step_cpl_canonical extends background {
+  override def h = 69.31755378462266
+  override def norm = 29.319835468354338
+  override def r(z) = 1 / sqrt(0.17947257228210597 * (1+z)^3 + (1-0.17947257228210597) * exp(3 * (1 + (-0.999995) + (1.219997611902157)) * ln(1+z) - 3 * (1.219997611902157) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.17947257228210597, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_step_cpl_canonical_f5 extends metric_des_step_cpl_canonical {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 1.073330306 * (
+    if z == 0.035 then 0.3682388133012369 else
+    if z == 0.07 then 0.37849876638705665 else
+    if z == 0.38 then 0.425098554438258 else
+    if z == 0.51 then 0.42817102985390193 else
+    if z == 0.61 then 0.4265533254676958 else
+    if z == 0.698 then 0.4230442575625884 else
+    if z == 1.48 then 0.3568739227464552 else 1 / 0)
+}
+compare boss_metric_des_step_cpl_canonical_f5: boss_dr12_bao_rsd ~ metric_des_step_cpl_canonical_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_cpl_canonical_f5: eboss_dr16_qso_bao_rsd ~ metric_des_step_cpl_canonical_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_step_cpl_canonical_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_step_cpl_canonical_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_cpl_canonical_f5: desi_dr1_pv_fsigma8 ~ metric_des_step_cpl_canonical_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_cpl_canonical_f5: said_2020_fsigma8 ~ metric_des_step_cpl_canonical_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.17947257228210597, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_step_cpl_canonical_f10 extends metric_des_step_cpl_canonical {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.9368109599 * (
+    if z == 0.035 then 0.4036156002410272 else
+    if z == 0.07 then 0.41585720078560845 else
+    if z == 0.38 then 0.47894207172705244 else
+    if z == 0.51 then 0.48850276455396807 else
+    if z == 0.61 then 0.4917758826527689 else
+    if z == 0.698 then 0.49252305161362137 else
+    if z == 1.48 then 0.4639322373910037 else 1 / 0)
+}
+compare boss_metric_des_step_cpl_canonical_f10: boss_dr12_bao_rsd ~ metric_des_step_cpl_canonical_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_cpl_canonical_f10: eboss_dr16_qso_bao_rsd ~ metric_des_step_cpl_canonical_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_cpl_canonical_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_step_cpl_canonical_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_cpl_canonical_f10: desi_dr1_pv_fsigma8 ~ metric_des_step_cpl_canonical_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_cpl_canonical_f10: said_2020_fsigma8 ~ metric_des_step_cpl_canonical_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+
+-- d=0.17947257228210597, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_step_cpl_canonical_f15 extends metric_des_step_cpl_canonical {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8633235656 * (
+    if z == 0.035 then 0.42724462950120096 else
+    if z == 0.07 then 0.440809821299734 else
+    if z == 0.38 then 0.514905486031832 else
+    if z == 0.51 then 0.5287998194270171 else
+    if z == 0.61 then 0.5353396385917242 else
+    if z == 0.698 then 0.5389296532190064 else
+    if z == 1.48 then 0.5354391284375626 else 1 / 0)
+}
+compare boss_metric_des_step_cpl_canonical_f15: boss_dr12_bao_rsd ~ metric_des_step_cpl_canonical_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_cpl_canonical_f15: eboss_dr16_qso_bao_rsd ~ metric_des_step_cpl_canonical_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_cpl_canonical_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_step_cpl_canonical_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_cpl_canonical_f15: desi_dr1_pv_fsigma8 ~ metric_des_step_cpl_canonical_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_cpl_canonical_f15: said_2020_fsigma8 ~ metric_des_step_cpl_canonical_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+
+theory metric_des_step_cpl_buffer extends background {
+  override def h = 69.28918055773512
+  override def norm = 29.332400311296666
+  override def r(z) = 1 / sqrt(0.16767868422226043 * (1+z)^3 + (1-0.16767868422226043) * exp(3 * (1 + (-0.979995) + (1.2174671812494253)) * ln(1+z) - 3 * (1.2174671812494253) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.16767868422226043, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_step_cpl_buffer_f5 extends metric_des_step_cpl_buffer {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 1.105484276 * (
+    if z == 0.035 then 0.3536105745402708 else
+    if z == 0.07 then 0.36366156146986806 else
+    if z == 0.38 then 0.4110501862570677 else
+    if z == 0.51 then 0.4152670959307625 else
+    if z == 0.61 then 0.41466210104715284 else
+    if z == 0.698 then 0.41209126593807016 else
+    if z == 1.48 then 0.3538847359503452 else 1 / 0)
+}
+compare boss_metric_des_step_cpl_buffer_f5: boss_dr12_bao_rsd ~ metric_des_step_cpl_buffer_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_cpl_buffer_f5: eboss_dr16_qso_bao_rsd ~ metric_des_step_cpl_buffer_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_cpl_buffer_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_step_cpl_buffer_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_cpl_buffer_f5: desi_dr1_pv_fsigma8 ~ metric_des_step_cpl_buffer_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_cpl_buffer_f5: said_2020_fsigma8 ~ metric_des_step_cpl_buffer_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+
+-- d=0.16767868422226043, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_step_cpl_buffer_f10 extends metric_des_step_cpl_buffer {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.9569486795 * (
+    if z == 0.035 then 0.39025943280578396 else
+    if z == 0.07 then 0.4023552672318285 else
+    if z == 0.38 then 0.4667379476073467 else
+    if z == 0.51 then 0.47762182078099497 else
+    if z == 0.61 then 0.48202941224511087 else
+    if z == 0.698 then 0.4838104940471518 else
+    if z == 1.48 then 0.46358898599388426 else 1 / 0)
+}
+compare boss_metric_des_step_cpl_buffer_f10: boss_dr12_bao_rsd ~ metric_des_step_cpl_buffer_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_cpl_buffer_f10: eboss_dr16_qso_bao_rsd ~ metric_des_step_cpl_buffer_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_cpl_buffer_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_step_cpl_buffer_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_cpl_buffer_f10: desi_dr1_pv_fsigma8 ~ metric_des_step_cpl_buffer_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_cpl_buffer_f10: said_2020_fsigma8 ~ metric_des_step_cpl_buffer_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+
+-- d=0.16767868422226043, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_step_cpl_buffer_f15 extends metric_des_step_cpl_buffer {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8782229153 * (
+    if z == 0.035 then 0.4146639486210997 else
+    if z == 0.07 then 0.42812144928802465 else
+    if z == 0.38 then 0.5038204903361408 else
+    if z == 0.51 then 0.5191439019804283 else
+    if z == 0.61 then 0.5268893803143738 else
+    if z == 0.698 then 0.5315684084675675 else
+    if z == 1.48 then 0.5366411691150769 else 1 / 0)
+}
+compare boss_metric_des_step_cpl_buffer_f15: boss_dr12_bao_rsd ~ metric_des_step_cpl_buffer_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_cpl_buffer_f15: eboss_dr16_qso_bao_rsd ~ metric_des_step_cpl_buffer_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_cpl_buffer_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_step_cpl_buffer_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_cpl_buffer_f15: desi_dr1_pv_fsigma8 ~ metric_des_step_cpl_buffer_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_cpl_buffer_f15: said_2020_fsigma8 ~ metric_des_step_cpl_buffer_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+
+theory metric_des_step_exponential_prior025 extends background {
+  override def h = 68.93950932962247
+  override def norm = 29.418874631734855
+  override def r(z) = h * exp(-exponential(1 + z, 1644.6671764429138, 0.3460522274111471) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.25, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_step_exponential_prior025_f5 extends metric_des_step_exponential_prior025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8954986558 * (
+    if z == 0.035 then 0.4485216309450702 else
+    if z == 0.07 then 0.4567890474551184 else
+    if z == 0.38 then 0.4985179641247503 else
+    if z == 0.51 then 0.5018479915727566 else
+    if z == 0.61 then 0.49996171827262886 else
+    if z == 0.698 then 0.4955984146734673 else
+    if z == 1.48 then 0.3938574977274143 else 1 / 0)
+}
+compare boss_metric_des_step_exponential_prior025_f5: boss_dr12_bao_rsd ~ metric_des_step_exponential_prior025_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_exponential_prior025_f5: eboss_dr16_qso_bao_rsd ~ metric_des_step_exponential_prior025_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_step_exponential_prior025_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_step_exponential_prior025_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_exponential_prior025_f5: desi_dr1_pv_fsigma8 ~ metric_des_step_exponential_prior025_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_exponential_prior025_f5: said_2020_fsigma8 ~ metric_des_step_exponential_prior025_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.25, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_step_exponential_prior025_f10 extends metric_des_step_exponential_prior025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8141413093 * (
+    if z == 0.035 then 0.47640595797477386 else
+    if z == 0.07 then 0.4860626537362823 else
+    if z == 0.38 then 0.5408197702091565 else
+    if z == 0.51 then 0.5499828105221759 else
+    if z == 0.61 then 0.5527203979240832 else
+    if z == 0.698 then 0.5525168553438718 else
+    if z == 1.48 then 0.489846445960652 else 1 / 0)
+}
+compare boss_metric_des_step_exponential_prior025_f10: boss_dr12_bao_rsd ~ metric_des_step_exponential_prior025_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_exponential_prior025_f10: eboss_dr16_qso_bao_rsd ~ metric_des_step_exponential_prior025_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_exponential_prior025_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_step_exponential_prior025_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_exponential_prior025_f10: desi_dr1_pv_fsigma8 ~ metric_des_step_exponential_prior025_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_exponential_prior025_f10: said_2020_fsigma8 ~ metric_des_step_exponential_prior025_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+
+-- d=0.25, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_step_exponential_prior025_f15 extends metric_des_step_exponential_prior025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7671238039 * (
+    if z == 0.035 then 0.49518017274829446 else
+    if z == 0.07 then 0.5057722551526121 else
+    if z == 0.38 then 0.5693011171640413 else
+    if z == 0.51 then 0.5823914617361097 else
+    if z == 0.61 then 0.5882422443680964 else
+    if z == 0.698 then 0.5908394237380002 else
+    if z == 1.48 then 0.554474763082864 else 1 / 0)
+}
+compare boss_metric_des_step_exponential_prior025_f15: boss_dr12_bao_rsd ~ metric_des_step_exponential_prior025_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_exponential_prior025_f15: eboss_dr16_qso_bao_rsd ~ metric_des_step_exponential_prior025_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_exponential_prior025_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_step_exponential_prior025_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_exponential_prior025_f15: desi_dr1_pv_fsigma8 ~ metric_des_step_exponential_prior025_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_exponential_prior025_f15: said_2020_fsigma8 ~ metric_des_step_exponential_prior025_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+
+theory metric_des_step_indexpower_prior025 extends background {
+  override def h = 69.3479018439958
+  override def norm = 29.1878566563101
+  override def r(z) = h * exp(-indexpower(1 + z, 4809.131490164476, 0.5937004292706631) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+
+-- d=0.25, initial D'= 0.5 at D=1 and z=2.5
+theory metric_des_step_indexpower_prior025_f5 extends metric_des_step_indexpower_prior025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8840602994 * (
+    if z == 0.035 then 0.4495623727525493 else
+    if z == 0.07 then 0.458264163967886 else
+    if z == 0.38 then 0.5020690789745373 else
+    if z == 0.51 then 0.5055107674529881 else
+    if z == 0.61 then 0.5035074731960885 else
+    if z == 0.698 then 0.49893601719669073 else
+    if z == 1.48 then 0.3943094625351338 else 1 / 0)
+}
+compare boss_metric_des_step_indexpower_prior025_f5: boss_dr12_bao_rsd ~ metric_des_step_indexpower_prior025_f5
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_indexpower_prior025_f5: eboss_dr16_qso_bao_rsd ~ metric_des_step_indexpower_prior025_f5
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect conflict
+  by gaussian_ldlt
+compare lrg_metric_des_step_indexpower_prior025_f5: eboss_lrg_dr16_bao_rsd ~ metric_des_step_indexpower_prior025_f5
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_indexpower_prior025_f5: desi_dr1_pv_fsigma8 ~ metric_des_step_indexpower_prior025_f5
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_indexpower_prior025_f5: said_2020_fsigma8 ~ metric_des_step_indexpower_prior025_f5
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect conflict
+  by gaussian_ldlt
+
+-- d=0.25, initial D'= 1.0 at D=1 and z=2.5
+theory metric_des_step_indexpower_prior025_f10 extends metric_des_step_indexpower_prior025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.8049105488 * (
+    if z == 0.035 then 0.47700533290197633 else
+    if z == 0.07 then 0.48710069231312575 else
+    if z == 0.38 then 0.5439445685440684 else
+    if z == 0.51 then 0.5532075974867386 else
+    if z == 0.61 then 0.5558129401598145 else
+    if z == 0.698 then 0.5553837600666901 else
+    if z == 1.48 then 0.48959821912203716 else 1 / 0)
+}
+compare boss_metric_des_step_indexpower_prior025_f10: boss_dr12_bao_rsd ~ metric_des_step_indexpower_prior025_f10
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_indexpower_prior025_f10: eboss_dr16_qso_bao_rsd ~ metric_des_step_indexpower_prior025_f10
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_indexpower_prior025_f10: eboss_lrg_dr16_bao_rsd ~ metric_des_step_indexpower_prior025_f10
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_indexpower_prior025_f10: desi_dr1_pv_fsigma8 ~ metric_des_step_indexpower_prior025_f10
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_indexpower_prior025_f10: said_2020_fsigma8 ~ metric_des_step_indexpower_prior025_f10
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+
+-- d=0.25, initial D'= 1.5 at D=1 and z=2.5
+theory metric_des_step_indexpower_prior025_f15 extends metric_des_step_indexpower_prior025 {
+  assume ontology.cold_dark_matter, regime.template_near_fiducial, regime.geometry,
+      numeric.integration, calibration.unknown_scale, regime.late_dust, regime.velocity_index,
+      calibration.boss_amplitude
+  predict bao.d_m_over_r_d(z) = norm * radial(z)
+  predict bao.d_h_over_r_d(z) = norm * r(z)
+  predict bao.boss_dm_scaled_mpc(z) = boss_dr12_dm_coordinate(norm * radial(z))
+  predict bao.boss_h_scaled_km_s_mpc(z) = boss_dr12_h_coordinate(norm * r(z))
+  predict growth.f_sigma8(z) = 0.7590110885 * (
+    if z == 0.035 then 0.49550486906141833 else
+    if z == 0.07 then 0.5065396448142713 else
+    if z == 0.38 then 0.5721731972804641 else
+    if z == 0.51 then 0.5853604420448922 else
+    if z == 0.61 then 0.5910725066265232 else
+    if z == 0.698 then 0.59343567045305 else
+    if z == 1.48 then 0.5538331918971773 else 1 / 0)
+}
+compare boss_metric_des_step_indexpower_prior025_f15: boss_dr12_bao_rsd ~ metric_des_step_indexpower_prior025_f15
+  assuming regime.boss_dr12_reconstruction_and_rsd
+  accept chi2 <= 16.919
+  expect compared
+  by gaussian_ldlt
+compare qso_metric_des_step_indexpower_prior025_f15: eboss_dr16_qso_bao_rsd ~ metric_des_step_indexpower_prior025_f15
+  assuming regime.eboss_dr16_qso_template
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare lrg_metric_des_step_indexpower_prior025_f15: eboss_lrg_dr16_bao_rsd ~ metric_des_step_indexpower_prior025_f15
+  assuming regime.eboss_gr_reconstruction
+  accept chi2 <= 7.815
+  expect compared
+  by gaussian_ldlt
+compare desi_metric_des_step_indexpower_prior025_f15: desi_dr1_pv_fsigma8 ~ metric_des_step_indexpower_prior025_f15
+  assuming regime.desi_dr1_pv_templates
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
+compare said_metric_des_step_indexpower_prior025_f15: said_2020_fsigma8 ~ metric_des_step_indexpower_prior025_f15
+  assuming calibration.said_2020_field_and_distances
+  accept chi2 <= 3.841
+  expect compared
+  by gaussian_ldlt
