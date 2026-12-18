@@ -1,0 +1,94 @@
+-- Conditional flat LCDM. E2 = H(z)^2/H0^2, w is the matter fraction.
+-- Positive square root. Same redshift and angular transfer as forest_limits.
+-- Forward distance uses the continuous integral. The proof checks the signs at
+-- the endpoints. The monotone-integral implication is explained in METHODS.
+def hi = 2.33
+def c3(t) = (1+t)^3 - 1
+def e2(w,t) = 1 + w*c3(t)
+def R2(w) = e2(w,0.7) / e2(w,1.5)
+def inv_m(r) = (1-r^2) / (r^2*c3(1.5)-c3(0.7))
+def measured(w) = integral(t in range(0,hi), sqrt(e2(w,hi)/e2(w,t)))
+
+claim positive: forall w in [0,1], forall t in [0,2.33], e2(w,t) > 0
+  expect conditional_result
+  by interval_enclosure
+claim ordering: forall w in [0,1], forall v in [0,1], forall t in [0,2.33],
+  e2(v,hi)*e2(w,t)-e2(w,hi)*e2(v,t) ==
+    (v-w)*(hi-t)*((1+hi)^2+(1+t)*(1+hi)+(1+t)^2)
+  expect conditional_result
+  by exact_symbolic
+claim decreasing: forall w in [0,1], forall v in [0,1],
+  e2(w,0.7)*e2(v,1.5)-e2(v,0.7)*e2(w,1.5) == (v-w)*(c3(1.5)-c3(0.7))
+  expect conditional_result
+  by exact_symbolic
+claim recover: forall r in [0.56,0.8], R2(inv_m(r)) == r^2
+  expect conditional_result
+  by exact_symbolic
+-- Nominal separate cuts. Not a joint test or a significance.
+-- Add smooth subhorizon GR dust with a regular growing solution and
+-- a cosmological constant. Same positive sigma8 convention for QSO
+-- and velocity. Flat distances, common positive radial/transverse scale.
+-- The growing integral, series, monotonicity and tail bound are derived
+-- in METHODS. Here evaluate the bounds at all cell ends and the support
+-- plane of the reported quasar ellipsoid. No distance scale is supplied.
+def fq(w) = integral(t in range(0,1.48), sqrt(e2(w,1.48)/e2(w,t)))
+def tval(w,z) = (1-w)/e2(w,z)
+claim q_order: forall w in [0,1], forall v in [0,1], forall t in [0,1.48],
+  e2(v,1.48)*e2(w,t)-e2(w,1.48)*e2(v,t) ==
+    (v-w)*(1.48-t)*(2.48^2+(1+t)*2.48+(1+t)^2)
+  expect conditional_result
+  by exact_symbolic
+def lower(t) = (1-t)*(1 + (2 / 11)*3/2*t^1 + (18 / 187)*3/2*t^2 + (270 / 4301)*3/2*t^3 + (5670 / 124729)*3/2*t^4 + (4374 / 124729)*3/2*t^5 + (13122 / 464899)*3/2*t^6 + (511758 / 21850253)*3/2*t^7 + (23029110 / 1158063409)*3/2*t^8 + (69087330 / 4019161243)*3/2*t^9 + (60584274 / 4019161243)*3/2*t^10 + (3816809262 / 285360448253)*3/2*t^11 + (1635775398 / 136476736121)*3/2*t^12 + (122683154850 / 11327569098043)*3/2*t^13 + (9937335542850 / 1008153649725827)*3/2*t^14 + (313810596090 / 34763918956063)*3/2*t^15 + (29184385436370 / 3511155814562363)*3/2*t^16)
+def upper(t) = lower(t)+3/2*(262659468927330 / 34153970196197531)*t^17
+claim forest_floor:
+    measured(0.2752)<4.572-3*0.046
+  expect conditional_result
+  by certified_quadrature
+claim quasar_floor:
+    fq(0.2752)>2.2845
+  expect conditional_result
+  by certified_quadrature
+def lam = 0.023
+def qlo = 2.2845
+def smax = 0.391
+def qmin = 0.943*smax
+def mean = 30.21*(-lam) + 13.23*(lam*qlo) + 0.462*1
+def varq = (0.62274104)*(-lam)*(-lam) + (0.01424418)*(-lam)*(lam*qlo) + (0.0225684)*(-lam)*1 + (0.01424418)*(lam*qlo)*(-lam) + (0.21952648)*(lam*qlo)*(lam*qlo) + (-0.00731532)*(lam*qlo)*1 + (0.0225684)*1*(-lam) + (-0.00731532)*1*(lam*qlo) + (0.00201957)*1*1
+claim said_support:
+    smax>0.338 and (smax-0.338)^2>3.841*0.027^2
+  expect conditional_result
+  by exact_rational
+claim quasar_support:
+    lam>0 and mean>qmin and varq>0 and (mean-qmin)^2>7.815*varq
+  expect conditional_result
+  by exact_rational
+claim cell_0:
+    0 < 0.2752 and 0.2752 < 0.28 and 0.28 <= 1 and
+    lower(tval(0.2752,0.035))>0 and
+    1.035*upper(tval(0.28,1.48)) < 0.942*2.48*lower(tval(0.2752,0.035))
+  expect conditional_result
+  by exact_rational
+claim cell_1:
+    0 < 0.28 and 0.28 < 0.29 and 0.29 <= 1 and
+    lower(tval(0.28,0.035))>0 and
+    1.035*upper(tval(0.29,1.48)) < 0.942*2.48*lower(tval(0.28,0.035))
+  expect conditional_result
+  by exact_rational
+claim cell_2:
+    0 < 0.29 and 0.29 < 0.32 and 0.32 <= 1 and
+    lower(tval(0.29,0.035))>0 and
+    1.035*upper(tval(0.32,1.48)) < 0.942*2.48*lower(tval(0.29,0.035))
+  expect conditional_result
+  by exact_rational
+claim cell_3:
+    0 < 0.32 and 0.32 < 0.4 and 0.4 <= 1 and
+    lower(tval(0.32,0.035))>0 and
+    1.035*upper(tval(0.4,1.48)) < 0.942*2.48*lower(tval(0.32,0.035))
+  expect conditional_result
+  by exact_rational
+claim cell_4:
+    0 < 0.4 and 0.4 < 1 and 1 <= 1 and
+    lower(tval(0.4,0.035))>0 and
+    1.035*upper(tval(1,1.48)) < 0.942*2.48*lower(tval(0.4,0.035))
+  expect conditional_result
+  by exact_rational
