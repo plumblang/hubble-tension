@@ -1,0 +1,682 @@
+-- Formal dust limit, no radiation. u=sqrt(a), S=w+(1-w)*u^6,
+-- y=sqrt(S), L=1+2 b integral from u to 1 of 1/y, L'= -2b/y.
+-- B=E^2*a^3. The total enthalpy per x^3 is C=B-u B'/6.
+def B(S,L) = S*L^4
+def C(u,w,b,L,y) = w*L^4+4*b*u*y*L^3/3
+def horizon(w) = integral(u in range(0,1),2/sqrt(w+(1-w)*u^6))
+def limit(w,b) = 1+b*horizon(w)
+def matter(w,b) = w*limit(w,b)^4
+claim pressure:
+    forall u in [0,1], forall w in [0.2,0.95], forall b in [-0.25,0],
+    forall L in [0.4,1], forall S in [0.2,1], forall y in [0.4,1],
+      B(w+(1-w)*u^6,L)-u*(6*(1-w)*u^5*deriv(S,B(S,L))
+      -2*b*deriv(L,B(y^2,L))/y)/6==C(u,w,b,L,y)
+  expect conditional_result
+  by exact_symbolic
+claim kinetic:
+    forall u in [0,1], forall w in [0.2,0.95], forall b in [-0.25,0],
+    forall L in [0.4,1], forall H in [0.4,1], forall y in [0.4,1],
+      C(u,w,b,L,y)-w*H^4==
+      w*(L-H)*(1+H/L+(H/L)^2+(H/L)^3)*L^3+4*b*u*y*L^3/3
+  expect conditional_result
+  by exact_symbolic
+-- H=L(0) here. H/L>=0.9 on the two selected negative-b trajectories.
+-- L-H >= -2 b u/y by monotonicity of S. Thus the bracket is enough.
+claim sign:
+    forall w in [0.33,0.34], forall r in [0.9,1], forall S in [0.33,1],
+      2*w*(1+r+r^2+r^3) - 4*S/3 > 0
+  expect conditional_result
+  by interval_enclosure
+-- External growth integrations and Cholesky transforms. A fit is a single
+-- positive sigma8 satisfying each ellipsoid, with no independence assumption.
+-- A failed pair has costs above the cuts at the separating sigma8. The
+-- quasar cost has negative slope there, the velocity cost positive slope.
+claim horizon_low_lo:
+    horizon(0.33111487503293274)>3.174997756754463
+  expect conditional_result
+  by certified_quadrature
+claim horizon_low_hi:
+    horizon(0.33111487503293274)<3.174997758754463
+  expect conditional_result
+  by certified_quadrature
+claim limit_low_lo:
+    limit(0.33111487503293274,-0.013978473814533713)>0.955618375982026
+  expect conditional_result
+  by certified_quadrature
+claim limit_low_hi:
+    limit(0.33111487503293274,-0.013978473814533713)<0.955618377982026
+  expect conditional_result
+  by certified_quadrature
+claim matter_low_lo:
+    matter(0.33111487503293274,-0.013978473814533713)>0.27613195091255904
+  expect conditional_result
+  by certified_quadrature
+claim matter_low_hi:
+    matter(0.33111487503293274,-0.013978473814533713)<0.2761319529125591
+  expect conditional_result
+  by certified_quadrature
+claim branch_low:
+    0.33111487503293274>0.33 and 0.33111487503293274<0.34 and 0.955618375982026>0.9 and -0.013978473814533713<0
+  expect conditional_result
+  by exact_rational
+def cost_low_boss(s) = (((((0.0)*s+(-0.5253911022496343))^2 + ((0.0)*s+(1.6232940067819746))^2) + (((13.755755361323821)*s+(-12.623490003791142))^2 + ((0.698715399210232)*s+(-1.5492216994850272))^2)) + ((((0.8065542804403572)*s+(-0.9744711570644077))^2 + ((10.906965935656851)*s+(-7.985340220030134))^2) + (((0.5057299549088448)*s+(-0.4521015415636604))^2 + (((0.9315616415047726)*s+(-1.204007262963944))^2 + ((11.569742492606629)*s+(-8.875277856707214))^2))))
+def cost_low_qso(s) = (((0.0)*s+(-0.7493954610922043))^2 + (((0.0)*s+(-1.0739139474338943))^2 + ((15.01090498971515)*s+(-15.101936385189436))^2))
+def cost_low_lrg(s) = (((0.0)*s+(-1.608031585036558))^2 + (((0.0)*s+(-0.1970312806242219))^2 + ((12.589107045032375)*s+(-10.690207611412722))^2))
+def cost_low_wiggle(s) = ((((-0.0000000000000004532389630784278)*s+(0.36986648049669385))^2 + (((-0.00000000000000024463222256093994)*s+(1.2984738624388696))^2 + ((0.00000000000000018733970448737605)*s+(-0.12079133500465097))^2)) + (((10.113525695557616)*s+(-7.951011391559913))^2 + (((8.916360190434474)*s+(-7.5640276655610155))^2 + ((11.129440606441326)*s+(-10.125811331138598))^2)))
+def cost_low_desi(s) = ((9.258344246792742)*s+(-8.206204379562044))^2
+def cost_low_said(s) = ((18.426145102744023)*s+(-12.518518518518519))^2
+claim separate_low_nominal:
+    cost_low_qso((1017049426922117 / 1250000000000000))>7.815 and
+    cost_low_qso((1017049426922117 / 1250000000000000)+1)-cost_low_qso((1017049426922117 / 1250000000000000)-1)<0 and
+    cost_low_said((1017049426922117 / 1250000000000000))>3.841 and
+    cost_low_said((1017049426922117 / 1250000000000000)+1)-cost_low_said((1017049426922117 / 1250000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+claim shared_low_wide:
+    (4018606921256057 / 5000000000000000)>0 and
+    cost_low_boss((4018606921256057 / 5000000000000000)) < 29.935194980155444 and
+    cost_low_qso((4018606921256057 / 5000000000000000)) < 17.951954885819603 and
+    cost_low_lrg((4018606921256057 / 5000000000000000)) < 17.951954885819603 and
+    cost_low_wiggle((4018606921256057 / 5000000000000000)) < 24.351183562792567 and
+    cost_low_desi((4018606921256057 / 5000000000000000)) < 12.312230096128078 and
+    cost_low_said((4018606921256057 / 5000000000000000)) < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim shared_low_omit_said:
+    (4535764490447151 / 5000000000000000)>0 and
+    cost_low_boss((4535764490447151 / 5000000000000000)) < 16.919 and
+    cost_low_qso((4535764490447151 / 5000000000000000)) < 7.815 and
+    cost_low_lrg((4535764490447151 / 5000000000000000)) < 7.815 and
+    cost_low_wiggle((4535764490447151 / 5000000000000000)) < 12.592 and
+    cost_low_desi((4535764490447151 / 5000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+claim shared_low_omit_qso:
+    (7316983614807773 / 10000000000000000)>0 and
+    cost_low_boss((7316983614807773 / 10000000000000000)) < 16.919 and
+    cost_low_lrg((7316983614807773 / 10000000000000000)) < 7.815 and
+    cost_low_wiggle((7316983614807773 / 10000000000000000)) < 12.592 and
+    cost_low_desi((7316983614807773 / 10000000000000000)) < 3.841 and
+    cost_low_said((7316983614807773 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_low_stiskalek_cf4_w_linear(s) = ((23.42835356868592)*s+(-19.71428571428571))^2
+claim shared_low_stiskalek_cf4_w_linear:
+    (4416629782611349 / 5000000000000000)>0 and
+    cost_low_boss((4416629782611349 / 5000000000000000)) < 16.919 and
+    cost_low_qso((4416629782611349 / 5000000000000000)) < 7.815 and
+    cost_low_lrg((4416629782611349 / 5000000000000000)) < 7.815 and
+    cost_low_wiggle((4416629782611349 / 5000000000000000)) < 12.592 and
+    cost_low_stiskalek_cf4_w_linear((4416629782611349 / 5000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_low_stiskalek_cf4_w_quadratic(s) = ((23.42835356868592)*s+(-19.666666666666664))^2
+claim shared_low_stiskalek_cf4_w_quadratic:
+    (8823096869094811 / 10000000000000000)>0 and
+    cost_low_boss((8823096869094811 / 10000000000000000)) < 16.919 and
+    cost_low_qso((8823096869094811 / 10000000000000000)) < 7.815 and
+    cost_low_lrg((8823096869094811 / 10000000000000000)) < 7.815 and
+    cost_low_wiggle((8823096869094811 / 10000000000000000)) < 12.592 and
+    cost_low_stiskalek_cf4_w_quadratic((8823096869094811 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_low_stiskalek_cf4_i_linear(s) = ((22.43439663166326)*s+(-18.772727272727273))^2
+claim shared_low_stiskalek_cf4_i_linear:
+    (1765670161489509 / 2000000000000000)>0 and
+    cost_low_boss((1765670161489509 / 2000000000000000)) < 16.919 and
+    cost_low_qso((1765670161489509 / 2000000000000000)) < 7.815 and
+    cost_low_lrg((1765670161489509 / 2000000000000000)) < 7.815 and
+    cost_low_wiggle((1765670161489509 / 2000000000000000)) < 12.592 and
+    cost_low_stiskalek_cf4_i_linear((1765670161489509 / 2000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_low_stiskalek_cf4_i_quadratic(s) = ((22.43439663166326)*s+(-18.636363636363637))^2
+claim shared_low_stiskalek_cf4_i_quadratic:
+    (8797959164070077 / 10000000000000000)>0 and
+    cost_low_boss((8797959164070077 / 10000000000000000)) < 16.919 and
+    cost_low_qso((8797959164070077 / 10000000000000000)) < 7.815 and
+    cost_low_lrg((8797959164070077 / 10000000000000000)) < 7.815 and
+    cost_low_wiggle((8797959164070077 / 10000000000000000)) < 12.592 and
+    cost_low_stiskalek_cf4_i_quadratic((8797959164070077 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_low_stiskalek_pp_linear(s) = ((18.32551041815703)*s+(-16.296296296296298))^2
+claim shared_low_stiskalek_pp_linear:
+    (4535764490447151 / 5000000000000000)>0 and
+    cost_low_boss((4535764490447151 / 5000000000000000)) < 16.919 and
+    cost_low_qso((4535764490447151 / 5000000000000000)) < 7.815 and
+    cost_low_lrg((4535764490447151 / 5000000000000000)) < 7.815 and
+    cost_low_wiggle((4535764490447151 / 5000000000000000)) < 12.592 and
+    cost_low_stiskalek_pp_linear((4535764490447151 / 5000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_low_stiskalek_pp_quadratic(s) = ((17.67102790322285)*s+(-15.178571428571427))^2
+claim shared_low_stiskalek_pp_quadratic:
+    (9056938115660729 / 10000000000000000)>0 and
+    cost_low_boss((9056938115660729 / 10000000000000000)) < 16.919 and
+    cost_low_qso((9056938115660729 / 10000000000000000)) < 7.815 and
+    cost_low_lrg((9056938115660729 / 10000000000000000)) < 7.815 and
+    cost_low_wiggle((9056938115660729 / 10000000000000000)) < 12.592 and
+    cost_low_stiskalek_pp_quadratic((9056938115660729 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_low_stiskalek_sdss_linear(s) = ((31.131213839880942)*s+(-25.749999999999996))^2
+claim shared_low_stiskalek_sdss_linear:
+    (4329065996686769 / 5000000000000000)>0 and
+    cost_low_boss((4329065996686769 / 5000000000000000)) < 16.919 and
+    cost_low_qso((4329065996686769 / 5000000000000000)) < 7.815 and
+    cost_low_lrg((4329065996686769 / 5000000000000000)) < 7.815 and
+    cost_low_wiggle((4329065996686769 / 5000000000000000)) < 12.592 and
+    cost_low_stiskalek_sdss_linear((4329065996686769 / 5000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_low_stiskalek_sdss_quadratic(s) = ((33.20662809587301)*s+(-24.866666666666667))^2
+claim separate_low_stiskalek_sdss_quadratic:
+    cost_low_qso((824697063511959 / 1000000000000000))>7.815 and
+    cost_low_qso((824697063511959 / 1000000000000000)+1)-cost_low_qso((824697063511959 / 1000000000000000)-1)<0 and
+    cost_low_stiskalek_sdss_quadratic((824697063511959 / 1000000000000000))>3.841 and
+    cost_low_stiskalek_sdss_quadratic((824697063511959 / 1000000000000000)+1)-cost_low_stiskalek_sdss_quadratic((824697063511959 / 1000000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+def cost_low_stiskalek_6df_linear(s) = ((31.09411985913367)*s+(-23.6875))^2
+claim separate_low_stiskalek_6df_linear:
+    cost_low_qso((333271475913867 / 400000000000000))>7.815 and
+    cost_low_qso((333271475913867 / 400000000000000)+1)-cost_low_qso((333271475913867 / 400000000000000)-1)<0 and
+    cost_low_stiskalek_6df_linear((333271475913867 / 400000000000000))>3.841 and
+    cost_low_stiskalek_6df_linear((333271475913867 / 400000000000000)+1)-cost_low_stiskalek_6df_linear((333271475913867 / 400000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+def cost_low_stiskalek_6df_quadratic(s) = ((33.167061183075916)*s+(-20.066666666666666))^2
+claim separate_low_stiskalek_6df_quadratic:
+    cost_low_qso((3764089952318501 / 5000000000000000))>7.815 and
+    cost_low_qso((3764089952318501 / 5000000000000000)+1)-cost_low_qso((3764089952318501 / 5000000000000000)-1)<0 and
+    cost_low_stiskalek_6df_quadratic((3764089952318501 / 5000000000000000))>3.841 and
+    cost_low_stiskalek_6df_quadratic((3764089952318501 / 5000000000000000)+1)-cost_low_stiskalek_6df_quadratic((3764089952318501 / 5000000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+claim horizon_high_lo:
+    horizon(0.33111487503293274)>3.174997756754463
+  expect conditional_result
+  by certified_quadrature
+claim horizon_high_hi:
+    horizon(0.33111487503293274)<3.174997758754463
+  expect conditional_result
+  by certified_quadrature
+claim limit_high_lo:
+    limit(0.33111487503293274,-0.026269668670971434)>0.916593859872713
+  expect conditional_result
+  by certified_quadrature
+claim limit_high_hi:
+    limit(0.33111487503293274,-0.026269668670971434)<0.916593861872713
+  expect conditional_result
+  by certified_quadrature
+claim matter_high_lo:
+    matter(0.33111487503293274,-0.026269668670971434)>0.23371493513146013
+  expect conditional_result
+  by certified_quadrature
+claim matter_high_hi:
+    matter(0.33111487503293274,-0.026269668670971434)<0.23371493713146013
+  expect conditional_result
+  by certified_quadrature
+claim branch_high:
+    0.33111487503293274>0.33 and 0.33111487503293274<0.34 and 0.916593859872713>0.9 and -0.026269668670971434<0
+  expect conditional_result
+  by exact_rational
+def cost_high_boss(s) = (((((0.0)*s+(-0.23867644160366527))^2 + ((0.0)*s+(1.1719103802392732))^2) + (((12.79598479242822)*s+(-12.62541598213636))^2 + ((0.649964424903025)*s+(-1.2228766795932828))^2)) + ((((0.7502791403081087)*s+(-1.4320039178105992))^2 + ((10.293620774577487)*s+(-7.999664827440084))^2) + (((0.46641660630545073)*s+(-0.12111774473859728))^2 + (((0.8727624449528327)*s+(-1.6631790451098165))^2 + ((10.966410238887065)*s+(-8.91885805663294))^2))))
+def cost_high_qso(s) = (((0.0)*s+(-0.2815732214282754))^2 + (((0.0)*s+(-0.4107914843233483))^2 + ((14.746518077641259)*s+(-15.177255685636693))^2))
+def cost_high_lrg(s) = (((0.0)*s+(-1.1996750042680497))^2 + (((0.0)*s+(0.5318526661481475))^2 + ((11.939746093585304)*s+(-10.667706698228479))^2))
+def cost_high_wiggle(s) = ((((-0.00000000000000004771830170896408)*s+(0.32059797644422566))^2 + (((-0.0000000000000006715490129909064)*s+(1.2284240173584828))^2 + ((0.0000000000000006544906649802714)*s+(-0.18432618860319572))^2)) + (((9.444858306202455)*s+(-7.898353642341889))^2 + (((8.471736503178114)*s+(-7.479163513956616))^2 + ((10.573659216300687)*s+(-10.001477172935823))^2)))
+def cost_high_desi(s) = ((8.42235486771602)*s+(-8.206204379562044))^2
+def cost_high_said(s) = ((16.7167234924375)*s+(-12.518518518518519))^2
+claim shared_high_nominal:
+    (8543851752262643 / 10000000000000000)>0 and
+    cost_high_boss((8543851752262643 / 10000000000000000)) < 16.919 and
+    cost_high_qso((8543851752262643 / 10000000000000000)) < 7.815 and
+    cost_high_lrg((8543851752262643 / 10000000000000000)) < 7.815 and
+    cost_high_wiggle((8543851752262643 / 10000000000000000)) < 12.592 and
+    cost_high_desi((8543851752262643 / 10000000000000000)) < 3.841 and
+    cost_high_said((8543851752262643 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+claim shared_high_wide:
+    (8513225768461681 / 10000000000000000)>0 and
+    cost_high_boss((8513225768461681 / 10000000000000000)) < 29.935194980155444 and
+    cost_high_qso((8513225768461681 / 10000000000000000)) < 17.951954885819603 and
+    cost_high_lrg((8513225768461681 / 10000000000000000)) < 17.951954885819603 and
+    cost_high_wiggle((8513225768461681 / 10000000000000000)) < 24.351183562792567 and
+    cost_high_desi((8513225768461681 / 10000000000000000)) < 12.312230096128078 and
+    cost_high_said((8513225768461681 / 10000000000000000)) < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim shared_high_omit_said:
+    (188341839394669 / 200000000000000)>0 and
+    cost_high_boss((188341839394669 / 200000000000000)) < 16.919 and
+    cost_high_qso((188341839394669 / 200000000000000)) < 7.815 and
+    cost_high_lrg((188341839394669 / 200000000000000)) < 7.815 and
+    cost_high_wiggle((188341839394669 / 200000000000000)) < 12.592 and
+    cost_high_desi((188341839394669 / 200000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+claim shared_high_omit_qso:
+    (8038704656023113 / 10000000000000000)>0 and
+    cost_high_boss((8038704656023113 / 10000000000000000)) < 16.919 and
+    cost_high_lrg((8038704656023113 / 10000000000000000)) < 7.815 and
+    cost_high_wiggle((8038704656023113 / 10000000000000000)) < 12.592 and
+    cost_high_desi((8038704656023113 / 10000000000000000)) < 3.841 and
+    cost_high_said((8038704656023113 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_high_stiskalek_cf4_w_linear(s) = ((21.224784250348886)*s+(-19.71428571428571))^2
+claim shared_high_stiskalek_cf4_w_linear:
+    (9319203036135463 / 10000000000000000)>0 and
+    cost_high_boss((9319203036135463 / 10000000000000000)) < 16.919 and
+    cost_high_qso((9319203036135463 / 10000000000000000)) < 7.815 and
+    cost_high_lrg((9319203036135463 / 10000000000000000)) < 7.815 and
+    cost_high_wiggle((9319203036135463 / 10000000000000000)) < 12.592 and
+    cost_high_stiskalek_cf4_w_linear((9319203036135463 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_high_stiskalek_cf4_w_quadratic(s) = ((21.224784250348886)*s+(-19.666666666666664))^2
+claim shared_high_stiskalek_cf4_w_quadratic:
+    (9307985243045701 / 10000000000000000)>0 and
+    cost_high_boss((9307985243045701 / 10000000000000000)) < 16.919 and
+    cost_high_qso((9307985243045701 / 10000000000000000)) < 7.815 and
+    cost_high_lrg((9307985243045701 / 10000000000000000)) < 7.815 and
+    cost_high_wiggle((9307985243045701 / 10000000000000000)) < 12.592 and
+    cost_high_stiskalek_cf4_w_quadratic((9307985243045701 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_high_stiskalek_cf4_i_linear(s) = ((20.332333229865856)*s+(-18.772727272727273))^2
+claim shared_high_stiskalek_cf4_i_linear:
+    (9311773145109803 / 10000000000000000)>0 and
+    cost_high_boss((9311773145109803 / 10000000000000000)) < 16.919 and
+    cost_high_qso((9311773145109803 / 10000000000000000)) < 7.815 and
+    cost_high_lrg((9311773145109803 / 10000000000000000)) < 7.815 and
+    cost_high_wiggle((9311773145109803 / 10000000000000000)) < 12.592 and
+    cost_high_stiskalek_cf4_i_linear((9311773145109803 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_high_stiskalek_cf4_i_quadratic(s) = ((20.332333229865856)*s+(-18.636363636363637))^2
+claim shared_high_stiskalek_cf4_i_quadratic:
+    (4639119727006239 / 5000000000000000)>0 and
+    cost_high_boss((4639119727006239 / 5000000000000000)) < 16.919 and
+    cost_high_qso((4639119727006239 / 5000000000000000)) < 7.815 and
+    cost_high_lrg((4639119727006239 / 5000000000000000)) < 7.815 and
+    cost_high_wiggle((4639119727006239 / 5000000000000000)) < 12.592 and
+    cost_high_stiskalek_cf4_i_quadratic((4639119727006239 / 5000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_high_stiskalek_pp_linear(s) = ((16.61367513735979)*s+(-16.296296296296298))^2
+claim shared_high_stiskalek_pp_linear:
+    (9518396791115327 / 10000000000000000)>0 and
+    cost_high_boss((9518396791115327 / 10000000000000000)) < 16.919 and
+    cost_high_qso((9518396791115327 / 10000000000000000)) < 7.815 and
+    cost_high_lrg((9518396791115327 / 10000000000000000)) < 7.815 and
+    cost_high_wiggle((9518396791115327 / 10000000000000000)) < 12.592 and
+    cost_high_stiskalek_pp_linear((9518396791115327 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_high_stiskalek_pp_quadratic(s) = ((16.0203295967398)*s+(-15.178571428571427))^2
+claim shared_high_stiskalek_pp_quadratic:
+    (188341839394669 / 200000000000000)>0 and
+    cost_high_boss((188341839394669 / 200000000000000)) < 16.919 and
+    cost_high_qso((188341839394669 / 200000000000000)) < 7.815 and
+    cost_high_lrg((188341839394669 / 200000000000000)) < 7.815 and
+    cost_high_wiggle((188341839394669 / 200000000000000)) < 12.592 and
+    cost_high_stiskalek_pp_quadratic((188341839394669 / 200000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_high_stiskalek_sdss_linear(s) = ((28.24755151518077)*s+(-25.749999999999996))^2
+claim shared_high_stiskalek_sdss_linear:
+    (9118171190164579 / 10000000000000000)>0 and
+    cost_high_boss((9118171190164579 / 10000000000000000)) < 16.919 and
+    cost_high_qso((9118171190164579 / 10000000000000000)) < 7.815 and
+    cost_high_lrg((9118171190164579 / 10000000000000000)) < 7.815 and
+    cost_high_wiggle((9118171190164579 / 10000000000000000)) < 12.592 and
+    cost_high_stiskalek_sdss_linear((9118171190164579 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_high_stiskalek_sdss_quadratic(s) = ((30.130721616192826)*s+(-24.866666666666667))^2
+claim shared_high_stiskalek_sdss_quadratic:
+    (4332518132064821 / 5000000000000000)>0 and
+    cost_high_boss((4332518132064821 / 5000000000000000)) < 16.919 and
+    cost_high_qso((4332518132064821 / 5000000000000000)) < 7.815 and
+    cost_high_lrg((4332518132064821 / 5000000000000000)) < 7.815 and
+    cost_high_wiggle((4332518132064821 / 5000000000000000)) < 12.592 and
+    cost_high_stiskalek_sdss_quadratic((4332518132064821 / 5000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_high_stiskalek_6df_linear(s) = ((28.209470893468477)*s+(-23.6875))^2
+claim shared_high_stiskalek_6df_linear:
+    (4379611805292037 / 5000000000000000)>0 and
+    cost_high_boss((4379611805292037 / 5000000000000000)) < 16.919 and
+    cost_high_qso((4379611805292037 / 5000000000000000)) < 7.815 and
+    cost_high_lrg((4379611805292037 / 5000000000000000)) < 7.815 and
+    cost_high_wiggle((4379611805292037 / 5000000000000000)) < 12.592 and
+    cost_high_stiskalek_6df_linear((4379611805292037 / 5000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_high_stiskalek_6df_quadratic(s) = ((30.090102286366378)*s+(-20.066666666666666))^2
+claim separate_high_stiskalek_6df_quadratic:
+    cost_high_qso((7873441234131027 / 10000000000000000))>7.815 and
+    cost_high_qso((7873441234131027 / 10000000000000000)+1)-cost_high_qso((7873441234131027 / 10000000000000000)-1)<0 and
+    cost_high_stiskalek_6df_quadratic((7873441234131027 / 10000000000000000))>3.841 and
+    cost_high_stiskalek_6df_quadratic((7873441234131027 / 10000000000000000)+1)-cost_high_stiskalek_6df_quadratic((7873441234131027 / 10000000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+claim horizon_des_lcdm_lo:
+    horizon(0.31242804847626976)>3.2510071538482475
+  expect conditional_result
+  by certified_quadrature
+claim horizon_des_lcdm_hi:
+    horizon(0.31242804847626976)<3.2510071558482476
+  expect conditional_result
+  by certified_quadrature
+claim limit_des_lcdm_lo:
+    limit(0.31242804847626976,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim limit_des_lcdm_hi:
+    limit(0.31242804847626976,0.0)<1.000000001
+  expect conditional_result
+  by certified_quadrature
+claim matter_des_lcdm_lo:
+    matter(0.31242804847626976,0.0)>0.31242804747626973
+  expect conditional_result
+  by certified_quadrature
+claim matter_des_lcdm_hi:
+    matter(0.31242804847626976,0.0)<0.3124280494762698
+  expect conditional_result
+  by certified_quadrature
+def cost_des_lcdm_boss(s) = (((((0.0)*s+(0.08755297019838303))^2 + ((0.0)*s+(1.0614696340147276))^2) + (((14.610078704624637)*s+(-12.737719861976974))^2 + ((0.7421102445087604)*s+(-1.1024706847894008))^2)) + ((((0.8566466331552629)*s+(-1.3487963612902083))^2 + ((11.4811587619091)*s+(-8.074006104094138))^2) + (((0.5399539702833089)*s+(-0.0397713123819342))^2 + (((0.9850858700523908)*s+(-1.5382031857047938))^2 + ((12.141452288796149)*s+(-8.989204952226313))^2))))
+def cost_des_lcdm_qso(s) = (((0.0)*s+(-0.43538948479930134))^2 + (((0.0)*s+(-0.9521365465202036))^2 + ((15.304125466993394)*s+(-15.330612540770035))^2))
+def cost_des_lcdm_lrg(s) = (((0.0)*s+(-1.0886894249114853))^2 + (((0.0)*s+(0.3192380163780084))^2 + ((13.20451648639933)*s+(-10.71789943576513))^2))
+def cost_des_lcdm_wiggle(s) = ((((-0.000000000000001231398408885888)*s+(0.36809591510974465))^2 + (((0.00000000000000019133840165737735)*s+(1.2997229323971504))^2 + ((-0.000000000000000035212512277250604)*s+(-0.11706642487971107))^2)) + (((10.71618386741422)*s+(-7.949118613981503))^2 + (((9.343088991738984)*s+(-7.5660433298431835))^2 + ((11.656781450133366)*s+(-10.132041918177313))^2)))
+def cost_des_lcdm_desi(s) = ((9.955802358055088)*s+(-8.206204379562044))^2
+def cost_des_lcdm_said(s) = ((19.8427087702549)*s+(-12.518518518518519))^2
+claim separate_des_lcdm_nominal:
+    cost_des_lcdm_qso((7810080888006053 / 10000000000000000))>7.815 and
+    cost_des_lcdm_qso((7810080888006053 / 10000000000000000)+1)-cost_des_lcdm_qso((7810080888006053 / 10000000000000000)-1)<0 and
+    cost_des_lcdm_said((7810080888006053 / 10000000000000000))>3.841 and
+    cost_des_lcdm_said((7810080888006053 / 10000000000000000)+1)-cost_des_lcdm_said((7810080888006053 / 10000000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+claim shared_des_lcdm_wide:
+    (7705932079624379 / 10000000000000000)>0 and
+    cost_des_lcdm_boss((7705932079624379 / 10000000000000000)) < 29.935194980155444 and
+    cost_des_lcdm_qso((7705932079624379 / 10000000000000000)) < 17.951954885819603 and
+    cost_des_lcdm_lrg((7705932079624379 / 10000000000000000)) < 17.951954885819603 and
+    cost_des_lcdm_wiggle((7705932079624379 / 10000000000000000)) < 24.351183562792567 and
+    cost_des_lcdm_desi((7705932079624379 / 10000000000000000)) < 12.312230096128078 and
+    cost_des_lcdm_said((7705932079624379 / 10000000000000000)) < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim shared_des_lcdm_omit_said:
+    (8877707698207357 / 10000000000000000)>0 and
+    cost_des_lcdm_boss((8877707698207357 / 10000000000000000)) < 16.919 and
+    cost_des_lcdm_qso((8877707698207357 / 10000000000000000)) < 7.815 and
+    cost_des_lcdm_lrg((8877707698207357 / 10000000000000000)) < 7.815 and
+    cost_des_lcdm_wiggle((8877707698207357 / 10000000000000000)) < 12.592 and
+    cost_des_lcdm_desi((8877707698207357 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+claim shared_des_lcdm_omit_qso:
+    (1370448626009849 / 2000000000000000)>0 and
+    cost_des_lcdm_boss((1370448626009849 / 2000000000000000)) < 16.919 and
+    cost_des_lcdm_lrg((1370448626009849 / 2000000000000000)) < 7.815 and
+    cost_des_lcdm_wiggle((1370448626009849 / 2000000000000000)) < 12.592 and
+    cost_des_lcdm_desi((1370448626009849 / 2000000000000000)) < 3.841 and
+    cost_des_lcdm_said((1370448626009849 / 2000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_lcdm_stiskalek_cf4_w_linear(s) = ((25.248271018595013)*s+(-19.71428571428571))^2
+claim shared_des_lcdm_stiskalek_cf4_w_linear:
+    (8453998736425001 / 10000000000000000)>0 and
+    cost_des_lcdm_boss((8453998736425001 / 10000000000000000)) < 16.919 and
+    cost_des_lcdm_qso((8453998736425001 / 10000000000000000)) < 7.815 and
+    cost_des_lcdm_lrg((8453998736425001 / 10000000000000000)) < 7.815 and
+    cost_des_lcdm_wiggle((8453998736425001 / 10000000000000000)) < 12.592 and
+    cost_des_lcdm_stiskalek_cf4_w_linear((8453998736425001 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_lcdm_stiskalek_cf4_w_quadratic(s) = ((25.248271018595013)*s+(-19.666666666666664))^2
+claim shared_des_lcdm_stiskalek_cf4_w_quadratic:
+    (8444568576319389 / 10000000000000000)>0 and
+    cost_des_lcdm_boss((8444568576319389 / 10000000000000000)) < 16.919 and
+    cost_des_lcdm_qso((8444568576319389 / 10000000000000000)) < 7.815 and
+    cost_des_lcdm_lrg((8444568576319389 / 10000000000000000)) < 7.815 and
+    cost_des_lcdm_wiggle((8444568576319389 / 10000000000000000)) < 12.592 and
+    cost_des_lcdm_stiskalek_cf4_w_quadratic((8444568576319389 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_lcdm_stiskalek_cf4_i_linear(s) = ((24.172091534529198)*s+(-18.772727272727273))^2
+claim shared_des_lcdm_stiskalek_cf4_i_linear:
+    (1056291600979941 / 1250000000000000)>0 and
+    cost_des_lcdm_boss((1056291600979941 / 1250000000000000)) < 16.919 and
+    cost_des_lcdm_qso((1056291600979941 / 1250000000000000)) < 7.815 and
+    cost_des_lcdm_lrg((1056291600979941 / 1250000000000000)) < 7.815 and
+    cost_des_lcdm_wiggle((1056291600979941 / 1250000000000000)) < 12.592 and
+    cost_des_lcdm_stiskalek_cf4_i_linear((1056291600979941 / 1250000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_lcdm_stiskalek_cf4_i_quadratic(s) = ((24.172091534529198)*s+(-18.636363636363637))^2
+claim shared_des_lcdm_stiskalek_cf4_i_quadratic:
+    (1684425194697817 / 2000000000000000)>0 and
+    cost_des_lcdm_boss((1684425194697817 / 2000000000000000)) < 16.919 and
+    cost_des_lcdm_qso((1684425194697817 / 2000000000000000)) < 7.815 and
+    cost_des_lcdm_lrg((1684425194697817 / 2000000000000000)) < 7.815 and
+    cost_des_lcdm_wiggle((1684425194697817 / 2000000000000000)) < 12.592 and
+    cost_des_lcdm_stiskalek_cf4_i_quadratic((1684425194697817 / 2000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_lcdm_stiskalek_pp_linear(s) = ((19.741675129286254)*s+(-16.296296296296298))^2
+claim shared_des_lcdm_stiskalek_pp_linear:
+    (8785554758858529 / 10000000000000000)>0 and
+    cost_des_lcdm_boss((8785554758858529 / 10000000000000000)) < 16.919 and
+    cost_des_lcdm_qso((8785554758858529 / 10000000000000000)) < 7.815 and
+    cost_des_lcdm_lrg((8785554758858529 / 10000000000000000)) < 7.815 and
+    cost_des_lcdm_wiggle((8785554758858529 / 10000000000000000)) < 12.592 and
+    cost_des_lcdm_stiskalek_pp_linear((8785554758858529 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_lcdm_stiskalek_pp_quadratic(s) = ((19.036615303240318)*s+(-15.178571428571427))^2
+claim shared_des_lcdm_stiskalek_pp_quadratic:
+    (8663232658794663 / 10000000000000000)>0 and
+    cost_des_lcdm_boss((8663232658794663 / 10000000000000000)) < 16.919 and
+    cost_des_lcdm_qso((8663232658794663 / 10000000000000000)) < 7.815 and
+    cost_des_lcdm_lrg((8663232658794663 / 10000000000000000)) < 7.815 and
+    cost_des_lcdm_wiggle((8663232658794663 / 10000000000000000)) < 12.592 and
+    cost_des_lcdm_stiskalek_pp_quadratic((8663232658794663 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_lcdm_stiskalek_sdss_linear(s) = ((33.52175242751949)*s+(-25.749999999999996))^2
+claim separate_des_lcdm_stiskalek_sdss_linear:
+    cost_des_lcdm_qso((2073727921362889 / 2500000000000000))>7.815 and
+    cost_des_lcdm_qso((2073727921362889 / 2500000000000000)+1)-cost_des_lcdm_qso((2073727921362889 / 2500000000000000)-1)<0 and
+    cost_des_lcdm_stiskalek_sdss_linear((2073727921362889 / 2500000000000000))>3.841 and
+    cost_des_lcdm_stiskalek_sdss_linear((2073727921362889 / 2500000000000000)+1)-cost_des_lcdm_stiskalek_sdss_linear((2073727921362889 / 2500000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+def cost_des_lcdm_stiskalek_sdss_quadratic(s) = ((35.756535922687455)*s+(-24.866666666666667))^2
+claim separate_des_lcdm_stiskalek_sdss_quadratic:
+    cost_des_lcdm_qso((395653574995653 / 500000000000000))>7.815 and
+    cost_des_lcdm_qso((395653574995653 / 500000000000000)+1)-cost_des_lcdm_qso((395653574995653 / 500000000000000)-1)<0 and
+    cost_des_lcdm_stiskalek_sdss_quadratic((395653574995653 / 500000000000000))>3.841 and
+    cost_des_lcdm_stiskalek_sdss_quadratic((395653574995653 / 500000000000000)+1)-cost_des_lcdm_stiskalek_sdss_quadratic((395653574995653 / 500000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+def cost_des_lcdm_stiskalek_6df_linear(s) = ((33.4845710493172)*s+(-23.6875))^2
+claim separate_des_lcdm_stiskalek_6df_linear:
+    cost_des_lcdm_qso((1598304688876071 / 2000000000000000))>7.815 and
+    cost_des_lcdm_qso((1598304688876071 / 2000000000000000)+1)-cost_des_lcdm_qso((1598304688876071 / 2000000000000000)-1)<0 and
+    cost_des_lcdm_stiskalek_6df_linear((1598304688876071 / 2000000000000000))>3.841 and
+    cost_des_lcdm_stiskalek_6df_linear((1598304688876071 / 2000000000000000)+1)-cost_des_lcdm_stiskalek_6df_linear((1598304688876071 / 2000000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+def cost_des_lcdm_stiskalek_6df_quadratic(s) = ((35.716875785938356)*s+(-20.066666666666666))^2
+claim separate_des_lcdm_stiskalek_6df_quadratic:
+    cost_des_lcdm_qso((1449057131667127 / 2000000000000000))>7.815 and
+    cost_des_lcdm_qso((1449057131667127 / 2000000000000000)+1)-cost_des_lcdm_qso((1449057131667127 / 2000000000000000)-1)<0 and
+    cost_des_lcdm_stiskalek_6df_quadratic((1449057131667127 / 2000000000000000))>3.841 and
+    cost_des_lcdm_stiskalek_6df_quadratic((1449057131667127 / 2000000000000000)+1)-cost_des_lcdm_stiskalek_6df_quadratic((1449057131667127 / 2000000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+claim horizon_des_step_lcdm_lo:
+    horizon(0.30203706630925636)>3.2960065534432457
+  expect conditional_result
+  by certified_quadrature
+claim horizon_des_step_lcdm_hi:
+    horizon(0.30203706630925636)<3.296006555443246
+  expect conditional_result
+  by certified_quadrature
+claim limit_des_step_lcdm_lo:
+    limit(0.30203706630925636,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim limit_des_step_lcdm_hi:
+    limit(0.30203706630925636,0.0)<1.000000001
+  expect conditional_result
+  by certified_quadrature
+claim matter_des_step_lcdm_lo:
+    matter(0.30203706630925636,0.0)>0.30203706530925634
+  expect conditional_result
+  by certified_quadrature
+claim matter_des_step_lcdm_hi:
+    matter(0.30203706630925636,0.0)<0.3020370673092564
+  expect conditional_result
+  by certified_quadrature
+def cost_des_step_lcdm_boss(s) = (((((0.0)*s+(-0.432890060119174))^2 + ((0.0)*s+(1.4021534091078909))^2) + (((14.47344924641667)*s+(-12.603486489509077))^2 + ((0.735170232569898)*s+(-1.3992748069687153))^2)) + ((((0.8486355082510122)*s+(-1.2217461185808103))^2 + ((11.425274583014875)*s+(-7.981664966576622))^2) + (((0.5335002238408656)*s+(-0.29623157341089174))^2 + (((0.9780346822047259)*s+(-1.445873335619102))^2 + ((12.095340199065575)*s+(-8.889476238356883))^2))))
+def cost_des_step_lcdm_qso(s) = (((0.0)*s+(-0.5425621411990156))^2 + (((0.0)*s+(-0.8583486235438872))^2 + ((15.353053142533199)*s+(-15.177995682690714))^2))
+def cost_des_step_lcdm_lrg(s) = (((0.0)*s+(-1.419648653197008))^2 + (((0.0)*s+(0.1819261690045603))^2 + ((13.155452443029588)*s+(-10.673972192485323))^2))
+def cost_des_step_lcdm_wiggle(s) = ((((-0.0000000000000012299273417044708)*s+(0.33538096204241796))^2 + (((0.0000000000000003827574264935496)*s+(1.2550121326268007))^2 + ((-0.00000000000000004053070099477927)*s+(-0.1562318623886854))^2)) + (((10.629189295658804)*s+(-7.9141528822526))^2 + (((9.315071018454987)*s+(-7.512133066062564))^2 + ((11.616594445598796)*s+(-10.054841717660072))^2)))
+def cost_des_step_lcdm_desi(s) = ((9.787013182960564)*s+(-8.206204379562044))^2
+def cost_des_step_lcdm_said(s) = ((19.48716015129159)*s+(-12.518518518518519))^2
+claim separate_des_step_lcdm_nominal:
+    cost_des_step_lcdm_qso((1952401612909083 / 2500000000000000))>7.815 and
+    cost_des_step_lcdm_qso((1952401612909083 / 2500000000000000)+1)-cost_des_step_lcdm_qso((1952401612909083 / 2500000000000000)-1)<0 and
+    cost_des_step_lcdm_said((1952401612909083 / 2500000000000000))>3.841 and
+    cost_des_step_lcdm_said((1952401612909083 / 2500000000000000)+1)-cost_des_step_lcdm_said((1952401612909083 / 2500000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+claim shared_des_step_lcdm_wide:
+    (1543130570459443 / 2000000000000000)>0 and
+    cost_des_step_lcdm_boss((1543130570459443 / 2000000000000000)) < 29.935194980155444 and
+    cost_des_step_lcdm_qso((1543130570459443 / 2000000000000000)) < 17.951954885819603 and
+    cost_des_step_lcdm_lrg((1543130570459443 / 2000000000000000)) < 17.951954885819603 and
+    cost_des_step_lcdm_wiggle((1543130570459443 / 2000000000000000)) < 24.351183562792567 and
+    cost_des_step_lcdm_desi((1543130570459443 / 2000000000000000)) < 12.312230096128078 and
+    cost_des_step_lcdm_said((1543130570459443 / 2000000000000000)) < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim shared_des_step_lcdm_omit_said:
+    (8760658698698609 / 10000000000000000)>0 and
+    cost_des_step_lcdm_boss((8760658698698609 / 10000000000000000)) < 16.919 and
+    cost_des_step_lcdm_qso((8760658698698609 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_lrg((8760658698698609 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_wiggle((8760658698698609 / 10000000000000000)) < 12.592 and
+    cost_des_step_lcdm_desi((8760658698698609 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+claim shared_des_step_lcdm_omit_qso:
+    (6920355105650579 / 10000000000000000)>0 and
+    cost_des_step_lcdm_boss((6920355105650579 / 10000000000000000)) < 16.919 and
+    cost_des_step_lcdm_lrg((6920355105650579 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_wiggle((6920355105650579 / 10000000000000000)) < 12.592 and
+    cost_des_step_lcdm_desi((6920355105650579 / 10000000000000000)) < 3.841 and
+    cost_des_step_lcdm_said((6920355105650579 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_step_lcdm_stiskalek_cf4_w_linear(s) = ((24.783199462006856)*s+(-19.71428571428571))^2
+claim shared_des_step_lcdm_stiskalek_cf4_w_linear:
+    (4233753042382259 / 5000000000000000)>0 and
+    cost_des_step_lcdm_boss((4233753042382259 / 5000000000000000)) < 16.919 and
+    cost_des_step_lcdm_qso((4233753042382259 / 5000000000000000)) < 7.815 and
+    cost_des_step_lcdm_lrg((4233753042382259 / 5000000000000000)) < 7.815 and
+    cost_des_step_lcdm_wiggle((4233753042382259 / 5000000000000000)) < 12.592 and
+    cost_des_step_lcdm_stiskalek_cf4_w_linear((4233753042382259 / 5000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_step_lcdm_stiskalek_cf4_w_quadratic(s) = ((24.783199462006856)*s+(-19.666666666666664))^2
+claim shared_des_step_lcdm_stiskalek_cf4_w_quadratic:
+    (2114474740516481 / 2500000000000000)>0 and
+    cost_des_step_lcdm_boss((2114474740516481 / 2500000000000000)) < 16.919 and
+    cost_des_step_lcdm_qso((2114474740516481 / 2500000000000000)) < 7.815 and
+    cost_des_step_lcdm_lrg((2114474740516481 / 2500000000000000)) < 7.815 and
+    cost_des_step_lcdm_wiggle((2114474740516481 / 2500000000000000)) < 12.592 and
+    cost_des_step_lcdm_stiskalek_cf4_w_quadratic((2114474740516481 / 2500000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_step_lcdm_stiskalek_cf4_i_linear(s) = ((23.730219326686523)*s+(-18.772727272727273))^2
+claim shared_des_step_lcdm_stiskalek_cf4_i_linear:
+    (8463149766444453 / 10000000000000000)>0 and
+    cost_des_step_lcdm_boss((8463149766444453 / 10000000000000000)) < 16.919 and
+    cost_des_step_lcdm_qso((8463149766444453 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_lrg((8463149766444453 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_wiggle((8463149766444453 / 10000000000000000)) < 12.592 and
+    cost_des_step_lcdm_stiskalek_cf4_i_linear((8463149766444453 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_step_lcdm_stiskalek_cf4_i_quadratic(s) = ((23.730219326686523)*s+(-18.636363636363637))^2
+claim shared_des_step_lcdm_stiskalek_cf4_i_quadratic:
+    (8434417702385887 / 10000000000000000)>0 and
+    cost_des_step_lcdm_boss((8434417702385887 / 10000000000000000)) < 16.919 and
+    cost_des_step_lcdm_qso((8434417702385887 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_lrg((8434417702385887 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_wiggle((8434417702385887 / 10000000000000000)) < 12.592 and
+    cost_des_step_lcdm_stiskalek_cf4_i_quadratic((8434417702385887 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_step_lcdm_stiskalek_pp_linear(s) = ((19.382994322315593)*s+(-16.296296296296298))^2
+claim shared_des_step_lcdm_stiskalek_pp_linear:
+    (8760658698698609 / 10000000000000000)>0 and
+    cost_des_step_lcdm_boss((8760658698698609 / 10000000000000000)) < 16.919 and
+    cost_des_step_lcdm_qso((8760658698698609 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_lrg((8760658698698609 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_wiggle((8760658698698609 / 10000000000000000)) < 12.592 and
+    cost_des_step_lcdm_stiskalek_pp_linear((8760658698698609 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_step_lcdm_stiskalek_pp_quadratic(s) = ((18.690744525090036)*s+(-15.178571428571427))^2
+claim shared_des_step_lcdm_stiskalek_pp_quadratic:
+    (8679492993023681 / 10000000000000000)>0 and
+    cost_des_step_lcdm_boss((8679492993023681 / 10000000000000000)) < 16.919 and
+    cost_des_step_lcdm_qso((8679492993023681 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_lrg((8679492993023681 / 10000000000000000)) < 7.815 and
+    cost_des_step_lcdm_wiggle((8679492993023681 / 10000000000000000)) < 12.592 and
+    cost_des_step_lcdm_stiskalek_pp_quadratic((8679492993023681 / 10000000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_step_lcdm_stiskalek_sdss_linear(s) = ((32.92295880988719)*s+(-25.749999999999996))^2
+claim shared_des_step_lcdm_stiskalek_sdss_linear:
+    (2075761310572397 / 2500000000000000)>0 and
+    cost_des_step_lcdm_boss((2075761310572397 / 2500000000000000)) < 16.919 and
+    cost_des_step_lcdm_qso((2075761310572397 / 2500000000000000)) < 7.815 and
+    cost_des_step_lcdm_lrg((2075761310572397 / 2500000000000000)) < 7.815 and
+    cost_des_step_lcdm_wiggle((2075761310572397 / 2500000000000000)) < 12.592 and
+    cost_des_step_lcdm_stiskalek_sdss_linear((2075761310572397 / 2500000000000000)) < 3.841
+  expect conditional_result
+  by exact_rational
+def cost_des_step_lcdm_stiskalek_sdss_quadratic(s) = ((35.117822730546344)*s+(-24.866666666666667))^2
+claim separate_des_step_lcdm_stiskalek_sdss_quadratic:
+    cost_des_step_lcdm_qso((7914260253661667 / 10000000000000000))>7.815 and
+    cost_des_step_lcdm_qso((7914260253661667 / 10000000000000000)+1)-cost_des_step_lcdm_qso((7914260253661667 / 10000000000000000)-1)<0 and
+    cost_des_step_lcdm_stiskalek_sdss_quadratic((7914260253661667 / 10000000000000000))>3.841 and
+    cost_des_step_lcdm_stiskalek_sdss_quadratic((7914260253661667 / 10000000000000000)+1)-cost_des_step_lcdm_stiskalek_sdss_quadratic((7914260253661667 / 10000000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+def cost_des_step_lcdm_stiskalek_6df_linear(s) = ((32.88458275428372)*s+(-23.6875))^2
+claim separate_des_step_lcdm_stiskalek_6df_linear:
+    cost_des_step_lcdm_qso((7994359477627081 / 10000000000000000))>7.815 and
+    cost_des_step_lcdm_qso((7994359477627081 / 10000000000000000)+1)-cost_des_step_lcdm_qso((7994359477627081 / 10000000000000000)-1)<0 and
+    cost_des_step_lcdm_stiskalek_6df_linear((7994359477627081 / 10000000000000000))>3.841 and
+    cost_des_step_lcdm_stiskalek_6df_linear((7994359477627081 / 10000000000000000)+1)-cost_des_step_lcdm_stiskalek_6df_linear((7994359477627081 / 10000000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
+def cost_des_step_lcdm_stiskalek_6df_quadratic(s) = ((35.07688827123597)*s+(-20.066666666666666))^2
+claim separate_des_step_lcdm_stiskalek_6df_quadratic:
+    cost_des_step_lcdm_qso((1808626594266503 / 2500000000000000))>7.815 and
+    cost_des_step_lcdm_qso((1808626594266503 / 2500000000000000)+1)-cost_des_step_lcdm_qso((1808626594266503 / 2500000000000000)-1)<0 and
+    cost_des_step_lcdm_stiskalek_6df_quadratic((1808626594266503 / 2500000000000000))>3.841 and
+    cost_des_step_lcdm_stiskalek_6df_quadratic((1808626594266503 / 2500000000000000)+1)-cost_des_step_lcdm_stiskalek_6df_quadratic((1808626594266503 / 2500000000000000)-1)>0
+  expect conditional_result
+  by exact_rational
