@@ -47,7 +47,7 @@ def expansion(k, t, log):
     raise ValueError(k)
 
 
-def evaluate(k, obs, wiggle, params):
+def evaluate(k, obs, wiggle, params, *, initial_time=START, background=expansion):
     # Simultaneous complex steps in the matter ODE for shape derivatives.
     rows = np.vstack([params, params + 1.0e-17j * np.eye(len(params))])
     t = rows[:, :-3].T
@@ -55,12 +55,12 @@ def evaluate(k, obs, wiggle, params):
 
     def rhs(n, vec):
         d, v = vec.reshape(2, -1)
-        F, h, m = expansion(k, t, -n)
+        F, h, m = background(k, t, -n)
         return np.r_[v, 1.5 * m * np.exp(-3 * n) / F * d - (2 - h / (2 * F)) * v]
 
     sol = solve_ivp(
         rhs,
-        (START, 0),
+        (initial_time, 0),
         np.r_[np.ones_like(f), f],
         t_eval=-np.log1p(Z[::-1]),
         method="DOP853",
@@ -73,8 +73,12 @@ def evaluate(k, obs, wiggle, params):
     growth = amp * d.T / D[:, 0]
 
     def rate(z):
-        return 1 / np.sqrt(expansion(k, t, np.log1p(z[..., None]))[0])
+        return 1 / np.sqrt(background(k, t, np.log1p(z[..., None]))[0])
 
+    return observation_costs(obs, wiggle, A, growth, rate)
+
+
+def observation_costs(obs, wiggle, A, growth, rate, local=PV["said"]):
     r = rate(Z)
     dist = np.einsum("i,jik->jk", W, rate(Z[:, None] * T)) * Z[:, None]
     values = {
@@ -97,8 +101,9 @@ def evaluate(k, obs, wiggle, params):
     ids = np.searchsorted(Z, z)
     vec = np.vstack([dist[ids] / r[ids], growth[ids]]) - y[3:, None]
     stats.append(np.sum(vec * np.linalg.solve(c[3:, 3:], vec), axis=0))
-    for name in ("desi", "said"):
-        z, y, sd = PV[name]
+    for z, y, sd in (PV["desi"], local):
+        if z not in Z:
+            raise ValueError("unknown growth redshift")
         stats.append(((growth[np.searchsorted(Z, z)] - y) / sd) ** 2)
     chi = np.stack(stats)
     return chi[:, 0].real, chi[:, 1:].imag / 1.0e-17
