@@ -14,6 +14,7 @@ from cluster_strict import profiles
 from common_rate import CASES
 from forest_ratio import Z
 from geometry import scaled
+from heritage import Z as OLD_Z
 from joint import Bench
 from peaks import Q
 from releases import DH, DM, DV, MODELS, options, write
@@ -233,8 +234,26 @@ class Tile:
         return losses.min() <= self.budget + PAD
 
 
+@dataclass
+class Volume:
+    name: str
+    idx: int
+    z: float
+    low: float
+    high: float
+
+    def cut_scale(self, bounds, a, b):
+        r, d = bounds[:, :, self.idx].T
+        x, y = np.cbrt(self.z * r * d * d)
+        if y <= 0:
+            return 1.0, 0.0
+        return max(a, (self.low - PAD) / y - PAD), min(
+            b, (self.high + PAD) / x + PAD if x else np.inf
+        )
+
+
 class Survey:
-    def __init__(self, b):
+    def __init__(self, b, *, supplement=False):
         data = Geometry(b)
         raw = {p.tag: p for p in profiles(b.args.out)}
         pivot = convention(b.args)[2][2]
@@ -249,7 +268,10 @@ class Survey:
                 (8.60106090298697, 39.2035356790606),
             )
         ]
-        for tag in ("lrg2_wide", "lrg3_smooth", "lrg1_base", "elg2_base", "qso_base"):
+        tests = ["lrg2_wide", "lrg3_smooth", "lrg1_base", "elg2_base", "qso_base"]
+        if supplement:
+            tests = ["lrg1_smooth", "lrg2_smooth", *tests, "lrg3_base"]
+        for tag in tests:
             p = raw[tag]
             factors = np.array(baseline(p.z))[:, 0] * pivot
             self.tiles.append(
@@ -259,19 +281,39 @@ class Survey:
         self.z = np.unique(
             np.concatenate(
                 [
-                    np.array([Z, *[t.z for t in self.tiles]]),
+                    np.array(
+                        [Z, *[t.z for t in self.tiles], *(OLD_Z if supplement else [])]
+                    ),
                     *[groups[k][0].z for k in BINS],
                 ]
             )
         )
         self.fields = [Field.make(k, *groups[k], self.z) for k in BINS]
+        if supplement:
+            for i, (tag, c, regions) in enumerate(
+                [
+                    ("sixdf", 1.0, [(1.027369826 / 0.366, 1.027369826 / 0.306)]),
+                    ("mgs", 148.69 / 638.95, data.grids.mgs),
+                    ("elg", 1.0, data.grids.elg),
+                ]
+            ):
+                self.fields.insert(
+                    0,
+                    Volume(
+                        tag,
+                        np.searchsorted(self.z, OLD_Z[i]),
+                        OLD_Z[i],
+                        min(l for l, _ in regions) / c,
+                        max(h for _, h in regions) / c,
+                    ),
+                )
         self.stops = [np.searchsorted(self.z, t.z) for t in self.tiles]
         self.end = np.searchsorted(self.z, Z)
         g = groups["combined"][0]
         y, e = g.y[0], 3 * np.sqrt(g.cov[0, 0])
         self.angular = (y - e - PAD, y + e + PAD)
 
-    def restrict(self, Y):
+    def restrict(self, Y, depth_limit=10, *, use_tiles=True):
         if Y is None:
             return "parameter", 0.0, 0.0
         r, d = Y[:, :, self.end].T
@@ -282,7 +324,7 @@ class Survey:
             a, b = block.cut_scale(Y, a, b)
             if a > b:
                 return block.name, a, b
-        if not np.isfinite(b):
+        if not use_tiles or not np.isfinite(b):
             return "", 0.0, np.inf
         # At fixed parameter boxes each tile constrains the same amplitude.
         stack = [(a, b, 0)]
@@ -294,7 +336,7 @@ class Survey:
                     excluded.add(tile.key)
                     break
             else:
-                if depth >= 10:
+                if depth >= depth_limit:
                     return "", lo, hi
                 mid = (lo + hi) / 2
                 stack.extend([(lo, mid, depth + 1), (mid, hi, depth + 1)])
