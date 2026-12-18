@@ -22,7 +22,38 @@ LABELS = {
 }
 
 
+def sampling_ranges(folder):
+    limits = {}
+    for stem, column in (("sampling", "edge_Myr"), ("sampling_caps", "fine_outer")):
+        with (folder / (stem + ".csv")).open() as f:
+            for r in csv.DictReader(f):
+                if r["model"] not in LABELS:
+                    continue
+                key = (
+                    r["panel"],
+                    r["model"],
+                    r.get("cap", "none"),
+                    r["operator"],
+                    r["sign"],
+                )
+                if key in limits or not r[column]:
+                    raise ValueError("missing or duplicate sampling edge", key)
+                limits[key] = float(r[column])
+    return {
+        (panel, model): [
+            [
+                [limits[panel, model, cap, op, sign] for sign in ("-1", "1")]
+                for op in ("omit", "point", "window")
+            ]
+            for cap in ("none", "3", "2")
+        ]
+        for panel in ("des", "des_step")
+        for model in LABELS
+    }
+
+
 def data(folder):
+    spans = sampling_ranges(folder)
     models = {**menu(), **forms()}
     z = np.arange(251) / 100
     with (folder / "heldout.csv").open() as f:
@@ -49,6 +80,7 @@ def data(folder):
                     )
                     entries[name] = dict(
                         name=LABELS[name],
+                        spans=spans[key, name],
                         chi=float(row["chi2"]),
                         lya=reference[key] + float(changes[name][key + "_lya"]),
                         Q=float(row["Q"]),
@@ -127,13 +159,17 @@ h2{font-size:16px;font-weight:640;margin:0}button{font:inherit;color:inherit;cur
 .track:before{content:"";position:absolute;left:6.25%;top:-3px;height:16px;border-left:1px solid var(--sub)}
 .track i{display:block;position:absolute;height:100%;border-radius:2px;background:var(--focus)}
 .small{color:var(--sub);font-size:12px}.line{margin:13px 0 11px;border-top:1px solid var(--edge)}
-#plot,#retained{height:164px;width:100%;display:block;overflow:visible}svg text{font:12px var(--font-sans,system-ui);fill:var(--sub)}
+#support,#plot,#retained{height:164px;width:100%;display:block;overflow:visible}svg text{font:12px var(--font-sans,system-ui);fill:var(--sub)}
 #takeaway{min-height:39px;font-size:13px;margin:6px 0}#info,#costs{font-size:13px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub)}.legend span:before{content:"";display:inline-block;width:15px;border-top:2px solid var(--focus);vertical-align:middle;margin-right:5px}
 #expansion .legend span:first-child:before{border-top:2px dashed var(--sub)}
 #times .legend span:last-child:before{border-top:2px dashed var(--alt)}
 #times .legend{justify-content:space-between;gap:6px}
-#times input{margin:0}
+#times input{margin:0}#sampling .legend span:last-child:before{border-color:var(--alt)}
+#cap{font:inherit;line-height:1.4;padding:4px 6px;background:var(--secondary,Canvas);color:inherit;border:1px solid var(--edge);border-radius:6px}
+#sampling .head{gap:4px;margin:6px 0 2px}#sampling label{font-size:12px;gap:6px}
+#support{height:181px}#support text{font-variant-numeric:tabular-nums}
+@media(max-width:465px){#support text{font-size:11px}#sampling .head{gap:6px 16px}#sampling label{margin-top:0}}
 label{display:flex;align-items:center;gap:12px;font-size:13px;margin-top:2px}input{flex:1;min-width:60px;accent-color:var(--focus)}
 #z,#duration{min-width:49px;text-align:right}.strip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-top:4px}
 @media(max-width:520px){.row{grid-template-columns:76px 1fr 40px 44px 43px 46px;font-size:12px;gap:4px;padding:5px 3px}.keys{font-size:11px}.choice button{font-size:12px;padding:4px 8px}.caption{display:none}#takeaway{min-height:57px}.head{gap:6px}#info,#costs{font-size:12px}.legend{gap:8px}}
@@ -146,8 +182,16 @@ label{display:flex;align-items:center;gap:12px;font-size:13px;margin-top:2px}inp
 <p class="small">Select any alternative. Positive χ² saved means a better fit. Negative ΔQ favours the alternative after complexity costs. Δt spans z = 1.8 to 2.2. The last column scores two Lyα measurements omitted from a separate refit. Lower is better.</p>
 <p id="takeaway" aria-live="polite"></p>
 <div class="line"></div>
-<div class="head"><h2>What would a clock tell us?</h2><div class="choice" aria-label="Chart"><button id="ages" aria-pressed="true">Exact time</button><button id="rates" aria-pressed="false">Expansion rate</button></div></div>
-<div id="times">
+<div class="head"><h2>What could a clock tell us?</h2><div class="choice" aria-label="Chart"><button id="gaps" aria-pressed="true">Sampling</button><button id="ages" aria-pressed="false">Exact time</button><button id="rates" aria-pressed="false">Expansion rate</button></div></div>
+<div id="sampling">
+<p class="small">Fix each fit’s rates and distances at z = 1.484 and 2.33. How much could the elapsed time from z = 2.2 to 1.8 still change if H varies between those redshifts?</p>
+<div class="head"><div class="legend"><span>ΛCDM</span><span id="sampleName"></span></div>
+<label>Allowed H(z)<select id="cap"><option value="0">Nondecreasing</option><option value="1">Log slope 0 to 3</option><option value="2">Log slope 0 to 2</option></select></label></div>
+<svg id="support" role="img" aria-label="Possible elapsed time in Myr for nondecreasing expansion histories agreeing at the measured locations"></svg>
+<p id="compare" class="small" aria-live="polite"></p>
+<p class="small">These ranges include no measurement noise. Separately, matching for dust changed three of four JWST galaxy pairs and moved the stellar age contrast by 198–229 Myr.</p>
+</div>
+<div id="times" hidden>
 <p class="small">Assume an exact time from z = 2.2 to 1.8. Adjust H₀ alone. Count shapes within 9 χ² of their fits, then apply the five maser distance intervals and velocity budget.</p>
 <div class="legend"><span id="train"></span><span id="anchored"></span></div>
 <svg id="retained" role="img" aria-label="Fraction of passing shapes matching an assumed time in Myr within the additional chi-squared budget"></svg>
@@ -172,13 +216,39 @@ function fitAt(row,t){
 }
 const counts=clocks.map(rows=>Array.from({length:301},(_,i)=>rows.filter(row=>fitAt(row,i+500).cost<=9).length));
 const anchors=clocks.map(rows=>Array.from({length:301},(_,i)=>rows.filter(row=>{const test=fitAt(row,i+500);return test.cost<=9&&test.disks;}).length));
-function view(ages){
- el("ages").setAttribute("aria-pressed",ages);
- el("rates").setAttribute("aria-pressed",!ages);
- el("times").hidden=!ages;el("expansion").hidden=ages;
+function view(id){
+ for(const [button,plot] of [["gaps","sampling"],["ages","times"],["rates","expansion"]]){
+  el(button).setAttribute("aria-pressed",button===id);
+  el(plot).hidden=button!==id;
+ }
  renderPlot();
 }
+function sampling(){
+ const svg=el("support"), width=Math.max(235,svg.getBoundingClientRect().width);
+ const compact=width<450, left=compact?91:128, right=width-(compact?78:100), level=+el("cap").value;
+ const p=[panels[mode][0],panels[mode][pick]], labels=compact?["No clock","Point rate","Time window"]:["No clock inside","H at z = 1.965","Two-bin time"];
+ el("sampleName").textContent=p[1].name;
+ const all=panels.flatMap(set=>set.flatMap(row=>row.spans[level].flat()));
+ const step=compact?40:20, lo=20*Math.floor(Math.min(...all)/20),hi=20*Math.ceil(Math.max(...all)/20);
+ const X=t=>left+(right-left)*(t-lo)/(hi-lo);
+ let lines="";
+ for(let t=lo;t<=hi;t+=step){
+  lines+=`<line x1="${X(t)}" x2="${X(t)}" y1="4" y2="151" stroke="var(--edge)"/><text x="${X(t)}" text-anchor="middle" y="170">${t}</text>`;
+ }
+ for(let j=0;j<3;j++){
+  let y=25+51*j;
+  lines+=`<text x="0" y="${y+4}">${labels[j]}</text>`;
+  p.forEach((row,i)=>{
+   const [a,b]=row.spans[level][j], h=y+(i?9:-9), color=i?"var(--alt)":"var(--focus)";
+   lines+=`<line x1="${X(a)}" x2="${X(b)}" y1="${h}" y2="${h}" stroke="${color}" stroke-width="6" stroke-linecap="round"/><text y="${h+4}" x="${width-1}" text-anchor="end">${a.toFixed(1)}–${b.toFixed(1)}</text>`;
+  });
+ }
+ svg.innerHTML=lines+`<text x="${width-1}" y="170" text-anchor="end">Myr</text>`;
+ const spans=p[1].spans[level].map(([a,b])=>(b-a).toFixed(1));
+ el("compare").textContent=`Matching the ${p[1].name} predictions leaves a range of ${spans[1]} Myr with an exact rate and ${spans[2]} Myr with exact elapsed time over the reconstructed z = 1.825–2.069 window. These are two uses of the same galaxies.`+(level?" The cap applies to d ln H / d ln(1+z).":"");
+}
 function renderPlot(){
+ if(!el("sampling").hidden){sampling();return}
  if(el("times").hidden){graph();return}
  const points=counts[mode], disks=anchors[mode], rows=clocks[mode], t=+el("age").value;
  const svg=el("retained"), width=Math.max(235,svg.getBoundingClientRect().width),X=i=>43+(width-63)*i/300,Y=n=>134-119*n/rows.length;
@@ -204,7 +274,8 @@ function renderPlot(){
  el("explain").textContent=`Every passing shape can match ${500+first}–${500+last} Myr before masers. H₀ is in km/s/Mpc. ${t===680?`Refitting the shapes at this illustrative time raises the count with masers to ${rows.filter(row=>row[7]).length}.`:"Changing the shape can recover some failures."} No new clock was measured.`;
 }
 el("age").oninput=renderPlot;
-el("ages").onclick=()=>view(true);el("rates").onclick=()=>view(false);
+el("cap").onchange=renderPlot;
+for(const id of ["gaps","ages","rates"])el(id).onclick=()=>view(id);
 function choose(i){pick=i; draw();el("r"+i).focus({preventScroll:true})}
 function update(i){mode=i;draw()}
 el("step").onclick=()=>update(1);el("base").onclick=()=>update(0);

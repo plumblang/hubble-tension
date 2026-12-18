@@ -37,6 +37,19 @@ class Retrospective(unittest.TestCase):
             for entry, label in zip(panel, LABELS, strict=True):
                 self.assertEqual(entry["name"], LABELS[label])
                 self.assertEqual(len(entry["rate"]), 251)
+                spans = np.asarray(entry["spans"])
+                self.assertEqual(spans.shape, (3, 3, 2))
+                widths = spans[:, :, 1] - spans[:, :, 0]
+                self.assertTrue(np.all(widths > 0))
+                self.assertTrue(np.all(np.diff(widths, axis=0) < 0))
+                if label == "lcdm" and key == "des":
+                    np.testing.assert_allclose(
+                        spans[0, 1:], [[595.27, 678.72], [622.76, 661.01]], atol=0.005
+                    )
+                    np.testing.assert_allclose(
+                        spans[2, 2], [634.07, 648.27], atol=0.005
+                    )
+
                 self.assertGreater(min(entry["rate"]), 0)
                 row = expected[label]
                 self.assertAlmostEqual(
