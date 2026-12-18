@@ -30,7 +30,7 @@ PV = {r[0]: r[4:7] for r in DATA if r[0] in ("desi", "said")}
 Z = np.array([0.0, 0.035, 0.07, 0.38, 0.44, 0.51, 0.60, 0.61, 0.698, 0.73, 1.48])
 
 
-def modes(bg):
+def modes(bg, start=START):
     # D and D'=dD/dln(a). The ratio of initial components is free.
     # For a smooth positive dust density a nonnegative initial pair cannot
     # give a negative D or D' on the forward interval.
@@ -41,7 +41,7 @@ def modes(bg):
 
     sol = solve_ivp(
         rhs,
-        (START, 0),
+        (start, 0),
         [1.0, 0.0, 0.0, 1.0],
         rtol=1.0e-11,
         atol=1.0e-13,
@@ -54,8 +54,8 @@ def modes(bg):
     return vals[:2, 0], vals[2:].T
 
 
-def design(bg, obs, w):
-    now, y = modes(bg)
+def design(bg, obs, w, start=START):
+    now, y = modes(bg, start)
 
     def get(z):
         i = np.searchsorted(Z, z)
@@ -163,18 +163,18 @@ def cases(a):
             yield name, s, k, law, bg
 
 
-def run(a):
+def run(a, groups=cases, tags=("control", "window"), prefix="growth"):
     results, matrices, fits, traces = [], [], [], []
     lib = Library(a.std)
     obs = {k: lib.block(name) for k, name in IDS.items()}
     w = wiggle_cov(a)
     training = {
         (tag, r["sample"], r["model"], r["law"]): r
-        for tag in ("control", "window")
+        for tag in tags
         for r in table(a.out / (tag + "_growth.csv"))
         if r["initial"] == "1"
     }
-    for tag, s, k, law, bg in cases(a):
+    for tag, s, k, law, bg in groups(a):
         now, y, blocks = design(bg, obs, w)
         key = [tag, s, k, law]
         old = training[tuple(key)]
@@ -235,7 +235,7 @@ def run(a):
         ("budgets", "choice data chi cut weight", fits),
         ("predictions", "choice z f_sigma8", traces),
     ]:
-        write(a.out / f"growth_{name}.csv", cols + h, rows)
+        write(a.out / f"{prefix}_{name}.csv", cols + h, rows)
 
 
 if __name__ == "__main__":

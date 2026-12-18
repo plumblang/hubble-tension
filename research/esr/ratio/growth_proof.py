@@ -90,14 +90,16 @@ def {e} = ({q}(0,1)-{q}(0,-1))/4
     return text + claim("excluded_" + tag, " and\n    ".join(check), "exact_rational")
 
 
-def source(out):
+def source(out, prefix="growth"):
     matrices, budgets = defaultdict(list), defaultdict(list)
-    for r in table(out / "growth_design.csv"):
+    for r in table(out / f"{prefix}_design.csv"):
         matrices[case(r) + "_" + r["data"]].append(r)
-    for r in table(out / "growth_budgets.csv"):
+    for r in table(out / f"{prefix}_budgets.csv"):
         budgets[case(r), r["choice"]].append(r)
-    text = HEADER + "".join(block(k, L) for k, L in matrices.items())
-    for r in table(out / "growth_common.csv"):
+    text = HEADER.replace("growth_design.csv", prefix + "_design.csv") + "".join(
+        block(k, L) for k, L in matrices.items()
+    )
+    for r in table(out / f"{prefix}_common.csv"):
         v = budgets.pop((case(r), r["choice"]))
         if len(v) != 6 - int(r["choice"].startswith("omit_")):
             raise ValueError("budget count")

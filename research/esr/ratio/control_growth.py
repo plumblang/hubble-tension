@@ -120,7 +120,7 @@ def derivatives(bg, k=0.0, tol=1.0e-9):
         yield ini, F / D[0]
 
 
-def run(a, cases=histories, prefix="control"):
+def run(a, cases=histories, prefix="control", check_rates=rates):
     lib = Library(a.std)
     obs = {k: lib.block(k) for k in (BOSS, LRG, QSO)}
     wiggle = wiggle_cov(a)
@@ -131,7 +131,7 @@ def run(a, cases=histories, prefix="control"):
         # The two original simple equations are tested only within 2.5.
         n = N if law != "prior025" else np.linspace(START, 0, 10001)
         c = bg.coefficients(n)
-        y = rates(bg.r.model, bg.r.theta, np.expm1(-n))
+        y = check_rates(bg.r.model, bg.r.theta, np.expm1(-n))
         if (
             max(abs(y[:, 0] - c[:, 0] * np.exp(3 * n))) > 1.0e-9
             or max(abs(1.5 * y[:, 1] / y[:, 0] - c[:, 2])) > 1.0e-9
