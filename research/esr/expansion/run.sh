@@ -39,12 +39,13 @@ if [ "$stage" = all ] || [ "$stage" = base ]; then
     for step in search validation refit shape direction bounds brackets candles calibration surveys \
         sensitivity stacks replace_clocks physics convex growth instability external slopes disk_refit \
         forecasts siren indistinguishable monotone radial populations distinguish certificate \
-        wang pooled mass injection finite_clock triples; do
+        wang pooled mass injection finite_clock triples age_shape; do
         echo "Running $step"
         python "$step.py" "${base[@]}" --offline
     done
     python inventory.py "${base[@]}" --offline --binary "$binary"
     python triple_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/curvature"
+    python age_proof.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/envelopes"
     python resolution.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/resolution"
     python leverage.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/leverage"
     python population_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/population"
@@ -82,5 +83,6 @@ if [ "$stage" = all ] || [ "$stage" = check ]; then
     python exclusions.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/boxes" --replay
     python nested.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/scalar" --replay
     python triple_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/curvature" --replay
-    python -m unittest test_search test_results test_population test_leverage test_review test_transfer test_triples
+    python age_proof.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/envelopes" --replay
+    python -m unittest test_search test_results test_population test_leverage test_review test_transfer test_triples test_age_shape
 fi

@@ -1,0 +1,531 @@
+import std.math.quadrature (gauss_legendre_8)
+
+-- F = (H/H0)^2, x=1+z, q=H0/H0_null. Compare the integrands for
+-- elapsed time. The first, middle and last interval have signs +,-,+.
+def hub(x,m,b) = 1 + m*(x^3-1) + b*(x-1)/x
+def cleared(x,m,b) = x + m*x*(x^3-1) + b*(x-1)
+def positive_part(x,u,v) = x^2 + (u+v)*x + u^2 + u*v + v^2
+claim positive: forall x in [1,3.5], forall u in [1,3.5], forall v in [1,3.5],
+    positive_part(x,u,v) > 0
+  expect conditional_result
+  by interval_enclosure
+
+-- Difference of squared cross-products for two flat dust+vacuum
+-- time slopes is affine in x^3. It cannot change sign twice.
+def line(s,t,m,n,y) = s^2*(1+n*(y-1)) - t^2*(1+m*(y-1))
+claim at_most_one_crossing: forall s in [0,50], forall t in [0,50],
+    forall m in [0,1], forall n in [0,1], forall w in [0,1],
+    forall a in [1,43], forall c in [1,43],
+    line(s,t,m,n,(1-w)*a + w*c)
+    == (1-w)*line(s,t,m,n,a) + w*line(s,t,m,n,c)
+  expect conditional_result
+  by exact_symbolic
+claim common_zero: forall x in [-50000,50000], forall y in [-50000,50000],
+    forall c in [-50000,50000], (y+c)-(x+c) == y-x
+  expect conditional_result
+  by exact_symbolic
+
+-- On radius 0.18*x around a real centre x, bound the fractional
+-- variation of F, then use the Taylor tail and the monomial
+-- moment errors of the positive GL8 rule. See README for the argument.
+def ratio = 5/32
+def variation = 1.18^3 - 1 + 0.24*0.18/0.82
+def tail = 3 * ratio^16 / (1-ratio)
+def quadrature_error = 2*16000*2.5*(2*tail + 3e-28)
+claim tail_arithmetic: variation < 0.70 and 9*0.82^2*0.30 > 1
+    and 0.056/2 < ratio*0.18 and quadrature_error < 1e-7
+  expect conditional_result
+  by interval_enclosure
+def factor(h) = 1000 * (1 / (h * (1 km/s/Mpc))) / 1 Gyr
+def difference(x,m,b,n,p) = (1/sqrt(hub(x,m,b))-sqrt(p/hub(x,n,0)))/x
+
+def h_des_full = (6729804817098659 / 100000000000000)
+def m_des_full = (15086693798518233 / 50000000000000000)
+def b_des_full = (730456486095461 / 3125000000000000)
+def n_des_full = (158713783249335946550274439525946779950000335227218661 / 522892613256590336518009885964538066842671830688331792)
+def p_des_full = (1666575463544564932208562178186859196875000000000000 / 1720041490975626106967137782778085746192999443053723)
+def u_des_full = (1213814087 / 1000000000)
+def v_des_full = (1023929513 / 500000000)
+claim ordered_des_full:
+    1 < u_des_full and u_des_full < v_des_full and v_des_full < (7 / 2)
+    and n_des_full > 0.01 and n_des_full < 0.95
+    and m_des_full > 0.01 and m_des_full < 0.95
+    and b_des_full > 0 and b_des_full < 0.24
+    and (365228243047730500000000000000000000000000000000000 / 32680788328536896032375617872783629177666989418020737) > 0 and p_des_full > 0 and p_des_full < 1
+    and factor(h_des_full) < 16000
+    and h_des_full/sqrt(p_des_full) > 40 and h_des_full/sqrt(p_des_full) < 110
+  expect conditional_result
+  by interval_enclosure
+claim crossings_des_full: forall x in [1,3.5],
+    cleared(x,n_des_full,0) - p_des_full * cleared(x,m_des_full,b_des_full)
+    == (365228243047730500000000000000000000000000000000000 / 32680788328536896032375617872783629177666989418020737) * (x-u_des_full) * (x-v_des_full) * positive_part(x,u_des_full,v_des_full)
+  expect conditional_result
+  by exact_symbolic
+def time_des_full_0 = factor(h_des_full) * (213814087 / 8000000000)
+    * sum(i in range(0,4), sum(w in gauss_legendre_8,
+        w["weight"] * difference(1 + (213814087 / 8000000000)*(2*i+1+w["node"]),
+            m_des_full,b_des_full,n_des_full,p_des_full)))
+claim alternating_des_full_0:
+    (213814087 / 8000000000) <= 0.028 * 1
+    and abs(time_des_full_0 - ((18584133 / 1000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_full_1 = factor(h_des_full) * (64157303 / 2000000000)
+    * sum(i in range(0,13), sum(w in gauss_legendre_8,
+        w["weight"] * difference((1213814087 / 1000000000) + (64157303 / 2000000000)*(2*i+1+w["node"]),
+            m_des_full,b_des_full,n_des_full,p_des_full)))
+claim alternating_des_full_1:
+    (64157303 / 2000000000) <= 0.028 * (1213814087 / 1000000000)
+    and abs(time_des_full_1 - ((-18584133 / 1000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_full_2 = factor(h_des_full) * (726070487 / 13000000000)
+    * sum(i in range(0,13), sum(w in gauss_legendre_8,
+        w["weight"] * difference((1023929513 / 500000000) + (726070487 / 13000000000)*(2*i+1+w["node"]),
+            m_des_full,b_des_full,n_des_full,p_des_full)))
+claim alternating_des_full_2:
+    (726070487 / 13000000000) <= 0.028 * (1023929513 / 500000000)
+    and abs(time_des_full_2 - ((18584133 / 1000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def h_des_wide = (6729804817098659 / 100000000000000)
+def m_des_wide = (15086693798518233 / 50000000000000000)
+def b_des_wide = (730456486095461 / 3125000000000000)
+def n_des_wide = (95674796000474823488486264729132115209308587106588703 / 320785930624775100387561744880534421596681390355815216)
+def p_des_wide = (2744642164207347519911285554410607853125000000000000 / 2864160094864063396317515579290485907113226699605493)
+def u_des_wide = (327772651 / 250000000)
+def v_des_wide = (2105083193 / 1000000000)
+claim ordered_des_wide:
+    (11 / 10) < u_des_wide and u_des_wide < v_des_wide and v_des_wide < (33 / 10)
+    and n_des_wide > 0.01 and n_des_wide < 0.95
+    and m_des_wide > 0.01 and m_des_wide < 0.95
+    and b_des_wide > 0 and b_des_wide < 0.24
+    and (182614121523865250000000000000000000000000000000000 / 20049120664048443774222609055033401349792586897238451) > 0 and p_des_wide > 0 and p_des_wide < 1
+    and factor(h_des_wide) < 16000
+    and h_des_wide/sqrt(p_des_wide) > 40 and h_des_wide/sqrt(p_des_wide) < 110
+  expect conditional_result
+  by interval_enclosure
+claim crossings_des_wide: forall x in [1,3.5],
+    cleared(x,n_des_wide,0) - p_des_wide * cleared(x,m_des_wide,b_des_wide)
+    == (182614121523865250000000000000000000000000000000000 / 20049120664048443774222609055033401349792586897238451) * (x-u_des_wide) * (x-v_des_wide) * positive_part(x,u_des_wide,v_des_wide)
+  expect conditional_result
+  by exact_symbolic
+def time_des_wide_0 = factor(h_des_wide) * (52772651 / 2000000000)
+    * sum(i in range(0,4), sum(w in gauss_legendre_8,
+        w["weight"] * difference((11 / 10) + (52772651 / 2000000000)*(2*i+1+w["node"]),
+            m_des_wide,b_des_wide,n_des_wide,p_des_wide)))
+claim alternating_des_wide_0:
+    (52772651 / 2000000000) <= 0.028 * (11 / 10)
+    and abs(time_des_wide_0 - ((564260453 / 50000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_wide_1 = factor(h_des_wide) * (793992589 / 22000000000)
+    * sum(i in range(0,11), sum(w in gauss_legendre_8,
+        w["weight"] * difference((327772651 / 250000000) + (793992589 / 22000000000)*(2*i+1+w["node"]),
+            m_des_wide,b_des_wide,n_des_wide,p_des_wide)))
+claim alternating_des_wide_1:
+    (793992589 / 22000000000) <= 0.028 * (327772651 / 250000000)
+    and abs(time_des_wide_1 - ((-564260453 / 50000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_wide_2 = factor(h_des_wide) * (1194916807 / 22000000000)
+    * sum(i in range(0,11), sum(w in gauss_legendre_8,
+        w["weight"] * difference((2105083193 / 1000000000) + (1194916807 / 22000000000)*(2*i+1+w["node"]),
+            m_des_wide,b_des_wide,n_des_wide,p_des_wide)))
+claim alternating_des_wide_2:
+    (1194916807 / 22000000000) <= 0.028 * (2105083193 / 1000000000)
+    and abs(time_des_wide_2 - ((564260453 / 50000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def h_des_high = (6729804817098659 / 100000000000000)
+def m_des_high = (15086693798518233 / 50000000000000000)
+def b_des_high = (730456486095461 / 3125000000000000)
+def n_des_high = (180465725245124875707521699516503814316743221609379713 / 673764157641801497694412841348364711115832321745929936)
+def p_des_high = (866510146920708841199401517803702584375000000000000 / 979308368665409153625600060099367312668360932770247)
+def u_des_high = (2887142693 / 1000000000)
+def v_des_high = (154287913 / 50000000)
+claim ordered_des_high:
+    (14 / 5) < u_des_high and u_des_high < v_des_high and v_des_high < (16 / 5)
+    and n_des_high > 0.01 and n_des_high < 0.95
+    and m_des_high > 0.01 and m_des_high < 0.95
+    and b_des_high > 0 and b_des_high < 0.24
+    and (36522824304773050000000000000000000000000000000000 / 42110259852612593605900802584272794444739520109120621) > 0 and p_des_high > 0 and p_des_high < 1
+    and factor(h_des_high) < 16000
+    and h_des_high/sqrt(p_des_high) > 40 and h_des_high/sqrt(p_des_high) < 110
+  expect conditional_result
+  by interval_enclosure
+claim crossings_des_high: forall x in [1,3.5],
+    cleared(x,n_des_high,0) - p_des_high * cleared(x,m_des_high,b_des_high)
+    == (36522824304773050000000000000000000000000000000000 / 42110259852612593605900802584272794444739520109120621) * (x-u_des_high) * (x-v_des_high) * positive_part(x,u_des_high,v_des_high)
+  expect conditional_result
+  by exact_symbolic
+def time_des_high_0 = factor(h_des_high) * (87142693 / 2000000000)
+    * sum(i in range(0,1), sum(w in gauss_legendre_8,
+        w["weight"] * difference((14 / 5) + (87142693 / 2000000000)*(2*i+1+w["node"]),
+            m_des_high,b_des_high,n_des_high,p_des_high)))
+claim alternating_des_high_0:
+    (87142693 / 2000000000) <= 0.028 * (14 / 5)
+    and abs(time_des_high_0 - ((2113014689 / 1000000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_high_1 = factor(h_des_high) * (198615567 / 4000000000)
+    * sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * difference((2887142693 / 1000000000) + (198615567 / 4000000000)*(2*i+1+w["node"]),
+            m_des_high,b_des_high,n_des_high,p_des_high)))
+claim alternating_des_high_1:
+    (198615567 / 4000000000) <= 0.028 * (2887142693 / 1000000000)
+    and abs(time_des_high_1 - ((-2113014689 / 1000000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_high_2 = factor(h_des_high) * (5712087 / 100000000)
+    * sum(i in range(0,1), sum(w in gauss_legendre_8,
+        w["weight"] * difference((154287913 / 50000000) + (5712087 / 100000000)*(2*i+1+w["node"]),
+            m_des_high,b_des_high,n_des_high,p_des_high)))
+claim alternating_des_high_2:
+    (5712087 / 100000000) <= 0.028 * (154287913 / 50000000)
+    and abs(time_des_high_2 - ((2113014689 / 1000000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def h_des_nearby = (6729804817098659 / 100000000000000)
+def m_des_nearby = (15086693798518233 / 50000000000000000)
+def b_des_nearby = (730456486095461 / 3125000000000000)
+def n_des_nearby = (81022855048353747457375795212747971307855756808669667 / 230735081557471944008737664512394050468954749675981424)
+def p_des_nearby = (14361900666573706246315298122065769684375000000000000 / 14420942597341996500546104032024628154309671854748839)
+def u_des_nearby = (1080251747 / 1000000000)
+def v_des_nearby = (1145115511 / 1000000000)
+claim ordered_des_nearby:
+    (21 / 20) < u_des_nearby and u_des_nearby < v_des_nearby and v_des_nearby < (59 / 50)
+    and n_des_nearby > 0.01 and n_des_nearby < 0.95
+    and m_des_nearby > 0.01 and m_des_nearby < 0.95
+    and b_des_nearby > 0 and b_des_nearby < 0.24
+    and (730456486095461000000000000000000000000000000000000 / 14420942597341996500546104032024628154309671854748839) > 0 and p_des_nearby > 0 and p_des_nearby < 1
+    and factor(h_des_nearby) < 16000
+    and h_des_nearby/sqrt(p_des_nearby) > 40 and h_des_nearby/sqrt(p_des_nearby) < 110
+  expect conditional_result
+  by interval_enclosure
+claim crossings_des_nearby: forall x in [1,3.5],
+    cleared(x,n_des_nearby,0) - p_des_nearby * cleared(x,m_des_nearby,b_des_nearby)
+    == (730456486095461000000000000000000000000000000000000 / 14420942597341996500546104032024628154309671854748839) * (x-u_des_nearby) * (x-v_des_nearby) * positive_part(x,u_des_nearby,v_des_nearby)
+  expect conditional_result
+  by exact_symbolic
+def time_des_nearby_0 = factor(h_des_nearby) * (30251747 / 2000000000)
+    * sum(i in range(0,1), sum(w in gauss_legendre_8,
+        w["weight"] * difference((21 / 20) + (30251747 / 2000000000)*(2*i+1+w["node"]),
+            m_des_nearby,b_des_nearby,n_des_nearby,p_des_nearby)))
+claim alternating_des_nearby_0:
+    (30251747 / 2000000000) <= 0.028 * (21 / 20)
+    and abs(time_des_nearby_0 - ((416086063 / 5000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_nearby_1 = factor(h_des_nearby) * (16215941 / 1000000000)
+    * sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * difference((1080251747 / 1000000000) + (16215941 / 1000000000)*(2*i+1+w["node"]),
+            m_des_nearby,b_des_nearby,n_des_nearby,p_des_nearby)))
+claim alternating_des_nearby_1:
+    (16215941 / 1000000000) <= 0.028 * (1080251747 / 1000000000)
+    and abs(time_des_nearby_1 - ((-416086063 / 5000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_nearby_2 = factor(h_des_nearby) * (34884489 / 2000000000)
+    * sum(i in range(0,1), sum(w in gauss_legendre_8,
+        w["weight"] * difference((1145115511 / 1000000000) + (34884489 / 2000000000)*(2*i+1+w["node"]),
+            m_des_nearby,b_des_nearby,n_des_nearby,p_des_nearby)))
+claim alternating_des_nearby_2:
+    (34884489 / 2000000000) <= 0.028 * (1145115511 / 1000000000)
+    and abs(time_des_nearby_2 - ((416086063 / 5000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def h_des_stacks = (6729804817098659 / 100000000000000)
+def m_des_stacks = (15086693798518233 / 50000000000000000)
+def b_des_stacks = (730456486095461 / 3125000000000000)
+def n_des_stacks = (2682355897846368461267596368213095831295236500103 / 8893128717347293567550619341368086525440836116016)
+def p_des_stacks = (531971688552256573145668285273096875000000000000 / 555820544834205847971913708835505407840052257251)
+def u_des_stacks = (14413491 / 10000000)
+def v_des_stacks = (26039741 / 15625000)
+claim ordered_des_stacks:
+    (27 / 20) < u_des_stacks and u_des_stacks < v_des_stacks and v_des_stacks < (181 / 100)
+    and n_des_stacks > 0.01 and n_des_stacks < 0.95
+    and m_des_stacks > 0.01 and m_des_stacks < 0.95
+    and b_des_stacks > 0 and b_des_stacks < 0.24
+    and (7133364122025986328125000000000000000000000000 / 555820544834205847971913708835505407840052257251) > 0 and p_des_stacks > 0 and p_des_stacks < 1
+    and factor(h_des_stacks) < 16000
+    and h_des_stacks/sqrt(p_des_stacks) > 40 and h_des_stacks/sqrt(p_des_stacks) < 110
+  expect conditional_result
+  by interval_enclosure
+claim crossings_des_stacks: forall x in [1,3.5],
+    cleared(x,n_des_stacks,0) - p_des_stacks * cleared(x,m_des_stacks,b_des_stacks)
+    == (7133364122025986328125000000000000000000000000 / 555820544834205847971913708835505407840052257251) * (x-u_des_stacks) * (x-v_des_stacks) * positive_part(x,u_des_stacks,v_des_stacks)
+  expect conditional_result
+  by exact_symbolic
+def time_des_stacks_0 = factor(h_des_stacks) * (913491 / 40000000)
+    * sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * difference((27 / 20) + (913491 / 40000000)*(2*i+1+w["node"]),
+            m_des_stacks,b_des_stacks,n_des_stacks,p_des_stacks)))
+claim alternating_des_stacks_0:
+    (913491 / 40000000) <= 0.028 * (27 / 20)
+    and abs(time_des_stacks_0 - ((4249573741 / 10000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_stacks_1 = factor(h_des_stacks) * (56298581 / 1500000000)
+    * sum(i in range(0,3), sum(w in gauss_legendre_8,
+        w["weight"] * difference((14413491 / 10000000) + (56298581 / 1500000000)*(2*i+1+w["node"]),
+            m_des_stacks,b_des_stacks,n_des_stacks,p_des_stacks)))
+claim alternating_des_stacks_1:
+    (56298581 / 1500000000) <= 0.028 * (14413491 / 10000000)
+    and abs(time_des_stacks_1 - ((-4249573741 / 10000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_stacks_2 = factor(h_des_stacks) * (2241509 / 62500000)
+    * sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * difference((26039741 / 15625000) + (2241509 / 62500000)*(2*i+1+w["node"]),
+            m_des_stacks,b_des_stacks,n_des_stacks,p_des_stacks)))
+claim alternating_des_stacks_2:
+    (2241509 / 62500000) <= 0.028 * (26039741 / 15625000)
+    and abs(time_des_stacks_2 - ((4249573741 / 10000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def h_des_step_full = (34136544641365319 / 500000000000000)
+def m_des_step_full = (29838132837911219 / 100000000000000000)
+def b_des_step_full = (36568534070811537 / 500000000000000000)
+def n_des_step_full = (31996682235234910515270760405347979199118956963461105 / 107028891157209224126198544853196036895626415395977583)
+def p_des_step_full = (488283725257867259922256504689363500000000000000000 / 493220696577001032839624630659889570947587167723399)
+def u_des_step_full = (1215654767 / 1000000000)
+def v_des_step_full = (64032099 / 31250000)
+claim ordered_des_step_full:
+    1 < u_des_step_full and u_des_step_full < v_des_step_full and v_des_step_full < (7 / 2)
+    and n_des_step_full > 0.01 and n_des_step_full < 0.95
+    and m_des_step_full > 0.01 and m_des_step_full < 0.95
+    and b_des_step_full > 0 and b_des_step_full < 0.24
+    and (380922229904286843750000000000000000000000000000000 / 107028891157209224126198544853196036895626415395977583) > 0 and p_des_step_full > 0 and p_des_step_full < 1
+    and factor(h_des_step_full) < 16000
+    and h_des_step_full/sqrt(p_des_step_full) > 40 and h_des_step_full/sqrt(p_des_step_full) < 110
+  expect conditional_result
+  by interval_enclosure
+claim crossings_des_step_full: forall x in [1,3.5],
+    cleared(x,n_des_step_full,0) - p_des_step_full * cleared(x,m_des_step_full,b_des_step_full)
+    == (380922229904286843750000000000000000000000000000000 / 107028891157209224126198544853196036895626415395977583) * (x-u_des_step_full) * (x-v_des_step_full) * positive_part(x,u_des_step_full,v_des_step_full)
+  expect conditional_result
+  by exact_symbolic
+def time_des_step_full_0 = factor(h_des_step_full) * (215654767 / 8000000000)
+    * sum(i in range(0,4), sum(w in gauss_legendre_8,
+        w["weight"] * difference(1 + (215654767 / 8000000000)*(2*i+1+w["node"]),
+            m_des_step_full,b_des_step_full,n_des_step_full,p_des_step_full)))
+claim alternating_des_step_full_0:
+    (215654767 / 8000000000) <= 0.028 * 1
+    and abs(time_des_step_full_0 - ((2974269861 / 500000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_step_full_1 = factor(h_des_step_full) * (833372401 / 26000000000)
+    * sum(i in range(0,13), sum(w in gauss_legendre_8,
+        w["weight"] * difference((1215654767 / 1000000000) + (833372401 / 26000000000)*(2*i+1+w["node"]),
+            m_des_step_full,b_des_step_full,n_des_step_full,p_des_step_full)))
+claim alternating_des_step_full_1:
+    (833372401 / 26000000000) <= 0.028 * (1215654767 / 1000000000)
+    and abs(time_des_step_full_1 - ((-2974269861 / 500000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_step_full_2 = factor(h_des_step_full) * (45342901 / 812500000)
+    * sum(i in range(0,13), sum(w in gauss_legendre_8,
+        w["weight"] * difference((64032099 / 31250000) + (45342901 / 812500000)*(2*i+1+w["node"]),
+            m_des_step_full,b_des_step_full,n_des_step_full,p_des_step_full)))
+claim alternating_des_step_full_2:
+    (45342901 / 812500000) <= 0.028 * (64032099 / 31250000)
+    and abs(time_des_step_full_2 - ((2974269861 / 500000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def h_des_step_wide = (34136544641365319 / 500000000000000)
+def m_des_step_wide = (29838132837911219 / 100000000000000000)
+def b_des_step_wide = (36568534070811537 / 500000000000000000)
+def n_des_step_wide = (5147481742708266683121336881415224889090782529686245 / 17314240618980174282115731916703038004825363186205227)
+def p_des_step_wide = (2440162315470114908515375563687526500000000000000000 / 2473462945568596326016533130957576857832194740886461)
+def u_des_step_wide = (81991523 / 62500000)
+def v_des_step_wide = (420869817 / 200000000)
+claim ordered_des_step_wide:
+    (11 / 10) < u_des_step_wide and u_des_step_wide < v_des_step_wide and v_des_step_wide < (33 / 10)
+    and n_des_step_wide > 0.01 and n_des_step_wide < 0.95
+    and m_des_step_wide > 0.01 and m_des_step_wide < 0.95
+    and b_des_step_wide > 0 and b_des_step_wide < 0.24
+    and (50789630653904912500000000000000000000000000000000 / 17314240618980174282115731916703038004825363186205227) > 0 and p_des_step_wide > 0 and p_des_step_wide < 1
+    and factor(h_des_step_wide) < 16000
+    and h_des_step_wide/sqrt(p_des_step_wide) > 40 and h_des_step_wide/sqrt(p_des_step_wide) < 110
+  expect conditional_result
+  by interval_enclosure
+claim crossings_des_step_wide: forall x in [1,3.5],
+    cleared(x,n_des_step_wide,0) - p_des_step_wide * cleared(x,m_des_step_wide,b_des_step_wide)
+    == (50789630653904912500000000000000000000000000000000 / 17314240618980174282115731916703038004825363186205227) * (x-u_des_step_wide) * (x-v_des_step_wide) * positive_part(x,u_des_step_wide,v_des_step_wide)
+  expect conditional_result
+  by exact_symbolic
+def time_des_step_wide_0 = factor(h_des_step_wide) * (13241523 / 500000000)
+    * sum(i in range(0,4), sum(w in gauss_legendre_8,
+        w["weight"] * difference((11 / 10) + (13241523 / 500000000)*(2*i+1+w["node"]),
+            m_des_step_wide,b_des_step_wide,n_des_step_wide,p_des_step_wide)))
+claim alternating_des_step_wide_0:
+    (13241523 / 500000000) <= 0.028 * (11 / 10)
+    and abs(time_des_step_wide_0 - ((226983511 / 62500000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_step_wide_1 = factor(h_des_step_wide) * (792484717 / 22000000000)
+    * sum(i in range(0,11), sum(w in gauss_legendre_8,
+        w["weight"] * difference((81991523 / 62500000) + (792484717 / 22000000000)*(2*i+1+w["node"]),
+            m_des_step_wide,b_des_step_wide,n_des_step_wide,p_des_step_wide)))
+claim alternating_des_step_wide_1:
+    (792484717 / 22000000000) <= 0.028 * (81991523 / 62500000)
+    and abs(time_des_step_wide_1 - ((-226983511 / 62500000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_step_wide_2 = factor(h_des_step_wide) * (239130183 / 4400000000)
+    * sum(i in range(0,11), sum(w in gauss_legendre_8,
+        w["weight"] * difference((420869817 / 200000000) + (239130183 / 4400000000)*(2*i+1+w["node"]),
+            m_des_step_wide,b_des_step_wide,n_des_step_wide,p_des_step_wide)))
+claim alternating_des_step_wide_2:
+    (239130183 / 4400000000) <= 0.028 * (420869817 / 200000000)
+    and abs(time_des_step_wide_2 - ((226983511 / 62500000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def h_des_step_high = (34136544641365319 / 500000000000000)
+def m_des_step_high = (29838132837911219 / 100000000000000000)
+def b_des_step_high = (36568534070811537 / 500000000000000000)
+def n_des_step_high = (5934827887798606580572344299588320981789777024494385055 / 20678938527950890157690347914070037636894638220476912753)
+def p_des_step_high = (2838521701803821958389494632798207083500000000000000000 / 2954134075421555736812906844867148233842091174353844679)
+def u_des_step_high = (1443531631 / 500000000)
+def v_des_step_high = (3085663691 / 1000000000)
+claim ordered_des_step_high:
+    (14 / 5) < u_des_step_high and u_des_step_high < v_des_step_high and v_des_step_high < (16 / 5)
+    and n_des_step_high > 0.01 and n_des_step_high < 0.95
+    and m_des_step_high > 0.01 and m_des_step_high < 0.95
+    and b_des_step_high > 0 and b_des_step_high < 0.24
+    and (6094755678468589500000000000000000000000000000000000 / 20678938527950890157690347914070037636894638220476912753) > 0 and p_des_step_high > 0 and p_des_step_high < 1
+    and factor(h_des_step_high) < 16000
+    and h_des_step_high/sqrt(p_des_step_high) > 40 and h_des_step_high/sqrt(p_des_step_high) < 110
+  expect conditional_result
+  by interval_enclosure
+claim crossings_des_step_high: forall x in [1,3.5],
+    cleared(x,n_des_step_high,0) - p_des_step_high * cleared(x,m_des_step_high,b_des_step_high)
+    == (6094755678468589500000000000000000000000000000000000 / 20678938527950890157690347914070037636894638220476912753) * (x-u_des_step_high) * (x-v_des_step_high) * positive_part(x,u_des_step_high,v_des_step_high)
+  expect conditional_result
+  by exact_symbolic
+def time_des_step_high_0 = factor(h_des_step_high) * (43531631 / 1000000000)
+    * sum(i in range(0,1), sum(w in gauss_legendre_8,
+        w["weight"] * difference((14 / 5) + (43531631 / 1000000000)*(2*i+1+w["node"]),
+            m_des_step_high,b_des_step_high,n_des_step_high,p_des_step_high)))
+claim alternating_des_step_high_0:
+    (43531631 / 1000000000) <= 0.028 * (14 / 5)
+    and abs(time_des_step_high_0 - ((6735210961 / 10000000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_step_high_1 = factor(h_des_step_high) * (198600429 / 4000000000)
+    * sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * difference((1443531631 / 500000000) + (198600429 / 4000000000)*(2*i+1+w["node"]),
+            m_des_step_high,b_des_step_high,n_des_step_high,p_des_step_high)))
+claim alternating_des_step_high_1:
+    (198600429 / 4000000000) <= 0.028 * (1443531631 / 500000000)
+    and abs(time_des_step_high_1 - ((-6735210961 / 10000000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_step_high_2 = factor(h_des_step_high) * (114336309 / 2000000000)
+    * sum(i in range(0,1), sum(w in gauss_legendre_8,
+        w["weight"] * difference((3085663691 / 1000000000) + (114336309 / 2000000000)*(2*i+1+w["node"]),
+            m_des_step_high,b_des_step_high,n_des_step_high,p_des_step_high)))
+claim alternating_des_step_high_2:
+    (114336309 / 2000000000) <= 0.028 * (3085663691 / 1000000000)
+    and abs(time_des_step_high_2 - ((6735210961 / 10000000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def h_des_step_nearby = (34136544641365319 / 500000000000000)
+def m_des_step_nearby = (29838132837911219 / 100000000000000000)
+def b_des_step_nearby = (36568534070811537 / 500000000000000000)
+def n_des_step_nearby = (240846307425536953193602960215207432212346977484145135 / 767311941923457147963516804839592788822685416457433121)
+def p_des_step_nearby = (69665825183171763685610069397826601500000000000000000 / 69755631083950649814865164076326617165698674223403011)
+def u_des_step_nearby = (1080376483 / 1000000000)
+def v_des_step_nearby = (1145249347 / 1000000000)
+claim ordered_des_step_nearby:
+    (21 / 20) < u_des_step_nearby and u_des_step_nearby < v_des_step_nearby and v_des_step_nearby < (59 / 50)
+    and n_des_step_nearby > 0.01 and n_des_step_nearby < 0.95
+    and m_des_step_nearby > 0.01 and m_des_step_nearby < 0.95
+    and b_des_step_nearby > 0 and b_des_step_nearby < 0.24
+    and (12189511356937179000000000000000000000000000000000000 / 767311941923457147963516804839592788822685416457433121) > 0 and p_des_step_nearby > 0 and p_des_step_nearby < 1
+    and factor(h_des_step_nearby) < 16000
+    and h_des_step_nearby/sqrt(p_des_step_nearby) > 40 and h_des_step_nearby/sqrt(p_des_step_nearby) < 110
+  expect conditional_result
+  by interval_enclosure
+claim crossings_des_step_nearby: forall x in [1,3.5],
+    cleared(x,n_des_step_nearby,0) - p_des_step_nearby * cleared(x,m_des_step_nearby,b_des_step_nearby)
+    == (12189511356937179000000000000000000000000000000000000 / 767311941923457147963516804839592788822685416457433121) * (x-u_des_step_nearby) * (x-v_des_step_nearby) * positive_part(x,u_des_step_nearby,v_des_step_nearby)
+  expect conditional_result
+  by exact_symbolic
+def time_des_step_nearby_0 = factor(h_des_step_nearby) * (30376483 / 2000000000)
+    * sum(i in range(0,1), sum(w in gauss_legendre_8,
+        w["weight"] * difference((21 / 20) + (30376483 / 2000000000)*(2*i+1+w["node"]),
+            m_des_step_nearby,b_des_step_nearby,n_des_step_nearby,p_des_step_nearby)))
+claim alternating_des_step_nearby_0:
+    (30376483 / 2000000000) <= 0.028 * (21 / 20)
+    and abs(time_des_step_nearby_0 - ((656418099 / 25000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_step_nearby_1 = factor(h_des_step_nearby) * (2027277 / 125000000)
+    * sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * difference((1080376483 / 1000000000) + (2027277 / 125000000)*(2*i+1+w["node"]),
+            m_des_step_nearby,b_des_step_nearby,n_des_step_nearby,p_des_step_nearby)))
+claim alternating_des_step_nearby_1:
+    (2027277 / 125000000) <= 0.028 * (1080376483 / 1000000000)
+    and abs(time_des_step_nearby_1 - ((-656418099 / 25000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_step_nearby_2 = factor(h_des_step_nearby) * (34750653 / 2000000000)
+    * sum(i in range(0,1), sum(w in gauss_legendre_8,
+        w["weight"] * difference((1145249347 / 1000000000) + (34750653 / 2000000000)*(2*i+1+w["node"]),
+            m_des_step_nearby,b_des_step_nearby,n_des_step_nearby,p_des_step_nearby)))
+claim alternating_des_step_nearby_2:
+    (34750653 / 2000000000) <= 0.028 * (1145249347 / 1000000000)
+    and abs(time_des_step_nearby_2 - ((656418099 / 25000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def h_des_step_stacks = (34136544641365319 / 500000000000000)
+def m_des_step_stacks = (29838132837911219 / 100000000000000000)
+def b_des_step_stacks = (36568534070811537 / 500000000000000000)
+def n_des_step_stacks = (41870877383175659643494407258614499390589696767210235 / 140322935377669466186621986107985988894943383003562581)
+def p_des_step_stacks = (968669764961575305151442891307259345500000000000000000 / 982260547643686263306353902755901922264603681024938067)
+def u_des_step_stacks = (1441459617 / 1000000000)
+def v_des_step_stacks = (1666628373 / 1000000000)
+claim ordered_des_step_stacks:
+    (27 / 20) < u_des_step_stacks and u_des_step_stacks < v_des_step_stacks and v_des_step_stacks < (181 / 100)
+    and n_des_step_stacks > 0.01 and n_des_step_stacks < 0.95
+    and m_des_step_stacks > 0.01 and m_des_step_stacks < 0.95
+    and b_des_step_stacks > 0 and b_des_step_stacks < 0.24
+    and (4063170452312393000000000000000000000000000000000000 / 982260547643686263306353902755901922264603681024938067) > 0 and p_des_step_stacks > 0 and p_des_step_stacks < 1
+    and factor(h_des_step_stacks) < 16000
+    and h_des_step_stacks/sqrt(p_des_step_stacks) > 40 and h_des_step_stacks/sqrt(p_des_step_stacks) < 110
+  expect conditional_result
+  by interval_enclosure
+claim crossings_des_step_stacks: forall x in [1,3.5],
+    cleared(x,n_des_step_stacks,0) - p_des_step_stacks * cleared(x,m_des_step_stacks,b_des_step_stacks)
+    == (4063170452312393000000000000000000000000000000000000 / 982260547643686263306353902755901922264603681024938067) * (x-u_des_step_stacks) * (x-v_des_step_stacks) * positive_part(x,u_des_step_stacks,v_des_step_stacks)
+  expect conditional_result
+  by exact_symbolic
+def time_des_step_stacks_0 = factor(h_des_step_stacks) * (91459617 / 4000000000)
+    * sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * difference((27 / 20) + (91459617 / 4000000000)*(2*i+1+w["node"]),
+            m_des_step_stacks,b_des_step_stacks,n_des_step_stacks,p_des_step_stacks)))
+claim alternating_des_step_stacks_0:
+    (91459617 / 4000000000) <= 0.028 * (27 / 20)
+    and abs(time_des_step_stacks_0 - ((276034641 / 2000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_step_stacks_1 = factor(h_des_step_stacks) * (18764063 / 500000000)
+    * sum(i in range(0,3), sum(w in gauss_legendre_8,
+        w["weight"] * difference((1441459617 / 1000000000) + (18764063 / 500000000)*(2*i+1+w["node"]),
+            m_des_step_stacks,b_des_step_stacks,n_des_step_stacks,p_des_step_stacks)))
+claim alternating_des_step_stacks_1:
+    (18764063 / 500000000) <= 0.028 * (1441459617 / 1000000000)
+    and abs(time_des_step_stacks_1 - ((-276034641 / 2000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
+def time_des_step_stacks_2 = factor(h_des_step_stacks) * (143371627 / 4000000000)
+    * sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * difference((1666628373 / 1000000000) + (143371627 / 4000000000)*(2*i+1+w["node"]),
+            m_des_step_stacks,b_des_step_stacks,n_des_step_stacks,p_des_step_stacks)))
+claim alternating_des_step_stacks_2:
+    (143371627 / 4000000000) <= 0.028 * (1666628373 / 1000000000)
+    and abs(time_des_step_stacks_2 - ((276034641 / 2000000000))) < 4e-7
+  expect conditional_result
+  by interval_enclosure
