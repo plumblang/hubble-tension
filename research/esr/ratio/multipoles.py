@@ -28,7 +28,7 @@ PREFIX = "correlation-recsym-poles_"
 ELLS = [b"0", b"2", b"4"]
 
 
-def sources(args, n=1000):
+def sources(args, n=1000, data_tags=TAGS, mock_tags=TAGS):
     checks = {}
     for folder, pin in FOLDERS.values():
         table = (
@@ -45,7 +45,7 @@ def sources(args, n=1000):
             checks[k] = (url, k, digest)
 
     def files():
-        for tag in TAGS:
+        for tag in data_tags:
             name = PREFIX + tag + ".h5"
             yield from [
                 name,
@@ -54,7 +54,7 @@ def sources(args, n=1000):
                 "counts-recsym-smu_" + tag + ".h5",
             ]
         for i in range(1, n + 1):
-            yield from (PREFIX + tag + f"_{i}.h5" for tag in TAGS)
+            yield from (PREFIX + tag + f"_{i}.h5" for tag in mock_tags)
 
     def get(k):
         return need(args, *checks[k])
@@ -124,7 +124,7 @@ def from_counts(path):
         return np.stack(result)
 
 
-def field(args, tag, n):
+def field(args, tag, n, mock_tag=None):
     name = PREFIX + tag + ".h5"
     obs, z = read(args.cache / name)
     recovered = from_counts(args.cache / ("counts-recsym-smu_" + tag + ".h5"))
@@ -149,7 +149,10 @@ def field(args, tag, n):
         ):
             raise ValueError("window normalization")
     m, u = zip(
-        *(read(args.cache / (PREFIX + tag + f"_{i}.h5")) for i in range(1, n + 1)),
+        *(
+            read(args.cache / (PREFIX + (mock_tag or tag) + f"_{i}.h5"))
+            for i in range(1, n + 1)
+        ),
         strict=True,
     )
     return Field(
