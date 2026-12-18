@@ -210,7 +210,7 @@ class Limits:
         self.extra[m] = names
         return names
 
-    def proposal(self, m, fixed):
+    def proposal(self, m, fixed, *, primal=False):
         Q = self.matrix(m)
         d = Q.shape[1] + 1
         unit = np.eye(d)
@@ -250,6 +250,8 @@ class Limits:
             cones,
             opt,
         ).solve()
+        if primal:
+            return np.asarray(obj.x)
         z = np.asarray(obj.z)
         j = len(inequalities) + len(fixed)
         h = np.maximum(z[len(inequalities) : j], 0)
@@ -299,11 +301,9 @@ class Limits:
         return None
 
 
-def run(b):
-    bounds = Limits(b)
+def sweep(out, bounds, prefix, models):
     results, projections, priors = [], [], []
-    for r in table(b.args.out / "common_fits.csv"):
-        k = r["model"]
+    for k in models:
         if not k.startswith("b"):
             continue
         m = MODELS[k]
@@ -331,10 +331,16 @@ def run(b):
             break
         else:
             print(k, "open", flush=True)
-    write(b.args.out / "separation_weights.csv", "model block row weight", projections)
-    write(b.args.out / "separation_faces.csv", "model key weight", priors)
-    write(b.args.out / "separation.csv", "model group lower upper source", results)
+    write(out / (prefix + "_weights.csv"), "model block row weight", projections)
+    write(out / (prefix + "_faces.csv"), "model key weight", priors)
+    write(out / (prefix + ".csv"), "model group lower upper source", results)
 
 
 if __name__ == "__main__":
-    run(Bench(options()))
+    b = Bench(options())
+    sweep(
+        b.args.out,
+        Limits(b),
+        "separation",
+        (r["model"] for r in table(b.args.out / "common_fits.csv")),
+    )

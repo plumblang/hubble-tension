@@ -103,17 +103,18 @@ def part(k, limits, directions, conditions, row):
     return text + claim("negative_" + k, params + tree(terms) + " < 0")
 
 
-def source(b):
-    limits = Limits(b)
+def source(b, limits=None, prefix="separation", header=HEADER):
+    if limits is None:
+        limits = Limits(b)
     out = b.args.out
-    rows = table(out / "separation.csv")
+    rows = table(out / (prefix + ".csv"))
     ds, extra = defaultdict(list), defaultdict(list)
     for name, obj in [("weights", ds), ("faces", extra)]:
-        for r in table(out / ("separation_" + name + ".csv")):
+        for r in table(out / (prefix + "_" + name + ".csv")):
             obj[r["model"]].append(r)
     if set(ds) != {r["model"] for r in rows} or set(extra) - set(ds):
         raise ValueError("missing family")
-    return HEADER + "".join(
+    return header + "".join(
         part(r["model"], limits, ds[r["model"]], extra[r["model"]], r) for r in rows
     )
 
