@@ -124,19 +124,20 @@ def from_counts(path):
         return np.stack(result)
 
 
-def field(args, tag, n, mock_tag=None):
+def field(args, tag, n, mock_tag=None, *, measurement=None):
+    root = args.cache if measurement is None else measurement
     name = PREFIX + tag + ".h5"
-    obs, z = read(args.cache / name)
-    recovered = from_counts(args.cache / ("counts-recsym-smu_" + tag + ".h5"))
+    obs, z = read(root / name)
+    recovered = from_counts(root / ("counts-recsym-smu_" + tag + ".h5"))
     if not np.allclose(recovered[:, 5:], obs[:, 5:], atol=1e-14, rtol=0):
         raise ValueError("independent pair-count reconstruction")
-    with h5py.File(args.cache / ("covariance_" + name)) as f:
+    with h5py.File(root / ("covariance_" + name)) as f:
         grid(f["observable"], 20, 45, 4)
         c = f["value"][:]
         if c.shape != (135, 135) or not np.allclose(c, c.T, atol=1e-16, rtol=0):
             raise ValueError("covariance")
         np.linalg.cholesky(c)
-    with h5py.File(args.cache / ("window_" + name)) as f:
+    with h5py.File(root / ("window_" + name)) as f:
         grid(f["observable"], 0, 50, 4)
         grid(f["theory"], 0, 200, 1)
         w = f["value"][:]

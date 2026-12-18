@@ -103,6 +103,7 @@ late_calculations() {
     series radial_growth radial_transfer || return 1
     series radial_local radial_local_modes radial_local_test || return 1
     series galaxy_overlap galaxy_windows galaxy_bounds galaxy_projection galaxy_refit || return 1
+    series versions_windows versions_peak || return 1
     series window_recovery window_growth growth_intersection growth_adjust regular || return 1
 }
 late_proofs() {
@@ -225,7 +226,7 @@ compare() {
 }
 late_sources() {
     local script
-    for script in high_inputs local_inputs pv_inputs figure_inputs spectra_inputs shear_inputs gas_inputs galaxy_inputs; do
+    for script in high_inputs local_inputs pv_inputs figure_inputs spectra_inputs shear_inputs gas_inputs galaxy_inputs versions_inputs; do
         python "$script.py" "${base[@]}" ${4:+"$4"} || return 1
     done
 }
