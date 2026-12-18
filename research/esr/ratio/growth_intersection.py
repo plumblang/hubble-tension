@@ -107,7 +107,7 @@ def dual(H, x, lam):
     return lower, lam, tilt
 
 
-def solve(blocks, wide=False, expanded=False):
+def solve(blocks, wide=False, expanded=False, cone=(0.5, 1.5)):
     names = list(blocks)
     budget = np.array(
         [chi2.isf(0.0027 / 6, len(blocks[k])) if wide else CUTS[k] for k in names]
@@ -115,7 +115,9 @@ def solve(blocks, wide=False, expanded=False):
     gram = np.array([M.T @ M for M in blocks.values()])
     T = np.eye(3)
     if not expanded:
-        T[:2, :2] = np.array([[1, 1], [0.5, 1.5]])
+        if not 0 <= cone[0] < cone[1]:
+            raise ValueError("initial growth bounds")
+        T[:2, :2] = np.array([[1, 1], cone])
     H = (T.T @ gram @ T) / budget[:, None, None]
 
     def cost(x):
