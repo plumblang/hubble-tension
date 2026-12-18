@@ -1,0 +1,53 @@
+-- CORN 2608.10163v2, eqs. 6-7. Fixed positive rate branch at z=0.15.
+-- Galaxies trace a common formation cohort. Fixed Dn per Gyr, no evolution.
+-- Assume Gaussian error on the redshift slope and reported total statistical
+-- uncertainty. y=1/H in Mpc s/km, K converts y to Gyr. No priors on H.
+def K = 977.7922216807892
+def mag = 0.33
+def err = 0.2
+def age_slope = 0.033
+def slope_abs(y,a) = K*y*a/1.15
+def center = age_slope*K/(1.15*mag)
+def res(y) = (slope_abs(y,age_slope)-mag)/err
+def crit = 3.841458820694124
+claim inversion:
+  85.02<center and center<85.03 and
+  res(1/center)==0 and
+  res(1/52.94)>1 and res(1/52.95)<1 and
+  res(1/215.83)>-1 and res(1/215.84)<-1
+  expect conditional_result
+  by exact_rational
+claim excluded_below:
+  res(1/38.86)>0 and res(1/38.86)^2>crit and res(0)^2==2.7225
+  expect conditional_result
+  by exact_rational
+claim accepted_tail: forall y in [0,0.02572], res(y)^2<crit
+  expect conditional_result
+  by interval_enclosure
+claim tail_start: 1/38.89 < 0.02572 and res(1/38.87)^2 < crit
+  expect conditional_result
+  by exact_rational
+claim slope_vs_expansion: forall h in [70.99,88.32],
+  res(1/h)^2 < 0.107
+  expect conditional_result
+  by interval_enclosure
+
+-- Conditional sensitivity only. Digitised marker columns, vertical caps and
+-- axis ticks from Fig. 4. Weight proportional to inverse squared full span.
+def red(x) = 0.06+0.17*(x-190)/1460
+def dn(l,h) = 2.25-0.95*((l+h)/2-30)/877
+def w(l,h) = 1/(h-l)^2
+def weight = w(248,277)*1 + w(280,350)*1 + w(285,314)*1 + w(278,329)*1 + w(276,326)*1 + w(277,318)*1 + w(307,356)*1 + w(313,412)*1 + w(263,335)*1 + w(274,311)*1 + w(257,321)*1 + w(218,306)*1 + w(250,328)*1 + w(248,295)*1 + w(252,296)*1 + w(331,380)*1 + w(285,361)*1 + w(321,358)*1 + w(302,397)*1 + w(230,269)*1 + w(263,351)*1 + w(352,438)*1 + w(293,399)*1
+def sx = w(248,277)*red(363) + w(280,350)*red(499) + w(285,314)*red(559) + w(278,329)*red(656) + w(276,326)*red(716) + w(277,318)*red(780) + w(307,356)*red(819) + w(313,412)*red(850) + w(263,335)*red(874) + w(274,311)*red(902) + w(257,321)*red(917) + w(218,306)*red(947) + w(250,328)*red(997) + w(248,295)*red(1022) + w(252,296)*red(1072) + w(331,380)*red(1098) + w(285,361)*red(1128) + w(321,358)*red(1179) + w(302,397)*red(1221) + w(230,269)*red(1256) + w(263,351)*red(1322) + w(352,438)*red(1399) + w(293,399)*red(1497)
+def sy = w(248,277)*dn(248,277) + w(280,350)*dn(280,350) + w(285,314)*dn(285,314) + w(278,329)*dn(278,329) + w(276,326)*dn(276,326) + w(277,318)*dn(277,318) + w(307,356)*dn(307,356) + w(313,412)*dn(313,412) + w(263,335)*dn(263,335) + w(274,311)*dn(274,311) + w(257,321)*dn(257,321) + w(218,306)*dn(218,306) + w(250,328)*dn(250,328) + w(248,295)*dn(248,295) + w(252,296)*dn(252,296) + w(331,380)*dn(331,380) + w(285,361)*dn(285,361) + w(321,358)*dn(321,358) + w(302,397)*dn(302,397) + w(230,269)*dn(230,269) + w(263,351)*dn(263,351) + w(352,438)*dn(352,438) + w(293,399)*dn(293,399)
+def sxx = w(248,277)*red(363)^2 + w(280,350)*red(499)^2 + w(285,314)*red(559)^2 + w(278,329)*red(656)^2 + w(276,326)*red(716)^2 + w(277,318)*red(780)^2 + w(307,356)*red(819)^2 + w(313,412)*red(850)^2 + w(263,335)*red(874)^2 + w(274,311)*red(902)^2 + w(257,321)*red(917)^2 + w(218,306)*red(947)^2 + w(250,328)*red(997)^2 + w(248,295)*red(1022)^2 + w(252,296)*red(1072)^2 + w(331,380)*red(1098)^2 + w(285,361)*red(1128)^2 + w(321,358)*red(1179)^2 + w(302,397)*red(1221)^2 + w(230,269)*red(1256)^2 + w(263,351)*red(1322)^2 + w(352,438)*red(1399)^2 + w(293,399)*red(1497)^2
+def sxy = w(248,277)*red(363)*dn(248,277) + w(280,350)*red(499)*dn(280,350) + w(285,314)*red(559)*dn(285,314) + w(278,329)*red(656)*dn(278,329) + w(276,326)*red(716)*dn(276,326) + w(277,318)*red(780)*dn(277,318) + w(307,356)*red(819)*dn(307,356) + w(313,412)*red(850)*dn(313,412) + w(263,335)*red(874)*dn(263,335) + w(274,311)*red(902)*dn(274,311) + w(257,321)*red(917)*dn(257,321) + w(218,306)*red(947)*dn(218,306) + w(250,328)*red(997)*dn(250,328) + w(248,295)*red(1022)*dn(248,295) + w(252,296)*red(1072)*dn(252,296) + w(331,380)*red(1098)*dn(331,380) + w(285,361)*red(1128)*dn(285,361) + w(321,358)*red(1179)*dn(321,358) + w(302,397)*red(1221)*dn(302,397) + w(230,269)*red(1256)*dn(230,269) + w(263,351)*red(1322)*dn(263,351) + w(352,438)*red(1399)*dn(352,438) + w(293,399)*red(1497)*dn(293,399)
+def det = weight*sxx-sx^2
+def fitted = (weight*sxy-sx*sy)/det
+def zero = (sy-fitted*sx)/weight
+claim medians:
+    weight>0 and det>0 and
+    weight*zero+fitted*sx==sy and zero*sx+fitted*sxx==sxy and
+    -0.32358<fitted and fitted<-0.32357 and 2.00386<zero and zero<2.00387
+  expect conditional_result
+  by exact_rational
