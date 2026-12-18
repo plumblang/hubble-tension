@@ -1,0 +1,314 @@
+import std.cosmology.chronometers
+import std.cosmology.lss.desi_dr2_bao
+import std.cosmology.flrw
+import std.math.quadrature (gauss_legendre_8)
+
+-- The six selected rows use the original matrix and its nuisance accounting.
+artifact radial_selection: Table
+  from "mask.json"
+  axes desi_dr2_axes
+  rows 13
+inference six_radial: Vector[desi_dr2_axes, Dimensionless] {
+  value desi_dr2_values["value"]
+  noise gaussian(cov = desi_dr2_cov) assuming stat.gaussian_compressed
+  derived from desi_dr2_bao
+  select mask covariate radial_selection["radial"] == 1
+  conditioned on radial_reduction requires regime.template_near_fiducial, ontology.cold_dark_matter
+}
+
+assumption regime.point_shape: regime
+    "R(z)=H(z)/H0 at the effective redshift. FLRW geometry for the published radial rule. 0<=z<=2.5."
+assumption calibration.two_scales: calibration
+    "One positive normalization for all clocks and separately one for all radial distances. No early normalization."
+
+theory radial_law {
+  param m
+  param b
+  param rate
+  param span
+  def e(z) = sqrt(1 + m * ((1+z)^3-1) + b*z/(1+z))
+  predict cc.bc03_rate(z) = rate * (1 km/s/Mpc) * e(z)
+    assuming regime.point_shape, calibration.two_scales, calibration.cc_bc03, regime.stellar_clock
+  predict bao.d_h_over_r_d(z) = span / e(z)
+    assuming regime.point_shape, calibration.two_scales
+}
+
+-- The consistency graph checks every role on the source axes before masking.
+-- Supply the physical predictions even for the dropped distance coordinates.
+assumption numeric.distance: numerical
+    "Flat FLRW radial integrals by GL8 on four panels. The transverse rows are masked in this diagnostic."
+theory shape extends radial_law {
+  def area(z) = z / 8 * sum(i in range(0,4),sum(w in gauss_legendre_8,
+      w["weight"]/e(z*(2*i+1+w["node"])/8)))
+  predict bao.d_m_over_r_d(z) = span * area(z)
+    assuming regime.point_shape, calibration.two_scales, numeric.distance
+  predict bao.d_v_over_r_d(z) = span * (z * area(z)^2 / e(z))^(1/3)
+    assuming regime.point_shape, calibration.two_scales, numeric.distance
+}
+
+-- With X=x^3, subtract the linear interpolation through endpoints u,w.
+-- Clear the positive denominator (w^3-u^3). The constant and dust cancel.
+def bend(a,c,d,u,v,w) = (w^3-u^3)*c - (w^3-v^3)*a - (v^3-u^3)*d
+def dust(u,m) = 1 + m*(u^3-1)
+claim flat_null: forall u in [1,3.5], forall v in [1,3.5], forall w in [1,3.5],
+    forall m in [0,1], forall s in [0,1000],
+    bend(s^2*dust(u,m),s^2*dust(v,m),s^2*dust(w,m),u,v,w) == 0
+  expect conditional_result
+  by exact_symbolic
+
+-- For g=1-1/x, multiply the residual by u*v*w.
+-- For u<v<w the right hand side is positive, so its sign identifies sign(b).
+claim positive_shape: forall u in [1,3.5], forall v in [1,3.5], forall w in [1,3.5],
+    bend((u-1)*v*w,(v-1)*u*w,(w-1)*u*v,u,v,w)
+    == (v-u)*(w-v)*(w-u)*(u^2+v^2+w^2+u*v+u*w+v*w)
+  expect conditional_result
+  by exact_symbolic
+claim common_gain: forall a in [0,10000], forall c in [0,10000], forall d in [0,10000],
+    forall f in [0,1], forall s in [0,1000],
+    s^2*c - ((1-f)*s^2*a+f*s^2*d) == s^2*(c-((1-f)*a+f*d))
+  expect conditional_result
+  by exact_symbolic
+
+-- At 0.1, 0.7 and 1.5, K = (H2^2 - interpolated H2^2)/H2^2.
+def coefficient = (1.7^3-1.1^3)/(2.5^3-1.1^3)
+def predicted(m,b) = b*(0.7/1.7 - (1-coefficient)*0.1/1.1 - coefficient*1.5/2.5)
+    / (dust(1.7,m) + b*0.7/1.7)
+def overlap_test(k,e) = (1-k)*(1+e)^4 - (1-e)^4
+
+compare flat_clocks: moresco_2020_cc15 ~ shape
+  at m=0.2735504821, b=0, rate=69.75182089822313, span=28.593495369062133
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare flat_rulers: six_radial ~ shape
+  at m=0.2735504821, b=0, rate=69.75182089822313, span=28.593495369062133
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare constant_clocks: moresco_2020_cc15 ~ shape
+  at m=0, b=0, rate=79.24006194795473, span=11.853585784906667
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect conflict
+  by gaussian_ldlt
+
+compare constant_rulers: six_radial ~ shape
+  at m=0, b=0, rate=79.24006194795473, span=11.853585784906667
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect conflict
+  by gaussian_ldlt
+
+compare sn_lcdm_clocks: moresco_2020_cc15 ~ shape
+  at m=0.3303168012, b=0, rate=67.29237567177246, span=30.56767189953508
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare sn_lcdm_rulers: six_radial ~ shape
+  at m=0.3303168012, b=0, rate=67.29237567177246, span=30.56767189953508
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare sn_step_lcdm_clocks: moresco_2020_cc15 ~ shape
+  at m=0.300349842, b=0, rate=68.57772884429332, span=29.546317435744964
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare sn_step_lcdm_rulers: six_radial ~ shape
+  at m=0.300349842, b=0, rate=68.57772884429332, span=29.546317435744964
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare primary_lcdm_clocks: moresco_2020_cc15 ~ shape
+  at m=0.3062729121, b=0, rate=68.32119844209, span=29.75168511652766
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare primary_lcdm_rulers: six_radial ~ shape
+  at m=0.3062729121, b=0, rate=68.32119844209, span=29.75168511652766
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare primary_step_lcdm_clocks: moresco_2020_cc15 ~ shape
+  at m=0.2982524855, b=0, rate=68.6688404089057, span=29.47316253538716
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare primary_step_lcdm_rulers: six_radial ~ shape
+  at m=0.2982524855, b=0, rate=68.6688404089057, span=29.47316253538716
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare sn_clocks: moresco_2020_cc15 ~ shape
+  at m=0.2767992789, b=0.3887332944, rate=67.53199678827063, span=29.486371857652724
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare sn_rulers: six_radial ~ shape
+  at m=0.2767992789, b=0.3887332944, rate=67.53199678827063, span=29.486371857652724
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare sn_step_clocks: moresco_2020_cc15 ~ shape
+  at m=0.300349842, b=0, rate=68.57772884429332, span=29.546317435744964
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare sn_step_rulers: six_radial ~ shape
+  at m=0.300349842, b=0, rate=68.57772884429332, span=29.546317435744964
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare clocks_clocks: moresco_2020_cc15 ~ shape
+  at m=0.3375809398, b=0, rate=66.985748824959, span=30.808932627103186
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare clocks_rulers: six_radial ~ shape
+  at m=0.3375809398, b=0, rate=66.985748824959, span=30.808932627103186
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare radial_clocks: moresco_2020_cc15 ~ shape
+  at m=0.2699695816, b=0, rate=69.91018382511623, span=28.463059549674284
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare radial_rulers: six_radial ~ shape
+  at m=0.2699695816, b=0, rate=69.91018382511623, span=28.463059549674284
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare geometry_clocks: moresco_2020_cc15 ~ shape
+  at m=0.3043127004, b=0.3044970241, rate=66.83521244780468, span=30.28307824390935
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare geometry_rulers: six_radial ~ shape
+  at m=0.3043127004, b=0.3044970241, rate=66.83521244780468, span=30.28307824390935
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare clock_radial_clocks: moresco_2020_cc15 ~ shape
+  at m=0.2735504821, b=0, rate=69.75182089822313, span=28.593495369062133
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare clock_radial_rulers: six_radial ~ shape
+  at m=0.2735504821, b=0, rate=69.75182089822313, span=28.593495369062133
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare clock_geometry_clocks: moresco_2020_cc15 ~ shape
+  at m=0.304232527, b=0.2901022304, rate=66.91053620580414, span=30.2524697721531
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare clock_geometry_rulers: six_radial ~ shape
+  at m=0.304232527, b=0.2901022304, rate=66.91053620580414, span=30.2524697721531
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare primary_clocks: moresco_2020_cc15 ~ shape
+  at m=0.3017338759, b=0.2337460588, rate=67.29804817975447, span=30.057031591998346
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare primary_rulers: six_radial ~ shape
+  at m=0.3017338759, b=0.2337460588, rate=67.29804817975447, span=30.057031591998346
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+def measured_shape = predicted(0.2983813283,0.07313706117)
+claim bounded_target:
+    measured_shape > 0.006432 and measured_shape < 0.006433
+    and overlap_test(measured_shape,0.000806) < 0
+    and overlap_test(measured_shape,0.000807) > 0
+  expect conditional_result
+  by interval_enclosure
+
+compare primary_step_clocks: moresco_2020_cc15 ~ shape
+  at m=0.2983813283, b=0.07313706117, rate=68.27308932895266, span=29.624073044344907
+  assuming regime.stellar_clock, calibration.cc_bc03
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare primary_step_rulers: six_radial ~ shape
+  at m=0.2983813283, b=0.07313706117, rate=68.27308932895266, span=29.624073044344907
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+compare missing_axis: six_radial ~ radial_law
+  at m=0.3,b=0,rate=70,span=30
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect blocked missing_bridge
+  by gaussian_ldlt
+
+compare missing_transfer: six_radial ~ shape
+  at m=0.3,b=0,rate=70,span=30
+  accept chi2 <= 25
+  expect blocked incompatible_conditioning
+  by gaussian_ldlt
+
+compare same_rulers: six_radial, desi_dr2_bao ~ shape
+  at m=0.3,b=0,rate=70,span=30
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect blocked unknown_dataset_dependence
+  by gaussian_ldlt
