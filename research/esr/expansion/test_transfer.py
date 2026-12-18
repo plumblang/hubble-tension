@@ -9,6 +9,51 @@ import numpy as np
 
 
 class Retrospective(unittest.TestCase):
+    def test_omissions(self):
+        table = rows("transfer")
+        self.assertEqual(len(table), 2128)
+        self.assertEqual(len({row["model"] for row in table}), len(table))
+        for row in table:
+            gains = []
+            for key in ("des", "des_step"):
+                losses = [
+                    float(row[key + "_" + block]) for block in ("sn", "clocks", "lya")
+                ]
+                gains.extend(losses)
+                self.assertGreaterEqual(max(losses), -1e-5)
+            self.assertAlmostEqual(max(gains), float(row["worst"]), places=5)
+            self.assertEqual(float(row[row["where"]]), float(row["worst"]))
+            if 1e-5 < float(row["worst"]) <= 1:
+                for key in ("des", "des_step"):
+                    self.assertLess(float(row[key + "_chi2"]), 0)
+                    self.assertGreater(float(row[key + "_Q"]), 0)
+
+    def test_interactive_series(self):
+        from explore import LABELS, data
+        from test_search import OUT
+
+        expected = {r["model"]: r for r in rows("transfer")}
+        for panel, key in zip(data(OUT), ("des", "des_step"), strict=True):
+            for entry, label in zip(panel, LABELS, strict=True):
+                self.assertEqual(entry["name"], LABELS[label])
+                self.assertEqual(len(entry["rate"]), 251)
+                self.assertGreater(min(entry["rate"]), 0)
+                row = expected[label]
+                self.assertAlmostEqual(
+                    entry["age"] / 1000, float(row[key + "_dt_Gyr"]), places=9
+                )
+                for field, col in (("chi", "chi2"), ("Q", "Q"), ("lya", "lya")):
+                    self.assertAlmostEqual(
+                        entry[field] - panel[0][field],
+                        float(row[key + "_" + col]),
+                        delta=2e-6,
+                    )
+                for r in rows("heldout"):
+                    if r["panel"] == key and r["model"] == label and r["omit"] == "lya":
+                        self.assertAlmostEqual(
+                            entry["lya"], float(r["conditional_chi2"]), delta=2e-6
+                        )
+
     def test_profiles(self):
         summaries = rows("near_profiles")
         self.assertEqual(len(summaries), 240)
