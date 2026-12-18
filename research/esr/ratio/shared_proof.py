@@ -1,6 +1,7 @@
 """Replay the joint witnesses as separate comparisons with identical fixed parameters."""
 
 import csv
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
 import numpy as np
@@ -105,7 +106,7 @@ def proposals(b, geom):
             yield "refit", row["sample"], row["model"], theta, float(row["amplitude"])
 
 
-def make(b, geom):
+def make(b, geom, candidates=proposals):
     blocks = data(geom)
     files = source(blocks)
     files["observables.plumb"] = (
@@ -120,7 +121,7 @@ def make(b, geom):
     )
     txt = "import observables\n" + RULES.replace("}\n", EXTRA_RULES + "}\n")
     expected = {}
-    for kind, s, k, t, a in proposals(b, geom):
+    for kind, s, k, t, a in candidates(b, geom):
         tag = f"{kind}_{s}_{k}"
         m = MODELS[k]
         txt += f"""
@@ -166,10 +167,10 @@ theory trial_{tag} extends forecast {{
     return files, expected
 
 
-def run(b):
+def batch(b, geom, candidates, label):
     args = b.args
-    files, expected = make(b, Geometry(b))
-    found, digest = project(args, "shared", files, "joint.plumb")
+    files, expected = make(b, geom, candidates)
+    found, digest = project(args, label, files, "joint.plumb")
     if set(found) != set(expected):
         raise ValueError("mixed release checks")
     rows = []
@@ -178,7 +179,7 @@ def run(b):
         disposition = f["disposition"]
         outcome = disposition.get("outcome", {}).get("outcome")
         want = "compared" if value <= cut else "conflict"
-        if kind == "refit" and want != "compared":
+        if kind != "frozen" and want != "compared":
             raise ValueError("witness failed")
         if not np.isfinite(value):
             if disposition.get("reason") != "domain_violation":
@@ -192,7 +193,25 @@ def run(b):
         if max(abs(value - l), abs(value - h)) > 1.0e-5:
             raise ValueError((key, value, l, h))
         rows.append([kind, s, k, name, outcome, l, h, digest])
-    path = args.out / "shared_native.csv"
+    return rows
+
+
+def run(b, candidates=proposals, label="shared", parts=1):
+    args = b.args
+    geom = Geometry(b)
+    if parts == 1:
+        rows = batch(b, geom, candidates, label)
+    else:
+        all_points = list(candidates(b, geom))
+
+        def verify(j):
+            return batch(
+                b, geom, lambda _b, _g: all_points[j::parts], label + "_" + str(j)
+            )
+
+        with ThreadPoolExecutor(max_workers=min(parts, args.jobs)) as pool:
+            rows = [r for group in pool.map(verify, range(parts)) for r in group]
+    path = args.out / (label + "_native.csv")
     if args.replay:
         with path.open() as f:
             if list(csv.reader(f))[1:] != [
