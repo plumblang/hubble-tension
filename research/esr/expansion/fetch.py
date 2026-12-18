@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import quote
 import csv
 
+import dr16
 import stacks
 import slopes
 import siren
@@ -20,6 +21,7 @@ def manifest():
         *search_inputs(),
         *PINS,
         *siren.PINS,
+        *dr16.PINS,
         *clock_review.PINS,
         (slopes.DOI, slopes.PDF, slopes.PIN),
         (wang.BASE, wang.PDF, wang.PIN),
@@ -36,6 +38,7 @@ def acquire(args):
     for host, path, digest in [
         *PINS,
         *siren.PINS,
+        *dr16.PINS,
         *clock_review.PINS,
         (slopes.DOI, slopes.PDF, slopes.PIN),
         (wang.BASE, wang.PDF, wang.PIN),
