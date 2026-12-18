@@ -1,0 +1,47 @@
+-- A late-time identity at scale factor a. The x^3 term is all dust.
+-- p0,p1 are the first-order pressure coefficients of Sen (0708.1072v2).
+def rho(a,m,b) = 1 - m + b*(1-a)
+def pressure(a,m,b) = -rho(a,m,b) + b*a/3
+def p0(m,b) = 1-m-b/3
+def p1(b) = -4*b/3
+def energy(a,m,b) = rho(a,m,b) - b*a/6
+claim first_order_pressure: forall a in [2/7,1], forall m in [0,1], forall b in [0,50],
+    pressure(a,m,b) == -p0(m,b) + p1(b)*(1-a)
+    and rho(a,m,b) == p0(m,b) - p1(b) + 3*p1(b)*a/4
+  expect conditional_result
+  by exact_symbolic
+claim separately_conserved: forall a in [2/7,1], forall m in [0,1], forall b in [0,50],
+    a*deriv(a,rho(a,m,b)) == -3*(rho(a,m,b)+pressure(a,m,b))
+  expect conditional_result
+  by exact_symbolic
+-- Negative adiabatic squared sound speed for a barotrope when b is nonzero.
+claim adiabatic: forall a in [2/7,1], forall m in [0,1], forall b in [0,50],
+    deriv(a,rho(a,m,b)) == -b
+    and 3*deriv(a,pressure(a,m,b)) == -4*deriv(a,rho(a,m,b))
+  expect conditional_result
+  by exact_symbolic
+-- Separate canonical field. V=energy, U=phi/M_Pl, N=ln(a), F=E^2,
+-- u=dU/dN=sqrt(b*a/F), s=-d ln H/dN. Then u'/u=1/2+s.
+claim scalar_potential: forall a in [2/7,1], forall m in [0,1], forall b in [0,50],
+    energy(a,m,b) == (rho(a,m,b)-pressure(a,m,b))/2
+    and 3*a*deriv(a,energy(a,m,b)) == -7*b*a/2
+  expect conditional_result
+  by exact_symbolic
+claim scalar_signs: forall a in [2/7,1], forall m in [0.29,0.31], forall b in [0.07,0.24],
+    b*a > 0 and rho(a,m,b) > 0 and energy(a,m,b) > 0
+  expect conditional_result
+  by interval_enclosure
+-- Force 3 V_U/F=-7u/2. Differentiating F*u contributes -2s+(1/2+s).
+claim klein_gordon: forall s in [-10,10], forall u in [0,5],
+    (1/2+s)*u + (3-s)*u - 7*u/2 == 0
+    and (-7/2)*(-2*s+1/2+s) == (7/2)*(s-1/2)
+  expect conditional_result
+  by exact_symbolic
+claim parameters_des:
+    0.29 < 0.30173387597036466 and 0.30173387597036466 < 0.31 and 0.07 < 0.23374607555054752 and 0.23374607555054752 < 0.24
+  expect conditional_result
+  by interval_enclosure
+claim parameters_des_step:
+    0.29 < 0.29838132837911219 and 0.29838132837911219 < 0.31 and 0.07 < 0.073137068141623074 and 0.073137068141623074 < 0.24
+  expect conditional_result
+  by interval_enclosure

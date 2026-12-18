@@ -253,3 +253,48 @@ class Retrospective(unittest.TestCase):
                 self.assertEqual(
                     flagged, {k for k, (u, v) in ratios.items() if u > hi or v < lo}
                 )
+
+    def test_scalar_completions(self):
+        from nested import Rolling
+        from types import SimpleNamespace
+
+        self.assertEqual(len(rows("nested_proof")), 8)
+        self.assertEqual(len(rows("nested_quasar")), 12)
+        for name in ("des", "des_step"):
+            r = next(v for v in rows("roots/" + name) if v["model"] == "p2_17")
+            h, m, b = [float(r[k]) for k in ("h", "b1", "b2")]
+            f = SimpleNamespace(model=forms()["p2_17"], theta=np.array([h, m, b]))
+            bg = Rolling("p2_17", f, m)
+            for v in rows("nested_field"):
+                if v["panel"] != name:
+                    continue
+                z = float(v["z"])
+                F, om, s, u, g, mass, V, P = bg.coefficients(-np.log1p(z))
+                self.assertAlmostEqual(
+                    F**-0.5, f.model.evaluate([z], f.theta)[0][0], places=11
+                )
+                self.assertAlmostEqual(mass, float(v["mass2_H2"]), places=7)
+                self.assertAlmostEqual(P, b / (3 * (1 + z)), places=10)
+                self.assertAlmostEqual(P + 2 * V, 2 * float(v["rho"]), places=8)
+                self.assertAlmostEqual((0.5 + s + 3 - s) * u + g, 0.0, places=9)
+            with self.assertRaises(ValueError):
+                Rolling("p2_17", f, m + 0.01).coefficients(0.0)
+        modes = rows("nested_modes")
+        self.assertEqual(len(modes), 384)
+        self.assertLess(
+            max(
+                abs(float(r["relative_change"]))
+                for r in modes
+                if float(r["k_h_Mpc"]) >= 0.01
+            ),
+            0.00038,
+        )
+        for expected in rows("quasar")[:3]:
+            reported = next(
+                r
+                for r in rows("nested_quasar")
+                if r["panel"] == "des"
+                and r["model"] == "lcdm"
+                and r["initial_f"] == expected["initial_f"]
+            )
+            self.assertEqual(reported["pull"], expected["pull"])

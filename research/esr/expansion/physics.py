@@ -9,6 +9,7 @@ from scipy.optimize import minimize, minimize_scalar, brentq
 
 from histories import PIVOTS, coordinate, ZMAX, inv
 from observations import options, write
+from monotone import Form, atoms
 from render import powers, horner, literal, coordinate as native_coordinate
 from search import Study, PANELS
 from shape import derivative_matrix
@@ -24,7 +25,11 @@ def bernstein(t, n):
 def rates(model, theta, z):
     # First column is F/x^3. Second is F'/(3 x^2), with F=(H/H0)^2.
     x = 1 + np.atleast_1d(z)
-    if model.n:
+    if isinstance(model, Form):
+        y = 1 + atoms(x - 1 + 1j * 1e-20)[:, model.support] @ theta[1:]
+        f = y.real ** (2 / model.root) / x**3
+        slope = x * y.imag / (1e-20 * model.root * y.real)
+    elif model.n:
         q = model.coefficients(theta)
         u, length = coordinate(x - 1, model.p)
         b = bernstein(u, model.n)
