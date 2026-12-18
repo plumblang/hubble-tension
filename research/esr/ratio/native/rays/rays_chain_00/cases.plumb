@@ -1,0 +1,1516 @@
+import observables
+
+theory fit_chain_lcdm extends history {
+  override def h = 70.0
+  override def r(z) = 1 / E_flat(z, 0.27971804414111634)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_chain_chain_lcdm: vector_chain ~ fit_chain_lcdm
+  at amplitude = 28.690191375159113
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_stretch extends history {
+  override def h = 40.00000000000001
+  override def r(z) = h * exp(-stretch(1 + z, 1600.0000000000007, 0.26656001398406354) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_chain_chain_stretch: vector_chain ~ fit_chain_stretch
+  at amplitude = 34.83985831881
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_exponential extends history {
+  override def h = 70.0
+  override def r(z) = h * exp(-exponential(1 + z, 1768.7247650677268, 0.36096423776892383) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_chain_chain_exponential: vector_chain ~ fit_chain_exponential
+  at amplitude = 28.1575113429876
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_doubleexp extends history {
+  override def h = 109.99999999999999
+  override def r(z) = h * exp(-doubleexp(1 + z, 5221.314544302939, 1.0981783557501623) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_chain_chain_doubleexp: vector_chain ~ fit_chain_doubleexp
+  at amplitude = 26.99660843601281
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_indexpower extends history {
+  override def h = 70.0
+  override def r(z) = h * exp(-indexpower(1 + z, 4900.0, 0.5665818827200612) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_chain_chain_indexpower: vector_chain ~ fit_chain_indexpower
+  at amplitude = 28.22678416409902
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_fluid extends history {
+  override def h = 70.0
+  override def r(z) = h * exp(-fluid(1 + z, 4098.579904794972, 801.4200952050277, 3.2904148386618357) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_chain_chain_fluid: vector_chain ~ fit_chain_fluid
+  at amplitude = 26.368364297500843
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_cpl extends history {
+  override def h = 70.0
+  override def r(z) = 1 / sqrt(0.4036788977712241 * (1+z)^3 + (1-0.4036788977712241) * exp(3 * (1 + (-0.0000000000000000000000026089546143212174) + (-3.4233467302212652)) * ln(1+z) - 3 * (-3.4233467302212652) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_chain_chain_cpl: vector_chain ~ fit_chain_cpl
+  at amplitude = 33.33939000618509
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_02_12 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-2932117508675707 / 2500000000000000) + u * (4616013773933489 / 10000000000000000)))
+  def area(u) = u * (1 + u * ((-2932117508675707 / 5000000000000000) + u * (4616013773933489 / 30000000000000000)))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_02_12: vector_chain ~ fit_chain_b0_02_12
+  at amplitude = 27.934154362126645
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_03_23 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * ((-110483697761370051 / 50000000000000000) + u * (79951676876438341 / 50000000000000000))))
+  def area(u) = u * (1 + u * (0 + u * ((-36827899253790017 / 50000000000000000) + u * (79951676876438341 / 200000000000000000))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_03_23: vector_chain ~ fit_chain_b0_03_23
+  at amplitude = 22.934604486625183
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_03_123 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-225398636898039 / 200000000000000) + u * ((17735794398349821 / 50000000000000000) + u * (1300470191432633 / 20000000000000000))))
+  def area(u) = u * (1 + u * ((-225398636898039 / 400000000000000) + u * ((5911931466116607 / 50000000000000000) + u * (1300470191432633 / 80000000000000000))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_03_123: vector_chain ~ fit_chain_b0_03_123
+  at amplitude = 27.70714514953977
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_04_124 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((1901872627426749 / 625000000000000) + u * ((-1493322851701440723 / 100000000000000000) + u * ((1036873421119020963 / 50000000000000000) + u * (-952746760583528157 / 100000000000000000)))))
+  def area(u) = u * (1 + u * ((1901872627426749 / 1250000000000000) + u * ((-497774283900480241 / 100000000000000000) + u * ((1036873421119020963 / 200000000000000000) + u * (-952746760583528157 / 500000000000000000)))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_04_124: vector_chain ~ fit_chain_b0_04_124
+  at amplitude = 18.517721052633224
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_04_234 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * ((-18664793689593567 / 5000000000000000) + u * ((6912584187792743 / 1250000000000000) + u * (-62354019795768919 / 25000000000000000)))))
+  def area(u) = u * (1 + u * (0 + u * ((-6221597896531189 / 5000000000000000) + u * ((6912584187792743 / 5000000000000000) + u * (-62354019795768919 / 125000000000000000)))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_04_234: vector_chain ~ fit_chain_b0_04_234
+  at amplitude = 24.396160854743005
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_04_1234 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-567970503639483 / 625000000000000) + u * ((-564277886784777 / 1250000000000000) + u * ((1813924350118899 / 1562500000000000) + u * (-50684106136536849 / 100000000000000000)))))
+  def area(u) = u * (1 + u * ((-567970503639483 / 1250000000000000) + u * ((-188092628928259 / 1250000000000000) + u * ((1813924350118899 / 6250000000000000) + u * (-50684106136536849 / 500000000000000000)))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_04_1234: vector_chain ~ fit_chain_b0_04_1234
+  at amplitude = 27.01582774889083
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_13 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((3468292081957353 / 200000000000000) + u * ((-3468292081957353 / 50000000000000) + u * ((110480563541961639 / 1000000000000000) + u * ((-41114721902814579 / 500000000000000) + u * (11886630746513907 / 500000000000000))))))
+  def area(u) = u * (1 + u * ((3468292081957353 / 400000000000000) + u * ((-1156097360652451 / 50000000000000) + u * ((110480563541961639 / 4000000000000000) + u * ((-41114721902814579 / 2500000000000000) + u * (3962210248837969 / 1000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_13: vector_chain ~ fit_chain_b0_05_13
+  at amplitude = 8.400179289564134
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_15 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((2665604726170927 / 250000000000000) + u * ((-2665604726170927 / 62500000000000) + u * ((7996814178512781 / 125000000000000) + u * ((-2665604726170927 / 62500000000000) + u * (20689235313914167 / 2000000000000000))))))
+  def area(u) = u * (1 + u * ((2665604726170927 / 500000000000000) + u * ((-2665604726170927 / 187500000000000) + u * ((7996814178512781 / 500000000000000) + u * ((-2665604726170927 / 312500000000000) + u * (20689235313914167 / 12000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_15: vector_chain ~ fit_chain_b0_05_15
+  at amplitude = 11.073448103054954
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_35 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * ((-49 / 5) + u * ((98 / 5) + u * (-663695899967541 / 62500000000000))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * ((-49 / 20) + u * ((98 / 25) + u * (-221231966655847 / 125000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_35: vector_chain ~ fit_chain_b0_05_35
+  at amplitude = 22.192378257882723
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_123 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((4190053715096793 / 200000000000000) + u * ((-2340026857548396499 / 25000000000000000) + u * ((4216954926266730497 / 25000000000000000) + u * ((-3508856137436667997 / 25000000000000000) + u * (554085677165617437 / 12500000000000000))))))
+  def area(u) = u * (1 + u * ((4190053715096793 / 400000000000000) + u * ((-2340026857548396499 / 75000000000000000) + u * ((4216954926266730497 / 100000000000000000) + u * ((-3508856137436667997 / 125000000000000000) + u * (184695225721872479 / 25000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_123: vector_chain ~ fit_chain_b0_05_123
+  at amplitude = 8.203085647273628
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_124 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((766568853634763 / 20000000000000) + u * ((-143611412136398979 / 1000000000000000) + u * ((200863580318768037 / 1000000000000000) + u * ((-6784960439598529 / 62500000000000) + u * (1622344521183657 / 125000000000000))))))
+  def area(u) = u * (1 + u * ((766568853634763 / 40000000000000) + u * ((-47870470712132993 / 1000000000000000) + u * ((200863580318768037 / 4000000000000000) + u * ((-6784960439598529 / 312500000000000) + u * (540781507061219 / 250000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_124: vector_chain ~ fit_chain_b0_05_124
+  at amplitude = 4.765028416040617
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_125 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((17969756962060113 / 2000000000000000) + u * ((-411125224896339147 / 10000000000000000) + u * ((694282965827214051 / 10000000000000000) + u * ((-514585396206612921 / 10000000000000000) + u * (68340531229020413 / 5000000000000000))))))
+  def area(u) = u * (1 + u * ((17969756962060113 / 4000000000000000) + u * ((-137041741632113049 / 10000000000000000) + u * ((694282965827214051 / 40000000000000000) + u * ((-514585396206612921 / 50000000000000000) + u * (68340531229020413 / 30000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_125: vector_chain ~ fit_chain_b0_05_125
+  at amplitude = 13.140834920341948
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_134 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((1117738909385033 / 40000000000000) + u * ((-1117738909385033 / 10000000000000) + u * ((87411119125432533 / 500000000000000) + u * ((-238625985335076021 / 2000000000000000) + u * (56642345241100839 / 2000000000000000))))))
+  def area(u) = u * (1 + u * ((1117738909385033 / 80000000000000) + u * ((-1117738909385033 / 30000000000000) + u * ((87411119125432533 / 2000000000000000) + u * ((-238625985335076021 / 10000000000000000) + u * (18880781747033613 / 4000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_134: vector_chain ~ fit_chain_b0_05_134
+  at amplitude = 6.253328977323951
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_135 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((1010690472181439 / 1000000000000000) + u * ((-1010690472181439 / 250000000000000) + u * ((-93396429172784149 / 25000000000000000) + u * ((194465476390928049 / 12500000000000000) + u * (-191372405727726719 / 20000000000000000))))))
+  def area(u) = u * (1 + u * ((1010690472181439 / 2000000000000000) + u * ((-1010690472181439 / 750000000000000) + u * ((-93396429172784149 / 100000000000000000) + u * ((194465476390928049 / 62500000000000000) + u * (-191372405727726719 / 120000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_135: vector_chain ~ fit_chain_b0_05_135
+  at amplitude = 20.70358658782782
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_145 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((3103505040028743 / 200000000000000) + u * ((-3103505040028743 / 50000000000000) + u * ((9310515120086229 / 100000000000000) + u * ((-58785679406617779 / 1000000000000000) + u * (23803379850048323 / 2000000000000000))))))
+  def area(u) = u * (1 + u * ((3103505040028743 / 400000000000000) + u * ((-1034501680009581 / 50000000000000) + u * ((9310515120086229 / 400000000000000) + u * ((-58785679406617779 / 5000000000000000) + u * (23803379850048323 / 12000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_145: vector_chain ~ fit_chain_b0_05_145
+  at amplitude = 9.189729317548291
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_235 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * ((-595852433647809 / 500000000000000) + u * ((-3112442699056573 / 500000000000000) + u * ((8012442699056573 / 500000000000000) + u * (-94517306785525917 / 10000000000000000))))))
+  def area(u) = u * (1 + u * (0 + u * ((-198617477882603 / 500000000000000) + u * ((-3112442699056573 / 2000000000000000) + u * ((8012442699056573 / 2500000000000000) + u * (-31505768928508639 / 20000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_235: vector_chain ~ fit_chain_b0_05_235
+  at amplitude = 23.23752387299134
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_245 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * ((-21248275156260167 / 2500000000000000) + u * ((63744825468780501 / 2500000000000000) + u * ((-75994825468780501 / 2500000000000000) + u * (639664896025827217 / 50000000000000000))))))
+  def area(u) = u * (1 + u * (0 + u * ((-21248275156260167 / 7500000000000000) + u * ((63744825468780501 / 10000000000000000) + u * ((-75994825468780501 / 12500000000000000) + u * (639664896025827217 / 300000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_245: vector_chain ~ fit_chain_b0_05_245
+  at amplitude = 26.856652938409223
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_345 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * ((-49 / 5) + u * ((37782326412298033 / 2000000000000000) + u * (-986610395911070269 / 100000000000000000))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * ((-49 / 20) + u * ((37782326412298033 / 10000000000000000) + u * (-986610395911070269 / 600000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_345: vector_chain ~ fit_chain_b0_05_345
+  at amplitude = 22.51119285403321
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_05_12345 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-35211330591254017 / 10000000000000000) + u * ((61574472241353449 / 5000000000000000) + u * ((-640447124751491479 / 25000000000000000) + u * ((642324474572331393 / 25000000000000000) + u * (-484778171497865883 / 50000000000000000))))))
+  def area(u) = u * (1 + u * ((-35211330591254017 / 20000000000000000) + u * ((61574472241353449 / 15000000000000000) + u * ((-640447124751491479 / 100000000000000000) + u * ((642324474572331393 / 125000000000000000) + u * (-161592723832621961 / 100000000000000000))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_05_12345: vector_chain ~ fit_chain_b0_05_12345
+  at amplitude = 35.27714477208385
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_13 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((5230547576408163 / 250000000000000) + u * ((-5230547576408163 / 50000000000000) + u * ((58482806020402409 / 250000000000000) + u * ((-70837466533043967 / 250000000000000) + u * ((2792795540687697 / 15625000000000) + u * (-5703938916364471 / 125000000000000)))))))
+  def area(u) = u * (1 + u * ((5230547576408163 / 500000000000000) + u * ((-1743515858802721 / 50000000000000) + u * ((58482806020402409 / 1000000000000000) + u * ((-70837466533043967 / 1250000000000000) + u * ((930931846895899 / 31250000000000) + u * (-5703938916364471 / 875000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_13: vector_chain ~ fit_chain_b0_06_13
+  at amplitude = 8.553329821520768
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_14 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((13507574691103857 / 500000000000000) + u * ((-13507574691103857 / 100000000000000) + u * ((13507574691103857 / 50000000000000) + u * ((-61449542432874411 / 250000000000000) + u * ((43184549364939789 / 500000000000000) + u * (-1330912645814109 / 500000000000000)))))))
+  def area(u) = u * (1 + u * ((13507574691103857 / 1000000000000000) + u * ((-4502524897034619 / 100000000000000) + u * ((13507574691103857 / 200000000000000) + u * ((-61449542432874411 / 1250000000000000) + u * ((14394849788313263 / 1000000000000000) + u * (-1330912645814109 / 3500000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_14: vector_chain ~ fit_chain_b0_06_14
+  at amplitude = 7.93086104682191
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_16 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((28413701703230229 / 2500000000000000) + u * ((-28413701703230229 / 500000000000000) + u * ((28413701703230229 / 250000000000000) + u * ((-28413701703230229 / 250000000000000) + u * ((28413701703230229 / 500000000000000) + u * (-118328820973469237 / 10000000000000000)))))))
+  def area(u) = u * (1 + u * ((28413701703230229 / 5000000000000000) + u * ((-9471233901076743 / 500000000000000) + u * ((28413701703230229 / 1000000000000000) + u * ((-28413701703230229 / 1250000000000000) + u * ((9471233901076743 / 1000000000000000) + u * (-118328820973469237 / 70000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_16: vector_chain ~ fit_chain_b0_06_16
+  at amplitude = 12.395351350539835
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_123 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((31155627864517497 / 1250000000000000) + u * ((-34830627864517497 / 250000000000000) + u * ((43059888972113537 / 125000000000000) + u * ((-55843411187305617 / 125000000000000) + u * ((73181194510093737 / 250000000000000) + u * (-95073238940477897 / 1250000000000000)))))))
+  def area(u) = u * (1 + u * ((31155627864517497 / 2500000000000000) + u * ((-11610209288172499 / 250000000000000) + u * ((43059888972113537 / 500000000000000) + u * ((-55843411187305617 / 625000000000000) + u * ((24393731503364579 / 500000000000000) + u * (-95073238940477897 / 8750000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_123: vector_chain ~ fit_chain_b0_06_123
+  at amplitude = 8.52365872411963
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_124 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((1373175575428929 / 62500000000000) + u * ((-197670224004115671 / 2000000000000000) + u * ((87816177969801351 / 500000000000000) + u * ((-136291292004192243 / 1000000000000000) + u * ((15585959081746701 / 500000000000000) + u * (12702641392582221 / 2000000000000000)))))))
+  def area(u) = u * (1 + u * ((1373175575428929 / 125000000000000) + u * ((-65890074668038557 / 2000000000000000) + u * ((87816177969801351 / 2000000000000000) + u * ((-136291292004192243 / 5000000000000000) + u * ((5195319693915567 / 1000000000000000) + u * (12702641392582221 / 14000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_124: vector_chain ~ fit_chain_b0_06_124
+  at amplitude = 8.108327291316991
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_126 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((2270447291826093 / 200000000000000) + u * ((-109752423033545367 / 2000000000000000) + u * ((26495620368946521 / 250000000000000) + u * ((-102212539918026801 / 1000000000000000) + u * ((49221299180133759 / 1000000000000000) + u * (-99089898781973637 / 10000000000000000)))))))
+  def area(u) = u * (1 + u * ((2270447291826093 / 400000000000000) + u * ((-36584141011181789 / 2000000000000000) + u * ((26495620368946521 / 1000000000000000) + u * ((-102212539918026801 / 5000000000000000) + u * ((16407099726711253 / 2000000000000000) + u * (-99089898781973637 / 70000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_126: vector_chain ~ fit_chain_b0_06_126
+  at amplitude = 12.101848572011178
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_134 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((5750740758358617 / 250000000000000) + u * ((-5750740758358617 / 50000000000000) + u * ((3082551901689329 / 12500000000000) + u * ((-270754546509882069 / 1000000000000000) + u * ((73370541057921099 / 500000000000000) + u * (-30578835607368577 / 1000000000000000)))))))
+  def area(u) = u * (1 + u * ((5750740758358617 / 500000000000000) + u * ((-1916913586119539 / 50000000000000) + u * ((3082551901689329 / 50000000000000) + u * ((-270754546509882069 / 5000000000000000) + u * ((24456847019307033 / 1000000000000000) + u * (-30578835607368577 / 7000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_134: vector_chain ~ fit_chain_b0_06_134
+  at amplitude = 8.303780008758531
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_135 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((16391116354954323 / 500000000000000) + u * ((-16391116354954323 / 100000000000000) + u * ((184768839434641907 / 500000000000000) + u * ((-226484191204839261 / 500000000000000) + u * ((1479949569736215411 / 5000000000000000) + u * (-407151397836068951 / 5000000000000000)))))))
+  def area(u) = u * (1 + u * ((16391116354954323 / 1000000000000000) + u * ((-5463705451651441 / 100000000000000) + u * ((184768839434641907 / 2000000000000000) + u * ((-226484191204839261 / 2500000000000000) + u * ((493316523245405137 / 10000000000000000) + u * (-407151397836068951 / 35000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_135: vector_chain ~ fit_chain_b0_06_135
+  at amplitude = 6.408355007935084
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_136 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((3458369173274487 / 250000000000000) + u * ((-3458369173274487 / 50000000000000) + u * ((18129172510216559 / 125000000000000) + u * ((-19803825797904807 / 125000000000000) + u * ((22315805729437179 / 250000000000000) + u * (-104384709457053251 / 5000000000000000)))))))
+  def area(u) = u * (1 + u * ((3458369173274487 / 500000000000000) + u * ((-1152789724424829 / 50000000000000) + u * ((18129172510216559 / 500000000000000) + u * ((-19803825797904807 / 625000000000000) + u * ((7438601909812393 / 500000000000000) + u * (-104384709457053251 / 35000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_136: vector_chain ~ fit_chain_b0_06_136
+  at amplitude = 11.085988438438
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_145 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((76152449458848999 / 5000000000000000) + u * ((-76152449458848999 / 1000000000000000) + u * ((76152449458848999 / 500000000000000) + u * ((-277822209908385927 / 2000000000000000) + u * ((1105688087147364873 / 25000000000000000) + u * (165032105883978489 / 50000000000000000)))))))
+  def area(u) = u * (1 + u * ((76152449458848999 / 10000000000000000) + u * ((-25384149819616333 / 1000000000000000) + u * ((76152449458848999 / 2000000000000000) + u * ((-277822209908385927 / 10000000000000000) + u * ((368562695715788291 / 50000000000000000) + u * (165032105883978489 / 350000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_145: vector_chain ~ fit_chain_b0_06_145
+  at amplitude = 10.7359835426235
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_146 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((821800836871371 / 100000000000000) + u * ((-821800836871371 / 20000000000000) + u * ((821800836871371 / 10000000000000) + u * ((-10913075109642159 / 125000000000000) + u * ((25669538111784447 / 500000000000000) + u * (-34758363167638467 / 2500000000000000)))))))
+  def area(u) = u * (1 + u * ((821800836871371 / 200000000000000) + u * ((-273933612290457 / 20000000000000) + u * ((821800836871371 / 40000000000000) + u * ((-10913075109642159 / 625000000000000) + u * ((8556512703928149 / 1000000000000000) + u * (-4965480452519781 / 2500000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_146: vector_chain ~ fit_chain_b0_06_146
+  at amplitude = 13.991984404484649
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_156 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((1224215040751059 / 125000000000000) + u * ((-1224215040751059 / 25000000000000) + u * ((1224215040751059 / 12500000000000) + u * ((-1224215040751059 / 12500000000000) + u * ((117816728230456431 / 2500000000000000) + u * (-83394456938363673 / 10000000000000000)))))))
+  def area(u) = u * (1 + u * ((1224215040751059 / 250000000000000) + u * ((-408071680250353 / 25000000000000) + u * ((1224215040751059 / 50000000000000) + u * ((-1224215040751059 / 62500000000000) + u * ((39272242743485477 / 5000000000000000) + u * (-83394456938363673 / 70000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_156: vector_chain ~ fit_chain_b0_06_156
+  at amplitude = 13.07189991479466
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_346 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * ((-261771643681507 / 31250000000000) + u * ((7321762262852913 / 625000000000000) + u * ((531387047592297 / 312500000000000) + u * (-590483019689425453 / 100000000000000000)))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * ((-261771643681507 / 125000000000000) + u * ((7321762262852913 / 3125000000000000) + u * ((177129015864099 / 625000000000000) + u * (-590483019689425453 / 700000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_346: vector_chain ~ fit_chain_b0_06_346
+  at amplitude = 22.43166952541461
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_356 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * ((-11045967728529627 / 625000000000000) + u * ((33137903185588881 / 625000000000000) + u * ((-733963775410274679 / 12500000000000000) + u * (456522983134316783 / 20000000000000000)))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * ((-11045967728529627 / 2500000000000000) + u * ((33137903185588881 / 3125000000000000) + u * ((-244654591803424893 / 25000000000000000) + u * (456522983134316783 / 140000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_356: vector_chain ~ fit_chain_b0_06_356
+  at amplitude = 23.454193462479743
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_06_123456 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-1463553676781646141 / 250000000000000000) + u * ((168204075393058977 / 6250000000000000) + u * ((-1717711529507297491 / 25000000000000000) + u * ((9349343951774482719 / 100000000000000000) + u * ((-24998535051929013 / 390625000000000) + u * (8661922850133415197 / 500000000000000000)))))))
+  def area(u) = u * (1 + u * ((-1463553676781646141 / 500000000000000000) + u * ((56068025131019659 / 6250000000000000) + u * ((-1717711529507297491 / 100000000000000000) + u * ((9349343951774482719 / 500000000000000000) + u * ((-8332845017309671 / 781250000000000) + u * (8661922850133415197 / 3500000000000000000)))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_06_123456: vector_chain ~ fit_chain_b0_06_123456
+  at amplitude = 45.159397359976985
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_08_14 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((4547417298297461 / 125000000000000) + u * ((-31831921088082227 / 125000000000000) + u * ((95495763264246681 / 125000000000000) + u * ((-27837108531366197 / 25000000000000) + u * ((15852670861218107 / 25000000000000) + u * ((24348613437234219 / 125000000000000) + u * ((-48064330046238373 / 125000000000000) + u * (15426645485282689 / 125000000000000)))))))))
+  def area(u) = u * (1 + u * ((4547417298297461 / 250000000000000) + u * ((-31831921088082227 / 375000000000000) + u * ((95495763264246681 / 500000000000000) + u * ((-27837108531366197 / 125000000000000) + u * ((15852670861218107 / 150000000000000) + u * ((3478373348176317 / 125000000000000) + u * ((-48064330046238373 / 1000000000000000) + u * (15426645485282689 / 1125000000000000)))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_08_14: vector_chain ~ fit_chain_b0_08_14
+  at amplitude = 8.577290723473913
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_08_12345678 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-196 / 25) + u * ((959248381500906539 / 25000000000000000) + u * ((-1185467281505640077 / 12500000000000000) + u * ((522189418508560537 / 5000000000000000) + u * ((-5704955288055947 / 1250000000000000) + u * ((-95402452416670329 / 1000000000000000) + u * ((971907046998312033 / 12500000000000000) + u * (-468085758219006167 / 25000000000000000)))))))))
+  def area(u) = u * (1 + u * ((-98 / 25) + u * ((959248381500906539 / 75000000000000000) + u * ((-1185467281505640077 / 50000000000000000) + u * ((522189418508560537 / 25000000000000000) + u * ((-5704955288055947 / 7500000000000000) + u * ((-13628921773810047 / 1000000000000000) + u * ((971907046998312033 / 100000000000000000) + u * (-468085758219006167 / 225000000000000000)))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_08_12345678: vector_chain ~ fit_chain_b0_08_12345678
+  at amplitude = 59.65377529856117
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_10_14 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((2335188297588181 / 50000000000000) + u * ((-21016694678293629 / 50000000000000) + u * ((21016694678293629 / 12500000000000) + u * ((-162092814751311927 / 50000000000000) + u * ((11231964002442393 / 6250000000000) + u * ((216711308195318349 / 50000000000000) + u * ((-15159507122640573 / 1562500000000) + u * ((426878254978254639 / 50000000000000) + u * ((-183361318798278033 / 50000000000000) + u * (3965976743563387 / 6250000000000)))))))))))
+  def area(u) = u * (1 + u * ((2335188297588181 / 100000000000000) + u * ((-7005564892764543 / 50000000000000) + u * ((21016694678293629 / 50000000000000) + u * ((-162092814751311927 / 250000000000000) + u * ((3743988000814131 / 12500000000000) + u * ((30958758313616907 / 50000000000000) + u * ((-15159507122640573 / 12500000000000) + u * ((47430917219806071 / 50000000000000) + u * ((-183361318798278033 / 500000000000000) + u * (3965976743563387 / 68750000000000)))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_10_14: vector_chain ~ fit_chain_b0_10_14
+  at amplitude = 8.631227715286922
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_10_25 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * ((5151229512936363 / 25000000000000) + u * ((-5151229512936363 / 3125000000000) + u * ((36058606590554541 / 6250000000000) + u * ((-2754185666448723381 / 250000000000000) + u * ((590669271015450921 / 50000000000000) + u * ((-157965991928796429 / 25000000000000) + u * ((2746313113315653 / 5000000000000) + u * ((48083188588658091 / 50000000000000) + u * (-78990565666276269 / 250000000000000)))))))))))
+  def area(u) = u * (1 + u * (0 + u * ((1717076504312121 / 25000000000000) + u * ((-5151229512936363 / 12500000000000) + u * ((36058606590554541 / 31250000000000) + u * ((-918061888816241127 / 500000000000000) + u * ((84381324430778703 / 50000000000000) + u * ((-157965991928796429 / 200000000000000) + u * ((305145901479517 / 5000000000000) + u * ((48083188588658091 / 500000000000000) + u * (-78990565666276269 / 2750000000000000)))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_10_25: vector_chain ~ fit_chain_b0_10_25
+  at amplitude = 8.605870907702569
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_10_29 extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * ((182538989175868497 / 2000000000000000) + u * ((-182538989175868497 / 250000000000000) + u * ((1277772924231079479 / 500000000000000) + u * ((-1277772924231079479 / 250000000000000) + u * ((1277772924231079479 / 200000000000000) + u * ((-1277772924231079479 / 250000000000000) + u * ((1277772924231079479 / 500000000000000) + u * ((-184988989175868497 / 250000000000000) + u * (202138989175868497 / 2000000000000000)))))))))))
+  def area(u) = u * (1 + u * (0 + u * ((60846329725289499 / 2000000000000000) + u * ((-182538989175868497 / 1000000000000000) + u * ((1277772924231079479 / 2500000000000000) + u * ((-425924308077026493 / 500000000000000) + u * ((182538989175868497 / 200000000000000) + u * ((-1277772924231079479 / 2000000000000000) + u * ((141974769359008831 / 500000000000000) + u * ((-184988989175868497 / 2500000000000000) + u * (202138989175868497 / 22000000000000000)))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_10_29: vector_chain ~ fit_chain_b0_10_29
+  at amplitude = 13.325404851216271
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_10_2a extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * (0 + u * ((49108235512995819 / 500000000000000) + u * ((-49108235512995819 / 62500000000000) + u * ((343757648590970733 / 125000000000000) + u * ((-343757648590970733 / 62500000000000) + u * ((343757648590970733 / 50000000000000) + u * ((-343757648590970733 / 62500000000000) + u * ((343757648590970733 / 125000000000000) + u * ((-49108235512995819 / 62500000000000) + u * (9752987341636620213 / 100000000000000000)))))))))))
+  def area(u) = u * (1 + u * (0 + u * ((16369411837665273 / 500000000000000) + u * ((-49108235512995819 / 250000000000000) + u * ((343757648590970733 / 625000000000000) + u * ((-114585882863656911 / 125000000000000) + u * ((49108235512995819 / 50000000000000) + u * ((-343757648590970733 / 500000000000000) + u * ((38195294287885637 / 125000000000000) + u * ((-49108235512995819 / 625000000000000) + u * (886635212876056383 / 100000000000000000)))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_10_2a: vector_chain ~ fit_chain_b0_10_2a
+  at amplitude = 13.018537840946204
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_10_123456789a extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((-49 / 5) + u * ((441 / 10) + u * ((-162347638824796929 / 2500000000000000) + u * ((-54778941545886243 / 400000000000000) + u * ((3518221446582939243 / 5000000000000000) + u * ((-12266439757619517939 / 10000000000000000) + u * ((358485616889711433 / 312500000000000) + u * ((-6262104866363691633 / 10000000000000000) + u * ((1005855097470507743 / 5000000000000000) + u * (-1619172795062184941 / 50000000000000000)))))))))))
+  def area(u) = u * (1 + u * ((-49 / 10) + u * ((147 / 10) + u * ((-162347638824796929 / 10000000000000000) + u * ((-54778941545886243 / 2000000000000000) + u * ((1172740482194313081 / 10000000000000000) + u * ((-1752348536802788277 / 10000000000000000) + u * ((358485616889711433 / 2500000000000000) + u * ((-695789429595965737 / 10000000000000000) + u * ((1005855097470507743 / 50000000000000000) + u * (-1619172795062184941 / 550000000000000000)))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_10_123456789a: vector_chain ~ fit_chain_b0_10_123456789a
+  at amplitude = 98.04306899955213
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b0_12_123456789abc extends history {
+  override def h = 70.0
+  def length = (3.5 - 1)
+  def axis(z) = ((1 + z) - 1) / length
+  def density(u) = (1 + u * ((1942557660408903 / 50000000000000) + u * ((-24602134264497933 / 50000000000000) + u * ((25680134264497933 / 10000000000000) + u * ((-1557462895832121993 / 250000000000000) + u * ((861278155994174787 / 250000000000000) + u * ((954056963614559343 / 50000000000000) + u * ((-349872771431090478087 / 6250000000000000) + u * ((384191664962329796913 / 5000000000000000) + u * ((-80226227706336164299 / 1250000000000000) + u * ((86681792587201921923 / 2500000000000000) + u * ((-14550103913799635973 / 1250000000000000) + u * (187779473751566357067 / 100000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((1942557660408903 / 100000000000000) + u * ((-8200711421499311 / 50000000000000) + u * ((25680134264497933 / 40000000000000) + u * ((-1557462895832121993 / 1250000000000000) + u * ((287092718664724929 / 500000000000000) + u * ((136293851944937049 / 50000000000000) + u * ((-349872771431090478087 / 50000000000000000) + u * ((42687962773592199657 / 5000000000000000) + u * ((-80226227706336164299 / 12500000000000000) + u * ((7880162962472901993 / 2500000000000000) + u * ((-4850034637933211991 / 5000000000000000) + u * (187779473751566357067 / 1300000000000000000)))))))))))))
+  override def r(z) = 1 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b0_12_123456789abc: vector_chain ~ fit_chain_b0_12_123456789abc
+  at amplitude = 15.336659281677537
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_01_1 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (-10653413583213397 / 20000000000000000))
+  def area(u) = u * (1 + u * (-10653413583213397 / 40000000000000000))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_01_1: vector_chain ~ fit_chain_b1_01_1
+  at amplitude = 31.695370265560122
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_02_2 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * (-2337477322103197 / 5000000000000000)))
+  def area(u) = u * (1 + u * (0 + u * (-2337477322103197 / 15000000000000000)))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_02_2: vector_chain ~ fit_chain_b1_02_2
+  at amplitude = 26.97016894404448
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_02_12 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((-202751319762377 / 500000000000000) + u * (-1120502124757609 / 10000000000000000)))
+  def area(u) = u * (1 + u * ((-202751319762377 / 1000000000000000) + u * (-1120502124757609 / 30000000000000000)))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_02_12: vector_chain ~ fit_chain_b1_02_12
+  at amplitude = 30.438988303805658
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_03_1 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((4412035936560549 / 1000000000000000) + u * ((-4412035936560549 / 500000000000000) + u * (4412035936560549 / 1000000000000000))))
+  def area(u) = u * (1 + u * ((4412035936560549 / 2000000000000000) + u * ((-1470678645520183 / 500000000000000) + u * (4412035936560549 / 4000000000000000))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_03_1: vector_chain ~ fit_chain_b1_03_1
+  at amplitude = 15.501137901484492
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_03_12 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((5655677178911301 / 1250000000000000) + u * ((-97251714281384853 / 10000000000000000) + u * (10401259370018889 / 2000000000000000))))
+  def area(u) = u * (1 + u * ((5655677178911301 / 2500000000000000) + u * ((-32417238093794951 / 10000000000000000) + u * (10401259370018889 / 8000000000000000))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_03_12: vector_chain ~ fit_chain_b1_03_12
+  at amplitude = 16.034398024518513
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_03_13 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((4475596321379313 / 1000000000000000) + u * ((-4475596321379313 / 500000000000000) + u * (44822192707989463 / 10000000000000000))))
+  def area(u) = u * (1 + u * ((4475596321379313 / 2000000000000000) + u * ((-1491865440459771 / 500000000000000) + u * (44822192707989463 / 40000000000000000))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_03_13: vector_chain ~ fit_chain_b1_03_13
+  at amplitude = 15.413325346945275
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_03_23 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * ((-4656657993039429 / 5000000000000000) + u * (2278261167849569 / 5000000000000000))))
+  def area(u) = u * (1 + u * (0 + u * ((-1552219331013143 / 5000000000000000) + u * (2278261167849569 / 20000000000000000))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_03_23: vector_chain ~ fit_chain_b1_03_23
+  at amplitude = 28.44569998495025
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_03_123 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((3566358999209481 / 10000000000000000) + u * ((-4072111608891651 / 2500000000000000) + u * (4168816019911941 / 5000000000000000))))
+  def area(u) = u * (1 + u * ((3566358999209481 / 20000000000000000) + u * ((-1357370536297217 / 2500000000000000) + u * (4168816019911941 / 20000000000000000))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_03_123: vector_chain ~ fit_chain_b1_03_123
+  at amplitude = 26.82770758097737
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_04_12 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((3389588336822581 / 625000000000000) + u * ((-67420504508065281 / 5000000000000000) + u * ((26745444466194309 / 2500000000000000) + u * (-2637418223780797 / 1000000000000000)))))
+  def area(u) = u * (1 + u * ((3389588336822581 / 1250000000000000) + u * ((-22473501502688427 / 5000000000000000) + u * ((26745444466194309 / 10000000000000000) + u * (-2637418223780797 / 5000000000000000)))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_04_12: vector_chain ~ fit_chain_b1_04_12
+  at amplitude = 15.592299624183983
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_04_13 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((2010166139255869 / 250000000000000) + u * ((-6030498417767607 / 250000000000000) + u * ((66586023605083543 / 2500000000000000) + u * (-26382700819966163 / 2500000000000000)))))
+  def area(u) = u * (1 + u * ((2010166139255869 / 500000000000000) + u * ((-2010166139255869 / 250000000000000) + u * ((66586023605083543 / 10000000000000000) + u * (-26382700819966163 / 12500000000000000)))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_04_13: vector_chain ~ fit_chain_b1_04_13
+  at amplitude = 14.089388181667884
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_04_14 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((8128202141989593 / 2500000000000000) + u * ((-24384606425968779 / 2500000000000000) + u * ((24384606425968779 / 2500000000000000) + u * (-4385216667588573 / 1250000000000000)))))
+  def area(u) = u * (1 + u * ((8128202141989593 / 5000000000000000) + u * ((-8128202141989593 / 2500000000000000) + u * ((24384606425968779 / 10000000000000000) + u * (-4385216667588573 / 6250000000000000)))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_04_14: vector_chain ~ fit_chain_b1_04_14
+  at amplitude = 19.773226151508947
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_04_24 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * ((-16934816636360061 / 5000000000000000) + u * ((16934816636360061 / 2500000000000000) + u * (-1596760284431139 / 400000000000000)))))
+  def area(u) = u * (1 + u * (0 + u * ((-5644938878786687 / 5000000000000000) + u * ((16934816636360061 / 10000000000000000) + u * (-1596760284431139 / 2000000000000000)))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_04_24: vector_chain ~ fit_chain_b1_04_24
+  at amplitude = 31.04117500201247
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_04_34 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * ((-2153711358238111 / 1250000000000000) + u * (6461140285222023 / 5000000000000000)))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * ((-2153711358238111 / 5000000000000000) + u * (6461140285222023 / 25000000000000000)))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_04_34: vector_chain ~ fit_chain_b1_04_34
+  at amplitude = 27.250499109551182
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_04_123 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((201840785873907 / 25000000000000) + u * ((-121289113750711197 / 5000000000000000) + u * ((67091061457716549 / 2500000000000000) + u * (-53261166339503301 / 5000000000000000)))))
+  def area(u) = u * (1 + u * ((201840785873907 / 50000000000000) + u * ((-40429704583570399 / 5000000000000000) + u * ((67091061457716549 / 10000000000000000) + u * (-53261166339503301 / 25000000000000000)))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_04_123: vector_chain ~ fit_chain_b1_04_123
+  at amplitude = 14.073864158843126
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_04_124 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((1466734480465413 / 500000000000000) + u * ((-46565898758523183 / 5000000000000000) + u * ((6141220387885497 / 625000000000000) + u * (-29255875544451 / 7812500000000)))))
+  def area(u) = u * (1 + u * ((1466734480465413 / 1000000000000000) + u * ((-15521966252841061 / 5000000000000000) + u * ((6141220387885497 / 2500000000000000) + u * (-29255875544451 / 39062500000000)))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_04_124: vector_chain ~ fit_chain_b1_04_124
+  at amplitude = 20.67925221426314
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_04_134 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((1712733096245251 / 2500000000000000) + u * ((-5138199288735753 / 2500000000000000) + u * ((433220042762597 / 625000000000000) + u * (707419333227261 / 2500000000000000)))))
+  def area(u) = u * (1 + u * ((1712733096245251 / 5000000000000000) + u * ((-1712733096245251 / 2500000000000000) + u * ((433220042762597 / 2500000000000000) + u * (707419333227261 / 12500000000000000)))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_04_134: vector_chain ~ fit_chain_b1_04_134
+  at amplitude = 25.242132323684316
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_04_234 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * ((-169219125548151 / 312500000000000) + u * ((-72753957426693 / 156250000000000) + u * (137612073114481 / 250000000000000)))))
+  def area(u) = u * (1 + u * (0 + u * ((-56406375182717 / 312500000000000) + u * ((-72753957426693 / 625000000000000) + u * (137612073114481 / 1250000000000000)))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_04_234: vector_chain ~ fit_chain_b1_04_234
+  at amplitude = 27.94683643517625
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_04_1234 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((-321235550801903 / 1250000000000000) + u * ((69343750161909 / 312500000000000) + u * ((-846489965584263 / 625000000000000) + u * (4593373764262421 / 5000000000000000)))))
+  def area(u) = u * (1 + u * ((-321235550801903 / 2500000000000000) + u * ((23114583387303 / 312500000000000) + u * ((-846489965584263 / 2500000000000000) + u * (4593373764262421 / 25000000000000000)))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_04_1234: vector_chain ~ fit_chain_b1_04_1234
+  at amplitude = 28.839869900812158
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_12 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((4346981210752189 / 1000000000000000) + u * ((-5829058469873681 / 1000000000000000) + u * ((-8594711854892091 / 1000000000000000) + u * ((17288674276396469 / 1000000000000000) + u * (-3605942581191443 / 500000000000000))))))
+  def area(u) = u * (1 + u * ((4346981210752189 / 2000000000000000) + u * ((-5829058469873681 / 3000000000000000) + u * ((-8594711854892091 / 4000000000000000) + u * ((17288674276396469 / 5000000000000000) + u * (-3605942581191443 / 3000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_12: vector_chain ~ fit_chain_b1_05_12
+  at amplitude = 15.716255530732855
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_13 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((850287407020023 / 100000000000000) + u * ((-850287407020023 / 25000000000000) + u * ((59133414805053517 / 1000000000000000) + u * ((-25121918524252597 / 500000000000000) + u * (16619044454052367 / 1000000000000000))))))
+  def area(u) = u * (1 + u * ((850287407020023 / 200000000000000) + u * ((-283429135673341 / 25000000000000) + u * ((59133414805053517 / 4000000000000000) + u * ((-25121918524252597 / 2500000000000000) + u * (16619044454052367 / 6000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_13: vector_chain ~ fit_chain_b1_05_13
+  at amplitude = 15.394238175999083
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_15 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((721788495146921 / 200000000000000) + u * ((-721788495146921 / 50000000000000) + u * ((2165365485440763 / 100000000000000) + u * ((-721788495146921 / 50000000000000) + u * (32726175160106167 / 10000000000000000))))))
+  def area(u) = u * (1 + u * ((721788495146921 / 400000000000000) + u * ((-721788495146921 / 150000000000000) + u * ((2165365485440763 / 400000000000000) + u * ((-721788495146921 / 250000000000000) + u * (32726175160106167 / 60000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_15: vector_chain ~ fit_chain_b1_05_15
+  at amplitude = 21.097437174351207
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_35 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * ((-2854672623239589 / 500000000000000) + u * ((2854672623239589 / 250000000000000) + u * (-125778491787496167 / 20000000000000000))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * ((-2854672623239589 / 2000000000000000) + u * ((2854672623239589 / 1250000000000000) + u * (-41926163929165389 / 40000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_35: vector_chain ~ fit_chain_b1_05_35
+  at amplitude = 28.79494882380659
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_45 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * (0 + u * ((-57324619459342463 / 20000000000000000) + u * (1993496709472653 / 800000000000000))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * (0 + u * ((-57324619459342463 / 100000000000000000) + u * (664498903157551 / 1600000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_45: vector_chain ~ fit_chain_b1_05_45
+  at amplitude = 26.482240971716138
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_123 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((7889090086893231 / 1000000000000000) + u * ((-3740209918698257 / 125000000000000) + u * ((24754229921011141 / 500000000000000) + u * ((-1020206049571483 / 25000000000000) + u * (13332371403529863 / 1000000000000000))))))
+  def area(u) = u * (1 + u * ((7889090086893231 / 2000000000000000) + u * ((-3740209918698257 / 375000000000000) + u * ((24754229921011141 / 2000000000000000) + u * ((-1020206049571483 / 125000000000000) + u * (4444123801176621 / 2000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_123: vector_chain ~ fit_chain_b1_05_123
+  at amplitude = 15.430756679604032
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_124 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((16607309156587133 / 2000000000000000) + u * ((-21801327657478401 / 1000000000000000) + u * ((3895513875668451 / 250000000000000) + u * ((5015487434053739 / 1000000000000000) + u * (-14199739715085417 / 2000000000000000))))))
+  def area(u) = u * (1 + u * ((16607309156587133 / 4000000000000000) + u * ((-7267109219159467 / 1000000000000000) + u * ((3895513875668451 / 1000000000000000) + u * ((5015487434053739 / 5000000000000000) + u * (-4733246571695139 / 4000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_124: vector_chain ~ fit_chain_b1_05_124
+  at amplitude = 13.400940425984292
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_125 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((3592390774131131 / 1000000000000000) + u * ((-5722634086895507 / 500000000000000) + u * ((798841242286641 / 62500000000000) + u * ((-2798339164161997 / 500000000000000) + u * (2034191837835163 / 5000000000000000))))))
+  def area(u) = u * (1 + u * ((3592390774131131 / 2000000000000000) + u * ((-5722634086895507 / 1500000000000000) + u * ((798841242286641 / 250000000000000) + u * ((-2798339164161997 / 2500000000000000) + u * (2034191837835163 / 30000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_125: vector_chain ~ fit_chain_b1_05_125
+  at amplitude = 19.585593440097483
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_134 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((15590878443887437 / 2000000000000000) + u * ((-15590878443887437 / 500000000000000) + u * ((6877842047501019 / 125000000000000) + u * ((-96753500397264609 / 2000000000000000) + u * (4185082871113827 / 250000000000000))))))
+  def area(u) = u * (1 + u * ((15590878443887437 / 4000000000000000) + u * ((-15590878443887437 / 1500000000000000) + u * ((6877842047501019 / 500000000000000) + u * ((-96753500397264609 / 10000000000000000) + u * (1395027623704609 / 500000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_134: vector_chain ~ fit_chain_b1_05_134
+  at amplitude = 15.85171264349091
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_135 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((443609591424717 / 40000000000000) + u * ((-443609591424717 / 10000000000000) + u * ((39451875557236873 / 500000000000000) + u * ((-17271395986001023 / 250000000000000) + u * (118149193375189933 / 5000000000000000))))))
+  def area(u) = u * (1 + u * ((443609591424717 / 80000000000000) + u * ((-147869863808239 / 10000000000000) + u * ((39451875557236873 / 2000000000000000) + u * ((-17271395986001023 / 1250000000000000) + u * (118149193375189933 / 30000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_135: vector_chain ~ fit_chain_b1_05_135
+  at amplitude = 13.476041799040345
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_145 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((143194297383387 / 80000000000000) + u * ((-143194297383387 / 20000000000000) + u * ((429582892150161 / 40000000000000) + u * ((-17422733929923793 / 2000000000000000) + u * (14949821810755001 / 5000000000000000))))))
+  def area(u) = u * (1 + u * ((143194297383387 / 160000000000000) + u * ((-47731432461129 / 20000000000000) + u * ((429582892150161 / 160000000000000) + u * ((-17422733929923793 / 10000000000000000) + u * (14949821810755001 / 30000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_145: vector_chain ~ fit_chain_b1_05_145
+  at amplitude = 23.564887088694586
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_235 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * ((509686140398379 / 125000000000000) + u * ((-18137000430976591 / 1000000000000000) + u * ((12020766746196043 / 500000000000000) + u * (-52297431115427123 / 5000000000000000))))))
+  def area(u) = u * (1 + u * (0 + u * ((169895380132793 / 125000000000000) + u * ((-18137000430976591 / 4000000000000000) + u * ((12020766746196043 / 2500000000000000) + u * (-52297431115427123 / 30000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_235: vector_chain ~ fit_chain_b1_05_235
+  at amplitude = 25.205764764186448
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_245 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * ((-570898889492397 / 200000000000000) + u * ((1712696668477191 / 200000000000000) + u * ((-4650436346348719 / 400000000000000) + u * (54759512557255781 / 10000000000000000))))))
+  def area(u) = u * (1 + u * (0 + u * ((-190299629830799 / 200000000000000) + u * ((1712696668477191 / 800000000000000) + u * ((-4650436346348719 / 2000000000000000) + u * (54759512557255781 / 60000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_245: vector_chain ~ fit_chain_b1_05_245
+  at amplitude = 29.441288773585253
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_345 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * ((-506544601711157 / 200000000000000) + u * ((6578698006023923 / 2000000000000000) + u * (-12154474906625789 / 10000000000000000))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * ((-506544601711157 / 800000000000000) + u * ((6578698006023923 / 10000000000000000) + u * (-12154474906625789 / 60000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_345: vector_chain ~ fit_chain_b1_05_345
+  at amplitude = 27.59588239332356
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_05_12345 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((-244999999999999999 / 50000000000000000) + u * ((480687830497991773 / 25000000000000000) + u * ((-465847223715295181 / 12500000000000000) + u * ((1691482203189679481 / 50000000000000000) + u * (-145429406882263251 / 12500000000000000))))))
+  def area(u) = u * (1 + u * ((-244999999999999999 / 100000000000000000) + u * ((480687830497991773 / 75000000000000000) + u * ((-465847223715295181 / 50000000000000000) + u * ((1691482203189679481 / 250000000000000000) + u * (-48476468960754417 / 25000000000000000))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_05_12345: vector_chain ~ fit_chain_b1_05_12345
+  at amplitude = 52.46115497731088
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_13 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((4620990408192087 / 500000000000000) + u * ((-4620990408192087 / 100000000000000) + u * ((28894827938135929 / 250000000000000) + u * ((-40474579732486917 / 250000000000000) + u * ((57844207424013399 / 500000000000000) + u * (-648029688101723 / 20000000000000)))))))
+  def area(u) = u * (1 + u * ((4620990408192087 / 1000000000000000) + u * ((-1540330136064029 / 100000000000000) + u * ((28894827938135929 / 1000000000000000) + u * ((-40474579732486917 / 1250000000000000) + u * ((19281402474671133 / 1000000000000000) + u * (-648029688101723 / 140000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_13: vector_chain ~ fit_chain_b1_06_13
+  at amplitude = 15.660887299294222
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_16 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((11226096474058581 / 2500000000000000) + u * ((-11226096474058581 / 500000000000000) + u * ((11226096474058581 / 250000000000000) + u * ((-11226096474058581 / 250000000000000) + u * ((11226096474058581 / 500000000000000) + u * (-24378958509702449 / 5000000000000000)))))))
+  def area(u) = u * (1 + u * ((11226096474058581 / 5000000000000000) + u * ((-3742032158019527 / 500000000000000) + u * ((11226096474058581 / 1000000000000000) + u * ((-11226096474058581 / 1250000000000000) + u * ((3742032158019527 / 1000000000000000) + u * (-24378958509702449 / 35000000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_16: vector_chain ~ fit_chain_b1_06_16
+  at amplitude = 21.73208259987563
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_24 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * ((58752447264929469 / 2000000000000000) + u * ((-58752447264929469 / 500000000000000) + u * ((361728061663391601 / 2000000000000000) + u * ((-5068730904146949 / 40000000000000) + u * (1061966020917879 / 31250000000000)))))))
+  def area(u) = u * (1 + u * (0 + u * ((19584149088309823 / 2000000000000000) + u * ((-58752447264929469 / 2000000000000000) + u * ((361728061663391601 / 10000000000000000) + u * ((-1689576968048983 / 80000000000000) + u * (151709431559697 / 31250000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_24: vector_chain ~ fit_chain_b1_06_24
+  at amplitude = 15.55909555605586
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_25 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * ((5272243498619787 / 100000000000000) + u * ((-5272243498619787 / 25000000000000) + u * ((15816730495859361 / 50000000000000) + u * ((-508471339256352417 / 2500000000000000) + u * (14131634607483549 / 312500000000000)))))))
+  def area(u) = u * (1 + u * (0 + u * ((1757414499539929 / 100000000000000) + u * ((-5272243498619787 / 100000000000000) + u * ((15816730495859361 / 250000000000000) + u * ((-169490446418784139 / 5000000000000000) + u * (14131634607483549 / 2187500000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_25: vector_chain ~ fit_chain_b1_06_25
+  at amplitude = 12.07776222554544
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_26 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * ((34364771629701879 / 2000000000000000) + u * ((-34364771629701879 / 500000000000000) + u * ((103094314889105637 / 1000000000000000) + u * ((-34364771629701879 / 500000000000000) + u * (84761747264743691 / 5000000000000000)))))))
+  def area(u) = u * (1 + u * (0 + u * ((11454923876567293 / 2000000000000000) + u * ((-34364771629701879 / 2000000000000000) + u * ((103094314889105637 / 5000000000000000) + u * ((-11454923876567293 / 1000000000000000) + u * (84761747264743691 / 35000000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_26: vector_chain ~ fit_chain_b1_06_26
+  at amplitude = 18.817344420168514
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_46 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * (0 + u * ((-9209159851733181 / 1000000000000000) + u * ((9209159851733181 / 500000000000000) + u * (-195500481056434437 / 20000000000000000)))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * (0 + u * ((-9209159851733181 / 5000000000000000) + u * ((3069719950577727 / 1000000000000000) + u * (-195500481056434437 / 140000000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_46: vector_chain ~ fit_chain_b1_06_46
+  at amplitude = 27.491357959398915
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_56 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * (0 + u * (0 + u * ((-110979033438559191 / 25000000000000000) + u * (25871242277365319 / 6250000000000000)))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * (0 + u * (0 + u * ((-36993011146186397 / 50000000000000000) + u * (25871242277365319 / 43750000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_56: vector_chain ~ fit_chain_b1_06_56
+  at amplitude = 25.956101148096604
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_123 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((6848388832532079 / 625000000000000) + u * ((-120614203602724977 / 2000000000000000) + u * ((15871059553512391 / 100000000000000) + u * ((-223863397117710063 / 1000000000000000) + u * ((79018152087620859 / 500000000000000) + u * (-435338229233444029 / 10000000000000000)))))))
+  def area(u) = u * (1 + u * ((6848388832532079 / 1250000000000000) + u * ((-40204734534241659 / 2000000000000000) + u * ((15871059553512391 / 400000000000000) + u * ((-223863397117710063 / 5000000000000000) + u * ((26339384029206953 / 1000000000000000) + u * (-435338229233444029 / 70000000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_123: vector_chain ~ fit_chain_b1_06_123
+  at amplitude = 15.646379841574115
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_124 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((125265010338813 / 19531250000000) + u * ((-15350824493828373 / 1000000000000000) + u * ((-683096829539691 / 250000000000000) + u * ((11630384576720883 / 250000000000000) + u * ((-867350927042397 / 15625000000000) + u * (103292821532348937 / 5000000000000000)))))))
+  def area(u) = u * (1 + u * ((125265010338813 / 39062500000000) + u * ((-5116941497942791 / 1000000000000000) + u * ((-683096829539691 / 1000000000000000) + u * ((11630384576720883 / 1250000000000000) + u * ((-289116975680799 / 31250000000000) + u * (103292821532348937 / 35000000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_124: vector_chain ~ fit_chain_b1_06_124
+  at amplitude = 15.33470282933937
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_125 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((5781490624598679 / 1250000000000000) + u * ((9176197728082341 / 250000000000000) + u * ((-24133886080763361 / 125000000000000) + u * ((39091574433444381 / 125000000000000) + u * ((-50891094765559551 / 250000000000000) + u * (53216111035977171 / 1250000000000000)))))))
+  def area(u) = u * (1 + u * ((5781490624598679 / 2500000000000000) + u * ((3058732576027447 / 250000000000000) + u * ((-24133886080763361 / 500000000000000) + u * ((39091574433444381 / 625000000000000) + u * ((-16963698255186517 / 500000000000000) + u * (53216111035977171 / 8750000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_125: vector_chain ~ fit_chain_b1_06_125
+  at amplitude = 10.422681577512252
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_126 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((14056487387104161 / 5000000000000000) + u * ((-10617397994673603 / 2000000000000000) + u * ((-1719544696215279 / 250000000000000) + u * ((4874751112879167 / 200000000000000) + u * ((-20934666171965277 / 1000000000000000) + u * (14113616064465367 / 2500000000000000)))))))
+  def area(u) = u * (1 + u * ((14056487387104161 / 10000000000000000) + u * ((-3539132664891201 / 2000000000000000) + u * ((-1719544696215279 / 1000000000000000) + u * ((4874751112879167 / 1000000000000000) + u * ((-6978222057321759 / 2000000000000000) + u * (14113616064465367 / 17500000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_126: vector_chain ~ fit_chain_b1_06_126
+  at amplitude = 19.86592776938396
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_134 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((24779020164351231 / 2500000000000000) + u * ((-24779020164351231 / 500000000000000) + u * ((11905852118674571 / 100000000000000) + u * ((-311982436455244713 / 2000000000000000) + u * ((103480993881114969 / 1000000000000000) + u * (-269018645772763529 / 10000000000000000)))))))
+  def area(u) = u * (1 + u * ((24779020164351231 / 5000000000000000) + u * ((-8259673388117077 / 500000000000000) + u * ((11905852118674571 / 400000000000000) + u * ((-311982436455244713 / 10000000000000000) + u * ((34493664627038323 / 2000000000000000) + u * (-269018645772763529 / 70000000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_134: vector_chain ~ fit_chain_b1_06_134
+  at amplitude = 15.553603980122997
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_135 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((1131215286339831 / 100000000000000) + u * ((-1131215286339831 / 20000000000000) + u * ((69742624093415897 / 500000000000000) + u * ((-96106343646264591 / 500000000000000) + u * ((687927250554705447 / 5000000000000000) + u * (-198046997758252307 / 5000000000000000)))))))
+  def area(u) = u * (1 + u * ((1131215286339831 / 200000000000000) + u * ((-377071762113277 / 20000000000000) + u * ((69742624093415897 / 2000000000000000) + u * ((-96106343646264591 / 2500000000000000) + u * ((229309083518235149 / 10000000000000000) + u * (-28292428251178901 / 5000000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_135: vector_chain ~ fit_chain_b1_06_135
+  at amplitude = 14.515527997236505
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_chain_b1_06_136 extends history {
+  override def h = 70.0
+  def length = (2 * (sqrt(3.5) - 1))
+  def axis(z) = (2 * (sqrt((1 + z)) - 1)) / length
+  def density(u) = (1 + u * ((18887661885045783 / 2500000000000000) + u * ((-18887661885045783 / 500000000000000) + u * ((9105552334504801 / 100000000000000) + u * ((-61032637477388883 / 500000000000000) + u * ((421449755923431 / 5000000000000) + u * (-46383256644179259 / 2000000000000000)))))))
+  def area(u) = u * (1 + u * ((18887661885045783 / 5000000000000000) + u * ((-6295887295015261 / 500000000000000) + u * ((9105552334504801 / 400000000000000) + u * ((-61032637477388883 / 2500000000000000) + u * ((140483251974477 / 10000000000000) + u * (-6626179520597037 / 2000000000000000)))))))
+  override def r(z) = 1 / sqrt(1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare vector_chain_chain_b1_06_136: vector_chain ~ fit_chain_b1_06_136
+  at amplitude = 17.306036618816947
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.recovered
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt

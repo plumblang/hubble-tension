@@ -1,0 +1,1441 @@
+import observables
+
+theory fit_expanded_p1_58 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 1.6203626874246309 * (ln(1+z)^2) + 0.0000000000000026626415431286846 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_58: vector_expanded ~ fit_expanded_p1_58
+  at amplitude = 29.039579196962237
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_59 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 1.6203626851448905 * (ln(1+z)^2) + 0.00000000000000000000000024953248153951045 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_59: vector_expanded ~ fit_expanded_p1_59
+  at amplitude = 29.03957917449876
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_123 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.03520070715244095 * ((1+z)^3-1) + 0.000000000000000025080401270422556 * (sqrt(1+z)-1) + 0.4827710122671486 * (z)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_123: vector_expanded ~ fit_expanded_p1_123
+  at amplitude = 29.132030784948906
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_123 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559169613 * ((1+z)^3-1) + 0.00000000000000000000001296413375621106 * (sqrt(1+z)-1) + 0.000000000000000000000010667878902368899 * (z)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_123: vector_expanded ~ fit_expanded_p2_123
+  at amplitude = 28.701706106318458
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_124 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.003909744452353572 * ((1+z)^3-1) + 0.000000000000000018543747224826598 * (sqrt(1+z)-1) + 0.20793836791558964 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_124: vector_expanded ~ fit_expanded_p1_124
+  at amplitude = 27.83926069987419
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_124 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559274013 * ((1+z)^3-1) + 0.000000000000000040498771041583686 * (sqrt(1+z)-1) + 0.00000000000000003944627082668109 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_124: vector_expanded ~ fit_expanded_p2_124
+  at amplitude = 28.701706106359214
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_125 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.026748388379452693 * ((1+z)^3-1) + 0.00000000000000000017879249153922563 * (sqrt(1+z)-1) + 0.7277391434740821 * (ln(1+z)^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_125: vector_expanded ~ fit_expanded_p1_125
+  at amplitude = 25.912724994812322
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_125 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255872531 * ((1+z)^3-1) + 0.00000000000000000012591565316441482 * (sqrt(1+z)-1) + 0.00000000000000000120924793406323 * (ln(1+z)^2)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_125: vector_expanded ~ fit_expanded_p2_125
+  at amplitude = 28.70170610614501
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_126 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.042539169803711474 * ((1+z)^3-1) + 1.1711239904726307 * (sqrt(1+z)-1) + 0.00000000000000000006121277735207907 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_126: vector_expanded ~ fit_expanded_p1_126
+  at amplitude = 30.028555118474685
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_126 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255922132 * ((1+z)^3-1) + 0.000000000000000000000012198184034083221 * (sqrt(1+z)-1) + 0.0000000000000000000000009005473083292578 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_126: vector_expanded ~ fit_expanded_p2_126
+  at amplitude = 28.701706106338644
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_127 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.042539169804318086 * ((1+z)^3-1) + 1.1711239902282808 * (sqrt(1+z)-1) + 0.00000000000000012897022832524143 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_127: vector_expanded ~ fit_expanded_p1_127
+  at amplitude = 30.028555116941376
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_127 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559209076 * ((1+z)^3-1) + 0.000000000000000000000013779494471390708 * (sqrt(1+z)-1) + 0.0000000000000000000000008975309969690442 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_127: vector_expanded ~ fit_expanded_p2_127
+  at amplitude = 28.70170610633386
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_128 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.04253916980435112 * ((1+z)^3-1) + 1.1711239901991874 * (sqrt(1+z)-1) + 0.000000000000000000008966651067694479 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_128: vector_expanded ~ fit_expanded_p1_128
+  at amplitude = 30.02855511675055
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_128 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572558285415 * ((1+z)^3-1) + 0.00000000000000000005554950846181272 * (sqrt(1+z)-1) + 0.000000000000000000024141059173947695 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_128: vector_expanded ~ fit_expanded_p2_128
+  at amplitude = 28.701706105973287
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_129 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.04253916980470844 * ((1+z)^3-1) + 1.1711239900121362 * (sqrt(1+z)-1) + 0.0000000000000000028966787576157758 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_129: vector_expanded ~ fit_expanded_p1_129
+  at amplitude = 30.028555115554227
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_129 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255928933 * ((1+z)^3-1) + 0.000000000000000000000030017112852823335 * (sqrt(1+z)-1) + 0.0000000000000000000000024876678071224268 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_129: vector_expanded ~ fit_expanded_p2_129
+  at amplitude = 28.701706106365194
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_134 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.0039097444539111115 * ((1+z)^3-1) + 0.00000000000000000021151288446179613 * (z) + 0.20793836790788237 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_134: vector_expanded ~ fit_expanded_p1_134
+  at amplitude = 27.839260699686758
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_134 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255929366 * ((1+z)^3-1) + 0.00000000000000000000000006796810306019078 * (z) + 0.000000000000000000000000024596793958355945 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_134: vector_expanded ~ fit_expanded_p2_134
+  at amplitude = 28.70170610636688
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_135 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.026748388379824985 * ((1+z)^3-1) + 0.000000000000000000000000000000003274080905458301 * (z) + 0.7277391434592585 * (ln(1+z)^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_135: vector_expanded ~ fit_expanded_p1_135
+  at amplitude = 25.91272499474467
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_135 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572557326515 * ((1+z)^3-1) + 0.00000000000000000018069382327808653 * (z) + 0.00000000000000000009389661939541545 * (ln(1+z)^2)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_135: vector_expanded ~ fit_expanded_p2_135
+  at amplitude = 28.701706105598962
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_136 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.03520070715151041 * ((1+z)^3-1) + 0.48277101231528613 * (z) + 0.000000000000000000000000000012732708048332894 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_136: vector_expanded ~ fit_expanded_p1_136
+  at amplitude = 29.13203078561145
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_136 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255892841 * ((1+z)^3-1) + 0.0000000000000000000011774252138020342 * (z) + 0.00000000000000000000007820469811015069 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_136: vector_expanded ~ fit_expanded_p2_136
+  at amplitude = 28.7017061062243
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_137 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.035200707151524145 * ((1+z)^3-1) + 0.4827710123146197 * (z) + 0.00000000000000000000000008845078190109408 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_137: vector_expanded ~ fit_expanded_p1_137
+  at amplitude = 29.132030785602456
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_137 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559229754 * ((1+z)^3-1) + 0.000000000000000000000003803932268536244 * (z) + 0.00000000000000000000000008621021952244711 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_137: vector_expanded ~ fit_expanded_p2_137
+  at amplitude = 28.701706106341938
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_138 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.03520070715080645 * ((1+z)^3-1) + 0.48277101234988073 * (z) + 0.0000000000000000000016838650773452026 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_138: vector_expanded ~ fit_expanded_p1_138
+  at amplitude = 29.132030786080172
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_138 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255535489 * ((1+z)^3-1) + 0.0000000000000000026649467062673112 * (z) + 0.0000000000000000037330166121516574 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_138: vector_expanded ~ fit_expanded_p2_138
+  at amplitude = 28.701706104829285
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_139 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.03520070715165189 * ((1+z)^3-1) + 0.4827710123083102 * (z) + 0.00000000000000000000003358459765438127 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_139: vector_expanded ~ fit_expanded_p1_139
+  at amplitude = 29.132030785516836
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_139 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559380444 * ((1+z)^3-1) + 0.0000000000000000032089023986282947 * (z) + 0.0000000000000000007212068436439966 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_139: vector_expanded ~ fit_expanded_p2_139
+  at amplitude = 28.70170610640076
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_145 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.01799564802131891 * ((1+z)^3-1) + 0.07965889120463943 * ((1+z)^2-1) + 0.4490751214146799 * (ln(1+z)^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_145: vector_expanded ~ fit_expanded_p1_145
+  at amplitude = 26.651254783498548
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_145 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255774471 * ((1+z)^3-1) + 0.000000000000000000025128015907747015 * ((1+z)^2-1) + 0.000000000000000000007249428659873207 * (ln(1+z)^2)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_145: vector_expanded ~ fit_expanded_p2_145
+  at amplitude = 28.701706105762213
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_146 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.003909744507594215 * ((1+z)^3-1) + 0.20793836762983572 * ((1+z)^2-1) + 0.000000000000000015095527545229543 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_146: vector_expanded ~ fit_expanded_p1_146
+  at amplitude = 27.83926069239656
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_146 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559305615 * ((1+z)^3-1) + 0.000000000000000007946912350737982 * ((1+z)^2-1) + 0.000000000000000005271610794085075 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_146: vector_expanded ~ fit_expanded_p2_146
+  at amplitude = 28.70170610637155
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_147 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.003909744453224487 * ((1+z)^3-1) + 0.20793836791130738 * ((1+z)^2-1) + 0.0000000000000000000000000027896866086997594 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_147: vector_expanded ~ fit_expanded_p1_147
+  at amplitude = 27.839260699771216
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_147 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255935688 * ((1+z)^3-1) + 0.000000000000000000598368907614949 * ((1+z)^2-1) + 0.00000000000000000003218398676863693 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_147: vector_expanded ~ fit_expanded_p2_147
+  at amplitude = 28.701706106391555
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_148 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.003909744453413965 * ((1+z)^3-1) + 0.20793836791033649 * ((1+z)^2-1) + 0.00000000000000000000007180873655848949 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_148: vector_expanded ~ fit_expanded_p1_148
+  at amplitude = 27.839260699746184
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_148 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559239024 * ((1+z)^3-1) + 0.0000000000000000033263537894058476 * ((1+z)^2-1) + 0.000000000000000004205625489841922 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_148: vector_expanded ~ fit_expanded_p2_148
+  at amplitude = 28.701706106345554
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_149 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.0039097444534020075 * ((1+z)^3-1) + 0.2079383679103987 * ((1+z)^2-1) + 0.0000000000000000000000000000031307917175958906 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_149: vector_expanded ~ fit_expanded_p1_149
+  at amplitude = 27.839260699747822
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_149 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559327587 * ((1+z)^3-1) + 0.00000000000000000006998772653286855 * ((1+z)^2-1) + 0.000000000000000000005734594242444406 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_149: vector_expanded ~ fit_expanded_p2_149
+  at amplitude = 28.70170610638013
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_156 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.026748388379764048 * ((1+z)^3-1) + 0.7277391434619457 * (ln(1+z)^2) + 0.00000000000000000000000020822782892754126 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_156: vector_expanded ~ fit_expanded_p1_156
+  at amplitude = 25.912724994758317
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_156 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559291027 * ((1+z)^3-1) + 0.000000000000000001911085390839385 * (ln(1+z)^2) + 0.0000000000000000023999934096655306 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_156: vector_expanded ~ fit_expanded_p2_156
+  at amplitude = 28.701706106365855
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_157 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.026748388380339317 * ((1+z)^3-1) + 0.7277391434389975 * (ln(1+z)^2) + 0.00000000000000000000000000016566079009641248 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_157: vector_expanded ~ fit_expanded_p1_157
+  at amplitude = 25.912724994653363
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_157 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559248045 * ((1+z)^3-1) + 0.000000000000000000007866215499921428 * (ln(1+z)^2) + 0.00000000000000000000010491730053695773 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_157: vector_expanded ~ fit_expanded_p2_157
+  at amplitude = 28.701706106349075
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_158 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.026748388380076253 * ((1+z)^3-1) + 0.727739143449797 * (ln(1+z)^2) + 0.00000000000000000000001933486420811635 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_158: vector_expanded ~ fit_expanded_p1_158
+  at amplitude = 25.91272499470437
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_158 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157257483043 * ((1+z)^3-1) + 0.00000000000000015876129617688118 * (ln(1+z)^2) + 0.000000000000008122309439571415 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_158: vector_expanded ~ fit_expanded_p2_158
+  at amplitude = 28.701706112432063
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_159 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.026748388379813134 * ((1+z)^3-1) + 0.7277391434597353 * (ln(1+z)^2) + 0.0000000000000000000000000005620633949699709 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_159: vector_expanded ~ fit_expanded_p1_159
+  at amplitude = 25.912724994746874
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_159 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559379667 * ((1+z)^3-1) + 0.0000000000000000000000006516743920251924 * (ln(1+z)^2) + 0.00000000000000000000014910798161923063 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_159: vector_expanded ~ fit_expanded_p2_159
+  at amplitude = 28.70170610640046
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_167 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.048391864693289814 * ((1+z)^3-1) + 0.7388033039127045 * (ln(1+z)) + 0.000000000000000000436453010528602 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_167: vector_expanded ~ fit_expanded_p1_167
+  at amplitude = 31.167598039009277
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_167 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255929344 * ((1+z)^3-1) + 0.000000000000000031050675345670907 * (ln(1+z)) + 0.0000000000000000044965785272765014 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_167: vector_expanded ~ fit_expanded_p2_167
+  at amplitude = 28.701706106366803
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_168 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.043217034412925584 * ((1+z)^3-1) + 0.0000000000000000000000000031464314243022816 * (ln(1+z)) + 1.3182404758895037 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_168: vector_expanded ~ fit_expanded_p1_168
+  at amplitude = 27.482111223260205
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_168 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255826569 * ((1+z)^3-1) + 0.00000000000000004941995276364058 * (ln(1+z)) + 0.0000000000000003222271742798849 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_168: vector_expanded ~ fit_expanded_p2_168
+  at amplitude = 28.70170610596559
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_169 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.04839186468587592 * ((1+z)^3-1) + 0.7388033023484658 * (ln(1+z)) + 0.0000000000000000000000012597331936536707 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_169: vector_expanded ~ fit_expanded_p1_169
+  at amplitude = 31.16759802078921
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_169 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157256037691 * ((1+z)^3-1) + 0.0000000000000001677781575407171 * (ln(1+z)) + 0.00000000000000006654699402547777 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_169: vector_expanded ~ fit_expanded_p2_169
+  at amplitude = 28.701706106789754
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_178 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.043217034412820564 * ((1+z)^3-1) + 0.0000000000000002702457490986443 * (z/(1+z)) + 1.3182404759208455 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_178: vector_expanded ~ fit_expanded_p1_178
+  at amplitude = 27.48211122336342
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_178 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255929612 * ((1+z)^3-1) + 0.0000000000000000003265065769816492 * (z/(1+z)) + 0.000000000000000003945800331690545 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_178: vector_expanded ~ fit_expanded_p2_178
+  at amplitude = 28.701706106367844
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_179 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.052571623710769066 * ((1+z)^3-1) + 0.00000000000000010815733892027893 * (z/(1+z)) + 0.8043949346036658 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_179: vector_expanded ~ fit_expanded_p1_179
+  at amplitude = 31.820074598699268
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_179 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2800157255926909 * ((1+z)^3-1) + 0.000000000000000000000000021084598393107395 * (z/(1+z)) + 0.00000000000000000000000013505756298338509 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_179: vector_expanded ~ fit_expanded_p2_179
+  at amplitude = 28.701706106357296
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_189 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.04321703441286514 * ((1+z)^3-1) + 1.3182404759153596 * ((z/(1+z))^2) + 0.0000000000000000026701387782142775 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_189: vector_expanded ~ fit_expanded_p1_189
+  at amplitude = 27.482111223350877
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_189 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572559320714 * ((1+z)^3-1) + 0.000000000000000000000003583451044486384 * ((z/(1+z))^2) + 0.0000000000000000000000010445236936106938 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_189: vector_expanded ~ fit_expanded_p2_189
+  at amplitude = 28.701706106377443
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_234 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.00000000000000000000000000056995633510760675 * (sqrt(1+z)-1) + 0.00000000000000000000000000018987625960357772 * (z) + 0.22636809001375557 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_234: vector_expanded ~ fit_expanded_p1_234
+  at amplitude = 28.24816412777859
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_235 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.00000000000000007441772299308762 * (sqrt(1+z)-1) + 0.00000000000000002946840300247213 * (z) + 1.6203626853671067 * (ln(1+z)^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_235: vector_expanded ~ fit_expanded_p1_235
+  at amplitude = 29.03957917668837
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_245 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.0000000000000000000000000020320672454728116 * (sqrt(1+z)-1) + 0.22636809001375563 * ((1+z)^2-1) + 0.00000000000000000000000004333859124745778 * (ln(1+z)^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_245: vector_expanded ~ fit_expanded_p1_245
+  at amplitude = 28.248164127778594
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_246 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.00000000000000000012676991636896427 * (sqrt(1+z)-1) + 0.2263680900137599 * ((1+z)^2-1) + 0.00000000000000000003081298756689546 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_246: vector_expanded ~ fit_expanded_p1_246
+  at amplitude = 28.24816412777888
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_247 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.0000000000000000016404627686348258 * (sqrt(1+z)-1) + 0.22636809001375868 * ((1+z)^2-1) + 0.0000000000000000006684982796927079 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_247: vector_expanded ~ fit_expanded_p1_247
+  at amplitude = 28.248164127778804
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_248 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.000000000000000013369394176436876 * (sqrt(1+z)-1) + 0.226368090013616 * ((1+z)^2-1) + 0.0000000000000000065323800760723174 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_248: vector_expanded ~ fit_expanded_p1_248
+  at amplitude = 28.248164127769243
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_249 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.000000000000000000004709829981088699 * (sqrt(1+z)-1) + 0.22636809001376024 * ((1+z)^2-1) + 0.000000000000000000001308426267913555 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_249: vector_expanded ~ fit_expanded_p1_249
+  at amplitude = 28.248164127778903
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_256 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.000000000000000000002272402824154677 * (sqrt(1+z)-1) + 1.620362685299756 * (ln(1+z)^2) + 0.000000000000000000000009361539146996358 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_256: vector_expanded ~ fit_expanded_p1_256
+  at amplitude = 29.039579176024734
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_257 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.00000000000000000014044474563570307 * (sqrt(1+z)-1) + 1.6203626853314412 * (ln(1+z)^2) + 0.000000000000000000015285682664853673 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_257: vector_expanded ~ fit_expanded_p1_257
+  at amplitude = 29.039579176336936
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_258 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.000000000000000000000018567762852296733 * (sqrt(1+z)-1) + 1.6203626853226045 * (ln(1+z)^2) + 0.000000000000000000000002389051615300049 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_258: vector_expanded ~ fit_expanded_p1_258
+  at amplitude = 29.039579176249873
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_259 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.0000000000000000007873152735085768 * (sqrt(1+z)-1) + 1.620362685341331 * (ln(1+z)^2) + 0.0000000000000000006005206553280088 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_259: vector_expanded ~ fit_expanded_p1_259
+  at amplitude = 29.039579176434394
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_345 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.0000000000000000000049793720248020716 * (z) + 0.22636809001375405 * ((1+z)^2-1) + 0.00000000000000000013406364341830685 * (ln(1+z)^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_345: vector_expanded ~ fit_expanded_p1_345
+  at amplitude = 28.24816412777849
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_346 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.000000000000000000005724920111814253 * (z) + 0.2263680900137597 * ((1+z)^2-1) + 0.000000000000000000021383659769592363 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_346: vector_expanded ~ fit_expanded_p1_346
+  at amplitude = 28.248164127778875
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_347 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.000000000000000000000000015622082055033741 * (z) + 0.22636809001375552 * ((1+z)^2-1) + 0.000000000000000000000000000008122817932091681 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_347: vector_expanded ~ fit_expanded_p1_347
+  at amplitude = 28.24816412777859
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_348 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.00000000000000000016191755132135437 * (z) + 0.22636809001375846 * ((1+z)^2-1) + 0.00000000000000000002080631921386807 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_348: vector_expanded ~ fit_expanded_p1_348
+  at amplitude = 28.248164127778786
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_349 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.00000000000000001062060058707665 * (z) + 0.22636809001359792 * ((1+z)^2-1) + 0.00000000000000005592246144002523 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_349: vector_expanded ~ fit_expanded_p1_349
+  at amplitude = 28.24816412776804
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_356 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.0000000000000026496764528847314 * (z) + 1.6203626854432531 * (ln(1+z)^2) + 0.00000000000000001059963375124276 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_356: vector_expanded ~ fit_expanded_p1_356
+  at amplitude = 29.039579177438725
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_357 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.00000000000000042740592183885796 * (z) + 1.620362685531295 * (ln(1+z)^2) + 0.000000000000000001827562093235231 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_357: vector_expanded ~ fit_expanded_p1_357
+  at amplitude = 29.039579178306212
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_358 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.000000000000000000000012761808512369659 * (z) + 1.62036268532228 * (ln(1+z)^2) + 0.00000000000000000000000004137370599655864 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_358: vector_expanded ~ fit_expanded_p1_358
+  at amplitude = 29.03957917624667
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_359 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.00000000000000003166267870475582 * (z) + 1.6203626853208954 * (ln(1+z)^2) + 0.0000000000000000006020719162718048 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_359: vector_expanded ~ fit_expanded_p1_359
+  at amplitude = 29.039579176233033
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_456 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.22636809001375707 * ((1+z)^2-1) + 0.00000000000000000000015221462904704194 * (ln(1+z)^2) + 0.00000000000000000000006082582140673681 * (ln(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_456: vector_expanded ~ fit_expanded_p1_456
+  at amplitude = 28.248164127778697
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_457 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2263680900137513 * ((1+z)^2-1) + 0.000000000000000000010497166936697098 * (ln(1+z)^2) + 0.000000000000000000020507794557364244 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_457: vector_expanded ~ fit_expanded_p1_457
+  at amplitude = 28.2481641277783
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_458 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.22636809001375646 * ((1+z)^2-1) + 0.0000000000000000000000002077566513222049 * (ln(1+z)^2) + 0.0000000000000000000000019560760666650305 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_458: vector_expanded ~ fit_expanded_p1_458
+  at amplitude = 28.248164127778658
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_459 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2263680900137559 * ((1+z)^2-1) + 0.00000000000000000000000015321262664178313 * (ln(1+z)^2) + 0.0000000000000000000000004762305275237595 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_459: vector_expanded ~ fit_expanded_p1_459
+  at amplitude = 28.24816412777862
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_467 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.22636809001375557 * ((1+z)^2-1) + 0.00000000000000000000000003945951513985951 * (ln(1+z)) + 0.000000000000000000000000006332741587367283 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_467: vector_expanded ~ fit_expanded_p1_467
+  at amplitude = 28.24816412777859
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_468 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.22636809001357533 * ((1+z)^2-1) + 0.0000000000000000005724075363206232 * (ln(1+z)) + 0.000000000000000021028467245495474 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_468: vector_expanded ~ fit_expanded_p1_468
+  at amplitude = 28.248164127766522
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_469 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2263680900137556 * ((1+z)^2-1) + 0.00000000000000000000000002206917287705602 * (ln(1+z)) + 0.00000000000000000000000008111004175497781 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_469: vector_expanded ~ fit_expanded_p1_469
+  at amplitude = 28.24816412777859
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_478 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.22636809001375638 * ((1+z)^2-1) + 0.0000000000000000000000002792184020867218 * (z/(1+z)) + 0.0000000000000000000000009280909846437041 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_478: vector_expanded ~ fit_expanded_p1_478
+  at amplitude = 28.248164127778654
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_479 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.22636809001368188 * ((1+z)^2-1) + 0.000000000000000004191717016436017 * (z/(1+z)) + 0.0000000000000000030841667405830143 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_479: vector_expanded ~ fit_expanded_p1_479
+  at amplitude = 28.248164127773663
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_489 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.2263680900123137 * ((1+z)^2-1) + 0.000000000000011859227144780645 * ((z/(1+z))^2) + 0.00000000000000042248922449420017 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_489: vector_expanded ~ fit_expanded_p1_489
+  at amplitude = 28.24816412768212
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_567 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 1.6203626851489106 * (ln(1+z)^2) + 0.00000000000000000007229393423037894 * (ln(1+z)) + 0.000000000000000000167151417415691 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_567: vector_expanded ~ fit_expanded_p1_567
+  at amplitude = 29.03957917453837
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_568 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 1.6203626853342938 * (ln(1+z)^2) + 0.00000000000000000000000000611400642912356 * (ln(1+z)) + 0.00000000000000000000000009919629135868392 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_568: vector_expanded ~ fit_expanded_p1_568
+  at amplitude = 29.039579176365056
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_569 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 1.6203626848701371 * (ln(1+z)^2) + 0.0000000000000000000008918869260974358 * (ln(1+z)) + 0.0000000000000000010985010472801336 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_569: vector_expanded ~ fit_expanded_p1_569
+  at amplitude = 29.03957917179146
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_578 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 1.620362685335052 * (ln(1+z)^2) + 0.00000000000000000000014632244856169252 * (z/(1+z)) + 0.000000000000000000002534056107453153 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_578: vector_expanded ~ fit_expanded_p1_578
+  at amplitude = 29.03957917637252
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_579 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 1.6203626844384802 * (ln(1+z)^2) + 0.000000000000000015219139608828845 * (z/(1+z)) + 0.00000000000000002943313915880917 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_579: vector_expanded ~ fit_expanded_p1_579
+  at amplitude = 29.03957916753813
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_589 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 1.6203626852464297 * (ln(1+z)^2) + 0.000000000000000029580436003296866 * ((z/(1+z))^2) + 0.000000000000000002402102327764267 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_589: vector_expanded ~ fit_expanded_p1_589
+  at amplitude = 29.039579175499277
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p1_123456789 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.017978210713189335 * ((1+z)^3-1) + 0.0000000000006322466551907043 * (sqrt(1+z)-1) + 0.00000000000002656867478076553 * (z) + 0.0798176299092266 * ((1+z)^2-1) + 0.44851965788424425 * (ln(1+z)^2) + 0.0000000007091377446570467 * (ln(1+z)) + 0.00000000012438551377613373 * (z/(1+z)) + 0.0000000000003442155419385404 * ((z/(1+z))^2) + 0.00000000037354905156033516 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p1_123456789: vector_expanded ~ fit_expanded_p1_123456789
+  at amplitude = 26.652725849230187
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
+
+theory fit_expanded_p2_123456789 extends history {
+  override def h = 70.0
+  def kernel(z) = 1 + 0.28001572659499313 * ((1+z)^3-1) + 0.00000000000000014344487059559563 * (sqrt(1+z)-1) + 0.000000000008414182098754741 * (z) + 0.000000000004250627271080931 * ((1+z)^2-1) + 0.000000000007112475201724882 * (ln(1+z)^2) + 0.00000000000000000000000000000000000000000000000000000000000007823569793331973 * (ln(1+z)) + 0.0000000000000005387182940219303 * (z/(1+z)) + 0.00000000000000000000000000000011899280769398063 * ((z/(1+z))^2) + 0.000000000000000000000014410331118008947 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare vector_expanded_expanded_p2_123456789: vector_expanded ~ fit_expanded_p2_123456789
+  at amplitude = 28.70170614558735
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter, regime.lya_model, regime.unified
+  accept chi2 <= 21.846582
+  expect compared
+  by gaussian_ldlt
