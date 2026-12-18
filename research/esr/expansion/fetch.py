@@ -7,6 +7,7 @@ import csv
 import stacks
 import slopes
 import siren
+import wang
 from observations import search_inputs, options, get_data, fetch, write, HERE
 from surveys import PINS
 
@@ -19,6 +20,7 @@ def manifest():
         *PINS,
         *siren.PINS,
         (slopes.DOI, slopes.PDF, slopes.PIN),
+        (wang.BASE, wang.PDF, wang.PIN),
         *ages,
     ]
 
@@ -33,6 +35,7 @@ def acquire(args):
         *PINS,
         *siren.PINS,
         (slopes.DOI, slopes.PDF, slopes.PIN),
+        (wang.BASE, wang.PDF, wang.PIN),
     ]:
         if args.offline and not (args.cache / Path(path).name).is_file():
             raise FileNotFoundError(path)
