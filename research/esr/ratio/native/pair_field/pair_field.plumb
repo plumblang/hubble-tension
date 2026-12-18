@@ -1,0 +1,511 @@
+-- Positive H in flat GR, conserved dust with density d today in units
+-- of the present critical density. A canonical remainder requires
+-- J/x^3=cap-d >=0. The seed fraction w need not equal d.
+-- x=1+z. Maps and angular observables use the same flat geometry.
+def base(x,w) = 1+w*(x^3-1)
+def r(z,w) = 1/sqrt(base(1+z,w))
+def chi(z,w) = integral(t in range(0,z),r(t,w))
+def cap(x,w,b,u) = w*(1+b*u)^4+4*b*sqrt(base(x,w))*(1+b*u)^3/(3*x^2)
+def kinetic(z,w,b) = cap(1+z,w,b,chi(z,w))
+def k(w,R) = sqrt(R*r(0.7,w)/r(1.5,w))
+def gap(w,R) = k(w,R)*chi(1.5,w)-chi(0.7,w)
+def edge(w,R) = (1-k(w,R))/gap(w,R)
+def angle(w,b) = let u = chi(2.33,w) in u*(1+b*u)/r(2.33,w)
+
+-- Conditional calculus. y=sqrt(S), L=1+b I, dI/dx=1/y.
+def calc_x(x,w,b,L,y) = 3*w*x^2*L^4+4*b*y*L^3
+def ceiling(x,w,b,L,y) = w*L^4+4*b*y*L^3/(3*x^2)
+def map_energy(S,L) = S*L^4
+claim chain_rule: forall x in [1,3.81], forall w in [0.01,0.95], forall b in [-0.25,0.25],
+   forall L in [0.2975,1.7025], forall y in [1,8], forall S in [1,64],
+   3*w*x^2*deriv(S,map_energy(S,L))+b*deriv(L,map_energy(y^2,L))/y==calc_x(x,w,b,L,y)
+   expect conditional_result
+   by exact_symbolic
+claim identity: forall x in [1,3.81], forall w in [0.01,0.95], forall b in [-0.25,0.25],
+   forall L in [0.2975,1.7025], forall y in [1,8],
+   3*x^2*ceiling(x,w,b,L,y)==calc_x(x,w,b,L,y)
+   expect conditional_result
+   by exact_symbolic
+claim kinetic_slope: forall x in [1,3.81], forall w in [0.01,0.95], forall b in [-0.25,0.25],
+   forall u in [0,2.81], forall y in [1,8],
+   3*x^2*deriv(b,ceiling(x,w,b,1+b*u,y))
+    == 4*(1+b*u)^2*(y*(1+4*b*u)+3*w*u*(1+b*u)*x^2)
+   expect conditional_result
+   by exact_symbolic
+-- At z=.7, the signed factor 1+4*b*u is strictly positive.
+claim low_slope: forall b in [-0.25,0.25], forall u in [0,0.7],
+   1+4*b*u > 0
+   expect conditional_result
+   by interval_enclosure
+-- At z=2.81, use x^2/sqrt(S)>=sqrt(x) and chi<=2.
+claim high_slope: forall u in [0,2],
+   1+(-1+3*0.33*0.5*sqrt(3.81))*u>0
+   expect conditional_result
+   by interval_enclosure
+-- At high w the logarithmic derivative of V=x r/(1+b chi)
+-- is negative at and below V=1. The barrier argument is external.
+claim drift: forall m in [0.848,1], forall v in [0,1], forall b in [-0.25,0.25],
+   1-1.5*m-b*v<0
+   expect conditional_result
+   by interval_enclosure
+claim cap_low_0:
+    forall w in [0.01,0.02], kinetic(0.7,w,0.25)<0.3
+  expect conditional_result
+  by certified_quadrature
+claim cap_low_1:
+    forall w in [0.02,0.03], kinetic(0.7,w,0.25)<0.3
+  expect conditional_result
+  by certified_quadrature
+claim cap_low_2:
+    forall w in [0.03,0.04], kinetic(0.7,w,0.25)<0.3
+  expect conditional_result
+  by certified_quadrature
+claim cap_low_3:
+    forall w in [0.04,0.045], kinetic(0.7,w,0.25)<0.3
+  expect conditional_result
+  by certified_quadrature
+claim cap_low_4:
+    forall w in [0.045,0.05], kinetic(0.7,w,0.25)<0.3
+  expect conditional_result
+  by certified_quadrature
+claim gap_0:
+    forall w in [0.05,0.056], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_1:
+    forall w in [0.056,0.063], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_2:
+    forall w in [0.063,0.072], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_3:
+    forall w in [0.072,0.084], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_4:
+    forall w in [0.084,0.1], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_5:
+    forall w in [0.1,0.12], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_6:
+    forall w in [0.12,0.145], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_7:
+    forall w in [0.145,0.175], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_8:
+    forall w in [0.175,0.21], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_9:
+    forall w in [0.21,0.25], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_10:
+    forall w in [0.25,0.28], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_11:
+    forall w in [0.28,0.3], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_12:
+    forall w in [0.3,0.315], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_13:
+    forall w in [0.315,0.33], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_14:
+    forall w in [0.33,0.35], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_15:
+    forall w in [0.35,0.38], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_16:
+    forall w in [0.38,0.42], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_17:
+    forall w in [0.42,0.47], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_18:
+    forall w in [0.47,0.53], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_19:
+    forall w in [0.53,0.59], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_20:
+    forall w in [0.59,0.65], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_21:
+    forall w in [0.65,0.7], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_22:
+    forall w in [0.7,0.75], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_23:
+    forall w in [0.75,0.79], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_24:
+    forall w in [0.79,0.82], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_25:
+    forall w in [0.82,0.835], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_26:
+    forall w in [0.835,0.842], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_27:
+    forall w in [0.842,0.848], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_28:
+    forall w in [0.848,0.86], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_29:
+    forall w in [0.86,0.88], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_30:
+    forall w in [0.88,0.91], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_31:
+    forall w in [0.91,0.935], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim gap_32:
+    forall w in [0.935,0.95], gap(w,0.64)>0
+  expect conditional_result
+  by certified_quadrature
+claim length_0:
+    forall w in [0.33,0.43], chi(2.81,w)<2
+  expect conditional_result
+  by certified_quadrature
+claim length_1:
+    forall w in [0.43,0.59], chi(2.81,w)<2
+  expect conditional_result
+  by certified_quadrature
+claim length_2:
+    forall w in [0.59,0.75], chi(2.81,w)<2
+  expect conditional_result
+  by certified_quadrature
+claim length_3:
+    forall w in [0.75,0.95], chi(2.81,w)<2
+  expect conditional_result
+  by certified_quadrature
+claim mid_0:
+    forall w in [0.05,0.056], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_1:
+    forall w in [0.056,0.063], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_2:
+    forall w in [0.063,0.072], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_3:
+    forall w in [0.072,0.084], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_4:
+    forall w in [0.084,0.1], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_5:
+    forall w in [0.1,0.12], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_6:
+    forall w in [0.12,0.145], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_7:
+    forall w in [0.145,0.175], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_8:
+    forall w in [0.175,0.21], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_9:
+    forall w in [0.21,0.25], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_10:
+    forall w in [0.25,0.28], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_11:
+    forall w in [0.28,0.3], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_12:
+    forall w in [0.3,0.315], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim mid_13:
+    forall w in [0.315,0.33], kinetic(0.7,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim early_0:
+    forall w in [0.33,0.35], kinetic(2.81,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim early_1:
+    forall w in [0.35,0.38], kinetic(2.81,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim early_2:
+    forall w in [0.38,0.42], kinetic(2.81,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim early_3:
+    forall w in [0.42,0.47], kinetic(2.81,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim early_4:
+    forall w in [0.47,0.53], kinetic(2.81,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim early_5:
+    forall w in [0.53,0.59], kinetic(2.81,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim early_6:
+    forall w in [0.59,0.65], kinetic(2.81,w,edge(w,0.64))<0.30
+  expect conditional_result
+  by certified_quadrature
+-- For R>=0.64105, add the following test on the remainder.
+-- The within-DES contrast requires some q below -0.10
+-- as checked separately in the transition project.
+claim later_0:
+    forall w in [0.65,0.7], kinetic(2.81,w,edge(w,0.64105))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim later_1:
+    forall w in [0.7,0.75], kinetic(2.81,w,edge(w,0.64105))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim later_2:
+    forall w in [0.75,0.79], kinetic(2.81,w,edge(w,0.64105))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim later_3:
+    forall w in [0.79,0.82], kinetic(2.81,w,edge(w,0.64105))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim later_4:
+    forall w in [0.82,0.835], kinetic(2.81,w,edge(w,0.64105))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim later_5:
+    forall w in [0.835,0.842], kinetic(2.81,w,edge(w,0.64105))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim later_6:
+    forall w in [0.842,0.848], kinetic(2.81,w,edge(w,0.64105))<0.30
+  expect conditional_result
+  by certified_quadrature
+claim candle_0:
+    forall w in [0.848,0.86], kinetic(2.81,w,(0.9-1.5*w)/2)<0.30
+  expect conditional_result
+  by certified_quadrature
+claim candle_1:
+    forall w in [0.86,0.88], kinetic(2.81,w,(0.9-1.5*w)/2)<0.30
+  expect conditional_result
+  by certified_quadrature
+claim candle_2:
+    forall w in [0.88,0.91], kinetic(2.81,w,(0.9-1.5*w)/2)<0.30
+  expect conditional_result
+  by certified_quadrature
+claim candle_3:
+    forall w in [0.91,0.935], kinetic(2.81,w,(0.9-1.5*w)/2)<0.30
+  expect conditional_result
+  by certified_quadrature
+claim candle_4:
+    forall w in [0.935,0.95], kinetic(2.81,w,(0.9-1.5*w)/2)<0.30
+  expect conditional_result
+  by certified_quadrature
+-- Alternative for R>=0.64. Require F(2.33) >= 4.434
+-- from 4.572 +/- 0.046 at three reported errors.
+claim budget:
+    4.572-3*0.046==4.434
+  expect conditional_result
+  by exact_symbolic
+claim forest_0:
+    forall w in [0.65,0.7], angle(w,edge(w,0.64))<4.434
+  expect conditional_result
+  by certified_quadrature
+claim forest_1:
+    forall w in [0.7,0.75], angle(w,edge(w,0.64))<4.434
+  expect conditional_result
+  by certified_quadrature
+claim forest_2:
+    forall w in [0.75,0.8], angle(w,edge(w,0.64))<4.434
+  expect conditional_result
+  by certified_quadrature
+claim forest_3:
+    forall w in [0.8,0.85], angle(w,edge(w,0.64))<4.434
+  expect conditional_result
+  by certified_quadrature
+claim forest_4:
+    forall w in [0.85,0.9], angle(w,edge(w,0.64))<4.434
+  expect conditional_result
+  by certified_quadrature
+claim forest_5:
+    forall w in [0.9,0.93], angle(w,edge(w,0.64))<4.434
+  expect conditional_result
+  by certified_quadrature
+claim forest_6:
+    forall w in [0.93,0.95], angle(w,edge(w,0.64))<4.434
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_0:
+    forall z in [0,0.1], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_1:
+    forall z in [0.1,0.22], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_2:
+    forall z in [0.22,0.4], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_3:
+    forall z in [0.4,0.7], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_4:
+    forall z in [0.7,1], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_5:
+    forall z in [1,1.35], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_6:
+    forall z in [1.35,1.7], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_7:
+    forall z in [1.7,2], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_8:
+    forall z in [2,2.3], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_9:
+    forall z in [2.3,2.55], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_10:
+    forall z in [2.55,2.7], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_11:
+    forall z in [2.7,2.78], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim lower_low_12:
+    forall z in [2.78,2.81], kinetic(z,0.33111487503293274,(-0.013978473814533713))>0.30069
+  expect conditional_result
+  by certified_quadrature
+claim upper_low:
+    kinetic(2.81,0.33111487503293274,(-0.013978473814533713))<0.30070
+  expect conditional_result
+  by certified_quadrature
+claim adiabatic_low:
+    kinetic(2.81,0.33111487503293274,(-0.013978473814533713))<kinetic(0.7,0.33111487503293274,(-0.013978473814533713))
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_0:
+    forall z in [0,0.1], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_1:
+    forall z in [0.1,0.22], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_2:
+    forall z in [0.22,0.4], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_3:
+    forall z in [0.4,0.7], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_4:
+    forall z in [0.7,1], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_5:
+    forall z in [1,1.35], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_6:
+    forall z in [1.35,1.7], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_7:
+    forall z in [1.7,2], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_8:
+    forall z in [2,2.3], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_9:
+    forall z in [2.3,2.55], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_10:
+    forall z in [2.55,2.7], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_11:
+    forall z in [2.7,2.78], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim lower_high_12:
+    forall z in [2.78,2.81], kinetic(z,0.33111487503293274,(-0.026269668670971434))>0.27566
+  expect conditional_result
+  by certified_quadrature
+claim upper_high:
+    kinetic(2.81,0.33111487503293274,(-0.026269668670971434))<0.27567
+  expect conditional_result
+  by certified_quadrature
+claim adiabatic_high:
+    kinetic(2.81,0.33111487503293274,(-0.026269668670971434))<kinetic(0.7,0.33111487503293274,(-0.026269668670971434))
+  expect conditional_result
+  by certified_quadrature
+claim negative_energy:
+    base(3.81,0.33111487503293274)*(1+(-0.026269668670971434)*chi(2.81,0.33111487503293274))^4<0.30*3.81^3
+  expect conditional_result
+  by certified_quadrature
