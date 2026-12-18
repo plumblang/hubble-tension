@@ -52,9 +52,23 @@ def points(out):
         yield "menu", r["sample"], r["model"], t, float(r["amplitude"])
 
 
-def split(out):
+def refitted(out):
+    for r in table(out / "high_fit.csv"):
+        if r["result"] != "within" or r["seed"] == "original":
+            continue
+        t = np.array(
+            [r[k] for k in ["h", *[f"p{i}" for i in range(1, 13)]] if r[k]], float
+        )
+        yield "continued", r["sample"], r["model"], t, float(r["amplitude"])
+
+
+def prefix(args):
+    return "continued" if args.continuation else "menu"
+
+
+def split(out, continued=False):
     focus, other = [], []
-    for item in points(out):
+    for item in refitted(out) if continued else points(out):
         (focus if item[2] in PANEL else other).append(item)
     yield tuple(focus)
     yield from batched(other, SIZE)
@@ -76,13 +90,13 @@ def geometry(b):
 
 
 def verify(args, label, job):
-    items = list(enumerate(split(args.out)))
+    items = list(enumerate(split(args.out, args.continuation)))
     if args.selected:
         items = items[:1]
 
     def evaluate(item):
         j, group = item
-        name = f"menu_{label}_{j:02d}"
+        name = f"{prefix(args)}_{label}_{j:02d}"
         data = job(group, name)
         print(name, len(data), flush=True)
         return data
@@ -100,7 +114,7 @@ def run(b):
         return batch(b, geom, lambda _b, _g: group, name, render)
 
     data = verify(args, "geo", job)
-    path = args.out / "menu_native.csv"
+    path = args.out / (prefix(args) + "_native.csv")
     if args.replay:
         with path.open() as f:
             old = list(csv.reader(f))[1:]
@@ -118,6 +132,7 @@ def run(b):
 def parse(p):
     extra(p)
     p.add_argument("--selected", action="store_true")
+    p.add_argument("--continuation", action="store_true")
     p.add_argument("--jobs", type=int, default=2)
 
 
