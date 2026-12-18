@@ -281,7 +281,7 @@ def clusters(a, data):
     ref = observables(MODELS["lcdm"], REF, p.z)[1]
     gas_cost, angular, aperture = [], [], []
     for k, t in data:
-        m = MODELS[k]
+        m = MODELS[k] if isinstance(k, str) else k
         model = Model(g, *observables(m, t, g.z))
         gas_cost.append([model.profile(v).cost for v in MODES])
         angular.append(observables(m, t, d.z)[1])
