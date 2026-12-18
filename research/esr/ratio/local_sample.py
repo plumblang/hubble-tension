@@ -81,6 +81,7 @@ class Local:
         hel = column(rows, "redshift")
         return (
             (self.flags == "")
+            & (column(rows, "x0") > 0)
             & (hel > low)
             & (hel < high)
             & np.isin(column(rows, "source", str), sources)
@@ -189,6 +190,7 @@ def run(a):
                     cz[i],
                     cz[i] - float(r["zCMB"]) if name == "pp" else "",
                     bad[i],
+                    int(not r.get("x0")) if name == "ztf" else 0,
                     int(keep[i]),
                     int(alt[i]),
                 ]
@@ -196,7 +198,7 @@ def run(a):
         print(name, len(tab), sum(bad != ""), sum(keep), sum(alt))
     write(
         a.out / "local_members.csv",
-        "catalogue row object source hel cmb difference possible_overlap primary expanded",
+        "catalogue row object source hel cmb difference possible_overlap missing_flux primary expanded",
         rows,
     )
 
