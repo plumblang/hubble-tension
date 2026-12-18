@@ -64,3 +64,16 @@ class Retrospective(unittest.TestCase):
             if m == "p1_148" and kind == "H_ratio" and z == "0.7":
                 ref = table[("des_step", "lcdm", kind, z, end, budget)]
                 self.assertEqual(float(row["lo"]) > float(ref["hi"]), budget == "1")
+
+    def test_radial_pairs(self):
+        forecasts = rows("root_pairs")
+        self.assertEqual(len(forecasts), 6 * 520)
+        self.assertEqual(len({(v["training"], v["model"]) for v in forecasts}), 6 * 520)
+        for v in forecasts:
+            if v["sample"] == "eboss":
+                self.assertFalse(v["above_lcdm"])
+                self.assertFalse(v["conditional_full_pair_chi2"])
+            elif v["model"] == "p2_1":
+                self.assertAlmostEqual(float(v["above_lcdm"]), 0, delta=1e-6)
+            elif v["model"] == "p1_148":
+                self.assertEqual(float(v["above_lcdm"]) < 0, v["sample"] == "desi")

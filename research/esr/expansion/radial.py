@@ -4,6 +4,7 @@ import numpy as np
 
 from fitting import Panel, Rulers
 from growth import LRG, QSO
+from monotone import MixedPool, forms, loaded, solve
 from observations import options, write
 from search import Study, PANELS, choices, fit_all
 from validation import results, fixed, PROBES
@@ -69,6 +70,7 @@ def main():
     study = Study(args)
     records = []
     forecasts = []
+    root_pairs = []
     for dataset, z, y, c, known in panels(study):
         sig = np.sqrt(np.diag(c))
         corr = c[0, 1] / np.prod(sig)
@@ -117,13 +119,20 @@ def main():
             selected = choices(fits)
             selected.update({"post_" + key: fits[key] for key in PROBES})
             ref = score(fits["lcdm"])
-            for label, r in selected.items():
+            p.pool = MixedPool(p.pool.z)
+            roots = (
+                list(loaded(args.out, p, source))
+                if dataset == "eboss"
+                else [solve(p, m) for m in forms().values()]
+            )
+            for label, r in [*selected.items(), *(("root", r) for r in roots)]:
                 raw = r.model.evaluate(z, r.theta)[0]
                 ratio = raw[1] / raw[0]
                 if abs(p.sn.direct(r.model, r.theta)[0] - r.sn) > 1e-5:
                     raise ValueError("SN consistency")
                 chi = score(r)
-                forecasts.append(
+                target = root_pairs if label == "root" else forecasts
+                target.append(
                     [
                         dataset,
                         source,
@@ -147,12 +156,12 @@ def main():
         "sample z1 z2 num den sig_num sig_den rho known_cov ratio lo1 hi1 lo9 hi9",
         records,
     )
-    write(
-        args.out / "pair_omissions.csv",
+    header = (
         "sample training rule model ratio marginal_pull conditional_full_pair_chi2 above_lcdm train_chi2 train_Q step h "
-        + " ".join("p" + str(i) for i in range(1, 13)),
-        forecasts,
+        + " ".join("p" + str(i) for i in range(1, 13))
     )
+    write(args.out / "pair_omissions.csv", header, forecasts)
+    write(args.out / "root_pairs.csv", header, root_pairs)
 
 
 if __name__ == "__main__":
