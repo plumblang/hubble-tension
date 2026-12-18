@@ -1,0 +1,1271 @@
+import bridge
+
+theory history_des_coast extends background {
+  override def h = 61.45191168
+  override def norm = 32.35807469830345
+  override def intercept = 43.297749056090026
+  override def step = 0.0
+  override def r(z) = h * exp(-coast(1 + z, 3776.337449126521) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_coast: history_des_coast against des_geometry
+
+theory history_des_constant extends background {
+  override def h = 79.24006195
+  override def norm = 16.31389355864923
+  override def intercept = 42.91126115889245
+  override def step = 0.0
+  override def r(z) = 1
+  override def radial(z) = z
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_constant: history_des_constant against des_geometry
+
+theory history_des_lcdm extends background {
+  override def h = 68.32119845
+  override def norm = 29.725177105653056
+  override def intercept = 43.15110483785585
+  override def step = 0.0
+  override def r(z) = 1 / E_flat(z, 0.3062729092)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_lcdm: history_des_lcdm against des_geometry
+
+theory history_missing extends background {
+  override def h = 68.32119845
+  override def norm = 29.725177105653056
+  override def intercept = 43.15110483785585
+  override def step = 0.0
+  override def r(z) = 1 / E_flat(z, 0.3062729092)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+}
+audit missing: history_missing against des_geometry
+
+theory history_lens_lcdm extends background {
+  override def h = 68.32119845
+  override def norm = 29.725177105653056
+  override def intercept = 43.15110483785585
+  override def step = 0.0
+  override def r(z) = 1 / E_flat(z, 0.3062729092)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict lens.b1608_time_delay_distance = lens_scale(b1608_lens_redshift, b1608_source_redshift)
+    assuming regime.geometry, numeric.integration, ontology.b1608_lensing_gravity,
+        regime.b1608_lens_profile, regime.b1608_stellar_kinematics, calibration.b1608_external_convergence
+  predict lens.he0435_time_delay_distance = lens_scale(he0435_lens_redshift, he0435_source_redshift)
+    assuming regime.geometry, numeric.integration, stat.he0435_posterior_transfer,
+        ontology.he0435_lensing_gravity, regime.he0435_lens_profile,
+        regime.he0435_stellar_kinematics, regime.he0435_effective_distance,
+        calibration.he0435_external_convergence
+}
+audit lens_lcdm: history_lens_lcdm against lenses
+
+theory history_des_stretch extends background {
+  override def h = 59.41013646
+  override def norm = 32.32661744708877
+  override def intercept = 43.277494205551875
+  override def step = 0.0
+  override def r(z) = h * exp(-stretch(1 + z, 3529.5643141958208, 0.2241115786) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_stretch: history_des_stretch against des_geometry
+
+theory history_lens_stretch extends background {
+  override def h = 59.41013646
+  override def norm = 32.32661744708877
+  override def intercept = 43.277494205551875
+  override def step = 0.0
+  override def r(z) = h * exp(-stretch(1 + z, 3529.5643141958208, 0.2241115786) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict lens.b1608_time_delay_distance = lens_scale(b1608_lens_redshift, b1608_source_redshift)
+    assuming regime.geometry, numeric.integration, ontology.b1608_lensing_gravity,
+        regime.b1608_lens_profile, regime.b1608_stellar_kinematics, calibration.b1608_external_convergence
+  predict lens.he0435_time_delay_distance = lens_scale(he0435_lens_redshift, he0435_source_redshift)
+    assuming regime.geometry, numeric.integration, stat.he0435_posterior_transfer,
+        ontology.he0435_lensing_gravity, regime.he0435_lens_profile,
+        regime.he0435_stellar_kinematics, regime.he0435_effective_distance,
+        calibration.he0435_external_convergence
+}
+audit lens_stretch: history_lens_stretch against lenses
+
+theory history_des_fluid extends background {
+  override def h = 67.64137091
+  override def norm = 29.98336790737233
+  override def intercept = 43.16478641978813
+  override def step = 0.0
+  override def r(z) = h * exp(-fluid(1 + z, 2986.572108466548, 1588.782950117647, 2.889712291) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_fluid: history_des_fluid against des_geometry
+
+theory history_lens_fluid extends background {
+  override def h = 67.64137091
+  override def norm = 29.98336790737233
+  override def intercept = 43.16478641978813
+  override def step = 0.0
+  override def r(z) = h * exp(-fluid(1 + z, 2986.572108466548, 1588.782950117647, 2.889712291) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict lens.b1608_time_delay_distance = lens_scale(b1608_lens_redshift, b1608_source_redshift)
+    assuming regime.geometry, numeric.integration, ontology.b1608_lensing_gravity,
+        regime.b1608_lens_profile, regime.b1608_stellar_kinematics, calibration.b1608_external_convergence
+  predict lens.he0435_time_delay_distance = lens_scale(he0435_lens_redshift, he0435_source_redshift)
+    assuming regime.geometry, numeric.integration, stat.he0435_posterior_transfer,
+        ontology.he0435_lensing_gravity, regime.he0435_lens_profile,
+        regime.he0435_stellar_kinematics, regime.he0435_effective_distance,
+        calibration.he0435_external_convergence
+}
+audit lens_fluid: history_lens_fluid against lenses
+
+theory history_des_cpl extends background {
+  override def h = 67.16825153
+  override def norm = 30.14832068508761
+  override def intercept = 43.181389266344055
+  override def step = 0.0
+  override def r(z) = 1 / sqrt(0.3138999934 * (1+z)^3 + (1-0.3138999934) * exp(3 * (1 + (-0.8475262498) + (-0.5122900945)) * ln(1+z) - 3 * (-0.5122900945) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_cpl: history_des_cpl against des_geometry
+
+theory history_lens_cpl extends background {
+  override def h = 67.16825153
+  override def norm = 30.14832068508761
+  override def intercept = 43.181389266344055
+  override def step = 0.0
+  override def r(z) = 1 / sqrt(0.3138999934 * (1+z)^3 + (1-0.3138999934) * exp(3 * (1 + (-0.8475262498) + (-0.5122900945)) * ln(1+z) - 3 * (-0.5122900945) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict lens.b1608_time_delay_distance = lens_scale(b1608_lens_redshift, b1608_source_redshift)
+    assuming regime.geometry, numeric.integration, ontology.b1608_lensing_gravity,
+        regime.b1608_lens_profile, regime.b1608_stellar_kinematics, calibration.b1608_external_convergence
+  predict lens.he0435_time_delay_distance = lens_scale(he0435_lens_redshift, he0435_source_redshift)
+    assuming regime.geometry, numeric.integration, stat.he0435_posterior_transfer,
+        ontology.he0435_lensing_gravity, regime.he0435_lens_profile,
+        regime.he0435_stellar_kinematics, regime.he0435_effective_distance,
+        calibration.he0435_external_convergence
+}
+audit lens_cpl: history_lens_cpl against lenses
+
+theory history_des_b2_02_12 extends background {
+  override def h = 67.32886102
+  override def norm = 30.08873137291268
+  override def intercept = 43.17603752860799
+  override def step = 0.0
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * ((285257551 / 500000000) + u * (-6426431219 / 10000000000)))
+  def area(u) = u * (1 + u * ((285257551 / 1000000000) + u * (-6426431219 / 30000000000)))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_b2_02_12: history_des_b2_02_12 against des_geometry
+
+theory history_lens_b2_02_12 extends background {
+  override def h = 67.32886102
+  override def norm = 30.08873137291268
+  override def intercept = 43.17603752860799
+  override def step = 0.0
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * ((285257551 / 500000000) + u * (-6426431219 / 10000000000)))
+  def area(u) = u * (1 + u * ((285257551 / 1000000000) + u * (-6426431219 / 30000000000)))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict lens.b1608_time_delay_distance = lens_scale(b1608_lens_redshift, b1608_source_redshift)
+    assuming regime.geometry, numeric.integration, ontology.b1608_lensing_gravity,
+        regime.b1608_lens_profile, regime.b1608_stellar_kinematics, calibration.b1608_external_convergence
+  predict lens.he0435_time_delay_distance = lens_scale(he0435_lens_redshift, he0435_source_redshift)
+    assuming regime.geometry, numeric.integration, stat.he0435_posterior_transfer,
+        ontology.he0435_lensing_gravity, regime.he0435_lens_profile,
+        regime.he0435_stellar_kinematics, regime.he0435_effective_distance,
+        calibration.he0435_external_convergence
+}
+audit lens_b2_02_12: history_lens_b2_02_12 against lenses
+
+theory history_des_b4_05_12345 extends background {
+  override def h = 65.97827105
+  override def norm = 30.727720178969864
+  override def intercept = 43.221754829150825
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((23096261 / 200000000) + u * ((1897081 / 250000) + u * ((-1904660033 / 100000000) + u * ((182762749 / 8000000) + u * (-1865281071 / 200000000))))))
+  def area(u) = u * (1 + u * ((23096261 / 400000000) + u * ((1897081 / 750000) + u * ((-1904660033 / 400000000) + u * ((182762749 / 40000000) + u * (-621760357 / 400000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_b4_05_12345: history_des_b4_05_12345 against des_geometry
+
+theory history_lens_b4_05_12345 extends background {
+  override def h = 65.97827105
+  override def norm = 30.727720178969864
+  override def intercept = 43.221754829150825
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((23096261 / 200000000) + u * ((1897081 / 250000) + u * ((-1904660033 / 100000000) + u * ((182762749 / 8000000) + u * (-1865281071 / 200000000))))))
+  def area(u) = u * (1 + u * ((23096261 / 400000000) + u * ((1897081 / 750000) + u * ((-1904660033 / 400000000) + u * ((182762749 / 40000000) + u * (-621760357 / 400000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict lens.b1608_time_delay_distance = lens_scale(b1608_lens_redshift, b1608_source_redshift)
+    assuming regime.geometry, numeric.integration, ontology.b1608_lensing_gravity,
+        regime.b1608_lens_profile, regime.b1608_stellar_kinematics, calibration.b1608_external_convergence
+  predict lens.he0435_time_delay_distance = lens_scale(he0435_lens_redshift, he0435_source_redshift)
+    assuming regime.geometry, numeric.integration, stat.he0435_posterior_transfer,
+        ontology.he0435_lensing_gravity, regime.he0435_lens_profile,
+        regime.he0435_stellar_kinematics, regime.he0435_effective_distance,
+        calibration.he0435_external_convergence
+}
+audit lens_b4_05_12345: history_lens_b4_05_12345 against lenses
+
+theory history_des_b5_12_123456789abc extends background {
+  override def h = 79.03298864
+  override def norm = 25.71798176789972
+  override def intercept = 42.833785081791476
+  override def step = 0.0
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((1637337393 / 125000000) + u * ((-26095711323 / 125000000) + u * ((76160246107 / 50000000) + u * ((-1016100478899 / 200000000) + u * ((144044852787 / 25000000) + u * ((2845127038677 / 250000000) + u * ((-5613205773681 / 125000000) + u * ((1098045729099 / 20000000) + u * ((-252290346693 / 12500000) + u * ((-149100679233 / 10000000) + u * ((3895253511099 / 250000000) + u * (-3861246624771 / 1000000000)))))))))))))
+  def area(u) = u * (1 + u * ((1637337393 / 250000000) + u * ((-8698570441 / 125000000) + u * ((76160246107 / 200000000) + u * ((-1016100478899 / 1000000000) + u * ((48014950929 / 50000000) + u * ((406446719811 / 250000000) + u * ((-5613205773681 / 1000000000) + u * ((122005081011 / 20000000) + u * ((-252290346693 / 125000000) + u * ((-13554607203 / 10000000) + u * ((1298417837033 / 1000000000) + u * (-3861246624771 / 13000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_b5_12_123456789abc: history_des_b5_12_123456789abc against des_geometry
+
+theory history_lens_b5_12_123456789abc extends background {
+  override def h = 79.03298864
+  override def norm = 25.71798176789972
+  override def intercept = 42.833785081791476
+  override def step = 0.0
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((1637337393 / 125000000) + u * ((-26095711323 / 125000000) + u * ((76160246107 / 50000000) + u * ((-1016100478899 / 200000000) + u * ((144044852787 / 25000000) + u * ((2845127038677 / 250000000) + u * ((-5613205773681 / 125000000) + u * ((1098045729099 / 20000000) + u * ((-252290346693 / 12500000) + u * ((-149100679233 / 10000000) + u * ((3895253511099 / 250000000) + u * (-3861246624771 / 1000000000)))))))))))))
+  def area(u) = u * (1 + u * ((1637337393 / 250000000) + u * ((-8698570441 / 125000000) + u * ((76160246107 / 200000000) + u * ((-1016100478899 / 1000000000) + u * ((48014950929 / 50000000) + u * ((406446719811 / 250000000) + u * ((-5613205773681 / 1000000000) + u * ((122005081011 / 20000000) + u * ((-252290346693 / 125000000) + u * ((-13554607203 / 10000000) + u * ((1298417837033 / 1000000000) + u * (-3861246624771 / 13000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict lens.b1608_time_delay_distance = lens_scale(b1608_lens_redshift, b1608_source_redshift)
+    assuming regime.geometry, numeric.integration, ontology.b1608_lensing_gravity,
+        regime.b1608_lens_profile, regime.b1608_stellar_kinematics, calibration.b1608_external_convergence
+  predict lens.he0435_time_delay_distance = lens_scale(he0435_lens_redshift, he0435_source_redshift)
+    assuming regime.geometry, numeric.integration, stat.he0435_posterior_transfer,
+        ontology.he0435_lensing_gravity, regime.he0435_lens_profile,
+        regime.he0435_stellar_kinematics, regime.he0435_effective_distance,
+        calibration.he0435_external_convergence
+}
+audit lens_b5_12_123456789abc: history_lens_b5_12_123456789abc against lenses
+
+theory history_des_step_coast extends background {
+  override def h = 61.45191168
+  override def norm = 32.35807469830345
+  override def intercept = 43.31202342672524
+  override def step = -0.0938037283006126
+  override def r(z) = h * exp(-coast(1 + z, 3776.337449126521) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_coast: history_des_step_coast against des_geometry
+
+theory history_des_step_constant extends background {
+  override def h = 79.24006195
+  override def norm = 16.31389355864923
+  override def intercept = 42.87458542686314
+  override def step = 0.24101380652220852
+  override def r(z) = 1
+  override def radial(z) = z
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_constant: history_des_step_constant against des_geometry
+
+theory history_des_step_lcdm extends background {
+  override def h = 68.66884045
+  override def norm = 29.542760190035548
+  override def intercept = 43.14035922747765
+  override def step = 0.03724553880883061
+  override def r(z) = 1 / E_flat(z, 0.2982524847)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_lcdm: history_des_step_lcdm against des_geometry
+
+theory history_des_step_stretch extends background {
+  override def h = 59.97851237
+  override def norm = 32.51905885152972
+  override def intercept = 43.29368680105893
+  override def step = -0.07987444260030999
+  override def r(z) = h * exp(-stretch(1 + z, 3597.421946118243, 0.2260783466) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_stretch: history_des_step_stretch against des_geometry
+
+theory history_des_step_fluid extends background {
+  override def h = 68.41323295
+  override def norm = 29.6451770099879
+  override def intercept = 43.14592305917252
+  override def step = 0.032941182010938846
+  override def r(z) = h * exp(-fluid(1 + z, 3221.644587631341, 1458.7258550396236, 2.963882226) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_fluid: history_des_step_fluid against des_geometry
+
+theory history_des_step_cpl extends background {
+  override def h = 68.54994993
+  override def norm = 29.592602254980832
+  override def intercept = 43.14170016192671
+  override def step = 0.035856213949701427
+  override def r(z) = 1 / sqrt(0.2895504869 * (1+z)^3 + (1-0.2895504869) * exp(3 * (1 + (-1.00096009) + (0.2013935674)) * ln(1+z) - 3 * (0.2013935674) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_cpl: history_des_step_cpl against des_geometry
+
+theory history_des_step_b2_02_12 extends background {
+  override def h = 67.82624129
+  override def norm = 29.86767192337269
+  override def intercept = 43.16379717953623
+  override def step = 0.018758167427619266
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * ((153308207 / 250000000) + u * (-3407394667 / 5000000000)))
+  def area(u) = u * (1 + u * ((153308207 / 500000000) + u * (-3407394667 / 15000000000)))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_b2_02_12: history_des_step_b2_02_12 against des_geometry
+
+theory history_des_step_b2_04_1234 extends background {
+  override def h = 69.73594268
+  override def norm = 29.140310568508045
+  override def intercept = 43.10759633487128
+  override def step = 0.05772450117688871
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * ((67128081 / 62500000) + u * ((-1258386447 / 500000000) + u * ((162542851 / 62500000) + u * (-604013171 / 500000000)))))
+  def area(u) = u * (1 + u * ((67128081 / 125000000) + u * ((-419462149 / 500000000) + u * ((162542851 / 250000000) + u * (-604013171 / 2500000000)))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_b2_04_1234: history_des_step_b2_04_1234 against des_geometry
+
+theory history_des_step_b4_05_12345 extends background {
+  override def h = 68.40631643
+  override def norm = 29.709162343515253
+  override def intercept = 43.14900651984609
+  override def step = 0.047784181339078136
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((61993321 / 100000000) + u * ((580215679 / 100000000) + u * ((-1623048221 / 100000000) + u * ((2105723479 / 100000000) + u * (-8965755299 / 1000000000))))))
+  def area(u) = u * (1 + u * ((61993321 / 200000000) + u * ((580215679 / 300000000) + u * ((-1623048221 / 400000000) + u * ((2105723479 / 500000000) + u * (-8965755299 / 6000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_b4_05_12345: history_des_step_b4_05_12345 against des_geometry
+
+theory history_des_step_b5_12_123456789abc extends background {
+  override def h = 78.56261141
+  override def norm = 25.902167372489256
+  override def intercept = 42.84921674131045
+  override def step = 0.03367781689611016
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((2903696997 / 250000000) + u * ((-48110666967 / 250000000) + u * ((9495921897 / 6250000) + u * ((-1147107276711 / 200000000) + u * ((120898263123 / 12500000) + u * ((199064608743 / 1250000000) + u * ((-4081897078281 / 156250000) + u * ((17930768038623 / 500000000) + u * ((-2240189473687 / 250000000) + u * ((-9060078593181 / 500000000) + u * ((19592802884907 / 1250000000) + u * (-18762324013163 / 5000000000)))))))))))))
+  def area(u) = u * (1 + u * ((2903696997 / 500000000) + u * ((-16036888989 / 250000000) + u * ((9495921897 / 25000000) + u * ((-1147107276711 / 1000000000) + u * ((40299421041 / 25000000) + u * ((28437801249 / 1250000000) + u * ((-4081897078281 / 1250000000) + u * ((1992307559847 / 500000000) + u * ((-2240189473687 / 2500000000) + u * ((-823643508471 / 500000000) + u * ((6530934294969 / 5000000000) + u * (-18762324013163 / 65000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_b5_12_123456789abc: history_des_step_b5_12_123456789abc against des_geometry
+
+theory history_pp_coast extends background {
+  override def h = 61.45191168
+  override def norm = 32.35807469830345
+  override def intercept = 23.894273310665895
+  override def step = 0.0
+  override def r(z) = h * exp(-coast(1 + z, 3776.337449126521) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict sn.pantheon_disjoint_mb(z) = mag_curve(z)
+    assuming regime.geometry, numeric.integration, calibration.pantheon_disjoint
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit pp_coast: history_pp_coast against pp_geometry
+
+theory history_pp_constant extends background {
+  override def h = 79.24006195
+  override def norm = 16.31389355864923
+  override def intercept = 23.665912221985355
+  override def step = 0.0
+  override def r(z) = 1
+  override def radial(z) = z
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict sn.pantheon_disjoint_mb(z) = mag_curve(z)
+    assuming regime.geometry, numeric.integration, calibration.pantheon_disjoint
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit pp_constant: history_pp_constant against pp_geometry
+
+theory history_pp_lcdm extends background {
+  override def h = 68.4198011
+  override def norm = 29.673591947060995
+  override def intercept = 23.798919329491266
+  override def step = 0.0
+  override def r(z) = 1 / E_flat(z, 0.3039930914)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict sn.pantheon_disjoint_mb(z) = mag_curve(z)
+    assuming regime.geometry, numeric.integration, calibration.pantheon_disjoint
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit pp_lcdm: history_pp_lcdm against pp_geometry
+
+theory history_pp_stretch extends background {
+  override def h = 59.83613843
+  override def norm = 32.514594919686736
+  override def intercept = 23.883116501904205
+  override def step = 0.0
+  override def r(z) = h * exp(-stretch(1 + z, 3580.3634622141226, 0.2261423029) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict sn.pantheon_disjoint_mb(z) = mag_curve(z)
+    assuming regime.geometry, numeric.integration, calibration.pantheon_disjoint
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit pp_stretch: history_pp_stretch against pp_geometry
+
+theory history_pp_fluid extends background {
+  override def h = 67.64030628
+  override def norm = 29.984605307255634
+  override def intercept = 23.80824469763554
+  override def step = 0.0
+  override def r(z) = h * exp(-fluid(1 + z, 2987.1743208671164, 1588.0367127850916, 2.890468492) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict sn.pantheon_disjoint_mb(z) = mag_curve(z)
+    assuming regime.geometry, numeric.integration, calibration.pantheon_disjoint
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit pp_fluid: history_pp_fluid against pp_geometry
+
+theory history_pp_cpl extends background {
+  override def h = 67.21853361
+  override def norm = 30.141242045947774
+  override def intercept = 23.818293446192833
+  override def step = 0.0
+  override def r(z) = 1 / sqrt(0.3073129566 * (1+z)^3 + (1-0.3073129566) * exp(3 * (1 + (-0.8772657471) + (-0.2549446783)) * ln(1+z) - 3 * (-0.2549446783) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict sn.pantheon_disjoint_mb(z) = mag_curve(z)
+    assuming regime.geometry, numeric.integration, calibration.pantheon_disjoint
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit pp_cpl: history_pp_cpl against pp_geometry
+
+theory history_pp_b2_02_12 extends background {
+  override def h = 67.19835012
+  override def norm = 30.14832419380685
+  override def intercept = 23.817540470282346
+  override def step = 0.0
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * ((139919707 / 250000000) + u * (-3166219993 / 5000000000)))
+  def area(u) = u * (1 + u * ((139919707 / 500000000) + u * (-3166219993 / 15000000000)))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict sn.pantheon_disjoint_mb(z) = mag_curve(z)
+    assuming regime.geometry, numeric.integration, calibration.pantheon_disjoint
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit pp_b2_02_12: history_pp_b2_02_12 against pp_geometry
+
+theory history_pp_b3_06_123456 extends background {
+  override def h = 66.07484092
+  override def norm = 30.66851691763982
+  override def intercept = 23.849034713453094
+  override def step = 0.0
+  def length = (2 * (1 - 1 / sqrt(3.5)))
+  def axis(z) = (2 * (1 - 1 / sqrt((1 + z)))) / length
+  def density(u) = (1 + u * ((-192693441 / 500000000) + u * ((1694356671 / 100000000) + u * ((-10069737549 / 125000000) + u * ((171700947651 / 1000000000) + u * ((-83586194871 / 500000000) + u * (1884014219 / 31250000)))))))
+  def area(u) = u * (1 + u * ((-192693441 / 1000000000) + u * ((564785557 / 100000000) + u * ((-10069737549 / 500000000) + u * ((171700947651 / 5000000000) + u * ((-27862064957 / 1000000000) + u * (1884014219 / 218750000)))))))
+  override def r(z) = 1 / ((1 + z) * sqrt(1 + z)) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict sn.pantheon_disjoint_mb(z) = mag_curve(z)
+    assuming regime.geometry, numeric.integration, calibration.pantheon_disjoint
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit pp_b3_06_123456: history_pp_b3_06_123456 against pp_geometry
+
+theory history_pp_b4_05_12345 extends background {
+  override def h = 66.57314351
+  override def norm = 30.480602528931378
+  override def intercept = 23.83796881377267
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((39805657 / 100000000) + u * ((83526011 / 12500000) + u * ((-120398433 / 6250000) + u * ((1278946453 / 50000000) + u * (-11211190103 / 1000000000))))))
+  def area(u) = u * (1 + u * ((39805657 / 200000000) + u * ((83526011 / 37500000) + u * ((-120398433 / 25000000) + u * ((1278946453 / 250000000) + u * (-11211190103 / 6000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict sn.pantheon_disjoint_mb(z) = mag_curve(z)
+    assuming regime.geometry, numeric.integration, calibration.pantheon_disjoint
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit pp_b4_05_12345: history_pp_b4_05_12345 against pp_geometry
+
+theory history_pp_b5_12_123456789abc extends background {
+  override def h = 62.91830219
+  override def norm = 32.1839071737643
+  override def intercept = 23.95308607045347
+  override def step = 0.0
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((-967992039 / 250000000) + u * ((13503526641 / 125000000) + u * ((-10829238827 / 10000000) + u * ((605311467057 / 100000000) + u * ((-2510149341447 / 125000000) + u * ((5030520377883 / 125000000) + u * ((-2841703330653 / 62500000) + u * ((1859125382433 / 100000000) + u * ((177171465163 / 10000000) + u * ((-13346927371899 / 500000000) + u * ((3153147232803 / 250000000) + u * (-993712695333 / 500000000)))))))))))))
+  def area(u) = u * (1 + u * ((-967992039 / 500000000) + u * ((4501175547 / 125000000) + u * ((-10829238827 / 40000000) + u * ((605311467057 / 500000000) + u * ((-836716447149 / 250000000) + u * ((718645768269 / 125000000) + u * ((-2841703330653 / 500000000) + u * ((206569486937 / 100000000) + u * ((177171465163 / 100000000) + u * ((-1213357033809 / 500000000) + u * ((1051049077601 / 1000000000) + u * (-993712695333 / 6500000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict sn.pantheon_disjoint_mb(z) = mag_curve(z)
+    assuming regime.geometry, numeric.integration, calibration.pantheon_disjoint
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit pp_b5_12_123456789abc: history_pp_b5_12_123456789abc against pp_geometry
+
+theory history_restricted extends background {
+  override def h = 66.30126610982195
+  override def norm = 30.561918548542106
+  override def intercept = 43.20935143172344
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((880269070949433 / 2000000000000000) + u * ((2442759844754783 / 500000000000000) + u * ((-11079611042146237 / 1000000000000000) + u * ((1330453201880727 / 100000000000000) + u * (-10691718386401283 / 2000000000000000))))))
+  def area(u) = u * (1 + u * ((880269070949433 / 4000000000000000) + u * ((2442759844754783 / 1500000000000000) + u * ((-11079611042146237 / 4000000000000000) + u * ((1330453201880727 / 500000000000000) + u * (-10691718386401283 / 12000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit restricted: history_restricted against des_geometry
+
+theory history_des_p2_1 extends background {
+  override def h = 68.32119843843155
+  override def norm = 29.72517717625597
+  override def intercept = 43.15110483982657
+  override def step = 0.0
+  def kernel(z) = 1 + 0.3062729123266506 * ((1+z)^3-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_p2_1: history_des_p2_1 against des_geometry
+
+theory history_des_p1_34 extends background {
+  override def h = 67.26409625472702
+  override def norm = 30.111801143119862
+  override def intercept = 43.17830611548758
+  override def step = 0.0
+  def kernel(z) = 1 + 0.16085097805210993 * (z) + 0.2092404609233283 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_p1_34: history_des_p1_34 against des_geometry
+
+theory history_des_p1_457 extends background {
+  override def h = 67.26568798771008
+  override def norm = 30.111347875441112
+  override def intercept = 43.178246455669075
+  override def step = 0.0
+  def kernel(z) = 1 + 0.21655769630437186 * ((1+z)^2-1) + 0.13726852535288153 * (ln(1+z)^2) + 0.14601906599138526 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_p1_457: history_des_p1_457 against des_geometry
+
+theory history_des_p1_123456789 extends background {
+  override def h = 67.26568787281853
+  override def norm = 30.111347893408585
+  override def intercept = 43.17824645777253
+  override def step = 0.0
+  def kernel(z) = 1 + 0.0000000000000013799835904283082 * ((1+z)^3-1) + 0.0000000000000016531357673521598 * (sqrt(1+z)-1) + 0.0000000000000006029578458314391 * (z) + 0.2165577045436207 * ((1+z)^2-1) + 0.13726847240235618 * (ln(1+z)^2) + 0.0000000000000005956703767717844 * (ln(1+z)) + 0.1460190649133826 * (z/(1+z)) + 0.0000000000000010681150323720817 * ((z/(1+z))^2) + 0.000000000000008933554749575831 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_p1_123456789: history_des_p1_123456789 against des_geometry
+
+theory history_des_convex_25 extends background {
+  override def h = 67.21713701212477
+  override def norm = 30.13078545339312
+  override def intercept = 43.17977674642469
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((199444223885961 / 200000000000000) + u * ((186627061982779 / 250000000000000) + u * ((237191134261733 / 500000000000000) + u * ((-13611354621877 / 2000000000000000) + u * (535848178078351 / 10000000000000000))))))
+  def area(u) = u * (1 + u * ((199444223885961 / 400000000000000) + u * ((186627061982779 / 750000000000000) + u * ((237191134261733 / 2000000000000000) + u * ((-13611354621877 / 10000000000000000) + u * (535848178078351 / 60000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_convex_25: history_des_convex_25 against des_geometry
+
+theory history_des_convex_30 extends background {
+  override def h = 66.82090348513896
+  override def norm = 30.40640301513401
+  override def intercept = 43.17926952016781
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((2122481507046639 / 2000000000000000) + u * ((95385490146577 / 250000000000000) + u * ((167249578768267 / 125000000000000) + u * ((-675539732340287 / 500000000000000) + u * (305558268430181 / 400000000000000))))))
+  def area(u) = u * (1 + u * ((2122481507046639 / 4000000000000000) + u * ((95385490146577 / 750000000000000) + u * ((167249578768267 / 500000000000000) + u * ((-675539732340287 / 2500000000000000) + u * (305558268430181 / 2400000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_convex_30: history_des_convex_30 against des_geometry
+
+theory history_des_imitate_5 extends background {
+  override def h = 68.32119845
+  override def norm = 29.72521908173099
+  override def intercept = 43.15095002210293
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((90267467403 / 80000000000) + u * ((182324747781 / 500000000000) + u * ((1987157297767 / 1000000000000) + u * ((-5434829272187 / 2000000000000) + u * (191242703549 / 125000000000))))))
+  def area(u) = u * (1 + u * ((90267467403 / 160000000000) + u * ((60774915927 / 500000000000) + u * ((1987157297767 / 4000000000000) + u * ((-5434829272187 / 10000000000000) + u * (191242703549 / 750000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_imitate_5: history_des_imitate_5 against des_geometry
+
+theory history_des_imitate_12 extends background {
+  override def h = 68.32119845
+  override def norm = 29.72517694935223
+  override def intercept = 43.15110483786436
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((1375508075511 / 1250000000000) + u * ((118066643409 / 156250000000) + u * ((153260930823 / 500000000000) + u * ((670206164067 / 2000000000000) + u * ((-2560100668191 / 1250000000000) + u * ((326736669567 / 39062500000) + u * ((-29168749676979 / 1250000000000) + u * ((86478327328041 / 2000000000000) + u * ((-3297744427681 / 62500000000) + u * ((103117098681861 / 2500000000000) + u * ((-4659280113183 / 250000000000) + u * (37305765742769 / 10000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((1375508075511 / 2500000000000) + u * ((39355547803 / 156250000000) + u * ((153260930823 / 2000000000000) + u * ((670206164067 / 10000000000000) + u * ((-853366889397 / 2500000000000) + u * ((46676667081 / 39062500000) + u * ((-29168749676979 / 10000000000000) + u * ((9608703036449 / 2000000000000) + u * ((-3297744427681 / 625000000000) + u * ((9374281698351 / 2500000000000) + u * ((-1553093371061 / 1000000000000) + u * (37305765742769 / 130000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_imitate_12: history_des_imitate_12 against des_geometry
+
+theory history_des_step_p2_1 extends background {
+  override def h = 68.66884049159557
+  override def norm = 29.542760199446043
+  override def intercept = 43.14035922777367
+  override def step = 0.03724553858024063
+  def kernel(z) = 1 + 0.29825248511076935 * ((1+z)^3-1)
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_p2_1: history_des_step_p2_1 against des_geometry
+
+theory history_des_step_p1_34 extends background {
+  override def h = 67.62023357026892
+  override def norm = 29.952042400418204
+  override def intercept = 43.169456891838784
+  override def step = 0.0151353077122722
+  def kernel(z) = 1 + 0.12744421132795858 * (z) + 0.2157422250023031 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_p1_34: history_des_step_p1_34 against des_geometry
+
+theory history_des_step_p1_457 extends background {
+  override def h = 68.53938391226465
+  override def norm = 29.595855710065766
+  override def intercept = 43.1423542255979
+  override def step = 0.03509248265756351
+  def kernel(z) = 1 + 0.17528274944638497 * ((1+z)^2-1) + 0.41343368957113547 * (ln(1+z)^2) + 0.07570623521530265 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_p1_457: history_des_step_p1_457 against des_geometry
+
+theory history_des_step_p1_123456789 extends background {
+  override def h = 69.84084494748231
+  override def norm = 29.097139103803286
+  override def intercept = 43.10444295877657
+  override def step = 0.05996490932840204
+  def kernel(z) = 1 + 0.04013112482007528 * ((1+z)^3-1) + 0.00000000000004377980687133596 * (sqrt(1+z)-1) + 0.0000000000000876320348532806 * (z) + 0.0000000000000000891716698461614 * ((1+z)^2-1) + 0.08483812627286504 * (ln(1+z)^2) + 0.00000000000000001444333273590657 * (ln(1+z)) + 0.00000000000001734320310059104 * (z/(1+z)) + 1.6336571450144803 * ((z/(1+z))^2) + 0.005469558492839841 * (exp(z/(1+z))-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_p1_123456789: history_des_step_p1_123456789 against des_geometry
+
+theory history_des_step_convex_25 extends background {
+  override def h = 68.78568045670062
+  override def norm = 29.50357317000532
+  override def intercept = 43.13481814315297
+  override def step = 0.040206842968657536
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((116067857142857 / 100000000000000) + u * ((860978139069253 / 1000000000000000) + u * ((-887976490062849 / 1000000000000000) + u * ((63466672886219 / 31250000000000) + u * (-8296179132566453 / 10000000000000000))))))
+  def area(u) = u * (1 + u * ((116067857142857 / 200000000000000) + u * ((860978139069253 / 3000000000000000) + u * ((-887976490062849 / 4000000000000000) + u * ((63466672886219 / 156250000000000) + u * (-8296179132566453 / 60000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_convex_25: history_des_step_convex_25 against des_geometry
+
+theory history_des_step_convex_30 extends background {
+  override def h = 67.34754514308955
+  override def norm = 30.17305557938529
+  override def intercept = 43.16118212551287
+  override def step = 0.020365814683182937
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((2214214285756977 / 2000000000000000) + u * ((463057995277169 / 1000000000000000) + u * ((1313962930698677 / 1000000000000000) + u * ((-862838410221659 / 400000000000000) + u * (309548566356419 / 200000000000000))))))
+  def area(u) = u * (1 + u * ((2214214285756977 / 4000000000000000) + u * ((463057995277169 / 3000000000000000) + u * ((1313962930698677 / 4000000000000000) + u * ((-862838410221659 / 2000000000000000) + u * (309548566356419 / 1200000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_convex_30: history_des_step_convex_30 against des_geometry
+
+theory history_des_step_imitate_5 extends background {
+  override def h = 68.66884045
+  override def norm = 29.54282242448528
+  override def intercept = 43.14034123960221
+  override def step = 0.036327434294198685
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((2274794898419 / 2000000000000) + u * ((37463118051 / 100000000000) + u * ((2027279216957 / 1000000000000) + u * ((-2738307269199 / 1000000000000) + u * (15323832318061 / 10000000000000))))))
+  def area(u) = u * (1 + u * ((2274794898419 / 4000000000000) + u * ((12487706017 / 100000000000) + u * ((2027279216957 / 4000000000000) + u * ((-2738307269199 / 5000000000000) + u * (15323832318061 / 60000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_imitate_5: history_des_step_imitate_5 against des_geometry
+
+theory history_des_step_imitate_12 extends background {
+  override def h = 68.66884045
+  override def norm = 29.542760030554433
+  override def intercept = 43.140359227152345
+  override def step = 0.03724554110875669
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((2772499164633 / 2500000000000) + u * ((771838829883 / 1000000000000) + u * ((20159968059 / 62500000000) + u * ((17373677211 / 50000000000) + u * ((-1295859649491 / 625000000000) + u * ((1059533063589 / 125000000000) + u * ((-1851864117939 / 78125000000) + u * ((17588281708107 / 400000000000) + u * ((-13435604950493 / 250000000000) + u * ((210370798250151 / 5000000000000) + u * ((-47560884457881 / 2500000000000) + u * (9518391179989 / 2500000000000)))))))))))))
+  def area(u) = u * (1 + u * ((2772499164633 / 5000000000000) + u * ((257279609961 / 1000000000000) + u * ((20159968059 / 250000000000) + u * ((17373677211 / 250000000000) + u * ((-431953216497 / 1250000000000) + u * ((151361866227 / 125000000000) + u * ((-1851864117939 / 625000000000) + u * ((1954253523123 / 400000000000) + u * ((-13435604950493 / 2500000000000) + u * ((19124618022741 / 5000000000000) + u * ((-15853628152627 / 10000000000000) + u * (9518391179989 / 32500000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+audit des_step_imitate_12: history_des_step_imitate_12 against des_geometry

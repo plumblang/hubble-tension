@@ -1,0 +1,629 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "certificate_memo_hits": [
+      "e4f1722bfaea56f35308b032cabed60a1fd32a026d2a13786d5a51b36415bf42"
+    ],
+    "attempt_id": "attempt-6ab6333a2591db3ff42bd2c19a442aa002b1f205c9e995c6c2b5c5f36459d963",
+    "timestamp_utc": "unix:1797557419",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "points.plumb",
+    "workspace_lock_sha256": "aa41e6a49edfe8b13617159d675ccb8be761c614705bcdc59fda9a5b6eec8e58",
+    "audit": {
+      "theory": "history_pp_lcdm",
+      "scope": "pp_geometry"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "8a4f5c6a93e34f7b57fcc9ca82b3d43175fb692ca580a8aa9ab249d5f1ddfe6e",
+    "ir_sha256": "4665b2d984b7bf054e2b88b80f2393d4491cb5c5849846708ae326f14a6e4eae",
+    "body_sha256": "3c96d4d4ed73c36dcec3acd6e8eddcd3bec2ac57b87aaad835e7928a2a1e4c73",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "pp_lcdm",
+        "theory": "history_pp_lcdm",
+        "free_parameters": []
+      },
+      "empirical": "agreement",
+      "coverage": "complete",
+      "tested_domain": {
+        "kind": "fixed_point",
+        "theory": "history_pp_lcdm",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "no_baseline",
+        "baselines": {}
+      },
+      "status": "consistent",
+      "next_action": "review_assumptions",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 12,
+        "candidate_assumptions": 8,
+        "dropped_assumptions": 0,
+        "price": 12
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      }
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 6,
+        "open_premises": 4,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
+        "numeric.integration",
+        "regime.geometry",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:numeric.integration",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.integration` (numerical_approximation) is not discharged: Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.geometry",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.geometry` (regime_approximation) is not discharged: Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "4665b2d984b7bf054e2b88b80f2393d4491cb5c5849846708ae326f14a6e4eae",
+    "scope_id": "pp_geometry",
+    "coverage": {
+      "total_obligations": 4,
+      "incomplete": 0,
+      "counts": {
+        "compared": 4
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "pp_geometry::clocks": {
+        "obligation_id": "pp_geometry::clocks",
+        "observed": [
+          {
+            "name": "moresco_2020_cc15",
+            "symbol": "std.cosmology.chronometers.moresco_2020_cc15",
+            "lineage": {
+              "origins": [
+                "std.cosmology.chronometers.cc15_sample"
+              ],
+              "tags": [],
+              "tables": {
+                "sha256:cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61": [
+                  "value"
+                ]
+              },
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "d7c4555f300fc3eb375bd13839ee7db9fa3817d96ff44ac00db39113d7a4609d",
+          "data_sha256": "091afb56124fe5ea2b110bdede5913ab775823848428b375a729bdac55ccb73a",
+          "uncertainty_sha256": "fbce6822102eee5d9f03645c3e9f74b82b92a7911c64632c143c7051ca1d4536",
+          "conditions_sha256": "038e01ef2319fb2cba9e23704b1041c478c1095c73a506310ef4aad1e62bbc08"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
+              "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
+              "prediction_sha256": "dfb7ab67b593642701bda1407093cfb999eb517e7eaeada8c79baa2bdc9ba494",
+              "covariance_sha256": "48cc6ee3b459b4928323094956c6fc8f0aad35cde03fe9cf84c7e196554e931e",
+              "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
+              "value": "1088428494679948000685244633890959062890937/174224571863520493293247799005065324265472",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate history_pp_lcdm.cc.bc03_rate"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "candidate history_pp_lcdm.cc.bc03_rate"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate history_pp_lcdm.cc.bc03_rate"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "moresco_2020_cc15"
+            }
+          }
+        },
+        "active_biases": [
+          "moresco_2020_cc15.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "history_pp_lcdm.cc.bc03_rate",
+        "measures": {
+          "chi2.hi": "1088428494679948000685244633890959062890937/174224571863520493293247799005065324265472",
+          "chi2_min": {
+            "lo": "136053561834993500085639698352829251036003/21778071482940061661655974875633165533184",
+            "hi": "1088428494679948000685244633890959062890937/174224571863520493293247799005065324265472"
+          }
+        }
+      },
+      "pp_geometry::geometry": {
+        "obligation_id": "pp_geometry::geometry",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "aba6c7d493cf97134a763b1e617195f27f08dfb066d5e7d2048faa1fa25d7eab",
+          "data_sha256": "a86e35c054e4ef5444278bf01d0008a9e5df3c9cade46f7e6b43dc6de9db7819",
+          "uncertainty_sha256": "868bf3e892caeba7b30a141c9a3159895b3181c866214b59a5810f7b72d32191",
+          "conditions_sha256": "0753cc7e319e47e02d03714958c32906fbb4043fa9346a022cba752fe59cf86d"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
+              "prediction_sha256": "9ff38223b6e1efb2f1239db862c437239a17be7abdc86dc232dd5a0595b434a7",
+              "covariance_sha256": "d8195dbbfbd98e6810395c7db82a905c1476dc49b27cd57fb773e8916cffe62f",
+              "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
+              "value": "230366545509489532052786392483021936611/21267647932558653966460912964485513216",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "candidate history_pp_lcdm.ratios"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "candidate history_pp_lcdm.ratios"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate history_pp_lcdm.ratios"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "candidate history_pp_lcdm.ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate history_pp_lcdm.ratios"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "history_pp_lcdm.ratios",
+        "measures": {
+          "chi2.hi": "230366545509489532052786392483021936611/21267647932558653966460912964485513216",
+          "chi2_min": {
+            "lo": "14397909094343095753297457140414899807/1329227995784915872903807060280344576",
+            "hi": "230366545509489532052786392483021936611/21267647932558653966460912964485513216"
+          }
+        }
+      },
+      "pp_geometry::global_joint": {
+        "obligation_id": "pp_geometry::global_joint",
+        "observed": [
+          {
+            "name": "moresco_2020_cc15",
+            "symbol": "std.cosmology.chronometers.moresco_2020_cc15",
+            "lineage": {
+              "origins": [
+                "std.cosmology.chronometers.cc15_sample"
+              ],
+              "tags": [],
+              "tables": {
+                "sha256:cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61": [
+                  "value"
+                ]
+              },
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "pantheon_plus_disjoint_sn",
+            "symbol": "std.astronomy.supernovae.pantheon_plus.pantheon_plus_disjoint_sn",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.pantheon_plus_magnitude_covariance",
+                "benchmark.sn2006ob_event"
+              ],
+              "tables": {
+                "sha256:15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e": [
+                  "value"
+                ]
+              },
+              "releases": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_disjoint_1298": null
+              },
+              "objects": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_plus_sn": null
+              }
+            }
+          },
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc",
+            "mag",
+            "1"
+          ],
+          "rows_sha256": "4ca1a0d205322ea254c42079f21c2c2e2db6c83e174904a22c39d9e67cb77ced",
+          "data_sha256": "f41ed351f60faffd1a080bf2d25926f1d3851ddf954169d753c1709f9a9e4c12",
+          "uncertainty_sha256": "5c250874b3abb5b2c9a382d01ceae7b5e665dd13d40a26a45d836b819a8d3e80",
+          "conditions_sha256": "afa7282f746955af2519cbd5a076e8b43383f772a8d69888d82c0e6fcb2ae668"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock);pp_disjoint_20bin(calibration.pantheon_disjoint);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61;15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e;fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
+              "prediction_sha256": "3c4c24a9fe519895eef7f56007481a6a8b1b0f27ef5cb37a896b96c2fef32655",
+              "covariance_sha256": "31206be0159268e8ed3268fc001c7f300103e67237834e91f90511c10602cffb",
+              "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa;a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704;8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
+              "value": {
+                "lo": "904044606460162859837/18446744073709551616",
+                "hi": "452022303230086443423/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate history_pp_lcdm.cc.bc03_rate"
+            },
+            "calibration.pantheon_disjoint": {
+              "id": "calibration.pantheon_disjoint",
+              "kind": "calibration_and_instrument",
+              "statement": "Use the Pantheon+ STAT+SYS marginal of 1,298 SH0ES-excised rows with zHD > 0.01. Approximate residuals from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 20 redshift bins.",
+              "introduced_by": "candidate history_pp_lcdm.sn.pantheon_disjoint_mb"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "candidate history_pp_lcdm.ratios"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "candidate history_pp_lcdm.ratios, candidate history_pp_lcdm.sn.pantheon_disjoint_mb"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate history_pp_lcdm.ratios"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "candidate history_pp_lcdm.cc.bc03_rate, candidate history_pp_lcdm.ratios, candidate history_pp_lcdm.sn.pantheon_disjoint_mb"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate history_pp_lcdm.cc.bc03_rate"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate history_pp_lcdm.ratios"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "moresco_2020_cc15"
+            }
+          }
+        },
+        "active_biases": [
+          "moresco_2020_cc15.noise",
+          "pantheon_plus_disjoint_sn.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "history_pp_lcdm.cc.bc03_rate,history_pp_lcdm.sn.pantheon_disjoint_mb,history_pp_lcdm.ratios",
+        "measures": {
+          "chi2": {
+            "lo": "904044606460162859837/18446744073709551616",
+            "hi": "452022303230086443423/9223372036854775808"
+          },
+          "desi_dr2_bao.chi2.hi": "13094822037913305169512705/1208925819614629174706176",
+          "joint.blocks": "pp_geometry::clocks,pp_geometry::sn,pp_geometry::geometry",
+          "moresco_2020_cc15.chi2.hi": "1888122461643403083931475/302231454903657293676544",
+          "pantheon_plus_disjoint_sn.chi2.hi": "4493649518639661/140737488355328"
+        }
+      },
+      "pp_geometry::sn": {
+        "obligation_id": "pp_geometry::sn",
+        "observed": [
+          {
+            "name": "pantheon_plus_disjoint_sn",
+            "symbol": "std.astronomy.supernovae.pantheon_plus.pantheon_plus_disjoint_sn",
+            "lineage": {
+              "origins": [],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.pantheon_plus_magnitude_covariance",
+                "benchmark.sn2006ob_event"
+              ],
+              "tables": {
+                "sha256:15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e": [
+                  "value"
+                ]
+              },
+              "releases": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_disjoint_1298": null
+              },
+              "objects": {
+                "std.astronomy.supernovae.pantheon_plus.pantheon_plus_sn": null
+              }
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "mag"
+          ],
+          "rows_sha256": "993d9fd7eded2cd921398620b524bf40c9c63e312ff79d2215d61335b0176a7c",
+          "data_sha256": "43cade01c74686c7fa748918b545c9d4d30933ec53e6a2f4edf6c96a12c541c7",
+          "uncertainty_sha256": "5fe0f2de9ff593b1d9cfafb7adb03a862101760f515ffe30af9a4485d6ae03e8",
+          "conditions_sha256": "3652bcc24eaf1b4a7df7b36643f482e780b91b3a4ceca243a4e059dc1f9a3812"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "pp_disjoint_20bin(calibration.pantheon_disjoint)",
+              "observation_sha256": "15be058c1a2056817b5fa76661fa49e49a7fb4585898f53a30935df527c9993e",
+              "prediction_sha256": "a5be13ae51749a2eb2aedcf945c0d362b6d2234c2ad733727b1258ea9c13fcb3",
+              "covariance_sha256": "d59aae32e2c5b4b3a50a8c49e23e5fc7b51956ea2c2a3411c774ce0e3c7a8d92",
+              "axis_sha256": "a91a6a3131257f4f879dc9836784a623e4ee0f99d743ae3d3bd99687d5ad7704",
+              "value": {
+                "lo": "8987299037279169/281474976710656",
+                "hi": "4493649518639661/140737488355328"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.pantheon_disjoint": {
+              "id": "calibration.pantheon_disjoint",
+              "kind": "calibration_and_instrument",
+              "statement": "Use the Pantheon+ STAT+SYS marginal of 1,298 SH0ES-excised rows with zHD > 0.01. Approximate residuals from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 20 redshift bins.",
+              "introduced_by": "candidate history_pp_lcdm.sn.pantheon_disjoint_mb"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "candidate history_pp_lcdm.sn.pantheon_disjoint_mb"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "candidate history_pp_lcdm.sn.pantheon_disjoint_mb"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "pantheon_plus_disjoint_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "pantheon_plus_disjoint_sn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "history_pp_lcdm.sn.pantheon_disjoint_mb",
+        "measures": {
+          "chi2": {
+            "lo": "8987299037279169/281474976710656",
+            "hi": "4493649518639661/140737488355328"
+          }
+        }
+      }
+    }
+  }
+}

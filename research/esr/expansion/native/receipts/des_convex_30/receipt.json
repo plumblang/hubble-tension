@@ -1,0 +1,625 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "certificate_memo_hits": [
+      "e86215c8643ba4b130946524ca70de9cefd1a84ffd97b28ff6ee9b51d8d9d3d3"
+    ],
+    "attempt_id": "attempt-91b9e178d220d165273cc480e6d1476f4667e1edc9bd3cb7d1a4f0713eab4b04",
+    "timestamp_utc": "unix:1797557457",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "points.plumb",
+    "workspace_lock_sha256": "aa41e6a49edfe8b13617159d675ccb8be761c614705bcdc59fda9a5b6eec8e58",
+    "audit": {
+      "theory": "history_des_convex_30",
+      "scope": "des_geometry"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "34df0b4ffecd00f2cc82bc1131550821ecfe2fa8c5a15a306ff3bcdbda87841d",
+    "ir_sha256": "beec29a6a53f07ab6c13fbd53f9babeaf46bda34e40ad1c89d457d5267c0906e",
+    "body_sha256": "baa9d1f4e75063af8e825084bd423e01ee2f16dbe64ee98aff31adfc63207f91",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "des_convex_30",
+        "theory": "history_des_convex_30",
+        "free_parameters": []
+      },
+      "empirical": "agreement",
+      "coverage": "complete",
+      "tested_domain": {
+        "kind": "fixed_point",
+        "theory": "history_des_convex_30",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "no_baseline",
+        "baselines": {}
+      },
+      "status": "consistent",
+      "next_action": "review_assumptions",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 205,
+        "candidate_assumptions": 8,
+        "dropped_assumptions": 0,
+        "price": 205
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      }
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 6,
+        "open_premises": 4,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
+        "numeric.integration",
+        "regime.geometry",
+        "regime.stellar_clock",
+        "regime.template_near_fiducial"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:numeric.integration",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.integration` (numerical_approximation) is not discharged: Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.geometry",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.geometry` (regime_approximation) is not discharged: Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "beec29a6a53f07ab6c13fbd53f9babeaf46bda34e40ad1c89d457d5267c0906e",
+    "scope_id": "des_geometry",
+    "coverage": {
+      "total_obligations": 4,
+      "incomplete": 0,
+      "counts": {
+        "compared": 4
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "des_geometry::clocks": {
+        "obligation_id": "des_geometry::clocks",
+        "observed": [
+          {
+            "name": "moresco_2020_cc15",
+            "symbol": "std.cosmology.chronometers.moresco_2020_cc15",
+            "lineage": {
+              "origins": [
+                "std.cosmology.chronometers.cc15_sample"
+              ],
+              "tags": [],
+              "tables": {
+                "sha256:cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61": [
+                  "value"
+                ]
+              },
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc"
+          ],
+          "rows_sha256": "d7c4555f300fc3eb375bd13839ee7db9fa3817d96ff44ac00db39113d7a4609d",
+          "data_sha256": "091afb56124fe5ea2b110bdede5913ab775823848428b375a729bdac55ccb73a",
+          "uncertainty_sha256": "fbce6822102eee5d9f03645c3e9f74b82b92a7911c64632c143c7051ca1d4536",
+          "conditions_sha256": "038e01ef2319fb2cba9e23704b1041c478c1095c73a506310ef4aad1e62bbc08"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock)",
+              "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61",
+              "prediction_sha256": "b56092f7d9b05a9233ecfd2c117a63f0cbefd442f4655021fde2083a3819a57a",
+              "covariance_sha256": "48cc6ee3b459b4928323094956c6fc8f0aad35cde03fe9cf84c7e196554e931e",
+              "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa",
+              "value": "806818305347860345216956324258706973436007118264429169579954776155307909671128641572956915038452504930716195368499912920826395848438568215330627009764787978090429863002529749085506544411911559630334233644266495034620271787562485059993665951345293625635903963507064296810885110516669784450481831919751657493368822959808710913712322787767223633042008419935107780008859110028645754358108841878301737715390585738296945426982541780134394198035656943146822365831169514906296695710476155549868685061525507413307441627838674129750755566558505420416381428565929499630051477630369003817279752480243476727192272840256705035935726873024403887412705157556828392911797238499425587761083237182724221869959866825269367594096639060963375967243295769871344302091103195430261717371255952297193339700737339385329485598656970862987207823331974594253261592279946204103141800225695858773160322237648130724282206336926789930584599510935250729194746967394927835247213247783936568657309060283161667599182234108794905935042421612468650925372301459209204524587890963501714321607947923077679208115582973150020915678885894586879875308087501863413633056168323662579303238441681536863093509493644142252453631921071949472448515557321036641035181260409986575432875908885950007/128217297133686287669661630657858075752083382873498807090086670108230319838880898647694760880526282462931057822274976306397959362149300872600030987472209440096460533955821761758451442267377319740413640154480105445455260004889213601118167206358166097748790675462899434956854812985076030382726265874124262294668248661897550685982188900558951396741698115130214302916711176462092230541954049377991879862514462397604761166602356027667144005030901454795146441080473798500440003574170659402343908650821715359800369268509851167082527600513363571116653919090349712480611419216442171670566313471387734863712683898751045035671196712492057992942478195477407056395663747101333010705900177892283254610653985454590227321677365512520542488616064512005844258444325073486382636120546457742035895452656191480880372989766749610975547757230885989578709913834665489598716091849678957275092726746500288354640310052694282804853651684501435927873864590647232586957855270560763852961415683516116109186872743456699878722764101134632238865641678553337013950314429599579676551602996629752164666222495862168517860158683132212130164965425099978026613913210701802545817778365507376158525355467547042892066222772782469698296712673642207788984598482178645467401828088154626560",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate history_des_convex_30.cc.bc03_rate"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "candidate history_des_convex_30.cc.bc03_rate"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate history_des_convex_30.cc.bc03_rate"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "moresco_2020_cc15"
+            }
+          }
+        },
+        "active_biases": [
+          "moresco_2020_cc15.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "history_des_convex_30.cc.bc03_rate",
+        "measures": {
+          "chi2": "806818305347860345216956324258706973436007118264429169579954776155307909671128641572956915038452504930716195368499912920826395848438568215330627009764787978090429863002529749085506544411911559630334233644266495034620271787562485059993665951345293625635903963507064296810885110516669784450481831919751657493368822959808710913712322787767223633042008419935107780008859110028645754358108841878301737715390585738296945426982541780134394198035656943146822365831169514906296695710476155549868685061525507413307441627838674129750755566558505420416381428565929499630051477630369003817279752480243476727192272840256705035935726873024403887412705157556828392911797238499425587761083237182724221869959866825269367594096639060963375967243295769871344302091103195430261717371255952297193339700737339385329485598656970862987207823331974594253261592279946204103141800225695858773160322237648130724282206336926789930584599510935250729194746967394927835247213247783936568657309060283161667599182234108794905935042421612468650925372301459209204524587890963501714321607947923077679208115582973150020915678885894586879875308087501863413633056168323662579303238441681536863093509493644142252453631921071949472448515557321036641035181260409986575432875908885950007/128217297133686287669661630657858075752083382873498807090086670108230319838880898647694760880526282462931057822274976306397959362149300872600030987472209440096460533955821761758451442267377319740413640154480105445455260004889213601118167206358166097748790675462899434956854812985076030382726265874124262294668248661897550685982188900558951396741698115130214302916711176462092230541954049377991879862514462397604761166602356027667144005030901454795146441080473798500440003574170659402343908650821715359800369268509851167082527600513363571116653919090349712480611419216442171670566313471387734863712683898751045035671196712492057992942478195477407056395663747101333010705900177892283254610653985454590227321677365512520542488616064512005844258444325073486382636120546457742035895452656191480880372989766749610975547757230885989578709913834665489598716091849678957275092726746500288354640310052694282804853651684501435927873864590647232586957855270560763852961415683516116109186872743456699878722764101134632238865641678553337013950314429599579676551602996629752164666222495862168517860158683132212130164965425099978026613913210701802545817778365507376158525355467547042892066222772782469698296712673642207788984598482178645467401828088154626560",
+          "chi2_min": {
+            "lo": "806818305347860345216956324258706973436007118264429169579954776155307909671128641572956915038452504930716195368499912920826395848438568215330627009764787978090429863002529749085506544411911559630334233644266495034620271787562485059993665951345293625635903963507064296810885110516669784450481831919751657493368822959808710913712322787767223633042008419935107780008859110028645754358108841878301737715390585738296945426982541780134394198035656943146822365831169514906296695710476155549868685061525507413307441627838674129750755566558505420416381428565929499630051477630369003817279752480243476727192272840256705035935726873024403887412705157556828392911797238499425587761083237182724221869959866825269367594096639060963375967243295769871344302091103195430261717371255952297193339700737339385329485598656970862987207823331974594253261592279946204103141800225695858773160322237648130724282206336926789930584599510935250729194746967394927835247213247783936568657309060283161667599182234108794905935042421612468650925372301459209204524587890963501714321607947923077679208115582973150020915678885894586879875308087501863413633056168323662579303238441681536863093509493644142252453631921071949472448515557321036641035181260409986575432875908885950007/128217297133686287669661630657858075752083382873498807090086670108230319838880898647694760880526282462931057822274976306397959362149300872600030987472209440096460533955821761758451442267377319740413640154480105445455260004889213601118167206358166097748790675462899434956854812985076030382726265874124262294668248661897550685982188900558951396741698115130214302916711176462092230541954049377991879862514462397604761166602356027667144005030901454795146441080473798500440003574170659402343908650821715359800369268509851167082527600513363571116653919090349712480611419216442171670566313471387734863712683898751045035671196712492057992942478195477407056395663747101333010705900177892283254610653985454590227321677365512520542488616064512005844258444325073486382636120546457742035895452656191480880372989766749610975547757230885989578709913834665489598716091849678957275092726746500288354640310052694282804853651684501435927873864590647232586957855270560763852961415683516116109186872743456699878722764101134632238865641678553337013950314429599579676551602996629752164666222495862168517860158683132212130164965425099978026613913210701802545817778365507376158525355467547042892066222772782469698296712673642207788984598482178645467401828088154626560",
+            "hi": "806818305347860345216956324258706973436007118264429169579954776155307909671128641572956915038452504930716195368499912920826395848438568215330627009764787978090429863002529749085506544411911559630334233644266495034620271787562485059993665951345293625635903963507064296810885110516669784450481831919751657493368822959808710913712322787767223633042008419935107780008859110028645754358108841878301737715390585738296945426982541780134394198035656943146822365831169514906296695710476155549868685061525507413307441627838674129750755566558505420416381428565929499630051477630369003817279752480243476727192272840256705035935726873024403887412705157556828392911797238499425587761083237182724221869959866825269367594096639060963375967243295769871344302091103195430261717371255952297193339700737339385329485598656970862987207823331974594253261592279946204103141800225695858773160322237648130724282206336926789930584599510935250729194746967394927835247213247783936568657309060283161667599182234108794905935042421612468650925372301459209204524587890963501714321607947923077679208115582973150020915678885894586879875308087501863413633056168323662579303238441681536863093509493644142252453631921071949472448515557321036641035181260409986575432875908885950007/128217297133686287669661630657858075752083382873498807090086670108230319838880898647694760880526282462931057822274976306397959362149300872600030987472209440096460533955821761758451442267377319740413640154480105445455260004889213601118167206358166097748790675462899434956854812985076030382726265874124262294668248661897550685982188900558951396741698115130214302916711176462092230541954049377991879862514462397604761166602356027667144005030901454795146441080473798500440003574170659402343908650821715359800369268509851167082527600513363571116653919090349712480611419216442171670566313471387734863712683898751045035671196712492057992942478195477407056395663747101333010705900177892283254610653985454590227321677365512520542488616064512005844258444325073486382636120546457742035895452656191480880372989766749610975547757230885989578709913834665489598716091849678957275092726746500288354640310052694282804853651684501435927873864590647232586957855270560763852961415683516116109186872743456699878722764101134632238865641678553337013950314429599579676551602996629752164666222495862168517860158683132212130164965425099978026613913210701802545817778365507376158525355467547042892066222772782469698296712673642207788984598482178645467401828088154626560"
+          }
+        }
+      },
+      "des_geometry::geometry": {
+        "obligation_id": "des_geometry::geometry",
+        "observed": [
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "aba6c7d493cf97134a763b1e617195f27f08dfb066d5e7d2048faa1fa25d7eab",
+          "data_sha256": "a86e35c054e4ef5444278bf01d0008a9e5df3c9cade46f7e6b43dc6de9db7819",
+          "uncertainty_sha256": "868bf3e892caeba7b30a141c9a3159895b3181c866214b59a5810f7b72d32191",
+          "conditions_sha256": "0753cc7e319e47e02d03714958c32906fbb4043fa9346a022cba752fe59cf86d"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2.hi",
+              "conditioning": "fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
+              "prediction_sha256": "902773d09f64b817ad0ce33d264b5d177a34afe293922c176f1adb774e83ef23",
+              "covariance_sha256": "d8195dbbfbd98e6810395c7db82a905c1476dc49b27cd57fb773e8916cffe62f",
+              "axis_sha256": "8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
+              "value": "293501640450229282353836651335978091233/21267647932558653966460912964485513216",
+              "unit": "dimensionless"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "candidate history_des_convex_30.ratios"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "candidate history_des_convex_30.ratios"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate history_des_convex_30.ratios"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "candidate history_des_convex_30.ratios"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate history_des_convex_30.ratios"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "desi_dr2_bao"
+            }
+          }
+        },
+        "active_biases": [
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "history_des_convex_30.ratios",
+        "measures": {
+          "chi2.hi": "293501640450229282353836651335978091233/21267647932558653966460912964485513216",
+          "chi2_min": {
+            "lo": "18343852528139330147114603379389869819/1329227995784915872903807060280344576",
+            "hi": "293501640450229282353836651335978091233/21267647932558653966460912964485513216"
+          }
+        }
+      },
+      "des_geometry::global_joint": {
+        "obligation_id": "des_geometry::global_joint",
+        "observed": [
+          {
+            "name": "moresco_2020_cc15",
+            "symbol": "std.cosmology.chronometers.moresco_2020_cc15",
+            "lineage": {
+              "origins": [
+                "std.cosmology.chronometers.cc15_sample"
+              ],
+              "tags": [],
+              "tables": {
+                "sha256:cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61": [
+                  "value"
+                ]
+              },
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "des_dovekie_split_sn",
+            "symbol": "std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "tables": {
+                "sha256:ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7": [
+                  "value"
+                ]
+              },
+              "releases": {},
+              "objects": {}
+            }
+          },
+          {
+            "name": "desi_dr2_bao",
+            "symbol": "std.cosmology.lss.desi_dr2_bao.desi_dr2_bao",
+            "lineage": {
+              "origins": [
+                "std.cosmology.lss.desi_dr2_bao.desi_dr1_dr2_tracers"
+              ],
+              "tags": [
+                "benchmark.desi_bgs_density_field",
+                "benchmark.desi_dr2_lrg3_elg1",
+                "benchmark.sdss_desi_lya_forest_volume"
+              ],
+              "tables": {
+                "sha256:fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8": [
+                  "value"
+                ]
+              },
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "km/s/Mpc",
+            "mag",
+            "1"
+          ],
+          "rows_sha256": "f45fc315122d5e77f1df1112a07199aa955e529d4bbbbfbf0b7425bd2f77434b",
+          "data_sha256": "8d6830457482f54d8f813334b3133ab284b69fcf0df95c98d94802d6cb16a9e5",
+          "uncertainty_sha256": "ed8439b1863203df8032a8facde234f8e6906387c6d55d25f6b6fae930967bed",
+          "conditions_sha256": "8ce9a5209d1b81715cc83590cb681171c1b8e78d3ce69ce2f3cb9ff1292875a4"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "differential_clock(calibration.cc_bc03,regime.stellar_clock);dovekie_22bin_compression(calibration.dovekie_split);fiducial_lcdm_template(ontology.cold_dark_matter,regime.template_near_fiducial)",
+              "observation_sha256": "cef4d74571f2cd138e88b694f5f5c13c4592da10d352509c493087d23568cd61;ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7;fce14139684e50e19a65461b4c07701f6ff7885ce3773b1e3e5a20d79fa0a8b8",
+              "prediction_sha256": "f45db17c69fdfb2b890ec3c31aaf3fdb520246968650cc3582ab68f482b1ed05",
+              "covariance_sha256": "ea991e9cafd3209b4d77fda8d6852ecfa3c60b58a9fb3857779a3d3f13a2ca52",
+              "axis_sha256": "fd6b832619b81db6c3b84b2c263612866362459b6830b98ac7aa4fef8d6f34aa;fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106;8d891a330268245bcdb0526a9f95fd5dcc802550ba12d085de9f89b8366ce50c",
+              "value": {
+                "lo": "400780955413842465433/9223372036854775808",
+                "hi": "801561910827692598579/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.cc_bc03": {
+              "id": "calibration.cc_bc03",
+              "kind": "calibration_and_instrument",
+              "statement": "BC03 differential ageing and sample selection for matched passive populations",
+              "introduced_by": "candidate history_des_convex_30.cc.bc03_rate"
+            },
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
+              "introduced_by": "candidate history_des_convex_30.split"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "candidate history_des_convex_30.ratios"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "candidate history_des_convex_30.ratios, candidate history_des_convex_30.split"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "candidate history_des_convex_30.ratios"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "candidate history_des_convex_30.cc.bc03_rate, candidate history_des_convex_30.ratios, candidate history_des_convex_30.split"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate history_des_convex_30.cc.bc03_rate"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "candidate history_des_convex_30.ratios"
+            },
+            "stat.cc15_population_gaussian": {
+              "id": "stat.cc15_population_gaussian",
+              "kind": "statistical_model",
+              "statement": "Independent unit Gaussian amplitudes multiply the tabulated IMF and SPS responses in the Moresco BC03 covariance reduction",
+              "introduced_by": "cc_imf"
+            },
+            "stat.desi_dr2_lya_bao_shift": {
+              "id": "stat.desi_dr2_lya_bao_shift",
+              "kind": "statistical_model",
+              "statement": "Independent Gaussian dilation shifts with width 0.003 on the radial and transverse DR2 Ly-alpha BAO scales.",
+              "introduced_by": "desi_dr2_lya_radial_shift"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "moresco_2020_cc15"
+            }
+          }
+        },
+        "active_biases": [
+          "moresco_2020_cc15.noise",
+          "des_dovekie_split_sn.noise",
+          "desi_dr2_bao.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "history_des_convex_30.cc.bc03_rate,history_des_convex_30.split,history_des_convex_30.ratios",
+        "measures": {
+          "chi2": {
+            "lo": "400780955413842465433/9223372036854775808",
+            "hi": "801561910827692598579/18446744073709551616"
+          },
+          "des_dovekie_split_sn.chi2.hi": "3287598445922977/140737488355328",
+          "desi_dr2_bao.chi2.hi": "2085454585555831971204815/151115727451828646838272",
+          "joint.blocks": "des_geometry::clocks,des_geometry::sn,des_geometry::geometry",
+          "moresco_2020_cc15.chi2.hi": "7607269088317784870877809/1208925819614629174706176"
+        }
+      },
+      "des_geometry::sn": {
+        "obligation_id": "des_geometry::sn",
+        "observed": [
+          {
+            "name": "des_dovekie_split_sn",
+            "symbol": "std.astronomy.supernovae.des_dovekie.des_dovekie_split_sn",
+            "lineage": {
+              "origins": [
+                "std.astronomy.supernovae.des_dovekie.dovekie_shape_sample"
+              ],
+              "tags": [
+                "benchmark.des_cid1248677",
+                "benchmark.sn2001ah_event",
+                "benchmark.sn2006ob_event"
+              ],
+              "tables": {
+                "sha256:ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7": [
+                  "value"
+                ]
+              },
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "mag"
+          ],
+          "rows_sha256": "db79a8884d48377e963d536a5b0dccd66fc9188862a09d7c610db5d199bb7629",
+          "data_sha256": "26d8e6c59a039b9787fdf1da2fc4771000e1effd4d9cd6d3b71b5b1d0f7b0531",
+          "uncertainty_sha256": "40279ae7feffd2f82317fb707e32c4bf0217e937518bf5f13b7e0b6af61a0ce5",
+          "conditions_sha256": "b6fe0e10c50a479b157c6390797d15a954c04b55f1d1d4acb9956b0c46548db5"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "dovekie_22bin_compression(calibration.dovekie_split)",
+              "observation_sha256": "ce62938fc16b45f478dce20c804ec2691cd233c46e9f01ee4f5f16605dcfa2b7",
+              "prediction_sha256": "4efde728875ad817c58ec82170b1da1601178dc91b00f20cadf9652e238f74d0",
+              "covariance_sha256": "1cbc0e097fcbc72de9a7d58ee8a6c5158e7b6da26910159d3ef1a9a1ff899f6e",
+              "axis_sha256": "fa1339490f795d5090779d95153be909865a07cc84e859a737657d0a21f5d106",
+              "value": {
+                "lo": "6575196891845837/281474976710656",
+                "hi": "3287598445922977/140737488355328"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.dovekie_split": {
+              "id": "calibration.dovekie_split",
+              "kind": "calibration_and_instrument",
+              "statement": "Model the residual from flat LCDM (Omega_m=0.3, H0=70 km/s/Mpc) as constant within each of 6 legacy and 16 DES bins. Evaluate the distance prediction at each representative redshift.",
+              "introduced_by": "candidate history_des_convex_30.split"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "candidate history_des_convex_30.split"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "candidate history_des_convex_30.split"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "des_dovekie_split_sn"
+            }
+          }
+        },
+        "active_biases": [
+          "des_dovekie_split_sn.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "history_des_convex_30.split",
+        "measures": {
+          "chi2": {
+            "lo": "6575196891845837/281474976710656",
+            "hi": "3287598445922977/140737488355328"
+          }
+        }
+      }
+    }
+  }
+}

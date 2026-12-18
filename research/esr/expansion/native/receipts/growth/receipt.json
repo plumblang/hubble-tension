@@ -1,0 +1,3042 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-578fb5b17d8919593e62348370547cc9f614877d9a57a54ba7fedaa7c30cc0df",
+    "timestamp_utc": "unix:1797557393",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "growth.plumb",
+    "workspace_lock_sha256": "aa41e6a49edfe8b13617159d675ccb8be761c614705bcdc59fda9a5b6eec8e58",
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "3ebf26795cff125a0fc9b8e07b4d2b76cf5b654336207581e75e1c563fc5575d",
+    "ir_sha256": "8a981135ba4d2d48e0a1722c19ddbd79c2e9f342c66d1f1688cabf529288d4da",
+    "body_sha256": "aab68faa9f41a882fba1ed275a00bcfb7723df8080ce00e0035ca3f435128f5f",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 1,
+        "empirical_floor": 5,
+        "open_premises": 7,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
+        "numeric.integration",
+        "regime.boss_dr12_reconstruction_and_rsd",
+        "regime.eboss_dr16_qso_template",
+        "regime.eboss_gr_reconstruction",
+        "regime.geometry",
+        "regime.growth_ode",
+        "regime.template_near_fiducial"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:no_template:broken_premise:eboss_dr16_qso_bao_rsd",
+        "kind": "broken_premise",
+        "block": "no_template",
+        "observation": "eboss_dr16_qso_bao_rsd",
+        "theory": "dust_lcdm_f10",
+        "missing_premises": [
+          "regime.eboss_dr16_qso_template"
+        ],
+        "resolution_paths": [
+          {
+            "action": "grant_premises",
+            "observation": "eboss_dr16_qso_bao_rsd",
+            "missing_premises": [
+              "regime.eboss_dr16_qso_template"
+            ]
+          }
+        ],
+        "summary": "`eboss_dr16_qso_bao_rsd` requires `regime.eboss_dr16_qso_template`, which the model does not grant"
+      },
+      {
+        "id": "goal:shared_cmass:missing_data:shared_cmass",
+        "kind": "missing_data",
+        "block": "shared_cmass",
+        "resolution_paths": [
+          {
+            "action": "supply_empirical_input",
+            "target": "shared_cmass",
+            "reason": "unknown_dataset_dependence"
+          }
+        ],
+        "summary": "`boss_dr12_bao_rsd` and `eboss_lrg_dr16_bao_rsd` both read the opaque lineage tag `benchmark.boss_dr12_high_z_cmass`, so the joint comparison would count it twice"
+      },
+      {
+        "id": "goal:module:unproved_assumption:numeric.integration",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "resolution_paths": [
+          {
+            "action": "discharge_assumption",
+            "assumption_id": "numeric.integration",
+            "needs_statement": true,
+            "suggested_checkers": [
+              "certified_quadrature",
+              "ode_residual",
+              "ode_enclosure",
+              "interval_enclosure",
+              "lean"
+            ]
+          }
+        ],
+        "summary": "`numeric.integration` (numerical_approximation) is not discharged: Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.boss_dr12_reconstruction_and_rsd",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.boss_dr12_reconstruction_and_rsd` (regime_approximation) is not discharged: Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.eboss_dr16_qso_template",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.eboss_dr16_qso_template` (regime_approximation) is not discharged: The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.eboss_gr_reconstruction",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.eboss_gr_reconstruction` (regime_approximation) is not discharged: The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.geometry",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.geometry` (regime_approximation) is not discharged: Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.growth_ode",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.growth_ode` (regime_approximation) is not discharged: Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.template_near_fiducial",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.template_near_fiducial` (regime_approximation) is not discharged: Template-based BAO fits are valid only near the fiducial cosmology."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "8a981135ba4d2d48e0a1722c19ddbd79c2e9f342c66d1f1688cabf529288d4da",
+    "coverage": {
+      "total_obligations": 29,
+      "counts": {
+        "blocked": 2,
+        "compared": 23,
+        "conflict": 4
+      },
+      "first_blocked": "no_template"
+    },
+    "findings": {
+      "boss_lcdm_f10": {
+        "obligation_id": "boss_lcdm_f10",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9a30c7a94c0a94253e4e2b96096f4ba32bb77948a548e6e6668fc8c0ffec614c",
+          "data_sha256": "739d19d14c08c18e32311d5e975a76bf88199f97eb8987bf3d9ac65028489c87",
+          "uncertainty_sha256": "fb89317a6ba602dca31d343e14fa19b52aae7cc4893bfed60b8e07a79cd6f9de",
+          "conditions_sha256": "4d6f92846127565fb26e5b97af8faa07e95280151857ab4d975405d72783589b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "boss_dr12_bao_full_shape(regime.boss_dr12_reconstruction_and_rsd,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "c388b98fb31df84ccdaa919705ece5ff8fd05246b44c3e66d417238326b83062",
+              "prediction_sha256": "4c2a5dfffa719757bdc280279ab8dbfa089227fe3b1a9d1ce5a2f9eb9c7a129b",
+              "covariance_sha256": "53b71b217bfd10e4a13e1bb2bfff1e5fc549c4ec22ccbb869ba4a6a334d1bbbb",
+              "axis_sha256": "21f90d73e7e47997bffb102b993611949a0e85cbb0664921e605fa636cf9cfbe",
+              "value": {
+                "lo": "26204656151856382587/4611686018427387904",
+                "hi": "104818624607425530349/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.boss_dr12_reconstruction_and_rsd": {
+              "id": "regime.boss_dr12_reconstruction_and_rsd",
+              "kind": "regime_approximation",
+              "statement": "Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.boss_dr12_consensus_gaussian": {
+              "id": "stat.boss_dr12_consensus_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released joint Gaussian consensus covariance, including the statistical and modeling systematic variance specified in Alam et al. Sections 7.4 and 8.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "boss_dr12_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "dust_lcdm_f10.bao.boss_dm_scaled_mpc,dust_lcdm_f10.bao.boss_h_scaled_km_s_mpc,dust_lcdm_f10.growth.f_sigma8",
+        "measures": {
+          "chi2": {
+            "lo": "26204656151856382587/4611686018427387904",
+            "hi": "104818624607425530349/18446744073709551616"
+          }
+        }
+      },
+      "boss_lcdm_f15": {
+        "obligation_id": "boss_lcdm_f15",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9a30c7a94c0a94253e4e2b96096f4ba32bb77948a548e6e6668fc8c0ffec614c",
+          "data_sha256": "739d19d14c08c18e32311d5e975a76bf88199f97eb8987bf3d9ac65028489c87",
+          "uncertainty_sha256": "fb89317a6ba602dca31d343e14fa19b52aae7cc4893bfed60b8e07a79cd6f9de",
+          "conditions_sha256": "4d6f92846127565fb26e5b97af8faa07e95280151857ab4d975405d72783589b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "boss_dr12_bao_full_shape(regime.boss_dr12_reconstruction_and_rsd,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "c388b98fb31df84ccdaa919705ece5ff8fd05246b44c3e66d417238326b83062",
+              "prediction_sha256": "fafc0641732d24a3f989301c385dfc4b150ecacad740dc734d488e2a07687b15",
+              "covariance_sha256": "53b71b217bfd10e4a13e1bb2bfff1e5fc549c4ec22ccbb869ba4a6a334d1bbbb",
+              "axis_sha256": "21f90d73e7e47997bffb102b993611949a0e85cbb0664921e605fa636cf9cfbe",
+              "value": {
+                "lo": "111488709547386991749/18446744073709551616",
+                "hi": "55744354773693495875/9223372036854775808"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.boss_dr12_reconstruction_and_rsd": {
+              "id": "regime.boss_dr12_reconstruction_and_rsd",
+              "kind": "regime_approximation",
+              "statement": "Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.boss_dr12_consensus_gaussian": {
+              "id": "stat.boss_dr12_consensus_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released joint Gaussian consensus covariance, including the statistical and modeling systematic variance specified in Alam et al. Sections 7.4 and 8.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "boss_dr12_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "dust_lcdm_f15.bao.boss_dm_scaled_mpc,dust_lcdm_f15.bao.boss_h_scaled_km_s_mpc,dust_lcdm_f15.growth.f_sigma8",
+        "measures": {
+          "chi2": {
+            "lo": "111488709547386991749/18446744073709551616",
+            "hi": "55744354773693495875/9223372036854775808"
+          }
+        }
+      },
+      "boss_lcdm_f5": {
+        "obligation_id": "boss_lcdm_f5",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9a30c7a94c0a94253e4e2b96096f4ba32bb77948a548e6e6668fc8c0ffec614c",
+          "data_sha256": "739d19d14c08c18e32311d5e975a76bf88199f97eb8987bf3d9ac65028489c87",
+          "uncertainty_sha256": "fb89317a6ba602dca31d343e14fa19b52aae7cc4893bfed60b8e07a79cd6f9de",
+          "conditions_sha256": "4d6f92846127565fb26e5b97af8faa07e95280151857ab4d975405d72783589b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "boss_dr12_bao_full_shape(regime.boss_dr12_reconstruction_and_rsd,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "c388b98fb31df84ccdaa919705ece5ff8fd05246b44c3e66d417238326b83062",
+              "prediction_sha256": "8c805622cf2bd6f6410c39c8fb0a4d73ecd309896bac273902d76f820345d282",
+              "covariance_sha256": "53b71b217bfd10e4a13e1bb2bfff1e5fc549c4ec22ccbb869ba4a6a334d1bbbb",
+              "axis_sha256": "21f90d73e7e47997bffb102b993611949a0e85cbb0664921e605fa636cf9cfbe",
+              "value": {
+                "lo": "94745514134311779067/18446744073709551616",
+                "hi": "23686378533577944767/4611686018427387904"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.boss_dr12_reconstruction_and_rsd": {
+              "id": "regime.boss_dr12_reconstruction_and_rsd",
+              "kind": "regime_approximation",
+              "statement": "Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.boss_dr12_consensus_gaussian": {
+              "id": "stat.boss_dr12_consensus_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released joint Gaussian consensus covariance, including the statistical and modeling systematic variance specified in Alam et al. Sections 7.4 and 8.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "boss_dr12_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "dust_lcdm_f5.bao.boss_dm_scaled_mpc,dust_lcdm_f5.bao.boss_h_scaled_km_s_mpc,dust_lcdm_f5.growth.f_sigma8",
+        "measures": {
+          "chi2": {
+            "lo": "94745514134311779067/18446744073709551616",
+            "hi": "23686378533577944767/4611686018427387904"
+          }
+        }
+      },
+      "boss_scalar025_f10": {
+        "obligation_id": "boss_scalar025_f10",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9a30c7a94c0a94253e4e2b96096f4ba32bb77948a548e6e6668fc8c0ffec614c",
+          "data_sha256": "739d19d14c08c18e32311d5e975a76bf88199f97eb8987bf3d9ac65028489c87",
+          "uncertainty_sha256": "fb89317a6ba602dca31d343e14fa19b52aae7cc4893bfed60b8e07a79cd6f9de",
+          "conditions_sha256": "4d6f92846127565fb26e5b97af8faa07e95280151857ab4d975405d72783589b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "boss_dr12_bao_full_shape(regime.boss_dr12_reconstruction_and_rsd,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "c388b98fb31df84ccdaa919705ece5ff8fd05246b44c3e66d417238326b83062",
+              "prediction_sha256": "d741b190ea4742c9e512f2cbe3b06839aa5989183c840b788eed798d582eff83",
+              "covariance_sha256": "53b71b217bfd10e4a13e1bb2bfff1e5fc549c4ec22ccbb869ba4a6a334d1bbbb",
+              "axis_sha256": "21f90d73e7e47997bffb102b993611949a0e85cbb0664921e605fa636cf9cfbe",
+              "value": "3657145596040702326085215614297067376206629390731194250400199486771164155667049342150191671438763427967212904211201247296328075519805847079708058293207391536872543267697233094618498480726473969219968834036011002833030436704321298212114509250224891746752822415662795479194615221251296265040773657373836381420167/717061033128134182122582309316364947355952390925547896557433711019610141613494956399714671131883615264478280246445048997480762314361118054745613014148468614804770088805215779093216275756362840113211938530917030624087177580469665922560823366164533003034216767089843750000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.boss_dr12_reconstruction_and_rsd": {
+              "id": "regime.boss_dr12_reconstruction_and_rsd",
+              "kind": "regime_approximation",
+              "statement": "Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.boss_dr12_consensus_gaussian": {
+              "id": "stat.boss_dr12_consensus_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released joint Gaussian consensus covariance, including the statistical and modeling systematic variance specified in Alam et al. Sections 7.4 and 8.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "boss_dr12_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "dust_scalar025_f10.bao.boss_dm_scaled_mpc,dust_scalar025_f10.bao.boss_h_scaled_km_s_mpc,dust_scalar025_f10.growth.f_sigma8",
+        "measures": {
+          "chi2": "3657145596040702326085215614297067376206629390731194250400199486771164155667049342150191671438763427967212904211201247296328075519805847079708058293207391536872543267697233094618498480726473969219968834036011002833030436704321298212114509250224891746752822415662795479194615221251296265040773657373836381420167/717061033128134182122582309316364947355952390925547896557433711019610141613494956399714671131883615264478280246445048997480762314361118054745613014148468614804770088805215779093216275756362840113211938530917030624087177580469665922560823366164533003034216767089843750000000000000000000000000000000000000000000"
+        }
+      },
+      "boss_scalar025_f15": {
+        "obligation_id": "boss_scalar025_f15",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9a30c7a94c0a94253e4e2b96096f4ba32bb77948a548e6e6668fc8c0ffec614c",
+          "data_sha256": "739d19d14c08c18e32311d5e975a76bf88199f97eb8987bf3d9ac65028489c87",
+          "uncertainty_sha256": "fb89317a6ba602dca31d343e14fa19b52aae7cc4893bfed60b8e07a79cd6f9de",
+          "conditions_sha256": "4d6f92846127565fb26e5b97af8faa07e95280151857ab4d975405d72783589b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "boss_dr12_bao_full_shape(regime.boss_dr12_reconstruction_and_rsd,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "c388b98fb31df84ccdaa919705ece5ff8fd05246b44c3e66d417238326b83062",
+              "prediction_sha256": "da92875e4594a06650d6c9a5e92410e1efc9020ee71de1dadbafec83f64dbb47",
+              "covariance_sha256": "53b71b217bfd10e4a13e1bb2bfff1e5fc549c4ec22ccbb869ba4a6a334d1bbbb",
+              "axis_sha256": "21f90d73e7e47997bffb102b993611949a0e85cbb0664921e605fa636cf9cfbe",
+              "value": "3954130996709377833897255599988203304080107384539183576649686226262290215835621401399923733294008280133503930114927875840595386872991340048022361308373369699847560882537854877361011228171903322660547975916553389233486845523859876459603066380603204888338252954166001525235631360429772738688212264834886381420167/717061033128134182122582309316364947355952390925547896557433711019610141613494956399714671131883615264478280246445048997480762314361118054745613014148468614804770088805215779093216275756362840113211938530917030624087177580469665922560823366164533003034216767089843750000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.boss_dr12_reconstruction_and_rsd": {
+              "id": "regime.boss_dr12_reconstruction_and_rsd",
+              "kind": "regime_approximation",
+              "statement": "Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.boss_dr12_consensus_gaussian": {
+              "id": "stat.boss_dr12_consensus_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released joint Gaussian consensus covariance, including the statistical and modeling systematic variance specified in Alam et al. Sections 7.4 and 8.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "boss_dr12_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "dust_scalar025_f15.bao.boss_dm_scaled_mpc,dust_scalar025_f15.bao.boss_h_scaled_km_s_mpc,dust_scalar025_f15.growth.f_sigma8",
+        "measures": {
+          "chi2": "3954130996709377833897255599988203304080107384539183576649686226262290215835621401399923733294008280133503930114927875840595386872991340048022361308373369699847560882537854877361011228171903322660547975916553389233486845523859876459603066380603204888338252954166001525235631360429772738688212264834886381420167/717061033128134182122582309316364947355952390925547896557433711019610141613494956399714671131883615264478280246445048997480762314361118054745613014148468614804770088805215779093216275756362840113211938530917030624087177580469665922560823366164533003034216767089843750000000000000000000000000000000000000000000"
+        }
+      },
+      "boss_scalar025_f5": {
+        "obligation_id": "boss_scalar025_f5",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9a30c7a94c0a94253e4e2b96096f4ba32bb77948a548e6e6668fc8c0ffec614c",
+          "data_sha256": "739d19d14c08c18e32311d5e975a76bf88199f97eb8987bf3d9ac65028489c87",
+          "uncertainty_sha256": "fb89317a6ba602dca31d343e14fa19b52aae7cc4893bfed60b8e07a79cd6f9de",
+          "conditions_sha256": "4d6f92846127565fb26e5b97af8faa07e95280151857ab4d975405d72783589b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "boss_dr12_bao_full_shape(regime.boss_dr12_reconstruction_and_rsd,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "c388b98fb31df84ccdaa919705ece5ff8fd05246b44c3e66d417238326b83062",
+              "prediction_sha256": "750b2cfe5cc3bcd17cd397750aba6b093db8c3578295a86b19947f33e569a039",
+              "covariance_sha256": "53b71b217bfd10e4a13e1bb2bfff1e5fc549c4ec22ccbb869ba4a6a334d1bbbb",
+              "axis_sha256": "21f90d73e7e47997bffb102b993611949a0e85cbb0664921e605fa636cf9cfbe",
+              "value": "3184738995624911653969154078568979419586302330699003512719785714568434175916337150493598670987055525524471901898095347669311210004378060074470225329860704322623361903866935745889841606583320946903434840868311478209373678374515249754279887231578135040231796929385588936777257774964531725355059485471311381420167/717061033128134182122582309316364947355952390925547896557433711019610141613494956399714671131883615264478280246445048997480762314361118054745613014148468614804770088805215779093216275756362840113211938530917030624087177580469665922560823366164533003034216767089843750000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.boss_dr12_reconstruction_and_rsd": {
+              "id": "regime.boss_dr12_reconstruction_and_rsd",
+              "kind": "regime_approximation",
+              "statement": "Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.boss_dr12_consensus_gaussian": {
+              "id": "stat.boss_dr12_consensus_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released joint Gaussian consensus covariance, including the statistical and modeling systematic variance specified in Alam et al. Sections 7.4 and 8.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "boss_dr12_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "dust_scalar025_f5.bao.boss_dm_scaled_mpc,dust_scalar025_f5.bao.boss_h_scaled_km_s_mpc,dust_scalar025_f5.growth.f_sigma8",
+        "measures": {
+          "chi2": "3184738995624911653969154078568979419586302330699003512719785714568434175916337150493598670987055525524471901898095347669311210004378060074470225329860704322623361903866935745889841606583320946903434840868311478209373678374515249754279887231578135040231796929385588936777257774964531725355059485471311381420167/717061033128134182122582309316364947355952390925547896557433711019610141613494956399714671131883615264478280246445048997480762314361118054745613014148468614804770088805215779093216275756362840113211938530917030624087177580469665922560823366164533003034216767089843750000000000000000000000000000000000000000000"
+        }
+      },
+      "boss_scalar030_f10": {
+        "obligation_id": "boss_scalar030_f10",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9a30c7a94c0a94253e4e2b96096f4ba32bb77948a548e6e6668fc8c0ffec614c",
+          "data_sha256": "739d19d14c08c18e32311d5e975a76bf88199f97eb8987bf3d9ac65028489c87",
+          "uncertainty_sha256": "fb89317a6ba602dca31d343e14fa19b52aae7cc4893bfed60b8e07a79cd6f9de",
+          "conditions_sha256": "4d6f92846127565fb26e5b97af8faa07e95280151857ab4d975405d72783589b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "boss_dr12_bao_full_shape(regime.boss_dr12_reconstruction_and_rsd,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "c388b98fb31df84ccdaa919705ece5ff8fd05246b44c3e66d417238326b83062",
+              "prediction_sha256": "7f66a0af3205e573091667df04165ea98dd429eb731bacf97097d96b1e995ba2",
+              "covariance_sha256": "53b71b217bfd10e4a13e1bb2bfff1e5fc549c4ec22ccbb869ba4a6a334d1bbbb",
+              "axis_sha256": "21f90d73e7e47997bffb102b993611949a0e85cbb0664921e605fa636cf9cfbe",
+              "value": "24331139523554437527738603579094197110273613114039345665304400151843853744776052599031682518443886740305940874010589657950762542549268948058773412057012175760332030539468607283207986804211300395078357268046617451423679261658979259791936339074790437476358785650281839307292911548987079134887757202276201012707334195162502810473169636680782503169319127998276594175121032092137743/4431333774629592384757182088421161727868866124064388518853776267188906110314473030294565591222929310177236795345009716809683103202987594813583915718415118556962941351936213397303591108714830930636260340404699949693767736580974831505272259395309011674310437155309763152653837300977733517379135659211734611420389843750000000000000000000000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.boss_dr12_reconstruction_and_rsd": {
+              "id": "regime.boss_dr12_reconstruction_and_rsd",
+              "kind": "regime_approximation",
+              "statement": "Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.boss_dr12_consensus_gaussian": {
+              "id": "stat.boss_dr12_consensus_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released joint Gaussian consensus covariance, including the statistical and modeling systematic variance specified in Alam et al. Sections 7.4 and 8.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "boss_dr12_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "dust_scalar030_f10.bao.boss_dm_scaled_mpc,dust_scalar030_f10.bao.boss_h_scaled_km_s_mpc,dust_scalar030_f10.growth.f_sigma8",
+        "measures": {
+          "chi2": "24331139523554437527738603579094197110273613114039345665304400151843853744776052599031682518443886740305940874010589657950762542549268948058773412057012175760332030539468607283207986804211300395078357268046617451423679261658979259791936339074790437476358785650281839307292911548987079134887757202276201012707334195162502810473169636680782503169319127998276594175121032092137743/4431333774629592384757182088421161727868866124064388518853776267188906110314473030294565591222929310177236795345009716809683103202987594813583915718415118556962941351936213397303591108714830930636260340404699949693767736580974831505272259395309011674310437155309763152653837300977733517379135659211734611420389843750000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "boss_scalar030_f15": {
+        "obligation_id": "boss_scalar030_f15",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9a30c7a94c0a94253e4e2b96096f4ba32bb77948a548e6e6668fc8c0ffec614c",
+          "data_sha256": "739d19d14c08c18e32311d5e975a76bf88199f97eb8987bf3d9ac65028489c87",
+          "uncertainty_sha256": "fb89317a6ba602dca31d343e14fa19b52aae7cc4893bfed60b8e07a79cd6f9de",
+          "conditions_sha256": "4d6f92846127565fb26e5b97af8faa07e95280151857ab4d975405d72783589b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "boss_dr12_bao_full_shape(regime.boss_dr12_reconstruction_and_rsd,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "c388b98fb31df84ccdaa919705ece5ff8fd05246b44c3e66d417238326b83062",
+              "prediction_sha256": "d50366550ae7c3201bfae6f57ceb95a2e5dcb4753fd6cf3e379c290fb25aec20",
+              "covariance_sha256": "53b71b217bfd10e4a13e1bb2bfff1e5fc549c4ec22ccbb869ba4a6a334d1bbbb",
+              "axis_sha256": "21f90d73e7e47997bffb102b993611949a0e85cbb0664921e605fa636cf9cfbe",
+              "value": "25998484455624732136127419884668756378597054382943456928398529874628054255574687098165157243524599271643870183981254419619882763044224378158783211999897938666109509282324491659467435012127681908802219921559811648955221919225884804181462148916495200568120995093304660739814729806989680891881594820008692104104061696517445016442357961867242906276986992261898539425121032092137743/4431333774629592384757182088421161727868866124064388518853776267188906110314473030294565591222929310177236795345009716809683103202987594813583915718415118556962941351936213397303591108714830930636260340404699949693767736580974831505272259395309011674310437155309763152653837300977733517379135659211734611420389843750000000000000000000000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.boss_dr12_reconstruction_and_rsd": {
+              "id": "regime.boss_dr12_reconstruction_and_rsd",
+              "kind": "regime_approximation",
+              "statement": "Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.boss_dr12_consensus_gaussian": {
+              "id": "stat.boss_dr12_consensus_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released joint Gaussian consensus covariance, including the statistical and modeling systematic variance specified in Alam et al. Sections 7.4 and 8.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "boss_dr12_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "dust_scalar030_f15.bao.boss_dm_scaled_mpc,dust_scalar030_f15.bao.boss_h_scaled_km_s_mpc,dust_scalar030_f15.growth.f_sigma8",
+        "measures": {
+          "chi2": "25998484455624732136127419884668756378597054382943456928398529874628054255574687098165157243524599271643870183981254419619882763044224378158783211999897938666109509282324491659467435012127681908802219921559811648955221919225884804181462148916495200568120995093304660739814729806989680891881594820008692104104061696517445016442357961867242906276986992261898539425121032092137743/4431333774629592384757182088421161727868866124064388518853776267188906110314473030294565591222929310177236795345009716809683103202987594813583915718415118556962941351936213397303591108714830930636260340404699949693767736580974831505272259395309011674310437155309763152653837300977733517379135659211734611420389843750000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "boss_scalar030_f5": {
+        "obligation_id": "boss_scalar030_f5",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "9a30c7a94c0a94253e4e2b96096f4ba32bb77948a548e6e6668fc8c0ffec614c",
+          "data_sha256": "739d19d14c08c18e32311d5e975a76bf88199f97eb8987bf3d9ac65028489c87",
+          "uncertainty_sha256": "fb89317a6ba602dca31d343e14fa19b52aae7cc4893bfed60b8e07a79cd6f9de",
+          "conditions_sha256": "4d6f92846127565fb26e5b97af8faa07e95280151857ab4d975405d72783589b"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "boss_dr12_bao_full_shape(regime.boss_dr12_reconstruction_and_rsd,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "c388b98fb31df84ccdaa919705ece5ff8fd05246b44c3e66d417238326b83062",
+              "prediction_sha256": "6d8dae2464a49e4b60bf9e2a30facb99c7e8b59dec3fe9cda5de63574eb2bb9a",
+              "covariance_sha256": "53b71b217bfd10e4a13e1bb2bfff1e5fc549c4ec22ccbb869ba4a6a334d1bbbb",
+              "axis_sha256": "21f90d73e7e47997bffb102b993611949a0e85cbb0664921e605fa636cf9cfbe",
+              "value": "21775056559434695922048321535585124652138671002099557153304646845313288961298519944416180038922822106109253900364047904935492807646642579266907272362813132871301898910825346902714620394661397308981474840215012120625979419273145066454423217869882807584089572676862218910540381382588158717247086945791319839754373514998204448019034835118684626931278417863530371425121032092137743/4431333774629592384757182088421161727868866124064388518853776267188906110314473030294565591222929310177236795345009716809683103202987594813583915718415118556962941351936213397303591108714830930636260340404699949693767736580974831505272259395309011674310437155309763152653837300977733517379135659211734611420389843750000000000000000000000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.boss_dr12_reconstruction_and_rsd": {
+              "id": "regime.boss_dr12_reconstruction_and_rsd",
+              "kind": "regime_approximation",
+              "statement": "Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.boss_dr12_consensus_gaussian": {
+              "id": "stat.boss_dr12_consensus_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released joint Gaussian consensus covariance, including the statistical and modeling systematic variance specified in Alam et al. Sections 7.4 and 8.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "boss_dr12_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "dust_scalar030_f5.bao.boss_dm_scaled_mpc,dust_scalar030_f5.bao.boss_h_scaled_km_s_mpc,dust_scalar030_f5.growth.f_sigma8",
+        "measures": {
+          "chi2": "21775056559434695922048321535585124652138671002099557153304646845313288961298519944416180038922822106109253900364047904935492807646642579266907272362813132871301898910825346902714620394661397308981474840215012120625979419273145066454423217869882807584089572676862218910540381382588158717247086945791319839754373514998204448019034835118684626931278417863530371425121032092137743/4431333774629592384757182088421161727868866124064388518853776267188906110314473030294565591222929310177236795345009716809683103202987594813583915718415118556962941351936213397303591108714830930636260340404699949693767736580974831505272259395309011674310437155309763152653837300977733517379135659211734611420389843750000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "lrg_lcdm_f10": {
+        "obligation_id": "lrg_lcdm_f10",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "7b6953cad02446464c74350b2d0c314cbcb0c424e7bfe6bdc9c42ddeb40682b1",
+          "data_sha256": "8eb9048982ae50043ad51e463cd888a02de037e0643d36e85c89c06947991612",
+          "uncertainty_sha256": "db021ebcd3363e9311107d57801cb44b67567bfb3144d7b2ed8a4cd5166fa5c4",
+          "conditions_sha256": "3fd91ab2724875b895f2f0e8a441637c755c3f98e28e7fb1ae3332f0e02de346"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_lrg_dr16_bao_full_shape(ontology.cold_dark_matter,regime.template_near_fiducial,regime.eboss_gr_reconstruction)",
+              "observation_sha256": "67f389e1271bdabedeb94a04772c12b80ed2ae398c7a6e3686e59795a30b5c46",
+              "prediction_sha256": "887557dec7c4e9ff5ea697681bab3e04205cb05ce58614fd84a60c6c595b1e6b",
+              "covariance_sha256": "d04508ebed5429692dfdf303779b5f8d2bcc5913c9cf17516b658fe88fa5ae44",
+              "axis_sha256": "c6cc6c39e9ee062742de07ae9b5ac9c04b7c2da50307c31e10d6ca61c8e12c16",
+              "value": {
+                "lo": "7026602104545229805/4611686018427387904",
+                "hi": "28106408418180919221/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_lrg_dr16_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_lcdm.ratios,dust_lcdm_f10.growth.f_sigma8",
+        "measures": {
+          "chi2": {
+            "lo": "7026602104545229805/4611686018427387904",
+            "hi": "28106408418180919221/18446744073709551616"
+          }
+        }
+      },
+      "lrg_lcdm_f15": {
+        "obligation_id": "lrg_lcdm_f15",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "7b6953cad02446464c74350b2d0c314cbcb0c424e7bfe6bdc9c42ddeb40682b1",
+          "data_sha256": "8eb9048982ae50043ad51e463cd888a02de037e0643d36e85c89c06947991612",
+          "uncertainty_sha256": "db021ebcd3363e9311107d57801cb44b67567bfb3144d7b2ed8a4cd5166fa5c4",
+          "conditions_sha256": "3fd91ab2724875b895f2f0e8a441637c755c3f98e28e7fb1ae3332f0e02de346"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_lrg_dr16_bao_full_shape(ontology.cold_dark_matter,regime.template_near_fiducial,regime.eboss_gr_reconstruction)",
+              "observation_sha256": "67f389e1271bdabedeb94a04772c12b80ed2ae398c7a6e3686e59795a30b5c46",
+              "prediction_sha256": "c1dc110dd31f52d044b7ef9aa1e5f3566b79926f377b1f7e0ea547857be60297",
+              "covariance_sha256": "d04508ebed5429692dfdf303779b5f8d2bcc5913c9cf17516b658fe88fa5ae44",
+              "axis_sha256": "c6cc6c39e9ee062742de07ae9b5ac9c04b7c2da50307c31e10d6ca61c8e12c16",
+              "value": {
+                "lo": "27403581617813216719/18446744073709551616",
+                "hi": "1712723851113326045/1152921504606846976"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_lrg_dr16_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_lcdm.ratios,dust_lcdm_f15.growth.f_sigma8",
+        "measures": {
+          "chi2": {
+            "lo": "27403581617813216719/18446744073709551616",
+            "hi": "1712723851113326045/1152921504606846976"
+          }
+        }
+      },
+      "lrg_lcdm_f5": {
+        "obligation_id": "lrg_lcdm_f5",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "7b6953cad02446464c74350b2d0c314cbcb0c424e7bfe6bdc9c42ddeb40682b1",
+          "data_sha256": "8eb9048982ae50043ad51e463cd888a02de037e0643d36e85c89c06947991612",
+          "uncertainty_sha256": "db021ebcd3363e9311107d57801cb44b67567bfb3144d7b2ed8a4cd5166fa5c4",
+          "conditions_sha256": "3fd91ab2724875b895f2f0e8a441637c755c3f98e28e7fb1ae3332f0e02de346"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_lrg_dr16_bao_full_shape(ontology.cold_dark_matter,regime.template_near_fiducial,regime.eboss_gr_reconstruction)",
+              "observation_sha256": "67f389e1271bdabedeb94a04772c12b80ed2ae398c7a6e3686e59795a30b5c46",
+              "prediction_sha256": "ab8f82e8a460cecac31ff2791ad30e8311b4b67c5ec1262104683148a607069b",
+              "covariance_sha256": "d04508ebed5429692dfdf303779b5f8d2bcc5913c9cf17516b658fe88fa5ae44",
+              "axis_sha256": "c6cc6c39e9ee062742de07ae9b5ac9c04b7c2da50307c31e10d6ca61c8e12c16",
+              "value": {
+                "lo": "7462950287604706443/4611686018427387904",
+                "hi": "29851801150418825773/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_lrg_dr16_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_lcdm.ratios,dust_lcdm_f5.growth.f_sigma8",
+        "measures": {
+          "chi2": {
+            "lo": "7462950287604706443/4611686018427387904",
+            "hi": "29851801150418825773/18446744073709551616"
+          }
+        }
+      },
+      "lrg_scalar025_f10": {
+        "obligation_id": "lrg_scalar025_f10",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "7b6953cad02446464c74350b2d0c314cbcb0c424e7bfe6bdc9c42ddeb40682b1",
+          "data_sha256": "8eb9048982ae50043ad51e463cd888a02de037e0643d36e85c89c06947991612",
+          "uncertainty_sha256": "db021ebcd3363e9311107d57801cb44b67567bfb3144d7b2ed8a4cd5166fa5c4",
+          "conditions_sha256": "3fd91ab2724875b895f2f0e8a441637c755c3f98e28e7fb1ae3332f0e02de346"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_lrg_dr16_bao_full_shape(ontology.cold_dark_matter,regime.template_near_fiducial,regime.eboss_gr_reconstruction)",
+              "observation_sha256": "67f389e1271bdabedeb94a04772c12b80ed2ae398c7a6e3686e59795a30b5c46",
+              "prediction_sha256": "caf0aa20ae7cc882bda1cab8bfe2726d37a832f27d40336d372a16d8a25b0848",
+              "covariance_sha256": "d04508ebed5429692dfdf303779b5f8d2bcc5913c9cf17516b658fe88fa5ae44",
+              "axis_sha256": "c6cc6c39e9ee062742de07ae9b5ac9c04b7c2da50307c31e10d6ca61c8e12c16",
+              "value": "25034422050344863680737068002673005343720003609938428966799629970702037214438715645460652595291815071405606404339682830742691/15074916029400790410078848001322625834996702895585492290096535441256011039105044056985002716064453125000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_lrg_dr16_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_b4_05_12345.ratios,dust_scalar025_f10.growth.f_sigma8",
+        "measures": {
+          "chi2": "25034422050344863680737068002673005343720003609938428966799629970702037214438715645460652595291815071405606404339682830742691/15074916029400790410078848001322625834996702895585492290096535441256011039105044056985002716064453125000000000000000000000000"
+        }
+      },
+      "lrg_scalar025_f15": {
+        "obligation_id": "lrg_scalar025_f15",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "7b6953cad02446464c74350b2d0c314cbcb0c424e7bfe6bdc9c42ddeb40682b1",
+          "data_sha256": "8eb9048982ae50043ad51e463cd888a02de037e0643d36e85c89c06947991612",
+          "uncertainty_sha256": "db021ebcd3363e9311107d57801cb44b67567bfb3144d7b2ed8a4cd5166fa5c4",
+          "conditions_sha256": "3fd91ab2724875b895f2f0e8a441637c755c3f98e28e7fb1ae3332f0e02de346"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_lrg_dr16_bao_full_shape(ontology.cold_dark_matter,regime.template_near_fiducial,regime.eboss_gr_reconstruction)",
+              "observation_sha256": "67f389e1271bdabedeb94a04772c12b80ed2ae398c7a6e3686e59795a30b5c46",
+              "prediction_sha256": "7bfddde0014518deebc17b4083cc58b21d791108f16cc5de576f6d01028d3bf7",
+              "covariance_sha256": "d04508ebed5429692dfdf303779b5f8d2bcc5913c9cf17516b658fe88fa5ae44",
+              "axis_sha256": "c6cc6c39e9ee062742de07ae9b5ac9c04b7c2da50307c31e10d6ca61c8e12c16",
+              "value": "24734261205398783980845927041110628852551687339298458203272773620027053765034543229515847640304471888071194651867134471367691/15074916029400790410078848001322625834996702895585492290096535441256011039105044056985002716064453125000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_lrg_dr16_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_b4_05_12345.ratios,dust_scalar025_f15.growth.f_sigma8",
+        "measures": {
+          "chi2": "24734261205398783980845927041110628852551687339298458203272773620027053765034543229515847640304471888071194651867134471367691/15074916029400790410078848001322625834996702895585492290096535441256011039105044056985002716064453125000000000000000000000000"
+        }
+      },
+      "lrg_scalar025_f5": {
+        "obligation_id": "lrg_scalar025_f5",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "7b6953cad02446464c74350b2d0c314cbcb0c424e7bfe6bdc9c42ddeb40682b1",
+          "data_sha256": "8eb9048982ae50043ad51e463cd888a02de037e0643d36e85c89c06947991612",
+          "uncertainty_sha256": "db021ebcd3363e9311107d57801cb44b67567bfb3144d7b2ed8a4cd5166fa5c4",
+          "conditions_sha256": "3fd91ab2724875b895f2f0e8a441637c755c3f98e28e7fb1ae3332f0e02de346"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_lrg_dr16_bao_full_shape(ontology.cold_dark_matter,regime.template_near_fiducial,regime.eboss_gr_reconstruction)",
+              "observation_sha256": "67f389e1271bdabedeb94a04772c12b80ed2ae398c7a6e3686e59795a30b5c46",
+              "prediction_sha256": "88aa48cf8ba4e367a44157124d19c22817d7754c3aae445f71b54ca90dedf12e",
+              "covariance_sha256": "d04508ebed5429692dfdf303779b5f8d2bcc5913c9cf17516b658fe88fa5ae44",
+              "axis_sha256": "c6cc6c39e9ee062742de07ae9b5ac9c04b7c2da50307c31e10d6ca61c8e12c16",
+              "value": "26131483719898263235332161760862021260857518179214445672151724060827180991028791253524753419316613361651567326327311971367691/15074916029400790410078848001322625834996702895585492290096535441256011039105044056985002716064453125000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_lrg_dr16_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_b4_05_12345.ratios,dust_scalar025_f5.growth.f_sigma8",
+        "measures": {
+          "chi2": "26131483719898263235332161760862021260857518179214445672151724060827180991028791253524753419316613361651567326327311971367691/15074916029400790410078848001322625834996702895585492290096535441256011039105044056985002716064453125000000000000000000000000"
+        }
+      },
+      "lrg_scalar030_f10": {
+        "obligation_id": "lrg_scalar030_f10",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "7b6953cad02446464c74350b2d0c314cbcb0c424e7bfe6bdc9c42ddeb40682b1",
+          "data_sha256": "8eb9048982ae50043ad51e463cd888a02de037e0643d36e85c89c06947991612",
+          "uncertainty_sha256": "db021ebcd3363e9311107d57801cb44b67567bfb3144d7b2ed8a4cd5166fa5c4",
+          "conditions_sha256": "3fd91ab2724875b895f2f0e8a441637c755c3f98e28e7fb1ae3332f0e02de346"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_lrg_dr16_bao_full_shape(ontology.cold_dark_matter,regime.template_near_fiducial,regime.eboss_gr_reconstruction)",
+              "observation_sha256": "67f389e1271bdabedeb94a04772c12b80ed2ae398c7a6e3686e59795a30b5c46",
+              "prediction_sha256": "6735da106f783541661f4a9f6f85772e1829c5b1e5b6fd5b265d4157729e8793",
+              "covariance_sha256": "d04508ebed5429692dfdf303779b5f8d2bcc5913c9cf17516b658fe88fa5ae44",
+              "axis_sha256": "c6cc6c39e9ee062742de07ae9b5ac9c04b7c2da50307c31e10d6ca61c8e12c16",
+              "value": "41310715126252960909333186715164878816861227578754768615758802565258185592348982979656564950211303415130628141257505905531198077994438469939/24119865647041264656126156802116201335994724632936787664154456706009617662568070491176004345703125000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_lrg_dr16_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_restricted.ratios,dust_scalar030_f10.growth.f_sigma8",
+        "measures": {
+          "chi2": "41310715126252960909333186715164878816861227578754768615758802565258185592348982979656564950211303415130628141257505905531198077994438469939/24119865647041264656126156802116201335994724632936787664154456706009617662568070491176004345703125000000000000000000000000000000000000000000"
+        }
+      },
+      "lrg_scalar030_f15": {
+        "obligation_id": "lrg_scalar030_f15",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "7b6953cad02446464c74350b2d0c314cbcb0c424e7bfe6bdc9c42ddeb40682b1",
+          "data_sha256": "8eb9048982ae50043ad51e463cd888a02de037e0643d36e85c89c06947991612",
+          "uncertainty_sha256": "db021ebcd3363e9311107d57801cb44b67567bfb3144d7b2ed8a4cd5166fa5c4",
+          "conditions_sha256": "3fd91ab2724875b895f2f0e8a441637c755c3f98e28e7fb1ae3332f0e02de346"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_lrg_dr16_bao_full_shape(ontology.cold_dark_matter,regime.template_near_fiducial,regime.eboss_gr_reconstruction)",
+              "observation_sha256": "67f389e1271bdabedeb94a04772c12b80ed2ae398c7a6e3686e59795a30b5c46",
+              "prediction_sha256": "581af84d19899ed2bed86499ecebeb759167cc6975d5965eba96bef0e88c8268",
+              "covariance_sha256": "d04508ebed5429692dfdf303779b5f8d2bcc5913c9cf17516b658fe88fa5ae44",
+              "axis_sha256": "c6cc6c39e9ee062742de07ae9b5ac9c04b7c2da50307c31e10d6ca61c8e12c16",
+              "value": "40534961022121431891652913581868087587204028638577597206889458492327407068165429724970511217371260952870338351339188775263418390494438469939/24119865647041264656126156802116201335994724632936787664154456706009617662568070491176004345703125000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_lrg_dr16_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_restricted.ratios,dust_scalar030_f15.growth.f_sigma8",
+        "measures": {
+          "chi2": "40534961022121431891652913581868087587204028638577597206889458492327407068165429724970511217371260952870338351339188775263418390494438469939/24119865647041264656126156802116201335994724632936787664154456706009617662568070491176004345703125000000000000000000000000000000000000000000"
+        }
+      },
+      "lrg_scalar030_f5": {
+        "obligation_id": "lrg_scalar030_f5",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "7b6953cad02446464c74350b2d0c314cbcb0c424e7bfe6bdc9c42ddeb40682b1",
+          "data_sha256": "8eb9048982ae50043ad51e463cd888a02de037e0643d36e85c89c06947991612",
+          "uncertainty_sha256": "db021ebcd3363e9311107d57801cb44b67567bfb3144d7b2ed8a4cd5166fa5c4",
+          "conditions_sha256": "3fd91ab2724875b895f2f0e8a441637c755c3f98e28e7fb1ae3332f0e02de346"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_lrg_dr16_bao_full_shape(ontology.cold_dark_matter,regime.template_near_fiducial,regime.eboss_gr_reconstruction)",
+              "observation_sha256": "67f389e1271bdabedeb94a04772c12b80ed2ae398c7a6e3686e59795a30b5c46",
+              "prediction_sha256": "cc9d1356bc2513e9c4f30e569ee71f535bf25783c3993d9dab01385d95b6989c",
+              "covariance_sha256": "d04508ebed5429692dfdf303779b5f8d2bcc5913c9cf17516b658fe88fa5ae44",
+              "axis_sha256": "c6cc6c39e9ee062742de07ae9b5ac9c04b7c2da50307c31e10d6ca61c8e12c16",
+              "value": "43402638384801674424496578557052681219793855985721987122059226027384826362290142954899277677456345287043421222514102660502241046744438469939/24119865647041264656126156802116201335994724632936787664154456706009617662568070491176004345703125000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_lrg_dr16_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_restricted.ratios,dust_scalar030_f5.growth.f_sigma8",
+        "measures": {
+          "chi2": "43402638384801674424496578557052681219793855985721987122059226027384826362290142954899277677456345287043421222514102660502241046744438469939/24119865647041264656126156802116201335994724632936787664154456706009617662568070491176004345703125000000000000000000000000000000000000000000"
+        }
+      },
+      "no_template": {
+        "obligation_id": "no_template",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "regime.eboss_dr16_qso_template",
+          "detail": "`eboss_dr16_qso_bao_rsd` is conditioned on `eboss_dr16_quasar_full_shape` requiring `regime.eboss_dr16_qso_template`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "stat.eboss_dr16_qso_gaussian": {
+              "id": "stat.eboss_dr16_qso_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released BAO-plus Gaussian quasar consensus with its total covariance, including the modeling contributions assigned by eBOSS.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_dr16_qso_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_lcdm.ratios,dust_lcdm_f10.growth.f_sigma8",
+        "measures": {
+          "conditioning.missing.eboss_dr16_qso_bao_rsd": "regime.eboss_dr16_qso_template"
+        }
+      },
+      "qso_lcdm_f10": {
+        "obligation_id": "qso_lcdm_f10",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "1394ca6e0f417e6639818cfaa6bece3f4c54b911929ce5089ede3bb17697900f",
+          "data_sha256": "5f84d85889d4187f3987e7aec4f89803cb91badcbd5b205e19762ff9761f2f8e",
+          "uncertainty_sha256": "6aa58bb58e8e2571a4b8b21b471d65f1b4eb494c64439d59118cb107d20448b2",
+          "conditions_sha256": "fb7f234729486dbea332b0f3b0dcd38b2ff0e342c43d2f99876621ced9f3a7c1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [97122056070912996831/9223372036854775808, 194244112141825993663/18446744073709551616] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "stat.eboss_dr16_qso_gaussian": {
+              "id": "stat.eboss_dr16_qso_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released BAO-plus Gaussian quasar consensus with its total covariance, including the modeling contributions assigned by eBOSS.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_dr16_qso_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_lcdm.ratios,dust_lcdm_f10.growth.f_sigma8",
+        "measures": {
+          "chi2": {
+            "lo": "97122056070912996831/9223372036854775808",
+            "hi": "194244112141825993663/18446744073709551616"
+          }
+        }
+      },
+      "qso_lcdm_f15": {
+        "obligation_id": "qso_lcdm_f15",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "1394ca6e0f417e6639818cfaa6bece3f4c54b911929ce5089ede3bb17697900f",
+          "data_sha256": "5f84d85889d4187f3987e7aec4f89803cb91badcbd5b205e19762ff9761f2f8e",
+          "uncertainty_sha256": "6aa58bb58e8e2571a4b8b21b471d65f1b4eb494c64439d59118cb107d20448b2",
+          "conditions_sha256": "fb7f234729486dbea332b0f3b0dcd38b2ff0e342c43d2f99876621ced9f3a7c1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_dr16_quasar_full_shape(regime.eboss_dr16_qso_template,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "469cd949344b3dd3b8c581e6c4f2bb20e95973f1401d4176f584c4b0348a9c70",
+              "prediction_sha256": "364e5e7700e80ae3d2248e83090763ed94f48080f94f7b7ee46c9066a7413a00",
+              "covariance_sha256": "28bd0731398013d2b874d80a7cde549433d394a88651ebb9f5213f1afc94c0c9",
+              "axis_sha256": "50363861917d2faa37fa5772184504535021fa999e89303f61b994786060a820",
+              "value": {
+                "lo": "55946946838947110089/9223372036854775808",
+                "hi": "111893893677894220179/18446744073709551616"
+              },
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f15"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "stat.eboss_dr16_qso_gaussian": {
+              "id": "stat.eboss_dr16_qso_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released BAO-plus Gaussian quasar consensus with its total covariance, including the modeling contributions assigned by eBOSS.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_dr16_qso_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_lcdm.ratios,dust_lcdm_f15.growth.f_sigma8",
+        "measures": {
+          "chi2": {
+            "lo": "55946946838947110089/9223372036854775808",
+            "hi": "111893893677894220179/18446744073709551616"
+          }
+        }
+      },
+      "qso_lcdm_f5": {
+        "obligation_id": "qso_lcdm_f5",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "1394ca6e0f417e6639818cfaa6bece3f4c54b911929ce5089ede3bb17697900f",
+          "data_sha256": "5f84d85889d4187f3987e7aec4f89803cb91badcbd5b205e19762ff9761f2f8e",
+          "uncertainty_sha256": "6aa58bb58e8e2571a4b8b21b471d65f1b4eb494c64439d59118cb107d20448b2",
+          "conditions_sha256": "fb7f234729486dbea332b0f3b0dcd38b2ff0e342c43d2f99876621ced9f3a7c1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = [193814088373105526325/9223372036854775808, 387628176746211052651/18446744073709551616] lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f5"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "stat.eboss_dr16_qso_gaussian": {
+              "id": "stat.eboss_dr16_qso_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released BAO-plus Gaussian quasar consensus with its total covariance, including the modeling contributions assigned by eBOSS.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_dr16_qso_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_lcdm.ratios,dust_lcdm_f5.growth.f_sigma8",
+        "measures": {
+          "chi2": {
+            "lo": "193814088373105526325/9223372036854775808",
+            "hi": "387628176746211052651/18446744073709551616"
+          }
+        }
+      },
+      "qso_scalar025_f10": {
+        "obligation_id": "qso_scalar025_f10",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "1394ca6e0f417e6639818cfaa6bece3f4c54b911929ce5089ede3bb17697900f",
+          "data_sha256": "5f84d85889d4187f3987e7aec4f89803cb91badcbd5b205e19762ff9761f2f8e",
+          "uncertainty_sha256": "6aa58bb58e8e2571a4b8b21b471d65f1b4eb494c64439d59118cb107d20448b2",
+          "conditions_sha256": "fb7f234729486dbea332b0f3b0dcd38b2ff0e342c43d2f99876621ced9f3a7c1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_dr16_quasar_full_shape(regime.eboss_dr16_qso_template,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "469cd949344b3dd3b8c581e6c4f2bb20e95973f1401d4176f584c4b0348a9c70",
+              "prediction_sha256": "b9d229e4bae814f75e7e24333d9e0234b8ba77e8dbb80a471be2543de6c85e1e",
+              "covariance_sha256": "28bd0731398013d2b874d80a7cde549433d394a88651ebb9f5213f1afc94c0c9",
+              "axis_sha256": "50363861917d2faa37fa5772184504535021fa999e89303f61b994786060a820",
+              "value": "135072219504359901476770447947516357344676889773718806841036416286293600504295630321737191/71441110974923113550209124048067071700225000000000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar025_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "stat.eboss_dr16_qso_gaussian": {
+              "id": "stat.eboss_dr16_qso_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released BAO-plus Gaussian quasar consensus with its total covariance, including the modeling contributions assigned by eBOSS.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_dr16_qso_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_b4_05_12345.ratios,dust_scalar025_f10.growth.f_sigma8",
+        "measures": {
+          "chi2": "135072219504359901476770447947516357344676889773718806841036416286293600504295630321737191/71441110974923113550209124048067071700225000000000000000000000000000000000000000000000000"
+        }
+      },
+      "qso_scalar025_f15": {
+        "obligation_id": "qso_scalar025_f15",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "1394ca6e0f417e6639818cfaa6bece3f4c54b911929ce5089ede3bb17697900f",
+          "data_sha256": "5f84d85889d4187f3987e7aec4f89803cb91badcbd5b205e19762ff9761f2f8e",
+          "uncertainty_sha256": "6aa58bb58e8e2571a4b8b21b471d65f1b4eb494c64439d59118cb107d20448b2",
+          "conditions_sha256": "fb7f234729486dbea332b0f3b0dcd38b2ff0e342c43d2f99876621ced9f3a7c1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_dr16_quasar_full_shape(regime.eboss_dr16_qso_template,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "469cd949344b3dd3b8c581e6c4f2bb20e95973f1401d4176f584c4b0348a9c70",
+              "prediction_sha256": "8e97febdcba89797adcc178332bc1ef2efa98fe572b2d53a16e0b06a35dfdc0f",
+              "covariance_sha256": "28bd0731398013d2b874d80a7cde549433d394a88651ebb9f5213f1afc94c0c9",
+              "axis_sha256": "50363861917d2faa37fa5772184504535021fa999e89303f61b994786060a820",
+              "value": "27211036057316170332603617652922734448538040122180689076941225043140590596537686321737191/71441110974923113550209124048067071700225000000000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar025_f15"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "stat.eboss_dr16_qso_gaussian": {
+              "id": "stat.eboss_dr16_qso_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released BAO-plus Gaussian quasar consensus with its total covariance, including the modeling contributions assigned by eBOSS.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_dr16_qso_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_b4_05_12345.ratios,dust_scalar025_f15.growth.f_sigma8",
+        "measures": {
+          "chi2": "27211036057316170332603617652922734448538040122180689076941225043140590596537686321737191/71441110974923113550209124048067071700225000000000000000000000000000000000000000000000000"
+        }
+      },
+      "qso_scalar025_f5": {
+        "obligation_id": "qso_scalar025_f5",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "1394ca6e0f417e6639818cfaa6bece3f4c54b911929ce5089ede3bb17697900f",
+          "data_sha256": "5f84d85889d4187f3987e7aec4f89803cb91badcbd5b205e19762ff9761f2f8e",
+          "uncertainty_sha256": "6aa58bb58e8e2571a4b8b21b471d65f1b4eb494c64439d59118cb107d20448b2",
+          "conditions_sha256": "fb7f234729486dbea332b0f3b0dcd38b2ff0e342c43d2f99876621ced9f3a7c1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 611539666338069931397153281843790091210145867348564064873934908199242020783513342321737191/71441110974923113550209124048067071700225000000000000000000000000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar025_f5"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "stat.eboss_dr16_qso_gaussian": {
+              "id": "stat.eboss_dr16_qso_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released BAO-plus Gaussian quasar consensus with its total covariance, including the modeling contributions assigned by eBOSS.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_dr16_qso_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_des_b4_05_12345.ratios,dust_scalar025_f5.growth.f_sigma8",
+        "measures": {
+          "chi2": "611539666338069931397153281843790091210145867348564064873934908199242020783513342321737191/71441110974923113550209124048067071700225000000000000000000000000000000000000000000000000"
+        }
+      },
+      "qso_scalar030_f10": {
+        "obligation_id": "qso_scalar030_f10",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "1394ca6e0f417e6639818cfaa6bece3f4c54b911929ce5089ede3bb17697900f",
+          "data_sha256": "5f84d85889d4187f3987e7aec4f89803cb91badcbd5b205e19762ff9761f2f8e",
+          "uncertainty_sha256": "6aa58bb58e8e2571a4b8b21b471d65f1b4eb494c64439d59118cb107d20448b2",
+          "conditions_sha256": "fb7f234729486dbea332b0f3b0dcd38b2ff0e342c43d2f99876621ced9f3a7c1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_dr16_quasar_full_shape(regime.eboss_dr16_qso_template,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "469cd949344b3dd3b8c581e6c4f2bb20e95973f1401d4176f584c4b0348a9c70",
+              "prediction_sha256": "dc791c93fba3f014f4d3932171c7c64f09e1d8f4835571a2e365b3775836ebe1",
+              "covariance_sha256": "28bd0731398013d2b874d80a7cde549433d394a88651ebb9f5213f1afc94c0c9",
+              "axis_sha256": "50363861917d2faa37fa5772184504535021fa999e89303f61b994786060a820",
+              "value": "632086731321205798394021352902752254225958052086310249000169760939970399033562759992300577044073438717689/114305777559876981680334598476907314720360000000000000000000000000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar030_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "stat.eboss_dr16_qso_gaussian": {
+              "id": "stat.eboss_dr16_qso_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released BAO-plus Gaussian quasar consensus with its total covariance, including the modeling contributions assigned by eBOSS.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_dr16_qso_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_restricted.ratios,dust_scalar030_f10.growth.f_sigma8",
+        "measures": {
+          "chi2": "632086731321205798394021352902752254225958052086310249000169760939970399033562759992300577044073438717689/114305777559876981680334598476907314720360000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "qso_scalar030_f15": {
+        "obligation_id": "qso_scalar030_f15",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "1394ca6e0f417e6639818cfaa6bece3f4c54b911929ce5089ede3bb17697900f",
+          "data_sha256": "5f84d85889d4187f3987e7aec4f89803cb91badcbd5b205e19762ff9761f2f8e",
+          "uncertainty_sha256": "6aa58bb58e8e2571a4b8b21b471d65f1b4eb494c64439d59118cb107d20448b2",
+          "conditions_sha256": "fb7f234729486dbea332b0f3b0dcd38b2ff0e342c43d2f99876621ced9f3a7c1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "compared",
+            "record": {
+              "metric": "chi2",
+              "conditioning": "eboss_dr16_quasar_full_shape(regime.eboss_dr16_qso_template,regime.template_near_fiducial,ontology.cold_dark_matter)",
+              "observation_sha256": "469cd949344b3dd3b8c581e6c4f2bb20e95973f1401d4176f584c4b0348a9c70",
+              "prediction_sha256": "639d261689683492a37b9b03dc849a3d572aa4078f0e54819f9f6cac0c05b59d",
+              "covariance_sha256": "28bd0731398013d2b874d80a7cde549433d394a88651ebb9f5213f1afc94c0c9",
+              "axis_sha256": "50363861917d2faa37fa5772184504535021fa999e89303f61b994786060a820",
+              "value": "268236246353277956102789568703509933672271079507000775500621305627221931502223397647408513044073438717689/114305777559876981680334598476907314720360000000000000000000000000000000000000000000000000000000000000000",
+              "unit": "1"
+            }
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar030_f15"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "stat.eboss_dr16_qso_gaussian": {
+              "id": "stat.eboss_dr16_qso_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released BAO-plus Gaussian quasar consensus with its total covariance, including the modeling contributions assigned by eBOSS.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_dr16_qso_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_restricted.ratios,dust_scalar030_f15.growth.f_sigma8",
+        "measures": {
+          "chi2": "268236246353277956102789568703509933672271079507000775500621305627221931502223397647408513044073438717689/114305777559876981680334598476907314720360000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "qso_scalar030_f5": {
+        "obligation_id": "qso_scalar030_f5",
+        "comparison_inputs": {
+          "units": [
+            "1"
+          ],
+          "rows_sha256": "1394ca6e0f417e6639818cfaa6bece3f4c54b911929ce5089ede3bb17697900f",
+          "data_sha256": "5f84d85889d4187f3987e7aec4f89803cb91badcbd5b205e19762ff9761f2f8e",
+          "uncertainty_sha256": "6aa58bb58e8e2571a4b8b21b471d65f1b4eb494c64439d59118cb107d20448b2",
+          "conditions_sha256": "fb7f234729486dbea332b0f3b0dcd38b2ff0e342c43d2f99876621ced9f3a7c1"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "declared_budget_exceeded",
+            "method": "statistical_comparison",
+            "witness": "chi2 = 1632003689307675563887586279247473517615587759369695089206237297541166379379965759123128689044073438717689/114305777559876981680334598476907314720360000000000000000000000000000000000000000000000000000000000000000 lies outside the declared acceptance budget"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.eboss_dr16_qso_template": {
+              "id": "regime.eboss_dr16_qso_template",
+              "kind": "regime_approximation",
+              "statement": "The fiducial pre-reconstruction quasar full-shape BAO and velocity templates apply, including the treatment of quasar bias, redshift errors and redshift-space distortions.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_scalar030_f5"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            },
+            "stat.eboss_dr16_qso_gaussian": {
+              "id": "stat.eboss_dr16_qso_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released BAO-plus Gaussian quasar consensus with its total covariance, including the modeling contributions assigned by eBOSS.",
+              "introduced_by": "eboss_dr16_qso_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "eboss_dr16_qso_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "bridge_id": "history_restricted.ratios,dust_scalar030_f5.growth.f_sigma8",
+        "measures": {
+          "chi2": "1632003689307675563887586279247473517615587759369695089206237297541166379379965759123128689044073438717689/114305777559876981680334598476907314720360000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "shared_cmass": {
+        "obligation_id": "shared_cmass",
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "unknown_dataset_dependence",
+          "detail": "`boss_dr12_bao_rsd` and `eboss_lrg_dr16_bao_rsd` both read the opaque lineage tag `benchmark.boss_dr12_high_z_cmass`, so the joint comparison would count it twice"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.growth_normalization": {
+              "id": "calibration.growth_normalization",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit sigma8 today on the complete BOSS vector for this background and starting mode. BOSS is training. Each other vector is a separate, conditional check.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "calibration.unknown_scale": {
+              "id": "calibration.unknown_scale",
+              "kind": "calibration_and_instrument",
+              "statement": "Fit one arbitrary positive amplitude c/(H0 rd) with no sound horizon calculation or prior.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "numeric.integration": {
+              "id": "numeric.integration",
+              "kind": "numerical_approximation",
+              "statement": "Analytic integrals for polynomial histories, composite GL8 for controls. Each score is checked separately against numerical quadrature.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "ontology.cold_dark_matter": {
+              "id": "ontology.cold_dark_matter",
+              "kind": "physical_ontology",
+              "statement": "Cold dark matter contributes pressureless matter density omega_c.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.boss_dr12_reconstruction_and_rsd": {
+              "id": "regime.boss_dr12_reconstruction_and_rsd",
+              "kind": "regime_approximation",
+              "statement": "Use the BOSS DR12 fiducial clustering template and velocity response for the joint post-reconstruction BAO and pre-reconstruction full-shape analyses.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "regime.eboss_gr_reconstruction": {
+              "id": "regime.eboss_gr_reconstruction",
+              "kind": "regime_approximation",
+              "statement": "The DR16 LRG consensus uses a fiducial flat LCDM full-shape template and a GR-based BAO reconstruction.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            },
+            "regime.geometry": {
+              "id": "regime.geometry",
+              "kind": "regime_approximation",
+              "statement": "Flat FLRW, standard redshift and proper time, photon number conserved. Restrict to 0 <= z <= 2.5.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "regime.growth_ode": {
+              "id": "regime.growth_ode",
+              "kind": "regime_approximation",
+              "statement": "Late flat GR, separately conserved pressureless matter and a smooth remainder on the survey scales. The factor D' is externally integrated in ln(a) and normalized by D(0). No primordial spectrum is inferred.",
+              "introduced_by": "dust_lcdm_f10"
+            },
+            "regime.template_near_fiducial": {
+              "id": "regime.template_near_fiducial",
+              "kind": "regime_approximation",
+              "statement": "Template-based BAO fits are valid only near the fiducial cosmology.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.boss_dr12_consensus_gaussian": {
+              "id": "stat.boss_dr12_consensus_gaussian",
+              "kind": "statistical_model",
+              "statement": "Use the released joint Gaussian consensus covariance, including the statistical and modeling systematic variance specified in Alam et al. Sections 7.4 and 8.",
+              "introduced_by": "boss_dr12_bao_rsd"
+            },
+            "stat.gaussian_compressed": {
+              "id": "stat.gaussian_compressed",
+              "kind": "statistical_model",
+              "statement": "Gaussian likelihood approximation on compressed cosmological summaries.",
+              "introduced_by": "eboss_lrg_dr16_bao_rsd"
+            }
+          }
+        },
+        "active_biases": [
+          "boss_dr12_bao_rsd.noise",
+          "eboss_lrg_dr16_bao_rsd.noise"
+        ],
+        "checker_id": "gaussian_ldlt",
+        "measures": {
+          "overlap.class": "SharedLineage",
+          "overlap.count": "1",
+          "overlap.first": "benchmark.boss_dr12_high_z_cmass"
+        }
+      }
+    },
+    "expectations": {
+      "no_template": true,
+      "shared_cmass": true
+    }
+  }
+}
