@@ -1,0 +1,113 @@
+-- E(z) = 1 + a*((1+z)^2-1) + b*((1+z)^3-1), a,b >= 0.
+-- In a window, let Y be the reciprocal of the mean of 1/E.
+-- The harmonic mean is superadditive and the arithmetic mean is an
+-- upper bound. Hence each outer Y is bounded below by the same
+-- combination of the component harmonic means and the middle Y is
+-- bounded above by the combination of the arithmetic means.
+-- For a match with any scale, the three m_i Y_i must agree within a
+-- factor exp(0.02) even allowing both rate predictions 0.005 in ln units.
+-- Weight the low and high bins by 0.256 and 0.744. Check a violation
+-- for every coefficient separately. The mean inequalities and their
+-- use for arbitrary coefficients are mathematical premises.
+def weight = 0.256
+def allowance = exp(0.02)
+def atom2(z)=(1+z)^2-1
+claim bound_0_2:
+    integral(z in range(0.2,0.4),1/atom2(z)) < 1.515349509/5
+  expect conditional_result
+  by certified_quadrature
+claim bound_1_2:
+    integral(z in range(1.6,1.8),atom2(z)) < 6.293343333/5
+  expect conditional_result
+  by certified_quadrature
+claim bound_2_2:
+    integral(z in range(2.6,2.8),1/atom2(z)) < 0.078880894/5
+  expect conditional_result
+  by certified_quadrature
+def atom3(z)=(1+z)^3-1
+claim bound_0_3:
+    integral(z in range(0.2,0.4),1/atom3(z)) < 0.879299399/5
+  expect conditional_result
+  by certified_quadrature
+claim bound_1_3:
+    integral(z in range(1.6,1.8),atom3(z)) < 18.710010000/5
+  expect conditional_result
+  by certified_quadrature
+claim bound_2_3:
+    integral(z in range(2.6,2.8),1/atom3(z)) < 0.020180729/5
+  expect conditional_result
+  by certified_quadrature
+def r_reading_des(z) = 1/sqrt(1+0.31242804847626976*((1+z)^3-1))
+claim low_reading_des_0:
+    integral(t in range(0.2,0.4),r_reading_des(t)) > 0.170654734741
+  expect conditional_result
+  by certified_quadrature
+claim high_reading_des_0:
+    integral(t in range(0.2,0.4),r_reading_des(t)) < 0.170655134741
+  expect conditional_result
+  by certified_quadrature
+claim low_reading_des_1:
+    integral(t in range(1.6,1.8),r_reading_des(t)) > 0.076536288444
+  expect conditional_result
+  by certified_quadrature
+claim high_reading_des_1:
+    integral(t in range(1.6,1.8),r_reading_des(t)) < 0.076536688444
+  expect conditional_result
+  by certified_quadrature
+claim low_reading_des_2:
+    integral(t in range(2.6,2.8),r_reading_des(t)) > 0.049236954903
+  expect conditional_result
+  by certified_quadrature
+claim high_reading_des_2:
+    integral(t in range(2.6,2.8),r_reading_des(t)) < 0.049237354903
+  expect conditional_result
+  by certified_quadrature
+claim contrast_des_0:
+    weight*0.170654734741*1+(1-weight)*0.049236954903*1 > allowance*0.076536688444*1
+  expect conditional_result
+  by interval_enclosure
+claim contrast_des_2:
+    weight*0.170654734741*(1/1.515349509)+(1-weight)*0.049236954903*(1/0.078880894) > allowance*0.076536688444*6.293343333
+  expect conditional_result
+  by interval_enclosure
+claim contrast_des_3:
+    weight*0.170654734741*(1/0.879299399)+(1-weight)*0.049236954903*(1/0.020180729) > allowance*0.076536688444*18.710010000
+  expect conditional_result
+  by interval_enclosure
+def r_reading_des_step(z) = 1/sqrt(1+0.30203706630925636*((1+z)^3-1))
+claim low_reading_des_step_0:
+    integral(t in range(0.2,0.4),r_reading_des_step(t)) > 0.171424931010
+  expect conditional_result
+  by certified_quadrature
+claim high_reading_des_step_0:
+    integral(t in range(0.2,0.4),r_reading_des_step(t)) < 0.171425331010
+  expect conditional_result
+  by certified_quadrature
+claim low_reading_des_step_1:
+    integral(t in range(1.6,1.8),r_reading_des_step(t)) > 0.077645861656
+  expect conditional_result
+  by certified_quadrature
+claim high_reading_des_step_1:
+    integral(t in range(1.6,1.8),r_reading_des_step(t)) < 0.077646261656
+  expect conditional_result
+  by certified_quadrature
+claim low_reading_des_step_2:
+    integral(t in range(2.6,2.8),r_reading_des_step(t)) > 0.050024542017
+  expect conditional_result
+  by certified_quadrature
+claim high_reading_des_step_2:
+    integral(t in range(2.6,2.8),r_reading_des_step(t)) < 0.050024942017
+  expect conditional_result
+  by certified_quadrature
+claim contrast_des_step_0:
+    weight*0.171424931010*1+(1-weight)*0.050024542017*1 > allowance*0.077646261656*1
+  expect conditional_result
+  by interval_enclosure
+claim contrast_des_step_2:
+    weight*0.171424931010*(1/1.515349509)+(1-weight)*0.050024542017*(1/0.078880894) > allowance*0.077646261656*6.293343333
+  expect conditional_result
+  by interval_enclosure
+claim contrast_des_step_3:
+    weight*0.171424931010*(1/0.879299399)+(1-weight)*0.050024542017*(1/0.020180729) > allowance*0.077646261656*18.710010000
+  expect conditional_result
+  by interval_enclosure
