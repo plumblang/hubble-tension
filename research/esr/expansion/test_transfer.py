@@ -77,3 +77,29 @@ class Retrospective(unittest.TestCase):
                 self.assertAlmostEqual(float(v["above_lcdm"]), 0, delta=1e-6)
             elif v["model"] == "p1_148":
                 self.assertEqual(float(v["above_lcdm"]) < 0, v["sample"] == "desi")
+
+    def test_offset_cases(self):
+        def passed(files):
+            return {
+                r["model"]
+                for f in files
+                for r in rows(f)
+                if r["status"] == "consistent"
+            }
+
+        common = passed(["menu_audits", "monotone_audits"])
+        shifted = passed(["offset_audits"])
+        self.assertEqual(
+            (len(common), len(shifted), len(common & shifted)), (180, 203, 177)
+        )
+        offset = rows("offset_audits")
+        self.assertEqual(
+            {r["model"] for r in offset}, set(r["model"] for r in rows("transfer"))
+        )
+        for r in offset:
+            self.assertEqual(len(r["body_sha256"]), 64)
+            self.assertLess(float(r["max_score_diff"]), 1e-5)
+            self.assertEqual(r["status"] == "consistent", not r["first_conflict"])
+        for r in rows("transfer"):
+            if float(r["worst"]) <= 1:
+                self.assertIn(r["model"], common & shifted)
