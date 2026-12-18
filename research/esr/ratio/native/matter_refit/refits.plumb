@@ -1,0 +1,1465 @@
+-- Formal dust limit, no radiation. u=sqrt(a), S=w+(1-w)*u^6,
+-- y=sqrt(S), L=1+2 b integral from u to 1 of 1/y, L'= -2b/y.
+-- B=E^2*a^3. The total enthalpy per x^3 is C=B-u B'/6.
+def B(S,L) = S*L^4
+def C(u,w,b,L,y) = w*L^4+4*b*u*y*L^3/3
+def horizon(w) = integral(u in range(0,1),2/sqrt(w+(1-w)*u^6))
+def limit(w,b) = 1+b*horizon(w)
+def matter(w,b) = w*limit(w,b)^4
+-- Check the sign condition as in matter.plumb, now point by point.
+-- Below limit the residual is a scalar for b<0 and constant when b=0.
+-- Growth transfers, ODE and whitening are premises as before.
+-- Compare the six sums of squared whitened residuals at one common
+-- amplitude. An excess at a minimax point is only a point failure.
+claim edge_nominal_free_minimax:
+    limit(0.5477753315527361,-0.10403562005942786)>0.7316191909999198
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_free_minimax:
+    0.7316191909999198>0 and -0.10403562005942786<=0 and 0.5477753315527361>0 and 0.5477753315527361<1 and
+    2*0.5477753315527361*(1+0.7316191909999198+0.7316191909999198^2+0.7316191909999198^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_minimax_boss:
+    ((((1.231959556903353)^2 + (0.9788168347562056)^2) + ((-2.552536285711143)^2 + (-0.290379430392748)^2)) + (((-0.2229844999313206)^2 + (0.3270898749513168)^2) + ((0.5094884374099891)^2 + ((-0.30620525263603576)^2 + (0.09875394820755076)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_minimax_qso:
+    ((-0.6224404180944829)^2 + ((-1.2094382341280234)^2 + (-1.6606823633581007)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_minimax_lrg:
+    ((-0.8181094712322048)^2 + ((-0.4670712794028186)^2 + (-0.7416606697661069)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_minimax_wiggle:
+    (((0.5990593214739985)^2 + ((1.5514437216645134)^2 + (0.07715445572216087)^2)) + ((-0.3103778846779944)^2 + ((-0.6785235076799313)^2 + (-1.5034661795513167)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_minimax_desi:
+    (-1.1556333287095666)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_minimax_said:
+    (1.5049280164437087)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_free_des:
+    limit(0.38786428898315073,-0.04210105363112829)>0.8747087371684269
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_free_des:
+    0.8747087371684269>0 and -0.04210105363112829<=0 and 0.38786428898315073>0 and 0.38786428898315073<1 and
+    2*0.38786428898315073*(1+0.8747087371684269+0.8747087371684269^2+0.8747087371684269^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_boss:
+    ((((-0.02293775059897113)^2 + (1.3922554597566337)^2) + ((-1.8377827662768091)^2 + (-0.7634652636720263)^2)) + (((-0.3420575969041992)^2 + (0.6831291193667347)^2) + ((0.13690011768496155)^2 + ((-0.4518692035491251)^2 + (0.3702570690546049)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_qso:
+    ((-0.6799317903467875)^2 + ((-1.0660810313539548)^2 + (-2.4932157804199835)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_lrg:
+    ((-1.3543787311475977)^2 + ((-0.21141190979134994)^2 + (-0.5708724590996103)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_wiggle:
+    (((0.42512693791589024)^2 + ((1.362353041938652)^2 + (-0.07105284086799891)^2)) + ((0.05587358147211089)^2 + ((-0.4321288582631979)^2 + (-1.2145318534674638)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_desi:
+    (-0.9236278450768268)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_said:
+    (1.9598420331702955)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_free_des_step:
+    limit(0.32800697467892875,-0.02086344368361694)>0.933503435589505
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_free_des_step:
+    0.933503435589505>0 and -0.02086344368361694<=0 and 0.32800697467892875>0 and 0.32800697467892875<1 and
+    2*0.32800697467892875*(1+0.933503435589505+0.933503435589505^2+0.933503435589505^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_step_boss:
+    ((((-1.0329120220347145)^2 + (1.9404678127755959)^2) + ((-1.498894037700075)^2 + (-1.2688164293431248)^2)) + (((-0.2354300549543244)^2 + (0.9038351925095529)^2) + ((-0.2861797544156775)^2 + ((-0.4003837790948122)^2 + (0.5799512407856839)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_step_qso:
+    ((-0.8099757629519375)^2 + ((-0.8793969470836484)^2 + (-2.5269667993014795)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_step_lrg:
+    ((-1.9131478643294852)^2 + ((-0.27532243824255465)^2 + (-0.4588413776476461)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_step_wiggle:
+    (((0.33274445676869246)^2 + ((1.2463583522285813)^2 + (-0.1676266691090936)^2)) + ((0.1891885412328161)^2 + ((-0.279023897748012)^2 + (-1.0211325611441453)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_step_desi:
+    (-0.9181956370348219)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_des_step_said:
+    (1.9598420331679023)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_free_small:
+    limit(0.4987130385141467,-0.07775589990153464)>0.7914224592693936
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_free_small:
+    0.7914224592693936>0 and -0.07775589990153464<=0 and 0.4987130385141467>0 and 0.4987130385141467<1 and
+    2*0.4987130385141467*(1+0.7914224592693936+0.7914224592693936^2+0.7914224592693936^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_small_boss:
+    ((((1.1848861831206834)^2 + (0.9407384296991886)^2) + ((-2.349814765389027)^2 + (-0.27454828382051805)^2)) + (((-0.24756589390676337)^2 + (0.367085153487003)^2) + ((0.5235219910955576)^2 + ((-0.3093081554026406)^2 + (0.09137568193416454)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_small_qso:
+    ((-0.6739178093580894)^2 + ((-1.424574741929894)^2 + (-2.308978674598994)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_small_lrg:
+    ((-0.8197695005712139)^2 + ((-0.45524732666643686)^2 + (-0.7564162224705016)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_small_wiggle:
+    (((0.5818673079378172)^2 + ((1.546469090872858)^2 + (0.07949376384610544)^2)) + ((-0.1906496003277226)^2 + ((-0.6935682444091005)^2 + (-1.5408143915237484)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_small_desi:
+    (-0.9368893217717529)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_small_said:
+    (1.959842035263802)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_free_large:
+    limit(0.2832421431366287,-0.004009639733048134)>0.9864353530524851
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_free_large:
+    0.9864353530524851>0 and -0.004009639733048134<=0 and 0.2832421431366287>0 and 0.2832421431366287<1 and
+    2*0.2832421431366287*(1+0.9864353530524851+0.9864353530524851^2+0.9864353530524851^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_large_boss:
+    ((((-1.4503060532719323)^2 + (2.0296650120445103)^2) + ((-1.3094679861744236)^2 + (-1.3919846652174463)^2)) + (((-0.3981249706867232)^2 + (1.023906825534444)^2) + ((-0.3609803847675917)^2 + ((-0.5933410256054181)^2 + (0.6769630059834443)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_large_qso:
+    ((-0.667900400981328)^2 + ((-0.5116359625437844)^2 + (-2.66591421878569)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_large_lrg:
+    ((-2.0257429031926897)^2 + ((0.03788177455642531)^2 + (-0.3857013002456935)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_large_wiggle:
+    (((0.25905566513122336)^2 + ((1.149161365421133)^2 + (-0.24986359159776453)^2)) + ((0.29107367533716666)^2 + ((-0.15287834058324765)^2 + (-0.8595011428329796)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_large_desi:
+    (-0.9149462838972139)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_free_large_said:
+    (1.959842033123958)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_low_minimax:
+    limit(0.5215727875411049,-0.08782540787121108)>0.7687613159767043
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_low_minimax:
+    0.7687613159767043>0 and -0.08782540787121108<=0 and 0.5215727875411049>0 and 0.5215727875411049<1 and
+    2*0.5215727875411049*(1+0.7687613159767043+0.7687613159767043^2+0.7687613159767043^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_minimax_boss:
+    ((((1.253611259425848)^2 + (0.9525806216934302)^2) + ((-2.438054610416737)^2 + (-0.26926290062859)^2)) + (((-0.2093905234476421)^2 + (0.338244192259218)^2) + ((0.5236945129298648)^2 + ((-0.2759924911130483)^2 + (0.08028918357621834)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_minimax_qso:
+    ((-0.6794336935896078)^2 + ((-1.4043855931141835)^2 + (-2.1019935462536385)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_minimax_lrg:
+    ((-0.8103980702492466)^2 + ((-0.5094795421525339)^2 + (-0.7634273617108402)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_minimax_wiggle:
+    (((0.5992665496502366)^2 + ((1.562200374386027)^2 + (0.09049111039120812)^2)) + ((-0.24263096736277964)^2 + ((-0.708562867414783)^2 + (-1.554464662645406)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_minimax_desi:
+    (-0.9979459386463404)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_minimax_said:
+    (1.8351688707427745)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_low_des:
+    limit(0.4313427723030885,-0.05656496298453023)>0.8388692389388728
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_low_des:
+    0.8388692389388728>0 and -0.05656496298453023<=0 and 0.4313427723030885>0 and 0.4313427723030885<1 and
+    2*0.4313427723030885*(1+0.8388692389388728+0.8388692389388728^2+0.8388692389388728^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_boss:
+    ((((0.6244124810737465)^2 + (1.0664272387103588)^2) + ((-2.0721466248430818)^2 + (-0.452184041520221)^2)) + (((-0.3929527612274787)^2 + (0.5334028798969762)^2) + ((0.39669370052001257)^2 + ((-0.47249639220186285)^2 + (0.22978852372927575)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_qso:
+    ((-0.6009037501385829)^2 + ((-1.17410540103697)^2 + (-2.4648229380170035)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_lrg:
+    ((-1.0079906749863043)^2 + ((-0.1907540296864753)^2 + (-0.6518463921930108)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_wiggle:
+    (((0.4888448430061871)^2 + ((1.439024971499047)^2 + (-0.007977266804645486)^2)) + ((-0.04203312685406747)^2 + ((-0.5390426338138584)^2 + (-1.348438452656678)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_desi:
+    (-0.9284576881815366)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_said:
+    (1.959842033057213)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_low_des_step:
+    limit(0.43134277229242013,-0.056564962980483885)>0.8388692389487545
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_low_des_step:
+    0.8388692389487545>0 and -0.056564962980483885<=0 and 0.43134277229242013>0 and 0.43134277229242013<1 and
+    2*0.43134277229242013*(1+0.8388692389487545+0.8388692389487545^2+0.8388692389487545^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_step_boss:
+    ((((0.6244100312687122)^2 + (1.0664294263373393)^2) + ((-2.0721461524964204)^2 + (-0.45218579943072035)^2)) + (((-0.3929512910241168)^2 + (0.5334032299171281)^2) + ((0.3966920754298227)^2 + ((-0.4724950507815851)^2 + (0.22978896627058498)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_step_qso:
+    ((-0.6009050972297323)^2 + ((-1.174106316485082)^2 + (-2.4648221735881815)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_step_lrg:
+    ((-1.007992728583772)^2 + ((-0.1907560874717589)^2 + (-0.6518462849452354)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_step_wiggle:
+    (((0.4888448429932383)^2 + ((1.4390249714842664)^2 + (-0.00797726681645561)^2)) + ((-0.04203312684671256)^2 + ((-0.5390426338011135)^2 + (-1.3484384526498445)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_step_desi:
+    (-0.9284576881709672)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_low_des_step_said:
+    (1.959842033075061)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_high_minimax:
+    limit(0.3311148749315708,-0.026269668621831017)>0.916593860018322
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_high_minimax:
+    0.916593860018322>0 and -0.026269668621831017<=0 and 0.3311148749315708>0 and 0.3311148749315708<1 and
+    2*0.3311148749315708*(1+0.916593860018322+0.916593860018322^2+0.916593860018322^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_minimax_boss:
+    ((((-1.1018504946373369)^2 + (1.9561749777960384)^2) + ((-1.520743113417349)^2 + (-1.2919275127798548)^2)) + (((-0.26787004501577777)^2 + (0.9267526507956665)^2) + ((-0.3007833729375621)^2 + ((-0.4407764805778998)^2 + (0.6165043031652941)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_minimax_qso:
+    ((-0.7663591975824725)^2 + ((-0.7472162995002761)^2 + (-2.2961421711468533)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_minimax_lrg:
+    ((-1.930046236897769)^2 + ((-0.2116991476755022)^2 + (-0.421417366464625)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_minimax_wiggle:
+    (((0.3205979763311504)^2 + ((1.2284240172196084)^2 + (-0.1843261887150329)^2)) + ((0.1779983647681667)^2 + ((-0.234933490325186)^2 + (-0.9598810934318166)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_minimax_desi:
+    (-1.0042008728982215)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_minimax_said:
+    (1.776046731150959)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_high_des:
+    limit(0.33111487503293274,-0.02626966867097143)>0.9165938598727131
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_high_des:
+    0.9165938598727131>0 and -0.02626966867097143<=0 and 0.33111487503293274>0 and 0.33111487503293274<1 and
+    2*0.33111487503293274*(1+0.9165938598727131+0.9165938598727131^2+0.9165938598727131^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_boss:
+    ((((-0.23867644160366527)^2 + (1.1719103802392732)^2) + ((-1.748828908343205)^2 + (-0.6704069184140712)^2)) + (((-0.7942666485352697)^2 + (0.7499128307873725)^2) + ((0.27533637063887434)^2 + ((-0.9213309668988754)^2 + (0.4025906464178283)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_qso:
+    ((-0.2815732214282754)^2 + ((-0.4107914843233483)^2 + (-2.642715319661326)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_lrg:
+    ((-1.1996750042680497)^2 + ((0.5318526661481475)^2 + (-0.5189225187013287)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_wiggle:
+    (((0.32059797644422544)^2 + ((1.2284240173584824)^2 + (-0.1843261886031953)^2)) + ((0.1297759178087323)^2 + ((-0.2781874862270379)^2 + (-1.0138668391543193)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_desi:
+    (-1.0472027419950773)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_said:
+    (1.6906964500463129)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_high_des_step:
+    limit(0.33111487503293274,-0.02626966867097143)>0.9165938598727131
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_high_des_step:
+    0.9165938598727131>0 and -0.02626966867097143<=0 and 0.33111487503293274>0 and 0.33111487503293274<1 and
+    2*0.33111487503293274*(1+0.9165938598727131+0.9165938598727131^2+0.9165938598727131^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_step_boss:
+    ((((-0.23867644160366527)^2 + (1.1719103802392732)^2) + ((-1.748828908343205)^2 + (-0.6704069184140712)^2)) + (((-0.7942666485352697)^2 + (0.7499128307873725)^2) + ((0.27533637063887434)^2 + ((-0.9213309668988754)^2 + (0.4025906464178283)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_step_qso:
+    ((-0.2815732214282754)^2 + ((-0.4107914843233483)^2 + (-2.642715319661326)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_step_lrg:
+    ((-1.1996750042680497)^2 + ((0.5318526661481475)^2 + (-0.5189225187013287)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_step_wiggle:
+    (((0.32059797644422544)^2 + ((1.2284240173584824)^2 + (-0.1843261886031953)^2)) + ((0.1297759178087323)^2 + ((-0.2781874862270379)^2 + (-1.0138668391543193)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_step_desi:
+    (-1.0472027419950773)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_high_des_step_said:
+    (1.6906964500463129)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_nominal_lcdm_minimax:
+    limit(0.2752290149755146,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_nominal_lcdm_minimax:
+    0.999999999>0 and 0.0<=0 and 0.2752290149755146>0 and 0.2752290149755146<1 and
+    2*0.2752290149755146*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_lcdm_minimax_boss:
+    ((((-1.4246134879741352)^2 + (1.9660140789302767)^2) + ((-1.2850743954601487)^2 + (-1.3479759169392302)^2)) + (((-0.4705642607264096)^2 + (1.0299245137993875)^2) + ((-0.314559915386051)^2 + ((-0.6655650080121315)^2 + (0.6729882330834688)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim miss_nominal_lcdm_minimax_qso:
+    ((-0.6027323187583019)^2 + ((-0.4360381985346639)^2 + (-2.760729331799905)^2)) > 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_lcdm_minimax_lrg:
+    ((-1.9706428107632163)^2 + ((0.1535376116220809)^2 + (-0.3820026379707131)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_lcdm_minimax_wiggle:
+    (((0.24900253801575706)^2 + ((1.1357846826530806)^2 + (-0.26101405909640524)^2)) + ((0.31282820106767567)^2 + ((-0.13843859144783313)^2 + (-0.8417348121880565)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_nominal_lcdm_minimax_desi:
+    (-0.8934654848424928)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim miss_nominal_lcdm_minimax_said:
+    (2.0044842987480527)^2 > 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_wide_free_minimax:
+    limit(0.4581232969689432,-0.07525054613785964)>0.7909115820010516
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_free_minimax:
+    0.7909115820010516>0 and -0.07525054613785964<=0 and 0.4581232969689432>0 and 0.4581232969689432<1 and
+    2*0.4581232969689432*(1+0.7909115820010516+0.7909115820010516^2+0.7909115820010516^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_minimax_boss:
+    ((((0.5583700530602449)^2 + (1.1217587889581648)^2) + ((-2.0663792033938373)^2 + (-0.49387237107109216)^2)) + (((-0.38463984703258086)^2 + (0.6381011338463466)^2) + ((0.3624426308050293)^2 + ((-0.48118826698500666)^2 + (0.3799013983079621)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_minimax_qso:
+    ((-0.5537389901082627)^2 + ((-0.9614261136458901)^2 + (-1.7477497174899181)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_minimax_lrg:
+    ((-1.045894331834288)^2 + ((-0.1669397600691175)^2 + (-0.4908080325443297)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_minimax_wiggle:
+    (((0.48621878537648916)^2 + ((1.4260036199557216)^2 + (-0.023654471000585497)^2)) + ((-0.021617976531238304)^2 + ((-0.4079128223035183)^2 + (-1.1688995039135008)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_minimax_desi:
+    (-1.0401936423612737)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_minimax_said:
+    (1.7144235160858632)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_free_des:
+    limit(0.3599531812495156,-0.02203795759718641)>0.9323765136956879
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_free_des:
+    0.9323765136956879>0 and -0.02203795759718641<=0 and 0.3599531812495156>0 and 0.3599531812495156<1 and
+    2*0.3599531812495156*(1+0.9323765136956879+0.9323765136956879^2+0.9323765136956879^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_boss:
+    ((((0.40863325550039414)^2 + (0.9969137739583072)^2) + ((-1.3889958038091692)^2 + (-0.42384950019164175)^2)) + (((-0.5628847668530226)^2 + (0.9302016830742104)^2) + ((0.44461905662703577)^2 + ((-0.6348532538640769)^2 + (0.5780820009176505)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_qso:
+    ((-0.500944083225321)^2 + ((-1.1043647839995483)^2 + (-2.794729434629313)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_lrg:
+    ((-0.9960936241309105)^2 + ((0.11485868624813042)^2 + (-0.2847354726612849)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_wiggle:
+    (((0.4242873207824204)^2 + ((1.3689186254934544)^2 + (-0.061036341391445655)^2)) + ((0.419386188830878)^2 + ((-0.23116818503956915)^2 + (-0.9770699819139421)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_desi:
+    (-0.4424711140775366)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_said:
+    (2.9457532594804325)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_free_des_step:
+    limit(0.3020370665845179,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_free_des_step:
+    0.999999999>0 and 0.0<=0 and 0.3020370665845179>0 and 0.3020370665845179<1 and
+    2*0.3020370665845179*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_step_boss:
+    ((((-0.5830166144707154)^2 + (1.5381874120673176)^2) + ((-0.7068507808959177)^2 + (-0.9050146244986363)^2)) + (((-0.4351173750740624)^2 + (1.4086792339014218)^2) + ((0.04073550455881879)^2 + ((-0.5611579644485386)^2 + (1.0561358179473896)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_step_qso:
+    ((-0.6265399558814804)^2 + ((-0.9160334681734607)^2 + (-2.541172208936792)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_step_lrg:
+    ((-1.5465538219581472)^2 + ((0.05301114782690314)^2 + (0.11988702763319266)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_step_wiggle:
+    (((0.3353809629145991)^2 + ((1.2550121338220082)^2 + (-0.15623186134080774)^2)) + ((0.8017823411297591)^2 + ((0.12622516824412372)^2 + (-0.5292342733942691)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_step_desi:
+    (-0.1808535659169464)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_des_step_said:
+    (3.46095281283663)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_free_small:
+    limit(0.3754633389731264,-0.02876606073532578)>0.9132439056247037
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_free_small:
+    0.9132439056247037>0 and -0.02876606073532578<=0 and 0.3754633389731264>0 and 0.3754633389731264<1 and
+    2*0.3754633389731264*(1+0.9132439056247037+0.9132439056247037^2+0.9132439056247037^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_small_boss:
+    ((((0.5095633867377118)^2 + (0.9805431847650427)^2) + ((-1.9133228730559078)^2 + (-0.420254350476629)^2)) + (((-0.5528461167725118)^2 + (0.5398397131338012)^2) + ((0.4442021224103103)^2 + ((-0.6250768011767764)^2 + (0.17740173131859957)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_small_qso:
+    ((-0.5219302143156048)^2 + ((-1.1506222369102397)^2 + (-3.179619172808086)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_small_lrg:
+    ((-0.968738893111018)^2 + ((0.04813735584557882)^2 + (-0.7124725670445925)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_small_wiggle:
+    (((0.4427824310155575)^2 + ((1.3909953423388803)^2 + (-0.04328516559754827)^2)) + ((0.04714904598784889)^2 + ((-0.5495078280515128)^2 + (-1.3735719810062899)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_small_desi:
+    (-0.7819380862943544)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_small_said:
+    (2.26808420727995)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_free_large:
+    limit(0.27522901433502134,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_free_large:
+    0.999999999>0 and 0.0<=0 and 0.27522901433502134>0 and 0.27522901433502134<1 and
+    2*0.27522901433502134*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_large_boss:
+    ((((-1.4224886815495803)^2 + (1.964060090614941)^2) + ((-1.7169139419844028)^2 + (-1.368346398822036)^2)) + (((-0.49715812627714495)^2 + (0.6848354181873291)^2) + ((-0.3289175459653464)^2 + ((-0.6960764032653887)^2 + (0.30648454539995085)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_large_qso:
+    ((-0.6015279231923442)^2 + ((-0.43519606068881284)^2 + (-3.235390858441043)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_large_lrg:
+    ((-1.9688374754488762)^2 + ((0.1553885354221865)^2 + (-0.7803971093261954)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_large_wiggle:
+    (((0.24900253591699265)^2 + ((1.1357846797350164)^2 + (-0.261014061667256)^2)) + ((-0.005095410927883591)^2 + ((-0.42099892370366293)^2 + (-1.1937419591411138)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_large_desi:
+    (-1.1792663043076077)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_free_large_said:
+    (1.4368876468657192)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_low_minimax:
+    limit(0.5215727875443255,-0.08782540787371522)>0.7687613159707054
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_low_minimax:
+    0.7687613159707054>0 and -0.08782540787371522<=0 and 0.5215727875443255>0 and 0.5215727875443255<1 and
+    2*0.5215727875443255*(1+0.7687613159707054+0.7687613159707054^2+0.7687613159707054^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_minimax_boss:
+    ((((1.2536112594624322)^2 + (0.9525806216543624)^2) + ((-2.2822197307221606)^2 + (-0.2613473607151104)^2)) + (((-0.20025330884349385)^2 + (0.46366034681516394)^2) + ((0.5293731998281063)^2 + ((-0.2653612679104101)^2 + (0.21448530729746446)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_minimax_qso:
+    ((-0.6794336935499495)^2 + ((-1.404385593055686)^2 + (-1.9104678416016283)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_minimax_lrg:
+    ((-0.8103980702112004)^2 + ((-0.5094795420968906)^2 + (-0.6171096052182999)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_minimax_wiggle:
+    (((0.5992665496482653)^2 + ((1.5622003743819521)^2 + (0.09049111038709139)^2)) + ((-0.12764589599039425)^2 + ((-0.6049312646117203)^2 + (-1.4243894592630952)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_minimax_desi:
+    (-0.8937357369642628)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_minimax_said:
+    (2.0426809444694394)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_low_des:
+    limit(0.3783086405002987,-0.035313299853640505)>0.8938272547055389
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_low_des:
+    0.8938272547055389>0 and -0.035313299853640505<=0 and 0.3783086405002987>0 and 0.3783086405002987<1 and
+    2*0.3783086405002987*(1+0.8938272547055389+0.8938272547055389^2+0.8938272547055389^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_boss:
+    ((((0.3967789484631009)^2 + (1.0124748961578514)^2) + ((-2.1809130308968814)^2 + (-0.47390392825669314)^2)) + (((-0.6073612406073874)^2 + (0.37605081444935157)^2) + ((0.407030938063685)^2 + ((-0.6937490995925919)^2 + (0.017462684033283004)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_qso:
+    ((-0.46815315726093953)^2 + ((-0.9765366110494246)^2 + (-3.1774864632544912)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_lrg:
+    ((-1.002908985063054)^2 + ((0.13068663544712752)^2 + (-0.8923962974859757)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_wiggle:
+    (((0.42479921720622077)^2 + ((1.3646477672200397)^2 + (-0.06757835446936364)^2)) + ((-0.146581882846636)^2 + ((-0.651970076736825)^2 + (-1.4941585574699612)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_desi:
+    (-1.0596490822101963)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_said:
+    (1.6982768707749363)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_low_des_step:
+    limit(0.30318983410151656,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_low_des_step:
+    0.999999999>0 and 0.0<=0 and 0.30318983410151656>0 and 0.30318983410151656<1 and
+    2*0.30318983410151656*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_step_boss:
+    ((((-0.2470001180018993)^2 + (1.2486143323937635)^2) + ((-0.777883289826443)^2 + (-0.671048460561952)^2)) + (((-0.6172421825655686)^2 + (1.3508543873635341)^2) + ((0.25540970694726284)^2 + ((-0.7247882440767932)^2 + (0.9850954919838701)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_step_qso:
+    ((-0.4592006159078016)^2 + ((-0.8199856651327229)^2 + (-2.6673508081089823)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_step_lrg:
+    ((-1.274672889291939)^2 + ((0.30693448675864354)^2 + (0.09318950067671954)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_step_wiggle:
+    (((0.33903097901860524)^2 + ((1.260012471343911)^2 + (-0.1518483299325565)^2)) + ((0.7941802026730533)^2 + ((0.11253232140685024)^2 + (-0.5469643398025075)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_step_desi:
+    (-0.17622125794333066)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_low_des_step_said:
+    (3.47192594654339)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_high_minimax:
+    limit(0.33111487493158515,-0.026269668621837428)>0.916593860018303
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_high_minimax:
+    0.916593860018303>0 and -0.026269668621837428<=0 and 0.33111487493158515>0 and 0.33111487493158515<1 and
+    2*0.33111487493158515*(1+0.916593860018303+0.916593860018303^2+0.916593860018303^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_minimax_boss:
+    ((((-0.9341345799469849)^2 + (1.8026165473017206)^2) + ((-1.4035202096528012)^2 + (-1.1629037104572226)^2)) + (((-0.36145545105754734)^2 + (1.0222879139480943)^2) + ((-0.1828871424557455)^2 + ((-0.5238314427786191)^2 + (0.7132574763183752)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_minimax_qso:
+    ((-0.6721646105032201)^2 + ((-0.6818484915878318)^2 + (-2.177687178409361)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_minimax_lrg:
+    ((-1.7881340941795336)^2 + ((-0.06722599964631727)^2 + (-0.2899312563755243)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_minimax_wiggle:
+    (((0.3205979763311674)^2 + ((1.2284240172196346)^2 + (-0.18432618871501633)^2)) + ((0.2876265309604987)^2 + ((-0.1366005236218334)^2 + (-0.8371507324040585)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_minimax_desi:
+    (-0.9064410877030938)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_minimax_said:
+    (1.9700807422385378)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_high_des:
+    limit(0.33111487503293274,-0.02626966867097143)>0.9165938598727131
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_high_des:
+    0.9165938598727131>0 and -0.02626966867097143<=0 and 0.33111487503293274>0 and 0.33111487503293274<1 and
+    2*0.33111487503293274*(1+0.9165938598727131+0.9165938598727131^2+0.9165938598727131^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_boss:
+    ((((-0.23867644160366527)^2 + (1.1719103802392732)^2) + ((-1.748828908343205)^2 + (-0.6704069184140712)^2)) + (((-0.7942666485352697)^2 + (0.7499128307873725)^2) + ((0.27533637063887434)^2 + ((-0.9213309668988754)^2 + (0.4025906464178283)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_qso:
+    ((-0.2815732214282754)^2 + ((-0.4107914843233483)^2 + (-2.642715319661326)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_lrg:
+    ((-1.1996750042680497)^2 + ((0.5318526661481475)^2 + (-0.5189225187013287)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_wiggle:
+    (((0.32059797644422544)^2 + ((1.2284240173584824)^2 + (-0.1843261886031953)^2)) + ((0.1297759178087323)^2 + ((-0.2781874862270379)^2 + (-1.0138668391543193)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_desi:
+    (-1.0472027419950773)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_said:
+    (1.6906964500463129)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_high_des_step:
+    limit(0.33111487503293274,-0.02626966867097143)>0.9165938598727131
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_high_des_step:
+    0.9165938598727131>0 and -0.02626966867097143<=0 and 0.33111487503293274>0 and 0.33111487503293274<1 and
+    2*0.33111487503293274*(1+0.9165938598727131+0.9165938598727131^2+0.9165938598727131^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_step_boss:
+    ((((-0.23867644160366527)^2 + (1.1719103802392732)^2) + ((-1.748828908343205)^2 + (-0.6704069184140712)^2)) + (((-0.7942666485352697)^2 + (0.7499128307873725)^2) + ((0.27533637063887434)^2 + ((-0.9213309668988754)^2 + (0.4025906464178283)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_step_qso:
+    ((-0.2815732214282754)^2 + ((-0.4107914843233483)^2 + (-2.642715319661326)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_step_lrg:
+    ((-1.1996750042680497)^2 + ((0.5318526661481475)^2 + (-0.5189225187013287)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_step_wiggle:
+    (((0.32059797644422544)^2 + ((1.2284240173584824)^2 + (-0.1843261886031953)^2)) + ((0.1297759178087323)^2 + ((-0.2781874862270379)^2 + (-1.0138668391543193)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_step_desi:
+    (-1.0472027419950773)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_high_des_step_said:
+    (1.6906964500463129)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_lcdm_minimax:
+    limit(0.27522901497554736,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_lcdm_minimax:
+    0.999999999>0 and 0.0<=0 and 0.27522901497554736>0 and 0.27522901497554736<1 and
+    2*0.27522901497554736*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_minimax_boss:
+    ((((-1.4246134879735657)^2 + (1.966014078930174)^2) + ((-1.119294754847017)^2 + (-1.3395552388498349)^2)) + (((-0.46084394546648993)^2 + (1.1624050190577424)^2) + ((-0.30849322034423104)^2 + ((-0.6542947658387752)^2 + (0.8136647142634033)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_minimax_qso:
+    ((-0.602732318758608)^2 + ((-0.43603819853547926)^2 + (-2.578601805562832)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_minimax_lrg:
+    ((-1.970642810763087)^2 + ((0.1535376116215356)^2 + (-0.22895655695355688)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_minimax_wiggle:
+    (((0.24900253801586364)^2 + ((1.1357846826532263)^2 + (-0.26101405909627046)^2)) + ((0.4349879781599086)^2 + ((-0.029866889349259636)^2 + (-0.7064786888617471)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_minimax_desi:
+    (-0.7836486535843441)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_minimax_said:
+    (2.2225790745495497)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_lcdm_des:
+    limit(0.31242804847626515,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_lcdm_des:
+    0.999999999>0 and 0.0<=0 and 0.31242804847626515>0 and 0.31242804847626515<1 and
+    2*0.31242804847626515*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_boss:
+    ((((0.08755297019827118)^2 + (1.061469634014792)^2) + ((-1.1957576851221947)^2 + (-0.5162035916172926)^2)) + (((-0.6720455210857943)^2 + (0.9961093178280076)^2) + ((0.38679232415319825)^2 + ((-0.759985348355893)^2 + (0.6025423558378594)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_qso:
+    ((-0.43538948479928335)^2 + ((-0.9521365465201208)^2 + (-3.240353421852452)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_lrg:
+    ((-1.0886894249115207)^2 + ((0.31923801637804655)^2 + (-0.2863314114519624)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_wiggle:
+    (((0.36809591510972856)^2 + ((1.2997229323971253)^2 + (-0.11706642487972675)^2)) + ((0.5166666412463038)^2 + ((-0.18500302637732838)^2 + (-0.9231845726143102)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_desi:
+    (-0.34112051687116235)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_said:
+    (3.157221409754105)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_wide_lcdm_des_step:
+    limit(0.30203706610847714,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_wide_lcdm_des_step:
+    0.999999999>0 and 0.0<=0 and 0.30203706610847714>0 and 0.30203706610847714<1 and
+    2*0.30203706610847714*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_step_boss:
+    ((((-0.4871766315409885)^2 + (1.4512921708253974)^2) + ((-1.1591751791386216)^2 + (-0.8577500221439055)^2)) + (((-0.5185427983272474)^2 + (1.052128532796138)^2) + ((0.08889462481765967)^2 + ((-0.6433414813677546)^2 + (0.6757690561150292)^2)))) < 29.935194980155444
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_step_qso:
+    ((-0.5729289663716944)^2 + ((-0.8792077657547582)^2 + (-3.0319725694418054)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_step_lrg:
+    ((-1.4655382432375916)^2 + ((0.13530981133140957)^2 + (-0.27885474934378046)^2)) < 17.951954885819603
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_step_wiggle:
+    (((0.33538096140623436)^2 + ((1.2550121317550043)^2 + (-0.15623186315301857)^2)) + ((0.48290666057783427)^2 + ((-0.15322696090373014)^2 + (-0.877732104737244)^2))) < 24.351183562792567
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_step_desi:
+    (-0.4744639677103873)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim inside_wide_lcdm_des_step_said:
+    (2.876337995045275)^2 < 12.312230096128078
+  expect conditional_result
+  by exact_rational
+claim edge_linear_free_minimax:
+    limit(0.43001730917454745,-0.06538314543481279)>0.8135131053280074
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_free_minimax:
+    0.8135131053280074>0 and -0.06538314543481279<=0 and 0.43001730917454745>0 and 0.43001730917454745<1 and
+    2*0.43001730917454745*(1+0.8135131053280074+0.8135131053280074^2+0.8135131053280074^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_minimax_boss:
+    ((((0.44625719333940694)^2 + (1.075473530390718)^2) + ((-1.595138770726166)^2 + (-0.46690962971504724)^2)) + (((-0.4837068051170594)^2 + (0.9921485740907324)^2) + ((0.3982733117621476)^2 + ((-0.5774723958859108)^2 + (0.7375093593218632)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_minimax_qso:
+    ((-0.46729057038438604)^2 + ((-0.8308176599315243)^2 + (-1.4265104890250968)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_minimax_lrg:
+    ((-1.0293352089491516)^2 + ((0.02778804596938358)^2 + (-0.1029567055862422)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_minimax_wiggle:
+    (((0.4499100644282484)^2 + ((1.3842366148653333)^2 + (-0.05738628382681731)^2)) + ((0.31831777735371974)^2 + ((-0.0988355205795651)^2 + (-0.7836086582218074)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_minimax_desi:
+    (-0.7775986027313652)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_minimax_sixdf:
+    (1.2027999959231852)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_free_des:
+    limit(0.3722549212980552,-0.030902904368744134)>0.9064708250826345
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_free_des:
+    0.9064708250826345>0 and -0.030902904368744134<=0 and 0.3722549212980552>0 and 0.3722549212980552<1 and
+    2*0.3722549212980552*(1+0.9064708250826345+0.9064708250826345^2+0.9064708250826345^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_boss:
+    ((((0.12094320409650698)^2 + (1.2589880285947441)^2) + ((-1.4377622441856097)^2 + (-0.6375870758940614)^2)) + (((-0.397994858446388)^2 + (0.9406999015189826)^2) + ((0.24817102128922863)^2 + ((-0.49024558425500464)^2 + (0.6167577813102408)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_qso:
+    ((-0.6355099123259788)^2 + ((-1.1273071937951173)^2 + (-2.477956128446659)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_lrg:
+    ((-1.2368426163431183)^2 + ((-0.11424176077005503)^2 + (-0.28415907778271515)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_wiggle:
+    (((0.42488152280516467)^2 + ((1.3664589043238073)^2 + (-0.06505429412142018)^2)) + ((0.35536415917883046)^2 + ((-0.23317816373491182)^2 + (-0.9737642887912875)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_desi:
+    (-0.5694350140633402)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_sixdf:
+    (1.9598420331407815)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_free_des_step:
+    limit(0.3137745595662265,-0.00990634374619817)>0.9678506929380122
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_free_des_step:
+    0.9678506929380122>0 and -0.00990634374619817<=0 and 0.3137745595662265>0 and 0.3137745595662265<1 and
+    2*0.3137745595662265*(1+0.9678506929380122+0.9678506929380122^2+0.9678506929380122^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_step_boss:
+    ((((-0.9169059415613867)^2 + (1.8322985017781372)^2) + ((-1.0975754664637134)^2 + (-1.1630404914225145)^2)) + (((-0.27811521109362236)^2 + (1.1610369164752652)^2) + ((-0.19242396935744824)^2 + ((-0.4292847874178524)^2 + (0.8259681926636019)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_step_qso:
+    ((-0.7732209266157744)^2 + ((-0.9333029429083104)^2 + (-2.51913396757154)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_step_lrg:
+    ((-1.8173822099521733)^2 + ((-0.1927046674747199)^2 + (-0.17714775734474206)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_step_wiggle:
+    (((0.33259489130360015)^2 + ((1.248982331444957)^2 + (-0.16328570634888856)^2)) + ((0.4851418396922008)^2 + ((-0.08332278845451828)^2 + (-0.7841189370961679)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_step_desi:
+    (-0.5643429954589597)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_des_step_sixdf:
+    (1.959842033121703)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_free_small:
+    limit(0.41794400509635515,-0.04624691259444605)>0.8665356353061547
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_free_small:
+    0.8665356353061547>0 and -0.04624691259444605<=0 and 0.41794400509635515>0 and 0.41794400509635515<1 and
+    2*0.41794400509635515*(1+0.8665356353061547+0.8665356353061547^2+0.8665356353061547^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_small_boss:
+    ((((0.771509434210514)^2 + (0.9493430622058834)^2) + ((-1.6789430634268598)^2 + (-0.33555248127413906)^2)) + (((-0.42341892725756897)^2 + (0.7887349706732196)^2) + ((0.49666856896218575)^2 + ((-0.4841739164083515)^2 + (0.47731361371661163)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_small_qso:
+    ((-0.5798498693693952)^2 + ((-1.2699479111949017)^2 + (-2.4219759199435744)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_small_lrg:
+    ((-0.9035429701024073)^2 + ((-0.13556693940274342)^2 + (-0.36544450868321143)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_small_wiggle:
+    (((0.4932871283997499)^2 + ((1.4497721937039105)^2 + (0.0037197387551614505)^2)) + ((0.252038140725061)^2 + ((-0.3461496691963863)^2 + (-1.115305852627892)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_small_desi:
+    (-0.574476050853547)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_small_sixdf:
+    (1.9598420332346198)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_free_large:
+    limit(0.27522901497057095,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_free_large:
+    0.999999999>0 and 0.0<=0 and 0.27522901497057095>0 and 0.27522901497057095<1 and
+    2*0.27522901497057095*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_large_boss:
+    ((((-0.8345930980075776)^2 + (1.42697442568369)^2) + ((-0.9428565335885394)^2 + (-0.8963165301037392)^2)) + (((-0.8017653334788128)^2 + (1.306203384499311)^2) + ((0.09915140790051895)^2 + ((-0.9605126424013821)^2 + (0.9483826831312369)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_large_qso:
+    ((-0.2682968483967017)^2 + ((-0.2021973749856591)^2 + (-2.44961262900518)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_large_lrg:
+    ((-1.4693357500623472)^2 + ((0.6675000651674334)^2 + (0.011299823714403037)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_large_wiggle:
+    (((0.24900253799955907)^2 + ((1.1357846826305544)^2 + (-0.26101405911624215)^2)) + ((0.6463843804801238)^2 + ((0.15801547070766034)^2 + (-0.4724191763737708)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_large_desi:
+    (-0.5936116087292697)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_free_large_sixdf:
+    (1.8249833520371517)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_low_minimax:
+    limit(0.5215727875411106,-0.08782540787121355)>0.7687613159766988
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_low_minimax:
+    0.7687613159766988>0 and -0.08782540787121355<=0 and 0.5215727875411106>0 and 0.5215727875411106<1 and
+    2*0.5215727875411106*(1+0.7687613159766988+0.7687613159766988^2+0.7687613159766988^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_minimax_boss:
+    ((((1.2536112594258684)^2 + (0.9525806216934177)^2) + ((-1.9895609011601227)^2 + (-0.2464819298367149)^2)) + (((-0.18309356545078376)^2 + (0.6991926298749636)^2) + ((0.5400378074619081)^2 + ((-0.24539576749585318)^2 + (0.46650642457811764)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_minimax_qso:
+    ((-0.6794336935895988)^2 + ((-1.4043855931141689)^2 + (-1.5507814310706733)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_minimax_lrg:
+    ((-0.8103980702492466)^2 + ((-0.5094795421525417)^2 + (-0.3423239896289267)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_minimax_wiggle:
+    (((0.5992665496502434)^2 + ((1.5622003743860278)^2 + (0.0904911103912057)^2)) + ((0.08829675091516714)^2 + ((-0.410310499154364)^2 + (-1.180107454903663)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_minimax_desi:
+    (-0.6980283593112511)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_minimax_sixdf:
+    (1.5421578743970086)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_low_des:
+    limit(0.3783088202487802,-0.03531337636941925)>0.8938270453492456
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_low_des:
+    0.8938270453492456>0 and -0.03531337636941925<=0 and 0.3783088202487802>0 and 0.3783088202487802<1 and
+    2*0.3783088202487802*(1+0.8938270453492456+0.8938270453492456^2+0.8938270453492456^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_boss:
+    ((((-0.2339817558872069)^2 + (1.5800181752629834)^2) + ((-1.5338643135324788)^2 + (-0.9013094133656683)^2)) + (((-0.19617513080152246)^2 + (0.8863961279266069)^2) + ((0.006264722962007859)^2 + ((-0.3110905309216396)^2 + (0.5787407154949935)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_qso:
+    ((-0.8173899914984956)^2 + ((-1.2148661541064276)^2 + (-2.3813724518468753)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_lrg:
+    ((-1.533476637830099)^2 + ((-0.4039018633470571)^2 + (-0.37847354429325986)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_wiggle:
+    (((0.42479943114575125)^2 + ((1.3646480201649984)^2 + (-0.06757815146842637)^2)) + ((0.24118248357463293)^2 + ((-0.30722521616303333)^2 + (-1.0632179152955088)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_desi:
+    (-0.7072225217205194)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_sixdf:
+    (1.486431067431973)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_low_des_step:
+    limit(0.3527476630239018,-0.02408198028054656)>0.925490540524298
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_low_des_step:
+    0.925490540524298>0 and -0.02408198028054656<=0 and 0.3527476630239018>0 and 0.3527476630239018<1 and
+    2*0.3527476630239018*(1+0.925490540524298+0.925490540524298^2+0.925490540524298^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_step_boss:
+    ((((-0.20806463830151142)^2 + (1.43536642112846)^2) + ((-1.3262959495466795)^2 + (-0.8015185001419561)^2)) + (((-0.3637296601014098)^2 + (1.0123493383940272)^2) + ((0.11090820827941249)^2 + ((-0.47359901648755176)^2 + (0.6843950499585989)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_step_qso:
+    ((-0.678250034679599)^2 + ((-1.0684231977616196)^2 + (-2.4926711962764427)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_step_lrg:
+    ((-1.418384720964952)^2 + ((-0.13470305599201646)^2 + (-0.24826749305829923)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_step_wiggle:
+    (((0.39469903816988056)^2 + ((1.3287106409802556)^2 + (-0.09644830895868037)^2)) + ((0.39912388955507566)^2 + ((-0.18377577481170432)^2 + (-0.9115313806316362)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_step_desi:
+    (-0.5675467079555393)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_low_des_step_sixdf:
+    (1.9598420331608628)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_high_minimax:
+    limit(0.33111487493157443,-0.026269668621832654)>0.9165938600183171
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_high_minimax:
+    0.9165938600183171>0 and -0.026269668621832654<=0 and 0.33111487493157443>0 and 0.33111487493157443<1 and
+    2*0.33111487493157443*(1+0.9165938600183171+0.9165938600183171^2+0.9165938600183171^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_minimax_boss:
+    ((((-0.8095709613691134)^2 + (1.6889375742152524)^2) + ((-1.1185566415540775)^2 + (-1.0570423466511927)^2)) + (((-0.41911338280362015)^2 + (1.2524596990701629)^2) + ((-0.08813249999645588)^2 + ((-0.5717982724749259)^2 + (0.9547617967781689)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_minimax_qso:
+    ((-0.6022057241403985)^2 + ((-0.6332994274925333)^2 + (-1.8615253813708028)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_minimax_lrg:
+    ((-1.6827350922435895)^2 + ((0.04007507633753393)^2 + (-0.0075225774755086836)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_minimax_wiggle:
+    (((0.32059797633115616)^2 + ((1.228424017219617)^2 + (-0.18432618871502604)^2)) + ((0.5151958073351417)^2 + ((0.06752185534068607)^2 + (-0.582383545954232)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_minimax_desi:
+    (-0.7035085352891831)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_minimax_sixdf:
+    (1.4417047611213518)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_high_des:
+    limit(0.33111487503293274,-0.02626966867097143)>0.9165938598727131
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_high_des:
+    0.9165938598727131>0 and -0.02626966867097143<=0 and 0.33111487503293274>0 and 0.33111487503293274<1 and
+    2*0.33111487503293274*(1+0.9165938598727131+0.9165938598727131^2+0.9165938598727131^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_boss:
+    ((((-0.23867644160366527)^2 + (1.1719103802392732)^2) + ((-1.748828908343205)^2 + (-0.6704069184140712)^2)) + (((-0.7942666485352697)^2 + (0.7499128307873725)^2) + ((0.27533637063887434)^2 + ((-0.9213309668988754)^2 + (0.4025906464178283)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_qso:
+    ((-0.2815732214282754)^2 + ((-0.4107914843233483)^2 + (-2.642715319661326)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_lrg:
+    ((-1.1996750042680497)^2 + ((0.5318526661481475)^2 + (-0.5189225187013287)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_wiggle:
+    (((0.32059797644422544)^2 + ((1.2284240173584824)^2 + (-0.1843261886031953)^2)) + ((0.1297759178087323)^2 + ((-0.2781874862270379)^2 + (-1.0138668391543193)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_desi:
+    (-1.0472027419950773)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_sixdf:
+    (0.29055025945315394)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_high_des_step:
+    limit(0.33111487503293274,-0.02626966867097143)>0.9165938598727131
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_high_des_step:
+    0.9165938598727131>0 and -0.02626966867097143<=0 and 0.33111487503293274>0 and 0.33111487503293274<1 and
+    2*0.33111487503293274*(1+0.9165938598727131+0.9165938598727131^2+0.9165938598727131^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_step_boss:
+    ((((-0.23867644160366527)^2 + (1.1719103802392732)^2) + ((-1.748828908343205)^2 + (-0.6704069184140712)^2)) + (((-0.7942666485352697)^2 + (0.7499128307873725)^2) + ((0.27533637063887434)^2 + ((-0.9213309668988754)^2 + (0.4025906464178283)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_step_qso:
+    ((-0.2815732214282754)^2 + ((-0.4107914843233483)^2 + (-2.642715319661326)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_step_lrg:
+    ((-1.1996750042680497)^2 + ((0.5318526661481475)^2 + (-0.5189225187013287)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_step_wiggle:
+    (((0.32059797644422544)^2 + ((1.2284240173584824)^2 + (-0.1843261886031953)^2)) + ((0.1297759178087323)^2 + ((-0.2781874862270379)^2 + (-1.0138668391543193)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_step_desi:
+    (-1.0472027419950773)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_high_des_step_sixdf:
+    (0.29055025945315394)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_lcdm_minimax:
+    limit(0.2752290149755522,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_lcdm_minimax:
+    0.999999999>0 and 0.0<=0 and 0.2752290149755522>0 and 0.2752290149755522<1 and
+    2*0.2752290149755522*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_minimax_boss:
+    ((((-1.4246134879735048)^2 + (1.9660140789301674)^2) + ((-0.8847968914821691)^2 + (-1.3276440595716537)^2)) + (((-0.4470944093280612)^2 + (1.3498007409319683)^2) + ((-0.2999117864625378)^2 + ((-0.6383528341299837)^2 + (1.0126537707079468)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_minimax_qso:
+    ((-0.6027323187586755)^2 + ((-0.43603819853560566)^2 + (-2.3209796053463365)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_minimax_lrg:
+    ((-1.970642810763087)^2 + ((0.15353761162144203)^2 + (-0.012470510388421984)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_minimax_wiggle:
+    (((0.2490025380158795)^2 + ((1.135784682653251)^2 + (-0.2610140590962563)^2)) + ((0.6077848705241213)^2 + ((0.12370946099067841)^2 + (-0.5151568123493001)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_minimax_desi:
+    (-0.6283110488076407)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_minimax_sixdf:
+    (1.7086932897835694)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_lcdm_des:
+    limit(0.287776851265278,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_lcdm_des:
+    0.999999999>0 and 0.0<=0 and 0.287776851265278>0 and 0.287776851265278<1 and
+    2*0.287776851265278*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_boss:
+    ((((-1.4333518222551378)^2 + (2.135972809686507)^2) + ((-0.9404996668921781)^2 + (-1.4334904585841477)^2)) + (((-0.20545882558988598)^2 + (1.2645503133944755)^2) + ((-0.41993622207439507)^2 + ((-0.38954975319153506)^2 + (0.9256605488108636)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_qso:
+    ((-0.8448941332287028)^2 + ((-0.8273194274103133)^2 + (-2.5331121955530707)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_lrg:
+    ((-2.114839188540809)^2 + ((-0.24720725223973006)^2 + (-0.1305179792292)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_wiggle:
+    (((0.2897944357542872)^2 + ((1.1923048513096248)^2 + (-0.21127803824514277)^2)) + ((0.5409463131510256)^2 + ((-0.015211206126533176)^2 + (-0.6968582872201748)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_desi:
+    (-0.5626928178522715)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_sixdf:
+    (1.959842033170369)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_linear_lcdm_des_step:
+    limit(0.2877768512644063,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_linear_lcdm_des_step:
+    0.999999999>0 and 0.0<=0 and 0.2877768512644063>0 and 0.2877768512644063<1 and
+    2*0.2877768512644063*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_step_boss:
+    ((((-1.4333575963012877)^2 + (2.135978134743979)^2) + ((-0.9404985997157703)^2 + (-1.4334946489489067)^2)) + (((-0.20545528430431279)^2 + (1.2645511352175234)^2) + ((-0.41994010331216725)^2 + ((-0.38954652773124354)^2 + (0.9256615996656353)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_step_qso:
+    ((-0.8448973854518281)^2 + ((-0.827321682102305)^2 + (-2.53311037438294)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_step_lrg:
+    ((-2.1148440825313473)^2 + ((-0.2472122477902549)^2 + (-0.13051773616013607)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_step_wiggle:
+    (((0.28979443575147423)^2 + ((1.1923048513057362)^2 + (-0.21127803824855018)^2)) + ((0.5409463131589459)^2 + ((-0.015211206114148878)^2 + (-0.696858287204028)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_step_desi:
+    (-0.5626928178537424)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim inside_linear_lcdm_des_step_sixdf:
+    (1.9598420331632844)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_quadratic_free_minimax:
+    limit(0.5776200167612865,-0.1128631999696206)>0.7152272324090762
+  expect conditional_result
+  by certified_quadrature
+claim scalar_quadratic_free_minimax:
+    0.7152272324090762>0 and -0.1128631999696206<=0 and 0.5776200167612865>0 and 0.5776200167612865<1 and
+    2*0.5776200167612865*(1+0.7152272324090762+0.7152272324090762^2+0.7152272324090762^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_free_minimax_boss:
+    ((((1.388227219064139)^2 + (0.9879742582394996)^2) + ((-3.823721977956829)^2 + (-0.32518344192648296)^2)) + (((-0.20396196301191952)^2 + (-0.6805104632080055)^2) + ((0.4772491394030441)^2 + ((-0.2986626648226929)^2 + (-0.9660932217562931)^2)))) > 16.919
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_free_minimax_qso:
+    ((-0.6721269690095163)^2 + ((-1.3025362120758535)^2 + (-3.0888689389660198)^2)) > 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_free_minimax_lrg:
+    ((-0.7936030492342584)^2 + ((-0.6055340660082366)^2 + (-1.8948058333555295)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_free_minimax_wiggle:
+    (((0.6354402517308875)^2 + ((1.5906439987047485)^2 + (0.10854056259164781)^2)) + ((-1.2368043989057542)^2 + ((-1.5267177332890143)^2 + (-2.5682097329232376)^2))) > 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_free_minimax_desi:
+    (-1.9353290709955029)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_free_minimax_sixdf:
+    (2.3969281121513863)^2 > 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_quadratic_low_minimax:
+    limit(0.5215727875410964,-0.0878254078712084)>0.7687613159767098
+  expect conditional_result
+  by certified_quadrature
+claim scalar_quadratic_low_minimax:
+    0.7687613159767098>0 and -0.0878254078712084<=0 and 0.5215727875410964>0 and 0.5215727875410964<1 and
+    2*0.5215727875410964*(1+0.7687613159767098+0.7687613159767098^2+0.7687613159767098^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_low_minimax_boss:
+    ((((1.2536112594259294)^2 + (0.9525806216933115)^2) + ((-3.6876031447827735)^2 + (-0.3327329740696918)^2)) + (((-0.28265649049485364)^2 + (-0.6673944196137761)^2) + ((0.4781604523454774)^2 + ((-0.36123803717872693)^2 + (-0.9957508532923685)^2)))) > 16.919
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_low_minimax_qso:
+    ((-0.6794336935895178)^2 + ((-1.4043855931141036)^2 + (-3.637725879705233)^2)) > 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_low_minimax_lrg:
+    ((-0.8103980702491407)^2 + ((-0.5094795421523909)^2 + (-1.936663664796506)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_low_minimax_wiggle:
+    (((0.5992665496502299)^2 + ((1.562200374386009)^2 + (0.09049111039119849)^2)) + ((-1.164628838961327)^2 + ((-1.5395239309565738)^2 + (-2.5974614552579705)^2))) > 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_low_minimax_desi:
+    (-1.8335464474579277)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_low_minimax_sixdf:
+    (2.77491885391968)^2 > 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_quadratic_high_minimax:
+    limit(0.331114874931574,-0.026269668621832276)>0.9165938600183182
+  expect conditional_result
+  by certified_quadrature
+claim scalar_quadratic_high_minimax:
+    0.9165938600183182>0 and -0.026269668621832276<=0 and 0.331114874931574>0 and 0.331114874931574<1 and
+    2*0.331114874931574*(1+0.9165938600183182+0.9165938600183182^2+0.9165938600183182^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_high_minimax_boss:
+    ((((-1.38664855000319)^2 + (2.218252603859856)^2) + ((-2.7238297667784224)^2 + (-1.5620848178936368)^2)) + (((-0.1669491840547692)^2 + (-0.04309855233454463)^2) + ((-0.5376553878324242)^2 + ((-0.36743447379101196)^2 + (-0.40812410514441877)^2)))) > 16.919
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_high_minimax_qso:
+    ((-0.926310835301057)^2 + ((-0.8582172418461574)^2 + (-3.653953068763103)^2)) > 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_high_minimax_lrg:
+    ((-2.171026959291347)^2 + ((-0.45702870800566686)^2 + (-1.5812034929793648)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_high_minimax_wiggle:
+    (((0.32059797633115505)^2 + ((1.2284240172196201)^2 + (-0.1843261887150264)^2)) + ((-0.7489809971193991)^2 + ((-1.066404396827083)^2 + (-1.9976482631593775)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_high_minimax_desi:
+    (-1.8308251469672883)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_high_minimax_sixdf:
+    (2.7103139089882045)^2 > 3.841
+  expect conditional_result
+  by exact_rational
+claim edge_quadratic_lcdm_minimax:
+    limit(0.2752290149755527,0.0)>0.999999999
+  expect conditional_result
+  by certified_quadrature
+claim scalar_quadratic_lcdm_minimax:
+    0.999999999>0 and 0.0<=0 and 0.2752290149755527>0 and 0.2752290149755527<1 and
+    2*0.2752290149755527*(1+0.999999999+0.999999999^2+0.999999999^3)>4/3
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_lcdm_minimax_boss:
+    ((((-1.4246134879735048)^2 + (1.9660140789301828)^2) + ((-2.589440028137589)^2 + (-1.4142303922341664)^2)) + (((-0.54704437080805)^2 + (-0.01244122796018731)^2) + ((-0.3622930899008645)^2 + ((-0.7542400498200648)^2 + (-0.4338640118377898)^2)))) < 16.919
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_lcdm_minimax_qso:
+    ((-0.6027323187586845)^2 + ((-0.43603819853562426)^2 + (-4.193721254733235)^2)) > 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_lcdm_minimax_lrg:
+    ((-1.9706428107630987)^2 + ((0.15353761162141574)^2 + (-1.5861797465377803)^2)) < 7.815
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_lcdm_minimax_wiggle:
+    (((0.24900253801588176)^2 + ((1.1357846826532545)^2 + (-0.26101405909625147)^2)) + ((-0.6483333405301438)^2 + ((-0.9926882229028943)^2 + (-1.9059393081226477)^2))) < 12.592
+  expect conditional_result
+  by exact_rational
+claim inside_quadratic_lcdm_minimax_desi:
+    (-1.7575118782992603)^2 < 3.841
+  expect conditional_result
+  by exact_rational
+claim miss_quadratic_lcdm_minimax_sixdf:
+    (2.9859659079851295)^2 > 3.841
+  expect conditional_result
+  by exact_rational
