@@ -1,0 +1,168 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-eeb0d27661dccfd3044bbdf56e40ee4ed7e13c42976b7a73423d283af773f080",
+    "timestamp_utc": "unix:1797552575",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "points.plumb",
+    "workspace_lock_sha256": "59c7311f57e6b338fe4ffbabe27dc7f891ad17a31cc1c81313cb3b17f80a14f4",
+    "audit": {
+      "theory": "lcdm_fsps_missing",
+      "scope": "diagnostic_fsps"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "840187bab7bd9ff9032804664ef191a8b5af2bb7040e0c7a808fdacd0dc596d6",
+    "ir_sha256": "70daa84c9843f06f56dd24595c9563f73549bfffc20c845f468fad01f63959e2",
+    "body_sha256": "5deb41f6f48a70b78d55ae5835e3bea1807e4ad8111058e6433f650d4955fed9",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "lcdm_fsps_missing",
+        "theory": "lcdm_fsps_missing",
+        "free_parameters": []
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "fixed_point",
+        "theory": "lcdm_fsps_missing",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 81,
+        "candidate_assumptions": 0,
+        "dropped_assumptions": 0,
+        "price": 81
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      },
+      "unsatisfied_conditioning": [
+        "calibration.deepdive"
+      ]
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 2,
+        "open_premises": 0,
+        "tested_domain": 0
+      },
+      "open_premise_ids": []
+    },
+    "open_goals": [
+      {
+        "id": "goal:diagnostic_fsps::pairs:broken_premise:age_fsps",
+        "kind": "broken_premise",
+        "block": "diagnostic_fsps::pairs",
+        "observation": "age_fsps",
+        "theory": "lcdm_fsps_missing",
+        "missing_premises": [
+          "calibration.deepdive"
+        ],
+        "resolution_paths": [
+          {
+            "action": "grant_premises",
+            "observation": "age_fsps",
+            "missing_premises": [
+              "calibration.deepdive"
+            ]
+          }
+        ],
+        "summary": "`age_fsps` requires `calibration.deepdive`, which the model does not grant"
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "70daa84c9843f06f56dd24595c9563f73549bfffc20c845f468fad01f63959e2",
+    "scope_id": "diagnostic_fsps",
+    "coverage": {
+      "total_obligations": 1,
+      "incomplete": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "diagnostic_fsps::pairs"
+    },
+    "findings": {
+      "diagnostic_fsps::pairs": {
+        "obligation_id": "diagnostic_fsps::pairs",
+        "observed": [
+          {
+            "name": "age_fsps",
+            "symbol": "sample.age_fsps",
+            "lineage": {
+              "origins": [
+                "observations.ito_archive"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.deepdive",
+          "detail": "`age_fsps` is conditioned on `light_ages` requiring `calibration.deepdive`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.deepdive": {
+              "id": "calibration.deepdive",
+              "kind": "calibration_and_instrument",
+              "statement": "Ito et al. spectra, fixed catalogue redshifts, UVJ and sSFR, 0.10 dex mass matching. The chosen library and single population fit yield unbiased light ages up to a common offset.",
+              "introduced_by": "age_fsps"
+            },
+            "stat.paired": {
+              "id": "stat.paired",
+              "kind": "statistical_model",
+              "statement": "Use only the observed standard error across four selected pairs as a Gaussian diagnostic scale. No catalogue likelihood or discovery interpretation.",
+              "introduced_by": "age_fsps"
+            }
+          }
+        },
+        "active_biases": [
+          "age_fsps.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.age_fsps": "calibration.deepdive"
+        }
+      }
+    }
+  }
+}

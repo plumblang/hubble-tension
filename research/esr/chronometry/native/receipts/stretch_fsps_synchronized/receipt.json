@@ -1,0 +1,230 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-5f4876598bb2ac963e96eb8ff6f3d09e702f2c14681d692b787dfcb5dd4a6543",
+    "timestamp_utc": "unix:1797552576",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "points.plumb",
+    "workspace_lock_sha256": "59c7311f57e6b338fe4ffbabe27dc7f891ad17a31cc1c81313cb3b17f80a14f4",
+    "audit": {
+      "theory": "stretch_fsps_synchronized",
+      "scope": "diagnostic_fsps"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "dcf96b670d00f9efd83363d9367bd56ed721e8303e13f9bd58cd1d032496125e",
+    "ir_sha256": "a739f8500cd83f12a53e0c1cd15186b3c2986a0e68c2e8f96b609d2b71d0d569",
+    "body_sha256": "c0555d7b788d61b312e719a5bc7e2930e81d71d8c2ef57d6b7a3fe795b5e2a0a",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "stretch_fsps_synchronized",
+        "theory": "stretch_fsps_synchronized",
+        "free_parameters": []
+      },
+      "empirical": "conflict",
+      "coverage": "complete",
+      "tested_domain": {
+        "kind": "fixed_point",
+        "theory": "stretch_fsps_synchronized",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [
+        "diagnostic_fsps::pairs"
+      ],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "contradicted",
+      "next_action": "review_point",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 80,
+        "candidate_assumptions": 4,
+        "dropped_assumptions": 0,
+        "price": 80
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      }
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 2,
+        "open_premises": 3,
+        "tested_domain": 0
+      },
+      "open_premise_ids": [
+        "numeric.elapsed",
+        "regime.stellar_clock",
+        "regime.synchronized"
+      ]
+    },
+    "open_goals": [
+      {
+        "id": "goal:module:unproved_assumption:numeric.elapsed",
+        "kind": "unproved_assumption",
+        "assumption_kind": "numerical_approximation",
+        "summary": "`numeric.elapsed` (numerical_approximation) is not discharged: Eight-node Gauss-Legendre elapsed time at each of the four redshift pairs, cross-checked to 1e-7 Gyr."
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.stellar_clock",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.stellar_clock` (regime_approximation) is not discharged: Galaxy age slopes trace observer proper time with the standard redshift mapping"
+      },
+      {
+        "id": "goal:module:unproved_assumption:regime.synchronized",
+        "kind": "unproved_assumption",
+        "assumption_kind": "regime_approximation",
+        "summary": "`regime.synchronized` (regime_approximation) is not discharged: Zero difference in mean formation time and no differential selection, abundance or stellar population bias."
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "a739f8500cd83f12a53e0c1cd15186b3c2986a0e68c2e8f96b609d2b71d0d569",
+    "scope_id": "diagnostic_fsps",
+    "coverage": {
+      "total_obligations": 1,
+      "incomplete": 0,
+      "counts": {
+        "conflict": 1
+      },
+      "first_blocked": null
+    },
+    "findings": {
+      "diagnostic_fsps::pairs": {
+        "obligation_id": "diagnostic_fsps::pairs",
+        "observed": [
+          {
+            "name": "age_fsps",
+            "symbol": "sample.age_fsps",
+            "lineage": {
+              "origins": [
+                "observations.ito_archive"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "comparison_inputs": {
+          "units": [
+            "Gyr"
+          ],
+          "rows_sha256": "22048617afdf0f52f918e45c4886ce9bce664e66550e0d411d46da323d5283cd",
+          "data_sha256": "4363897c4e7f4b64b33eb30b70ff4a5365e170d50d4490ae457bb8b0af3094fb",
+          "uncertainty_sha256": "affa38b5d26e2b1fd7195b1bde7c61fac1209081e9b0fad64e6c412aad547e60",
+          "conditions_sha256": "1077e9a4d71c8a93a9791957b222ef960d059d0050df3db218131e6e754dd1d9"
+        },
+        "execution": {
+          "state": "completed"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "evaluated",
+          "outcome": {
+            "outcome": "conflict",
+            "kind": "certified_enclosure",
+            "method": "statistical_comparison",
+            "witness": "no shared assignment satisfies the declared budgets for core [age_fsps]; joint chi2 >= 258991933501096521073108753498896818025/21267647932558653966460912964485513216"
+          }
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.deepdive": {
+              "id": "calibration.deepdive",
+              "kind": "calibration_and_instrument",
+              "statement": "Ito et al. spectra, fixed catalogue redshifts, UVJ and sSFR, 0.10 dex mass matching. The chosen library and single population fit yield unbiased light ages up to a common offset.",
+              "introduced_by": "candidate stretch_fsps_synchronized.deepdive.ssp"
+            },
+            "numeric.elapsed": {
+              "id": "numeric.elapsed",
+              "kind": "numerical_approximation",
+              "statement": "Eight-node Gauss-Legendre elapsed time at each of the four redshift pairs, cross-checked to 1e-7 Gyr.",
+              "introduced_by": "candidate stretch_fsps_synchronized.deepdive.ssp"
+            },
+            "regime.stellar_clock": {
+              "id": "regime.stellar_clock",
+              "kind": "regime_approximation",
+              "statement": "Galaxy age slopes trace observer proper time with the standard redshift mapping",
+              "introduced_by": "candidate stretch_fsps_synchronized.deepdive.ssp"
+            },
+            "regime.synchronized": {
+              "id": "regime.synchronized",
+              "kind": "regime_approximation",
+              "statement": "Zero difference in mean formation time and no differential selection, abundance or stellar population bias.",
+              "introduced_by": "candidate stretch_fsps_synchronized.deepdive.ssp"
+            },
+            "stat.paired": {
+              "id": "stat.paired",
+              "kind": "statistical_model",
+              "statement": "Use only the observed standard error across four selected pairs as a Gaussian diagnostic scale. No catalogue likelihood or discovery interpretation.",
+              "introduced_by": "age_fsps"
+            }
+          }
+        },
+        "active_biases": [
+          "age_fsps.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "bridge_id": "stretch_fsps_synchronized.deepdive.ssp",
+        "measures": {
+          "chi2_min": {
+            "lo": "258991933501096521073108753498896818025/21267647932558653966460912964485513216",
+            "hi": "12274887470642009728331072390666060421085357666015625/1007977281795474897111773351330985386929394343215104"
+          },
+          "conflict_core": "age_fsps",
+          "conflict_core.assumptions": "calibration.deepdive,numeric.elapsed,regime.stellar_clock,regime.synchronized,stat.paired",
+          "conflict_core.minimal": "proved",
+          "conflict_core.size": "1",
+          "conflict_cores": "age_fsps",
+          "conflict_cores.complete": "true",
+          "core.chi2_min.lo": "258991933501096521073108753498896818025/21267647932558653966460912964485513216"
+        },
+        "assumption_hitting_sets": {
+          "sets": [
+            [
+              "calibration.deepdive"
+            ],
+            [
+              "numeric.elapsed"
+            ],
+            [
+              "regime.stellar_clock"
+            ],
+            [
+              "regime.synchronized"
+            ],
+            [
+              "stat.paired"
+            ]
+          ],
+          "complete": true
+        }
+      }
+    }
+  }
+}

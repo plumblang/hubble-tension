@@ -1,0 +1,16 @@
+-- The proxy is a difference of SSP-equivalent ages. Formation delay is
+-- mean formation time at low z minus mean formation time at high z.
+def age_proxy(dt: Gyr, delay: Gyr, common: Gyr): Gyr =
+    (dt - delay + common) - common
+
+claim shared_zero_cancels: forall dt in [0 Gyr, 2 Gyr],
+    forall delay in [-2 Gyr, 2 Gyr], forall common in [-1 Gyr, 1 Gyr],
+    age_proxy(dt, delay, common) == dt - delay
+  expect conditional_result
+  by exact_symbolic
+
+claim indistinguishable: forall dt in [0 Gyr, 2 Gyr],
+    forall delay in [-2 Gyr, 2 Gyr], forall s in [-1 Gyr, 1 Gyr],
+    age_proxy(dt + s, delay + s, 0 Gyr) == age_proxy(dt, delay, 0 Gyr)
+  expect conditional_result
+  by exact_symbolic

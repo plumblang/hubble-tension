@@ -1,0 +1,34 @@
+import observations
+
+inference age_galaxev: deepdive.ssp = 0.3168867097 +- 0.02884416639 Gyr {
+  assuming stat.paired
+  derived from ito_archive
+  conditioned on light_ages requires calibration.deepdive
+}
+
+scope diagnostic_galaxev {
+  allow calibration.deepdive, regime.stellar_clock, regime.synchronized, regime.free_delay, numeric.elapsed
+  check pairs: age_galaxev accept chi2 <= 9
+}
+
+inference age_emiles: deepdive.ssp = 0.3138143739 +- 0.09110266711 Gyr {
+  assuming stat.paired
+  derived from ito_archive
+  conditioned on light_ages requires calibration.deepdive
+}
+
+scope diagnostic_emiles {
+  allow calibration.deepdive, regime.stellar_clock, regime.synchronized, regime.free_delay, numeric.elapsed
+  check pairs: age_emiles accept chi2 <= 9
+}
+
+inference age_fsps: deepdive.ssp = 0.3009917807 +- 0.1762404553 Gyr {
+  assuming stat.paired
+  derived from ito_archive
+  conditioned on light_ages requires calibration.deepdive
+}
+
+scope diagnostic_fsps {
+  allow calibration.deepdive, regime.stellar_clock, regime.synchronized, regime.free_delay, numeric.elapsed
+  check pairs: age_fsps accept chi2 <= 9
+}

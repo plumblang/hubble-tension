@@ -1,0 +1,168 @@
+{
+  "schema_version": "plumb.receipt/v1",
+  "envelope": {
+    "attempt_id": "attempt-1d20be07a50767571ce25f2889295a71d237dd2412a46345f8e83efea7be293b",
+    "timestamp_utc": "unix:1797552563",
+    "plumb_version": "0.4.0",
+    "build_id": "0.4.0:8819c7f4157c4e79463b1bb262aea8b3c0e8b6230c43423b858b868fa45f8fb0",
+    "compiler_sha256": "4a1cd7d1ddf17fded8fd5fe740eef4dfc85514e1a58ed232aa5ddb89438ed824",
+    "target": "points.plumb",
+    "workspace_lock_sha256": "59c7311f57e6b338fe4ffbabe27dc7f891ad17a31cc1c81313cb3b17f80a14f4",
+    "audit": {
+      "theory": "stretch_galaxev_missing",
+      "scope": "diagnostic_galaxev"
+    },
+    "std_lock_sha256": "24204d4e9d17e39ac924bb3a424870a46651a9617283088f66d5efd5ea558bea",
+    "inputs_sha256": "7aab91ae2756389023d305a03d8c47de05067b921363753a6442a21833c82043",
+    "ir_sha256": "faa16f672632db5716e3a25f44ff22010ffd4779882435a19b14c34cb3e985ec",
+    "body_sha256": "df235f461df4c89ea38ce5fd93d848d7f627e6e568c24b69be7872c154acd604",
+    "execution": {
+      "state": "completed"
+    }
+  },
+  "body": {
+    "audit_summary": {
+      "experiment": {
+        "name": "stretch_galaxev_missing",
+        "theory": "stretch_galaxev_missing",
+        "free_parameters": []
+      },
+      "empirical": "undetermined",
+      "coverage": "incomplete",
+      "tested_domain": {
+        "kind": "fixed_point",
+        "theory": "stretch_galaxev_missing",
+        "fixed": {},
+        "singletons": {},
+        "profiled": {},
+        "whole_box": {},
+        "unprobed": [],
+        "constraints": []
+      },
+      "conflicts": [],
+      "uncertainty": {
+        "systematics_limited": {},
+        "unresolved": {}
+      },
+      "non_identifiable": {},
+      "unused_parameters": [],
+      "predictive_surplus": {
+        "status": "not_assessed",
+        "baselines": {}
+      },
+      "status": "incomplete",
+      "next_action": "check_conditioning",
+      "complexity": {
+        "free_parameters": 0,
+        "numeric_literals": 80,
+        "candidate_assumptions": 0,
+        "dropped_assumptions": 0,
+        "price": 80
+      },
+      "study_admission": {
+        "status": "not_applicable",
+        "limits": []
+      },
+      "unsatisfied_conditioning": [
+        "calibration.deepdive"
+      ]
+    },
+    "axiom_summary": {
+      "counts": {
+        "discharged": 0,
+        "postulates": 0,
+        "empirical_floor": 2,
+        "open_premises": 0,
+        "tested_domain": 0
+      },
+      "open_premise_ids": []
+    },
+    "open_goals": [
+      {
+        "id": "goal:diagnostic_galaxev::pairs:broken_premise:age_galaxev",
+        "kind": "broken_premise",
+        "block": "diagnostic_galaxev::pairs",
+        "observation": "age_galaxev",
+        "theory": "stretch_galaxev_missing",
+        "missing_premises": [
+          "calibration.deepdive"
+        ],
+        "resolution_paths": [
+          {
+            "action": "grant_premises",
+            "observation": "age_galaxev",
+            "missing_premises": [
+              "calibration.deepdive"
+            ]
+          }
+        ],
+        "summary": "`age_galaxev` requires `calibration.deepdive`, which the model does not grant"
+      }
+    ],
+    "schema_version": "plumb.audit_body/v1",
+    "ir_sha256": "faa16f672632db5716e3a25f44ff22010ffd4779882435a19b14c34cb3e985ec",
+    "scope_id": "diagnostic_galaxev",
+    "coverage": {
+      "total_obligations": 1,
+      "incomplete": 1,
+      "counts": {
+        "blocked": 1
+      },
+      "first_blocked": "diagnostic_galaxev::pairs"
+    },
+    "findings": {
+      "diagnostic_galaxev::pairs": {
+        "obligation_id": "diagnostic_galaxev::pairs",
+        "observed": [
+          {
+            "name": "age_galaxev",
+            "symbol": "sample.age_galaxev",
+            "lineage": {
+              "origins": [
+                "observations.ito_archive"
+              ],
+              "tags": [],
+              "releases": {},
+              "objects": {}
+            }
+          }
+        ],
+        "execution": {
+          "state": "not_run"
+        },
+        "premise_admissibility": {
+          "status": "unchecked"
+        },
+        "disposition": {
+          "disposition": "blocked",
+          "reason": "incompatible_conditioning",
+          "blocked_by": "calibration.deepdive",
+          "detail": "`age_galaxev` is conditioned on `light_ages` requiring `calibration.deepdive`, which the model does not grant"
+        },
+        "assumptions": {
+          "assumptions": {
+            "calibration.deepdive": {
+              "id": "calibration.deepdive",
+              "kind": "calibration_and_instrument",
+              "statement": "Ito et al. spectra, fixed catalogue redshifts, UVJ and sSFR, 0.10 dex mass matching. The chosen library and single population fit yield unbiased light ages up to a common offset.",
+              "introduced_by": "age_galaxev"
+            },
+            "stat.paired": {
+              "id": "stat.paired",
+              "kind": "statistical_model",
+              "statement": "Use only the observed standard error across four selected pairs as a Gaussian diagnostic scale. No catalogue likelihood or discovery interpretation.",
+              "introduced_by": "age_galaxev"
+            }
+          }
+        },
+        "active_biases": [
+          "age_galaxev.noise"
+        ],
+        "checker_id": "consistency_graph",
+        "measures": {
+          "conditioning.missing.age_galaxev": "calibration.deepdive"
+        }
+      }
+    }
+  }
+}

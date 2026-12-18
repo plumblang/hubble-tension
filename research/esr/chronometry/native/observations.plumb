@@ -1,0 +1,16 @@
+import std.cosmology.chronometers (regime.stellar_clock)
+import std.cosmology.flrw (cosmo.posterior_lineage)
+
+role deepdive.ssp: Gyr
+inference ito_archive: cosmo.posterior_lineage {
+}
+assumption calibration.deepdive: calibration
+    "Ito et al. spectra, fixed catalogue redshifts, UVJ and sSFR, 0.10 dex mass matching. The chosen library and single population fit yield unbiased light ages up to a common offset."
+assumption regime.synchronized: regime
+    "Zero difference in mean formation time and no differential selection, abundance or stellar population bias."
+assumption regime.free_delay: regime
+    "Allow a differential delay up to one Gyr either way as a sensitivity exercise with no independent supporting measurement."
+assumption stat.paired: statistical
+    "Use only the observed standard error across four selected pairs as a Gaussian diagnostic scale. No catalogue likelihood or discovery interpretation."
+assumption numeric.elapsed: numerical
+    "Eight-node Gauss-Legendre elapsed time at each of the four redshift pairs, cross-checked to 1e-7 Gyr."
