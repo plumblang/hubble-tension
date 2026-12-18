@@ -74,6 +74,17 @@ gas_claims() {
     prove gas_proof gas_catalog "$@" || return 1
     prove gas_profile_proof gas_profile "$@" || return 1
 }
+redshift_design() {
+    series scorecard resolving resolving_refit resolving_joint || return 1
+    prove resolving_cone design_box --fit || return 1
+    series resolving_simplex resolving_screen resolving_tiles resolving_audit resolving_summary || return 1
+}
+design_proofs() {
+    prove resolving_proof forecast "$@" || return 1
+    prove resolving_match_proof imitate "$@" || return 1
+    prove resolving_harmonic harmonic "$@" || return 1
+    prove resolving_cone design_box "$@" || return 1
+}
 late_calculations() {
     series published_shapes published_field published_bounds high_pairs high_forest high_variations high_fit || return 1
     prove high_separation high_separation --fit || return 1
@@ -85,7 +96,8 @@ late_calculations() {
     series pair_refit tail_refit pair_regular matter_limit matter_velocity matter_refit || return 1
     gas_measurements || return 1
     series gas_refit gas_motion || return 1
-    series radial_vectors time_projection time_envelopes || return 1
+    redshift_design || return 1
+    series radial_vectors time_projection time_envelopes radial_network || return 1
     series window_recovery window_growth growth_intersection growth_adjust regular || return 1
 }
 late_proofs() {
@@ -105,6 +117,7 @@ late_proofs() {
     prove pv_proof . "$@" || return 1
     prove control_proof triples "$@" || return 1
     prove time_proof ages "$@" || return 1
+    prove radial_graph_proof network "$@" || return 1
     prove local_verify . --future --jobs "$jobs" ${subset:+"$subset"} "$@" || return 1
     prove pv_proof . --future "$@" || return 1
     prove window_proof recovery "$@" || return 1
@@ -126,6 +139,7 @@ late_proofs() {
     prove matter_refit_proof matter_refit "$@" || return 1
     gas_claims "$@" || return 1
     prove gas_verify . "$@" || return 1
+    design_proofs "$@" || return 1
 }
 later_proofs() {
     late_proofs "$@" || return 1
@@ -138,7 +152,7 @@ later_proofs() {
 root="$out/proofs"
 if [[ $stage == diagnostics ]]; then
     binary="$(cd "$(dirname "$binary")" && pwd)/$(basename "$binary")"
-    for folder in forest clusters strict kinetic recovery equal shear pair initial gas_profile gas_bound; do
+    for folder in forest clusters strict kinetic recovery equal shear pair initial gas_profile gas_bound forecast; do
         (
             cd "diagnostics/$folder"
             "$binary" lock --check .
