@@ -1,0 +1,66 @@
+"""Regression checks for the exploratory comparisons after selection."""
+
+import unittest
+
+from forecasts import Forecast
+from monotone import forms
+from test_search import rows
+import numpy as np
+
+
+class Retrospective(unittest.TestCase):
+    def test_profiles(self):
+        summaries = rows("near_profiles")
+        self.assertEqual(len(summaries), 240)
+        labels = {r["model"] for r in rows("transfer") if 1e-5 < float(r["worst"]) <= 1}
+        self.assertEqual({r["model"] for r in summaries}, labels | {"lcdm"})
+
+        def index(r):
+            return (
+                r["panel"],
+                r["model"],
+                r["observable"],
+                r["z"],
+                r["end"],
+                r["budget"],
+            )
+
+        table = {index(r): r for r in summaries}
+        for row in rows("forecasts"):
+            if row["model"] == "lcdm":
+                self.assertEqual(table[index(row)], row)
+        for row in rows("near_fits"):
+            if row["model"] != "p1_148":
+                self.assertAlmostEqual(
+                    float(row["delta_chi2"]) + float(row["cost_to_exact_lcdm"]),
+                    0,
+                    places=7,
+                )
+                if row["panel"] == "des_step":
+                    self.assertLess(float(row["cost_to_exact_lcdm"]), 0.35)
+                else:
+                    self.assertEqual(row["active"], "p2_17")
+            else:
+                self.assertEqual(
+                    row["active"], "p1_48" if row["panel"] == "des" else "p1_18"
+                )
+        models = forms()
+        witnesses = rows("near_points")
+        self.assertEqual(len(witnesses), 480)
+        for r in witnesses:
+            t = table[index(r)]
+            self.assertEqual(t[r["edge"]], r["value"])
+            self.assertLessEqual(float(r["cost"]), float(r["budget"]) + 1e-5)
+            if r["model"] != "lcdm":
+                m = models[r["model"]]
+                params = np.array(
+                    [float(r[k]) for k in ("h", "p1", "p2", "p3") if r[k]]
+                )
+                q = Forecast(r["observable"], float(r["z"]), float(r["end"]))
+                value, _ = q.operator(m)(params)
+                self.assertAlmostEqual(value, float(r["value"]), delta=1e-6)
+        for row in summaries:
+            name, m, kind, z, end, budget = index(row)
+            if m == "p1_148" and kind == "H_ratio" and z == "0.7":
+                ref = table[("des_step", "lcdm", kind, z, end, budget)]
+                self.assertEqual(float(row["lo"]) > float(ref["hi"]), budget == "1")

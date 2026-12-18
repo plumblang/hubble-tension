@@ -5,7 +5,8 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import minimize
 
-from histories import Evaluator, T, W
+from histories import T, W
+from monotone import MixedPool
 from observations import K, C, options, write
 from search import Study, PANELS
 from validation import results, PROBES
@@ -25,7 +26,7 @@ class Forecast:
             z = np.array([self.z, self.end])
         else:
             z = np.array([self.z])
-        evaluate = Evaluator(z).at(model)
+        evaluate = MixedPool(z).at(model)
 
         def predict(theta):
             h = theta[0]
