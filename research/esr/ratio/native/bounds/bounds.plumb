@@ -1,0 +1,434 @@
+-- Positive H, one unknown ruler, effective-redshift sampling.
+-- Raw coordinates and covariance in coordinates.csv. A Gaussian contrast at
+-- fixed R has critical value q. The quadratic changes sign at both endpoints.
+def qcrit = 3.841458820694124
+def radial(h, ruler) = 299792.458 / (h*ruler)
+claim one_ruler:
+    forall l in [1, 400], forall h in [1, 400], forall ruler in [1,500], radial(h, ruler) / radial(l, ruler) == l / h
+  expect conditional_result
+  by exact_symbolic
+
+def low_dr2 = 0.6028048
+def high_dr2 = 0.7162684
+def f_dr2(r) = (12.81699964 - 19.45534918*r)^2 - qcrit*(0.268336193 + 0.111469198*r^2 - 2*r*(0.0))
+claim invert_dr2:
+    19.45534918^2 - qcrit*0.111469198 > 0 and low_dr2 > 0
+    and f_dr2(low_dr2) > 0 and f_dr2(low_dr2+0.0000001) < 0
+    and f_dr2(high_dr2) < 0 and f_dr2(high_dr2+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr2_arbitrary = 0.5868661
+def high_dr2_arbitrary = 0.7357215
+def f_dr2_arbitrary(r) = (12.81699964 - 19.45534918*r)^2 - qcrit*(0.268336193 + 0.111469198*r^2 - 2*r*(-sqrt(0.268336193 * 0.111469198)))
+claim invert_dr2_arbitrary:
+    19.45534918^2 - qcrit*0.111469198 > 0 and low_dr2_arbitrary > 0
+    and f_dr2_arbitrary(low_dr2_arbitrary) > 0 and f_dr2_arbitrary(low_dr2_arbitrary+0.0000001) < 0
+    and f_dr2_arbitrary(high_dr2_arbitrary) < 0 and f_dr2_arbitrary(high_dr2_arbitrary+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr2_narrow = 0.6257364
+def high_dr2_narrow = 0.7151551
+def f_dr2_narrow(r) = (13.029 - 19.45534918*r)^2 - qcrit*(0.146689 + 0.111469198*r^2 - 2*r*(0.0))
+claim invert_dr2_narrow:
+    19.45534918^2 - qcrit*0.111469198 > 0 and low_dr2_narrow > 0
+    and f_dr2_narrow(low_dr2_narrow) > 0 and f_dr2_narrow(low_dr2_narrow+0.0000001) < 0
+    and f_dr2_narrow(high_dr2_narrow) < 0 and f_dr2_narrow(high_dr2_narrow+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr2_narrow_arbitrary = 0.6105670
+def high_dr2_narrow_arbitrary = 0.7329229
+def f_dr2_narrow_arbitrary(r) = (13.029 - 19.45534918*r)^2 - qcrit*(0.146689 + 0.111469198*r^2 - 2*r*(-sqrt(0.146689 * 0.111469198)))
+claim invert_dr2_narrow_arbitrary:
+    19.45534918^2 - qcrit*0.111469198 > 0 and low_dr2_narrow_arbitrary > 0
+    and f_dr2_narrow_arbitrary(low_dr2_narrow_arbitrary) > 0 and f_dr2_narrow_arbitrary(low_dr2_narrow_arbitrary+0.0000001) < 0
+    and f_dr2_narrow_arbitrary(high_dr2_narrow_arbitrary) < 0 and f_dr2_narrow_arbitrary(high_dr2_narrow_arbitrary+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr2_table_iv = 0.6030861
+def high_dr2_table_iv = 0.7159764
+def f_dr2_table_iv(r) = (12.817 - 19.455*r)^2 - qcrit*(0.266256 + 0.10890000000000001*r^2 - 2*r*(0.0))
+claim invert_dr2_table_iv:
+    19.455^2 - qcrit*0.10890000000000001 > 0 and low_dr2_table_iv > 0
+    and f_dr2_table_iv(low_dr2_table_iv) > 0 and f_dr2_table_iv(low_dr2_table_iv+0.0000001) < 0
+    and f_dr2_table_iv(high_dr2_table_iv) < 0 and f_dr2_table_iv(high_dr2_table_iv+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr2_table_iv_arbitrary = 0.5872939
+def high_dr2_table_iv_arbitrary = 0.7352289
+def f_dr2_table_iv_arbitrary(r) = (12.817 - 19.455*r)^2 - qcrit*(0.266256 + 0.10890000000000001*r^2 - 2*r*(-sqrt(0.266256 * 0.10890000000000001)))
+claim invert_dr2_table_iv_arbitrary:
+    19.455^2 - qcrit*0.10890000000000001 > 0 and low_dr2_table_iv_arbitrary > 0
+    and f_dr2_table_iv_arbitrary(low_dr2_table_iv_arbitrary) > 0 and f_dr2_table_iv_arbitrary(low_dr2_table_iv_arbitrary+0.0000001) < 0
+    and f_dr2_table_iv_arbitrary(high_dr2_table_iv_arbitrary) < 0 and f_dr2_table_iv_arbitrary(high_dr2_table_iv_arbitrary+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr16_plus = 0.6146639
+def high_dr16_plus = 0.7266518
+def f_dr16_plus(r) = (13.23 - 19.769664063200512*r)^2 - qcrit*(0.21952648 + 0.22009143871958414*r^2 - 2*r*(0.0))
+claim invert_dr16_plus:
+    19.769664063200512^2 - qcrit*0.22009143871958414 > 0 and low_dr16_plus > 0
+    and f_dr16_plus(low_dr16_plus) > 0 and f_dr16_plus(low_dr16_plus+0.0000001) < 0
+    and f_dr16_plus(high_dr16_plus) < 0 and f_dr16_plus(high_dr16_plus+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr16_plus_arbitrary = 0.5950790
+def high_dr16_plus_arbitrary = 0.7505670
+def f_dr16_plus_arbitrary(r) = (13.23 - 19.769664063200512*r)^2 - qcrit*(0.21952648 + 0.22009143871958414*r^2 - 2*r*(-sqrt(0.21952648 * 0.22009143871958414)))
+claim invert_dr16_plus_arbitrary:
+    19.769664063200512^2 - qcrit*0.22009143871958414 > 0 and low_dr16_plus_arbitrary > 0
+    and f_dr16_plus_arbitrary(low_dr16_plus_arbitrary) > 0 and f_dr16_plus_arbitrary(low_dr16_plus_arbitrary+0.0000001) < 0
+    and f_dr16_plus_arbitrary(high_dr16_plus_arbitrary) < 0 and f_dr16_plus_arbitrary(high_dr16_plus_arbitrary+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr16_bao = 0.6209145
+def high_dr16_bao = 0.7554585
+def f_dr16_bao(r) = (13.2609 - 19.32575373059217*r)^2 - qcrit*(0.30468415 + 0.2838176386340292*r^2 - 2*r*(0.0))
+claim invert_dr16_bao:
+    19.32575373059217^2 - qcrit*0.2838176386340292 > 0 and low_dr16_bao > 0
+    and f_dr16_bao(low_dr16_bao) > 0 and f_dr16_bao(low_dr16_bao+0.0000001) < 0
+    and f_dr16_bao(high_dr16_bao) < 0 and f_dr16_bao(high_dr16_bao+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr16_bao_arbitrary = 0.5978932
+def high_dr16_bao_arbitrary = 0.7845468
+def f_dr16_bao_arbitrary(r) = (13.2609 - 19.32575373059217*r)^2 - qcrit*(0.30468415 + 0.2838176386340292*r^2 - 2*r*(-sqrt(0.30468415 * 0.2838176386340292)))
+claim invert_dr16_bao_arbitrary:
+    19.32575373059217^2 - qcrit*0.2838176386340292 > 0 and low_dr16_bao_arbitrary > 0
+    and f_dr16_bao_arbitrary(low_dr16_bao_arbitrary) > 0 and f_dr16_bao_arbitrary(low_dr16_bao_arbitrary+0.0000001) < 0
+    and f_dr16_bao_arbitrary(high_dr16_bao_arbitrary) < 0 and f_dr16_bao_arbitrary(high_dr16_bao_arbitrary+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr14_tomographic = 0.4906854
+def high_dr14_tomographic = 0.9798446
+def f_dr14_tomographic(r) = (105.8 - 148.11*r)^2 - qcrit*(246.48999999999998 + 162.5625*r^2 - 2*r*(0.0))
+claim invert_dr14_tomographic:
+    148.11^2 - qcrit*162.5625 > 0 and low_dr14_tomographic > 0
+    and f_dr14_tomographic(low_dr14_tomographic) > 0 and f_dr14_tomographic(low_dr14_tomographic+0.0000001) < 0
+    and f_dr14_tomographic(high_dr14_tomographic) < 0 and f_dr14_tomographic(high_dr14_tomographic+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr14_tomographic_arbitrary = 0.4334417
+def high_dr14_tomographic_arbitrary = 1.1092505
+def f_dr14_tomographic_arbitrary(r) = (105.8 - 148.11*r)^2 - qcrit*(246.48999999999998 + 162.5625*r^2 - 2*r*(-sqrt(246.48999999999998 * 162.5625)))
+claim invert_dr14_tomographic_arbitrary:
+    148.11^2 - qcrit*162.5625 > 0 and low_dr14_tomographic_arbitrary > 0
+    and f_dr14_tomographic_arbitrary(low_dr14_tomographic_arbitrary) > 0 and f_dr14_tomographic_arbitrary(low_dr14_tomographic_arbitrary+0.0000001) < 0
+    and f_dr14_tomographic_arbitrary(high_dr14_tomographic_arbitrary) < 0 and f_dr14_tomographic_arbitrary(high_dr14_tomographic_arbitrary+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr14_single = 0.4884787
+def high_dr14_single = 0.9460728
+def f_dr14_single(r) = (105.8 - 150.32*r)^2 - qcrit*(246.48999999999998 + 110.25*r^2 - 2*r*(0.0))
+claim invert_dr14_single:
+    150.32^2 - qcrit*110.25 > 0 and low_dr14_single > 0
+    and f_dr14_single(low_dr14_single) > 0 and f_dr14_single(low_dr14_single+0.0000001) < 0
+    and f_dr14_single(high_dr14_single) < 0 and f_dr14_single(high_dr14_single+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_dr14_single_arbitrary = 0.4390212
+def high_dr14_single_arbitrary = 1.0526517
+def f_dr14_single_arbitrary(r) = (105.8 - 150.32*r)^2 - qcrit*(246.48999999999998 + 110.25*r^2 - 2*r*(-sqrt(246.48999999999998 * 110.25)))
+claim invert_dr14_single_arbitrary:
+    150.32^2 - qcrit*110.25 > 0 and low_dr14_single_arbitrary > 0
+    and f_dr14_single_arbitrary(low_dr14_single_arbitrary) > 0 and f_dr14_single_arbitrary(low_dr14_single_arbitrary+0.0000001) < 0
+    and f_dr14_single_arbitrary(high_dr14_single_arbitrary) < 0 and f_dr14_single_arbitrary(high_dr14_single_arbitrary+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_bc03 = 0.3846902
+def high_bc03 = 0.9744759
+def f_bc03(r) = (91.6 - 160.0*r)^2 - qcrit*(90.44027123959184 + 1078.8292014656*r^2 - 2*r*(19.53769376))
+claim invert_bc03:
+    160.0^2 - qcrit*1078.8292014656 > 0 and low_bc03 > 0
+    and f_bc03(low_bc03) > 0 and f_bc03(low_bc03+0.0000001) < 0
+    and f_bc03(high_bc03) < 0 and f_bc03(high_bc03+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_bc03_arbitrary = 0.3251716
+def high_bc03_arbitrary = 1.1528418
+def f_bc03_arbitrary(r) = (91.6 - 160.0*r)^2 - qcrit*(90.44027123959184 + 1078.8292014656*r^2 - 2*r*(-sqrt(90.44027123959184 * 1078.8292014656)))
+claim invert_bc03_arbitrary:
+    160.0^2 - qcrit*1078.8292014656 > 0 and low_bc03_arbitrary > 0
+    and f_bc03_arbitrary(low_bc03_arbitrary) > 0 and f_bc03_arbitrary(low_bc03_arbitrary+0.0000001) < 0
+    and f_bc03_arbitrary(high_bc03_arbitrary) < 0 and f_bc03_arbitrary(high_bc03_arbitrary+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_cc_143 = 0.3869809
+def high_cc_143 = 0.6908678
+def f_cc_143(r) = (91.6 - 177.0*r)^2 - qcrit*(90.44027123959184 + 324.0*r^2 - 2*r*(0.0))
+claim invert_cc_143:
+    177.0^2 - qcrit*324.0 > 0 and low_cc_143 > 0
+    and f_cc_143(low_cc_143) > 0 and f_cc_143(low_cc_143+0.0000001) < 0
+    and f_cc_143(high_cc_143) < 0 and f_cc_143(high_cc_143+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_cc_143_arbitrary = 0.3437014
+def high_cc_143_arbitrary = 0.7778631
+def f_cc_143_arbitrary(r) = (91.6 - 177.0*r)^2 - qcrit*(90.44027123959184 + 324.0*r^2 - 2*r*(-sqrt(90.44027123959184 * 324.0)))
+claim invert_cc_143_arbitrary:
+    177.0^2 - qcrit*324.0 > 0 and low_cc_143_arbitrary > 0
+    and f_cc_143_arbitrary(low_cc_143_arbitrary) > 0 and f_cc_143_arbitrary(low_cc_143_arbitrary+0.0000001) < 0
+    and f_cc_143_arbitrary(high_cc_143_arbitrary) < 0 and f_cc_143_arbitrary(high_cc_143_arbitrary+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_cc_153 = 0.4901114
+def high_cc_153 = 0.8707363
+def f_cc_153(r) = (91.6 - 140.0*r)^2 - qcrit*(90.44027123959184 + 196.0*r^2 - 2*r*(0.0))
+claim invert_cc_153:
+    140.0^2 - qcrit*196.0 > 0 and low_cc_153 > 0
+    and f_cc_153(low_cc_153) > 0 and f_cc_153(low_cc_153+0.0000001) < 0
+    and f_cc_153(high_cc_153) < 0 and f_cc_153(high_cc_153+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+def low_cc_153_arbitrary = 0.4357438
+def high_cc_153_arbitrary = 0.9793779
+def f_cc_153_arbitrary(r) = (91.6 - 140.0*r)^2 - qcrit*(90.44027123959184 + 196.0*r^2 - 2*r*(-sqrt(90.44027123959184 * 196.0)))
+claim invert_cc_153_arbitrary:
+    140.0^2 - qcrit*196.0 > 0 and low_cc_153_arbitrary > 0
+    and f_cc_153_arbitrary(low_cc_153_arbitrary) > 0 and f_cc_153_arbitrary(low_cc_153_arbitrary+0.0000001) < 0
+    and f_cc_153_arbitrary(high_cc_153_arbitrary) < 0 and f_cc_153_arbitrary(high_cc_153_arbitrary+0.0000001) > 0
+  expect conditional_result
+  by interval_enclosure
+
+-- Additional integrated slope condition, 0 <= d ln H/d ln(1+z) <= 2,
+-- only across the two redshift offsets. Applies to the LRG2 / EQ2 pair.
+def transport = ((1.7/1.706) * (2.49/2.5))^2
+claim target_pair:
+    transport*low_dr2_narrow > 0.616381
+    and high_dr2_narrow+0.0000001 < 0.715156
+    and transport*low_dr2_narrow_arbitrary > 0.601439
+    and high_dr2_narrow_arbitrary+0.0000001 < 0.732924
+  expect conditional_result
+  by interval_enclosure
+
+-- Exact column of the inverse 15-clock covariance for the only changed rate.
+def weight_0 = (-10837683268312936225399792098988439678630637625490040914148723252602364336080463171849760000000000000000000 / 54290987801293582843303346279083398360210173681955106542873989622857870049269251539045455012132190082053918327)
+def weight_1 = (-116966307274893781975824186527562442841565411748087034544179399460688999285376687890160000000000000000000 / 970129022823809278261060614899806324990310901462553823267405234407342606101899206516116317607183136084911827)
+def weight_2 = (-70417066671900191456421639254664593021647551179722497572508285182788448421008591160195456000000000000000 / 4285340475419153257974951851729240532694660428125411178766051510364985108490673229210464715662893276686712969)
+def weight_3 = (-18379932315951919487873664906193944209993545721437542356154535377835955044602774493391785536000000000 / 1035356481135335409029947294450166835635337141368787431448671541523311212488686453058822110573301105746971)
+def weight_4 = (-31918290205390036961292924508291520388408768914667736330734167480565648286975566185138441704320000000 / 1035356481135335409029947294450166835635337141368787431448671541523311212488686453058822110573301105746971)
+def weight_5 = (-31591843999887849065174548921816640426615585160680026315053255425798897101905562108598179455360000000 / 1035356481135335409029947294450166835635337141368787431448671541523311212488686453058822110573301105746971)
+def weight_6 = (-24883701386900791576344573945742935946916111763354136481994668978798342835460244358834480302400000000 / 1035356481135335409029947294450166835635337141368787431448671541523311212488686453058822110573301105746971)
+def weight_7 = (-302385581914562139963268581301907514640551798467002950717710155278475336377879943207085883686400000000 / 7247495367947347863209631061151167849447359989581512020140700790663178487420805171411754774013107740228797)
+def weight_8 = (-36576499807343676044283849018947962260177872596780408707403513879877324378750347406482223280000000000000 / 1253816698654891180335266173579152037954393278197601579484341236784729878323799294654233575904267639059581881)
+def weight_9 = (-13860068165947743707866648951330524183879850315867507875795869134458162306825855143752530000000000000000 / 237096634179991808667857930429088205360492205373452321801745783008838267659909197750470263321285953216056359)
+def weight_10 = (-5492635726065175547619953401750211187412449770224285099074294854384059016259151457466543104000000000000 / 216389504557285100487258984540084868647785462546076573172772352178372043410135468689293821109819931101116939)
+def weight_11 = (-11695804240839019872686040340400285996721768899495238226270455333598206615936438759284289126400000000000 / 1295230957900304596696464065357158711379806763852353076742288098445662326823346752776586460327199683289460721)
+def weight_12 = (-1180455404024552426658179089128298276903303010782991655912543960218009493672470630865690075000000000000 / 122410993192693117206079153197685109720885629714140483241277550717025333353470082950108429534704907656391879)
+def weight_13 = (12607677353810697270125184980872616152878107680284185631920115327866461612495587309057064745324287670000 / 13459634254759360317389314827852168863259382837794236608832730039803045762352923889764687437452914374710623)
+def weight_14 = (-1314444726642222802835020579339919637737950805673277480096117418721835322924990964329294400000000000 / 1035356481135335409029947294450166835635337141368787431448671541523311212488686453058822110573301105746971)
+claim solve_row_0:
+    (387247536572193 / 12500000000000)*weight_0 + (2062265056203 / 125000000000)*weight_1 + (9109621203441 / 500000000000)*weight_2 + (927350195277 / 50000000000)*weight_3 + (91029252015471 / 5000000000000)*weight_4 + (27458422103343 / 1250000000000)*weight_5 + (5697662296770279 / 250000000000000)*weight_6 + (9723224857332987 / 500000000000000)*weight_7 + (648986691204423 / 25000000000000)*weight_8 + (1319846758527 / 62500000000)*weight_9 + (13446057323127 / 625000000000)*weight_10 + (22441338936423 / 1562500000000)*weight_11 + (53171622496377 / 2500000000000)*weight_12 + (23833418037 / 1562500000)*weight_13 + (3556944039 / 200000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_1:
+    (2062265056203 / 125000000000)*weight_0 + (63313214670661 / 1562500000000)*weight_1 + (1139462697587 / 62500000000)*weight_2 + (115996146439 / 6250000000)*weight_3 + (11386251386797 / 625000000000)*weight_4 + (3434593713901 / 156250000000)*weight_5 + (712683162738453 / 31250000000000)*weight_6 + (1216214349395409 / 62500000000000)*weight_7 + (81177483601461 / 3125000000000)*weight_8 + (165090964189 / 7812500000)*weight_9 + (1681879016389 / 78125000000)*weight_10 + (2807039725461 / 195312500000)*weight_11 + (6650889104139 / 312500000000)*weight_12 + (2981165759 / 195312500)*weight_13 + (444914773 / 25000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_2:
+    (9109621203441 / 500000000000)*weight_0 + (1139462697587 / 62500000000)*weight_1 + (26836505578957 / 125000000000)*weight_2 + (512388527333 / 25000000000)*weight_3 + (50296365517559 / 2500000000000)*weight_4 + (15171593790647 / 625000000000)*weight_5 + (3148127652694191 / 125000000000000)*weight_6 + (5372370535909923 / 250000000000000)*weight_7 + (358584423293967 / 12500000000000)*weight_8 + (729254536583 / 31250000000)*weight_9 + (7429346049983 / 312500000000)*weight_10 + (12399506321967 / 781250000000)*weight_11 + (29378900749233 / 1250000000000)*weight_12 + (13168671373 / 781250000)*weight_13 + (1965317231 / 100000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_3:
+    (927350195277 / 50000000000)*weight_0 + (115996146439 / 6250000000)*weight_1 + (512388527333 / 25000000000)*weight_2 + (12762243045321 / 62500000000)*weight_3 + (128003989440003 / 6250000000000)*weight_4 + (38611883099139 / 1562500000000)*weight_5 + (1602401741287167 / 62500000000000)*weight_6 + (546910189137351 / 25000000000000)*weight_7 + (182524906496751 / 6250000000000)*weight_8 + (1855943893981 / 78125000000)*weight_9 + (151259473651 / 6250000000)*weight_10 + (6310626156603 / 390625000000)*weight_11 + (14953955668721 / 625000000000)*weight_12 + (268113157 / 15625000)*weight_13 + (25008463487 / 1250000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_4:
+    (91029252015471 / 5000000000000)*weight_0 + (11386251386797 / 625000000000)*weight_1 + (50296365517559 / 2500000000000)*weight_2 + (128003989440003 / 6250000000000)*weight_3 + (77335558619841729 / 625000000000000)*weight_4 + (3790364948783777 / 156250000000000)*weight_5 + (157300075100697381 / 6250000000000000)*weight_6 + (53687984532436773 / 2500000000000000)*weight_7 + (17919328334790093 / 625000000000000)*weight_8 + (91091986136879 / 3906250000000)*weight_9 + (14847541840659 / 625000000000)*weight_10 + (619220798315379 / 39062500000000)*weight_11 + (1467975926329603 / 62500000000000)*weight_12 + (26318744647 / 1562500000)*weight_13 + (2454863884841 / 125000000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_5:
+    (27458422103343 / 1250000000000)*weight_0 + (3434593713901 / 156250000000)*weight_1 + (15171593790647 / 625000000000)*weight_2 + (38611883099139 / 1562500000000)*weight_3 + (3790364948783777 / 156250000000000)*weight_4 + (6078467180426001 / 39062500000000)*weight_5 + (47450979330056253 / 1562500000000000)*weight_6 + (16195603983271209 / 625000000000000)*weight_7 + (5406084130218009 / 156250000000000)*weight_8 + (109911571008533 / 3906250000000)*weight_9 + (2239306743597 / 78125000000)*weight_10 + (93354483138651 / 4882812500000)*weight_11 + (442833895526239 / 15625000000000)*weight_12 + (7939081423 / 390625000)*weight_13 + (740500626383 / 31250000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_6:
+    (5697662296770279 / 250000000000000)*weight_0 + (712683162738453 / 31250000000000)*weight_1 + (3148127652694191 / 125000000000000)*weight_2 + (1602401741287167 / 62500000000000)*weight_3 + (157300075100697381 / 6250000000000000)*weight_4 + (47450979330056253 / 1562500000000000)*weight_5 + (12369830533182120573 / 62500000000000000)*weight_6 + (3360563439089789187 / 125000000000000000)*weight_7 + (8973828709133571 / 250000000000000)*weight_8 + (9122679855249423 / 312500000000000)*weight_9 + (9293216733128559 / 312500000000000)*weight_10 + (15498468491693643 / 781250000000000)*weight_11 + (18377454048272049 / 625000000000000)*weight_12 + (8236806107127 / 390625000000)*weight_13 + (15365465786877 / 625000000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_7:
+    (9723224857332987 / 500000000000000)*weight_0 + (1216214349395409 / 62500000000000)*weight_1 + (5372370535909923 / 250000000000000)*weight_2 + (546910189137351 / 25000000000000)*weight_3 + (53687984532436773 / 2500000000000000)*weight_4 + (16195603983271209 / 625000000000000)*weight_5 + (3360563439089789187 / 125000000000000000)*weight_6 + (13091748798560843393 / 125000000000000000)*weight_7 + (95718133107218511 / 3125000000000000)*weight_8 + (6227288948235033 / 250000000000000)*weight_9 + (31718144446352199 / 1250000000000000)*weight_10 + (52889854276723851 / 3125000000000000)*weight_11 + (15681165784670403 / 625000000000000)*weight_12 + (14056463319561 / 781250000000)*weight_13 + (167818756401 / 8000000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_8:
+    (648986691204423 / 25000000000000)*weight_0 + (81177483601461 / 3125000000000)*weight_1 + (358584423293967 / 12500000000000)*weight_2 + (182524906496751 / 6250000000000)*weight_3 + (17919328334790093 / 625000000000000)*weight_4 + (5406084130218009 / 156250000000000)*weight_5 + (8973828709133571 / 250000000000000)*weight_6 + (95718133107218511 / 3125000000000000)*weight_7 + (61593611129052021 / 312500000000000)*weight_8 + (2078387598297963 / 62500000000000)*weight_9 + (2116959566195001 / 62500000000000)*weight_10 + (3524915454509781 / 156250000000000)*weight_11 + (4187598535413 / 125000000000)*weight_12 + (938297105889 / 39062500000)*weight_13 + (7000976480739 / 250000000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_9:
+    (1319846758527 / 62500000000)*weight_0 + (165090964189 / 7812500000)*weight_1 + (729254536583 / 31250000000)*weight_2 + (1855943893981 / 78125000000)*weight_3 + (91091986136879 / 3906250000000)*weight_4 + (109911571008533 / 3906250000000)*weight_5 + (9122679855249423 / 312500000000000)*weight_6 + (6227288948235033 / 250000000000000)*weight_7 + (2078387598297963 / 62500000000000)*weight_8 + (565251695247449 / 6250000000000)*weight_9 + (6888892322983 / 250000000000)*weight_10 + (287349835712931 / 15625000000000)*weight_11 + (170270758009023 / 6250000000000)*weight_12 + (61055293 / 3125000)*weight_13 + (569493161987 / 25000000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_10:
+    (13446057323127 / 625000000000)*weight_0 + (1681879016389 / 78125000000)*weight_1 + (7429346049983 / 312500000000)*weight_2 + (151259473651 / 6250000000)*weight_3 + (14847541840659 / 625000000000)*weight_4 + (2239306743597 / 78125000000)*weight_5 + (9293216733128559 / 312500000000000)*weight_6 + (31718144446352199 / 1250000000000000)*weight_7 + (2116959566195001 / 62500000000000)*weight_8 + (6888892322983 / 250000000000)*weight_9 + (552483219574033 / 3125000000000)*weight_10 + (292891703210469 / 15625000000000)*weight_11 + (173450841868909 / 6250000000000)*weight_12 + (38874186637 / 1953125000)*weight_13 + (116034083209 / 5000000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_11:
+    (22441338936423 / 1562500000000)*weight_0 + (2807039725461 / 195312500000)*weight_1 + (12399506321967 / 781250000000)*weight_2 + (6310626156603 / 390625000000)*weight_3 + (619220798315379 / 39062500000000)*weight_4 + (93354483138651 / 4882812500000)*weight_5 + (15498468491693643 / 781250000000000)*weight_6 + (52889854276723851 / 3125000000000000)*weight_7 + (3524915454509781 / 156250000000000)*weight_8 + (287349835712931 / 15625000000000)*weight_9 + (292891703210469 / 15625000000000)*weight_10 + (9109672743518433 / 31250000000000)*weight_11 + (289209351839193 / 15625000000000)*weight_12 + (64856697633 / 4882812500)*weight_13 + (968182530633 / 62500000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_12:
+    (53171622496377 / 2500000000000)*weight_0 + (6650889104139 / 312500000000)*weight_1 + (29378900749233 / 1250000000000)*weight_2 + (14953955668721 / 625000000000)*weight_3 + (1467975926329603 / 62500000000000)*weight_4 + (442833895526239 / 15625000000000)*weight_5 + (18377454048272049 / 625000000000000)*weight_6 + (15681165784670403 / 625000000000000)*weight_7 + (4187598535413 / 125000000000)*weight_8 + (170270758009023 / 6250000000000)*weight_9 + (173450841868909 / 6250000000000)*weight_10 + (289209351839193 / 15625000000000)*weight_11 + (1295286565982281 / 3125000000000)*weight_12 + (76868325651 / 3906250000)*weight_13 + (573575611179 / 25000000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+claim solve_row_13:
+    (23833418037 / 1562500000)*weight_0 + (2981165759 / 195312500)*weight_1 + (13168671373 / 781250000)*weight_2 + (268113157 / 15625000)*weight_3 + (26318744647 / 1562500000)*weight_4 + (7939081423 / 390625000)*weight_5 + (8236806107127 / 390625000000)*weight_6 + (14056463319561 / 781250000000)*weight_7 + (938297105889 / 39062500000)*weight_8 + (61055293 / 3125000)*weight_9 + (38874186637 / 1953125000)*weight_10 + (64856697633 / 4882812500)*weight_11 + (76868325651 / 3906250000)*weight_12 + (168567062729 / 156250000)*weight_13 + (12854699 / 781250)*weight_14 == 1
+  expect conditional_result
+  by exact_rational
+claim solve_row_14:
+    (3556944039 / 200000000)*weight_0 + (444914773 / 25000000)*weight_1 + (1965317231 / 100000000)*weight_2 + (25008463487 / 1250000000)*weight_3 + (2454863884841 / 125000000000)*weight_4 + (740500626383 / 31250000000)*weight_5 + (15365465786877 / 625000000000)*weight_6 + (167818756401 / 8000000000)*weight_7 + (7000976480739 / 250000000000)*weight_8 + (569493161987 / 25000000000)*weight_9 + (116034083209 / 5000000000)*weight_10 + (968182530633 / 62500000000)*weight_11 + (573575611179 / 25000000000)*weight_12 + (12854699 / 781250)*weight_13 + (247736089781 / 100000000)*weight_14 == 0
+  expect conditional_result
+  by exact_rational
+
+-- Same H0, unknown ruler amplitude and all candle offsets in the two histories.
+-- x=1+z, t=ln(x/2.5)/0.1. Outside [-1,1] set the bump identically zero.
+def om = 0.30292998000349947
+def rate_scale = 68.46584003853067
+def amplitude = 29.633677802335008
+def eta = 0.027580613640379968
+def fbase(x) = 1-om+om*x^3
+def coord(t) = 2.5 * exp(0.1*t)
+def bump(t) = (1-t^2)^3
+def fnew(t) = fbase(coord(t))*exp(-2*eta*bump(t))
+def slow(x) = 1.5*om*x^3/fbase(x)
+def slope(t) = slow(coord(t)) + 60*eta*t*(1-t^2)^2
+def enthalpy(t) = 2*slope(t)*fnew(t)/3 - om*coord(t)^3
+def radius = 96/(25*sqrt(5))
+def initial = sqrt(fbase(1.7)/fbase(2.5))
+def moved = initial*exp(eta)
+claim support:
+    coord(-1) > 1+1.14418
+    and coord(-1) > 2.2620 and coord(1) < 2.763 and coord(1) < 2.8
+    and initial > 0.6343778 and initial < 0.6343780
+    and moved > 0.6521179 and moved < 0.6521180
+  expect conditional_result
+  by interval_enclosure
+claim smooth_join:
+    forall t in [-1,1], bump(-1) == 0 and bump(1) == 0
+    and deriv(t, bump(t)) == -6*t*(1-t^2)^2
+    and deriv(t, deriv(t,bump(t))) == -6*(1-t^2)*(1-5*t^2)
+  expect conditional_result
+  by exact_symbolic
+claim base_monotone:
+    forall x in [1,3.5],
+    deriv(x, slow(x)) == 4.5*om*(1-om)*x^2/fbase(x)^2
+  expect conditional_result
+  by exact_symbolic
+claim pulse_slope:
+    slow(coord(-1)) > 1 and slow(coord(1)) < 1.36
+    and 10*eta*radius < 0.474 and slow(3.5)<2 and slow(1)>0
+  expect conditional_result
+  by interval_enclosure
+claim stress_energy:
+    1-om - (1-exp(-2*eta))*fbase(coord(1)) > 0.3
+    and enthalpy(0) < -0.2 and enthalpy(0.5) > 0.2
+  expect conditional_result
+  by interval_enclosure
+
+-- The change in D_M/r_d is an integral in t. x / sqrt(fbase(x))
+-- decreases on this support, exp(eta*u)-1 <= (exp(eta)-1)*u by convexity.
+def primitive(t) = t - t^3 + 3*t^5/5 - t^7/7 + 16/35
+def arg(x) = 10*ln(x/2.5)
+def shift(t) = amplitude * 0.1 * (exp(eta)-1) * coord(-1)/sqrt(fbase(coord(-1))) * primitive(t)
+def delta_h(x) = amplitude / sqrt(fbase(x)) * (exp(eta*bump(arg(x)))-1)
+claim primitive_check:
+    forall t in [-1,1], deriv(t, primitive(t)) == bump(t)
+    and primitive(-1) == 0 and primitive(1) == 32/35
+  expect conditional_result
+  by exact_symbolic
+claim transverse_inputs:
+    arg(2.299)>-1 and arg(2.49)<1 and arg(2.363)>-1
+    and arg(2.363)<1 and arg(2.828)>1 and arg(3.33)>1
+    and shift(arg(2.299)) > 0 and delta_h(2.299)>0 and delta_h(2.49)>0
+  expect conditional_result
+  by interval_enclosure
+def changed_clock = rate_scale*sqrt(fbase(2.363))*(exp(-eta*bump(arg(2.363)))-1)
+def clock_loss = weight_13 * changed_clock^2
+def max_m_0 = shift(arg(2.299))
+def ch_0 = delta_h(2.299)
+def cap_0 = (0.15760900000000003*max_m_0^2 + 0.228484*ch_0^2 - 2*(-0.078563124)*ch_0*max_m_0) / (0.228484*0.15760900000000003 - (-0.078563124)^2)
+def max_m_1 = shift(arg(2.49))
+def ch_1 = delta_h(2.49)
+def cap_1 = (0.146689*max_m_1^2 + 0.265225*ch_1^2 - 2*(-0.098819745)*ch_1*max_m_1) / (0.265225*0.146689 - (-0.098819745)^2)
+def max_m_2 = shift(1)
+def ch_2 = 0
+def cap_2 = (0.29052100000000003*max_m_2^2 + 1.056784*ch_2^2 - 2*(-0.24989549200000002)*ch_2*max_m_2) / (1.056784*0.29052100000000003 - (-0.24989549200000002)^2)
+def max_m_3 = shift(1)
+def ch_3 = 0
+def cap_3 = (0.0043560000000000005*max_m_3^2 + 0.10890000000000001*ch_3^2 - 2*(0.004900500000000001)*ch_3*max_m_3) / (0.10890000000000001*0.0043560000000000005 - (0.004900500000000001)^2)
+def dmax = clock_loss + cap_0 + cap_1 + cap_2 + cap_3
+def half = sqrt(1.36)/2
+claim mean_distance_bound:
+    clock_loss < 0.00157 and dmax < 1.36
+  expect conditional_result
+  by interval_enclosure
+claim conditional_error_floor:
+    0.5 - (half - half^3/6 + half^5/40)/sqrt(2*3.14159) > 0.279
+  expect conditional_result
+  by interval_enclosure
+
+-- A second construction. No bound on d ln H/d ln x. Half-width in z.
+-- r_new = r_base + a * (x/2.5) * P(t) on [-1,1] and unchanged outside.
+def width = 0.0002
+def xx(t) = 2.5 + width*t
+def wave(t) = (1-t^2)^3*(1-27*t^2+66*t^4)
+def slope_wave(t) = -60*t+600*t^3-1680*t^5+1800*t^7-660*t^9
+def curvature_wave(t) = -60+1800*t^2-8400*t^4+12600*t^6-5940*t^8
+def area0(t) = t - 10*t^3 + 30*t^5 - 40*t^7 + 25*t^9 - 6*t^11
+def area1(t) = (t^2 - 15*t^4 + 50*t^6 - 70*t^8 + 45*t^10 - 11*t^12)/2
+def extra = (moved-initial) / sqrt(fbase(1.7))
+def rr(t) = 1/sqrt(fbase(xx(t))) + extra*(xx(t)/2.5)*wave(t)
+def drdx(t) = -slow(xx(t))/(xx(t)*sqrt(fbase(xx(t))))
+    + extra/2.5*(wave(t)+xx(t)/width*slope_wave(t))
+claim wave_derivatives:
+    forall t in [-1,1],
+    deriv(t,wave(t)) == slope_wave(t)
+    and deriv(t,slope_wave(t)) == curvature_wave(t)
+    and deriv(t,area0(t)) == wave(t)
+    and deriv(t,area1(t)) == t*wave(t)
+  expect conditional_result
+  by exact_symbolic
+claim wave_joins:
+    wave(-1) == 0 and wave(1) == 0
+    and slope_wave(-1) == 0 and slope_wave(1) == 0
+    and curvature_wave(-1) == 0 and curvature_wave(1) == 0
+    and wave(0) == 1 and area0(-1) == 0 and area0(0) == 0 and area0(1) == 0
+    and area1(-1) == 0 and area1(0) == 0 and area1(1) == 0
+  expect conditional_result
+  by exact_rational
+claim wave_positive:
+    forall t in [-1,1], rr(t)>0
+  expect conditional_result
+  by interval_enclosure
+claim wave_rate:
+    rr(0)*sqrt(fbase(1.7)) > 0.6521179
+    and rr(0)*sqrt(fbase(1.7)) < 0.6521180
+    and drdx(-0.2) > 400 and drdx(0.2) < -400
+  expect conditional_result
+  by interval_enclosure
+
+-- F=D_M/D_H in flat geometry. With slope s its derivative is 1+sF/x.
+def rising(x,a) = a*x^2-x
+def linear(x,b) = x+b
+claim shape_arcs:
+    forall x in [1,3.5], forall a in [0,10], forall b in [-10,10],
+    deriv(x,rising(x,a)) == 1+2*rising(x,a)/x
+    and deriv(x,linear(x,b)) == 1
+  expect conditional_result
+  by exact_symbolic
