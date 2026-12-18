@@ -1,0 +1,1017 @@
+-- Empirical development thresholds. No published confidence level.
+-- Input reductions, approximate reference distances, interpolation, mock
+-- transfer, reconstruction and effective redshifts are external premises.
+-- The original witnesses and new refits each have their own fixed A.
+-- The transverse reference distance uses the original quadrature directly.
+import std.cosmology.flrw (E_flat)
+import std.math.quadrature (gauss_legendre_8)
+
+def tile(u,v,ll,hl,lh,hh) = (1-u)*((1-v)*ll+v*lh) + u*((1-v)*hl+v*hh)
+def fluid(x, a, b, d) = ln(a + b * exp(d * ln(x)))
+def fid_h = 70.0
+def fid_r(z) = 1 / E_flat(z, 0.3151918679932973)
+def fid_radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+    w["weight"] * fid_r(z * (2 * i + 1 + w["node"]) / 8)))
+def grid_scale = 30.253717628099125
+claim reference_scale:
+    (grid_scale - 16.458868355453546 / (0.7057956472488681*fid_r(0.7057956472488681)*fid_radial(0.7057956472488681)^2)^(1/3))^2 < 1/100000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg2_base = 0.6668468113346975
+def base_d_lrg2_base = fid_radial(0.7056309275)
+claim reference_lrg2_base:
+    (base_r_lrg2_base - fid_r(0.7056309275))^2 + (base_d_lrg2_base - 0.5848165090966428)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_qso_base = 0.42406150138115556
+def base_d_qso_base = fid_radial(1.491712335)
+claim reference_qso_base:
+    (base_r_qso_base - fid_r(1.491712335))^2 + (base_d_qso_base - 1.0040271209203206)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg3_base = 0.5860008392386642
+def base_d_lrg3_base = fid_radial(0.9189611075)
+claim reference_lrg3_base:
+    (base_r_lrg3_base - fid_r(0.9189611075))^2 + (base_d_lrg3_base - 0.7182329950404572)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg1_base = 0.7517753218864632
+def base_d_lrg1_base = fid_radial(0.5097183794)
+claim reference_lrg1_base:
+    (base_r_lrg1_base - fid_r(0.5097183794))^2 + (base_d_lrg1_base - 0.4460140859482843)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_elg2_base = 0.4658807031555203
+def base_d_elg2_base = fid_radial(1.317380102)
+claim reference_elg2_base:
+    (base_r_elg2_base - fid_r(1.317380102))^2 + (base_d_elg2_base - 0.9265375961996144)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_bgs_base = 0.8544201204478452
+def base_d_bgs_base = fid_radial(0.295299129)
+claim reference_bgs_base:
+    (base_r_bgs_base - fid_r(0.295299129))^2 + (base_d_bgs_base - 0.2739575680611671)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg3_elg1_base = 0.5821742931159111
+def base_d_lrg3_elg1_base = fid_radial(0.9299285162)
+claim reference_lrg3_elg1_base:
+    (base_r_lrg3_elg1_base - fid_r(0.9299285162))^2 + (base_d_lrg3_elg1_base - 0.7246388932217525)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg2_ell4 = 0.6668468113346975
+def base_d_lrg2_ell4 = fid_radial(0.7056309275)
+claim reference_lrg2_ell4:
+    (base_r_lrg2_ell4 - fid_r(0.7056309275))^2 + (base_d_lrg2_ell4 - 0.5848165090966428)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_qso_ell4 = 0.42406150138115556
+def base_d_qso_ell4 = fid_radial(1.491712335)
+claim reference_qso_ell4:
+    (base_r_qso_ell4 - fid_r(1.491712335))^2 + (base_d_qso_ell4 - 1.0040271209203206)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg3_ell4 = 0.5860008392386642
+def base_d_lrg3_ell4 = fid_radial(0.9189611075)
+claim reference_lrg3_ell4:
+    (base_r_lrg3_ell4 - fid_r(0.9189611075))^2 + (base_d_lrg3_ell4 - 0.7182329950404572)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg1_ell4 = 0.7517753218864632
+def base_d_lrg1_ell4 = fid_radial(0.5097183794)
+claim reference_lrg1_ell4:
+    (base_r_lrg1_ell4 - fid_r(0.5097183794))^2 + (base_d_lrg1_ell4 - 0.4460140859482843)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_elg2_ell4 = 0.4658807031555203
+def base_d_elg2_ell4 = fid_radial(1.317380102)
+claim reference_elg2_ell4:
+    (base_r_elg2_ell4 - fid_r(1.317380102))^2 + (base_d_elg2_ell4 - 0.9265375961996144)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_bgs_ell4 = 0.8544201204478452
+def base_d_bgs_ell4 = fid_radial(0.295299129)
+claim reference_bgs_ell4:
+    (base_r_bgs_ell4 - fid_r(0.295299129))^2 + (base_d_bgs_ell4 - 0.2739575680611671)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg3_elg1_ell4 = 0.5821742931159111
+def base_d_lrg3_elg1_ell4 = fid_radial(0.9299285162)
+claim reference_lrg3_elg1_ell4:
+    (base_r_lrg3_elg1_ell4 - fid_r(0.9299285162))^2 + (base_d_lrg3_elg1_ell4 - 0.7246388932217525)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg2_wide = 0.6668468113346975
+def base_d_lrg2_wide = fid_radial(0.7056309275)
+claim reference_lrg2_wide:
+    (base_r_lrg2_wide - fid_r(0.7056309275))^2 + (base_d_lrg2_wide - 0.5848165090966428)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_qso_wide = 0.42406150138115556
+def base_d_qso_wide = fid_radial(1.491712335)
+claim reference_qso_wide:
+    (base_r_qso_wide - fid_r(1.491712335))^2 + (base_d_qso_wide - 1.0040271209203206)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg3_wide = 0.5860008392386642
+def base_d_lrg3_wide = fid_radial(0.9189611075)
+claim reference_lrg3_wide:
+    (base_r_lrg3_wide - fid_r(0.9189611075))^2 + (base_d_lrg3_wide - 0.7182329950404572)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg1_wide = 0.7517753218864632
+def base_d_lrg1_wide = fid_radial(0.5097183794)
+claim reference_lrg1_wide:
+    (base_r_lrg1_wide - fid_r(0.5097183794))^2 + (base_d_lrg1_wide - 0.4460140859482843)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_elg2_wide = 0.4658807031555203
+def base_d_elg2_wide = fid_radial(1.317380102)
+claim reference_elg2_wide:
+    (base_r_elg2_wide - fid_r(1.317380102))^2 + (base_d_elg2_wide - 0.9265375961996144)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_bgs_wide = 0.8544201204478452
+def base_d_bgs_wide = fid_radial(0.295299129)
+claim reference_bgs_wide:
+    (base_r_bgs_wide - fid_r(0.295299129))^2 + (base_d_bgs_wide - 0.2739575680611671)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg3_elg1_wide = 0.5821742931159111
+def base_d_lrg3_elg1_wide = fid_radial(0.9299285162)
+claim reference_lrg3_elg1_wide:
+    (base_r_lrg3_elg1_wide - fid_r(0.9299285162))^2 + (base_d_lrg3_elg1_wide - 0.7246388932217525)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg2_smooth = 0.6668468113346975
+def base_d_lrg2_smooth = fid_radial(0.7056309275)
+claim reference_lrg2_smooth:
+    (base_r_lrg2_smooth - fid_r(0.7056309275))^2 + (base_d_lrg2_smooth - 0.5848165090966428)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_qso_smooth = 0.42406150138115556
+def base_d_qso_smooth = fid_radial(1.491712335)
+claim reference_qso_smooth:
+    (base_r_qso_smooth - fid_r(1.491712335))^2 + (base_d_qso_smooth - 1.0040271209203206)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg3_smooth = 0.5860008392386642
+def base_d_lrg3_smooth = fid_radial(0.9189611075)
+claim reference_lrg3_smooth:
+    (base_r_lrg3_smooth - fid_r(0.9189611075))^2 + (base_d_lrg3_smooth - 0.7182329950404572)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg1_smooth = 0.7517753218864632
+def base_d_lrg1_smooth = fid_radial(0.5097183794)
+claim reference_lrg1_smooth:
+    (base_r_lrg1_smooth - fid_r(0.5097183794))^2 + (base_d_lrg1_smooth - 0.4460140859482843)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_elg2_smooth = 0.4658807031555203
+def base_d_elg2_smooth = fid_radial(1.317380102)
+claim reference_elg2_smooth:
+    (base_r_elg2_smooth - fid_r(1.317380102))^2 + (base_d_elg2_smooth - 0.9265375961996144)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_bgs_smooth = 0.8544201204478452
+def base_d_bgs_smooth = fid_radial(0.295299129)
+claim reference_bgs_smooth:
+    (base_r_bgs_smooth - fid_r(0.295299129))^2 + (base_d_bgs_smooth - 0.2739575680611671)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+def base_r_lrg3_elg1_smooth = 0.5821742931159111
+def base_d_lrg3_elg1_smooth = fid_radial(0.9299285162)
+claim reference_lrg3_elg1_smooth:
+    (base_r_lrg3_elg1_smooth - fid_r(0.9299285162))^2 + (base_d_lrg3_elg1_smooth - 0.7246388932217525)^2 < 1/1000000000000000000000000
+  expect conditional_result
+  by interval_enclosure
+-- Each point has the same history and amplitude as its Gaussian tests.
+-- Condition on the two measured within-DES contrasts, their projected
+-- covariance and a numerical interpolation of each log distance on 18
+-- nodes. Also require agreement with the direct contrast within 1e-8 mag.
+def exponential(x, a, b) = ln(a) - x * ln(b)
+def indexpower(x, a, b) = ln(a) + exp(b * ln(x)) * ln(x)
+def continued_des_b5_12_123456789abc_h = 78.3486986490555
+def continued_des_b5_12_123456789abc_length = ((1 - 1 / 3.5^2) / 2)
+def continued_des_b5_12_123456789abc_axis(z) = ((1 - 1 / (1 + z)^2) / 2) / continued_des_b5_12_123456789abc_length
+def continued_des_b5_12_123456789abc_density(u) = (1 + u * ((30776334267973521 / 2500000000000000) + u * ((-500239676947708731 / 2500000000000000) + u * ((396076962140399617 / 250000000000000) + u * ((-20796748128024363 / 3125000000000) + u * ((10239315292509627951 / 625000000000000) + u * ((-1156111336896476961 / 50000000000000) + u * ((14634796247870559453 / 1250000000000000) + u * ((21855377977626201921 / 1000000000000000) + u * ((-2680265511557179667 / 50000000000000) + u * ((133080894670648414611 / 2500000000000000) + u * ((-66626476474210278741 / 2500000000000000) + u * (683764834343413681 / 125000000000000)))))))))))))
+def continued_des_b5_12_123456789abc_area(u) = u * (1 + u * ((30776334267973521 / 5000000000000000) + u * ((-166746558982569577 / 2500000000000000) + u * ((396076962140399617 / 1000000000000000) + u * ((-20796748128024363 / 15625000000000) + u * ((3413105097503209317 / 1250000000000000) + u * ((-165158762413782423 / 50000000000000) + u * ((14634796247870559453 / 10000000000000000) + u * ((2428375330847355769 / 1000000000000000) + u * ((-2680265511557179667 / 500000000000000) + u * ((12098263151877128601 / 2500000000000000) + u * ((-22208825491403426247 / 10000000000000000) + u * (683764834343413681 / 1625000000000000)))))))))))))
+def continued_des_b5_12_123456789abc_r(z) = 1 / (1 + z)^3 * continued_des_b5_12_123456789abc_density(continued_des_b5_12_123456789abc_axis(z))
+def continued_des_b5_12_123456789abc_radial(z) = continued_des_b5_12_123456789abc_length * continued_des_b5_12_123456789abc_area(continued_des_b5_12_123456789abc_axis(z))
+def continued_des_b5_12_123456789abc_amplitude = 26.01581205787216
+
+def continued_des_b5_12_123456789abc_lrg2_base_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.7056309275) / (grid_scale * base_r_lrg2_base)
+def continued_des_b5_12_123456789abc_lrg2_base_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.7056309275) / (grid_scale * base_d_lrg2_base)
+def continued_des_b5_12_123456789abc_lrg2_base_x = 200 * (continued_des_b5_12_123456789abc_lrg2_base_u - 0.985)
+def continued_des_b5_12_123456789abc_lrg2_base_y = 200 * (continued_des_b5_12_123456789abc_lrg2_base_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg2_base_loss = tile(continued_des_b5_12_123456789abc_lrg2_base_x, continued_des_b5_12_123456789abc_lrg2_base_y, 6.78876455135269, 7.32201634044958, 8.50098010801123, 9.06834371979459)
+claim continued_des_b5_12_123456789abc_lrg2_base_limits:
+    0 < continued_des_b5_12_123456789abc_lrg2_base_x and continued_des_b5_12_123456789abc_lrg2_base_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg2_base_y and continued_des_b5_12_123456789abc_lrg2_base_y < 1
+    and (continued_des_b5_12_123456789abc_lrg2_base_u - 0.9856264336229569)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg2_base_v - 0.9883041191014779)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg2_base_loss - 7.989870948153353)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg2_base_loss < 8.055005938
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_qso_base_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(1.491712335) / (grid_scale * base_r_qso_base)
+def continued_des_b5_12_123456789abc_qso_base_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(1.491712335) / (grid_scale * base_d_qso_base)
+def continued_des_b5_12_123456789abc_qso_base_x = 200 * (continued_des_b5_12_123456789abc_qso_base_u - 1.01)
+def continued_des_b5_12_123456789abc_qso_base_y = 200 * (continued_des_b5_12_123456789abc_qso_base_v - 0.98)
+def continued_des_b5_12_123456789abc_qso_base_loss = tile(continued_des_b5_12_123456789abc_qso_base_x, continued_des_b5_12_123456789abc_qso_base_y, 0.478690813975675, 0.455940194777218, 0.302215210115959, 0.288674348664561)
+claim continued_des_b5_12_123456789abc_qso_base_limits:
+    0 < continued_des_b5_12_123456789abc_qso_base_x and continued_des_b5_12_123456789abc_qso_base_x < 1 and 0 < continued_des_b5_12_123456789abc_qso_base_y and continued_des_b5_12_123456789abc_qso_base_y < 1
+    and (continued_des_b5_12_123456789abc_qso_base_u - 1.0135587754062567)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_qso_base_v - 0.9847778554332901)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_qso_base_loss - 0.30012681687546283)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_qso_base_loss < 9.576965999
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg3_base_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.9189611075) / (grid_scale * base_r_lrg3_base)
+def continued_des_b5_12_123456789abc_lrg3_base_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.9189611075) / (grid_scale * base_d_lrg3_base)
+def continued_des_b5_12_123456789abc_lrg3_base_x = 200 * (continued_des_b5_12_123456789abc_lrg3_base_u - 0.965)
+def continued_des_b5_12_123456789abc_lrg3_base_y = 200 * (continued_des_b5_12_123456789abc_lrg3_base_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg3_base_loss = tile(continued_des_b5_12_123456789abc_lrg3_base_x, continued_des_b5_12_123456789abc_lrg3_base_y, 6.51100007491296, 5.28850059498862, 5.46496947179678, 4.31630691321126)
+claim continued_des_b5_12_123456789abc_lrg3_base_limits:
+    0 < continued_des_b5_12_123456789abc_lrg3_base_x and continued_des_b5_12_123456789abc_lrg3_base_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg3_base_y and continued_des_b5_12_123456789abc_lrg3_base_y < 1
+    and (continued_des_b5_12_123456789abc_lrg3_base_u - 0.9652029413323747)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_base_v - 0.9855558946580947)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_base_loss - 6.345417568906491)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg3_base_loss < 8.714403996
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg1_base_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.5097183794) / (grid_scale * base_r_lrg1_base)
+def continued_des_b5_12_123456789abc_lrg1_base_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.5097183794) / (grid_scale * base_d_lrg1_base)
+def continued_des_b5_12_123456789abc_lrg1_base_x = 200 * (continued_des_b5_12_123456789abc_lrg1_base_u - 0.995)
+def continued_des_b5_12_123456789abc_lrg1_base_y = 200 * (continued_des_b5_12_123456789abc_lrg1_base_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg1_base_loss = tile(continued_des_b5_12_123456789abc_lrg1_base_x, continued_des_b5_12_123456789abc_lrg1_base_y, 4.88997730718432, 5.75876498301158, 5.08690516742871, 5.98982739465879)
+claim continued_des_b5_12_123456789abc_lrg1_base_limits:
+    0 < continued_des_b5_12_123456789abc_lrg1_base_x and continued_des_b5_12_123456789abc_lrg1_base_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg1_base_y and continued_des_b5_12_123456789abc_lrg1_base_y < 1
+    and (continued_des_b5_12_123456789abc_lrg1_base_u - 0.9994600694489626)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg1_base_v - 0.9859455071538232)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg1_base_loss - 5.707945175207383)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg1_base_loss < 7.748635757
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_elg2_base_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(1.317380102) / (grid_scale * base_r_elg2_base)
+def continued_des_b5_12_123456789abc_elg2_base_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(1.317380102) / (grid_scale * base_d_elg2_base)
+def continued_des_b5_12_123456789abc_elg2_base_x = 200 * (continued_des_b5_12_123456789abc_elg2_base_u - 0.995)
+def continued_des_b5_12_123456789abc_elg2_base_y = 200 * (continued_des_b5_12_123456789abc_elg2_base_v - 0.98)
+def continued_des_b5_12_123456789abc_elg2_base_loss = tile(continued_des_b5_12_123456789abc_elg2_base_x, continued_des_b5_12_123456789abc_elg2_base_y, 0.757189547235171, 1.03865388033699, 0.625859036343627, 0.95068208899162)
+claim continued_des_b5_12_123456789abc_elg2_base_limits:
+    0 < continued_des_b5_12_123456789abc_elg2_base_x and continued_des_b5_12_123456789abc_elg2_base_x < 1 and 0 < continued_des_b5_12_123456789abc_elg2_base_y and continued_des_b5_12_123456789abc_elg2_base_y < 1
+    and (continued_des_b5_12_123456789abc_elg2_base_u - 0.9950024637108627)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_elg2_base_v - 0.9831264308678572)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_elg2_base_loss - 0.6752224429861425)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_elg2_base_loss < 8.035312191
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_bgs_base_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.295299129) / (grid_scale * base_r_bgs_base)
+def continued_des_b5_12_123456789abc_bgs_base_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.295299129) / (grid_scale * base_d_bgs_base)
+def continued_des_b5_12_123456789abc_bgs_base_x = 200 * (continued_des_b5_12_123456789abc_bgs_base_u - 0.98)
+def continued_des_b5_12_123456789abc_bgs_base_y = 200 * (continued_des_b5_12_123456789abc_bgs_base_v - 0.98)
+def continued_des_b5_12_123456789abc_bgs_base_loss = tile(continued_des_b5_12_123456789abc_bgs_base_x, continued_des_b5_12_123456789abc_bgs_base_y, 1.20698744765516, 1.36519719472993, 1.04758788405275, 1.22462240541369)
+claim continued_des_b5_12_123456789abc_bgs_base_limits:
+    0 < continued_des_b5_12_123456789abc_bgs_base_x and continued_des_b5_12_123456789abc_bgs_base_x < 1 and 0 < continued_des_b5_12_123456789abc_bgs_base_y and continued_des_b5_12_123456789abc_bgs_base_y < 1
+    and (continued_des_b5_12_123456789abc_bgs_base_u - 0.9841271091380545)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_bgs_base_v - 0.9841432122276217)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_bgs_base_loss - 1.2183677429000879)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_bgs_base_loss < 8.213158389
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg3_elg1_base_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.9299285162) / (grid_scale * base_r_lrg3_elg1_base)
+def continued_des_b5_12_123456789abc_lrg3_elg1_base_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.9299285162) / (grid_scale * base_d_lrg3_elg1_base)
+def continued_des_b5_12_123456789abc_lrg3_elg1_base_x = 200 * (continued_des_b5_12_123456789abc_lrg3_elg1_base_u - 0.96)
+def continued_des_b5_12_123456789abc_lrg3_elg1_base_y = 200 * (continued_des_b5_12_123456789abc_lrg3_elg1_base_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg3_elg1_base_loss = tile(continued_des_b5_12_123456789abc_lrg3_elg1_base_x, continued_des_b5_12_123456789abc_lrg3_elg1_base_y, 9.97892885115654, 8.3832176073529, 8.51436688060923, 7.00740636474727)
+claim continued_des_b5_12_123456789abc_lrg3_elg1_base_limits:
+    0 < continued_des_b5_12_123456789abc_lrg3_elg1_base_x and continued_des_b5_12_123456789abc_lrg3_elg1_base_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg3_elg1_base_y and continued_des_b5_12_123456789abc_lrg3_elg1_base_y < 1
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_base_u - 0.964965553758725)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_base_v - 0.9853748577473685)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_base_loss - 8.291018318073833)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg3_elg1_base_loss < 32.07482109
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg2_ell4_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.7056309275) / (grid_scale * base_r_lrg2_ell4)
+def continued_des_b5_12_123456789abc_lrg2_ell4_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.7056309275) / (grid_scale * base_d_lrg2_ell4)
+def continued_des_b5_12_123456789abc_lrg2_ell4_x = 200 * (continued_des_b5_12_123456789abc_lrg2_ell4_u - 0.985)
+def continued_des_b5_12_123456789abc_lrg2_ell4_y = 200 * (continued_des_b5_12_123456789abc_lrg2_ell4_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg2_ell4_loss = tile(continued_des_b5_12_123456789abc_lrg2_ell4_x, continued_des_b5_12_123456789abc_lrg2_ell4_y, 6.65847293605806, 7.22538024832834, 8.32595098798706, 8.92940351541475)
+claim continued_des_b5_12_123456789abc_lrg2_ell4_limits:
+    0 < continued_des_b5_12_123456789abc_lrg2_ell4_x and continued_des_b5_12_123456789abc_lrg2_ell4_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg2_ell4_y and continued_des_b5_12_123456789abc_lrg2_ell4_y < 1
+    and (continued_des_b5_12_123456789abc_lrg2_ell4_u - 0.9856264336229569)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg2_ell4_v - 0.9883041191014779)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg2_ell4_loss - 7.83443378086495)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg2_ell4_loss < 8.534007323
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_qso_ell4_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(1.491712335) / (grid_scale * base_r_qso_ell4)
+def continued_des_b5_12_123456789abc_qso_ell4_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(1.491712335) / (grid_scale * base_d_qso_ell4)
+def continued_des_b5_12_123456789abc_qso_ell4_x = 200 * (continued_des_b5_12_123456789abc_qso_ell4_u - 1.01)
+def continued_des_b5_12_123456789abc_qso_ell4_y = 200 * (continued_des_b5_12_123456789abc_qso_ell4_v - 0.98)
+def continued_des_b5_12_123456789abc_qso_ell4_loss = tile(continued_des_b5_12_123456789abc_qso_ell4_x, continued_des_b5_12_123456789abc_qso_ell4_y, 0.535460590331571, 0.540533078303216, 0.339277527216147, 0.348609981541102)
+claim continued_des_b5_12_123456789abc_qso_ell4_limits:
+    0 < continued_des_b5_12_123456789abc_qso_ell4_x and continued_des_b5_12_123456789abc_qso_ell4_x < 1 and 0 < continued_des_b5_12_123456789abc_qso_ell4_y and continued_des_b5_12_123456789abc_qso_ell4_y < 1
+    and (continued_des_b5_12_123456789abc_qso_ell4_u - 1.0135587754062567)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_qso_ell4_v - 0.9847778554332901)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_qso_ell4_loss - 0.354501438506234)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_qso_ell4_loss < 9.083013274
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg3_ell4_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.9189611075) / (grid_scale * base_r_lrg3_ell4)
+def continued_des_b5_12_123456789abc_lrg3_ell4_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.9189611075) / (grid_scale * base_d_lrg3_ell4)
+def continued_des_b5_12_123456789abc_lrg3_ell4_x = 200 * (continued_des_b5_12_123456789abc_lrg3_ell4_u - 0.965)
+def continued_des_b5_12_123456789abc_lrg3_ell4_y = 200 * (continued_des_b5_12_123456789abc_lrg3_ell4_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg3_ell4_loss = tile(continued_des_b5_12_123456789abc_lrg3_ell4_x, continued_des_b5_12_123456789abc_lrg3_ell4_y, 6.46983914196011, 5.24560084457842, 5.42479388063514, 4.27277685262365)
+claim continued_des_b5_12_123456789abc_lrg3_ell4_limits:
+    0 < continued_des_b5_12_123456789abc_lrg3_ell4_x and continued_des_b5_12_123456789abc_lrg3_ell4_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg3_ell4_y and continued_des_b5_12_123456789abc_lrg3_ell4_y < 1
+    and (continued_des_b5_12_123456789abc_lrg3_ell4_u - 0.9652029413323747)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_ell4_v - 0.9855558946580947)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_ell4_loss - 6.304288318888343)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg3_ell4_loss < 8.782633872
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg1_ell4_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.5097183794) / (grid_scale * base_r_lrg1_ell4)
+def continued_des_b5_12_123456789abc_lrg1_ell4_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.5097183794) / (grid_scale * base_d_lrg1_ell4)
+def continued_des_b5_12_123456789abc_lrg1_ell4_x = 200 * (continued_des_b5_12_123456789abc_lrg1_ell4_u - 0.995)
+def continued_des_b5_12_123456789abc_lrg1_ell4_y = 200 * (continued_des_b5_12_123456789abc_lrg1_ell4_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg1_ell4_loss = tile(continued_des_b5_12_123456789abc_lrg1_ell4_x, continued_des_b5_12_123456789abc_lrg1_ell4_y, 4.35392941171727, 5.2246388739089, 4.57753289103879, 5.48118077937801)
+claim continued_des_b5_12_123456789abc_lrg1_ell4_limits:
+    0 < continued_des_b5_12_123456789abc_lrg1_ell4_x and continued_des_b5_12_123456789abc_lrg1_ell4_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg1_ell4_y and continued_des_b5_12_123456789abc_lrg1_ell4_y < 1
+    and (continued_des_b5_12_123456789abc_lrg1_ell4_u - 0.9994600694489626)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg1_ell4_v - 0.9859455071538232)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg1_ell4_loss - 5.178454173877419)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg1_ell4_loss < 8.041374965
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_elg2_ell4_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(1.317380102) / (grid_scale * base_r_elg2_ell4)
+def continued_des_b5_12_123456789abc_elg2_ell4_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(1.317380102) / (grid_scale * base_d_elg2_ell4)
+def continued_des_b5_12_123456789abc_elg2_ell4_x = 200 * (continued_des_b5_12_123456789abc_elg2_ell4_u - 0.995)
+def continued_des_b5_12_123456789abc_elg2_ell4_y = 200 * (continued_des_b5_12_123456789abc_elg2_ell4_v - 0.98)
+def continued_des_b5_12_123456789abc_elg2_ell4_loss = tile(continued_des_b5_12_123456789abc_elg2_ell4_x, continued_des_b5_12_123456789abc_elg2_ell4_y, 0.863636066347439, 1.16564246327682, 0.709975264128992, 1.05392409487644)
+claim continued_des_b5_12_123456789abc_elg2_ell4_limits:
+    0 < continued_des_b5_12_123456789abc_elg2_ell4_x and continued_des_b5_12_123456789abc_elg2_ell4_x < 1 and 0 < continued_des_b5_12_123456789abc_elg2_ell4_y and continued_des_b5_12_123456789abc_elg2_ell4_y < 1
+    and (continued_des_b5_12_123456789abc_elg2_ell4_u - 0.9950024637108627)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_elg2_ell4_v - 0.9831264308678572)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_elg2_ell4_loss - 0.7677158252565075)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_elg2_ell4_loss < 8.02558451
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_bgs_ell4_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.295299129) / (grid_scale * base_r_bgs_ell4)
+def continued_des_b5_12_123456789abc_bgs_ell4_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.295299129) / (grid_scale * base_d_bgs_ell4)
+def continued_des_b5_12_123456789abc_bgs_ell4_x = 200 * (continued_des_b5_12_123456789abc_bgs_ell4_u - 0.98)
+def continued_des_b5_12_123456789abc_bgs_ell4_y = 200 * (continued_des_b5_12_123456789abc_bgs_ell4_v - 0.98)
+def continued_des_b5_12_123456789abc_bgs_ell4_loss = tile(continued_des_b5_12_123456789abc_bgs_ell4_x, continued_des_b5_12_123456789abc_bgs_ell4_y, 0.909101276286338, 1.04877384121573, 0.753724984923094, 0.909829992107761)
+claim continued_des_b5_12_123456789abc_bgs_ell4_limits:
+    0 < continued_des_b5_12_123456789abc_bgs_ell4_x and continued_des_b5_12_123456789abc_bgs_ell4_x < 1 and 0 < continued_des_b5_12_123456789abc_bgs_ell4_y and continued_des_b5_12_123456789abc_bgs_ell4_y < 1
+    and (continued_des_b5_12_123456789abc_bgs_ell4_u - 0.9841271091380545)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_bgs_ell4_v - 0.9841432122276217)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_bgs_ell4_loss - 0.9068781246991233)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_bgs_ell4_loss < 7.771107828
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg3_elg1_ell4_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.9299285162) / (grid_scale * base_r_lrg3_elg1_ell4)
+def continued_des_b5_12_123456789abc_lrg3_elg1_ell4_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.9299285162) / (grid_scale * base_d_lrg3_elg1_ell4)
+def continued_des_b5_12_123456789abc_lrg3_elg1_ell4_x = 200 * (continued_des_b5_12_123456789abc_lrg3_elg1_ell4_u - 0.96)
+def continued_des_b5_12_123456789abc_lrg3_elg1_ell4_y = 200 * (continued_des_b5_12_123456789abc_lrg3_elg1_ell4_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg3_elg1_ell4_loss = tile(continued_des_b5_12_123456789abc_lrg3_elg1_ell4_x, continued_des_b5_12_123456789abc_lrg3_elg1_ell4_y, 10.1516468057279, 8.50039983596429, 8.74639660136904, 7.17379383637736)
+claim continued_des_b5_12_123456789abc_lrg3_elg1_ell4_limits:
+    0 < continued_des_b5_12_123456789abc_lrg3_elg1_ell4_x and continued_des_b5_12_123456789abc_lrg3_elg1_ell4_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg3_elg1_ell4_y and continued_des_b5_12_123456789abc_lrg3_elg1_ell4_y < 1
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_ell4_u - 0.964965553758725)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_ell4_v - 0.9853748577473685)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_ell4_loss - 8.412277359394853)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg3_elg1_ell4_loss < 30.90049654
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg2_wide_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.7056309275) / (grid_scale * base_r_lrg2_wide)
+def continued_des_b5_12_123456789abc_lrg2_wide_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.7056309275) / (grid_scale * base_d_lrg2_wide)
+def continued_des_b5_12_123456789abc_lrg2_wide_x = 200 * (continued_des_b5_12_123456789abc_lrg2_wide_u - 0.985)
+def continued_des_b5_12_123456789abc_lrg2_wide_y = 200 * (continued_des_b5_12_123456789abc_lrg2_wide_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg2_wide_loss = tile(continued_des_b5_12_123456789abc_lrg2_wide_x, continued_des_b5_12_123456789abc_lrg2_wide_y, 7.02894946471049, 7.5770069655335, 8.85881093619487, 9.44745645773833)
+claim continued_des_b5_12_123456789abc_lrg2_wide_limits:
+    0 < continued_des_b5_12_123456789abc_lrg2_wide_x and continued_des_b5_12_123456789abc_lrg2_wide_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg2_wide_y and continued_des_b5_12_123456789abc_lrg2_wide_y < 1
+    and (continued_des_b5_12_123456789abc_lrg2_wide_u - 0.9856264336229569)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg2_wide_v - 0.9883041191014779)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg2_wide_loss - 8.310190223830661)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg2_wide_loss < 8.310231775
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_qso_wide_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(1.491712335) / (grid_scale * base_r_qso_wide)
+def continued_des_b5_12_123456789abc_qso_wide_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(1.491712335) / (grid_scale * base_d_qso_wide)
+def continued_des_b5_12_123456789abc_qso_wide_x = 200 * (continued_des_b5_12_123456789abc_qso_wide_u - 1.01)
+def continued_des_b5_12_123456789abc_qso_wide_y = 200 * (continued_des_b5_12_123456789abc_qso_wide_v - 0.98)
+def continued_des_b5_12_123456789abc_qso_wide_loss = tile(continued_des_b5_12_123456789abc_qso_wide_x, continued_des_b5_12_123456789abc_qso_wide_y, 1.1770474235553, 1.24916503637258, 0.97271833802624, 1.05689784054767)
+claim continued_des_b5_12_123456789abc_qso_wide_limits:
+    0 < continued_des_b5_12_123456789abc_qso_wide_x and continued_des_b5_12_123456789abc_qso_wide_x < 1 and 0 < continued_des_b5_12_123456789abc_qso_wide_y and continued_des_b5_12_123456789abc_qso_wide_y < 1
+    and (continued_des_b5_12_123456789abc_qso_wide_u - 1.0135587754062567)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_qso_wide_v - 0.9847778554332901)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_qso_wide_loss - 1.0413302187519196)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_qso_wide_loss < 9.92004504
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg3_wide_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.9189611075) / (grid_scale * base_r_lrg3_wide)
+def continued_des_b5_12_123456789abc_lrg3_wide_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.9189611075) / (grid_scale * base_d_lrg3_wide)
+def continued_des_b5_12_123456789abc_lrg3_wide_x = 200 * (continued_des_b5_12_123456789abc_lrg3_wide_u - 0.965)
+def continued_des_b5_12_123456789abc_lrg3_wide_y = 200 * (continued_des_b5_12_123456789abc_lrg3_wide_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg3_wide_loss = tile(continued_des_b5_12_123456789abc_lrg3_wide_x, continued_des_b5_12_123456789abc_lrg3_wide_y, 6.43038869873392, 5.23874304968666, 5.39023078894408, 4.26841482460854)
+claim continued_des_b5_12_123456789abc_lrg3_wide_limits:
+    0 < continued_des_b5_12_123456789abc_lrg3_wide_x and continued_des_b5_12_123456789abc_lrg3_wide_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg3_wide_y and continued_des_b5_12_123456789abc_lrg3_wide_y < 1
+    and (continued_des_b5_12_123456789abc_lrg3_wide_u - 0.9652029413323747)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_wide_v - 0.9855558946580947)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_wide_loss - 6.266693333110484)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg3_wide_loss < 8.574539071
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg1_wide_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.5097183794) / (grid_scale * base_r_lrg1_wide)
+def continued_des_b5_12_123456789abc_lrg1_wide_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.5097183794) / (grid_scale * base_d_lrg1_wide)
+def continued_des_b5_12_123456789abc_lrg1_wide_x = 200 * (continued_des_b5_12_123456789abc_lrg1_wide_u - 0.995)
+def continued_des_b5_12_123456789abc_lrg1_wide_y = 200 * (continued_des_b5_12_123456789abc_lrg1_wide_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg1_wide_loss = tile(continued_des_b5_12_123456789abc_lrg1_wide_x, continued_des_b5_12_123456789abc_lrg1_wide_y, 5.17568207157713, 6.03399724653629, 5.27712651097375, 6.1715603372218)
+claim continued_des_b5_12_123456789abc_lrg1_wide_limits:
+    0 < continued_des_b5_12_123456789abc_lrg1_wide_x and continued_des_b5_12_123456789abc_lrg1_wide_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg1_wide_y and continued_des_b5_12_123456789abc_lrg1_wide_y < 1
+    and (continued_des_b5_12_123456789abc_lrg1_wide_u - 0.9994600694489626)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg1_wide_v - 0.9859455071538232)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg1_wide_loss - 5.966586952025258)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg1_wide_loss < 8.028722965
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_elg2_wide_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(1.317380102) / (grid_scale * base_r_elg2_wide)
+def continued_des_b5_12_123456789abc_elg2_wide_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(1.317380102) / (grid_scale * base_d_elg2_wide)
+def continued_des_b5_12_123456789abc_elg2_wide_x = 200 * (continued_des_b5_12_123456789abc_elg2_wide_u - 0.995)
+def continued_des_b5_12_123456789abc_elg2_wide_y = 200 * (continued_des_b5_12_123456789abc_elg2_wide_v - 0.98)
+def continued_des_b5_12_123456789abc_elg2_wide_loss = tile(continued_des_b5_12_123456789abc_elg2_wide_x, continued_des_b5_12_123456789abc_elg2_wide_y, 0.53585694343699, 0.841229248294354, 0.519217034103441, 0.870567172189084)
+claim continued_des_b5_12_123456789abc_elg2_wide_limits:
+    0 < continued_des_b5_12_123456789abc_elg2_wide_x and continued_des_b5_12_123456789abc_elg2_wide_x < 1 and 0 < continued_des_b5_12_123456789abc_elg2_wide_y and continued_des_b5_12_123456789abc_elg2_wide_y < 1
+    and (continued_des_b5_12_123456789abc_elg2_wide_u - 0.9950024637108627)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_elg2_wide_v - 0.9831264308678572)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_elg2_wide_loss - 0.5256168740083857)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_elg2_wide_loss < 8.39013525
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_bgs_wide_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.295299129) / (grid_scale * base_r_bgs_wide)
+def continued_des_b5_12_123456789abc_bgs_wide_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.295299129) / (grid_scale * base_d_bgs_wide)
+def continued_des_b5_12_123456789abc_bgs_wide_x = 200 * (continued_des_b5_12_123456789abc_bgs_wide_u - 0.98)
+def continued_des_b5_12_123456789abc_bgs_wide_y = 200 * (continued_des_b5_12_123456789abc_bgs_wide_v - 0.98)
+def continued_des_b5_12_123456789abc_bgs_wide_loss = tile(continued_des_b5_12_123456789abc_bgs_wide_x, continued_des_b5_12_123456789abc_bgs_wide_y, 1.29087285298532, 1.42121766016377, 1.07712425395959, 1.22554439547327)
+claim continued_des_b5_12_123456789abc_bgs_wide_limits:
+    0 < continued_des_b5_12_123456789abc_bgs_wide_x and continued_des_b5_12_123456789abc_bgs_wide_x < 1 and 0 < continued_des_b5_12_123456789abc_bgs_wide_y and continued_des_b5_12_123456789abc_bgs_wide_y < 1
+    and (continued_des_b5_12_123456789abc_bgs_wide_u - 0.9841271091380545)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_bgs_wide_v - 0.9841432122276217)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_bgs_wide_loss - 1.233704299380436)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_bgs_wide_loss < 8.998862755
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg3_elg1_wide_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.9299285162) / (grid_scale * base_r_lrg3_elg1_wide)
+def continued_des_b5_12_123456789abc_lrg3_elg1_wide_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.9299285162) / (grid_scale * base_d_lrg3_elg1_wide)
+def continued_des_b5_12_123456789abc_lrg3_elg1_wide_x = 200 * (continued_des_b5_12_123456789abc_lrg3_elg1_wide_u - 0.96)
+def continued_des_b5_12_123456789abc_lrg3_elg1_wide_y = 200 * (continued_des_b5_12_123456789abc_lrg3_elg1_wide_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg3_elg1_wide_loss = tile(continued_des_b5_12_123456789abc_lrg3_elg1_wide_x, continued_des_b5_12_123456789abc_lrg3_elg1_wide_y, 10.4419400622063, 8.81798306816677, 9.07033114857083, 7.53033899464606)
+claim continued_des_b5_12_123456789abc_lrg3_elg1_wide_limits:
+    0 < continued_des_b5_12_123456789abc_lrg3_elg1_wide_x and continued_des_b5_12_123456789abc_lrg3_elg1_wide_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg3_elg1_wide_y and continued_des_b5_12_123456789abc_lrg3_elg1_wide_y < 1
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_wide_u - 0.964965553758725)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_wide_v - 0.9853748577473685)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_wide_loss - 8.732590872051889)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg3_elg1_wide_loss < 32.31674473
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg2_smooth_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.7056309275) / (grid_scale * base_r_lrg2_smooth)
+def continued_des_b5_12_123456789abc_lrg2_smooth_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.7056309275) / (grid_scale * base_d_lrg2_smooth)
+def continued_des_b5_12_123456789abc_lrg2_smooth_x = 200 * (continued_des_b5_12_123456789abc_lrg2_smooth_u - 0.985)
+def continued_des_b5_12_123456789abc_lrg2_smooth_y = 200 * (continued_des_b5_12_123456789abc_lrg2_smooth_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg2_smooth_loss = tile(continued_des_b5_12_123456789abc_lrg2_smooth_x, continued_des_b5_12_123456789abc_lrg2_smooth_y, 6.49315267006761, 6.98664439395384, 8.24394840677582, 8.77965018177213)
+claim continued_des_b5_12_123456789abc_lrg2_smooth_limits:
+    0 < continued_des_b5_12_123456789abc_lrg2_smooth_x and continued_des_b5_12_123456789abc_lrg2_smooth_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg2_smooth_y and continued_des_b5_12_123456789abc_lrg2_smooth_y < 1
+    and (continued_des_b5_12_123456789abc_lrg2_smooth_u - 0.9856264336229569)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg2_smooth_v - 0.9883041191014779)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg2_smooth_loss - 7.715442832684461)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg2_smooth_loss < 7.929619548
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_qso_smooth_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(1.491712335) / (grid_scale * base_r_qso_smooth)
+def continued_des_b5_12_123456789abc_qso_smooth_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(1.491712335) / (grid_scale * base_d_qso_smooth)
+def continued_des_b5_12_123456789abc_qso_smooth_x = 200 * (continued_des_b5_12_123456789abc_qso_smooth_u - 1.01)
+def continued_des_b5_12_123456789abc_qso_smooth_y = 200 * (continued_des_b5_12_123456789abc_qso_smooth_v - 0.98)
+def continued_des_b5_12_123456789abc_qso_smooth_loss = tile(continued_des_b5_12_123456789abc_qso_smooth_x, continued_des_b5_12_123456789abc_qso_smooth_y, 0.859145347251253, 0.938638719565041, 0.676518210797305, 0.769205736827676)
+claim continued_des_b5_12_123456789abc_qso_smooth_limits:
+    0 < continued_des_b5_12_123456789abc_qso_smooth_x and continued_des_b5_12_123456789abc_qso_smooth_x < 1 and 0 < continued_des_b5_12_123456789abc_qso_smooth_y and continued_des_b5_12_123456789abc_qso_smooth_y < 1
+    and (continued_des_b5_12_123456789abc_qso_smooth_u - 1.0135587754062567)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_qso_smooth_v - 0.9847778554332901)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_qso_smooth_loss - 0.750185721447872)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_qso_smooth_loss < 12.16301405
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg3_smooth_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.9189611075) / (grid_scale * base_r_lrg3_smooth)
+def continued_des_b5_12_123456789abc_lrg3_smooth_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.9189611075) / (grid_scale * base_d_lrg3_smooth)
+def continued_des_b5_12_123456789abc_lrg3_smooth_x = 200 * (continued_des_b5_12_123456789abc_lrg3_smooth_u - 0.965)
+def continued_des_b5_12_123456789abc_lrg3_smooth_y = 200 * (continued_des_b5_12_123456789abc_lrg3_smooth_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg3_smooth_loss = tile(continued_des_b5_12_123456789abc_lrg3_smooth_x, continued_des_b5_12_123456789abc_lrg3_smooth_y, 7.16710309294569, 5.89958671368878, 6.14606575648517, 4.94520013243672)
+claim continued_des_b5_12_123456789abc_lrg3_smooth_limits:
+    0 < continued_des_b5_12_123456789abc_lrg3_smooth_x and continued_des_b5_12_123456789abc_lrg3_smooth_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg3_smooth_y and continued_des_b5_12_123456789abc_lrg3_smooth_y < 1
+    and (continued_des_b5_12_123456789abc_lrg3_smooth_u - 0.9652029413323747)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_smooth_v - 0.9855558946580947)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_smooth_loss - 7.002439725711105)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg3_smooth_loss < 9.199750717
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg1_smooth_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.5097183794) / (grid_scale * base_r_lrg1_smooth)
+def continued_des_b5_12_123456789abc_lrg1_smooth_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.5097183794) / (grid_scale * base_d_lrg1_smooth)
+def continued_des_b5_12_123456789abc_lrg1_smooth_x = 200 * (continued_des_b5_12_123456789abc_lrg1_smooth_u - 0.995)
+def continued_des_b5_12_123456789abc_lrg1_smooth_y = 200 * (continued_des_b5_12_123456789abc_lrg1_smooth_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg1_smooth_loss = tile(continued_des_b5_12_123456789abc_lrg1_smooth_x, continued_des_b5_12_123456789abc_lrg1_smooth_y, 5.19329049082612, 6.04451332187141, 5.23095882920337, 6.1214425926563)
+claim continued_des_b5_12_123456789abc_lrg1_smooth_limits:
+    0 < continued_des_b5_12_123456789abc_lrg1_smooth_x and continued_des_b5_12_123456789abc_lrg1_smooth_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg1_smooth_y and continued_des_b5_12_123456789abc_lrg1_smooth_y < 1
+    and (continued_des_b5_12_123456789abc_lrg1_smooth_u - 0.9994600694489626)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg1_smooth_v - 0.9859455071538232)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg1_smooth_loss - 5.966338793485024)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg1_smooth_loss < 8.045758071
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_elg2_smooth_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(1.317380102) / (grid_scale * base_r_elg2_smooth)
+def continued_des_b5_12_123456789abc_elg2_smooth_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(1.317380102) / (grid_scale * base_d_elg2_smooth)
+def continued_des_b5_12_123456789abc_elg2_smooth_x = 200 * (continued_des_b5_12_123456789abc_elg2_smooth_u - 0.995)
+def continued_des_b5_12_123456789abc_elg2_smooth_y = 200 * (continued_des_b5_12_123456789abc_elg2_smooth_v - 0.98)
+def continued_des_b5_12_123456789abc_elg2_smooth_loss = tile(continued_des_b5_12_123456789abc_elg2_smooth_x, continued_des_b5_12_123456789abc_elg2_smooth_y, 0.41334182631438, 0.695432199404685, 0.391140636022818, 0.72645174386723)
+claim continued_des_b5_12_123456789abc_elg2_smooth_limits:
+    0 < continued_des_b5_12_123456789abc_elg2_smooth_x and continued_des_b5_12_123456789abc_elg2_smooth_x < 1 and 0 < continued_des_b5_12_123456789abc_elg2_smooth_y and continued_des_b5_12_123456789abc_elg2_smooth_y < 1
+    and (continued_des_b5_12_123456789abc_elg2_smooth_u - 0.9950024637108627)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_elg2_smooth_v - 0.9831264308678572)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_elg2_smooth_loss - 0.3996151243789602)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_elg2_smooth_loss < 7.896492725
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_bgs_smooth_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.295299129) / (grid_scale * base_r_bgs_smooth)
+def continued_des_b5_12_123456789abc_bgs_smooth_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.295299129) / (grid_scale * base_d_bgs_smooth)
+def continued_des_b5_12_123456789abc_bgs_smooth_x = 200 * (continued_des_b5_12_123456789abc_bgs_smooth_u - 0.98)
+def continued_des_b5_12_123456789abc_bgs_smooth_y = 200 * (continued_des_b5_12_123456789abc_bgs_smooth_v - 0.98)
+def continued_des_b5_12_123456789abc_bgs_smooth_loss = tile(continued_des_b5_12_123456789abc_bgs_smooth_x, continued_des_b5_12_123456789abc_bgs_smooth_y, 1.55552318147503, 1.67755059818488, 1.29148065556025, 1.4312047188183)
+claim continued_des_b5_12_123456789abc_bgs_smooth_limits:
+    0 < continued_des_b5_12_123456789abc_bgs_smooth_x and continued_des_b5_12_123456789abc_bgs_smooth_x < 1 and 0 < continued_des_b5_12_123456789abc_bgs_smooth_y and continued_des_b5_12_123456789abc_bgs_smooth_y < 1
+    and (continued_des_b5_12_123456789abc_bgs_smooth_u - 0.9841271091380545)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_bgs_smooth_v - 0.9841432122276217)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_bgs_smooth_loss - 1.449554574949596)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_bgs_smooth_loss < 8.397762262
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_b5_12_123456789abc_lrg3_elg1_smooth_u = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_r(0.9299285162) / (grid_scale * base_r_lrg3_elg1_smooth)
+def continued_des_b5_12_123456789abc_lrg3_elg1_smooth_v = continued_des_b5_12_123456789abc_amplitude * continued_des_b5_12_123456789abc_radial(0.9299285162) / (grid_scale * base_d_lrg3_elg1_smooth)
+def continued_des_b5_12_123456789abc_lrg3_elg1_smooth_x = 200 * (continued_des_b5_12_123456789abc_lrg3_elg1_smooth_u - 0.96)
+def continued_des_b5_12_123456789abc_lrg3_elg1_smooth_y = 200 * (continued_des_b5_12_123456789abc_lrg3_elg1_smooth_v - 0.985)
+def continued_des_b5_12_123456789abc_lrg3_elg1_smooth_loss = tile(continued_des_b5_12_123456789abc_lrg3_elg1_smooth_x, continued_des_b5_12_123456789abc_lrg3_elg1_smooth_y, 11.3305262640212, 9.66460604421005, 10.0414321985594, 8.4530619124191)
+claim continued_des_b5_12_123456789abc_lrg3_elg1_smooth_limits:
+    0 < continued_des_b5_12_123456789abc_lrg3_elg1_smooth_x and continued_des_b5_12_123456789abc_lrg3_elg1_smooth_x < 1 and 0 < continued_des_b5_12_123456789abc_lrg3_elg1_smooth_y and continued_des_b5_12_123456789abc_lrg3_elg1_smooth_y < 1
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_smooth_u - 0.964965553758725)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_smooth_v - 0.9853748577473685)^2 < 1/1000000000000000000
+    and (continued_des_b5_12_123456789abc_lrg3_elg1_smooth_loss - 9.585211587005317)^2 < 1/100000000000000
+    and continued_des_b5_12_123456789abc_lrg3_elg1_smooth_loss < 33.1053951
+  expect conditional_result
+  by interval_enclosure
+def continued_des_b5_12_123456789abc_yfive_mag = (5/ln(10))*(((((0.015432611658899377)*ln(continued_des_b5_12_123456789abc_radial(0.7045761497509654) / ln(1+0.7045761497509654)) + (0.12088480147864743)*ln(continued_des_b5_12_123456789abc_radial(0.6932925233521169) / ln(1+0.6932925233521169))) + ((0.1602213013870908)*ln(continued_des_b5_12_123456789abc_radial(0.6712860907107533) / ln(1+0.6712860907107533)) + (0.2078245877865223)*ln(continued_des_b5_12_123456789abc_radial(0.6396284738807752) / ln(1+0.6396284738807752)))) + (((0.20038240638043125)*ln(continued_des_b5_12_123456789abc_radial(0.5998096175230128) / ln(1+0.5998096175230128)) + (0.18037968331944337)*ln(continued_des_b5_12_123456789abc_radial(0.5536163153037275) / ln(1+0.5536163153037275))) + ((0.10193495406198728)*ln(continued_des_b5_12_123456789abc_radial(0.5029983029103486) / ln(1+0.5029983029103486)) + ((0.008672756471129467)*ln(continued_des_b5_12_123456789abc_radial(0.44993837215662363) / ln(1+0.44993837215662363)) + (-0.042598721266059514)*ln(continued_des_b5_12_123456789abc_radial(0.39634007697731316) / ln(1+0.39634007697731316)))))) + ((((-0.21842164498592026)*ln(continued_des_b5_12_123456789abc_radial(0.34394194576318093) / ln(1+0.34394194576318093)) + (-0.19710437688417223)*ln(continued_des_b5_12_123456789abc_radial(0.29426190522067786) / ln(1+0.29426190522067786))) + ((-0.2187648056707293)*ln(continued_des_b5_12_123456789abc_radial(0.2485709374163786) / ln(1+0.2485709374163786)) + (-0.1730798202874132)*ln(continued_des_b5_12_123456789abc_radial(0.20789153764334026) / ln(1+0.20789153764334026)))) + (((-0.059456324649185426)*ln(continued_des_b5_12_123456789abc_radial(0.17301457588781236) / ln(1+0.17301457588781236)) + (-0.060264057494432144)*ln(continued_des_b5_12_123456789abc_radial(0.14452757432197172) / ln(1+0.14452757432197172))) + ((-0.0002291542476616313)*ln(continued_des_b5_12_123456789abc_radial(0.12284785377585007) / ln(1+0.12284785377585007)) + ((-0.023046996485348692)*ln(continued_des_b5_12_123456789abc_radial(0.10825505582756571) / ln(1+0.10825505582756571)) + (-0.0027672005732283125)*ln(continued_des_b5_12_123456789abc_radial(0.10091884148101384) / ln(1+0.10091884148101384)))))))
+claim continued_des_b5_12_123456789abc_yfive_limits:
+    (continued_des_b5_12_123456789abc_yfive_mag - (0.0857414351582492))^2 < 1/10000000000000000
+    and (continued_des_b5_12_123456789abc_yfive_mag - 0.07981282265496425)^2 < (4.2 * 0.016368011861668204)^2
+  expect conditional_result
+  by interval_enclosure
+def continued_des_b5_12_123456789abc_dovekie_mag = (5/ln(10))*(((((0.014363194684662541)*ln(continued_des_b5_12_123456789abc_radial(0.7045761497509654) / ln(1+0.7045761497509654)) + (0.10278938813570968)*ln(continued_des_b5_12_123456789abc_radial(0.6932925233521169) / ln(1+0.6932925233521169))) + ((0.17153434470314644)*ln(continued_des_b5_12_123456789abc_radial(0.6712860907107533) / ln(1+0.6712860907107533)) + (0.20952966586928942)*ln(continued_des_b5_12_123456789abc_radial(0.6396284738807752) / ln(1+0.6396284738807752)))) + (((0.19435488198321463)*ln(continued_des_b5_12_123456789abc_radial(0.5998096175230128) / ln(1+0.5998096175230128)) + (0.19328054794273833)*ln(continued_des_b5_12_123456789abc_radial(0.5536163153037275) / ln(1+0.5536163153037275))) + ((0.09849412115473569)*ln(continued_des_b5_12_123456789abc_radial(0.5029983029103486) / ln(1+0.5029983029103486)) + ((0.013230373401547292)*ln(continued_des_b5_12_123456789abc_radial(0.44993837215662363) / ln(1+0.44993837215662363)) + (-0.0446967679330873)*ln(continued_des_b5_12_123456789abc_radial(0.39634007697731316) / ln(1+0.39634007697731316)))))) + ((((-0.20989987098896057)*ln(continued_des_b5_12_123456789abc_radial(0.34394194576318093) / ln(1+0.34394194576318093)) + (-0.19532923281910014)*ln(continued_des_b5_12_123456789abc_radial(0.29426190522067786) / ln(1+0.29426190522067786))) + ((-0.21304174291449787)*ln(continued_des_b5_12_123456789abc_radial(0.2485709374163786) / ln(1+0.2485709374163786)) + (-0.17100165153505625)*ln(continued_des_b5_12_123456789abc_radial(0.20789153764334026) / ln(1+0.20789153764334026)))) + (((-0.06208921482106855)*ln(continued_des_b5_12_123456789abc_radial(0.17301457588781236) / ln(1+0.17301457588781236)) + (-0.06690779419755315)*ln(continued_des_b5_12_123456789abc_radial(0.14452757432197172) / ln(1+0.14452757432197172))) + ((0.003154063316003941)*ln(continued_des_b5_12_123456789abc_radial(0.12284785377585007) / ln(1+0.12284785377585007)) + ((-0.033069310634363205)*ln(continued_des_b5_12_123456789abc_radial(0.10825505582756571) / ln(1+0.10825505582756571)) + (-0.0046949953473620215)*ln(continued_des_b5_12_123456789abc_radial(0.10091884148101384) / ln(1+0.10091884148101384)))))))
+claim continued_des_b5_12_123456789abc_dovekie_limits:
+    (continued_des_b5_12_123456789abc_dovekie_mag - (0.0868412496545058))^2 < 1/10000000000000000
+    and (continued_des_b5_12_123456789abc_dovekie_mag - 0.09063077264705799)^2 < (4.2 * 0.014487957809444727)^2
+  expect conditional_result
+  by interval_enclosure
+def continued_des_step_b5_12_123456789abc_h = 78.47121187485591
+def continued_des_step_b5_12_123456789abc_length = ((1 - 1 / 3.5^2) / 2)
+def continued_des_step_b5_12_123456789abc_axis(z) = ((1 - 1 / (1 + z)^2) / 2) / continued_des_step_b5_12_123456789abc_length
+def continued_des_step_b5_12_123456789abc_density(u) = (1 + u * ((1140164953128693 / 100000000000000) + u * ((-23762268105519528717 / 125000000000000000) + u * ((1212473628939376287 / 781250000000000) + u * ((-40110306126666617457 / 6250000000000000) + u * ((1717935007072609028187 / 125000000000000000) + u * ((-1154974712617171429599 / 125000000000000000) + u * ((-3434086068213874379229 / 125000000000000000) + u * ((2178627105802256994357 / 25000000000000000) + u * ((-2991657287356939648513 / 25000000000000000) + u * ((2899041681100459911687 / 31250000000000000) + u * ((-4914162846289739435751 / 125000000000000000) + u * (886326075155727511611 / 125000000000000000)))))))))))))
+def continued_des_step_b5_12_123456789abc_area(u) = u * (1 + u * ((1140164953128693 / 200000000000000) + u * ((-7920756035173176239 / 125000000000000000) + u * ((1212473628939376287 / 3125000000000000) + u * ((-40110306126666617457 / 31250000000000000) + u * ((572645002357536342729 / 250000000000000000) + u * ((-164996387516738775657 / 125000000000000000) + u * ((-3434086068213874379229 / 1000000000000000000) + u * ((242069678422472999373 / 25000000000000000) + u * ((-2991657287356939648513 / 250000000000000000) + u * ((263549243736405446517 / 31250000000000000) + u * ((-1638054282096579811917 / 500000000000000000) + u * (886326075155727511611 / 1625000000000000000)))))))))))))
+def continued_des_step_b5_12_123456789abc_r(z) = 1 / (1 + z)^3 * continued_des_step_b5_12_123456789abc_density(continued_des_step_b5_12_123456789abc_axis(z))
+def continued_des_step_b5_12_123456789abc_radial(z) = continued_des_step_b5_12_123456789abc_length * continued_des_step_b5_12_123456789abc_area(continued_des_step_b5_12_123456789abc_axis(z))
+def continued_des_step_b5_12_123456789abc_amplitude = 26.007742585956258
+
+def continued_des_step_b5_12_123456789abc_lrg2_base_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.7056309275) / (grid_scale * base_r_lrg2_base)
+def continued_des_step_b5_12_123456789abc_lrg2_base_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.7056309275) / (grid_scale * base_d_lrg2_base)
+def continued_des_step_b5_12_123456789abc_lrg2_base_x = 200 * (continued_des_step_b5_12_123456789abc_lrg2_base_u - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg2_base_y = 200 * (continued_des_step_b5_12_123456789abc_lrg2_base_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg2_base_loss = tile(continued_des_step_b5_12_123456789abc_lrg2_base_x, continued_des_step_b5_12_123456789abc_lrg2_base_y, 6.78876455135269, 7.32201634044958, 8.50098010801123, 9.06834371979459)
+claim continued_des_step_b5_12_123456789abc_lrg2_base_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg2_base_x and continued_des_step_b5_12_123456789abc_lrg2_base_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg2_base_y and continued_des_step_b5_12_123456789abc_lrg2_base_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg2_base_u - 0.9854324378464178)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg2_base_v - 0.9883649491534322)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg2_base_loss - 7.989173347306743)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg2_base_loss < 8.055005938
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_qso_base_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(1.491712335) / (grid_scale * base_r_qso_base)
+def continued_des_step_b5_12_123456789abc_qso_base_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(1.491712335) / (grid_scale * base_d_qso_base)
+def continued_des_step_b5_12_123456789abc_qso_base_x = 200 * (continued_des_step_b5_12_123456789abc_qso_base_u - 1.01)
+def continued_des_step_b5_12_123456789abc_qso_base_y = 200 * (continued_des_step_b5_12_123456789abc_qso_base_v - 0.98)
+def continued_des_step_b5_12_123456789abc_qso_base_loss = tile(continued_des_step_b5_12_123456789abc_qso_base_x, continued_des_step_b5_12_123456789abc_qso_base_y, 0.478690813975675, 0.455940194777218, 0.302215210115959, 0.288674348664561)
+claim continued_des_step_b5_12_123456789abc_qso_base_limits:
+    0 < continued_des_step_b5_12_123456789abc_qso_base_x and continued_des_step_b5_12_123456789abc_qso_base_x < 1 and 0 < continued_des_step_b5_12_123456789abc_qso_base_y and continued_des_step_b5_12_123456789abc_qso_base_y < 1
+    and (continued_des_step_b5_12_123456789abc_qso_base_u - 1.0118116087015767)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_qso_base_v - 0.9845728425585156)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_qso_base_loss - 0.31210055917034973)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_qso_base_loss < 9.576965999
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg3_base_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.9189611075) / (grid_scale * base_r_lrg3_base)
+def continued_des_step_b5_12_123456789abc_lrg3_base_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.9189611075) / (grid_scale * base_d_lrg3_base)
+def continued_des_step_b5_12_123456789abc_lrg3_base_x = 200 * (continued_des_step_b5_12_123456789abc_lrg3_base_u - 0.965)
+def continued_des_step_b5_12_123456789abc_lrg3_base_y = 200 * (continued_des_step_b5_12_123456789abc_lrg3_base_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg3_base_loss = tile(continued_des_step_b5_12_123456789abc_lrg3_base_x, continued_des_step_b5_12_123456789abc_lrg3_base_y, 6.51100007491296, 5.28850059498862, 5.46496947179678, 4.31630691321126)
+claim continued_des_step_b5_12_123456789abc_lrg3_base_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg3_base_x and continued_des_step_b5_12_123456789abc_lrg3_base_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg3_base_y and continued_des_step_b5_12_123456789abc_lrg3_base_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg3_base_u - 0.9656367880441326)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_base_v - 0.985659429590922)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_base_loss - 6.218588972601033)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg3_base_loss < 8.714403996
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg1_base_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.5097183794) / (grid_scale * base_r_lrg1_base)
+def continued_des_step_b5_12_123456789abc_lrg1_base_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.5097183794) / (grid_scale * base_d_lrg1_base)
+def continued_des_step_b5_12_123456789abc_lrg1_base_x = 200 * (continued_des_step_b5_12_123456789abc_lrg1_base_u - 0.995)
+def continued_des_step_b5_12_123456789abc_lrg1_base_y = 200 * (continued_des_step_b5_12_123456789abc_lrg1_base_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg1_base_loss = tile(continued_des_step_b5_12_123456789abc_lrg1_base_x, continued_des_step_b5_12_123456789abc_lrg1_base_y, 4.88997730718432, 5.75876498301158, 5.08690516742871, 5.98982739465879)
+claim continued_des_step_b5_12_123456789abc_lrg1_base_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg1_base_x and continued_des_step_b5_12_123456789abc_lrg1_base_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg1_base_y and continued_des_step_b5_12_123456789abc_lrg1_base_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg1_base_u - 0.9998520306485145)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg1_base_v - 0.9861127356925948)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg1_base_loss - 5.784251660529892)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg1_base_loss < 7.748635757
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_elg2_base_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(1.317380102) / (grid_scale * base_r_elg2_base)
+def continued_des_step_b5_12_123456789abc_elg2_base_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(1.317380102) / (grid_scale * base_d_elg2_base)
+def continued_des_step_b5_12_123456789abc_elg2_base_x = 200 * (continued_des_step_b5_12_123456789abc_elg2_base_u - 0.99)
+def continued_des_step_b5_12_123456789abc_elg2_base_y = 200 * (continued_des_step_b5_12_123456789abc_elg2_base_v - 0.98)
+def continued_des_step_b5_12_123456789abc_elg2_base_loss = tile(continued_des_step_b5_12_123456789abc_elg2_base_x, continued_des_step_b5_12_123456789abc_elg2_base_y, 0.566372180354506, 0.757189547235171, 0.390123814852373, 0.625859036343627)
+claim continued_des_step_b5_12_123456789abc_elg2_base_limits:
+    0 < continued_des_step_b5_12_123456789abc_elg2_base_x and continued_des_step_b5_12_123456789abc_elg2_base_x < 1 and 0 < continued_des_step_b5_12_123456789abc_elg2_base_y and continued_des_step_b5_12_123456789abc_elg2_base_y < 1
+    and (continued_des_step_b5_12_123456789abc_elg2_base_u - 0.99324046136155)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_elg2_base_v - 0.9830567116382466)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_elg2_base_loss - 0.6000880894490619)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_elg2_base_loss < 8.035312191
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_bgs_base_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.295299129) / (grid_scale * base_r_bgs_base)
+def continued_des_step_b5_12_123456789abc_bgs_base_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.295299129) / (grid_scale * base_d_bgs_base)
+def continued_des_step_b5_12_123456789abc_bgs_base_x = 200 * (continued_des_step_b5_12_123456789abc_bgs_base_u - 0.98)
+def continued_des_step_b5_12_123456789abc_bgs_base_y = 200 * (continued_des_step_b5_12_123456789abc_bgs_base_v - 0.98)
+def continued_des_step_b5_12_123456789abc_bgs_base_loss = tile(continued_des_step_b5_12_123456789abc_bgs_base_x, continued_des_step_b5_12_123456789abc_bgs_base_y, 1.20698744765516, 1.36519719472993, 1.04758788405275, 1.22462240541369)
+claim continued_des_step_b5_12_123456789abc_bgs_base_limits:
+    0 < continued_des_step_b5_12_123456789abc_bgs_base_x and continued_des_step_b5_12_123456789abc_bgs_base_x < 1 and 0 < continued_des_step_b5_12_123456789abc_bgs_base_y and continued_des_step_b5_12_123456789abc_bgs_base_y < 1
+    and (continued_des_step_b5_12_123456789abc_bgs_base_u - 0.9824986057782996)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_bgs_base_v - 0.9839706932302581)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_bgs_base_loss - 1.1669334234834166)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_bgs_base_loss < 8.213158389
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_base_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.9299285162) / (grid_scale * base_r_lrg3_elg1_base)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_base_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.9299285162) / (grid_scale * base_d_lrg3_elg1_base)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_base_x = 200 * (continued_des_step_b5_12_123456789abc_lrg3_elg1_base_u - 0.965)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_base_y = 200 * (continued_des_step_b5_12_123456789abc_lrg3_elg1_base_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_base_loss = tile(continued_des_step_b5_12_123456789abc_lrg3_elg1_base_x, continued_des_step_b5_12_123456789abc_lrg3_elg1_base_y, 8.3832176073529, 6.91280914181471, 7.00740636474727, 5.6290893520834)
+claim continued_des_step_b5_12_123456789abc_lrg3_elg1_base_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg3_elg1_base_x and continued_des_step_b5_12_123456789abc_lrg3_elg1_base_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg3_elg1_base_y and continued_des_step_b5_12_123456789abc_lrg3_elg1_base_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_base_u - 0.9653661221351424)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_base_v - 0.9854811703118186)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_base_loss - 8.143796824419033)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg3_elg1_base_loss < 32.07482109
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg2_ell4_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.7056309275) / (grid_scale * base_r_lrg2_ell4)
+def continued_des_step_b5_12_123456789abc_lrg2_ell4_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.7056309275) / (grid_scale * base_d_lrg2_ell4)
+def continued_des_step_b5_12_123456789abc_lrg2_ell4_x = 200 * (continued_des_step_b5_12_123456789abc_lrg2_ell4_u - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg2_ell4_y = 200 * (continued_des_step_b5_12_123456789abc_lrg2_ell4_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg2_ell4_loss = tile(continued_des_step_b5_12_123456789abc_lrg2_ell4_x, continued_des_step_b5_12_123456789abc_lrg2_ell4_y, 6.65847293605806, 7.22538024832834, 8.32595098798706, 8.92940351541475)
+claim continued_des_step_b5_12_123456789abc_lrg2_ell4_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg2_ell4_x and continued_des_step_b5_12_123456789abc_lrg2_ell4_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg2_ell4_y and continued_des_step_b5_12_123456789abc_lrg2_ell4_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg2_ell4_u - 0.9854324378464178)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg2_ell4_v - 0.9883649491534322)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg2_ell4_loss - 7.831826266899411)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg2_ell4_loss < 8.534007323
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_qso_ell4_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(1.491712335) / (grid_scale * base_r_qso_ell4)
+def continued_des_step_b5_12_123456789abc_qso_ell4_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(1.491712335) / (grid_scale * base_d_qso_ell4)
+def continued_des_step_b5_12_123456789abc_qso_ell4_x = 200 * (continued_des_step_b5_12_123456789abc_qso_ell4_u - 1.01)
+def continued_des_step_b5_12_123456789abc_qso_ell4_y = 200 * (continued_des_step_b5_12_123456789abc_qso_ell4_v - 0.98)
+def continued_des_step_b5_12_123456789abc_qso_ell4_loss = tile(continued_des_step_b5_12_123456789abc_qso_ell4_x, continued_des_step_b5_12_123456789abc_qso_ell4_y, 0.535460590331571, 0.540533078303216, 0.339277527216147, 0.348609981541102)
+claim continued_des_step_b5_12_123456789abc_qso_ell4_limits:
+    0 < continued_des_step_b5_12_123456789abc_qso_ell4_x and continued_des_step_b5_12_123456789abc_qso_ell4_x < 1 and 0 < continued_des_step_b5_12_123456789abc_qso_ell4_y and continued_des_step_b5_12_123456789abc_qso_ell4_y < 1
+    and (continued_des_step_b5_12_123456789abc_qso_ell4_u - 1.0118116087015767)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_qso_ell4_v - 0.9845728425585156)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_qso_ell4_loss - 0.3592872277103527)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_qso_ell4_loss < 9.083013274
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg3_ell4_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.9189611075) / (grid_scale * base_r_lrg3_ell4)
+def continued_des_step_b5_12_123456789abc_lrg3_ell4_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.9189611075) / (grid_scale * base_d_lrg3_ell4)
+def continued_des_step_b5_12_123456789abc_lrg3_ell4_x = 200 * (continued_des_step_b5_12_123456789abc_lrg3_ell4_u - 0.965)
+def continued_des_step_b5_12_123456789abc_lrg3_ell4_y = 200 * (continued_des_step_b5_12_123456789abc_lrg3_ell4_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg3_ell4_loss = tile(continued_des_step_b5_12_123456789abc_lrg3_ell4_x, continued_des_step_b5_12_123456789abc_lrg3_ell4_y, 6.46983914196011, 5.24560084457842, 5.42479388063514, 4.27277685262365)
+claim continued_des_step_b5_12_123456789abc_lrg3_ell4_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg3_ell4_x and continued_des_step_b5_12_123456789abc_lrg3_ell4_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg3_ell4_y and continued_des_step_b5_12_123456789abc_lrg3_ell4_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg3_ell4_u - 0.9656367880441326)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_ell4_v - 0.985659429590922)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_ell4_loss - 6.177309403140171)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg3_ell4_loss < 8.782633872
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg1_ell4_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.5097183794) / (grid_scale * base_r_lrg1_ell4)
+def continued_des_step_b5_12_123456789abc_lrg1_ell4_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.5097183794) / (grid_scale * base_d_lrg1_ell4)
+def continued_des_step_b5_12_123456789abc_lrg1_ell4_x = 200 * (continued_des_step_b5_12_123456789abc_lrg1_ell4_u - 0.995)
+def continued_des_step_b5_12_123456789abc_lrg1_ell4_y = 200 * (continued_des_step_b5_12_123456789abc_lrg1_ell4_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg1_ell4_loss = tile(continued_des_step_b5_12_123456789abc_lrg1_ell4_x, continued_des_step_b5_12_123456789abc_lrg1_ell4_y, 4.35392941171727, 5.2246388739089, 4.57753289103879, 5.48118077937801)
+claim continued_des_step_b5_12_123456789abc_lrg1_ell4_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg1_ell4_x and continued_des_step_b5_12_123456789abc_lrg1_ell4_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg1_ell4_y and continued_des_step_b5_12_123456789abc_lrg1_ell4_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg1_ell4_u - 0.9998520306485145)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg1_ell4_v - 0.9861127356925948)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg1_ell4_loss - 5.2557469444899745)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg1_ell4_loss < 8.041374965
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_elg2_ell4_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(1.317380102) / (grid_scale * base_r_elg2_ell4)
+def continued_des_step_b5_12_123456789abc_elg2_ell4_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(1.317380102) / (grid_scale * base_d_elg2_ell4)
+def continued_des_step_b5_12_123456789abc_elg2_ell4_x = 200 * (continued_des_step_b5_12_123456789abc_elg2_ell4_u - 0.99)
+def continued_des_step_b5_12_123456789abc_elg2_ell4_y = 200 * (continued_des_step_b5_12_123456789abc_elg2_ell4_v - 0.98)
+def continued_des_step_b5_12_123456789abc_elg2_ell4_loss = tile(continued_des_step_b5_12_123456789abc_elg2_ell4_x, continued_des_step_b5_12_123456789abc_elg2_ell4_y, 0.652900894386612, 0.863636066347439, 0.45595406522277, 0.709975264128992)
+claim continued_des_step_b5_12_123456789abc_elg2_ell4_limits:
+    0 < continued_des_step_b5_12_123456789abc_elg2_ell4_x and continued_des_step_b5_12_123456789abc_elg2_ell4_x < 1 and 0 < continued_des_step_b5_12_123456789abc_elg2_ell4_y and continued_des_step_b5_12_123456789abc_elg2_ell4_y < 1
+    and (continued_des_step_b5_12_123456789abc_elg2_ell4_u - 0.99324046136155)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_elg2_ell4_v - 0.9830567116382466)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_elg2_ell4_loss - 0.6862249917805269)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_elg2_ell4_loss < 8.02558451
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_bgs_ell4_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.295299129) / (grid_scale * base_r_bgs_ell4)
+def continued_des_step_b5_12_123456789abc_bgs_ell4_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.295299129) / (grid_scale * base_d_bgs_ell4)
+def continued_des_step_b5_12_123456789abc_bgs_ell4_x = 200 * (continued_des_step_b5_12_123456789abc_bgs_ell4_u - 0.98)
+def continued_des_step_b5_12_123456789abc_bgs_ell4_y = 200 * (continued_des_step_b5_12_123456789abc_bgs_ell4_v - 0.98)
+def continued_des_step_b5_12_123456789abc_bgs_ell4_loss = tile(continued_des_step_b5_12_123456789abc_bgs_ell4_x, continued_des_step_b5_12_123456789abc_bgs_ell4_y, 0.909101276286338, 1.04877384121573, 0.753724984923094, 0.909829992107761)
+claim continued_des_step_b5_12_123456789abc_bgs_ell4_limits:
+    0 < continued_des_step_b5_12_123456789abc_bgs_ell4_x and continued_des_step_b5_12_123456789abc_bgs_ell4_x < 1 and 0 < continued_des_step_b5_12_123456789abc_bgs_ell4_y and continued_des_step_b5_12_123456789abc_bgs_ell4_y < 1
+    and (continued_des_step_b5_12_123456789abc_bgs_ell4_u - 0.9824986057782996)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_bgs_ell4_v - 0.9839706932302581)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_bgs_ell4_loss - 0.8620294740995325)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_bgs_ell4_loss < 7.771107828
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.9299285162) / (grid_scale * base_r_lrg3_elg1_ell4)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.9299285162) / (grid_scale * base_d_lrg3_elg1_ell4)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_x = 200 * (continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_u - 0.965)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_y = 200 * (continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_loss = tile(continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_x, continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_y, 8.50039983596429, 6.9824698376293, 7.17379383637736, 5.73838670914991)
+claim continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_x and continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_y and continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_u - 0.9653661221351424)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_v - 0.9854811703118186)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_loss - 8.262167109672367)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg3_elg1_ell4_loss < 30.90049654
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg2_wide_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.7056309275) / (grid_scale * base_r_lrg2_wide)
+def continued_des_step_b5_12_123456789abc_lrg2_wide_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.7056309275) / (grid_scale * base_d_lrg2_wide)
+def continued_des_step_b5_12_123456789abc_lrg2_wide_x = 200 * (continued_des_step_b5_12_123456789abc_lrg2_wide_u - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg2_wide_y = 200 * (continued_des_step_b5_12_123456789abc_lrg2_wide_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg2_wide_loss = tile(continued_des_step_b5_12_123456789abc_lrg2_wide_x, continued_des_step_b5_12_123456789abc_lrg2_wide_y, 7.02894946471049, 7.5770069655335, 8.85881093619487, 9.44745645773833)
+claim continued_des_step_b5_12_123456789abc_lrg2_wide_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg2_wide_x and continued_des_step_b5_12_123456789abc_lrg2_wide_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg2_wide_y and continued_des_step_b5_12_123456789abc_lrg2_wide_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg2_wide_u - 0.9854324378464178)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg2_wide_v - 0.9883649491534322)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg2_wide_loss - 8.310190223738305)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg2_wide_loss < 8.310231775
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_qso_wide_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(1.491712335) / (grid_scale * base_r_qso_wide)
+def continued_des_step_b5_12_123456789abc_qso_wide_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(1.491712335) / (grid_scale * base_d_qso_wide)
+def continued_des_step_b5_12_123456789abc_qso_wide_x = 200 * (continued_des_step_b5_12_123456789abc_qso_wide_u - 1.01)
+def continued_des_step_b5_12_123456789abc_qso_wide_y = 200 * (continued_des_step_b5_12_123456789abc_qso_wide_v - 0.98)
+def continued_des_step_b5_12_123456789abc_qso_wide_loss = tile(continued_des_step_b5_12_123456789abc_qso_wide_x, continued_des_step_b5_12_123456789abc_qso_wide_y, 1.1770474235553, 1.24916503637258, 0.97271833802624, 1.05689784054767)
+claim continued_des_step_b5_12_123456789abc_qso_wide_limits:
+    0 < continued_des_step_b5_12_123456789abc_qso_wide_x and continued_des_step_b5_12_123456789abc_qso_wide_x < 1 and 0 < continued_des_step_b5_12_123456789abc_qso_wide_y and continued_des_step_b5_12_123456789abc_qso_wide_y < 1
+    and (continued_des_step_b5_12_123456789abc_qso_wide_u - 1.0118116087015767)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_qso_wide_v - 0.9845728425585156)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_qso_wide_loss - 1.0203011798171226)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_qso_wide_loss < 9.92004504
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg3_wide_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.9189611075) / (grid_scale * base_r_lrg3_wide)
+def continued_des_step_b5_12_123456789abc_lrg3_wide_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.9189611075) / (grid_scale * base_d_lrg3_wide)
+def continued_des_step_b5_12_123456789abc_lrg3_wide_x = 200 * (continued_des_step_b5_12_123456789abc_lrg3_wide_u - 0.965)
+def continued_des_step_b5_12_123456789abc_lrg3_wide_y = 200 * (continued_des_step_b5_12_123456789abc_lrg3_wide_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg3_wide_loss = tile(continued_des_step_b5_12_123456789abc_lrg3_wide_x, continued_des_step_b5_12_123456789abc_lrg3_wide_y, 6.43038869873392, 5.23874304968666, 5.39023078894408, 4.26841482460854)
+claim continued_des_step_b5_12_123456789abc_lrg3_wide_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg3_wide_x and continued_des_step_b5_12_123456789abc_lrg3_wide_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg3_wide_y and continued_des_step_b5_12_123456789abc_lrg3_wide_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg3_wide_u - 0.9656367880441326)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_wide_v - 0.985659429590922)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_wide_loss - 6.142614283845209)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg3_wide_loss < 8.574539071
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg1_wide_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.5097183794) / (grid_scale * base_r_lrg1_wide)
+def continued_des_step_b5_12_123456789abc_lrg1_wide_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.5097183794) / (grid_scale * base_d_lrg1_wide)
+def continued_des_step_b5_12_123456789abc_lrg1_wide_x = 200 * (continued_des_step_b5_12_123456789abc_lrg1_wide_u - 0.995)
+def continued_des_step_b5_12_123456789abc_lrg1_wide_y = 200 * (continued_des_step_b5_12_123456789abc_lrg1_wide_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg1_wide_loss = tile(continued_des_step_b5_12_123456789abc_lrg1_wide_x, continued_des_step_b5_12_123456789abc_lrg1_wide_y, 5.17568207157713, 6.03399724653629, 5.27712651097375, 6.1715603372218)
+claim continued_des_step_b5_12_123456789abc_lrg1_wide_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg1_wide_x and continued_des_step_b5_12_123456789abc_lrg1_wide_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg1_wide_y and continued_des_step_b5_12_123456789abc_lrg1_wide_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg1_wide_u - 0.9998520306485145)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg1_wide_v - 0.9861127356925948)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg1_wide_loss - 6.038972772209828)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg1_wide_loss < 8.028722965
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_elg2_wide_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(1.317380102) / (grid_scale * base_r_elg2_wide)
+def continued_des_step_b5_12_123456789abc_elg2_wide_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(1.317380102) / (grid_scale * base_d_elg2_wide)
+def continued_des_step_b5_12_123456789abc_elg2_wide_x = 200 * (continued_des_step_b5_12_123456789abc_elg2_wide_u - 0.99)
+def continued_des_step_b5_12_123456789abc_elg2_wide_y = 200 * (continued_des_step_b5_12_123456789abc_elg2_wide_v - 0.98)
+def continued_des_step_b5_12_123456789abc_elg2_wide_loss = tile(continued_des_step_b5_12_123456789abc_elg2_wide_x, continued_des_step_b5_12_123456789abc_elg2_wide_y, 0.324748362131125, 0.53585694343699, 0.260873275422867, 0.519217034103441)
+claim continued_des_step_b5_12_123456789abc_elg2_wide_limits:
+    0 < continued_des_step_b5_12_123456789abc_elg2_wide_x and continued_des_step_b5_12_123456789abc_elg2_wide_x < 1 and 0 < continued_des_step_b5_12_123456789abc_elg2_wide_y and continued_des_step_b5_12_123456789abc_elg2_wide_y < 1
+    and (continued_des_step_b5_12_123456789abc_elg2_wide_u - 0.99324046136155)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_elg2_wide_v - 0.9830567116382466)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_elg2_wide_loss - 0.4412315300491373)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_elg2_wide_loss < 8.39013525
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_bgs_wide_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.295299129) / (grid_scale * base_r_bgs_wide)
+def continued_des_step_b5_12_123456789abc_bgs_wide_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.295299129) / (grid_scale * base_d_bgs_wide)
+def continued_des_step_b5_12_123456789abc_bgs_wide_x = 200 * (continued_des_step_b5_12_123456789abc_bgs_wide_u - 0.98)
+def continued_des_step_b5_12_123456789abc_bgs_wide_y = 200 * (continued_des_step_b5_12_123456789abc_bgs_wide_v - 0.98)
+def continued_des_step_b5_12_123456789abc_bgs_wide_loss = tile(continued_des_step_b5_12_123456789abc_bgs_wide_x, continued_des_step_b5_12_123456789abc_bgs_wide_y, 1.29087285298532, 1.42121766016377, 1.07712425395959, 1.22554439547327)
+claim continued_des_step_b5_12_123456789abc_bgs_wide_limits:
+    0 < continued_des_step_b5_12_123456789abc_bgs_wide_x and continued_des_step_b5_12_123456789abc_bgs_wide_x < 1 and 0 < continued_des_step_b5_12_123456789abc_bgs_wide_y and continued_des_step_b5_12_123456789abc_bgs_wide_y < 1
+    and (continued_des_step_b5_12_123456789abc_bgs_wide_u - 0.9824986057782996)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_bgs_wide_v - 0.9839706932302581)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_bgs_wide_loss - 1.19343604578372)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_bgs_wide_loss < 8.998862755
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.9299285162) / (grid_scale * base_r_lrg3_elg1_wide)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.9299285162) / (grid_scale * base_d_lrg3_elg1_wide)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_x = 200 * (continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_u - 0.965)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_y = 200 * (continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_loss = tile(continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_x, continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_y, 8.81798306816677, 7.31372526839213, 7.53033899464606, 6.11353233269065)
+claim continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_x and continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_y and continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_u - 0.9653661221351424)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_v - 0.9854811703118186)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_loss - 8.584535673142081)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg3_elg1_wide_loss < 32.31674473
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg2_smooth_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.7056309275) / (grid_scale * base_r_lrg2_smooth)
+def continued_des_step_b5_12_123456789abc_lrg2_smooth_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.7056309275) / (grid_scale * base_d_lrg2_smooth)
+def continued_des_step_b5_12_123456789abc_lrg2_smooth_x = 200 * (continued_des_step_b5_12_123456789abc_lrg2_smooth_u - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg2_smooth_y = 200 * (continued_des_step_b5_12_123456789abc_lrg2_smooth_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg2_smooth_loss = tile(continued_des_step_b5_12_123456789abc_lrg2_smooth_x, continued_des_step_b5_12_123456789abc_lrg2_smooth_y, 6.49315267006761, 6.98664439395384, 8.24394840677582, 8.77965018177213)
+claim continued_des_step_b5_12_123456789abc_lrg2_smooth_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg2_smooth_x and continued_des_step_b5_12_123456789abc_lrg2_smooth_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg2_smooth_y and continued_des_step_b5_12_123456789abc_lrg2_smooth_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg2_smooth_u - 0.9854324378464178)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg2_smooth_v - 0.9883649491534322)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg2_smooth_loss - 7.716558142913791)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg2_smooth_loss < 7.929619548
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_qso_smooth_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(1.491712335) / (grid_scale * base_r_qso_smooth)
+def continued_des_step_b5_12_123456789abc_qso_smooth_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(1.491712335) / (grid_scale * base_d_qso_smooth)
+def continued_des_step_b5_12_123456789abc_qso_smooth_x = 200 * (continued_des_step_b5_12_123456789abc_qso_smooth_u - 1.01)
+def continued_des_step_b5_12_123456789abc_qso_smooth_y = 200 * (continued_des_step_b5_12_123456789abc_qso_smooth_v - 0.98)
+def continued_des_step_b5_12_123456789abc_qso_smooth_loss = tile(continued_des_step_b5_12_123456789abc_qso_smooth_x, continued_des_step_b5_12_123456789abc_qso_smooth_y, 0.859145347251253, 0.938638719565041, 0.676518210797305, 0.769205736827676)
+claim continued_des_step_b5_12_123456789abc_qso_smooth_limits:
+    0 < continued_des_step_b5_12_123456789abc_qso_smooth_x and continued_des_step_b5_12_123456789abc_qso_smooth_x < 1 and 0 < continued_des_step_b5_12_123456789abc_qso_smooth_y and continued_des_step_b5_12_123456789abc_qso_smooth_y < 1
+    and (continued_des_step_b5_12_123456789abc_qso_smooth_u - 1.0118116087015767)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_qso_smooth_v - 0.9845728425585156)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_qso_smooth_loss - 0.7252946169199979)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_qso_smooth_loss < 12.16301405
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg3_smooth_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.9189611075) / (grid_scale * base_r_lrg3_smooth)
+def continued_des_step_b5_12_123456789abc_lrg3_smooth_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.9189611075) / (grid_scale * base_d_lrg3_smooth)
+def continued_des_step_b5_12_123456789abc_lrg3_smooth_x = 200 * (continued_des_step_b5_12_123456789abc_lrg3_smooth_u - 0.965)
+def continued_des_step_b5_12_123456789abc_lrg3_smooth_y = 200 * (continued_des_step_b5_12_123456789abc_lrg3_smooth_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg3_smooth_loss = tile(continued_des_step_b5_12_123456789abc_lrg3_smooth_x, continued_des_step_b5_12_123456789abc_lrg3_smooth_y, 7.16710309294569, 5.89958671368878, 6.14606575648517, 4.94520013243672)
+claim continued_des_step_b5_12_123456789abc_lrg3_smooth_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg3_smooth_x and continued_des_step_b5_12_123456789abc_lrg3_smooth_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg3_smooth_y and continued_des_step_b5_12_123456789abc_lrg3_smooth_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg3_smooth_u - 0.9656367880441326)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_smooth_v - 0.985659429590922)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_smooth_loss - 6.872134302201027)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg3_smooth_loss < 9.199750717
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg1_smooth_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.5097183794) / (grid_scale * base_r_lrg1_smooth)
+def continued_des_step_b5_12_123456789abc_lrg1_smooth_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.5097183794) / (grid_scale * base_d_lrg1_smooth)
+def continued_des_step_b5_12_123456789abc_lrg1_smooth_x = 200 * (continued_des_step_b5_12_123456789abc_lrg1_smooth_u - 0.995)
+def continued_des_step_b5_12_123456789abc_lrg1_smooth_y = 200 * (continued_des_step_b5_12_123456789abc_lrg1_smooth_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg1_smooth_loss = tile(continued_des_step_b5_12_123456789abc_lrg1_smooth_x, continued_des_step_b5_12_123456789abc_lrg1_smooth_y, 5.19329049082612, 6.04451332187141, 5.23095882920337, 6.1214425926563)
+claim continued_des_step_b5_12_123456789abc_lrg1_smooth_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg1_smooth_x and continued_des_step_b5_12_123456789abc_lrg1_smooth_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg1_smooth_y and continued_des_step_b5_12_123456789abc_lrg1_smooth_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg1_smooth_u - 0.9998520306485145)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg1_smooth_v - 0.9861127356925948)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg1_smooth_loss - 6.036184159173142)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg1_smooth_loss < 8.045758071
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_elg2_smooth_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(1.317380102) / (grid_scale * base_r_elg2_smooth)
+def continued_des_step_b5_12_123456789abc_elg2_smooth_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(1.317380102) / (grid_scale * base_d_elg2_smooth)
+def continued_des_step_b5_12_123456789abc_elg2_smooth_x = 200 * (continued_des_step_b5_12_123456789abc_elg2_smooth_u - 0.99)
+def continued_des_step_b5_12_123456789abc_elg2_smooth_y = 200 * (continued_des_step_b5_12_123456789abc_elg2_smooth_v - 0.98)
+def continued_des_step_b5_12_123456789abc_elg2_smooth_loss = tile(continued_des_step_b5_12_123456789abc_elg2_smooth_x, continued_des_step_b5_12_123456789abc_elg2_smooth_y, 0.236657776521625, 0.41334182631438, 0.160732226257295, 0.391140636022818)
+claim continued_des_step_b5_12_123456789abc_elg2_smooth_limits:
+    0 < continued_des_step_b5_12_123456789abc_elg2_smooth_x and continued_des_step_b5_12_123456789abc_elg2_smooth_x < 1 and 0 < continued_des_step_b5_12_123456789abc_elg2_smooth_y and continued_des_step_b5_12_123456789abc_elg2_smooth_y < 1
+    and (continued_des_step_b5_12_123456789abc_elg2_smooth_u - 0.99324046136155)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_elg2_smooth_v - 0.9830567116382466)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_elg2_smooth_loss - 0.3260347677752012)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_elg2_smooth_loss < 7.896492725
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_bgs_smooth_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.295299129) / (grid_scale * base_r_bgs_smooth)
+def continued_des_step_b5_12_123456789abc_bgs_smooth_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.295299129) / (grid_scale * base_d_bgs_smooth)
+def continued_des_step_b5_12_123456789abc_bgs_smooth_x = 200 * (continued_des_step_b5_12_123456789abc_bgs_smooth_u - 0.98)
+def continued_des_step_b5_12_123456789abc_bgs_smooth_y = 200 * (continued_des_step_b5_12_123456789abc_bgs_smooth_v - 0.98)
+def continued_des_step_b5_12_123456789abc_bgs_smooth_loss = tile(continued_des_step_b5_12_123456789abc_bgs_smooth_x, continued_des_step_b5_12_123456789abc_bgs_smooth_y, 1.55552318147503, 1.67755059818488, 1.29148065556025, 1.4312047188183)
+claim continued_des_step_b5_12_123456789abc_bgs_smooth_limits:
+    0 < continued_des_step_b5_12_123456789abc_bgs_smooth_x and continued_des_step_b5_12_123456789abc_bgs_smooth_x < 1 and 0 < continued_des_step_b5_12_123456789abc_bgs_smooth_y and continued_des_step_b5_12_123456789abc_bgs_smooth_y < 1
+    and (continued_des_step_b5_12_123456789abc_bgs_smooth_u - 0.9824986057782996)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_bgs_smooth_v - 0.9839706932302581)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_bgs_smooth_loss - 1.4138393658458903)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_bgs_smooth_loss < 8.397762262
+  expect conditional_result
+  by interval_enclosure
+
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_u = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_r(0.9299285162) / (grid_scale * base_r_lrg3_elg1_smooth)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_v = continued_des_step_b5_12_123456789abc_amplitude * continued_des_step_b5_12_123456789abc_radial(0.9299285162) / (grid_scale * base_d_lrg3_elg1_smooth)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_x = 200 * (continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_u - 0.965)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_y = 200 * (continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_v - 0.985)
+def continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_loss = tile(continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_x, continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_y, 9.66460604421005, 8.10973198073191, 8.4530619124191, 6.97938531440766)
+claim continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_limits:
+    0 < continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_x and continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_x < 1 and 0 < continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_y and continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_y < 1
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_u - 0.9653661221351424)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_v - 0.9854811703118186)^2 < 1/1000000000000000000
+    and (continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_loss - 9.434731641162257)^2 < 1/100000000000000
+    and continued_des_step_b5_12_123456789abc_lrg3_elg1_smooth_loss < 33.1053951
+  expect conditional_result
+  by interval_enclosure
+def continued_des_step_b5_12_123456789abc_yfive_mag = (5/ln(10))*(((((0.015432611658899377)*ln(continued_des_step_b5_12_123456789abc_radial(0.7045761497509654) / ln(1+0.7045761497509654)) + (0.12088480147864743)*ln(continued_des_step_b5_12_123456789abc_radial(0.6932925233521169) / ln(1+0.6932925233521169))) + ((0.1602213013870908)*ln(continued_des_step_b5_12_123456789abc_radial(0.6712860907107533) / ln(1+0.6712860907107533)) + (0.2078245877865223)*ln(continued_des_step_b5_12_123456789abc_radial(0.6396284738807752) / ln(1+0.6396284738807752)))) + (((0.20038240638043125)*ln(continued_des_step_b5_12_123456789abc_radial(0.5998096175230128) / ln(1+0.5998096175230128)) + (0.18037968331944337)*ln(continued_des_step_b5_12_123456789abc_radial(0.5536163153037275) / ln(1+0.5536163153037275))) + ((0.10193495406198728)*ln(continued_des_step_b5_12_123456789abc_radial(0.5029983029103486) / ln(1+0.5029983029103486)) + ((0.008672756471129467)*ln(continued_des_step_b5_12_123456789abc_radial(0.44993837215662363) / ln(1+0.44993837215662363)) + (-0.042598721266059514)*ln(continued_des_step_b5_12_123456789abc_radial(0.39634007697731316) / ln(1+0.39634007697731316)))))) + ((((-0.21842164498592026)*ln(continued_des_step_b5_12_123456789abc_radial(0.34394194576318093) / ln(1+0.34394194576318093)) + (-0.19710437688417223)*ln(continued_des_step_b5_12_123456789abc_radial(0.29426190522067786) / ln(1+0.29426190522067786))) + ((-0.2187648056707293)*ln(continued_des_step_b5_12_123456789abc_radial(0.2485709374163786) / ln(1+0.2485709374163786)) + (-0.1730798202874132)*ln(continued_des_step_b5_12_123456789abc_radial(0.20789153764334026) / ln(1+0.20789153764334026)))) + (((-0.059456324649185426)*ln(continued_des_step_b5_12_123456789abc_radial(0.17301457588781236) / ln(1+0.17301457588781236)) + (-0.060264057494432144)*ln(continued_des_step_b5_12_123456789abc_radial(0.14452757432197172) / ln(1+0.14452757432197172))) + ((-0.0002291542476616313)*ln(continued_des_step_b5_12_123456789abc_radial(0.12284785377585007) / ln(1+0.12284785377585007)) + ((-0.023046996485348692)*ln(continued_des_step_b5_12_123456789abc_radial(0.10825505582756571) / ln(1+0.10825505582756571)) + (-0.0027672005732283125)*ln(continued_des_step_b5_12_123456789abc_radial(0.10091884148101384) / ln(1+0.10091884148101384)))))))
+claim continued_des_step_b5_12_123456789abc_yfive_limits:
+    (continued_des_step_b5_12_123456789abc_yfive_mag - (0.08635191801522726))^2 < 1/10000000000000000
+    and (continued_des_step_b5_12_123456789abc_yfive_mag - 0.07981282265496425)^2 < (4.2 * 0.016368011861668204)^2
+  expect conditional_result
+  by interval_enclosure
+def continued_des_step_b5_12_123456789abc_dovekie_mag = (5/ln(10))*(((((0.014363194684662541)*ln(continued_des_step_b5_12_123456789abc_radial(0.7045761497509654) / ln(1+0.7045761497509654)) + (0.10278938813570968)*ln(continued_des_step_b5_12_123456789abc_radial(0.6932925233521169) / ln(1+0.6932925233521169))) + ((0.17153434470314644)*ln(continued_des_step_b5_12_123456789abc_radial(0.6712860907107533) / ln(1+0.6712860907107533)) + (0.20952966586928942)*ln(continued_des_step_b5_12_123456789abc_radial(0.6396284738807752) / ln(1+0.6396284738807752)))) + (((0.19435488198321463)*ln(continued_des_step_b5_12_123456789abc_radial(0.5998096175230128) / ln(1+0.5998096175230128)) + (0.19328054794273833)*ln(continued_des_step_b5_12_123456789abc_radial(0.5536163153037275) / ln(1+0.5536163153037275))) + ((0.09849412115473569)*ln(continued_des_step_b5_12_123456789abc_radial(0.5029983029103486) / ln(1+0.5029983029103486)) + ((0.013230373401547292)*ln(continued_des_step_b5_12_123456789abc_radial(0.44993837215662363) / ln(1+0.44993837215662363)) + (-0.0446967679330873)*ln(continued_des_step_b5_12_123456789abc_radial(0.39634007697731316) / ln(1+0.39634007697731316)))))) + ((((-0.20989987098896057)*ln(continued_des_step_b5_12_123456789abc_radial(0.34394194576318093) / ln(1+0.34394194576318093)) + (-0.19532923281910014)*ln(continued_des_step_b5_12_123456789abc_radial(0.29426190522067786) / ln(1+0.29426190522067786))) + ((-0.21304174291449787)*ln(continued_des_step_b5_12_123456789abc_radial(0.2485709374163786) / ln(1+0.2485709374163786)) + (-0.17100165153505625)*ln(continued_des_step_b5_12_123456789abc_radial(0.20789153764334026) / ln(1+0.20789153764334026)))) + (((-0.06208921482106855)*ln(continued_des_step_b5_12_123456789abc_radial(0.17301457588781236) / ln(1+0.17301457588781236)) + (-0.06690779419755315)*ln(continued_des_step_b5_12_123456789abc_radial(0.14452757432197172) / ln(1+0.14452757432197172))) + ((0.003154063316003941)*ln(continued_des_step_b5_12_123456789abc_radial(0.12284785377585007) / ln(1+0.12284785377585007)) + ((-0.033069310634363205)*ln(continued_des_step_b5_12_123456789abc_radial(0.10825505582756571) / ln(1+0.10825505582756571)) + (-0.0046949953473620215)*ln(continued_des_step_b5_12_123456789abc_radial(0.10091884148101384) / ln(1+0.10091884148101384)))))))
+claim continued_des_step_b5_12_123456789abc_dovekie_limits:
+    (continued_des_step_b5_12_123456789abc_dovekie_mag - (0.08760051741250169))^2 < 1/10000000000000000
+    and (continued_des_step_b5_12_123456789abc_dovekie_mag - 0.09063077264705799)^2 < (4.2 * 0.014487957809444727)^2
+  expect conditional_result
+  by interval_enclosure
