@@ -30,6 +30,33 @@ def in_myr(rate) = 1000 * (1 / (rate * (1 km/s/Mpc))) / 1 Gyr
 """ + (SOURCE / "models.plumb").read_text()
 
 
+def duration_claim(model, t, tag):
+    r = (
+        expansion(model, t)
+        .split("  override def radial", 1)[0]
+        .split("  def integrand", 1)[0]
+    )
+    defs = f"def h = {literal(t[0])}\n" + r.replace("  override def ", "def ").replace(
+        "  def ", "def "
+    )
+    defs = re.sub(
+        r"\b(h|r|axis|length|density|area|kernel)\b",
+        lambda a: a[0] + "_" + tag,
+        defs,
+    )
+    return (
+        defs
+        + f"""def integrand_{tag}(z) = r_{tag}(z)/(1+z)
+def duration_{tag} = in_myr(h_{tag}) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_{tag}(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_{tag}: abs(duration_{tag} - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+"""
+    )
+
+
 def content(out):
     models = {**menu(), **forms()}
     text = [SOURCE_TEXT]
@@ -49,29 +76,9 @@ def content(out):
         t = np.array([float(row["H0"]), *points.pop((name, key))])
         if abs(models[key].elapsed(t) - 0.68) > 1e-10:
             raise ValueError("scale mismatch")
-        r = (
-            expansion(models[key], t)
-            .split("  override def radial", 1)[0]
-            .split("  def integrand", 1)[0]
-        )
-        defs = f"def h = {literal(t[0])}\n" + r.replace(
-            "  override def ", "def "
-        ).replace("  def ", "def ")
-        defs = re.sub(
-            r"\b(h|r|axis|length|density|area|kernel)\b",
-            lambda a: a[0] + "_" + tag,
-            defs,
-        )
         text.append(
-            defs
-            + f"""def integrand_{tag}(z) = r_{tag}(z)/(1+z)
-def duration_{tag} = in_myr(h_{tag}) * 0.1 *
-    sum(i in range(0,2), sum(w in gauss_legendre_8,
-        w["weight"] * integrand_{tag}(1.8 + 0.1*(2*i+1+w["node"]))))
-claim match_{tag}: abs(duration_{tag} - 680) < 0.00001
-  expect conditional_result
-  by interval_enclosure
-theory clock_{tag} {{
+            duration_claim(models[key], t, tag)
+            + f"""theory clock_{tag} {{
   predict cc.bc03_rate(z) = h_{tag} * (1 km/s/Mpc) / r_{tag}(z)
     assuming regime.relative_clocks, calibration.cc_bc03, regime.stellar_clock
 }}

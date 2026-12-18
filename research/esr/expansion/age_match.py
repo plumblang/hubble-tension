@@ -146,7 +146,9 @@ def run(study):
     for group in cases.values():
         for c in group:
             h, val = c.match(0.680)
-            witnesses.append(["fixed", c.key, c.label, 0.680, h, val, c.fit.clocks + val])
+            witnesses.append(
+                ["fixed", c.key, c.label, 0.680, h, val, c.fit.clocks + val]
+            )
     write(
         out / "age_common.csv",
         "selection n dt_Gyr cost lower_panel lower_model upper_panel upper_model low9 high9",

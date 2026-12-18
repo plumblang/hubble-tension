@@ -62,6 +62,9 @@ if [ "$stage" = all ] || [ "$stage" = audits ]; then
     python transfer.py "${base[@]}" --offline
     python age_match.py "${base[@]}" --offline
     python age_native.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/matches"
+    python age_disks.py "${base[@]}" --offline
+    python disk_bound.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/limit"
+    python disk_audit.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/masers"
     python neighbours.py "${base[@]}" --offline
     python nested.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/scalar"
     python eboss.py "${base[@]}" --offline
@@ -87,5 +90,7 @@ if [ "$stage" = all ] || [ "$stage" = check ]; then
     python triple_audit.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/curvature" --replay
     python age_proof.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/envelopes" --replay
     python age_native.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/matches" --replay
-    python -m unittest test_search test_results test_population test_leverage test_review test_transfer test_triples test_age_shape test_age_match
+    python disk_bound.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/limit" --replay
+    python disk_audit.py "${base[@]}" --offline "${native[@]}" --scratch "$receipts/masers" --selected --replay
+    python -m unittest test_search test_results test_population test_leverage test_review test_transfer test_triples test_age_shape test_age_match test_age_disks
 fi

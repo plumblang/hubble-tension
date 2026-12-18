@@ -1,0 +1,106 @@
+import std.math.quadrature (gauss_legendre_8)
+import std.astronomy.ladder.megamaser_2020
+import std.astronomy.supernovae.des_dovekie
+
+-- Dust and vacuum, no radiation, common SN intercept, flat FLRW.
+-- This is a conditional bound, with NO measurement of the target duration.
+-- The last column is the exact product of the pinned 22x22 covariance
+-- and the integer weight vector, computed externally in disk_bound.py.
+table contrasts(z,y,w,tail,projected)
+  | b0 => 0.02757962, 35.4152136720, -14, 0, (-127425532247089853673 / 5000000000000000000000)
+  | b1 => 0.03229032, 35.7736582441, -42, 14, (-106636311640713759 / 3125000000000000000)
+  | b2 => 0.03796478, 36.1700121531, -128, 56, (-13931484015253734591 / 200000000000000000000)
+  | b3 => 0.04722004, 36.6167739576, -27, 184, (-5635844961223136249 / 200000000000000000000)
+  | b4 => 0.05746003, 37.0744112700, -57, 211, (-21727684878643314563 / 500000000000000000000)
+  | b5 => 0.07256280, 37.5843772899, -20, 268, (-4624975790938283427 / 200000000000000000000)
+  | b6 => 0.12399757, 38.8050234152, -1, 288, (-15520421031168053 / 3125000000000000000)
+  | b7 => 0.18503843, 39.7230187845, 60, 289, (29896681791663532717 / 1000000000000000000000)
+  | b8 => 0.23327416, 40.3122922254, 30, 229, (323388058554237431 / 62500000000000000000)
+  | b9 => 0.28427704, 40.8102199367, -1, 199, (-1297370478603809787 / 500000000000000000000)
+  | b10 => 0.33553331, 41.2318233924, -47, 200, (-173863319341258201 / 25000000000000000000)
+  | b11 => 0.38095882, 41.5180265635, 119, 247, (14720107240178074891 / 500000000000000000000)
+  | b12 => 0.43755686, 41.9059731486, -13, 128, (-1723978257507964541 / 1250000000000000000000)
+  | b13 => 0.48495460, 42.1660390328, 16, 141, (530718917408806947 / 100000000000000000000)
+  | b14 => 0.53681766, 42.4159939881, 104, 125, (10426300695202088617 / 500000000000000000000)
+  | b15 => 0.58490830, 42.6499078922, 21, 21, (3945379465900141127 / 500000000000000000000)
+  | b16 => 0.63756713, 42.9119478170, -101, 0, (-203342118481769901 / 12500000000000000000)
+  | b17 => 0.68588408, 43.0799199395, 9, 101, (44874212228733233 / 10000000000000000000)
+  | b18 => 0.74952585, 43.3207268591, -17, 92, (255222812581535883 / 1000000000000000000000)
+  | b19 => 0.80773689, 43.5040029413, 24, 109, (17914044668219325297 / 1000000000000000000000)
+  | b20 => 0.89216228, 43.7467150767, 30, 85, (4189814409392210171 / 100000000000000000000)
+  | b21 => 1.01912638, 44.0896982648, 55, 55, (14156865790454828087 / 250000000000000000000)
+
+-- For F=1+m*S the derivative of ln(1/sqrt(F)) in m is -S/(2F).
+-- Its magnitude increases with redshift, so the cumulative distance
+-- log derivative also decreases. The same order applies to separated windows.
+claim ordered_derivatives: forall a in [0,42], forall b in [0,42], forall m in [0,50],
+    b*(1+m*a) - a*(1+m*b) == b-a
+  expect conditional_result
+  by exact_symbolic
+claim upper_sums:
+    sum(r in contrasts,r["w"]) == 0
+    and sum(r in contrasts,min(r["tail"],0)) == 0
+    and sum(i in range(0,21),
+       abs(contrasts[i]["tail"]-contrasts[i+1]["tail"]-contrasts[i]["w"])) == 0
+    and contrasts[21]["tail"] == contrasts[21]["w"]
+    and sum(i in range(0,21), min(0,contrasts[i+1]["z"]-contrasts[i]["z"])) == 0
+    and sum(r in contrasts,abs(r["w"])) < 1100
+    and sum(i in range(0,6),contrasts[i]["w"]) == -288
+  expect conditional_result
+  by exact_rational
+def pivot = 0.29
+def inverse(z) = 1/sqrt(1+pivot*((1+z)^3-1))
+def integral(z) = z / 20 * sum(i in range(0,10),sum(w in gauss_legendre_8,
+    w["weight"] * inverse(z*(2*i+1+w["node"])/20)))
+-- The maximal GL8 half-panel is 1.02/20. The disk of analyticity has
+-- radius 0.18*x, giving a ratio at most 0.284. See README for transport.
+claim integration_margins:
+    sum(r in contrasts, max(0,r["z"]-1.02)) == 0
+    and 1.02 / 20 < 0.18*0.284
+    and 6*0.284^16/(1-0.284)+3e-28 < 2e-8
+    and 3 * 1100 * 2e-8 / 0.5 < 0.001
+  expect conditional_result
+  by interval_enclosure
+def contrast = sum(r in contrasts,
+    r["w"] * (5*log10((1+r["z"])*integral(r["z"])) - r["y"]))
+def variance = sum(r in contrasts,r["w"] * r["projected"])
+-- A 0.005 mag allowance reduces the positive contrast by at most 1.44.
+-- The margins include slack for numerical integration. See README.
+claim shape_floor:
+    contrast > 29.75 and variance > 29.1 and variance < 29.12
+    and (29.74 - 288*0.005)^2 > 27*29.12
+  expect conditional_result
+  by interval_enclosure
+
+-- At larger m, fixing this duration increases all the low-redshift
+-- angular distances. A longer duration increases them further.
+def high_time = 0.05 * sum(i in range(0,4),sum(w in gauss_legendre_8,
+    w["weight"] * inverse(1.8+0.05*(2*i+1+w["node"])) / (2.8+0.05*(2*i+1+w["node"]))))
+def h680 = high_time / (0.68 Gyr)
+def at_flow(v,s,n) = (v - n * sqrt(s^2+250^2)) / 299792.458
+def disk(z) = (299792.458 km/s) / h680 * integral(z) / (1+z)
+claim increasing_branch: forall z in [0,0.1], forall m in [0,50],
+    (1+z)/sqrt(1+m*((1+z)^3-1)) - z > 0
+  expect conditional_result
+  by interval_enclosure
+claim time_normalization:
+    h680 / (1 km/s/Mpc) > 65.98 and h680 / (1 km/s/Mpc) < 65.99
+    and 2^2+2.75^2 > 11.0705
+  expect conditional_result
+  by interval_enclosure
+
+def limit_ngc5765b = at_flow(8525.7,0.7,2)
+claim flow_ngc5765b:
+    at_flow(8525.7,0.7,4) > 0
+    and at_flow(8525.7,0.7,-4) < 0.1
+    and disk(limit_ngc5765b) > (117.6 + 0.1) * (1 Mpc)
+  expect conditional_result
+  by interval_enclosure
+
+def limit_cgcg074064 = at_flow(7172.2,1.9,2.75)
+claim flow_cgcg074064:
+    at_flow(7172.2,1.9,4) > 0
+    and at_flow(7172.2,1.9,-4) < 0.1
+    and disk(limit_cgcg074064) > (95.5 + 0.1) * (1 Mpc)
+  expect conditional_result
+  by interval_enclosure

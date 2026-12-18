@@ -1,0 +1,3437 @@
+import bridge
+import std.astronomy.ladder.megamaser_2020
+
+-- Keep each distance inside the released interval. Apply the flow
+-- budget separately. Do not multiply or sum these with the training loss.
+assumption regime.maser: regime
+    "Use the angular-diameter distance of this flat expansion. The central mass and host share a cosmological redshift."
+def in_myr(rate) = 1000 * (1 / (rate * (1 km/s/Mpc))) / 1 Gyr
+theory history_des_b2_06_126_anchor extends background {
+  override def h = 65.5642554287189
+  override def norm = 31.01874406980149
+  override def intercept = 43.22813376661526
+  override def step = 0.0
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * ((-588970827 / 1250000000) + u * ((4064799459 / 500000000) + u * ((-434478579 / 15625000) + u * ((9838515069 / 250000000) + u * ((-6362686437 / 250000000) + u * (7698957311 / 1250000000)))))))
+  def area(u) = u * (1 + u * ((-588970827 / 2500000000) + u * ((1354933153 / 500000000) + u * ((-434478579 / 62500000) + u * ((9838515069 / 1250000000) + u * ((-2120895479 / 500000000) + u * (7698957311 / 8750000000)))))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_b2_06_126_anchor extends history_des_b2_06_126_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883844
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026866220800379828
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021638430149375606
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_b2_06_126_anchor: mcp2020_ugc3789_distance ~ trial_des_b2_06_126_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_b2_06_126_anchor: mcp2020_ngc6264_distance ~ trial_des_b2_06_126_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_b2_06_126_anchor: mcp2020_ngc6323_distance ~ trial_des_b2_06_126_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_b2_06_126_anchor: mcp2020_ngc5765b_distance ~ trial_des_b2_06_126_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_b2_06_126_anchor: mcp2020_cgcg074064_distance ~ trial_des_b2_06_126_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_b2_06_126_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b2_06_126_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_b2_06_126_anchor: moresco_2020_cc15 ~ trial_des_b2_06_126_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_b2_06_126_anchor: des_dovekie_split_sn ~ trial_des_b2_06_126_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_b2_06_126_anchor: desi_dr2_bao ~ trial_des_b2_06_126_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_b3_04_234_anchor extends background {
+  override def h = 65.47328000727641
+  override def norm = 30.859859430918522
+  override def intercept = 43.238144440547785
+  override def step = 0.0
+  def length = (2 * (1 - 1 / sqrt(3.5)))
+  def axis(z) = (2 * (1 - 1 / sqrt((1 + z)))) / length
+  def density(u) = (1 + u * (0 + u * ((2403001893 / 500000000) + u * ((-1965172947 / 250000000) + u * (1899281141 / 500000000)))))
+  def area(u) = u * (1 + u * (0 + u * ((801000631 / 500000000) + u * ((-1965172947 / 1000000000) + u * (1899281141 / 2500000000)))))
+  override def r(z) = 1 / ((1 + z) * sqrt(1 + z)) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_b3_04_234_anchor extends history_des_b3_04_234_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166835
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883823
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02687046155711315
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021635519419733823
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_b3_04_234_anchor: mcp2020_ugc3789_distance ~ trial_des_b3_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_b3_04_234_anchor: mcp2020_ngc6264_distance ~ trial_des_b3_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_b3_04_234_anchor: mcp2020_ngc6323_distance ~ trial_des_b3_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_b3_04_234_anchor: mcp2020_ngc5765b_distance ~ trial_des_b3_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_b3_04_234_anchor: mcp2020_cgcg074064_distance ~ trial_des_b3_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_b3_04_234_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b3_04_234_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_b3_04_234_anchor: moresco_2020_cc15 ~ trial_des_b3_04_234_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_b3_04_234_anchor: des_dovekie_split_sn ~ trial_des_b3_04_234_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_b3_04_234_anchor: desi_dr2_bao ~ trial_des_b3_04_234_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_b4_04_234_anchor extends background {
+  override def h = 65.15636296666423
+  override def norm = 31.038119463805288
+  override def intercept = 43.24670748086186
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * (0 + u * ((2962699149 / 500000000) + u * ((-210951267 / 25000000) + u * (189347531 / 40000000)))))
+  def area(u) = u * (1 + u * (0 + u * ((987566383 / 500000000) + u * ((-210951267 / 100000000) + u * (189347531 / 200000000)))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_b4_04_234_anchor extends history_des_b4_04_234_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883844
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02688307535773146
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021626930209712528
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_b4_04_234_anchor: mcp2020_ugc3789_distance ~ trial_des_b4_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_b4_04_234_anchor: mcp2020_ngc6264_distance ~ trial_des_b4_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_b4_04_234_anchor: mcp2020_ngc6323_distance ~ trial_des_b4_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_b4_04_234_anchor: mcp2020_ngc5765b_distance ~ trial_des_b4_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_b4_04_234_anchor: mcp2020_cgcg074064_distance ~ trial_des_b4_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_b4_04_234_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b4_04_234_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_b4_04_234_anchor: moresco_2020_cc15 ~ trial_des_b4_04_234_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_b4_04_234_anchor: des_dovekie_split_sn ~ trial_des_b4_04_234_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_b4_04_234_anchor: desi_dr2_bao ~ trial_des_b4_04_234_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_b4_05_12345_original extends background {
+  override def h = 65.97827105
+  override def norm = 30.727720178969864
+  override def intercept = 43.221754829150825
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((23096261 / 200000000) + u * ((1897081 / 250000) + u * ((-1904660033 / 100000000) + u * ((182762749 / 8000000) + u * (-1865281071 / 200000000))))))
+  def area(u) = u * (1 + u * ((23096261 / 400000000) + u * ((1897081 / 750000) + u * ((-1904660033 / 400000000) + u * ((182762749 / 40000000) + u * (-621760357 / 400000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_b4_05_12345_original extends history_des_b4_05_12345_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483468
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.0339988539671649
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886885634
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.027160508263793702
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021861939538782925
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_b4_05_12345_original: mcp2020_ugc3789_distance ~ trial_des_b4_05_12345_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_b4_05_12345_original: mcp2020_ngc6264_distance ~ trial_des_b4_05_12345_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_b4_05_12345_original: mcp2020_ngc6323_distance ~ trial_des_b4_05_12345_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_b4_05_12345_original: mcp2020_ngc5765b_distance ~ trial_des_b4_05_12345_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_b4_05_12345_original: mcp2020_cgcg074064_distance ~ trial_des_b4_05_12345_original
+  expect compared
+  by exclusion_contour
+compare flow_des_b4_05_12345_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b4_05_12345_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_b4_05_12345_scale extends background {
+  override def h = 63.46409339053917
+  override def norm = 30.727720178969864
+  override def intercept = 43.221754829150825
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((23096261 / 200000000) + u * ((1897081 / 250000) + u * ((-1904660033 / 100000000) + u * ((182762749 / 8000000) + u * (-1865281071 / 200000000))))))
+  def area(u) = u * (1 + u * ((23096261 / 400000000) + u * ((1897081 / 750000) + u * ((-1904660033 / 400000000) + u * ((182762749 / 40000000) + u * (-621760357 / 400000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_b4_05_12345_scale extends history_des_b4_05_12345_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483468
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716491
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886885634
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026078858776939513
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.020998039273036992
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_b4_05_12345_scale: mcp2020_ugc3789_distance ~ trial_des_b4_05_12345_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_b4_05_12345_scale: mcp2020_ngc6264_distance ~ trial_des_b4_05_12345_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_b4_05_12345_scale: mcp2020_ngc6323_distance ~ trial_des_b4_05_12345_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_b4_05_12345_scale: mcp2020_ngc5765b_distance ~ trial_des_b4_05_12345_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_b4_05_12345_scale: mcp2020_cgcg074064_distance ~ trial_des_b4_05_12345_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_b4_05_12345_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b4_05_12345_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_b4_05_12345_refit extends background {
+  override def h = 65.35406404238844
+  override def norm = 30.296305364586097
+  override def intercept = 43.20475383586484
+  override def step = 0.0
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((277655865006439 / 2000000000000000) + u * ((8405167586078243 / 1000000000000000) + u * ((-5762060053294207 / 250000000000000) + u * ((29179468189108609 / 1000000000000000) + u * (-124297145237900141 / 10000000000000000))))))
+  def area(u) = u * (1 + u * ((277655865006439 / 4000000000000000) + u * ((8405167586078243 / 3000000000000000) + u * ((-5762060053294207 / 1000000000000000) + u * ((29179468189108609 / 5000000000000000) + u * (-124297145237900141 / 60000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_b4_05_12345_refit extends history_des_b4_05_12345_refit {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483575
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026870748046933204
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021634691635258073
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_b4_05_12345_refit: mcp2020_ugc3789_distance ~ trial_des_b4_05_12345_refit
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_b4_05_12345_refit: mcp2020_ngc6264_distance ~ trial_des_b4_05_12345_refit
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_b4_05_12345_refit: mcp2020_ngc6323_distance ~ trial_des_b4_05_12345_refit
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_b4_05_12345_refit: mcp2020_ngc5765b_distance ~ trial_des_b4_05_12345_refit
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_b4_05_12345_refit: mcp2020_cgcg074064_distance ~ trial_des_b4_05_12345_refit
+  expect compared
+  by exclusion_contour
+compare flow_des_b4_05_12345_refit: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b4_05_12345_refit
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_b4_05_12345_refit = 65.35406404238844
+def length_des_b4_05_12345_refit = (1 - 1 / 3.5)
+def axis_des_b4_05_12345_refit(z) = (1 - 1 / (1 + z)) / length_des_b4_05_12345_refit
+def density_des_b4_05_12345_refit(u) = (1 + u * ((277655865006439 / 2000000000000000) + u * ((8405167586078243 / 1000000000000000) + u * ((-5762060053294207 / 250000000000000) + u * ((29179468189108609 / 1000000000000000) + u * (-124297145237900141 / 10000000000000000))))))
+def area_des_b4_05_12345_refit(u) = u * (1 + u * ((277655865006439 / 4000000000000000) + u * ((8405167586078243 / 3000000000000000) + u * ((-5762060053294207 / 1000000000000000) + u * ((29179468189108609 / 5000000000000000) + u * (-124297145237900141 / 60000000000000000))))))
+def r_des_b4_05_12345_refit(z) = 1 / (1 + z)^2 * density_des_b4_05_12345_refit(axis_des_b4_05_12345_refit(z))
+def integrand_des_b4_05_12345_refit(z) = r_des_b4_05_12345_refit(z)/(1+z)
+def duration_des_b4_05_12345_refit = in_myr(h_des_b4_05_12345_refit) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_b4_05_12345_refit(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_b4_05_12345_refit: abs(duration_des_b4_05_12345_refit - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_b4_05_12345_refit: moresco_2020_cc15 ~ trial_des_b4_05_12345_refit
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_b4_05_12345_refit: des_dovekie_split_sn ~ trial_des_b4_05_12345_refit
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_b4_05_12345_refit: desi_dr2_bao ~ trial_des_b4_05_12345_refit
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_b5_12_123456789abc_original extends background {
+  override def h = 79.03298864
+  override def norm = 25.71798176789972
+  override def intercept = 42.833785081791476
+  override def step = 0.0
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((1637337393 / 125000000) + u * ((-26095711323 / 125000000) + u * ((76160246107 / 50000000) + u * ((-1016100478899 / 200000000) + u * ((144044852787 / 25000000) + u * ((2845127038677 / 250000000) + u * ((-5613205773681 / 125000000) + u * ((1098045729099 / 20000000) + u * ((-252290346693 / 12500000) + u * ((-149100679233 / 10000000) + u * ((3895253511099 / 250000000) + u * (-3861246624771 / 1000000000)))))))))))))
+  def area(u) = u * (1 + u * ((1637337393 / 250000000) + u * ((-8698570441 / 125000000) + u * ((76160246107 / 200000000) + u * ((-1016100478899 / 1000000000) + u * ((48014950929 / 50000000) + u * ((406446719811 / 250000000) + u * ((-5613205773681 / 1000000000) + u * ((122005081011 / 20000000) + u * ((-252290346693 / 125000000) + u * ((-13554607203 / 10000000) + u * ((1298417837033 / 1000000000) + u * (-3861246624771 / 13000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_b5_12_123456789abc_original extends history_des_b5_12_123456789abc_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01146178152456115
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716704
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688384
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.027452579711847207
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.022373435854078853
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_b5_12_123456789abc_original: mcp2020_ugc3789_distance ~ trial_des_b5_12_123456789abc_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_b5_12_123456789abc_original: mcp2020_ngc6264_distance ~ trial_des_b5_12_123456789abc_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_b5_12_123456789abc_original: mcp2020_ngc6323_distance ~ trial_des_b5_12_123456789abc_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_b5_12_123456789abc_original: mcp2020_ngc5765b_distance ~ trial_des_b5_12_123456789abc_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_b5_12_123456789abc_original: mcp2020_cgcg074064_distance ~ trial_des_b5_12_123456789abc_original
+  expect compared
+  by exclusion_contour
+compare flow_des_b5_12_123456789abc_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b5_12_123456789abc_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_b5_12_123456789abc_scale extends background {
+  override def h = 74.64620610400246
+  override def norm = 25.71798176789972
+  override def intercept = 42.833785081791476
+  override def step = 0.0
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((1637337393 / 125000000) + u * ((-26095711323 / 125000000) + u * ((76160246107 / 50000000) + u * ((-1016100478899 / 200000000) + u * ((144044852787 / 25000000) + u * ((2845127038677 / 250000000) + u * ((-5613205773681 / 125000000) + u * ((1098045729099 / 20000000) + u * ((-252290346693 / 12500000) + u * ((-149100679233 / 10000000) + u * ((3895253511099 / 250000000) + u * (-3861246624771 / 1000000000)))))))))))))
+  def area(u) = u * (1 + u * ((1637337393 / 250000000) + u * ((-8698570441 / 125000000) + u * ((76160246107 / 200000000) + u * ((-1016100478899 / 1000000000) + u * ((48014950929 / 50000000) + u * ((406446719811 / 250000000) + u * ((-5613205773681 / 1000000000) + u * ((122005081011 / 20000000) + u * ((-252290346693 / 125000000) + u * ((-13554607203 / 10000000) + u * ((1298417837033 / 1000000000) + u * (-3861246624771 / 13000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_b5_12_123456789abc_scale extends history_des_b5_12_123456789abc_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483445
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03379725374614996
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883823
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02594355649396372
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021165816591297047
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_b5_12_123456789abc_scale: mcp2020_ugc3789_distance ~ trial_des_b5_12_123456789abc_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_b5_12_123456789abc_scale: mcp2020_ngc6264_distance ~ trial_des_b5_12_123456789abc_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_b5_12_123456789abc_scale: mcp2020_ngc6323_distance ~ trial_des_b5_12_123456789abc_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_b5_12_123456789abc_scale: mcp2020_ngc5765b_distance ~ trial_des_b5_12_123456789abc_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_b5_12_123456789abc_scale: mcp2020_cgcg074064_distance ~ trial_des_b5_12_123456789abc_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_b5_12_123456789abc_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b5_12_123456789abc_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_b5_12_123456789abc_refit extends background {
+  override def h = 76.666308651874
+  override def norm = 25.63898187553645
+  override def intercept = 42.83194835034996
+  override def step = 0.0
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((16081652968305033 / 1250000000000000) + u * ((-257748182651355363 / 1250000000000000) + u * ((796417516303278749 / 500000000000000) + u * ((-1241339577406273719 / 200000000000000) + u * ((1504203884164058121 / 125000000000000) + u * ((-3204163358036563923 / 625000000000000) + u * ((-32739313845625448589 / 1250000000000000) + u * ((118045529390015567703 / 2000000000000000) + u * ((-27698716571374577619 / 500000000000000) + u * ((23404733613170519511 / 1000000000000000) + u * ((-1207677451638855801 / 625000000000000) + u * (-9938209137419192399 / 10000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((16081652968305033 / 2500000000000000) + u * ((-85916060883785121 / 1250000000000000) + u * ((796417516303278749 / 2000000000000000) + u * ((-1241339577406273719 / 1000000000000000) + u * ((501401294721352707 / 250000000000000) + u * ((-457737622576651989 / 625000000000000) + u * ((-32739313845625448589 / 10000000000000000) + u * ((13116169932223951967 / 2000000000000000) + u * ((-27698716571374577619 / 5000000000000000) + u * ((2127703055742774501 / 1000000000000000) + u * ((-402559150546285267 / 2500000000000000) + u * (-9938209137419192399 / 130000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_b5_12_123456789abc_refit extends history_des_b5_12_123456789abc_refit {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011155537397435807
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716693
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883827
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02669232423595321
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021769266325273557
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_b5_12_123456789abc_refit: mcp2020_ugc3789_distance ~ trial_des_b5_12_123456789abc_refit
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_b5_12_123456789abc_refit: mcp2020_ngc6264_distance ~ trial_des_b5_12_123456789abc_refit
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_b5_12_123456789abc_refit: mcp2020_ngc6323_distance ~ trial_des_b5_12_123456789abc_refit
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_b5_12_123456789abc_refit: mcp2020_ngc5765b_distance ~ trial_des_b5_12_123456789abc_refit
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_b5_12_123456789abc_refit: mcp2020_cgcg074064_distance ~ trial_des_b5_12_123456789abc_refit
+  expect compared
+  by exclusion_contour
+compare flow_des_b5_12_123456789abc_refit: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_b5_12_123456789abc_refit
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_b5_12_123456789abc_refit = 76.666308651874
+def length_des_b5_12_123456789abc_refit = ((1 - 1 / 3.5^2) / 2)
+def axis_des_b5_12_123456789abc_refit(z) = ((1 - 1 / (1 + z)^2) / 2) / length_des_b5_12_123456789abc_refit
+def density_des_b5_12_123456789abc_refit(u) = (1 + u * ((16081652968305033 / 1250000000000000) + u * ((-257748182651355363 / 1250000000000000) + u * ((796417516303278749 / 500000000000000) + u * ((-1241339577406273719 / 200000000000000) + u * ((1504203884164058121 / 125000000000000) + u * ((-3204163358036563923 / 625000000000000) + u * ((-32739313845625448589 / 1250000000000000) + u * ((118045529390015567703 / 2000000000000000) + u * ((-27698716571374577619 / 500000000000000) + u * ((23404733613170519511 / 1000000000000000) + u * ((-1207677451638855801 / 625000000000000) + u * (-9938209137419192399 / 10000000000000000)))))))))))))
+def area_des_b5_12_123456789abc_refit(u) = u * (1 + u * ((16081652968305033 / 2500000000000000) + u * ((-85916060883785121 / 1250000000000000) + u * ((796417516303278749 / 2000000000000000) + u * ((-1241339577406273719 / 1000000000000000) + u * ((501401294721352707 / 250000000000000) + u * ((-457737622576651989 / 625000000000000) + u * ((-32739313845625448589 / 10000000000000000) + u * ((13116169932223951967 / 2000000000000000) + u * ((-27698716571374577619 / 5000000000000000) + u * ((2127703055742774501 / 1000000000000000) + u * ((-402559150546285267 / 2500000000000000) + u * (-9938209137419192399 / 130000000000000000)))))))))))))
+def r_des_b5_12_123456789abc_refit(z) = 1 / (1 + z)^3 * density_des_b5_12_123456789abc_refit(axis_des_b5_12_123456789abc_refit(z))
+def integrand_des_b5_12_123456789abc_refit(z) = r_des_b5_12_123456789abc_refit(z)/(1+z)
+def duration_des_b5_12_123456789abc_refit = in_myr(h_des_b5_12_123456789abc_refit) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_b5_12_123456789abc_refit(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_b5_12_123456789abc_refit: abs(duration_des_b5_12_123456789abc_refit - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_b5_12_123456789abc_refit: moresco_2020_cc15 ~ trial_des_b5_12_123456789abc_refit
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_b5_12_123456789abc_refit: des_dovekie_split_sn ~ trial_des_b5_12_123456789abc_refit
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_b5_12_123456789abc_refit: desi_dr2_bao ~ trial_des_b5_12_123456789abc_refit
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_cpl_original extends background {
+  override def h = 67.16825153
+  override def norm = 30.14832068508761
+  override def intercept = 43.181389266344055
+  override def step = 0.0
+  override def r(z) = 1 / sqrt(0.3138999934 * (1+z)^3 + (1-0.3138999934) * exp(3 * (1 + (-0.8475262498) + (-0.5122900945)) * ln(1+z) - 3 * (-0.5122900945) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_cpl_original extends history_des_cpl_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688383
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.027298564370343687
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02201851844606406
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_cpl_original: mcp2020_ugc3789_distance ~ trial_des_cpl_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_cpl_original: mcp2020_ngc6264_distance ~ trial_des_cpl_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_cpl_original: mcp2020_ngc6323_distance ~ trial_des_cpl_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_cpl_original: mcp2020_ngc5765b_distance ~ trial_des_cpl_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_cpl_original: mcp2020_cgcg074064_distance ~ trial_des_cpl_original
+  expect compared
+  by exclusion_contour
+compare flow_des_cpl_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_cpl_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_cpl_scale extends background {
+  override def h = 64.06398275668303
+  override def norm = 30.14832068508761
+  override def intercept = 43.181389266344055
+  override def step = 0.0
+  override def r(z) = 1 / sqrt(0.3138999934 * (1+z)^3 + (1-0.3138999934) * exp(3 * (1 + (-0.8475262498) + (-0.5122900945)) * ln(1+z) - 3 * (-0.5122900945) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_cpl_scale extends history_des_cpl_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883834
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.025993351425607016
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.020972608970029512
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_cpl_scale: mcp2020_ugc3789_distance ~ trial_des_cpl_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_cpl_scale: mcp2020_ngc6264_distance ~ trial_des_cpl_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_cpl_scale: mcp2020_ngc6323_distance ~ trial_des_cpl_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_cpl_scale: mcp2020_ngc5765b_distance ~ trial_des_cpl_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_cpl_scale: mcp2020_cgcg074064_distance ~ trial_des_cpl_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_cpl_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_cpl_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_cpl_refit extends background {
+  override def h = 66.15105798837558
+  override def norm = 29.640225852607987
+  override def intercept = 43.16288074578151
+  override def step = 0.0
+  override def r(z) = 1 / sqrt(0.2850166569107236 * (1+z)^3 + (1-0.2850166569107236) * exp(3 * (1 + (-0.8922335390670562) + (-0.1885688509300994)) * ln(1+z) - 3 * (-0.1885688509300994) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_cpl_refit extends history_des_cpl_refit {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483456
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026840300291545747
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02165584734556005
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_cpl_refit: mcp2020_ugc3789_distance ~ trial_des_cpl_refit
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_cpl_refit: mcp2020_ngc6264_distance ~ trial_des_cpl_refit
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_cpl_refit: mcp2020_ngc6323_distance ~ trial_des_cpl_refit
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_cpl_refit: mcp2020_ngc5765b_distance ~ trial_des_cpl_refit
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_cpl_refit: mcp2020_cgcg074064_distance ~ trial_des_cpl_refit
+  expect compared
+  by exclusion_contour
+compare flow_des_cpl_refit: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_cpl_refit
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_cpl_refit = 66.15105798837558
+def r_des_cpl_refit(z) = 1 / sqrt(0.2850166569107236 * (1+z)^3 + (1-0.2850166569107236) * exp(3 * (1 + (-0.8922335390670562) + (-0.1885688509300994)) * ln(1+z) - 3 * (-0.1885688509300994) * z / (1+z)))
+def integrand_des_cpl_refit(z) = r_des_cpl_refit(z)/(1+z)
+def duration_des_cpl_refit = in_myr(h_des_cpl_refit) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_cpl_refit(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_cpl_refit: abs(duration_des_cpl_refit - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_cpl_refit: moresco_2020_cc15 ~ trial_des_cpl_refit
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_cpl_refit: des_dovekie_split_sn ~ trial_des_cpl_refit
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_cpl_refit: desi_dr2_bao ~ trial_des_cpl_refit
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_lcdm_original extends background {
+  override def h = 68.32119845
+  override def norm = 29.725177105653056
+  override def intercept = 43.15110483785585
+  override def step = 0.0
+  override def r(z) = 1 / E_flat(z, 0.3062729092)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_lcdm_original extends history_des_lcdm_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166835
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02772087726123907
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.022366174446572473
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_lcdm_original: mcp2020_ugc3789_distance ~ trial_des_lcdm_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_lcdm_original: mcp2020_ngc6264_distance ~ trial_des_lcdm_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_lcdm_original: mcp2020_ngc6323_distance ~ trial_des_lcdm_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_lcdm_original: mcp2020_ngc5765b_distance ~ trial_des_lcdm_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_lcdm_original: mcp2020_cgcg074064_distance ~ trial_des_lcdm_original
+  expect compared
+  by exclusion_contour
+compare flow_des_lcdm_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_lcdm_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_lcdm_scale extends background {
+  override def h = 64.40840903430838
+  override def norm = 29.72517710565307
+  override def intercept = 43.15110483785585
+  override def step = 0.0
+  override def r(z) = 1 / E_flat(z, 0.3062729092)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_lcdm_scale extends history_des_lcdm_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483452
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883834
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02608161600564059
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021051698144390067
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_lcdm_scale: mcp2020_ugc3789_distance ~ trial_des_lcdm_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_lcdm_scale: mcp2020_ngc6264_distance ~ trial_des_lcdm_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_lcdm_scale: mcp2020_ngc6323_distance ~ trial_des_lcdm_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_lcdm_scale: mcp2020_ngc5765b_distance ~ trial_des_lcdm_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_lcdm_scale: mcp2020_cgcg074064_distance ~ trial_des_lcdm_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_lcdm_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_lcdm_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_lcdm_contrast extends background {
+  override def h = 66.28381291563237
+  override def norm = 29.282269374153387
+  override def intercept = 43.1388253985883
+  override def step = 0.0
+  override def r(z) = 1 / E_flat(z, 0.287)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_lcdm_contrast extends history_des_lcdm_contrast {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483452
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02685572617205601
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021674229012480565
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_lcdm_contrast: mcp2020_ugc3789_distance ~ trial_des_lcdm_contrast
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_lcdm_contrast: mcp2020_ngc6264_distance ~ trial_des_lcdm_contrast
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_lcdm_contrast: mcp2020_ngc6323_distance ~ trial_des_lcdm_contrast
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_lcdm_contrast: mcp2020_ngc5765b_distance ~ trial_des_lcdm_contrast
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_lcdm_contrast: mcp2020_cgcg074064_distance ~ trial_des_lcdm_contrast
+  expect compared
+  by exclusion_contour
+compare flow_des_lcdm_contrast: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_lcdm_contrast
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_lcdm_contrast = 66.28381291563237
+def r_des_lcdm_contrast(z) = 1 / E_flat(z, 0.287)
+def integrand_des_lcdm_contrast(z) = r_des_lcdm_contrast(z)/(1+z)
+def duration_des_lcdm_contrast = in_myr(h_des_lcdm_contrast) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_lcdm_contrast(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_lcdm_contrast: abs(duration_des_lcdm_contrast - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_lcdm_contrast: moresco_2020_cc15 ~ trial_des_lcdm_contrast
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_lcdm_contrast: des_dovekie_split_sn ~ trial_des_lcdm_contrast
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect conflict
+  by gaussian_ldlt
+compare geometry_des_lcdm_contrast: desi_dr2_bao ~ trial_des_lcdm_contrast
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_p1_148_original extends background {
+  override def h = 67.91521348072752
+  override def norm = 29.869060779044556
+  override def intercept = 43.159485348827936
+  override def step = 0.0
+  def kernel(z) = 1 + 0.0000000000000008400879822410591 * ((1+z)^3-1) + 0.22022564904252276 * ((1+z)^2-1) + 0.48149247288839503 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_p1_148_original extends history_des_p1_148_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483452
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.027545463452011892
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02222605603866571
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_p1_148_original: mcp2020_ugc3789_distance ~ trial_des_p1_148_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_p1_148_original: mcp2020_ngc6264_distance ~ trial_des_p1_148_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_p1_148_original: mcp2020_ngc6323_distance ~ trial_des_p1_148_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_p1_148_original: mcp2020_ngc5765b_distance ~ trial_des_p1_148_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_p1_148_original: mcp2020_cgcg074064_distance ~ trial_des_p1_148_original
+  expect compared
+  by exclusion_contour
+compare flow_des_p1_148_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_p1_148_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_p1_148_scale extends background {
+  override def h = 64.78828348300662
+  override def norm = 29.869060779044556
+  override def intercept = 43.159485348827936
+  override def step = 0.0
+  def kernel(z) = 1 + 0.0000000000000008400879822410591 * ((1+z)^3-1) + 0.22022564904252276 * ((1+z)^2-1) + 0.48149247288839503 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_p1_148_scale extends history_des_p1_148_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483447
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026235831612039233
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02117587394091166
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_p1_148_scale: mcp2020_ugc3789_distance ~ trial_des_p1_148_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_p1_148_scale: mcp2020_ngc6264_distance ~ trial_des_p1_148_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_p1_148_scale: mcp2020_ngc6323_distance ~ trial_des_p1_148_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_p1_148_scale: mcp2020_ngc5765b_distance ~ trial_des_p1_148_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_p1_148_scale: mcp2020_cgcg074064_distance ~ trial_des_p1_148_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_p1_148_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_p1_148_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_p1_148_refit extends background {
+  override def h = 66.23659266992684
+  override def norm = 29.565137105751536
+  override def intercept = 43.15219711098933
+  override def step = 0.0
+  def kernel(z) = 1 + 0.0 * ((1+z)^3-1) + 0.21318994490114726 * ((1+z)^2-1) + 0.4612298368385594 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_p1_148_refit extends history_des_p1_148_refit {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483452
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883834
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026836539957031783
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021658502200017315
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_p1_148_refit: mcp2020_ugc3789_distance ~ trial_des_p1_148_refit
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_p1_148_refit: mcp2020_ngc6264_distance ~ trial_des_p1_148_refit
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_p1_148_refit: mcp2020_ngc6323_distance ~ trial_des_p1_148_refit
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_p1_148_refit: mcp2020_ngc5765b_distance ~ trial_des_p1_148_refit
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_p1_148_refit: mcp2020_cgcg074064_distance ~ trial_des_p1_148_refit
+  expect compared
+  by exclusion_contour
+compare flow_des_p1_148_refit: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_p1_148_refit
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_p1_148_refit = 66.23659266992684
+def kernel_des_p1_148_refit(z) = 1 + 0.0 * ((1+z)^3-1) + 0.21318994490114726 * ((1+z)^2-1) + 0.4612298368385594 * ((z/(1+z))^2)
+def r_des_p1_148_refit(z) = 1 / kernel_des_p1_148_refit(z)^(1 / 1)
+def integrand_des_p1_148_refit(z) = r_des_p1_148_refit(z)/(1+z)
+def duration_des_p1_148_refit = in_myr(h_des_p1_148_refit) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_p1_148_refit(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_p1_148_refit: abs(duration_des_p1_148_refit - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_p1_148_refit: moresco_2020_cc15 ~ trial_des_p1_148_refit
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_p1_148_refit: des_dovekie_split_sn ~ trial_des_p1_148_refit
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_p1_148_refit: desi_dr2_bao ~ trial_des_p1_148_refit
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_p2_17_original extends background {
+  override def h = 67.29804817098659
+  override def norm = 30.106865579436846
+  override def intercept = 43.17540365867604
+  override def step = 0.0
+  def kernel(z) = 1 + 0.30173387597036466 * ((1+z)^3-1) + 0.23374607555054752 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_p2_17_original extends history_des_p2_17_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166856
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883827
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.027332356960191824
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.022048614606814832
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_p2_17_original: mcp2020_ugc3789_distance ~ trial_des_p2_17_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_p2_17_original: mcp2020_ngc6264_distance ~ trial_des_p2_17_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_p2_17_original: mcp2020_ngc6323_distance ~ trial_des_p2_17_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_p2_17_original: mcp2020_ngc5765b_distance ~ trial_des_p2_17_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_p2_17_original: mcp2020_cgcg074064_distance ~ trial_des_p2_17_original
+  expect compared
+  by exclusion_contour
+compare flow_des_p2_17_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_p2_17_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_p2_17_scale extends background {
+  override def h = 64.26516790701189
+  override def norm = 30.106865579436846
+  override def intercept = 43.17540365867604
+  override def step = 0.0
+  def kernel(z) = 1 + 0.30173387597036466 * ((1+z)^3-1) + 0.23374607555054752 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_p2_17_scale extends history_des_p2_17_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883823
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02605879349110291
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021027829476150374
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_p2_17_scale: mcp2020_ugc3789_distance ~ trial_des_p2_17_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_p2_17_scale: mcp2020_ngc6264_distance ~ trial_des_p2_17_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_p2_17_scale: mcp2020_ngc6323_distance ~ trial_des_p2_17_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_p2_17_scale: mcp2020_ngc5765b_distance ~ trial_des_p2_17_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_p2_17_scale: mcp2020_cgcg074064_distance ~ trial_des_p2_17_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_p2_17_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_p2_17_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_p2_17_refit extends background {
+  override def h = 66.15833160099812
+  override def norm = 29.638423968409676
+  override def intercept = 43.16189347831851
+  override def step = 0.0
+  def kernel(z) = 1 + 0.28253950982560044 * ((1+z)^3-1) + 0.21909728840382756 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z)
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_p2_17_refit extends history_des_p2_17_refit {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716686
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883834
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026839973228081078
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021656077886458878
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_p2_17_refit: mcp2020_ugc3789_distance ~ trial_des_p2_17_refit
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_p2_17_refit: mcp2020_ngc6264_distance ~ trial_des_p2_17_refit
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_p2_17_refit: mcp2020_ngc6323_distance ~ trial_des_p2_17_refit
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_p2_17_refit: mcp2020_ngc5765b_distance ~ trial_des_p2_17_refit
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_p2_17_refit: mcp2020_cgcg074064_distance ~ trial_des_p2_17_refit
+  expect compared
+  by exclusion_contour
+compare flow_des_p2_17_refit: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_p2_17_refit
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_p2_17_refit = 66.15833160099812
+def kernel_des_p2_17_refit(z) = 1 + 0.28253950982560044 * ((1+z)^3-1) + 0.21909728840382756 * (z/(1+z))
+def r_des_p2_17_refit(z) = 1 / kernel_des_p2_17_refit(z)^(1 / 2)
+def integrand_des_p2_17_refit(z) = r_des_p2_17_refit(z)/(1+z)
+def duration_des_p2_17_refit = in_myr(h_des_p2_17_refit) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_p2_17_refit(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_p2_17_refit: abs(duration_des_p2_17_refit - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_p2_17_refit: moresco_2020_cc15 ~ trial_des_p2_17_refit
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_p2_17_refit: des_dovekie_split_sn ~ trial_des_p2_17_refit
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_p2_17_refit: desi_dr2_bao ~ trial_des_p2_17_refit
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b2_04_234_anchor extends background {
+  override def h = 65.8130926416496
+  override def norm = 30.829161986935876
+  override def intercept = 43.23210827997551
+  override def step = -0.02742746600379578
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * (0 + u * ((106323303 / 50000000) + u * ((-5744988481 / 1250000000) + u * (24042358757 / 10000000000)))))
+  def area(u) = u * (1 + u * (0 + u * ((35441101 / 50000000) + u * ((-5744988481 / 5000000000) + u * (24042358757 / 50000000000)))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b2_04_234_anchor extends history_des_step_b2_04_234_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483445
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166835
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688383
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02685609990374381
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02164542344988207
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b2_04_234_anchor: mcp2020_ugc3789_distance ~ trial_des_step_b2_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b2_04_234_anchor: mcp2020_ngc6264_distance ~ trial_des_step_b2_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b2_04_234_anchor: mcp2020_ngc6323_distance ~ trial_des_step_b2_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b2_04_234_anchor: mcp2020_ngc5765b_distance ~ trial_des_step_b2_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b2_04_234_anchor: mcp2020_cgcg074064_distance ~ trial_des_step_b2_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b2_04_234_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b2_04_234_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_step_b2_04_234_anchor: moresco_2020_cc15 ~ trial_des_step_b2_04_234_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_b2_04_234_anchor: des_dovekie_split_sn ~ trial_des_step_b2_04_234_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_b2_04_234_anchor: desi_dr2_bao ~ trial_des_step_b2_04_234_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b2_05_125_anchor extends background {
+  override def h = 65.7711216101552
+  override def norm = 30.783238297824596
+  override def intercept = 43.22214816900615
+  override def step = -0.016605966811721357
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * ((-34635403 / 400000000) + u * ((186329921 / 50000000) + u * ((-2132052843 / 200000000) + u * ((13108859 / 1250000) + u * (-35419300747 / 10000000000))))))
+  def area(u) = u * (1 + u * ((-34635403 / 800000000) + u * ((186329921 / 150000000) + u * ((-2132052843 / 800000000) + u * ((13108859 / 6250000) + u * (-35419300747 / 60000000000))))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b2_05_125_anchor extends history_des_step_b2_05_125_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483454
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166835
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883848
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026857589822517562
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021644389834815363
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b2_05_125_anchor: mcp2020_ugc3789_distance ~ trial_des_step_b2_05_125_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b2_05_125_anchor: mcp2020_ngc6264_distance ~ trial_des_step_b2_05_125_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b2_05_125_anchor: mcp2020_ngc6323_distance ~ trial_des_step_b2_05_125_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b2_05_125_anchor: mcp2020_ngc5765b_distance ~ trial_des_step_b2_05_125_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b2_05_125_anchor: mcp2020_cgcg074064_distance ~ trial_des_step_b2_05_125_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b2_05_125_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b2_05_125_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_step_b2_05_125_anchor: moresco_2020_cc15 ~ trial_des_step_b2_05_125_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_b2_05_125_anchor: des_dovekie_split_sn ~ trial_des_step_b2_05_125_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_b2_05_125_anchor: desi_dr2_bao ~ trial_des_step_b2_05_125_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b2_06_126_anchor extends background {
+  override def h = 65.37988837780347
+  override def norm = 31.63285262157653
+  override def intercept = 43.27737100019241
+  override def step = -0.04914337527168963
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * ((-777857667 / 1000000000) + u * ((1803544299 / 200000000) + u * ((-2829230931 / 100000000) + u * ((3854917563 / 100000000) + u * ((-976120839 / 40000000) + u * (57945820621 / 10000000000)))))))
+  def area(u) = u * (1 + u * ((-777857667 / 2000000000) + u * ((601181433 / 200000000) + u * ((-2829230931 / 400000000) + u * ((3854917563 / 500000000) + u * ((-325373613 / 80000000) + u * (57945820621 / 70000000000)))))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b2_06_126_anchor extends history_des_step_b2_06_126_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883848
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026875072569937014
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02163236760438291
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b2_06_126_anchor: mcp2020_ugc3789_distance ~ trial_des_step_b2_06_126_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b2_06_126_anchor: mcp2020_ngc6264_distance ~ trial_des_step_b2_06_126_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b2_06_126_anchor: mcp2020_ngc6323_distance ~ trial_des_step_b2_06_126_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b2_06_126_anchor: mcp2020_ngc5765b_distance ~ trial_des_step_b2_06_126_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b2_06_126_anchor: mcp2020_cgcg074064_distance ~ trial_des_step_b2_06_126_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b2_06_126_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b2_06_126_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_step_b2_06_126_anchor: moresco_2020_cc15 ~ trial_des_step_b2_06_126_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_b2_06_126_anchor: des_dovekie_split_sn ~ trial_des_step_b2_06_126_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_b2_06_126_anchor: desi_dr2_bao ~ trial_des_step_b2_06_126_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b2_08_38_anchor extends background {
+  override def h = 65.79873785433173
+  override def norm = 31.184972760264223
+  override def intercept = 43.237416012088204
+  override def step = -0.031052802244297212
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * ((2450861497 / 125000000) + u * ((-2450861497 / 25000000) + u * ((2450861497 / 12500000) + u * ((-2450861497 / 12500000) + u * ((2450861497 / 25000000) + u * (-98549075837 / 5000000000)))))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * ((2450861497 / 500000000) + u * ((-2450861497 / 125000000) + u * ((2450861497 / 75000000) + u * ((-350123071 / 12500000) + u * ((2450861497 / 200000000) + u * (-98549075837 / 45000000000)))))))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b2_08_38_anchor extends history_des_step_b2_08_38_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483454
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166835
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688383
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02685737539174598
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021644538297776357
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b2_08_38_anchor: mcp2020_ugc3789_distance ~ trial_des_step_b2_08_38_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b2_08_38_anchor: mcp2020_ngc6264_distance ~ trial_des_step_b2_08_38_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b2_08_38_anchor: mcp2020_ngc6323_distance ~ trial_des_step_b2_08_38_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b2_08_38_anchor: mcp2020_ngc5765b_distance ~ trial_des_step_b2_08_38_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b2_08_38_anchor: mcp2020_cgcg074064_distance ~ trial_des_step_b2_08_38_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b2_08_38_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b2_08_38_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_step_b2_08_38_anchor: moresco_2020_cc15 ~ trial_des_step_b2_08_38_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_b2_08_38_anchor: des_dovekie_split_sn ~ trial_des_step_b2_08_38_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_b2_08_38_anchor: desi_dr2_bao ~ trial_des_step_b2_08_38_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b2_10_4a_anchor extends background {
+  override def h = 65.79676008280582
+  override def norm = 31.392629639593583
+  override def intercept = 43.25744624634739
+  override def step = -0.04946580954489008
+  def length = ln(3.5)
+  def axis(z) = ln((1 + z)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * (0 + u * ((7864064481 / 100000000) + u * ((-23592193443 / 50000000) + u * ((23592193443 / 20000000) + u * ((-7864064481 / 5000000) + u * ((23592193443 / 20000000) + u * ((-23592193443 / 50000000) + u * (49073271707 / 625000000)))))))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * (0 + u * ((7864064481 / 500000000) + u * ((-7864064481 / 100000000) + u * ((3370313349 / 20000000) + u * ((-7864064481 / 40000000) + u * ((2621354827 / 20000000) + u * ((-23592193443 / 500000000) + u * (49073271707 / 6875000000)))))))))))
+  override def r(z) = 1 / (1 + z) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b2_10_4a_anchor extends history_des_step_b2_10_4a_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483454
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883844
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026857647375393475
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.0216443496758211
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b2_10_4a_anchor: mcp2020_ugc3789_distance ~ trial_des_step_b2_10_4a_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b2_10_4a_anchor: mcp2020_ngc6264_distance ~ trial_des_step_b2_10_4a_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b2_10_4a_anchor: mcp2020_ngc6323_distance ~ trial_des_step_b2_10_4a_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b2_10_4a_anchor: mcp2020_ngc5765b_distance ~ trial_des_step_b2_10_4a_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b2_10_4a_anchor: mcp2020_cgcg074064_distance ~ trial_des_step_b2_10_4a_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b2_10_4a_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b2_10_4a_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_step_b2_10_4a_anchor: moresco_2020_cc15 ~ trial_des_step_b2_10_4a_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_b2_10_4a_anchor: des_dovekie_split_sn ~ trial_des_step_b2_10_4a_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_b2_10_4a_anchor: desi_dr2_bao ~ trial_des_step_b2_10_4a_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b3_04_234_anchor extends background {
+  override def h = 65.4637772240913
+  override def norm = 31.345084352647074
+  override def intercept = 43.2685304732914
+  override def step = -0.04533217333636616
+  def length = (2 * (1 - 1 / sqrt(3.5)))
+  def axis(z) = (2 * (1 - 1 / sqrt((1 + z)))) / length
+  def density(u) = (1 + u * (0 + u * ((128275887 / 31250000) + u * ((-1551481531 / 250000000) + u * (2803865817 / 1000000000)))))
+  def area(u) = u * (1 + u * (0 + u * ((42758629 / 31250000) + u * ((-1551481531 / 1000000000) + u * (2803865817 / 5000000000)))))
+  override def r(z) = 1 / ((1 + z) * sqrt(1 + z)) * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b3_04_234_anchor extends history_des_step_b3_04_234_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02687137530252739
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021634893667715527
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b3_04_234_anchor: mcp2020_ugc3789_distance ~ trial_des_step_b3_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b3_04_234_anchor: mcp2020_ngc6264_distance ~ trial_des_step_b3_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b3_04_234_anchor: mcp2020_ngc6323_distance ~ trial_des_step_b3_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b3_04_234_anchor: mcp2020_ngc5765b_distance ~ trial_des_step_b3_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b3_04_234_anchor: mcp2020_cgcg074064_distance ~ trial_des_step_b3_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b3_04_234_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b3_04_234_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_step_b3_04_234_anchor: moresco_2020_cc15 ~ trial_des_step_b3_04_234_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_b3_04_234_anchor: des_dovekie_split_sn ~ trial_des_step_b3_04_234_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_b3_04_234_anchor: desi_dr2_bao ~ trial_des_step_b3_04_234_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b4_04_234_anchor extends background {
+  override def h = 65.13901667532207
+  override def norm = 31.56980793724338
+  override def intercept = 43.28217644850083
+  override def step = -0.04333630943977576
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * (0 + u * ((257398491 / 50000000) + u * ((-1662597791 / 250000000) + u * (365259407 / 100000000)))))
+  def area(u) = u * (1 + u * (0 + u * ((85799497 / 50000000) + u * ((-1662597791 / 1000000000) + u * (365259407 / 500000000)))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b4_04_234_anchor extends history_des_step_b4_04_234_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483452
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688384
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026884754506102514
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02162579421515384
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b4_04_234_anchor: mcp2020_ugc3789_distance ~ trial_des_step_b4_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b4_04_234_anchor: mcp2020_ngc6264_distance ~ trial_des_step_b4_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b4_04_234_anchor: mcp2020_ngc6323_distance ~ trial_des_step_b4_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b4_04_234_anchor: mcp2020_ngc5765b_distance ~ trial_des_step_b4_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b4_04_234_anchor: mcp2020_cgcg074064_distance ~ trial_des_step_b4_04_234_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b4_04_234_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b4_04_234_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_step_b4_04_234_anchor: moresco_2020_cc15 ~ trial_des_step_b4_04_234_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_b4_04_234_anchor: des_dovekie_split_sn ~ trial_des_step_b4_04_234_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_b4_04_234_anchor: desi_dr2_bao ~ trial_des_step_b4_04_234_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b4_05_12345_original extends background {
+  override def h = 68.40631643
+  override def norm = 29.709162343515253
+  override def intercept = 43.14900651984609
+  override def step = 0.047784181339078136
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((61993321 / 100000000) + u * ((580215679 / 100000000) + u * ((-1623048221 / 100000000) + u * ((2105723479 / 100000000) + u * (-8965755299 / 1000000000))))))
+  def area(u) = u * (1 + u * ((61993321 / 200000000) + u * ((580215679 / 300000000) + u * ((-1623048221 / 400000000) + u * ((2105723479 / 500000000) + u * (-8965755299 / 6000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b4_05_12345_original extends history_des_step_b4_05_12345_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648346
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166856
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688402
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02795277626334709
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.022529762525302796
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b4_05_12345_original: mcp2020_ugc3789_distance ~ trial_des_step_b4_05_12345_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b4_05_12345_original: mcp2020_ngc6264_distance ~ trial_des_step_b4_05_12345_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b4_05_12345_original: mcp2020_ngc6323_distance ~ trial_des_step_b4_05_12345_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b4_05_12345_original: mcp2020_ngc5765b_distance ~ trial_des_step_b4_05_12345_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b4_05_12345_original: mcp2020_cgcg074064_distance ~ trial_des_step_b4_05_12345_original
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b4_05_12345_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b4_05_12345_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b4_05_12345_scale extends background {
+  override def h = 65.67138500431838
+  override def norm = 29.709162343515253
+  override def intercept = 43.14900651984609
+  override def step = 0.047784181339078136
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((61993321 / 100000000) + u * ((580215679 / 100000000) + u * ((-1623048221 / 100000000) + u * ((2105723479 / 100000000) + u * (-8965755299 / 1000000000))))))
+  def area(u) = u * (1 + u * ((61993321 / 200000000) + u * ((580215679 / 300000000) + u * ((-1623048221 / 400000000) + u * ((2105723479 / 500000000) + u * (-8965755299 / 6000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b4_05_12345_scale extends history_des_step_b4_05_12345_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648346
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166856
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886884014
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026792469865463134
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021600793489053943
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b4_05_12345_scale: mcp2020_ugc3789_distance ~ trial_des_step_b4_05_12345_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b4_05_12345_scale: mcp2020_ngc6264_distance ~ trial_des_step_b4_05_12345_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b4_05_12345_scale: mcp2020_ngc6323_distance ~ trial_des_step_b4_05_12345_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b4_05_12345_scale: mcp2020_ngc5765b_distance ~ trial_des_step_b4_05_12345_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b4_05_12345_scale: mcp2020_cgcg074064_distance ~ trial_des_step_b4_05_12345_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b4_05_12345_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b4_05_12345_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_step_b4_05_12345_refit extends background {
+  override def h = 65.805633089461
+  override def norm = 29.683537597775338
+  override def intercept = 43.14766677390526
+  override def step = 0.04920653948713208
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((61198055857501 / 100000000000000) + u * ((5966110088941207 / 1000000000000000) + u * ((-8431429892802281 / 500000000000000) + u * ((548566286172621 / 25000000000000) + u * (-46853746381306747 / 5000000000000000))))))
+  def area(u) = u * (1 + u * ((61198055857501 / 200000000000000) + u * ((5966110088941207 / 3000000000000000) + u * ((-8431429892802281 / 2000000000000000) + u * ((548566286172621 / 125000000000000) + u * (-46853746381306747 / 30000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b4_05_12345_refit extends history_des_step_b4_05_12345_refit {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483464
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.0339988539671669
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688428
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02685153622382646
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021647970073406183
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b4_05_12345_refit: mcp2020_ugc3789_distance ~ trial_des_step_b4_05_12345_refit
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b4_05_12345_refit: mcp2020_ngc6264_distance ~ trial_des_step_b4_05_12345_refit
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b4_05_12345_refit: mcp2020_ngc6323_distance ~ trial_des_step_b4_05_12345_refit
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b4_05_12345_refit: mcp2020_ngc5765b_distance ~ trial_des_step_b4_05_12345_refit
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b4_05_12345_refit: mcp2020_cgcg074064_distance ~ trial_des_step_b4_05_12345_refit
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b4_05_12345_refit: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b4_05_12345_refit
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_step_b4_05_12345_refit = 65.805633089461
+def length_des_step_b4_05_12345_refit = (1 - 1 / 3.5)
+def axis_des_step_b4_05_12345_refit(z) = (1 - 1 / (1 + z)) / length_des_step_b4_05_12345_refit
+def density_des_step_b4_05_12345_refit(u) = (1 + u * ((61198055857501 / 100000000000000) + u * ((5966110088941207 / 1000000000000000) + u * ((-8431429892802281 / 500000000000000) + u * ((548566286172621 / 25000000000000) + u * (-46853746381306747 / 5000000000000000))))))
+def area_des_step_b4_05_12345_refit(u) = u * (1 + u * ((61198055857501 / 200000000000000) + u * ((5966110088941207 / 3000000000000000) + u * ((-8431429892802281 / 2000000000000000) + u * ((548566286172621 / 125000000000000) + u * (-46853746381306747 / 30000000000000000))))))
+def r_des_step_b4_05_12345_refit(z) = 1 / (1 + z)^2 * density_des_step_b4_05_12345_refit(axis_des_step_b4_05_12345_refit(z))
+def integrand_des_step_b4_05_12345_refit(z) = r_des_step_b4_05_12345_refit(z)/(1+z)
+def duration_des_step_b4_05_12345_refit = in_myr(h_des_step_b4_05_12345_refit) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_step_b4_05_12345_refit(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_step_b4_05_12345_refit: abs(duration_des_step_b4_05_12345_refit - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_step_b4_05_12345_refit: moresco_2020_cc15 ~ trial_des_step_b4_05_12345_refit
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_b4_05_12345_refit: des_dovekie_split_sn ~ trial_des_step_b4_05_12345_refit
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_b4_05_12345_refit: desi_dr2_bao ~ trial_des_step_b4_05_12345_refit
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b4_06_356_anchor extends background {
+  override def h = 65.03646548290797
+  override def norm = 32.37241180154051
+  override def intercept = 43.33515039238453
+  override def step = -0.08531744089649043
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * (0 + u * (0 + u * ((1394542127 / 50000000) + u * ((-4183626381 / 50000000) + u * ((5932143741 / 62500000) + u * (-7430919751 / 200000000)))))))
+  def area(u) = u * (1 + u * (0 + u * (0 + u * ((1394542127 / 200000000) + u * ((-4183626381 / 250000000) + u * ((1977381247 / 125000000) + u * (-7430919751 / 1400000000)))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b4_06_356_anchor extends history_des_step_b4_06_356_anchor {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688385
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02689418406498822
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021619448001834858
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b4_06_356_anchor: mcp2020_ugc3789_distance ~ trial_des_step_b4_06_356_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b4_06_356_anchor: mcp2020_ngc6264_distance ~ trial_des_step_b4_06_356_anchor
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b4_06_356_anchor: mcp2020_ngc6323_distance ~ trial_des_step_b4_06_356_anchor
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b4_06_356_anchor: mcp2020_ngc5765b_distance ~ trial_des_step_b4_06_356_anchor
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b4_06_356_anchor: mcp2020_cgcg074064_distance ~ trial_des_step_b4_06_356_anchor
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b4_06_356_anchor: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b4_06_356_anchor
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+compare clocks_des_step_b4_06_356_anchor: moresco_2020_cc15 ~ trial_des_step_b4_06_356_anchor
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_b4_06_356_anchor: des_dovekie_split_sn ~ trial_des_step_b4_06_356_anchor
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_b4_06_356_anchor: desi_dr2_bao ~ trial_des_step_b4_06_356_anchor
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b5_12_123456789abc_original extends background {
+  override def h = 78.56261141
+  override def norm = 25.902167372489256
+  override def intercept = 42.84921674131045
+  override def step = 0.03367781689611016
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((2903696997 / 250000000) + u * ((-48110666967 / 250000000) + u * ((9495921897 / 6250000) + u * ((-1147107276711 / 200000000) + u * ((120898263123 / 12500000) + u * ((199064608743 / 1250000000) + u * ((-4081897078281 / 156250000) + u * ((17930768038623 / 500000000) + u * ((-2240189473687 / 250000000) + u * ((-9060078593181 / 500000000) + u * ((19592802884907 / 1250000000) + u * (-18762324013163 / 5000000000)))))))))))))
+  def area(u) = u * (1 + u * ((2903696997 / 500000000) + u * ((-16036888989 / 250000000) + u * ((9495921897 / 25000000) + u * ((-1147107276711 / 1000000000) + u * ((40299421041 / 25000000) + u * ((28437801249 / 1250000000) + u * ((-4081897078281 / 1250000000) + u * ((1992307559847 / 500000000) + u * ((-2240189473687 / 2500000000) + u * ((-823643508471 / 500000000) + u * ((6530934294969 / 5000000000) + u * (-18762324013163 / 65000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b5_12_123456789abc_original extends history_des_step_b5_12_123456789abc_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011543970411479067
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716693
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883844
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02788791231072821
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.022683176446710692
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b5_12_123456789abc_original: mcp2020_ugc3789_distance ~ trial_des_step_b5_12_123456789abc_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b5_12_123456789abc_original: mcp2020_ngc6264_distance ~ trial_des_step_b5_12_123456789abc_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b5_12_123456789abc_original: mcp2020_ngc6323_distance ~ trial_des_step_b5_12_123456789abc_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b5_12_123456789abc_original: mcp2020_ngc5765b_distance ~ trial_des_step_b5_12_123456789abc_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b5_12_123456789abc_original: mcp2020_cgcg074064_distance ~ trial_des_step_b5_12_123456789abc_original
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b5_12_123456789abc_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b5_12_123456789abc_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_b5_12_123456789abc_scale extends background {
+  override def h = 74.11906325675182
+  override def norm = 25.902167372489256
+  override def intercept = 42.84921674131045
+  override def step = 0.03367781689611016
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((2903696997 / 250000000) + u * ((-48110666967 / 250000000) + u * ((9495921897 / 6250000) + u * ((-1147107276711 / 200000000) + u * ((120898263123 / 12500000) + u * ((199064608743 / 1250000000) + u * ((-4081897078281 / 156250000) + u * ((17930768038623 / 500000000) + u * ((-2240189473687 / 250000000) + u * ((-9060078593181 / 500000000) + u * ((19592802884907 / 1250000000) + u * (-18762324013163 / 5000000000)))))))))))))
+  def area(u) = u * (1 + u * ((2903696997 / 500000000) + u * ((-16036888989 / 250000000) + u * ((9495921897 / 25000000) + u * ((-1147107276711 / 1000000000) + u * ((40299421041 / 25000000) + u * ((28437801249 / 1250000000) + u * ((-4081897078281 / 1250000000) + u * ((1992307559847 / 500000000) + u * ((-2240189473687 / 2500000000) + u * ((-823643508471 / 500000000) + u * ((6530934294969 / 5000000000) + u * (-18762324013163 / 65000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b5_12_123456789abc_scale extends history_des_step_b5_12_123456789abc_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716693
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883848
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02631171094292638
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021423339054947744
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b5_12_123456789abc_scale: mcp2020_ugc3789_distance ~ trial_des_step_b5_12_123456789abc_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b5_12_123456789abc_scale: mcp2020_ngc6264_distance ~ trial_des_step_b5_12_123456789abc_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b5_12_123456789abc_scale: mcp2020_ngc6323_distance ~ trial_des_step_b5_12_123456789abc_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b5_12_123456789abc_scale: mcp2020_ngc5765b_distance ~ trial_des_step_b5_12_123456789abc_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b5_12_123456789abc_scale: mcp2020_cgcg074064_distance ~ trial_des_step_b5_12_123456789abc_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b5_12_123456789abc_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b5_12_123456789abc_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_step_b5_12_123456789abc_refit extends background {
+  override def h = 74.17475803227337
+  override def norm = 26.147886767832503
+  override def intercept = 42.87125865929077
+  override def step = 0.04494346118775594
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((26392460993791623 / 2500000000000000) + u * ((-452017070931707853 / 2500000000000000) + u * ((192761082260983709 / 125000000000000) + u * ((-13258457139047363397 / 2000000000000000) + u * ((29209944176889899049 / 1953125000000000) + u * ((-907358496365813685501 / 62500000000000000) + u * ((-21526418540685997917 / 3906250000000000) + u * ((2562101326467547654383 / 100000000000000000) + u * ((-456042700219606701289 / 25000000000000000) + u * ((-539973805587637685847 / 250000000000000000) + u * ((927417154125489753897 / 125000000000000000) + u * (-1148105774906712301939 / 500000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((26392460993791623 / 5000000000000000) + u * ((-150672356977235951 / 2500000000000000) + u * ((192761082260983709 / 500000000000000) + u * ((-13258457139047363397 / 10000000000000000) + u * ((9736648058963299683 / 3906250000000000) + u * ((-129622642337973383643 / 62500000000000000) + u * ((-21526418540685997917 / 31250000000000000) + u * ((284677925163060850487 / 100000000000000000) + u * ((-456042700219606701289 / 250000000000000000) + u * ((-49088527780694335077 / 250000000000000000) + u * ((309139051375163251299 / 500000000000000000) + u * (-1148105774906712301939 / 6500000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_b5_12_123456789abc_refit extends history_des_step_b5_12_123456789abc_refit {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483447
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166905
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688383
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02673310188820007
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021735323896840554
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_b5_12_123456789abc_refit: mcp2020_ugc3789_distance ~ trial_des_step_b5_12_123456789abc_refit
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_b5_12_123456789abc_refit: mcp2020_ngc6264_distance ~ trial_des_step_b5_12_123456789abc_refit
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_b5_12_123456789abc_refit: mcp2020_ngc6323_distance ~ trial_des_step_b5_12_123456789abc_refit
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_b5_12_123456789abc_refit: mcp2020_ngc5765b_distance ~ trial_des_step_b5_12_123456789abc_refit
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_b5_12_123456789abc_refit: mcp2020_cgcg074064_distance ~ trial_des_step_b5_12_123456789abc_refit
+  expect compared
+  by exclusion_contour
+compare flow_des_step_b5_12_123456789abc_refit: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_b5_12_123456789abc_refit
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_step_b5_12_123456789abc_refit = 74.17475803227337
+def length_des_step_b5_12_123456789abc_refit = ((1 - 1 / 3.5^2) / 2)
+def axis_des_step_b5_12_123456789abc_refit(z) = ((1 - 1 / (1 + z)^2) / 2) / length_des_step_b5_12_123456789abc_refit
+def density_des_step_b5_12_123456789abc_refit(u) = (1 + u * ((26392460993791623 / 2500000000000000) + u * ((-452017070931707853 / 2500000000000000) + u * ((192761082260983709 / 125000000000000) + u * ((-13258457139047363397 / 2000000000000000) + u * ((29209944176889899049 / 1953125000000000) + u * ((-907358496365813685501 / 62500000000000000) + u * ((-21526418540685997917 / 3906250000000000) + u * ((2562101326467547654383 / 100000000000000000) + u * ((-456042700219606701289 / 25000000000000000) + u * ((-539973805587637685847 / 250000000000000000) + u * ((927417154125489753897 / 125000000000000000) + u * (-1148105774906712301939 / 500000000000000000)))))))))))))
+def area_des_step_b5_12_123456789abc_refit(u) = u * (1 + u * ((26392460993791623 / 5000000000000000) + u * ((-150672356977235951 / 2500000000000000) + u * ((192761082260983709 / 500000000000000) + u * ((-13258457139047363397 / 10000000000000000) + u * ((9736648058963299683 / 3906250000000000) + u * ((-129622642337973383643 / 62500000000000000) + u * ((-21526418540685997917 / 31250000000000000) + u * ((284677925163060850487 / 100000000000000000) + u * ((-456042700219606701289 / 250000000000000000) + u * ((-49088527780694335077 / 250000000000000000) + u * ((309139051375163251299 / 500000000000000000) + u * (-1148105774906712301939 / 6500000000000000000)))))))))))))
+def r_des_step_b5_12_123456789abc_refit(z) = 1 / (1 + z)^3 * density_des_step_b5_12_123456789abc_refit(axis_des_step_b5_12_123456789abc_refit(z))
+def integrand_des_step_b5_12_123456789abc_refit(z) = r_des_step_b5_12_123456789abc_refit(z)/(1+z)
+def duration_des_step_b5_12_123456789abc_refit = in_myr(h_des_step_b5_12_123456789abc_refit) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_step_b5_12_123456789abc_refit(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_step_b5_12_123456789abc_refit: abs(duration_des_step_b5_12_123456789abc_refit - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_step_b5_12_123456789abc_refit: moresco_2020_cc15 ~ trial_des_step_b5_12_123456789abc_refit
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_b5_12_123456789abc_refit: des_dovekie_split_sn ~ trial_des_step_b5_12_123456789abc_refit
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_b5_12_123456789abc_refit: desi_dr2_bao ~ trial_des_step_b5_12_123456789abc_refit
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_cpl_original extends background {
+  override def h = 68.54994993
+  override def norm = 29.592602254980832
+  override def intercept = 43.14170016192671
+  override def step = 0.035856213949701427
+  override def r(z) = 1 / sqrt(0.2895504869 * (1+z)^3 + (1-0.2895504869) * exp(3 * (1 + (-1.00096009) + (0.2013935674)) * ln(1+z) - 3 * (0.2013935674) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_cpl_original extends history_des_step_cpl_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.027807242402372468
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02243680362237967
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_cpl_original: mcp2020_ugc3789_distance ~ trial_des_step_cpl_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_cpl_original: mcp2020_ngc6264_distance ~ trial_des_step_cpl_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_cpl_original: mcp2020_ngc6323_distance ~ trial_des_step_cpl_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_cpl_original: mcp2020_ngc5765b_distance ~ trial_des_step_cpl_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_cpl_original: mcp2020_cgcg074064_distance ~ trial_des_step_cpl_original
+  expect compared
+  by exclusion_contour
+compare flow_des_step_cpl_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_cpl_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_cpl_scale extends background {
+  override def h = 65.22942054984415
+  override def norm = 29.592602254980832
+  override def intercept = 43.14170016192671
+  override def step = 0.035856213949701427
+  override def r(z) = 1 / sqrt(0.2895504869 * (1+z)^3 + (1-0.2895504869) * exp(3 * (1 + (-1.00096009) + (0.2013935674)) * ln(1+z) - 3 * (0.2013935674) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_cpl_scale extends history_des_step_cpl_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166856
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883834
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026416289136071254
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02132141960368857
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_cpl_scale: mcp2020_ugc3789_distance ~ trial_des_step_cpl_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_cpl_scale: mcp2020_ngc6264_distance ~ trial_des_step_cpl_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_cpl_scale: mcp2020_ngc6323_distance ~ trial_des_step_cpl_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_cpl_scale: mcp2020_ngc5765b_distance ~ trial_des_step_cpl_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_cpl_scale: mcp2020_cgcg074064_distance ~ trial_des_step_cpl_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_step_cpl_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_cpl_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_step_cpl_refit extends background {
+  override def h = 66.31730177686472
+  override def norm = 29.21275806053904
+  override def intercept = 43.11893058290139
+  override def step = 0.0524867522761682
+  override def r(z) = 1 / sqrt(0.2618503545425495 * (1+z)^3 + (1-0.2618503545425495) * exp(3 * (1 + (-1.0626841353716825) + (0.6434109517616544)) * ln(1+z) - 3 * (0.6434109517616544) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_cpl_refit extends history_des_step_cpl_refit {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026832765202277946
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021661176653762656
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_cpl_refit: mcp2020_ugc3789_distance ~ trial_des_step_cpl_refit
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_cpl_refit: mcp2020_ngc6264_distance ~ trial_des_step_cpl_refit
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_cpl_refit: mcp2020_ngc6323_distance ~ trial_des_step_cpl_refit
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_cpl_refit: mcp2020_ngc5765b_distance ~ trial_des_step_cpl_refit
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_cpl_refit: mcp2020_cgcg074064_distance ~ trial_des_step_cpl_refit
+  expect compared
+  by exclusion_contour
+compare flow_des_step_cpl_refit: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_cpl_refit
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_step_cpl_refit = 66.31730177686472
+def r_des_step_cpl_refit(z) = 1 / sqrt(0.2618503545425495 * (1+z)^3 + (1-0.2618503545425495) * exp(3 * (1 + (-1.0626841353716825) + (0.6434109517616544)) * ln(1+z) - 3 * (0.6434109517616544) * z / (1+z)))
+def integrand_des_step_cpl_refit(z) = r_des_step_cpl_refit(z)/(1+z)
+def duration_des_step_cpl_refit = in_myr(h_des_step_cpl_refit) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_step_cpl_refit(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_step_cpl_refit: abs(duration_des_step_cpl_refit - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_step_cpl_refit: moresco_2020_cc15 ~ trial_des_step_cpl_refit
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_cpl_refit: des_dovekie_split_sn ~ trial_des_step_cpl_refit
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_cpl_refit: desi_dr2_bao ~ trial_des_step_cpl_refit
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_lcdm_original extends background {
+  override def h = 68.66884045
+  override def norm = 29.542760190035548
+  override def intercept = 43.14035922747765
+  override def step = 0.03724553880883061
+  override def r(z) = 1 / E_flat(z, 0.2982524847)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_lcdm_original extends history_des_step_lcdm_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688384
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.027862009077727356
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02248004289148348
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_lcdm_original: mcp2020_ugc3789_distance ~ trial_des_step_lcdm_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_lcdm_original: mcp2020_ngc6264_distance ~ trial_des_step_lcdm_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_lcdm_original: mcp2020_ngc6323_distance ~ trial_des_step_lcdm_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_lcdm_original: mcp2020_ngc5765b_distance ~ trial_des_step_lcdm_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_lcdm_original: mcp2020_cgcg074064_distance ~ trial_des_step_lcdm_original
+  expect compared
+  by exclusion_contour
+compare flow_des_step_lcdm_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_lcdm_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_lcdm_scale extends background {
+  override def h = 65.1693195045676
+  override def norm = 29.54276019003554
+  override def intercept = 43.14035922747765
+  override def step = 0.03724553880883061
+  override def r(z) = 1 / E_flat(z, 0.2982524847)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_lcdm_scale extends history_des_step_lcdm_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483449
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.02602300288688384
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026395560669687217
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02130418995006668
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_lcdm_scale: mcp2020_ugc3789_distance ~ trial_des_step_lcdm_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_lcdm_scale: mcp2020_ngc6264_distance ~ trial_des_step_lcdm_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_lcdm_scale: mcp2020_ngc6323_distance ~ trial_des_step_lcdm_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_lcdm_scale: mcp2020_ngc5765b_distance ~ trial_des_step_lcdm_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_lcdm_scale: mcp2020_cgcg074064_distance ~ trial_des_step_lcdm_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_step_lcdm_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_lcdm_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_step_lcdm_refit extends background {
+  override def h = 66.23688450662851
+  override def norm = 29.29308204010953
+  override def intercept = 43.1325360511085
+  override def step = 0.0432869020218474
+  override def r(z) = 1 / E_flat(z, 0.28746238524064777)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_lcdm_refit extends history_des_step_lcdm_refit {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166856
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883834
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026836341750065676
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021658642396727913
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_lcdm_refit: mcp2020_ugc3789_distance ~ trial_des_step_lcdm_refit
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_lcdm_refit: mcp2020_ngc6264_distance ~ trial_des_step_lcdm_refit
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_lcdm_refit: mcp2020_ngc6323_distance ~ trial_des_step_lcdm_refit
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_lcdm_refit: mcp2020_ngc5765b_distance ~ trial_des_step_lcdm_refit
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_lcdm_refit: mcp2020_cgcg074064_distance ~ trial_des_step_lcdm_refit
+  expect compared
+  by exclusion_contour
+compare flow_des_step_lcdm_refit: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_lcdm_refit
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_step_lcdm_refit = 66.23688450662851
+def r_des_step_lcdm_refit(z) = 1 / E_flat(z, 0.28746238524064777)
+def integrand_des_step_lcdm_refit(z) = r_des_step_lcdm_refit(z)/(1+z)
+def duration_des_step_lcdm_refit = in_myr(h_des_step_lcdm_refit) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_step_lcdm_refit(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_step_lcdm_refit: abs(duration_des_step_lcdm_refit - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_step_lcdm_refit: moresco_2020_cc15 ~ trial_des_step_lcdm_refit
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_lcdm_refit: des_dovekie_split_sn ~ trial_des_step_lcdm_refit
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_lcdm_refit: desi_dr2_bao ~ trial_des_step_lcdm_refit
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_lcdm_contrast extends background {
+  override def h = 66.28381291563237
+  override def norm = 29.282269374153387
+  override def intercept = 43.13219866381569
+  override def step = 0.043547449062035726
+  override def r(z) = 1 / E_flat(z, 0.287)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_lcdm_contrast extends history_des_step_lcdm_contrast {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483452
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02685572617205601
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021674229012480565
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_lcdm_contrast: mcp2020_ugc3789_distance ~ trial_des_step_lcdm_contrast
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_lcdm_contrast: mcp2020_ngc6264_distance ~ trial_des_step_lcdm_contrast
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_lcdm_contrast: mcp2020_ngc6323_distance ~ trial_des_step_lcdm_contrast
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_lcdm_contrast: mcp2020_ngc5765b_distance ~ trial_des_step_lcdm_contrast
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_lcdm_contrast: mcp2020_cgcg074064_distance ~ trial_des_step_lcdm_contrast
+  expect compared
+  by exclusion_contour
+compare flow_des_step_lcdm_contrast: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_lcdm_contrast
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_step_lcdm_contrast = 66.28381291563237
+def r_des_step_lcdm_contrast(z) = 1 / E_flat(z, 0.287)
+def integrand_des_step_lcdm_contrast(z) = r_des_step_lcdm_contrast(z)/(1+z)
+def duration_des_step_lcdm_contrast = in_myr(h_des_step_lcdm_contrast) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_step_lcdm_contrast(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_step_lcdm_contrast: abs(duration_des_step_lcdm_contrast - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_step_lcdm_contrast: moresco_2020_cc15 ~ trial_des_step_lcdm_contrast
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_lcdm_contrast: des_dovekie_split_sn ~ trial_des_step_lcdm_contrast
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_lcdm_contrast: desi_dr2_bao ~ trial_des_step_lcdm_contrast
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_p1_148_original extends background {
+  override def h = 69.76371261753012
+  override def norm = 29.125520760371153
+  override def intercept = 43.10649488271117
+  override def step = 0.05821338089832914
+  def kernel(z) = 1 + 0.04217619279121883 * ((1+z)^3-1) + 0.0000000000000000007876031928515995 * ((1+z)^2-1) + 1.7561219089618116 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_p1_148_original extends history_des_step_p1_148_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011185984946870753
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166835
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883834
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.02820174390113965
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02276938699023889
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_p1_148_original: mcp2020_ugc3789_distance ~ trial_des_step_p1_148_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_p1_148_original: mcp2020_ngc6264_distance ~ trial_des_step_p1_148_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_p1_148_original: mcp2020_ngc6323_distance ~ trial_des_step_p1_148_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_p1_148_original: mcp2020_ngc5765b_distance ~ trial_des_step_p1_148_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_p1_148_original: mcp2020_cgcg074064_distance ~ trial_des_step_p1_148_original
+  expect compared
+  by exclusion_contour
+compare flow_des_step_p1_148_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_p1_148_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_p1_148_scale extends background {
+  override def h = 66.9954226907353
+  override def norm = 29.125520760371153
+  override def intercept = 43.10649488271117
+  override def step = 0.05821338089832914
+  def kernel(z) = 1 + 0.04217619279121883 * ((1+z)^3-1) + 0.0000000000000000007876031928515995 * ((1+z)^2-1) + 1.7561219089618116 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_p1_148_scale extends history_des_step_p1_148_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396482522
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.027049336335304985
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021844285048984183
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_p1_148_scale: mcp2020_ugc3789_distance ~ trial_des_step_p1_148_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_p1_148_scale: mcp2020_ngc6264_distance ~ trial_des_step_p1_148_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_p1_148_scale: mcp2020_ngc6323_distance ~ trial_des_step_p1_148_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_p1_148_scale: mcp2020_ngc5765b_distance ~ trial_des_step_p1_148_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_p1_148_scale: mcp2020_cgcg074064_distance ~ trial_des_step_p1_148_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_step_p1_148_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_p1_148_scale
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_p2_17_original extends background {
+  override def h = 68.27308928273064
+  override def norm = 29.698964575726734
+  override def intercept = 43.15020658811972
+  override def step = 0.029808964921821085
+  def kernel(z) = 1 + 0.2983813283791122 * ((1+z)^3-1) + 0.07313706814162307 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_p2_17_original extends history_des_step_p2_17_original {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716685
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883834
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.027709969335615717
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.022356058054878707
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_p2_17_original: mcp2020_ugc3789_distance ~ trial_des_step_p2_17_original
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_p2_17_original: mcp2020_ngc6264_distance ~ trial_des_step_p2_17_original
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_p2_17_original: mcp2020_ngc6323_distance ~ trial_des_step_p2_17_original
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_p2_17_original: mcp2020_ngc5765b_distance ~ trial_des_step_p2_17_original
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_p2_17_original: mcp2020_cgcg074064_distance ~ trial_des_step_p2_17_original
+  expect compared
+  by exclusion_contour
+compare flow_des_step_p2_17_original: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_p2_17_original
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+
+theory history_des_step_p2_17_scale extends background {
+  override def h = 64.97403342873818
+  override def norm = 29.698964575726734
+  override def intercept = 43.15020658811972
+  override def step = 0.029808964921821085
+  def kernel(z) = 1 + 0.2983813283791122 * ((1+z)^3-1) + 0.07313706814162307 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_p2_17_scale extends history_des_step_p2_17_scale {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.01107399439648345
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.03399885396716684
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026326572542228234
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.02124694435559061
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_p2_17_scale: mcp2020_ugc3789_distance ~ trial_des_step_p2_17_scale
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_p2_17_scale: mcp2020_ngc6264_distance ~ trial_des_step_p2_17_scale
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_p2_17_scale: mcp2020_ngc6323_distance ~ trial_des_step_p2_17_scale
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_p2_17_scale: mcp2020_ngc5765b_distance ~ trial_des_step_p2_17_scale
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_p2_17_scale: mcp2020_cgcg074064_distance ~ trial_des_step_p2_17_scale
+  expect compared
+  by exclusion_contour
+compare flow_des_step_p2_17_scale: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_p2_17_scale
+  accept chi2 <= 11.0705
+  expect conflict
+  by gaussian_ldlt
+
+theory history_des_step_p2_17_refit extends background {
+  override def h = 66.23416988822717
+  override def norm = 29.305128021593635
+  override def intercept = 43.13343577973469
+  override def step = 0.04260847073439189
+  def kernel(z) = 1 + 0.2872926547869625 * ((1+z)^3-1) + 0.0075537103124267285 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+  predict cc.bc03_rate(z) = h * (1 km/s/Mpc) / r(z)
+    assuming regime.geometry, calibration.cc_bc03, regime.stellar_clock
+  predict split assuming regime.geometry, calibration.dovekie_split, numeric.integration, calibration.free_step {
+    sn.dovekie_des_modulus(z) = mag_curve(z)
+    sn.dovekie_legacy_modulus(z) = dovekie_des_modulus(z) + step * 1 mag
+  }
+  predict ratios assuming regime.geometry, numeric.integration, calibration.unknown_scale,
+      regime.template_near_fiducial, ontology.cold_dark_matter {
+    bao.d_m_over_r_d(z) = norm * radial(z)
+    bao.d_h_over_r_d(z) = norm * r(z)
+    bao.d_v_over_r_d(z) = (z * d_m_over_r_d(z)^2 * d_h_over_r_d(z))^(1/3)
+  }
+}
+theory trial_des_step_p2_17_refit extends history_des_step_p2_17_refit {
+  assume regime.maser, regime.geometry, numeric.integration,
+      calibration.mcp2020_disks, stat.mcp2020_fiducial_flow
+  def da(z): Mpc = c / (h * (1 km/s/Mpc)) * radial(z) / (1+z)
+  def z_ugc3789 = 0.011073994396483447
+  predict maser.ugc3789_distance = da(z_ugc3789)
+  predict maser.ugc3789_recession = c * z_ugc3789
+  def z_ngc6264 = 0.033998853967166856
+  predict maser.ngc6264_distance = da(z_ngc6264)
+  predict maser.ngc6264_recession = c * z_ngc6264
+  def z_ngc6323 = 0.026023002886883837
+  predict maser.ngc6323_distance = da(z_ngc6323)
+  predict maser.ngc6323_recession = c * z_ngc6323
+  def z_ngc5765b = 0.026836467135510165
+  predict maser.ngc5765b_distance = da(z_ngc5765b)
+  predict maser.ngc5765b_recession = c * z_ngc5765b
+  def z_cgcg074064 = 0.021658553705465995
+  predict maser.cgcg074064_distance = da(z_cgcg074064)
+  predict maser.cgcg074064_recession = c * z_cgcg074064
+}
+compare ugc3789_des_step_p2_17_refit: mcp2020_ugc3789_distance ~ trial_des_step_p2_17_refit
+  expect compared
+  by exclusion_contour
+compare ngc6264_des_step_p2_17_refit: mcp2020_ngc6264_distance ~ trial_des_step_p2_17_refit
+  expect compared
+  by exclusion_contour
+compare ngc6323_des_step_p2_17_refit: mcp2020_ngc6323_distance ~ trial_des_step_p2_17_refit
+  expect compared
+  by exclusion_contour
+compare ngc5765b_des_step_p2_17_refit: mcp2020_ngc5765b_distance ~ trial_des_step_p2_17_refit
+  expect compared
+  by exclusion_contour
+compare cgcg074064_des_step_p2_17_refit: mcp2020_cgcg074064_distance ~ trial_des_step_p2_17_refit
+  expect compared
+  by exclusion_contour
+compare flow_des_step_p2_17_refit: mcp2020_ugc3789_velocity, mcp2020_ngc6264_velocity, mcp2020_ngc6323_velocity, mcp2020_ngc5765b_velocity, mcp2020_cgcg074064_velocity ~ trial_des_step_p2_17_refit
+  accept chi2 <= 11.0705
+  expect compared
+  by gaussian_ldlt
+def h_des_step_p2_17_refit = 66.23416988822717
+def kernel_des_step_p2_17_refit(z) = 1 + 0.2872926547869625 * ((1+z)^3-1) + 0.0075537103124267285 * (z/(1+z))
+def r_des_step_p2_17_refit(z) = 1 / kernel_des_step_p2_17_refit(z)^(1 / 2)
+def integrand_des_step_p2_17_refit(z) = r_des_step_p2_17_refit(z)/(1+z)
+def duration_des_step_p2_17_refit = in_myr(h_des_step_p2_17_refit) * 0.1 *
+    sum(i in range(0,2), sum(w in gauss_legendre_8,
+        w["weight"] * integrand_des_step_p2_17_refit(1.8 + 0.1*(2*i+1+w["node"]))))
+claim match_des_step_p2_17_refit: abs(duration_des_step_p2_17_refit - 680) < 0.00001
+  expect conditional_result
+  by interval_enclosure
+compare clocks_des_step_p2_17_refit: moresco_2020_cc15 ~ trial_des_step_p2_17_refit
+  assuming calibration.cc_bc03, regime.stellar_clock
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
+compare compressed_sn_des_step_p2_17_refit: des_dovekie_split_sn ~ trial_des_step_p2_17_refit
+  assuming calibration.dovekie_split
+  accept chi2 <= 27
+  expect compared
+  by gaussian_ldlt
+compare geometry_des_step_p2_17_refit: desi_dr2_bao ~ trial_des_step_p2_17_refit
+  assuming regime.template_near_fiducial, ontology.cold_dark_matter
+  accept chi2 <= 25
+  expect compared
+  by gaussian_ldlt
