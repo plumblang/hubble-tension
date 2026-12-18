@@ -148,11 +148,11 @@ def diagnostic(a, g, curve):
     )
 
 
-def profile_gradient(g, m, geom, t):
+def profile_gradient(g, m, geom, t, mode="flex"):
     r, d, dr, dd = geom(t)
     H, D = observables(m, t, g.z)
     model = Model(g, H, D)
-    f = model.profile("flex")
+    f = model.profile(mode)
     y, v, _ = gas_terms(model, f)
     eta, eta_m, b = f.x[:3]
     e = eta - eta_m * b
