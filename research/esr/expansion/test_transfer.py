@@ -187,3 +187,69 @@ class Retrospective(unittest.TestCase):
             [sum(v > x for v in spent.values()) for x in (0, 1, 9)], [65, 3, 0]
         )
         self.assertAlmostEqual(max(spent.values()), 3.39445, places=5)
+
+    def test_box_certificates(self):
+        from dr16 import Z
+        from histories import menu
+        from itertools import product
+        from observations import HERE
+        import json
+        from radial import endpoints
+
+        table = rows("box_failures")
+        names = set(r["model"] for r in table)
+        self.assertEqual(len(names), 448)
+        for name in ("des_late", "des_late_step"):
+            self.assertEqual(
+                names,
+                {
+                    r["model"]
+                    for r in rows("eboss_recovery")
+                    if r["training"] == name and not r["new_ratio"]
+                },
+            )
+        checks = rows("box_checks")
+        self.assertEqual(len(checks), 454)
+        self.assertEqual(
+            {
+                r["claim"].removeprefix("exclude_")
+                for r in checks
+                if r["claim"].startswith("exclude_")
+            },
+            names,
+        )
+        models = {**menu(), **forms()}
+        ratios = {}
+        for key in names:
+            m = models[key]
+            lo, hi, _ = m.box()
+            # Positive linear-fractional maps or their powers reach extrema
+            # at corners. Independent check using the fitted model API.
+            self.assertLessEqual(len(lo), 4)
+            values = []
+            for t in product(*zip(lo, hi, strict=True)):
+                x = m.evaluate(Z, np.array(t))[0]
+                values.append(x[1] / x[0])
+            ratios[key] = np.array([min(values), max(values)])
+        for key, zero, wide in (("plus", 447, 317), ("bao", 354, 263)):
+            folder = HERE / "dr16" / "selected"
+            v = json.loads((folder / (key + ".table.json")).read_text())["rows"]
+            y = np.array([float(e["values"]["value"]) for e in v[::-1]])
+            cov = np.array(
+                json.loads((folder / (key + ".cov.json")).read_text())["entries"], float
+            )[::-1, ::-1]
+            self.assertEqual(int(np.count_nonzero(cov)), 2)
+            a, b = np.sqrt(np.diag(cov))
+            for label, n, (lo, hi) in (
+                ("zero", zero, endpoints(y, cov, 9)),
+                (
+                    "wide",
+                    wide,
+                    ((y[0] - 3 * a) / (y[1] + 3 * b), (y[0] + 3 * a) / (y[1] - 3 * b)),
+                ),
+            ):
+                flagged = {r["model"] for r in table if r[key + "_" + label] == "1"}
+                self.assertEqual(len(flagged), n)
+                self.assertEqual(
+                    flagged, {k for k, (u, v) in ratios.items() if u > hi or v < lo}
+                )

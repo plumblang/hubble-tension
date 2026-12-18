@@ -61,6 +61,7 @@ if [ "$stage" = all ] || [ "$stage" = audits ]; then
     python neighbours.py "${base[@]}" --offline
     python eboss.py "${base[@]}" --offline
     python recovery.py "${base[@]}" --offline
+    python exclusions.py "${base[@]}" --offline --binary "$binary" --scratch "$dest/boxes"
     python dr16_audit.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/dr16"
     python dr16_audit.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/repaired" --recovered
     python clock_review.py "${base[@]}" --offline "${native[@]}" --scratch "$dest/review"
@@ -76,5 +77,6 @@ if [ "$stage" = all ] || [ "$stage" = check ]; then
     python clock_review.py "${base[@]}" --offline "${native[@]}" --scratch "$receipts/review" --selected --replay
     python dr16_audit.py "${base[@]}" --offline "${native[@]}" --scratch "$receipts/dr16" --selected --replay
     python dr16_audit.py "${base[@]}" --offline "${native[@]}" --scratch "$receipts/repaired" --recovered --selected --replay
+    python exclusions.py "${base[@]}" --offline --binary "$binary" --scratch "$receipts/boxes" --replay
     python -m unittest test_search test_results test_population test_leverage test_review test_transfer
 fi
