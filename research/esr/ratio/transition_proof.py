@@ -28,7 +28,7 @@ def tree(vals):
     return "(" + tree(vals[:mid]) + " + " + tree(vals[mid:]) + ")"
 
 
-def candle(k, d, w, labels, exponent, protect_bias):
+def projection(k, d, w, labels, protect_bias):
     # Quantize weights, balance each field exactly, then re-project the covariance.
     ticks = np.rint(w * SCALE).astype(np.int64)
     txt = ""
@@ -71,10 +71,14 @@ def candle(k, d, w, labels, exponent, protect_bias):
             f"""({mag}) > {lim * 10**6}
     and ({t}) < {timeline * 10**6}""",
         )
+    return txt, lo, up, ceil(sigma * 10**9) + 1, ticks
+
+
+def candle(k, d, w, labels, exponent, protect_bias):
+    txt, lo, up, error, _ = projection(k, d, w, labels, protect_bias)
     # For q >= -e, the excess over coasting is at most
     # MAG times log integral_0^1 exp(e*t*y)dy plus a nonincreasing term.
     # Its derivative is bounded above by MAG * e * exp(e*t) / 2.
-    error = ceil(sigma * 10**9) + 1
     txt += claim(
         f"{k}_contrast",
         f"""ln(1.706) < 0.535
