@@ -8,7 +8,7 @@ from scipy.linalg import solve, cho_solve, cho_factor
 
 from histories import menu
 from fitting import MAG, Rulers
-from observations import options, write
+from observations import C, options, write
 from search import Study, choices, fit_all, PANELS, FOLDS, HEADER, line
 
 PROBES = (
@@ -39,10 +39,13 @@ def results(out, name, panel):
 def fixed(panel, r):
     # No re-profiling of additive magnitude, rate or ruler parameters here.
     sn = panel.sn.sn
-    _, distance = r.model.evaluate(sn.z, r.theta)
-    pred = MAG * np.log((1 + sn.hel) * distance) + r.intercept + r.offset * sn.step
+    flow = ~sn.cal
+    _, distance = r.model.evaluate(sn.z[flow], r.theta)
+    pred = np.zeros(len(sn.z))
+    pred[flow] = MAG * np.log((1 + sn.hel[flow]) * distance)
     if sn.cal.any():
-        raise ValueError("use uncalibrated folds")
+        pred[flow] += 25 + MAG * np.log(C / r.theta[0])
+    pred = pred + r.intercept + r.offset * sn.step
     inv, _ = r.model.evaluate(panel.cc.z, r.theta)
     differences = [pred - sn.y, r.theta[0] / inv - panel.cc.y]
     if panel.bao:
