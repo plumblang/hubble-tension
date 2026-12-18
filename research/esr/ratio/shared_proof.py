@@ -74,9 +74,15 @@ def data(geom):
             if k not in ("dr1_fs", "dr1_fs_bao"):
                 parents.append(forest)
                 need.append("regime.lya_model")
-            if k in ("narrow", "narrow_split", "expanded"):
+            if k in (
+                "narrow",
+                "narrow_split",
+                "expanded",
+                "radial_narrow",
+                "radial_expanded",
+            ):
                 need.append("regime.unified")
-            if k == "chain":
+            if k in ("chain", "radial_chain"):
                 need.append("regime.chain")
             if k in ("expanded", "chain"):
                 parents.append(y6)
@@ -106,7 +112,7 @@ def proposals(b, geom):
             yield "refit", row["sample"], row["model"], theta, float(row["amplitude"])
 
 
-def make(b, geom, candidates=proposals):
+def make(b, geom, candidates=proposals, render=expansion):
     blocks = data(geom)
     files = source(blocks)
     files["observables.plumb"] = (
@@ -127,7 +133,7 @@ def make(b, geom, candidates=proposals):
         txt += f"""
 theory trial_{tag} extends forecast {{
   override def h = {literal(t[0])}
-{expansion(m, t)}}}
+{render(m, t)}}}
 """
         r, i = m.evaluate(geom.z, t)
         for name, g, j, cut in geom.tests:
@@ -167,9 +173,9 @@ theory trial_{tag} extends forecast {{
     return files, expected
 
 
-def batch(b, geom, candidates, label):
+def batch(b, geom, candidates, label, render=expansion):
     args = b.args
-    files, expected = make(b, geom, candidates)
+    files, expected = make(b, geom, candidates, render)
     found, digest = project(args, label, files, "joint.plumb")
     if set(found) != set(expected):
         raise ValueError("mixed release checks")

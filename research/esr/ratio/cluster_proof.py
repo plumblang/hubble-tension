@@ -17,8 +17,8 @@ from shared_proof import run as verify_shared
 from resolution import extra, proof
 
 
-def functions(tag, model, theta):
-    defs = dedent(expansion(model, theta)).replace("override def ", "def ")
+def functions(tag, model, theta, render=expansion):
+    defs = dedent(render(model, theta)).replace("override def ", "def ")
     names = re.findall(r"\bdef (\w+)", defs)
     pattern = r"\b(" + "|".join(names + ["h"]) + r")\b"
     return f"def {tag}_h = {literal(theta[0])}\n" + re.sub(pattern, tag + r"_\1", defs)
