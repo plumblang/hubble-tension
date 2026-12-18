@@ -219,7 +219,7 @@ def fit(p, box, m, starts, *, equality=None):
         for label, val in [(name, x), (name + "_refit", result.x * scale)]:
             val = np.clip(val, np.r_[low, 1e-5], np.r_[high, 1e5])
             slack, _ = box.scores(val, model)
-            if equality is not None and abs(equality(val)[0]) > 2e-10:
+            if equality is not None and np.max(abs(equality(val)[0])) > 2e-10:
                 continue
             if np.min(slack) < 0.5 * GUARD:
                 continue
