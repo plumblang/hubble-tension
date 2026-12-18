@@ -9,8 +9,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KINDS = ("compared", "conditional_result", "conflict", "blocked")
-PRODUCTION = 836
-ARCHIVED = 153
+PRODUCTION = 847
+ARCHIVED = 164
 
 
 def unique(pairs):
@@ -62,7 +62,7 @@ def compare(root):
         HERE / "results/comparison.html",
     ]
     receipts = sorted((HERE / "native").rglob("receipt.json"))
-    if len(files) != 593 or len(receipts) != ARCHIVED:
+    if len(files) != 631 or len(receipts) != ARCHIVED:
         raise ValueError("wrong archive size")
     diffs = []
     for paths, base, dest, reader in [
