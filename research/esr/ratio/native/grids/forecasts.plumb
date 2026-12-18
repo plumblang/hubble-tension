@@ -1,0 +1,1098 @@
+import observables
+theory forecast extends history {
+  assume regime.radial, regime.transverse, numeric.distance, calibration.single,
+         regime.template_near_fiducial, ontology.cold_dark_matter
+  predict bao.d_v_over_r_d(z) = amplitude * (z * radial(z)^2 * r(z))^(1/3)
+  predict bao.sdss_mgs_dilation = sdss_mgs_alpha(amplitude * (0.15 * radial(0.15)^2 * r(0.15))^(1/3))
+  predict bao.eboss_elg_dv_over_rd = amplitude * (0.845 * radial(0.845)^2 * r(0.845))^(1/3)
+  predict bao.eboss_lya_radial_dilation = eboss_dr16_lya_alpha_parallel(amplitude * r(2.334))
+  predict bao.eboss_lya_transverse_dilation = eboss_dr16_lya_alpha_perp(amplitude * radial(2.334))
+}
+
+theory trial_des_absent_rulers_lcdm extends forecast {
+  override def h = 67.28453146747773
+  override def r(z) = 1 / E_flat(z, 0.3305020399830947)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_absent_rulers_lcdm: low_dr12 ~ trial_des_absent_rulers_lcdm
+  at amplitude = 30.11062773164586
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_absent_rulers_lcdm: sixdf_2011_bao ~ trial_des_absent_rulers_lcdm
+  at amplitude = 30.11062773164586
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_absent_rulers_lcdm: sdss_mgs_bao ~ trial_des_absent_rulers_lcdm
+  at amplitude = 30.11062773164586
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_absent_rulers_lcdm: eboss_dr16_elg_bao ~ trial_des_absent_rulers_lcdm
+  at amplitude = 30.11062773164586
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_absent_rulers_lcdm: eboss_dr16_lya_bao ~ trial_des_absent_rulers_lcdm
+  at amplitude = 30.11062773164586
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_absent_rulers_p1_148 extends forecast {
+  override def h = 67.19249506528737
+  def kernel(z) = 1 + 0.001800620622972607 * ((1+z)^3-1) + 0.2655637874777252 * ((1+z)^2-1) + 0.0000000000000000000000024743837242051293 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_absent_rulers_p1_148: low_dr12 ~ trial_des_absent_rulers_p1_148
+  at amplitude = 30.17424271371871
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_absent_rulers_p1_148: sixdf_2011_bao ~ trial_des_absent_rulers_p1_148
+  at amplitude = 30.17424271371871
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_absent_rulers_p1_148: sdss_mgs_bao ~ trial_des_absent_rulers_p1_148
+  at amplitude = 30.17424271371871
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_absent_rulers_p1_148: eboss_dr16_elg_bao ~ trial_des_absent_rulers_p1_148
+  at amplitude = 30.17424271371871
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_absent_rulers_p1_148: eboss_dr16_lya_bao ~ trial_des_absent_rulers_p1_148
+  at amplitude = 30.17424271371871
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_absent_rulers_p2_17 extends forecast {
+  override def h = 67.44203728565934
+  def kernel(z) = 1 + 0.2900427426813113 * ((1+z)^3-1) + 0.30016214623416854 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_absent_rulers_p2_17: low_dr12 ~ trial_des_absent_rulers_p2_17
+  at amplitude = 30.255159000995313
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_absent_rulers_p2_17: sixdf_2011_bao ~ trial_des_absent_rulers_p2_17
+  at amplitude = 30.255159000995313
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_absent_rulers_p2_17: sdss_mgs_bao ~ trial_des_absent_rulers_p2_17
+  at amplitude = 30.255159000995313
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_absent_rulers_p2_17: eboss_dr16_elg_bao ~ trial_des_absent_rulers_p2_17
+  at amplitude = 30.255159000995313
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_absent_rulers_p2_17: eboss_dr16_lya_bao ~ trial_des_absent_rulers_p2_17
+  at amplitude = 30.255159000995313
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_absent_rulers_cpl extends forecast {
+  override def h = 65.65610438255
+  override def r(z) = 1 / sqrt(0.4444866529402309 * (1+z)^3 + (1-0.4444866529402309) * exp(3 * (1 + (-0.6653856435726514) + (-4.999999999999999)) * ln(1+z) - 3 * (-4.999999999999999) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_absent_rulers_cpl: low_dr12 ~ trial_des_absent_rulers_cpl
+  at amplitude = 30.413151178965084
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_absent_rulers_cpl: sixdf_2011_bao ~ trial_des_absent_rulers_cpl
+  at amplitude = 30.413151178965084
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_absent_rulers_cpl: sdss_mgs_bao ~ trial_des_absent_rulers_cpl
+  at amplitude = 30.413151178965084
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_absent_rulers_cpl: eboss_dr16_elg_bao ~ trial_des_absent_rulers_cpl
+  at amplitude = 30.413151178965084
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_absent_rulers_cpl: eboss_dr16_lya_bao ~ trial_des_absent_rulers_cpl
+  at amplitude = 30.413151178965084
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_absent_rulers_p1_34 extends forecast {
+  override def h = 67.28763858248362
+  def kernel(z) = 1 + 0.042645362578689894 * (z) + 0.2523593568080709 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_absent_rulers_p1_34: low_dr12 ~ trial_des_absent_rulers_p1_34
+  at amplitude = 30.199591543287525
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_absent_rulers_p1_34: sixdf_2011_bao ~ trial_des_absent_rulers_p1_34
+  at amplitude = 30.199591543287525
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_absent_rulers_p1_34: sdss_mgs_bao ~ trial_des_absent_rulers_p1_34
+  at amplitude = 30.199591543287525
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_absent_rulers_p1_34: eboss_dr16_elg_bao ~ trial_des_absent_rulers_p1_34
+  at amplitude = 30.199591543287525
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_absent_rulers_p1_34: eboss_dr16_lya_bao ~ trial_des_absent_rulers_p1_34
+  at amplitude = 30.199591543287525
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_absent_rulers_b4_05_12345 extends forecast {
+  override def h = 65.69588461853843
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((63062531549999 / 50000000000000) + u * ((-1018794029240801 / 200000000000000) + u * ((30357808659153653 / 1000000000000000) + u * ((-105181325593139353 / 2000000000000000) + u * (144184950178638379 / 5000000000000000))))))
+  def area(u) = u * (1 + u * ((63062531549999 / 100000000000000) + u * ((-1018794029240801 / 600000000000000) + u * ((30357808659153653 / 4000000000000000) + u * ((-105181325593139353 / 10000000000000000) + u * (144184950178638379 / 30000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare anchor_des_absent_rulers_b4_05_12345: low_dr12 ~ trial_des_absent_rulers_b4_05_12345
+  at amplitude = 30.12073660064997
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_absent_rulers_b4_05_12345: sixdf_2011_bao ~ trial_des_absent_rulers_b4_05_12345
+  at amplitude = 30.12073660064997
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_absent_rulers_b4_05_12345: sdss_mgs_bao ~ trial_des_absent_rulers_b4_05_12345
+  at amplitude = 30.12073660064997
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_absent_rulers_b4_05_12345: eboss_dr16_elg_bao ~ trial_des_absent_rulers_b4_05_12345
+  at amplitude = 30.12073660064997
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_absent_rulers_b4_05_12345: eboss_dr16_lya_bao ~ trial_des_absent_rulers_b4_05_12345
+  at amplitude = 30.12073660064997
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_absent_rulers_b5_12_123456789abc extends forecast {
+  override def h = 75.50033537644943
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((28844647402468881 / 2500000000000000) + u * ((-23949556071357884517 / 125000000000000000) + u * ((5021109545757653623 / 3125000000000000) + u * ((-46405368709410926457 / 6250000000000000) + u * ((65116245312913515831 / 3125000000000000) + u * ((-434284562637966705357 / 12500000000000000) + u * ((3299005314337613715549 / 125000000000000000) + u * ((674725006530028256517 / 50000000000000000) + u * ((-600633583759882019281 / 12500000000000000) + u * ((20400194314203863385369 / 500000000000000000) + u * ((-3518841297912780950499 / 250000000000000000) + u * (679575244028675166571 / 500000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((28844647402468881 / 5000000000000000) + u * ((-7983185357119294839 / 125000000000000000) + u * ((5021109545757653623 / 12500000000000000) + u * ((-46405368709410926457 / 31250000000000000) + u * ((21705415104304505277 / 6250000000000000) + u * ((-62040651805423815051 / 12500000000000000) + u * ((3299005314337613715549 / 1000000000000000000) + u * ((74969445170003139613 / 50000000000000000) + u * ((-600633583759882019281 / 125000000000000000) + u * ((1854563119473078489579 / 500000000000000000) + u * ((-1172947099304260316833 / 1000000000000000000) + u * (679575244028675166571 / 6500000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare anchor_des_absent_rulers_b5_12_123456789abc: low_dr12 ~ trial_des_absent_rulers_b5_12_123456789abc
+  at amplitude = 26.345408449545513
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_absent_rulers_b5_12_123456789abc: sixdf_2011_bao ~ trial_des_absent_rulers_b5_12_123456789abc
+  at amplitude = 26.345408449545513
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_absent_rulers_b5_12_123456789abc: sdss_mgs_bao ~ trial_des_absent_rulers_b5_12_123456789abc
+  at amplitude = 26.345408449545513
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_absent_rulers_b5_12_123456789abc: eboss_dr16_elg_bao ~ trial_des_absent_rulers_b5_12_123456789abc
+  at amplitude = 26.345408449545513
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_absent_rulers_b5_12_123456789abc: eboss_dr16_lya_bao ~ trial_des_absent_rulers_b5_12_123456789abc
+  at amplitude = 26.345408449545513
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_absent_rulers_stretch extends forecast {
+  override def h = 67.8385037649808
+  override def r(z) = h * exp(-stretch(1 + z, 4602.062593071314, 0.1670140599194409) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_absent_rulers_stretch: low_dr12 ~ trial_des_absent_rulers_stretch
+  at amplitude = 30.546423270414408
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_absent_rulers_stretch: sixdf_2011_bao ~ trial_des_absent_rulers_stretch
+  at amplitude = 30.546423270414408
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_absent_rulers_stretch: sdss_mgs_bao ~ trial_des_absent_rulers_stretch
+  at amplitude = 30.546423270414408
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_absent_rulers_stretch: eboss_dr16_elg_bao ~ trial_des_absent_rulers_stretch
+  at amplitude = 30.546423270414408
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_absent_rulers_stretch: eboss_dr16_lya_bao ~ trial_des_absent_rulers_stretch
+  at amplitude = 30.546423270414408
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_absent_rulers_constant extends forecast {
+  override def h = 79.24006194593254
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare anchor_des_absent_rulers_constant: low_dr12 ~ trial_des_absent_rulers_constant
+  at amplitude = 25.270083906799872
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_absent_rulers_constant: sixdf_2011_bao ~ trial_des_absent_rulers_constant
+  at amplitude = 25.270083906799872
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_absent_rulers_constant: sdss_mgs_bao ~ trial_des_absent_rulers_constant
+  at amplitude = 25.270083906799872
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_absent_rulers_constant: eboss_dr16_elg_bao ~ trial_des_absent_rulers_constant
+  at amplitude = 25.270083906799872
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_absent_rulers_constant: eboss_dr16_lya_bao ~ trial_des_absent_rulers_constant
+  at amplitude = 25.270083906799872
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_expanded_lcdm extends forecast {
+  override def h = 68.19206418644046
+  override def r(z) = 1 / E_flat(z, 0.30926479805301255)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_expanded_lcdm: low_dr12 ~ trial_des_expanded_lcdm
+  at amplitude = 29.847245572351444
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_expanded_lcdm: sixdf_2011_bao ~ trial_des_expanded_lcdm
+  at amplitude = 29.847245572351444
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_expanded_lcdm: sdss_mgs_bao ~ trial_des_expanded_lcdm
+  at amplitude = 29.847245572351444
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_expanded_lcdm: eboss_dr16_elg_bao ~ trial_des_expanded_lcdm
+  at amplitude = 29.847245572351444
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_expanded_lcdm: eboss_dr16_lya_bao ~ trial_des_expanded_lcdm
+  at amplitude = 29.847245572351444
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_expanded_p1_148 extends forecast {
+  override def h = 67.84441358344733
+  def kernel(z) = 1 + 0.0000000000000000000063384205699530975 * ((1+z)^3-1) + 0.22482434004223315 * ((1+z)^2-1) + 0.4373148050990047 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_expanded_p1_148: low_dr12 ~ trial_des_expanded_p1_148
+  at amplitude = 30.01978567480855
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_expanded_p1_148: sixdf_2011_bao ~ trial_des_expanded_p1_148
+  at amplitude = 30.01978567480855
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_expanded_p1_148: sdss_mgs_bao ~ trial_des_expanded_p1_148
+  at amplitude = 30.01978567480855
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_expanded_p1_148: eboss_dr16_elg_bao ~ trial_des_expanded_p1_148
+  at amplitude = 30.01978567480855
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_expanded_p1_148: eboss_dr16_lya_bao ~ trial_des_expanded_p1_148
+  at amplitude = 30.01978567480855
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_expanded_p2_17 extends forecast {
+  override def h = 67.30047751751503
+  def kernel(z) = 1 + 0.308290339509193 * ((1+z)^3-1) + 0.17982884010993272 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_expanded_p2_17: low_dr12 ~ trial_des_expanded_p2_17
+  at amplitude = 30.22229725113519
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_expanded_p2_17: sixdf_2011_bao ~ trial_des_expanded_p2_17
+  at amplitude = 30.22229725113519
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_expanded_p2_17: sdss_mgs_bao ~ trial_des_expanded_p2_17
+  at amplitude = 30.22229725113519
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_expanded_p2_17: eboss_dr16_elg_bao ~ trial_des_expanded_p2_17
+  at amplitude = 30.22229725113519
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_expanded_p2_17: eboss_dr16_lya_bao ~ trial_des_expanded_p2_17
+  at amplitude = 30.22229725113519
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_expanded_cpl extends forecast {
+  override def h = 67.12528839997644
+  override def r(z) = 1 / sqrt(0.3211556522135556 * (1+z)^3 + (1-0.3211556522135556) * exp(3 * (1 + (-0.8488857440169564) + (-0.6136813530252342)) * ln(1+z) - 3 * (-0.6136813530252342) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_expanded_cpl: low_dr12 ~ trial_des_expanded_cpl
+  at amplitude = 30.347333062726182
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_expanded_cpl: sixdf_2011_bao ~ trial_des_expanded_cpl
+  at amplitude = 30.347333062726182
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_expanded_cpl: sdss_mgs_bao ~ trial_des_expanded_cpl
+  at amplitude = 30.347333062726182
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_expanded_cpl: eboss_dr16_elg_bao ~ trial_des_expanded_cpl
+  at amplitude = 30.347333062726182
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_expanded_cpl: eboss_dr16_lya_bao ~ trial_des_expanded_cpl
+  at amplitude = 30.347333062726182
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_expanded_p1_34 extends forecast {
+  override def h = 67.25671282027669
+  def kernel(z) = 1 + 0.14673337479186951 * (z) + 0.21457153193492842 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_expanded_p1_34: low_dr12 ~ trial_des_expanded_p1_34
+  at amplitude = 30.301758516511658
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_expanded_p1_34: sixdf_2011_bao ~ trial_des_expanded_p1_34
+  at amplitude = 30.301758516511658
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_expanded_p1_34: sdss_mgs_bao ~ trial_des_expanded_p1_34
+  at amplitude = 30.301758516511658
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_expanded_p1_34: eboss_dr16_elg_bao ~ trial_des_expanded_p1_34
+  at amplitude = 30.301758516511658
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_expanded_p1_34: eboss_dr16_lya_bao ~ trial_des_expanded_p1_34
+  at amplitude = 30.301758516511658
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_expanded_b4_05_12345 extends forecast {
+  override def h = 65.92449355886322
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((38283022882533 / 400000000000000) + u * ((7740719114245367 / 1000000000000000) + u * ((-1216658956166001 / 62500000000000) + u * ((11662849311018683 / 500000000000000) + u * (-47700875101001301 / 5000000000000000))))))
+  def area(u) = u * (1 + u * ((38283022882533 / 800000000000000) + u * ((7740719114245367 / 3000000000000000) + u * ((-1216658956166001 / 250000000000000) + u * ((11662849311018683 / 2500000000000000) + u * (-15900291700333767 / 10000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare anchor_des_expanded_b4_05_12345: low_dr12 ~ trial_des_expanded_b4_05_12345
+  at amplitude = 30.868631880334892
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_expanded_b4_05_12345: sixdf_2011_bao ~ trial_des_expanded_b4_05_12345
+  at amplitude = 30.868631880334892
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_expanded_b4_05_12345: sdss_mgs_bao ~ trial_des_expanded_b4_05_12345
+  at amplitude = 30.868631880334892
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_expanded_b4_05_12345: eboss_dr16_elg_bao ~ trial_des_expanded_b4_05_12345
+  at amplitude = 30.868631880334892
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_expanded_b4_05_12345: eboss_dr16_lya_bao ~ trial_des_expanded_b4_05_12345
+  at amplitude = 30.868631880334892
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_expanded_b5_12_123456789abc extends forecast {
+  override def h = 77.90033338319685
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((6062136552777087 / 500000000000000) + u * ((-9902350208054795667 / 50000000000000000) + u * ((7720253745754202587 / 5000000000000000) + u * ((-29834279582548521069 / 5000000000000000) + u * ((139218634214325473841 / 12500000000000000) + u * ((-86874579437326977219 / 25000000000000000) + u * ((-160137793625651934939 / 6250000000000000) + u * ((316600545465481646457 / 6250000000000000) + u * ((-15537337063910035253 / 390625000000000) + u * ((494886971871470893077 / 50000000000000000) + u * ((90875554969573125537 / 25000000000000000) + u * (-366593970347479617 / 200000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((6062136552777087 / 1000000000000000) + u * ((-3300783402684931889 / 50000000000000000) + u * ((7720253745754202587 / 20000000000000000) + u * ((-29834279582548521069 / 25000000000000000) + u * ((46406211404775157947 / 25000000000000000) + u * ((-12410654205332425317 / 25000000000000000) + u * ((-160137793625651934939 / 50000000000000000) + u * ((35177838385053516273 / 6250000000000000) + u * ((-15537337063910035253 / 3906250000000000) + u * ((44989724715588263007 / 50000000000000000) + u * ((30291851656524375179 / 100000000000000000) + u * (-366593970347479617 / 2600000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare anchor_des_expanded_b5_12_123456789abc: low_dr12 ~ trial_des_expanded_b5_12_123456789abc
+  at amplitude = 26.153847040738878
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_expanded_b5_12_123456789abc: sixdf_2011_bao ~ trial_des_expanded_b5_12_123456789abc
+  at amplitude = 26.153847040738878
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_expanded_b5_12_123456789abc: sdss_mgs_bao ~ trial_des_expanded_b5_12_123456789abc
+  at amplitude = 26.153847040738878
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_expanded_b5_12_123456789abc: eboss_dr16_elg_bao ~ trial_des_expanded_b5_12_123456789abc
+  at amplitude = 26.153847040738878
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_expanded_b5_12_123456789abc: eboss_dr16_lya_bao ~ trial_des_expanded_b5_12_123456789abc
+  at amplitude = 26.153847040738878
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_expanded_stretch extends forecast {
+  override def h = 58.05785844821743
+  override def r(z) = h * exp(-stretch(1 + z, 3370.714927593252, 0.23109818582913938) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_expanded_stretch: low_dr12 ~ trial_des_expanded_stretch
+  at amplitude = 32.50002088329505
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_expanded_stretch: sixdf_2011_bao ~ trial_des_expanded_stretch
+  at amplitude = 32.50002088329505
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_expanded_stretch: sdss_mgs_bao ~ trial_des_expanded_stretch
+  at amplitude = 32.50002088329505
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_expanded_stretch: eboss_dr16_elg_bao ~ trial_des_expanded_stretch
+  at amplitude = 32.50002088329505
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_expanded_stretch: eboss_dr16_lya_bao ~ trial_des_expanded_stretch
+  at amplitude = 32.50002088329505
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_expanded_constant extends forecast {
+  override def h = 79.24006194593254
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare anchor_des_expanded_constant: low_dr12 ~ trial_des_expanded_constant
+  at amplitude = 25.270083906799872
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_expanded_constant: sixdf_2011_bao ~ trial_des_expanded_constant
+  at amplitude = 25.270083906799872
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_expanded_constant: sdss_mgs_bao ~ trial_des_expanded_constant
+  at amplitude = 25.270083906799872
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_expanded_constant: eboss_dr16_elg_bao ~ trial_des_expanded_constant
+  at amplitude = 25.270083906799872
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_expanded_constant: eboss_dr16_lya_bao ~ trial_des_expanded_constant
+  at amplitude = 25.270083906799872
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_absent_rulers_lcdm extends forecast {
+  override def h = 68.50453697467549
+  override def r(z) = 1 / E_flat(z, 0.30203706630925636)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_absent_rulers_lcdm: low_dr12 ~ trial_des_step_absent_rulers_lcdm
+  at amplitude = 29.756521133201378
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_absent_rulers_lcdm: sixdf_2011_bao ~ trial_des_step_absent_rulers_lcdm
+  at amplitude = 29.756521133201378
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_absent_rulers_lcdm: sdss_mgs_bao ~ trial_des_step_absent_rulers_lcdm
+  at amplitude = 29.756521133201378
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_absent_rulers_lcdm: eboss_dr16_elg_bao ~ trial_des_step_absent_rulers_lcdm
+  at amplitude = 29.756521133201378
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_absent_rulers_lcdm: eboss_dr16_lya_bao ~ trial_des_step_absent_rulers_lcdm
+  at amplitude = 29.756521133201378
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_absent_rulers_p1_148 extends forecast {
+  override def h = 67.64683961760639
+  def kernel(z) = 1 + 0.07483273715288932 * ((1+z)^3-1) + 0.0848180961422703 * ((1+z)^2-1) + 0.14307733021887856 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_absent_rulers_p1_148: low_dr12 ~ trial_des_step_absent_rulers_p1_148
+  at amplitude = 29.5335498731161
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_absent_rulers_p1_148: sixdf_2011_bao ~ trial_des_step_absent_rulers_p1_148
+  at amplitude = 29.5335498731161
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_absent_rulers_p1_148: sdss_mgs_bao ~ trial_des_step_absent_rulers_p1_148
+  at amplitude = 29.5335498731161
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_absent_rulers_p1_148: eboss_dr16_elg_bao ~ trial_des_step_absent_rulers_p1_148
+  at amplitude = 29.5335498731161
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_absent_rulers_p1_148: eboss_dr16_lya_bao ~ trial_des_step_absent_rulers_p1_148
+  at amplitude = 29.5335498731161
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_absent_rulers_p2_17 extends forecast {
+  override def h = 68.50453770014522
+  def kernel(z) = 1 + 0.3020370604762584 * ((1+z)^3-1) + 0.000000000000000480472467308962 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_absent_rulers_p2_17: low_dr12 ~ trial_des_step_absent_rulers_p2_17
+  at amplitude = 29.756521059756
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_absent_rulers_p2_17: sixdf_2011_bao ~ trial_des_step_absent_rulers_p2_17
+  at amplitude = 29.756521059756
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_absent_rulers_p2_17: sdss_mgs_bao ~ trial_des_step_absent_rulers_p2_17
+  at amplitude = 29.756521059756
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_absent_rulers_p2_17: eboss_dr16_elg_bao ~ trial_des_step_absent_rulers_p2_17
+  at amplitude = 29.756521059756
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_absent_rulers_p2_17: eboss_dr16_lya_bao ~ trial_des_step_absent_rulers_p2_17
+  at amplitude = 29.756521059756
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_absent_rulers_cpl extends forecast {
+  override def h = 66.710039426241
+  override def r(z) = 1 / sqrt(0.43986463189652325 * (1+z)^3 + (1-0.43986463189652325) * exp(3 * (1 + (-0.8986149255728096) + (-4.558712417883547)) * ln(1+z) - 3 * (-4.558712417883547) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_absent_rulers_cpl: low_dr12 ~ trial_des_step_absent_rulers_cpl
+  at amplitude = 29.8527182960061
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_absent_rulers_cpl: sixdf_2011_bao ~ trial_des_step_absent_rulers_cpl
+  at amplitude = 29.8527182960061
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_absent_rulers_cpl: sdss_mgs_bao ~ trial_des_step_absent_rulers_cpl
+  at amplitude = 29.8527182960061
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_absent_rulers_cpl: eboss_dr16_elg_bao ~ trial_des_step_absent_rulers_cpl
+  at amplitude = 29.8527182960061
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_absent_rulers_cpl: eboss_dr16_lya_bao ~ trial_des_step_absent_rulers_cpl
+  at amplitude = 29.8527182960061
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_absent_rulers_p1_34 extends forecast {
+  override def h = 68.15966482297219
+  def kernel(z) = 1 + 0.00000000000000000000001372330198626336 * (z) + 0.2540129044323856 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_absent_rulers_p1_34: low_dr12 ~ trial_des_step_absent_rulers_p1_34
+  at amplitude = 29.921654470096765
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_absent_rulers_p1_34: sixdf_2011_bao ~ trial_des_step_absent_rulers_p1_34
+  at amplitude = 29.921654470096765
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_absent_rulers_p1_34: sdss_mgs_bao ~ trial_des_step_absent_rulers_p1_34
+  at amplitude = 29.921654470096765
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_absent_rulers_p1_34: eboss_dr16_elg_bao ~ trial_des_step_absent_rulers_p1_34
+  at amplitude = 29.921654470096765
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_absent_rulers_p1_34: eboss_dr16_lya_bao ~ trial_des_step_absent_rulers_p1_34
+  at amplitude = 29.921654470096765
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_absent_rulers_b4_05_12345 extends forecast {
+  override def h = 66.93363708053292
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((707057189248803 / 500000000000000) + u * ((-300552931372813 / 62500000000000) + u * ((13580124333410287 / 500000000000000) + u * ((-46424917726681987 / 1000000000000000) + u * (7927802391260433 / 312500000000000))))))
+  def area(u) = u * (1 + u * ((707057189248803 / 1000000000000000) + u * ((-300552931372813 / 187500000000000) + u * ((13580124333410287 / 2000000000000000) + u * ((-46424917726681987 / 5000000000000000) + u * (2642600797086811 / 625000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare anchor_des_step_absent_rulers_b4_05_12345: low_dr12 ~ trial_des_step_absent_rulers_b4_05_12345
+  at amplitude = 29.656519245352605
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_absent_rulers_b4_05_12345: sixdf_2011_bao ~ trial_des_step_absent_rulers_b4_05_12345
+  at amplitude = 29.656519245352605
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_absent_rulers_b4_05_12345: sdss_mgs_bao ~ trial_des_step_absent_rulers_b4_05_12345
+  at amplitude = 29.656519245352605
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_absent_rulers_b4_05_12345: eboss_dr16_elg_bao ~ trial_des_step_absent_rulers_b4_05_12345
+  at amplitude = 29.656519245352605
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_absent_rulers_b4_05_12345: eboss_dr16_lya_bao ~ trial_des_step_absent_rulers_b4_05_12345
+  at amplitude = 29.656519245352605
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_absent_rulers_b5_12_123456789abc extends forecast {
+  override def h = 75.66697917848145
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((26906557634005539 / 2500000000000000) + u * ((-22883606698703046417 / 125000000000000000) + u * ((2465297579496769149 / 1562500000000000) + u * ((-89947158505984782189 / 12500000000000000) + u * ((1150385127232022987481 / 62500000000000000) + u * ((-696749394821244072231 / 31250000000000000) + u * ((-1025873299278809346519 / 125000000000000000) + u * ((883573940417824046061 / 12500000000000000) + u * ((-1323646050484822110959 / 12500000000000000) + u * ((4737649024233079305153 / 62500000000000000) + u * ((-6409772249431193773509 / 250000000000000000) + u * (736452864305966047193 / 250000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((26906557634005539 / 5000000000000000) + u * ((-7627868899567682139 / 125000000000000000) + u * ((2465297579496769149 / 6250000000000000) + u * ((-89947158505984782189 / 62500000000000000) + u * ((383461709077340995827 / 125000000000000000) + u * ((-99535627831606296033 / 31250000000000000) + u * ((-1025873299278809346519 / 1000000000000000000) + u * ((98174882268647116229 / 12500000000000000) + u * ((-1323646050484822110959 / 125000000000000000) + u * ((430695365839370845923 / 62500000000000000) + u * ((-2136590749810397924503 / 1000000000000000000) + u * (736452864305966047193 / 3250000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare anchor_des_step_absent_rulers_b5_12_123456789abc: low_dr12 ~ trial_des_step_absent_rulers_b5_12_123456789abc
+  at amplitude = 26.32251708160599
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_absent_rulers_b5_12_123456789abc: sixdf_2011_bao ~ trial_des_step_absent_rulers_b5_12_123456789abc
+  at amplitude = 26.32251708160599
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_absent_rulers_b5_12_123456789abc: sdss_mgs_bao ~ trial_des_step_absent_rulers_b5_12_123456789abc
+  at amplitude = 26.32251708160599
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_absent_rulers_b5_12_123456789abc: eboss_dr16_elg_bao ~ trial_des_step_absent_rulers_b5_12_123456789abc
+  at amplitude = 26.32251708160599
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_absent_rulers_b5_12_123456789abc: eboss_dr16_lya_bao ~ trial_des_step_absent_rulers_b5_12_123456789abc
+  at amplitude = 26.32251708160599
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_absent_rulers_stretch extends forecast {
+  override def h = 67.68326380310386
+  override def r(z) = h * exp(-stretch(1 + z, 4581.024199040548, 0.16865679075168707) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_absent_rulers_stretch: low_dr12 ~ trial_des_step_absent_rulers_stretch
+  at amplitude = 30.599486954451745
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_absent_rulers_stretch: sixdf_2011_bao ~ trial_des_step_absent_rulers_stretch
+  at amplitude = 30.599486954451745
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_absent_rulers_stretch: sdss_mgs_bao ~ trial_des_step_absent_rulers_stretch
+  at amplitude = 30.599486954451745
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_absent_rulers_stretch: eboss_dr16_elg_bao ~ trial_des_step_absent_rulers_stretch
+  at amplitude = 30.599486954451745
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_absent_rulers_stretch: eboss_dr16_lya_bao ~ trial_des_step_absent_rulers_stretch
+  at amplitude = 30.599486954451745
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_absent_rulers_constant extends forecast {
+  override def h = 79.24006194593254
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare anchor_des_step_absent_rulers_constant: low_dr12 ~ trial_des_step_absent_rulers_constant
+  at amplitude = 25.270083906799872
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_absent_rulers_constant: sixdf_2011_bao ~ trial_des_step_absent_rulers_constant
+  at amplitude = 25.270083906799872
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_absent_rulers_constant: sdss_mgs_bao ~ trial_des_step_absent_rulers_constant
+  at amplitude = 25.270083906799872
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_absent_rulers_constant: eboss_dr16_elg_bao ~ trial_des_step_absent_rulers_constant
+  at amplitude = 25.270083906799872
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_absent_rulers_constant: eboss_dr16_lya_bao ~ trial_des_step_absent_rulers_constant
+  at amplitude = 25.270083906799872
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_expanded_lcdm extends forecast {
+  override def h = 68.46584003853067
+  override def r(z) = 1 / E_flat(z, 0.30292998000349947)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_expanded_lcdm: low_dr12 ~ trial_des_step_expanded_lcdm
+  at amplitude = 29.76775979594813
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_expanded_lcdm: sixdf_2011_bao ~ trial_des_step_expanded_lcdm
+  at amplitude = 29.76775979594813
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_expanded_lcdm: sdss_mgs_bao ~ trial_des_step_expanded_lcdm
+  at amplitude = 29.76775979594813
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_expanded_lcdm: eboss_dr16_elg_bao ~ trial_des_step_expanded_lcdm
+  at amplitude = 29.76775979594813
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_expanded_lcdm: eboss_dr16_lya_bao ~ trial_des_step_expanded_lcdm
+  at amplitude = 29.76775979594813
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_expanded_p1_148 extends forecast {
+  override def h = 69.718334635625
+  def kernel(z) = 1 + 0.042840723191445454 * ((1+z)^3-1) + 0.00000000000000000012440001200615395 * ((1+z)^2-1) + 1.7465299918959778 * ((z/(1+z))^2)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_expanded_p1_148: low_dr12 ~ trial_des_step_expanded_p1_148
+  at amplitude = 29.286645486593216
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_expanded_p1_148: sixdf_2011_bao ~ trial_des_step_expanded_p1_148
+  at amplitude = 29.286645486593216
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_expanded_p1_148: sdss_mgs_bao ~ trial_des_step_expanded_p1_148
+  at amplitude = 29.286645486593216
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_expanded_p1_148: eboss_dr16_elg_bao ~ trial_des_step_expanded_p1_148
+  at amplitude = 29.286645486593216
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_expanded_p1_148: eboss_dr16_lya_bao ~ trial_des_step_expanded_p1_148
+  at amplitude = 29.286645486593216
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_expanded_p2_17 extends forecast {
+  override def h = 68.37779511749056
+  def kernel(z) = 1 + 0.3031340610340104 * ((1+z)^3-1) + 0.01487055329417424 * (z/(1+z))
+  override def r(z) = 1 / kernel(z)^(1 / 2)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_expanded_p2_17: low_dr12 ~ trial_des_step_expanded_p2_17
+  at amplitude = 29.80274683772361
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_expanded_p2_17: sixdf_2011_bao ~ trial_des_step_expanded_p2_17
+  at amplitude = 29.80274683772361
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_expanded_p2_17: sdss_mgs_bao ~ trial_des_step_expanded_p2_17
+  at amplitude = 29.80274683772361
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_expanded_p2_17: eboss_dr16_elg_bao ~ trial_des_step_expanded_p2_17
+  at amplitude = 29.80274683772361
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_expanded_p2_17: eboss_dr16_lya_bao ~ trial_des_step_expanded_p2_17
+  at amplitude = 29.80274683772361
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_expanded_cpl extends forecast {
+  override def h = 68.69090971158917
+  override def r(z) = 1 / sqrt(0.010000000000000002 * (1+z)^3 + (1-0.010000000000000002) * exp(3 * (1 + (-0.7461797237628452) + (1.0144642721718276)) * ln(1+z) - 3 * (1.0144642721718276) * z / (1+z)))
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_expanded_cpl: low_dr12 ~ trial_des_step_expanded_cpl
+  at amplitude = 29.681385441501806
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_expanded_cpl: sixdf_2011_bao ~ trial_des_step_expanded_cpl
+  at amplitude = 29.681385441501806
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_expanded_cpl: sdss_mgs_bao ~ trial_des_step_expanded_cpl
+  at amplitude = 29.681385441501806
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_expanded_cpl: eboss_dr16_elg_bao ~ trial_des_step_expanded_cpl
+  at amplitude = 29.681385441501806
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_expanded_cpl: eboss_dr16_lya_bao ~ trial_des_step_expanded_cpl
+  at amplitude = 29.681385441501806
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_expanded_p1_34 extends forecast {
+  override def h = 67.62780738205407
+  def kernel(z) = 1 + 0.11454432908589222 * (z) + 0.22038364869343763 * ((1+z)^2-1)
+  override def r(z) = 1 / kernel(z)^(1 / 1)
+  def integrand(z,t) = 3 * t^2 * r(z * t^3)
+  override def radial(z) = z / 8 * sum(i in range(0,4), sum(w in gauss_legendre_8,
+      w["weight"] * integrand(z,(2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_expanded_p1_34: low_dr12 ~ trial_des_step_expanded_p1_34
+  at amplitude = 30.17018132741827
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_expanded_p1_34: sixdf_2011_bao ~ trial_des_step_expanded_p1_34
+  at amplitude = 30.17018132741827
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_expanded_p1_34: sdss_mgs_bao ~ trial_des_step_expanded_p1_34
+  at amplitude = 30.17018132741827
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_expanded_p1_34: eboss_dr16_elg_bao ~ trial_des_step_expanded_p1_34
+  at amplitude = 30.17018132741827
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_expanded_p1_34: eboss_dr16_lya_bao ~ trial_des_step_expanded_p1_34
+  at amplitude = 30.17018132741827
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_expanded_b4_05_12345 extends forecast {
+  override def h = 68.33902590239451
+  def length = (1 - 1 / 3.5)
+  def axis(z) = (1 - 1 / (1 + z)) / length
+  def density(u) = (1 + u * ((1196487388364251 / 2000000000000000) + u * ((5956011396689843 / 1000000000000000) + u * ((-3327583077783713 / 200000000000000) + u * ((21510320791027331 / 1000000000000000) + u * (-45824455577164769 / 5000000000000000))))))
+  def area(u) = u * (1 + u * ((1196487388364251 / 4000000000000000) + u * ((5956011396689843 / 3000000000000000) + u * ((-3327583077783713 / 800000000000000) + u * ((21510320791027331 / 5000000000000000) + u * (-45824455577164769 / 30000000000000000))))))
+  override def r(z) = 1 / (1 + z)^2 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare anchor_des_step_expanded_b4_05_12345: low_dr12 ~ trial_des_step_expanded_b4_05_12345
+  at amplitude = 29.84556394101669
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_expanded_b4_05_12345: sixdf_2011_bao ~ trial_des_step_expanded_b4_05_12345
+  at amplitude = 29.84556394101669
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_expanded_b4_05_12345: sdss_mgs_bao ~ trial_des_step_expanded_b4_05_12345
+  at amplitude = 29.84556394101669
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_expanded_b4_05_12345: eboss_dr16_elg_bao ~ trial_des_step_expanded_b4_05_12345
+  at amplitude = 29.84556394101669
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_expanded_b4_05_12345: eboss_dr16_lya_bao ~ trial_des_step_expanded_b4_05_12345
+  at amplitude = 29.84556394101669
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_expanded_b5_12_123456789abc extends forecast {
+  override def h = 77.46062054235992
+  def length = ((1 - 1 / 3.5^2) / 2)
+  def axis(z) = ((1 - 1 / (1 + z)^2) / 2) / length
+  def density(u) = (1 + u * ((13350816111631743 / 1250000000000000) + u * ((-22770897722794917267 / 125000000000000000) + u * ((19251367208335454467 / 12500000000000000) + u * ((-164992286755294445403 / 25000000000000000) + u * ((466027517565639190359 / 31250000000000000) + u * ((-223639047037990232649 / 15625000000000000) + u * ((-9289495415916377739 / 1250000000000000) + u * ((1603533066112399402827 / 50000000000000000) + u * ((-357645136899458645259 / 12500000000000000) + u * ((815127734250685266279 / 125000000000000000) + u * ((240042354413900885751 / 62500000000000000) + u * (-436531837093756683581 / 250000000000000000)))))))))))))
+  def area(u) = u * (1 + u * ((13350816111631743 / 2500000000000000) + u * ((-7590299240931639089 / 125000000000000000) + u * ((19251367208335454467 / 50000000000000000) + u * ((-164992286755294445403 / 125000000000000000) + u * ((155342505855213063453 / 62500000000000000) + u * ((-31948435291141461807 / 15625000000000000) + u * ((-9289495415916377739 / 10000000000000000) + u * ((178170340679155489203 / 50000000000000000) + u * ((-357645136899458645259 / 125000000000000000) + u * ((74102521295516842389 / 125000000000000000) + u * ((80014118137966961917 / 250000000000000000) + u * (-436531837093756683581 / 3250000000000000000)))))))))))))
+  override def r(z) = 1 / (1 + z)^3 * density(axis(z))
+  override def radial(z) = length * area(axis(z))
+}
+compare anchor_des_step_expanded_b5_12_123456789abc: low_dr12 ~ trial_des_step_expanded_b5_12_123456789abc
+  at amplitude = 26.33145895147206
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_expanded_b5_12_123456789abc: sixdf_2011_bao ~ trial_des_step_expanded_b5_12_123456789abc
+  at amplitude = 26.33145895147206
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_expanded_b5_12_123456789abc: sdss_mgs_bao ~ trial_des_step_expanded_b5_12_123456789abc
+  at amplitude = 26.33145895147206
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_expanded_b5_12_123456789abc: eboss_dr16_elg_bao ~ trial_des_step_expanded_b5_12_123456789abc
+  at amplitude = 26.33145895147206
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_expanded_b5_12_123456789abc: eboss_dr16_lya_bao ~ trial_des_step_expanded_b5_12_123456789abc
+  at amplitude = 26.33145895147206
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_expanded_stretch extends forecast {
+  override def h = 58.92871763135096
+  override def r(z) = h * exp(-stretch(1 + z, 3472.593761675494, 0.23223898392269557) / 2)
+  override def radial(z) = z / 8 * sum(i in range(0, 4), sum(w in gauss_legendre_8,
+      w["weight"] * r(z * (2 * i + 1 + w["node"]) / 8)))
+}
+compare anchor_des_step_expanded_stretch: low_dr12 ~ trial_des_step_expanded_stretch
+  at amplitude = 32.56794108727524
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_expanded_stretch: sixdf_2011_bao ~ trial_des_step_expanded_stretch
+  at amplitude = 32.56794108727524
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_expanded_stretch: sdss_mgs_bao ~ trial_des_step_expanded_stretch
+  at amplitude = 32.56794108727524
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_expanded_stretch: eboss_dr16_elg_bao ~ trial_des_step_expanded_stretch
+  at amplitude = 32.56794108727524
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_expanded_stretch: eboss_dr16_lya_bao ~ trial_des_step_expanded_stretch
+  at amplitude = 32.56794108727524
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour
+
+theory trial_des_step_expanded_constant extends forecast {
+  override def h = 79.24006194593254
+  override def r(z) = 1
+  override def radial(z) = z
+}
+compare anchor_des_step_expanded_constant: low_dr12 ~ trial_des_step_expanded_constant
+  at amplitude = 25.270083906799872
+  assuming regime.legacy
+  accept chi2 <= 16.26
+  by gaussian_ldlt
+compare sixdf_des_step_expanded_constant: sixdf_2011_bao ~ trial_des_step_expanded_constant
+  at amplitude = 25.270083906799872
+  assuming regime.sixdf_correlation_template, calibration.sixdf_drag_convention
+  accept chi2 <= 4
+  by gaussian_ldlt
+compare mgs_des_step_expanded_constant: sdss_mgs_bao ~ trial_des_step_expanded_constant
+  at amplitude = 25.270083906799872
+  assuming regime.sdss_mgs_reconstruction
+  by exclusion_contour
+compare elg_des_step_expanded_constant: eboss_dr16_elg_bao ~ trial_des_step_expanded_constant
+  at amplitude = 25.270083906799872
+  assuming regime.eboss_dr16_elg_reconstruction
+  by exclusion_contour
+compare lya_des_step_expanded_constant: eboss_dr16_lya_bao ~ trial_des_step_expanded_constant
+  at amplitude = 25.270083906799872
+  assuming regime.eboss_dr16_lya_template
+  by exclusion_contour

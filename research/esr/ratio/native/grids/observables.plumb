@@ -1,0 +1,64 @@
+import std.cosmology.lss.boss_dr12
+import std.cosmology.lss.sixdf_2011_bao
+import std.cosmology.lss.sdss_mgs
+import std.cosmology.lss.eboss_dr16_elg
+import std.cosmology.lss.eboss_dr16_lya
+import std.cosmology.lss.desi_dr2_bao
+import std.cosmology.flrw
+import std.math.quadrature (gauss_legendre_8)
+import models
+
+assumption regime.legacy: regime
+    "Use the two low-redshift BOSS DR12 BAO bins retained in the SDSS DR16 likelihood, with their cross-covariance. Reconstruction and effective-redshift transfer are premises."
+role ap.d_m_over_d_h(z: cosmo.redshift) "Transverse divided by radial comoving distance, D_M / D_H."
+
+assumption regime.radial: regime
+    "Standard cosmological redshift, positive H on [0, 2.5], D_H = c/H. Replace each estimator by its value at the effective redshift."
+assumption regime.transverse: regime
+    "Flat FLRW, D_M = (c/H0) integral of H0/H from zero to z."
+assumption calibration.single: calibration
+    "One positive uncalibrated amplitude c/(H0 r_d) per fit. No standard value of the ruler."
+assumption numeric.distance: numerical
+    "Polynomial primitive or composite Gauss-Legendre integral. Independently cross-checked against a second quadrature."
+assumption regime.unified: regime
+    "LRG2 DR2 and the unified tracer EQ2 reconstruction and template transfer. Sanders et al. 2608.27830v2 Table IX."
+assumption regime.lya_model: regime
+    "Forest anisotropy, continuum, velocities and broadband template port to this history. No new prediction for growth."
+assumption regime.mask: regime
+    "DES Y6 angular BAO template and photometric-redshift selection transfer. 2601.14864v2 Eq. 27, DR1tiles cut."
+assumption stat.between: statistical
+    "Use the full four-coordinate Gaussian with its released cross-bin covariance. Do not pool reductions."
+inference y6_angular_galaxies: cosmo.posterior_lineage {
+}
+
+artifact low_dr12_axes: Axes
+  from "low_dr12.axes.json"
+  rows 4
+artifact low_dr12_values: Table
+  from "low_dr12.table.json"
+  axes low_dr12_axes
+  rows 4
+artifact low_dr12_cov: Matrix
+  from "low_dr12.cov.json"
+  axes low_dr12_axes
+inference low_dr12: Vector[low_dr12_axes, Dimensionless] {
+  derived from boss_dr12_catalogue
+  value low_dr12_values["value"]
+  noise gaussian(cov = low_dr12_cov) assuming stat.between
+  conditioned on survey_low_dr12 requires regime.template_near_fiducial, ontology.cold_dark_matter, regime.legacy
+}
+
+theory history {
+  param amplitude
+  def h = 70
+  def r(z) = 1
+  def radial(z) = z
+  predict bao.d_h_over_r_d(z) = amplitude * r(z)
+    assuming regime.radial, calibration.single, regime.template_near_fiducial, ontology.cold_dark_matter
+  predict bao.d_m_over_r_d(z) = amplitude * radial(z)
+    assuming regime.radial, regime.transverse, calibration.single, numeric.distance,
+             regime.template_near_fiducial, ontology.cold_dark_matter
+  predict ap.d_m_over_d_h(z) = radial(z) / r(z)
+    assuming regime.radial, regime.transverse, numeric.distance,
+             regime.template_near_fiducial, ontology.cold_dark_matter
+}
