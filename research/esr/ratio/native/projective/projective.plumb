@@ -1,0 +1,308 @@
+-- A local family, not an extrapolation before the split forest.
+-- Flat geometry. w is the shape of a seed dust + Lambda curve.
+-- The transformed history is a new background equation. It has
+-- no assigned stress tensor. x is a dimensionless distance H0 D_M/c.
+def map_b(x,b) = x/(1+b*x)
+claim safe_branch: forall x in [0,2.81], forall b in [-0.25,0.25],
+  1+b*x>=0.2975
+  expect conditional_result
+  by interval_enclosure
+claim derivative: forall x in [0,2.81], forall b in [-0.25,0.25],
+  (1+b*x)^2*deriv(x,map_b(x,b)) == 1
+  expect conditional_result
+  by exact_symbolic
+claim source_ratio: forall x in [0,2.81], forall y in [0.000001,2.81],
+    forall b in [-0.25,0.25],
+    (1+b*x)*(1-map_b(x,b)/map_b(y,b)) == 1-x/y
+  expect conditional_result
+  by exact_symbolic
+claim composition: forall x in [0,2.81], forall b in [-0.25,0.25], forall t in [0,1],
+   map_b(map_b(x,b),t) == map_b(x,b+t)
+  expect conditional_result
+  by exact_symbolic
+claim difference: forall x in [0,3], forall y in [0,3], forall t in [0,1],
+    (1+t*y)^2-(1+t*x) == t*(2*y-x)+t^2*y^2
+  expect conditional_result
+  by exact_symbolic
+
+-- The signed linear contrast uses one arbitrary positive scale A for both
+-- overlapping data sets. Never combine their log likelihoods. Below are
+-- the separate lower supports, for budgets rounded outwards. The Gaussian
+-- approximation, row reduction, common ruler and transfer rules are premises.
+def inverse(z,w) = 1/sqrt(1+w*((1+z)^3-1))
+def chi(z,w) = integral(t in range(0,z),inverse(t,w))
+def k(w) = sqrt(0.6233*inverse(0.7,w)/inverse(1.5,w))
+def gap(w) = k(w)*chi(1.5,w)-chi(0.7,w)
+def edge(w) = (1-k(w))/gap(w)
+def dm(z,w,b) = chi(z,w)/(1+b*chi(z,w))
+def dh(z,w,b) = inverse(z,w)/(1+b*chi(z,w))^2
+def min_0 = ((((((-57501)*(13.58758434) + ((-102260)*(21.86294686) + (-361885)*(17.35069094))) + ((-185110)*(19.45534918) + ((-266369)*(21.57563956) + (80495)*(17.64149464)))) + (((-30118)*(27.60085612) + ((140306)*(14.17602155) + (28459)*(30.51190063))) + ((36583)*(12.81699964) + ((750912)*(8.631545674846294) + (78377)*(38.988973961958784))))))-1.008*sqrt(31.657094*((((((3306365001)*(0.0283473742) + ((5880052260)*(-0.0326062007) + (5880052260)*(-0.0326062007))) + ((10457107600)*(0.18392804) + ((130960753225)*(0.0323752442) + (66988532350)*(-0.0237445646)))) + (((66988532350)*(-0.0237445646) + ((34265712100)*(0.111469198) + (70952444161)*(0.0261732816))) + ((-21441372655)*(-0.0112938006) + ((-21441372655)*(-0.0112938006) + (6479445025)*(0.0404183878))))) + ((((907093924)*(0.105336516) + ((-4225736108)*(-0.0290308418) + (-4225736108)*(-0.0290308418))) + ((19685773636)*(0.0504233092) + ((809914681)*(0.583020277) + (1041115597)*(-0.195215562)))) + (((1041115597)*(-0.195215562) + ((1338315889)*(0.268336193) + (563868831744)*(0.0102136194))) + ((58854229824)*(-0.0231395216) + ((58854229824)*(-0.0231395216) + (6142954129)*(0.282685779)))))))))
+def min_1 = ((((((-58020)*(21.86294686) + (-68086)*(19.45534918)) + ((65296)*(17.98200001) + (24895)*(16.00536044))) + (((7636)*(14.08851019) + (45089)*(13.07885623)) + ((10249)*(10.90835284) + (746731)*(8.6)))))-1.008*sqrt(21.846583*(((((3366320400)*(0.18392804) + (4635703396)*(0.111469198)) + ((4263567616)*(0.06189147272686099) + (619761025)*(0.14285495996248918))) + (((58308496)*(0.18249437358973442) + (2033017921)*(0.15272860500437432)) + ((105042001)*(0.4697910362245372) + (557607186361)*(0.0043560000000000005)))))))
+claim observed_side:
+    min_0 + min_1 > 470
+  expect conditional_result
+  by interval_enclosure
+def allsky(w) = let b = edge(w) in
+  (-57501)*dm(0.51,w,b)
+  + (-102260)*dh(0.51,w,b)
+  + (-361885)*dm(0.706,w,b)
+  + (-185110)*dh(0.706,w,b)
+  + (-266369)*dm(0.934,w,b)
+  + (80495)*dh(0.934,w,b)
+  + (-30118)*dm(1.321,w,b)
+  + (140306)*dh(1.321,w,b)
+  + (28459)*dm(1.484,w,b)
+  + (36583)*dh(1.484,w,b)
+  + (750912)*dh(2.33,w,b)
+  + (78377)*dm(2.33,w,b)
+  + (-58020)*dh(0.51,w,b)
+  + (-68086)*dh(0.706,w,b)
+  + (65296)*dh(0.903,w,b)
+  + (24895)*dh(1.095,w,b)
+  + (7636)*dh(1.299,w,b)
+  + (45089)*dh(1.49,w,b)
+  + (10249)*dh(1.828,w,b)
+  + (746731)*dh(2.33,w,b)
+def sky_dm(w) = let b = edge(w) in
+  (-57501)*dm(0.51,w,b)
+  + (-361885)*dm(0.706,w,b)
+  + (-266369)*dm(0.934,w,b)
+  + (-30118)*dm(1.321,w,b)
+  + (28459)*dm(1.484,w,b)
+  + (78377)*dm(2.33,w,b)
+claim gapcheck_0:
+    forall w in [0.01,0.025], gap(w)>0
+  expect conditional_result
+  by certified_quadrature
+claim gapcheck_1:
+    forall w in [0.025,0.055], gap(w)>0
+  expect conditional_result
+  by certified_quadrature
+claim gapcheck_2:
+    forall w in [0.055,0.105], gap(w)>0
+  expect conditional_result
+  by certified_quadrature
+claim gapcheck_3:
+    forall w in [0.105,0.16], gap(w)>0
+  expect conditional_result
+  by certified_quadrature
+claim gapcheck_4:
+    forall w in [0.16,0.24], gap(w)>0
+  expect conditional_result
+  by certified_quadrature
+claim gapcheck_5:
+    forall w in [0.24,0.34], gap(w)>0
+  expect conditional_result
+  by certified_quadrature
+claim gapcheck_6:
+    forall w in [0.34,0.49], gap(w)>0
+  expect conditional_result
+  by certified_quadrature
+claim gapcheck_7:
+    forall w in [0.49,0.69], gap(w)>0
+  expect conditional_result
+  by certified_quadrature
+claim gapcheck_8:
+    forall w in [0.69,0.95], gap(w)>0
+  expect conditional_result
+  by certified_quadrature
+claim safe_0:
+    forall w in [0.01,0.025], edge(w)>-0.25
+  expect conditional_result
+  by certified_quadrature
+claim safe_1:
+    forall w in [0.025,0.055], edge(w)>-0.25
+  expect conditional_result
+  by certified_quadrature
+claim safe_2:
+    forall w in [0.055,0.105], edge(w)>-0.25
+  expect conditional_result
+  by certified_quadrature
+claim safe_3:
+    forall w in [0.105,0.16], edge(w)>-0.25
+  expect conditional_result
+  by certified_quadrature
+claim safe_4:
+    forall w in [0.16,0.24], edge(w)>-0.25
+  expect conditional_result
+  by certified_quadrature
+claim safe_5:
+    forall w in [0.24,0.34], edge(w)>-0.25
+  expect conditional_result
+  by certified_quadrature
+claim safe_6:
+    forall w in [0.34,0.49], edge(w)>-0.25
+  expect conditional_result
+  by certified_quadrature
+claim safe_7:
+    forall w in [0.49,0.69], edge(w)>-0.25
+  expect conditional_result
+  by certified_quadrature
+claim safe_8:
+    forall w in [0.69,0.95], edge(w)>-0.25
+  expect conditional_result
+  by certified_quadrature
+claim dm_only_0:
+    forall w in [0.01,0.025], sky_dm(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim dm_only_1:
+    forall w in [0.025,0.055], sky_dm(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim dm_only_2:
+    forall w in [0.055,0.105], sky_dm(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim dm_only_3:
+    forall w in [0.105,0.16], sky_dm(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim dm_only_4:
+    forall w in [0.16,0.24], sky_dm(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim dm_only_5:
+    forall w in [0.24,0.34], sky_dm(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim dm_only_6:
+    forall w in [0.34,0.49], sky_dm(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim dm_only_7:
+    forall w in [0.49,0.69], sky_dm(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim dm_only_8:
+    forall w in [0.69,0.95], sky_dm(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim order_0:
+    forall w in [0.01,0.025], 2*dm(0.903,w,edge(w))-dm(1.321,w,edge(w))>0
+  expect conditional_result
+  by certified_quadrature
+claim order_1:
+    forall w in [0.025,0.055], 2*dm(0.903,w,edge(w))-dm(1.321,w,edge(w))>0
+  expect conditional_result
+  by certified_quadrature
+claim order_2:
+    forall w in [0.055,0.105], 2*dm(0.903,w,edge(w))-dm(1.321,w,edge(w))>0
+  expect conditional_result
+  by certified_quadrature
+claim order_3:
+    forall w in [0.105,0.16], 2*dm(0.903,w,edge(w))-dm(1.321,w,edge(w))>0
+  expect conditional_result
+  by certified_quadrature
+claim order_4:
+    forall w in [0.16,0.24], 2*dm(0.903,w,edge(w))-dm(1.321,w,edge(w))>0
+  expect conditional_result
+  by certified_quadrature
+claim order_5:
+    forall w in [0.24,0.34], 2*dm(0.903,w,edge(w))-dm(1.321,w,edge(w))>0
+  expect conditional_result
+  by certified_quadrature
+claim order_6:
+    forall w in [0.34,0.49], 2*dm(0.903,w,edge(w))-dm(1.321,w,edge(w))>0
+  expect conditional_result
+  by certified_quadrature
+claim order_7:
+    forall w in [0.49,0.69], 2*dm(0.903,w,edge(w))-dm(1.321,w,edge(w))>0
+  expect conditional_result
+  by certified_quadrature
+claim order_8:
+    forall w in [0.69,0.95], 2*dm(0.903,w,edge(w))-dm(1.321,w,edge(w))>0
+  expect conditional_result
+  by certified_quadrature
+claim shape_0:
+    forall w in [0.01,0.02], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_1:
+    forall w in [0.02,0.035], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_2:
+    forall w in [0.035,0.055], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_3:
+    forall w in [0.055,0.08], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_4:
+    forall w in [0.08,0.11], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_5:
+    forall w in [0.11,0.145], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_6:
+    forall w in [0.145,0.18], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_7:
+    forall w in [0.18,0.22], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_8:
+    forall w in [0.22,0.25], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_9:
+    forall w in [0.25,0.275], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_10:
+    forall w in [0.275,0.295], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_11:
+    forall w in [0.295,0.308], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_12:
+    forall w in [0.308,0.322], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_13:
+    forall w in [0.322,0.34], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_14:
+    forall w in [0.34,0.37], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_15:
+    forall w in [0.37,0.41], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_16:
+    forall w in [0.41,0.46], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_17:
+    forall w in [0.46,0.52], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_18:
+    forall w in [0.52,0.59], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_19:
+    forall w in [0.59,0.67], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_20:
+    forall w in [0.67,0.76], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_21:
+    forall w in [0.76,0.85], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
+claim shape_22:
+    forall w in [0.85,0.95], allsky(w)<0
+  expect conditional_result
+  by certified_quadrature
