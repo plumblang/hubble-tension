@@ -2,7 +2,7 @@
 
 **Yes, at nearly the requested redshifts.** The most localized pair here gives $H(0.706)/H(1.490)=0.6697$, with a 95% range of **0.6257–0.7152**. Moving to exactly 0.70 and 1.50 needs an assumption about the two short gaps. The interval includes the earlier ΛCDM and quintic predictions. With the distance and calibration assumptions below, the data require both acceleration and deceleration.
 
-[Interactive comparison](results/comparison.html) · [Every expression](results/atlas.csv) · [Wider tests](#what-survives-the-wider-tests) · [Elapsed time](#can-the-same-observations-give-the-elapsed-time) · [Methods and source map](METHODS.md) · [Replay](#replay)
+[Interactive comparison](results/comparison.html) · [Every expression](results/atlas.csv) · [Wider tests](#what-survives-the-wider-tests) · [Elapsed time](#can-the-same-observations-give-the-elapsed-time) · [Cluster gas](#does-cluster-gas-break-the-tie) · [Methods and source map](METHODS.md) · [Replay](#replay)
 
 This is a retrospective Plumb study. It follows the [ESR reproduction](../README.md), [JWST stellar ages](../chronometry/README.md) and [larger equation search](../expansion/README.md). The new fits, comparisons and decisions are development results. The survey list is broad and restricted to products we could identify, pin and interpret. It does not exhaust the literature. The investigators have seen these data. No blind confirmation or discovery significance is claimed.
 
@@ -125,6 +125,41 @@ These costs include only candles and clocks. Geometry restricts the allowed fits
 
 **Can growth break the tie?** Only after specifying more physics. The regular dust and Λ growing mode cannot satisfy three particular inequalities together. The forest sets a matter floor, the quasar measurement requires enough growth at 1.48 and the local velocity analysis caps it at 0.035. At the floor the predicted growth ratio is 0.939 against a required 0.944. A 0.0021 shift in the local measurement removes that necessary-condition gap. The wider six-block thresholds allow the reference. The apparent repair using $f(2.5)=1.5$ is a different initial condition, inconsistent with that growing mode. The [derivation](METHODS.md#a-conditional-obstruction-for-the-regular-λcdm-mode), [Plumb bounds](native/regular/proof/receipt.json) and [velocity substitutions](results/regular_initial.csv) make the sensitivity explicit. This is a reason to examine velocity calibration and template transfer. It gives no reliable preference for a new expansion law.
 
+## Does cluster gas break the tie?
+
+The gas fractions of [44 relaxed clusters](https://arxiv.org/abs/2111.09343), [14 pressure ratios](https://arxiv.org/abs/2101.09389) and [38 angular distances](https://arxiv.org/abs/astro-ph/0512349) represent about **77 distinct objects**. All 14 pressure clusters also have gas fractions. Treat the reductions separately.
+
+**Same-object test.** Combine gas fraction and pressure to cancel distance. After removing a common calibration, the ratio of geometric mean expansion rates in the lower and higher seven clusters is 0.850. Even assuming independent errors its 95% interval is 0.284–2.274. This probes 0.078–0.539, well below the requested pair. The small aperture response amplifies pressure errors by 5.69. [Derivation and uncertainty](METHODS.md#a-rate-ratio-with-no-physical-ruler)
+
+**A catalogue trap.** At each of three redshifts, two cluster names trace to the opposite numeric rows in [journal Table 1](https://academic.oup.com/view-large/323829498) and the authors' [figure data](https://github.com/abmantz/fgas-2021-paper/blob/ff7262da5e889da1b09e3af07cc8241e66f82292/figure_data/table_z_fgas_M2500.dat). The printed assignments give 0.655. Omitting the three affected joint objects gives 0.816. The profiles and earlier mass measurements favor the numeric names. We used the original angular likelihood unchanged. This does not establish a problem with the authors' cosmological fits. [Audit](METHODS.md#which-clusters-have-the-same-numbers) · [Plumb receipt](native/gas_catalog/proof/receipt.json)
+
+**Common test.** Keep points within 3.84 extra candle and clock cost of ΛCDM. Require the same budget separately for 17 cluster treatments, profiling the common normalization for each. These are exploratory decisions. After the 61 earlier checks, 167 common-calibration and 173 offset fits meet the training budget. Of these, 167 and 171 clear the extra cuts, including the same 155 specifications under both policies. [All costs](results/gas_screen.csv)
+
+Both exceptions occur only with the survey offset. Allowing redshift trends in calibration and depletion improves ΛCDM more than it improves those two fits. With fixed gas parameters the differences are just 1.56 and 0.12. With the trends and both equations and ΛCDM refitted they reach 5.43 and 4.56. A single nearby cluster, Perseus, strongly affects the decision. [Redshift, refit and omission tests](METHODS.md#how-one-nearby-cluster-changes-a-decision) · [Limits of reproduction](METHODS.md#what-do-the-cluster-likelihoods-reproduce) · [Cost receipt](native/gas_profile/proof/receipt.json)
+
+## Can two different rates look identical through a lens?
+
+Yes. In flat geometry let $I=H_0D_M/c$. Replace $I$ by $I/(1+bI)$ and multiply $H$ by $(1+bI)^2$. Every time-delay distance stays the same. If each lens's strength is unknown, the change in shear can be absorbed into the same lens, for **every** source redshift. The [identity and limits](METHODS.md#two-rates-with-identical-lensing-distances) explain why adding more source planes alone cannot settle this.
+
+Two [explicit histories](results/projective_pair.csv) give **0.63430 and 0.64109** with the same present rate, ruler and seed curve. Both clear all 61 geometry and relative-distance requirements and stay within 3.84 of the ΛCDM candle and clock cost under both calibrations. Six time-delay distances agree to machine precision. Separate distances to four deflectors do change, by at most 0.76%. [Lens chains](results/projective_lenses.csv)
+
+* **Weak lensing** gives a useful warning. With the first two MagLim lens bins from [DES Y3](https://arxiv.org/abs/2105.13542v2), a simple lens model costs ΛCDM 6.89 above a freely fitted pair of ratios. Changing only the variation of lens strength across the bins drops it to 0.42. The quintic changes the original cost by just 0.72. A [wider test](METHODS.md#what-if-the-lenses-cover-a-range-of-redshifts) exposes failures of the lens model itself.
+* **Candles and radial measurements** can distinguish these two histories. On the same supernovae the higher ratio costs 3.68 extra χ² with a common calibration and gains 0.30 with a fitted offset. Refit the whole family at that ratio using clocks, offset candles and the official DR2 geometry. It costs 2.19 above the free ratio. Replacing the forest reduction alone raises this to 8.26. These are [alternative analyses of shared data](results/projective_refit.csv).
+* **A physical assumption can make the distinction sharp.** In flat GR with at least 30% conserved dust today and a residual satisfying the null energy condition, this transformed family requires $R<0.640$ when the adopted forest anisotropy applies. Even without that datum the within-DES acceleration requirement gives $R<0.64105$. [Conditional argument](METHODS.md#how-much-dust-can-the-lens-equivalent-pair-contain) · [Bounds](native/pair_field/proof/receipt.json)
+
+### A completion that makes a growth prediction
+
+Continue the identical equation to a formal dust era in GR, with a smooth canonical field and **no radiation**. Exact dust domination fixes the dust fraction, 0.2761 and 0.2337 respectively. The regular initial condition fixes the growth shape. This deliberately idealized limit cannot provide a sound horizon, a recombination calculation or a CMB prediction. The absolute fluctuation amplitude remains free.
+
+|Velocity treatment, same 61 restrictions|ΛCDM|Lower ratio|Higher ratio|Cost of the lower ratio after refitting|
+|---|---|---|---|---:|
+|Nominal six growth cuts|Conflict|Fails at point, passes refit|Passes|+6.31|
+|Wider six cuts|Passes|Passes|Passes|+0.004|
+|Replace Said with linear 6dF reduction|Fails at point, passes refit|Fails at point, passes refit|Passes|+1.03|
+|Replace Said with quadratic 6dF variant|No fit found|No fit found|No fit found|Open|
+
+Cost is extra candle and clock χ² at the lower ratio relative to a free ratio, with a survey offset. A pass requires one common amplitude. The [6dF variants](https://arxiv.org/pdf/2509.20235v2#page=8) share galaxies. The authors point out that the quadratic selection model retains a linear velocity field. All rows require transfer of fiducial growth and selection models. The sensitivity is real, the preference for a new law is fragile. [Physical derivation](METHODS.md#fixing-the-dust-and-the-growing-mode-together) · [All starts](results/matter_attempts.csv) · [Refits](results/matter_refit.csv)
+
 ## What could separate the survivors?
 
 Prioritize **an independently calibrated sequence of radial measurements** with published response windows, cross-bin covariance and injection tests for smooth changes of expansion. Keep a future release untouched until the equation, nuisance ranges, catalogue overlap audit, calibration version and rejection rule are frozen.
@@ -165,6 +200,13 @@ STAGE=selected ./run.sh results "$work/cache" "$binary" --offline
 STAGE=diagnostics ./run.sh results "$work/cache" "$binary" --offline
 ```
 
-The quick stage downloads the ratio dependencies. A full run checks 6,167 pinned inputs or extracts across the [core set](results/sources.csv), [geometry](results/additional_sources.csv), [DES](results/candle_sources.csv), [DR1 counts](results/cluster_sources.csv), [high-redshift material](results/high_sources.csv), [local light curves](results/local_sources.csv), [velocity studies](results/pv_sources.csv), [figure sources](results/figure_sources.csv) and [the quasar catalogue](results/spectra_sources.csv). Counts include thousands of mock files, many packed together. These are not independent observations. Allow about 0.9 GiB for the cache and additional space for a full run. Add `--offline` after populating the cache. Use the quick command first. Computing every reduction and checking all Plumb projects takes hours.
+Use `STAGE=gas` to re-evaluate the cluster observations at the archived earlier and refitted points. It copies the ten necessary tables into a fresh workspace and compares the new outputs to the archive. The full study additionally regenerates the fits and checks the 61 earlier restrictions at each new point. The second command below is optional and compiles the authors' pinned C++ source in a temporary directory.
 
-The [replay inventory](results/receipts.csv) records all 803 locked production projects. The [archive](native) contains 120 complete representative projects. A full run generates and replays all projects, the [interactive figure](results/comparison.html) and the numerical tables. `STAGE=check` replays an existing full output. `STAGE=diagnostics` separately replays [six failed attempts](diagnostics). [What Plumb checked](METHODS.md#reading-the-verification-record) · [Study assumptions](METHODS.md#verification-boundaries)
+```sh
+STAGE=gas ./run.sh "$work/gas" "$work/cache" "$binary"
+python gas_external.py --cache "$work/cache" --out "$work/gas" --offline
+```
+
+The quick stage downloads the ratio dependencies. A full run checks 6,242 pinned inputs or extracts across the [core set](results/sources.csv), [geometry](results/additional_sources.csv), [DES](results/candle_sources.csv), [DR1 counts](results/cluster_sources.csv), [high-redshift material](results/high_sources.csv), [local light curves](results/local_sources.csv), [velocity studies](results/pv_sources.csv), [figure sources](results/figure_sources.csv), [the quasar catalogue](results/spectra_sources.csv) [shear](results/shear_sources.csv) and [cluster gas](results/gas_sources.csv). Counts include thousands of mock files, many packed together. These are not independent observations. Allow about 1 GiB for the cache and additional space for a full run. Add `--offline` after populating the cache. Use the quick command first. Computing every reduction and checking all Plumb projects takes hours.
+
+The [replay inventory](results/receipts.csv) records all 830 locked production projects. The [archive](native) contains 147 complete representative projects. A full run generates and replays all projects, the [interactive figure](results/comparison.html) and the numerical tables. `STAGE=check` replays an existing full output. `STAGE=diagnostics` separately replays [eleven failed attempts](diagnostics). [What Plumb checked](METHODS.md#reading-the-verification-record) · [Study assumptions](METHODS.md#verification-boundaries)

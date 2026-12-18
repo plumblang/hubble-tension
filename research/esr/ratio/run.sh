@@ -67,12 +67,24 @@ wide_proofs() {
     prove menu_verify . --jobs "$jobs" ${subset:+"$subset"} "$@" || return 1
     prove menu_peaks . --jobs "$jobs" ${subset:+"$subset"} "$@" || return 1
 }
+gas_measurements() {
+    series gas_data gas_names gas_fraction gas_wan gas_pair gas_distance || return 1
+}
+gas_claims() {
+    prove gas_proof gas_catalog "$@" || return 1
+    prove gas_profile_proof gas_profile "$@" || return 1
+}
 late_calculations() {
     series published_shapes published_field published_bounds high_pairs high_forest high_variations high_fit || return 1
     prove high_separation high_separation --fit || return 1
     series high_cover menu_summary local_offsets local_sample local_refit local_light local_disks local_repair || return 1
     series pv_data control_fit control_growth control_design local_summary || return 1
     series relic equal_boxes spectra || return 1
+    series shear_data shear_score shear_geometry shear_calibration shear_degeneracy projective_margin || return 1
+    series projective_pair projective_lenses projective_cost projective_refit projective_drop pair_growth || return 1
+    series pair_refit tail_refit pair_regular matter_limit matter_velocity matter_refit || return 1
+    gas_measurements || return 1
+    series gas_refit gas_motion || return 1
     series radial_vectors time_projection time_envelopes || return 1
     series window_recovery window_growth growth_intersection growth_adjust regular || return 1
 }
@@ -103,6 +115,17 @@ late_proofs() {
     prove relic_proof relic "$@" || return 1
     prove equal_proof equal "$@" || return 1
     prove spectra_proof targeting "$@" || return 1
+    prove shear_proof shear "$@" || return 1
+    prove projective_proof projective "$@" || return 1
+    prove pair_verify . "$@" || return 1
+    prove pair_field_proof pair_field "$@" || return 1
+    prove pair_growth_proof pair_growth "$@" || return 1
+    prove pair_regular_proof pair_regular "$@" || return 1
+    prove matter_proof matter "$@" || return 1
+    prove matter_verify . "$@" || return 1
+    prove matter_refit_proof matter_refit "$@" || return 1
+    gas_claims "$@" || return 1
+    prove gas_verify . "$@" || return 1
 }
 later_proofs() {
     late_proofs "$@" || return 1
@@ -115,7 +138,7 @@ later_proofs() {
 root="$out/proofs"
 if [[ $stage == diagnostics ]]; then
     binary="$(cd "$(dirname "$binary")" && pwd)/$(basename "$binary")"
-    for folder in forest clusters strict kinetic recovery equal; do
+    for folder in forest clusters strict kinetic recovery equal shear pair initial gas_profile gas_bound; do
         (
             cd "diagnostics/$folder"
             "$binary" lock --check .
@@ -171,7 +194,7 @@ compare() {
 }
 late_sources() {
     local script
-    for script in high_inputs local_inputs pv_inputs figure_inputs spectra_inputs; do
+    for script in high_inputs local_inputs pv_inputs figure_inputs spectra_inputs shear_inputs gas_inputs; do
         python "$script.py" "${base[@]}" ${4:+"$4"} || return 1
     done
 }
@@ -210,13 +233,30 @@ if [[ "$stage" == clusters ]]; then
     peak_proofs
     exit
 fi
-if [[ "$stage" != all && "$stage" != direct && "$stage" != sources ]]; then
+if [[ "$stage" != all && "$stage" != direct && "$stage" != sources && "$stage" != gas ]]; then
     echo "Unknown STAGE $stage" >&2
     exit 2
 fi
 if [[ -z "$out" || "$out" -ef results || ( -e "$out" && -n "$(ls -A "$out")" ) ]]; then
     echo 'Choose a new or empty OUT directory outside results.' >&2
     exit 2
+fi
+if [[ "$stage" == gas ]]; then
+    # Short conditional replay. Copy the archived histories, including
+    # gas_refit. A full run also rebuilds them and checks all 61 restrictions.
+    mkdir -p "$out/fits"
+    for key in control_fit fits/absent_rulers_des fits/absent_rulers_des_step high_fit local_refit local_repair matter_refit menu_refit projective_pair gas_refit; do
+        cp "results/$key.csv" "$out/$key.csv"
+    done
+    python gas_inputs.py "${base[@]}" ${4:+"$4"}
+    export PLUMB_OFFLINE=1
+    gas_measurements
+    series gas_motion
+    gas_claims
+    for file in "$out"/gas_*.csv; do
+        cmp "$file" "results/$(basename "$file")"
+    done
+    exit
 fi
 if [[ "$stage" == direct ]]; then
     python direct.py "${base[@]}" ${4:+"$4"}
